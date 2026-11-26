@@ -1,0 +1,304 @@
+{
+  "total_targets": 147,
+  "matched_count": 33,
+  "unmatched_count": 114,
+  "matched": {
+    "ao-ba-om": {
+      "lat": 9.917667,
+      "lng": 106.304031,
+      "source": "photon",
+      "osm_type": "water:pond",
+      "display_name": "Ao Bà Om, Phường Nguyệt Hóa, Vĩnh Long",
+      "dist_to_ward_km": 7.88,
+      "match_score": 1.0
+    },
+    "bao-tang-vinh-long": {
+      "lat": 10.257232,
+      "lng": 105.971359,
+      "source": "nominatim",
+      "osm_type": "tourism:museum",
+      "display_name": "Bảo tàng Vĩnh Long, Đường Hưng Đạo Vương, Phường Long Châu, Vĩnh Long, Tỉnh Vĩnh Long, 85067, Việt Nam",
+      "dist_to_ward_km": 1.26,
+      "match_score": 1.0
+    },
+    "bien-ba-dong": {
+      "lat": 9.686109,
+      "lng": 106.576086,
+      "source": "photon",
+      "osm_type": "man_made:lighthouse",
+      "display_name": "Hải đăng Ba Động, Quốc lộ 53B, Phường Trường Long Hòa, Vĩnh Long",
+      "dist_to_ward_km": 6.91,
+      "match_score": 0.67
+    },
+    "bun-suong-du-van-tra-vinh": {
+      "lat": 9.9189,
+      "lng": 106.3374,
+      "source": "ground_truth_verified",
+      "osm_type": "ground_truth",
+      "display_name": "Bún Suông Dư Vân",
+      "dist_to_ward_km": 3.2,
+      "match_score": 1.0
+    },
+    "bung-lac-dia": {
+      "lat": 10.080653,
+      "lng": 106.606459,
+      "source": "photon",
+      "osm_type": "leisure:park",
+      "display_name": "Khu di tích lịch sử - văn hóa cách mạng Bưng Lạc Địa, Xã Tân Xuân, Vĩnh Long",
+      "dist_to_ward_km": 3.07,
+      "match_score": 1.0
+    },
+    "cang-ca-binh-thang": {
+      "lat": 10.20057,
+      "lng": 106.708126,
+      "source": "nominatim",
+      "osm_type": "leisure:marina",
+      "display_name": "Cảng Cá Bình Thắng, Đồng Khởi, Xã Bình Đại, Tỉnh Vĩnh Long, Việt Nam",
+      "dist_to_ward_km": 3.89,
+      "match_score": 1.0
+    },
+    "chua-ba-thien-hau-tra-vinh": {
+      "lat": 9.8132,
+      "lng": 106.1885,
+      "source": "ground_truth_verified",
+      "osm_type": "ground_truth",
+      "display_name": "Thiên Hậu Cung (Chùa Bà Thiên Hậu Trà Vinh)",
+      "dist_to_ward_km": 3.46,
+      "match_score": 1.0
+    },
+    "chua-bo-de": {
+      "lat": 10.038185,
+      "lng": 105.814803,
+      "source": "nominatim",
+      "osm_type": "man_made:tower",
+      "display_name": "Chùa Bồ Đề, Cầu Cần Thơ, Khóm Mỹ Hưng, Phường Hưng Phú, Bình Minh, Phường Cái Vồn, Tỉnh Vĩnh Long, 94200, Việt Nam",
+      "dist_to_ward_km": 3.42,
+      "match_score": 1.0
+    },
+    "chua-giac-linh": {
+      "lat": 9.8184,
+      "lng": 106.4562,
+      "source": "ground_truth_verified",
+      "osm_type": "ground_truth",
+      "display_name": "Chùa Giác Linh",
+      "dist_to_ward_km": 6.61,
+      "match_score": 1.0
+    },
+    "chua-giac-thien-vinh-long": {
+      "lat": 10.2512,
+      "lng": 105.9806,
+      "source": "ground_truth_verified",
+      "osm_type": "ground_truth",
+      "display_name": "Chùa Giác Thiên (Chùa Gò Công Vĩnh Long)",
+      "dist_to_ward_km": 3.72,
+      "match_score": 1.0
+    },
+    "chua-ong-met-bodonisaraj": {
+      "lat": 9.939261,
+      "lng": 106.341433,
+      "source": "nominatim",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Chùa Ong Mẹt ̣(Khmer), Nguyễn Trãi, Khóm 4, Trà Vinh, Phường Trà Vinh, Tỉnh Vĩnh Long, Việt Nam",
+      "dist_to_ward_km": 1.7,
+      "match_score": 1.0
+    },
+    "chua-vam-ray": {
+      "lat": 9.655547,
+      "lng": 106.274688,
+      "source": "photon",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Chùa Vàm Ray, Đường tỉnh 914C, Xã Hàm Giang, Vĩnh Long",
+      "dist_to_ward_km": 1.07,
+      "match_score": 1.0
+    },
+    "chua-vien-minh-ben-tre": {
+      "lat": 10.236766,
+      "lng": 106.377437,
+      "source": "nominatim",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Chùa Viên Minh, Nguyễn Bỉnh Khiêm, Bến Tre, Phường An Hội, Tỉnh Vĩnh Long, 07584, Việt Nam",
+      "dist_to_ward_km": 4.02,
+      "match_score": 1.0
+    },
+    "co-so-keo-dua-thanh-long-ben-tre": {
+      "lat": 10.244776,
+      "lng": 106.374979,
+      "source": "photon",
+      "osm_type": "shop:confectionery",
+      "display_name": "Kẹo Dừa Thanh Long, Trâm Bầu, Phường Phú Khương, Vĩnh Long",
+      "dist_to_ward_km": 4.03,
+      "match_score": 0.67
+    },
+    "coco-riverside-lodge": {
+      "lat": 10.039765,
+      "lng": 106.230533,
+      "source": "nominatim",
+      "osm_type": "tourism:guest_house",
+      "display_name": "Coco Riverside Lodge, Đường tỉnh 907, Xã Trung Ngãi, Tỉnh Vĩnh Long, Việt Nam",
+      "dist_to_ward_km": 3.06,
+      "match_score": 1.0
+    },
+    "con-phung-con-ong-dao-dua": {
+      "lat": 10.33363,
+      "lng": 106.357282,
+      "source": "photon",
+      "osm_type": "place:island",
+      "display_name": "Cồn Phụng, Tân Thạch, Xã Phú Túc, Vĩnh Long",
+      "dist_to_ward_km": 7.45,
+      "match_score": 1.0
+    },
+    "di-tich-duong-ho-chi-minh-tren-bien-ben-thanh-phong": {
+      "lat": 9.831704,
+      "lng": 106.656278,
+      "source": "photon",
+      "osm_type": "leisure:park",
+      "display_name": "Di tích đường Hồ Chí Minh trên biển, Biển Cồn Bửng, Thạnh Hải, Bến Tre",
+      "dist_to_ward_km": 2.76,
+      "match_score": 0.89
+    },
+    "diamond-stars-ben-tre-hotel": {
+      "lat": 10.234581,
+      "lng": 106.375508,
+      "source": "nominatim",
+      "osm_type": "tourism:hotel",
+      "display_name": "Diamond Star Hotel, 140, Hùng Vương, Bến Tre, Phường An Hội, Tỉnh Vĩnh Long, 07584, Việt Nam",
+      "dist_to_ward_km": 3.75,
+      "match_score": 0.67
+    },
+    "dinh-long-phung": {
+      "lat": 10.2782,
+      "lng": 106.477622,
+      "source": "photon",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Đình Long Phụng, Đình Thần Long Phụng, Xã Phú Thuận, Vĩnh Long",
+      "dist_to_ward_km": 0.86,
+      "match_score": 1.0
+    },
+    "dinh-tan-giai": {
+      "lat": 10.24994,
+      "lng": 105.96626,
+      "source": "nominatim",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Đình Tân Giai, Đường Ngô Quyền, Phường Long Châu, Vĩnh Long, Tỉnh Vĩnh Long, 85067, Việt Nam",
+      "dist_to_ward_km": 3.08,
+      "match_score": 1.0
+    },
+    "dinh-tan-hoa": {
+      "lat": 10.269272,
+      "lng": 105.907719,
+      "source": "nominatim",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Đình Tân Hoa, Quốc lộ 80, Khóm Tân Phú, Phường Tân Ngãi, Vĩnh Long, Tỉnh Vĩnh Long, Việt Nam",
+      "dist_to_ward_km": 6.03,
+      "match_score": 1.0
+    },
+    "khu-du-lich-lang-be": {
+      "lat": 10.327613,
+      "lng": 106.351257,
+      "source": "photon",
+      "osm_type": "amenity:restaurant",
+      "display_name": "Khu du lịch sinh thái Làng Bè, Ấp Mỹ An, Bến Tre, Xã Phú Túc, Bến Tre",
+      "dist_to_ward_km": 6.71,
+      "match_score": 1.0
+    },
+    "khu-du-lich-vinh-sang": {
+      "lat": 10.270408,
+      "lng": 105.953657,
+      "source": "nominatim",
+      "osm_type": "tourism:attraction",
+      "display_name": "Khu Du Lịch Vinh Sang, Đường Phạm Hùng, Phường Long Châu, Vĩnh Long, Tỉnh Vĩnh Long, 85067, Việt Nam",
+      "dist_to_ward_km": 4.96,
+      "match_score": 1.0
+    },
+    "lang-ong-nam-hai-con-bung": {
+      "lat": 9.83363,
+      "lng": 106.654776,
+      "source": "nominatim",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Lăng Ông Nam Hải, Biển Cồn Bửng, Xã Thạnh Hải, Tỉnh Vĩnh Long, Việt Nam",
+      "dist_to_ward_km": 2.51,
+      "match_score": 1.0
+    },
+    "lo-gach-mang-thit": {
+      "lat": 10.226954,
+      "lng": 106.068506,
+      "source": "nominatim",
+      "osm_type": "landuse:industrial",
+      "display_name": "Lò gạch Mang Thít, Xã Nhơn Phú, Tỉnh Vĩnh Long, Việt Nam",
+      "dist_to_ward_km": 0.48,
+      "match_score": 1.0
+    },
+    "nam-thanh-homestay": {
+      "lat": 10.264897,
+      "lng": 105.966622,
+      "source": "nominatim",
+      "osm_type": "tourism:hostel",
+      "display_name": "Nam Thanh Homestay, Đường huyện 28, Ấp Bình Lương, Xã An Bình, Tỉnh Vĩnh Long, 85067, Việt Nam",
+      "dist_to_ward_km": 3.84,
+      "match_score": 1.0
+    },
+    "nha-co-cai-cuong": {
+      "lat": 10.280653,
+      "lng": 106.010341,
+      "source": "nominatim",
+      "osm_type": "tourism:attraction",
+      "display_name": "Nhà cổ Cai Cường, Đường huyện 21, Ấp Hòa Ninh, Xã An Bình, Tỉnh Vĩnh Long, 85108, Việt Nam",
+      "dist_to_ward_km": 1.38,
+      "match_score": 1.0
+    },
+    "nha-tho-cai-mon": {
+      "lat": 10.208899,
+      "lng": 106.218552,
+      "source": "photon",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Nhà thờ Cái Mơn, Quốc lộ 57, Vĩnh Thành, Xã Vĩnh Thành, Vĩnh Long",
+      "dist_to_ward_km": 5.45,
+      "match_score": 1.0
+    },
+    "nha-tho-chanh-toa-vinh-long": {
+      "lat": 10.253019,
+      "lng": 105.963951,
+      "source": "nominatim",
+      "osm_type": "amenity:place_of_worship",
+      "display_name": "Nhà thờ Chánh toà Giáo phận Vĩnh Long, Đường Lê Thị Hồng Gấm, Phường Long Châu, Vĩnh Long, Tỉnh Vĩnh Long, 85067, Việt Nam",
+      "dist_to_ward_km": 4.55,
+      "match_score": 1.0
+    },
+    "nha-tho-mac-bac-tieu-can": {
+      "lat": 9.773447,
+      "lng": 106.132111,
+      "source": "photon",
+      "osm_type": "landuse:cemetery",
+      "display_name": "Đất thánh nhà thờ Mặc Bắc, Trần Hưng Đạo, Cầu Quan, Xã Tân Hòa, Tỉnh Trà Vinh",
+      "dist_to_ward_km": 1.32,
+      "match_score": 0.6
+    },
+    "rooster-mekong-resort": {
+      "lat": 10.2285,
+      "lng": 106.1742,
+      "source": "ground_truth_verified",
+      "osm_type": "ground_truth",
+      "display_name": "Rooster Mekong Resort",
+      "dist_to_ward_km": 1.96,
+      "match_score": 1.0
+    },
+    "tuong-dai-chien-thang-mau-than-vinh-long": {
+      "lat": 10.234003,
+      "lng": 105.964475,
+      "source": "nominatim",
+      "osm_type": "historic:monument",
+      "display_name": "Tượng đài Chiến thắng Mậu Thân, Đường Phó Cơ Điều, Phường Phước Hậu, Tỉnh Vĩnh Long, 85108, Việt Nam",
+      "dist_to_ward_km": 1.3,
+      "match_score": 1.0
+    },
+    "van-thanh-mieu": {
+      "lat": 10.242892,
+      "lng": 105.98461,
+      "source": "nominatim",
+      "osm_type": "tourism:attraction",
+      "display_name": "Văn Thánh Miếu Vĩnh Long, Đường Trần Phú, Phường Phước Hậu, Tỉnh Vĩnh Long, 85108, Việt Nam",
+      "dist_to_ward_km": 3.25,
+      "match_score": 1.0
+    }
+  }
+}

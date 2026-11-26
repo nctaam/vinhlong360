@@ -367,7 +367,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Muối biển Ba Tri — làng nghề truyền thống Bảo Thạnh hơn 140 năm — gần 800 ha ruộng muối, vị mặn dịu không chát, OCOP 3 sao.
 
 #### [Rooster Mekong Resort](https://vinhlong360.vn/dia-diem/rooster-mekong-resort)
-- **Mã ID**: `rooster-mekong-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.1574, 106.3893]
+- **Mã ID**: `rooster-mekong-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2285, 106.1742]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Khu nghỉ dưỡng sinh thái miệt vườn rộng hơn 2 ha tại ấp An Hòa, Xã Chợ Lách — sở hữu bungalow ven sông, hồ bơi ngoài trời và tour trải nghiệm làng hoa Cái Mơn.
 
@@ -1112,7 +1112,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Cúng Trăng rằm tháng 10 — lễ hội Khmer lớn nhất Trà Vinh, di sản văn hóa phi vật thể quốc gia — đua ghe ngo trên Ao Bà Om với 50-60 tay chèo mỗi thuyền.
 
 #### [Cồn Phụng (Cồn Ông Đạo Dừa)](https://vinhlong360.vn/dia-diem/con-phung-con-ong-dao-dua)
-- **Mã ID**: `con-phung-con-ong-dao-dua` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.2947, 106.3019]
+- **Mã ID**: `con-phung-con-ong-dao-dua` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.3336, 106.3573]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Cồn nhỏ giữa sông Tiền tại Châu Thành, Bến Tre — nơi kỹ sư Nguyễn Thành Nam (1910) sáng lập Đạo Dừa năm 1963. Nay là khu du lịch sinh thái miệt vườn.
 
@@ -1217,7 +1217,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Ở thủ phủ dừa sáp Cầu Kè, bảo tàng dừa sáp Trà Vinh là bảo tàng đầu tiên của Việt Nam dành riêng cho một loại trái cây.
 
 #### [Bưng Lạc Địa](https://vinhlong360.vn/dia-diem/bung-lac-dia)
-- **Mã ID**: `bung-lac-dia` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [9.8317, 106.6563]
+- **Mã ID**: `bung-lac-dia` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0807, 106.6065]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Căn cứ cách mạng 153 ha tại ấp Phú Khương, xã Phú Lễ, Ba Tri — vùng đất trũng hiểm trở làm căn cứ địa từ khi có Đảng ở Ba Tri (1930).
 
@@ -1227,7 +1227,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Mắm bò hóc hòa nước dừa tươi, lọc qua rây rồi đổ vào nồi nước lèo — cách nấu riêng của người Khmer Trà Vinh cho tô bún vị ngọt đậm mà không tanh, ăn kèm cá lóc xé, huyết heo, thịt heo quay và rau ghém.
 
 #### [Thiên Hậu Cung (Chùa Bà Thiên Hậu Trà Vinh)](https://vinhlong360.vn/dia-diem/chua-ba-thien-hau-tra-vinh)
-- **Mã ID**: `chua-ba-thien-hau-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tieu-can | **Tọa độ**: [9.8403, 106.1729]
+- **Mã ID**: `chua-ba-thien-hau-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tieu-can | **Tọa độ**: [9.8132, 106.1885]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Di tích kiến trúc nghệ thuật cấp tỉnh (2020) khởi dựng năm 1897 tại Phường Tiểu Cần — nổi bật với mái ngói âm dương gắn gốm lưỡng long tranh châu và chạm khắc gỗ tinh xảo.
 
@@ -1297,7 +1297,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Đêm 17 tháng Giêng 1960, quân dân xã Định Thủy nổ phát súng mở màn phong trào Đồng Khởi khắp miền Nam — Nguyễn Thị Định trực tiếp chỉ huy từ căn cứ ba xã Định Thủy, Phước Hiệp, Bình Khánh ở huyện Mỏ Cày (trước 7-2025).
 
 #### [Lò gạch Mang Thít](https://vinhlong360.vn/dia-diem/lo-gach-mang-thit)
-- **Mã ID**: `lo-gach-mang-thit` | **Phân loại**: `attraction` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.1830, 106.0963]
+- **Mã ID**: `lo-gach-mang-thit` | **Phân loại**: `attraction` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2270, 106.0685]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Đầu thế kỷ hai mươi, người Khmer truyền nghề nung gạch cho người Kinh và Hoa dọc sông Cổ Chiên — đến thời hoàng kim giữa thế kỷ, hơn hai nghìn miệng lò đỏ lửa suốt đêm ngày, biến Mang Thít thành thủ phủ gạch ngói lớn nhất Đồng bằng sông Cửu Long.
 
@@ -1402,7 +1402,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Lan Vương mang đến trải nghiệm Vĩnh Long đích thực: ngồi xuồng ba lá len lỏi qua rừng dừa nước rì rào, tay tát từng gàu nước bắt cá tươi giãy đành đạch, rồi nướng cá ngay tại chỗ thưởng thức cùng nước dừa mát lạnh.
 
 #### [Khu du lịch Làng Bè](https://vinhlong360.vn/dia-diem/khu-du-lich-lang-be)
-- **Mã ID**: `khu-du-lich-lang-be` | **Phân loại**: `attraction` | **Địa bàn**: xa-giao-long | **Tọa độ**: [10.2361, 106.3764]
+- **Mã ID**: `khu-du-lich-lang-be` | **Phân loại**: `attraction` | **Địa bàn**: xa-giao-long | **Tọa độ**: [10.3276, 106.3513]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Bè nổi giữa rừng dừa nước ở An Khánh, Châu Thành — du khách chèo kayak len lỏi kênh rạch rồi lên bè ăn cá tai tượng chiên xù, gỏi bần chua thanh và canh chua lá me đồng.
 
@@ -1542,7 +1542,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Nhà hàng tại số 2 Phan Bội Châu, phường Long Châu, tỉnh Vĩnh Long, phục vụ ẩm thực truyền thống Nam Bộ và tiếp đón khách đoàn, tiệc gia đình ngay trung tâm đô thị ven sông.
 
 #### [Chùa Giác Thiên (Chùa Gò Công Vĩnh Long)](https://vinhlong360.vn/dia-diem/chua-giac-thien-vinh-long)
-- **Mã ID**: `chua-giac-thien-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `chua-giac-thien-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2512, 105.9806]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Ngôi cổ tự Bắc tông khởi dựng năm 1906 tại số 70 Trần Phú, Phường Phước Hậu — hiện là Văn phòng Ban Trị sự Giáo hội Phật giáo Việt Nam tỉnh Vĩnh Long.
 
@@ -1552,7 +1552,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Địa chỉ bún nước lèo Khmer lâu năm tại số 676 Võ Nguyên Giáp, Phường 8, TP. Trà Vinh (trước 7-2025), gìn giữ công thức nấu nồi đất trên bếp củi từ năm 1995.
 
 #### [Bún Suông Dư Vân](https://vinhlong360.vn/dia-diem/bun-suong-du-van-tra-vinh)
-- **Mã ID**: `bun-suong-du-van-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [10.0260, 106.2930]
+- **Mã ID**: `bun-suong-du-van-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9189, 106.3374]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Quán bún suông gia truyền từ năm 1986 tại số 644 Võ Nguyên Giáp, Phường Nguyệt Hóa — nổi tiếng với chả tôm quết tay dai ngọt và nước lèo me tương hột đậm đà.
 
@@ -2012,7 +2012,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Tòa thánh Cao Đài Ban Chỉnh Đạo ở Bến Tre là trung tâm tín ngưỡng của hệ phái Cao Đài Ban Chỉnh Đạo — một công trình kiến trúc tôn giáo với cổng tam quan nhiều màu và họa tiết thủ công trên từng cột trụ.
 
 #### [Chùa Ông Mẹt (Bodhisálaràja)](https://vinhlong360.vn/dia-diem/chua-ong-met-bodonisaraj)
-- **Mã ID**: `chua-ong-met-bodonisaraj` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
+- **Mã ID**: `chua-ong-met-bodonisaraj` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9393, 106.3414]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Tương truyền có từ năm 642, chùa Ông Mẹt — Bodhisálaràja — là cổ tự lâu đời nhất Trà Vinh, nằm trên đường Lê Lợi giữa lòng thành phố.
 
@@ -2177,7 +2177,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Khu lưu niệm Petrus Trương Vĩnh Ký tại xã Vĩnh Thành, Chợ Lách — quê hương của nhà bác học thông thạo 26 ngôn ngữ. Thuộc Làng Văn hóa du lịch Chợ Lách.
 
 #### [Tượng đài Chiến thắng Mậu Thân (Công viên Mậu Thân)](https://vinhlong360.vn/dia-diem/tuong-dai-chien-thang-mau-than-vinh-long)
-- **Mã ID**: `tuong-dai-chien-thang-mau-than-vinh-long` | **Phân loại**: `history` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2408, 105.9606]
+- **Mã ID**: `tuong-dai-chien-thang-mau-than-vinh-long` | **Phân loại**: `history` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2340, 105.9645]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Tượng đài khánh thành năm 1982 tại ngã ba Chiều Tím, TP Vĩnh Long (trước 7-2025) — tưởng niệm 43 chiến sĩ đặc công tỉnh và Đại đội 203 hy sinh trong Tổng tiến công Mậu Thân 1968.
 
@@ -2322,7 +2322,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Rằm tháng 10 âm lịch, tiếng chày giã nếp rộn ràng khắp ấp Ba So, xã Nhị Trường, Cầu Ngang — hơn 50 hộ Khmer rang nếp non trong nồi đất rồi giã nhanh trong hai phút cho hạt dẹp mỏng, thoảng mùi khói và hương lúa mới. Cốm dẹp là lễ vật cúng thần Mặt Trăng trong lễ Ok Om Bok, nghề truyền hơn trăm năm từ cha sang con.
 
 #### [Chùa Giác Linh](https://vinhlong360.vn/dia-diem/chua-giac-linh)
-- **Mã ID**: `chua-giac-linh` | **Phân loại**: `history` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.7976, 106.4548]
+- **Mã ID**: `chua-giac-linh` | **Phân loại**: `history` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.8184, 106.4562]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Ngôi cổ tự khởi dựng năm 1871 trên giồng cát Xã Mỹ Long — nơi thành lập Chi bộ Đảng Mỹ Long đầu tiên năm 1930 và là nơi trú ngụ của hàng ngàn cá thể dơi quạ.
 
@@ -2387,7 +2387,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Sáu sắc phong, mười hoành phi, bốn cuốn thư chạm lộng tinh xảo — đình Long Thạnh rộng 2.580 m² ở xã Long Định, huyện Bình Đại (trước 7-2025) là một trong hai ngôi đình được công nhận di tích kiến trúc nghệ thuật cấp quốc gia cùng xã.
 
 #### [Đình Long Phụng](https://vinhlong360.vn/dia-diem/dinh-long-phung)
-- **Mã ID**: `dinh-long-phung` | **Phân loại**: `history` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.1424, 106.3425]
+- **Mã ID**: `dinh-long-phung` | **Phân loại**: `history` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.2782, 106.4776]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Dựng từ năm 1833 bằng cây lá, Đình Long Phụng ở ấp Long Hòa 2 (xã Long Định, Bình Đại) vẫn giữ hai sắc phong vua Tự Đức ban năm 1852 — ngôi đình thứ năm của Bến Tre nhận danh hiệu Di tích Kiến trúc Nghệ thuật cấp quốc gia (6/2018).
 
@@ -2412,7 +2412,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Homestay nông gia bình dị tại ấp Lê Văn Quới, xã Tập Ngãi, mang đến trải nghiệm đời sống thôn dã thuần hậu và những bữa cơm quê thơm nồng tình nghĩa.
 
 #### [Cơ sở Kẹo Dừa Thanh Long](https://vinhlong360.vn/dia-diem/co-so-keo-dua-thanh-long-ben-tre)
-- **Mã ID**: `co-so-keo-dua-thanh-long-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
+- **Mã ID**: `co-so-keo-dua-thanh-long-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2448, 106.3750]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Cơ sở kẹo dừa đầu tiên tại Bến Tre — do bà Nguyễn Thị Vinh sáng lập năm 1970, tham quan xưởng sản xuất và mua kẹo dừa truyền thống các vị.
 
@@ -2596,7 +2596,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Tên Khmer Phnô Đôn — "giồng dừa" — ghi lại gốc rễ ngôi chùa Trà Vinh được dựng năm 1677 trên giồng cát phủ dừa ở xã Đại An, huyện Trà Cú (trước 7-2025).
 
-#### [Thiên Hậu Cung](https://vinhlong360.vn/dia-diem/thien-hau-cung)
+#### [Thiên Hậu Cung Vĩnh Long](https://vinhlong360.vn/dia-diem/thien-hau-cung)
 - **Mã ID**: `thien-hau-cung` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2531, 105.9764]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Tháng 5 năm Nhâm Ngọ 1882, dịch bệnh lớn hoành hành Vĩnh Long — cộng đồng người Hoa bang Quảng-Triệu lên Chợ Lớn thỉnh tượng Thiên Hậu Thánh Mẫu về trấn yểm, dịch dứt. Ngôi miếu dựng năm 1897 tại đường 30 tháng 4, bia đá Mậu Tuất (1898) còn lưu, kiến trúc hiện tại hoàn thiện năm Canh Tý 1900 — mái ngói âm dương tráng men xanh ngọc, phù điêu đắp nổi Bát tiên quá hải, Lưỡng long tranh châu.
