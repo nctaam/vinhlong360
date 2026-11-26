@@ -1723,8 +1723,6 @@ _VINH_LONG_HERITAGE_ICONS = {
     "lang-gach-gom-mang-thit",
     "lang-nghe-gom-do-mang-thit",
     "cu-lao-an-binh",
-    "dap-xe-miet-vuon",
-    "cheo-xuong-rach-an-binh",
     "cho-noi-tra-on",
     "chua-tien-chau-tien-chau-tu",
     "nha-gom-do-tu-buoi",

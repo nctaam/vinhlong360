@@ -570,12 +570,6 @@
       "basis": "Xã Lục Sĩ Thành hợp nhất từ xã Phú Thành và xã Lục Sĩ Thành (Cù lao Mây, Trà Ôn)"
     },
     {
-      "entityId": "banh-xeo-hen-cu-lao-dai",
-      "currentPlaceId": "p-phuoc-hau",
-      "verifiedPlaceId": "xa-quoi-thien",
-      "basis": "Cù lao Dài (xã Quới Thiện & Thanh Bình cũ, Vũng Liêm)"
-    },
-    {
       "entityId": "xoai-cat-num-vung-liem",
       "currentPlaceId": "p-phuoc-hau",
       "verifiedPlaceId": "xa-quoi-thien",
@@ -594,22 +588,10 @@
       "basis": "Xã An Thạnh nhập vào phường Mỏ Cày (và xã Khánh Thạnh Tân nhập vào xã Nhuận Phú Tân)"
     },
     {
-      "entityId": "gom-do-mang-thit",
-      "currentPlaceId": "p-phuoc-hau",
-      "verifiedPlaceId": "xa-nhon-phu",
-      "basis": "Trục di sản gốm đỏ xã Mỹ An – Nhơn Phú (nay là xã Nhơn Phú, Mang Thít)"
-    },
-    {
       "entityId": "khu-luu-niem-tran-dai-nghia",
       "currentPlaceId": "p-long-chau",
       "verifiedPlaceId": "p-tam-binh",
       "basis": "Ấp Phú Thịnh, xã Tường Lộc, huyện Tam Bình"
-    },
-    {
-      "entityId": "mekong-homestay-viet-nam",
-      "currentPlaceId": "p-phuoc-hau",
-      "verifiedPlaceId": "xa-hoa-hiep",
-      "basis": "Xã Hòa Thạnh nhập vào xã Hòa Hiệp (Tam Bình)"
     },
     {
       "entityId": "khu-du-lich-dai-loc",
@@ -632,12 +614,6 @@
     {
       "entityId": "tom-su-nuong-than-binh-dai",
       "currentPlaceId": "p-ben-tre",
-      "verifiedPlaceId": "p-binh-dai",
-      "basis": "Huyện Bình Đại (nay là phường Bình Đại)"
-    },
-    {
-      "entityId": "hai-san-ngoc-hiep-binh-dai-ben-tre",
-      "currentPlaceId": "p-phu-khuong",
       "verifiedPlaceId": "p-binh-dai",
       "basis": "Huyện Bình Đại (nay là phường Bình Đại)"
     },
@@ -666,40 +642,10 @@
       "basis": "Cơ sở Thuận Duyên tại ấp Phú Ninh, xã Song Phú, huyện Tam Bình -> Xã Song Phú"
     },
     {
-      "entityId": "am-thuc-san-vuon-1985-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-long-chau",
-      "basis": "Ẩm Thực Sân Vườn 1985 tại TP. Vĩnh Long -> Phường Long Châu"
-    },
-    {
       "entityId": "mieu-ba-chua-xu-vinh-long-vinh-long",
       "currentPlaceId": "xa-nhon-phu",
       "verifiedPlaceId": "p-long-chau",
       "basis": "Miếu Bà Chúa Xứ Vĩnh Long tại trung tâm TP. Vĩnh Long -> Phường Long Châu"
-    },
-    {
-      "entityId": "kem-dat-vinh-long-khu-cau-lau-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-long-chau",
-      "basis": "Kem Đất khu Cầu Lầu, đường Nguyễn Huệ, Phường 2, TP. Vĩnh Long -> Phường Long Châu"
-    },
-    {
-      "entityId": "com-chay-thanh-dam-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-long-chau",
-      "basis": "101 đường 2/9, Phường 1, TP. Vĩnh Long -> Phường Long Châu"
-    },
-    {
-      "entityId": "ben-pha-tran-phu-can-tho-vinh-long-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-cai-von",
-      "basis": "Bến phà vượt sông Hậu kết nối khu vực Bình Minh -> Phường Cái Vồn"
-    },
-    {
-      "entityId": "ben-pha-dinh-khao-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-thanh-duc",
-      "basis": "Bến phà Đình Khao trên Quốc lộ 57 (Phường 5 / Thanh Đức) -> Phường Thanh Đức"
     },
     {
       "entityId": "song-hau-doan-cua-dinh-an-tra-vinh",
@@ -730,18 +676,6 @@
       "currentPlaceId": "xa-nhi-long",
       "verifiedPlaceId": "p-tra-vinh",
       "basis": "Chợ trung tâm TP. Trà Vinh trên đường Điện Biên Phủ / Nguyễn Thị Minh Khai -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "ca-phe-ho-sen-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Đường Lý Thường Kiệt, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "hoi-thi-ghe-ngo-mo-rong-tinh-tra-vinh-dua-ghe-ngo-truyen-thong-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Sông Long Bình, TP. Trà Vinh -> Phường Trà Vinh"
     },
     {
       "entityId": "nuoc-mam-ruoi-long-vinh",
@@ -841,20 +775,6 @@
       "currentType": "dish",
       "verifiedType": "restaurant",
       "reason": ""
-    },
-    {
-      "entityId": "quan-lau-ga-noi-nha-san",
-      "name": "Quán Lẩu Gà Nòi Nhà Sàn",
-      "currentType": "experience",
-      "verifiedType": "restaurant",
-      "reason": ""
-    },
-    {
-      "entityId": "hu-tieu-ba-phu",
-      "name": "Hủ Tiếu Ba Phú",
-      "currentType": "dish",
-      "verifiedType": "restaurant",
-      "reason": "Quán hủ tiếu Ba Phú trên Quốc lộ 57, Xã Phú Phụng"
     },
     {
       "entityId": "bo-to-ba-tri---cac-mon-bo",
