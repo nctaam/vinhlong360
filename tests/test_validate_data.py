@@ -4,6 +4,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2286,4 +2287,52 @@ def test_tracked_data_place_ids_resolve_or_are_declared_external_gateway() -> No
     gateway_entity = next(e for e in entities if e["id"] == "ben-xe-mien-tay-hcm")
     assert validate_data.is_external_gateway(gateway_entity) is True
     assert validate_data.is_external_gateway_place_id(gateway_entity["placeId"]) is True
+
+
+def test_validate_exempts_declared_external_gateway_from_bbox(tmp_path: Path) -> None:
+    hcm_coords = [10.7407, 106.6186]
+    data = {
+        "entities": [
+            {
+                "id": "p-long-chau",
+                "type": "place",
+                "name": "Phường Long Châu",
+                "level": "phuong",
+                "parentId": "vinh-long",
+                "area": "vinh-long",
+                "summary": "Trung tâm hành chính tỉnh Vĩnh Long.",
+                "source": [{"url": "https://vinhlong360.vn", "title": "Ban biên tập"}],
+                "coordinates": [10.254, 105.972],
+            },
+            {
+                "id": "ben-xe-mien-tay-hcm",
+                "type": "facility",
+                "name": "Bến xe Miền Tây",
+                "placeId": "gateway-hcm",
+                "summary": "Đầu mối xe khách kết nối TP.HCM – Vĩnh Long.",
+                "source": [{"url": "https://vinhlong360.vn", "title": "Ban biên tập"}],
+                "coordinates": hcm_coords,
+                "attributes": {"external_gateway": True, "address": "395 Kinh Dương Vương, TP.HCM"},
+            },
+            {
+                "id": "non-gateway-outside",
+                "type": "attraction",
+                "name": "Điểm lệch tọa độ",
+                "placeId": "p-long-chau",
+                "area": "vinh-long",
+                "summary": "Thực thể kiểm thử tọa độ ngoài vùng.",
+                "source": [{"url": "https://vinhlong360.vn", "title": "Ban biên tập"}],
+                "coordinates": hcm_coords,
+                "attributes": {"address": "TP.HCM"},
+            },
+        ],
+        "relationships": [
+            {"from": "ben-xe-mien-tay-hcm", "to": "p-long-chau", "type": "related_to"},
+            {"from": "non-gateway-outside", "to": "p-long-chau", "type": "located_in"},
+        ],
+        "itineraries": [],
+    }
+    issues, stats = validate_data.validate(data, tmp_path / "data.json")
+    assert stats["out_of_bounds_coordinates"] == 1
+    assert "out_of_bounds_coordinates" in {issue.code for issue in issues}
 

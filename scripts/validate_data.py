@@ -736,7 +736,13 @@ def _check_coord_bounds(coords: Any, acc: _EntityStats) -> None:
         acc.out_of_bounds_coordinates += 1
 
 
-def _check_entity_coordinates(entity: dict[str, Any], is_place: bool, is_itinerary: bool, acc: _EntityStats) -> None:
+def _check_entity_coordinates(
+    entity: dict[str, Any],
+    is_place: bool,
+    is_itinerary: bool,
+    acc: _EntityStats,
+    external_gateway: bool = False,
+) -> None:
     coords = entity.get("coordinates")
     legacy = entity.get("coords")
     if coords is None and legacy is not None:
@@ -748,7 +754,7 @@ def _check_entity_coordinates(entity: dict[str, Any], is_place: bool, is_itinera
         acc.invalid_coordinates += 1
     elif coords is None and legacy is None and not is_itinerary:
         _count_missing_location(is_place, acc)
-    else:
+    elif not external_gateway:
         _check_coord_bounds(coords, acc)
 
     attrs = entity.get("attributes")
@@ -781,7 +787,7 @@ def _scan_entities(entities: list[Any], issues: list[Issue], ids: list[str]) -> 
         _check_entity_contact(entity, is_place, acc)
         if is_place:
             _check_place_level(entity, entity_id, issues)
-        _check_entity_coordinates(entity, is_place, is_itinerary, acc)
+        _check_entity_coordinates(entity, is_place, is_itinerary, acc, external_gateway)
     return acc
 
 
