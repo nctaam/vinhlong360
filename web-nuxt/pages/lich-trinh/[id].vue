@@ -65,7 +65,7 @@
             <span class="pocket-pass-offline-tag"><IconLine name="wifi" aria-hidden="true" /> Hoạt động ngoại tuyến</span>
           </div>
           <h3 class="pocket-pass-title">{{ itineraryTitle }}</h3>
-          <p class="pocket-pass-subtitle">{{ itinerary.stops?.length || 0 }} chặng dừng chân · Tỉnh Vĩnh Long</p>
+          <p class="pocket-pass-subtitle">{{ itinerary.stops?.length || 0 }} chặng dừng chân · {{ PROVINCE_CONFIG.identity.provinceFullName }}</p>
         </div>
         <div class="pocket-pass-qr-wrap">
           <div class="pocket-pass-qr" role="img" aria-label="Mã QR tra cứu hành trình ngoại tuyến">
@@ -235,6 +235,7 @@
 import type { Itinerary } from '~/types'
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { fetchRoute, formatDistance, formatDuration, type TransportMode, type RouteResult, type RouteLeg } from '~/composables/useRouting'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 import MekongWaterBadge from '~/components/MekongWaterBadge.vue'
 import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransitWarning.vue'
 import PocketPassModal from '~/components/PocketPassModal.vue'
