@@ -23,7 +23,7 @@ def test_phase_b_ground_truth_in_memory_readiness_and_hash_preservation():
     assert report["appliedTruncatedSummaries"] == 15
     assert report["appliedPlaceSelfFixes"] == 37
     assert report["duplicateClustersCatalogued"] == 16
-    assert report["totalEntitiesValidated"] == 935
+    assert report["totalEntitiesValidated"] == 901
     assert report["dataJsonSha256Preserved"] is True
     assert before_hash == after_hash
 

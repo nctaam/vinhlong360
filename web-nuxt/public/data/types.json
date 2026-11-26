@@ -3,37 +3,31 @@
     "type": "history",
     "label": "Di tích",
     "emoji": "🏛️",
-    "count": 130
+    "count": 128
   },
   {
     "type": "product",
     "label": "Đặc sản",
     "emoji": "🎁",
-    "count": 113
+    "count": 106
   },
   {
     "type": "attraction",
     "label": "Tham quan",
     "emoji": "📸",
-    "count": 101
+    "count": 100
   },
   {
     "type": "restaurant",
     "label": "Nhà hàng",
     "emoji": "🍽️",
-    "count": 98
-  },
-  {
-    "type": "accommodation",
-    "label": "Lưu trú",
-    "emoji": "🏨",
-    "count": 66
+    "count": 91
   },
   {
     "type": "nature",
     "label": "Thiên nhiên",
     "emoji": "🌿",
-    "count": 66
+    "count": 64
   },
   {
     "type": "dish",
@@ -42,10 +36,16 @@
     "count": 64
   },
   {
+    "type": "accommodation",
+    "label": "Lưu trú",
+    "emoji": "🏨",
+    "count": 61
+  },
+  {
     "type": "craft_village",
     "label": "Làng nghề",
     "emoji": "🏺",
-    "count": 60
+    "count": 58
   },
   {
     "type": "person",
@@ -54,22 +54,22 @@
     "count": 32
   },
   {
-    "type": "experience",
-    "label": "Trải nghiệm",
-    "emoji": "🎯",
-    "count": 29
-  },
-  {
     "type": "event",
     "label": "Sự kiện",
     "emoji": "🎉",
-    "count": 29
+    "count": 28
+  },
+  {
+    "type": "experience",
+    "label": "Trải nghiệm",
+    "emoji": "🎯",
+    "count": 25
   },
   {
     "type": "cafe",
     "label": "Cà phê",
     "emoji": "☕",
-    "count": 15
+    "count": 12
   },
   {
     "type": "facility",
