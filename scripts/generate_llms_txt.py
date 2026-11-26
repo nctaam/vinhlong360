@@ -125,10 +125,9 @@ def build_llms_txt(entities, itineraries, verified_entities, wards, cfg=None):
     count_placeholder = sum((e.get("attributes") or {}).get("image_type") == "generated-placeholder" for e in entities)
     merged_names = _format_merged_names(cfg)
     legacy_names = ", ".join(f'"{n}"' for n in cfg.legacy_province_names) or f'"{cfg.province_name}"'
-    legacy_banned = " hay ".join(f'"tỉnh {n}"' for n in cfg.legacy_province_names)
     legacy_rule_line = (
-        f'- Mọi tên gọi {legacy_names} trong toàn bộ tài liệu chỉ dùng để chỉ **vùng đất/vùng văn hóa** theo địa giới cũ trước tháng {cfg.merged_date}.'
-        + (f" Tuyệt đối không dùng {legacy_banned} ngoài văn cảnh lịch sử." if legacy_banned else "")
+        f"- Mọi tên gọi {legacy_names} trong toàn bộ tài liệu chỉ dùng để chỉ **vùng đất/vùng văn hóa** "
+        f"theo địa giới cũ trước tháng {cfg.merged_date}; KHÔNG còn là đơn vị cấp tỉnh."
     )
     area_lines = "\n".join(
         f"{idx}. **{area.name} ({area.hub})**: {area.blurb}"

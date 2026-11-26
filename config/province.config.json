@@ -32,12 +32,21 @@
     "chatPlaceholder": "Hỏi gì đó về Vĩnh Long…",
     "wardCount": 124,
     "mergedDate": "7-2025",
-    "mergedFrom": ["Vĩnh Long", "Bến Tre", "Trà Vinh"],
-    "legacyProvinceNames": ["Bến Tre", "Trà Vinh"],
+    "mergedFrom": [
+      "Vĩnh Long",
+      "Bến Tre",
+      "Trà Vinh"
+    ],
+    "legacyProvinceNames": [
+      "Bến Tre",
+      "Trà Vinh"
+    ],
     "terroirBasin": "Lưu vực Thủy thổ Sông Tiền & Cổ Chiên (Vĩnh Long)",
     "isoCode": "VN-49",
     "contactPhone": "+84-270-3822182",
-    "legacyDomains": ["vinhlong360.com"],
+    "legacyDomains": [
+      "vinhlong360.com"
+    ],
     "knowsAbout": [
       "Du lịch Vĩnh Long",
       "Văn hóa Khmer",
@@ -49,20 +58,38 @@
   },
   "bounds": {
     "schemaBbox": {
-      "lat": [9.0, 10.6],
-      "lng": [105.6, 107.1]
+      "lat": [
+        9.0,
+        10.6
+      ],
+      "lng": [
+        105.6,
+        107.1
+      ]
     },
     "ingestBbox": {
-      "lat": [9.2, 10.65],
-      "lng": [105.6, 106.95]
+      "lat": [
+        9.2,
+        10.65
+      ],
+      "lng": [
+        105.6,
+        106.95
+      ]
     },
     "spatialBox": "9.8 105.8 10.4 106.7"
   },
   "areas": {
     "canonicalAreaSlug": "vinh-long",
     "canonicalRegionId": "province-vl",
-    "legacyRegionIds": ["province-bt", "province-tv"],
-    "legacyRegionLabels": ["Bến Tre", "Trà Vinh"],
+    "legacyRegionIds": [
+      "province-bt",
+      "province-tv"
+    ],
+    "legacyRegionLabels": [
+      "Bến Tre",
+      "Trà Vinh"
+    ],
     "currentProvinceAliases": [
       "vinh-long",
       "ben-tre",
@@ -125,10 +152,21 @@
     "measurePoint": {
       "area": "vinh-long",
       "label": "điểm đo trung tâm Vĩnh Long",
-      "coordinates": [10.2537, 105.9722],
+      "coordinates": [
+        10.2537,
+        105.9722
+      ],
       "asyncDataKey": "weather-vinh-long"
     },
-    "rainySeasonMonths": [5, 6, 7, 8, 9, 10, 11],
+    "rainySeasonMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "rainyClimateContext": "Tiết trời mùa mưa nhiệt đới Tây Nam (Tháng 5 - 11), độ ẩm dồi dào, buổi sáng mát mẻ trong lành, thuận lợi du lịch đường sông và trải nghiệm miệt vườn.",
     "dryClimateContext": "Tiết trời mùa nắng khô ráo (Tháng 12 - 4), gió chướng sông Tiền mát mẻ, lý tưởng cho khám phá làng nghề gốm đỏ và đạp xe cù lao."
   },
@@ -190,7 +228,11 @@
     }
   ],
   "contentGuards": {
-    "outOfProvincePatterns": ["Cái Bè", "Lai Vung", "Định Yên"],
+    "outOfProvincePatterns": [
+      "Cái Bè",
+      "Lai Vung",
+      "Định Yên"
+    ],
     "outOfProvinceMessage": "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"
   },
   "home": {
@@ -348,25 +390,61 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "f37812bf2645a9b274f536eeb3982eb39cc1ac6f42e09cb7676f1051a5d1009d",
-    "dbSha256": "2ed3aa4b042d7aaee2df15994bc94049a0d733a841056669ec355fa63068d0d4"
+    "dataJsonSha256": "2d01ba7df76163b507cacdaa3be4bf61ed92f9bf580e16df34215d5676869901",
+    "dbSha256": "3a481334b8f3990bc56e0373f86e0e6116d6f407e1c0eb94fdfae7f843582fd9"
   },
   "map": {
-    "center": [106.0, 10.25],
+    "center": [
+      106.0,
+      10.25
+    ],
     "zoom": 10,
     "presets": [
-      { "id": "vinh-long", "label": "Trung tâm Vĩnh Long", "center": [105.9722, 10.2537], "zoom": 12 },
-      { "id": "ben-tre", "label": "Cửa ngõ Bến Tre (cũ)", "center": [106.3759, 10.2415], "zoom": 11 },
-      { "id": "tra-vinh", "label": "Cụm Trà Vinh (cũ)", "center": [106.3455, 9.9347], "zoom": 11 }
+      {
+        "id": "vinh-long",
+        "label": "Trung tâm Vĩnh Long",
+        "center": [
+          105.9722,
+          10.2537
+        ],
+        "zoom": 12
+      },
+      {
+        "id": "ben-tre",
+        "label": "Cửa ngõ Bến Tre (cũ)",
+        "center": [
+          106.3759,
+          10.2415
+        ],
+        "zoom": 11
+      },
+      {
+        "id": "tra-vinh",
+        "label": "Cụm Trà Vinh (cũ)",
+        "center": [
+          106.3455,
+          9.9347
+        ],
+        "zoom": 11
+      }
     ]
   },
   "offlineFieldNotes": {
     "hubLabel": "Tâm điểm Lò gạch Mang Thít",
     "coordsText": "10.254° N, 105.972° E",
     "notes": [
-      { "title": "Phà An Bình", "detail": "Hoạt động 24/7 nối trung tâm TP Vĩnh Long với 4 xã cù lao An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú." },
-      { "title": "Phà Đình Khao", "detail": "Trục huyết mạch QL57 vượt sông Cổ Chiên sang Bến Tre." },
-      { "title": "Lưu ý luồng lạch", "detail": "Khi nước ròng sát đáy cẩn trọng bãi bùn lạn ghe xuồng; chọn đi men luồng sâu kênh Thầy Cai." }
+      {
+        "title": "Phà An Bình",
+        "detail": "Hoạt động 24/7 nối trung tâm TP Vĩnh Long với 4 xã cù lao An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú."
+      },
+      {
+        "title": "Phà Đình Khao",
+        "detail": "Trục huyết mạch QL57 vượt sông Cổ Chiên sang Bến Tre."
+      },
+      {
+        "title": "Lưu ý luồng lạch",
+        "detail": "Khi nước ròng sát đáy cẩn trọng bãi bùn lạn ghe xuồng; chọn đi men luồng sâu kênh Thầy Cai."
+      }
     ]
   },
   "seo": {
@@ -458,9 +536,18 @@
         "accent": "river",
         "icon": "compass",
         "entries": [
-          { "heading": "Cù lao An Bình & Bình Hòa Phước", "text": "Vương quốc chôm chôm, nhãn xuồng, sầu riêng và hệ sinh thái homestay miệt vườn sông Cổ Chiên trứ danh." },
-          { "heading": "Di sản Đương đại Mang Thít", "text": "Hàng ngàn lò gạch gốm đỏ rực rỡ dọc kênh Thầy Cai và sông Cổ Chiên với bề dày kỹ nghệ hơn một thế kỷ." },
-          { "heading": "Đất Danh Nhân & Làng Nghề Bền Bỉ", "text": "Cái nôi văn hóa Long Hồ Dinh với Văn Thánh Miếu 1864, làng bánh tráng Cù lao Mây và tàu hũ ky Mỹ Hòa." }
+          {
+            "heading": "Cù lao An Bình & Bình Hòa Phước",
+            "text": "Vương quốc chôm chôm, nhãn xuồng, sầu riêng và hệ sinh thái homestay miệt vườn sông Cổ Chiên trứ danh."
+          },
+          {
+            "heading": "Di sản Đương đại Mang Thít",
+            "text": "Hàng ngàn lò gạch gốm đỏ rực rỡ dọc kênh Thầy Cai và sông Cổ Chiên với bề dày kỹ nghệ hơn một thế kỷ."
+          },
+          {
+            "heading": "Đất Danh Nhân & Làng Nghề Bền Bỉ",
+            "text": "Cái nôi văn hóa Long Hồ Dinh với Văn Thánh Miếu 1864, làng bánh tráng Cù lao Mây và tàu hũ ky Mỹ Hòa."
+          }
         ],
         "ctaTo": "/kham-pha/van-hoa",
         "ctaLabel": "Khám phá văn hóa & di tích Vĩnh Long"
@@ -471,9 +558,18 @@
         "accent": "leaf",
         "icon": "leaf",
         "entries": [
-          { "heading": "Rừng dừa nước & Kênh rạch châu thổ", "text": "Hệ sinh thái xanh mát trải dài với hàng chục giống dừa bản địa, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa." },
-          { "heading": "Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn", "text": "Nơi khởi nguồn hàng triệu gốc cây giống ăn quả và hoa kiểng cung ứng cho cả nước mỗi dịp Tết đến xuân về." },
-          { "heading": "Cồn bãi ven sông Hàm Luông", "text": "Trải nghiệm du lịch sinh thái sông nước miệt vườn nguyên sơ, lưu trú homestay đậm chất hào sảng Nam Bộ." }
+          {
+            "heading": "Rừng dừa nước & Kênh rạch châu thổ",
+            "text": "Hệ sinh thái xanh mát trải dài với hàng chục giống dừa bản địa, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa."
+          },
+          {
+            "heading": "Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn",
+            "text": "Nơi khởi nguồn hàng triệu gốc cây giống ăn quả và hoa kiểng cung ứng cho cả nước mỗi dịp Tết đến xuân về."
+          },
+          {
+            "heading": "Cồn bãi ven sông Hàm Luông",
+            "text": "Trải nghiệm du lịch sinh thái sông nước miệt vườn nguyên sơ, lưu trú homestay đậm chất hào sảng Nam Bộ."
+          }
         ],
         "ctaTo": "/kham-pha/thien-nhien",
         "ctaLabel": "Khám phá sinh thái sông nước"
@@ -484,9 +580,18 @@
         "accent": "clay",
         "icon": "landmark",
         "entries": [
-          { "heading": "Quần thể 140+ Chùa Khmer Cổ kính", "text": "Kiến trúc Angkor rực rỡ, lễ hội Ok Om Bok và nghệ thuật múa Chhay-dâm lưu giữ dòng chảy tâm linh đặc sắc phương Nam." },
-          { "heading": "Ao Bà Om & Danh thắng Cây cổ thụ", "text": "Hồ nước ngọt huyền thoại được bao bọc bởi hàng cây sao, cây dầu cổ thụ rễ trồi kỳ vĩ hàng trăm năm tuổi." },
-          { "heading": "Dừa sáp Cầu Kè & Biển Ba Động", "text": "Đặc sản dừa sáp sánh đặc quý hiếm béo ngậy đặc thù cùng bờ biển phù sa lộng gió biển Đông hoang sơ." }
+          {
+            "heading": "Quần thể 140+ Chùa Khmer Cổ kính",
+            "text": "Kiến trúc Angkor rực rỡ, lễ hội Ok Om Bok và nghệ thuật múa Chhay-dâm lưu giữ dòng chảy tâm linh đặc sắc phương Nam."
+          },
+          {
+            "heading": "Ao Bà Om & Danh thắng Cây cổ thụ",
+            "text": "Hồ nước ngọt huyền thoại được bao bọc bởi hàng cây sao, cây dầu cổ thụ rễ trồi kỳ vĩ hàng trăm năm tuổi."
+          },
+          {
+            "heading": "Dừa sáp Cầu Kè & Biển Ba Động",
+            "text": "Đặc sản dừa sáp sánh đặc quý hiếm béo ngậy đặc thù cùng bờ biển phù sa lộng gió biển Đông hoang sơ."
+          }
         ],
         "ctaTo": "/kham-pha/lang-nghe",
         "ctaLabel": "Khám phá đặc sản & làng nghề"
@@ -504,68 +609,176 @@
       "Di chuyển nội tỉnh: xe ôm/grab, thuê xe máy ~150.000–200.000đ/ngày."
     ],
     "outsideKeywords": [
-      "cần thơ", "ninh kiều", "tiền giang", "cái bè", "mỹ tho",
-      "đồng tháp", "an giang", "sóc trăng", "hậu giang", "kiên giang",
-      "bạc liêu", "cà mau", "long an", "hồ chí minh", "sài gòn",
-      "hà nội", "đà nẵng", "huế", "nha trang", "đà lạt", "phú quốc",
-      "vũng tàu", "bình dương", "đồng nai", "tây ninh", "bình phước"
+      "cần thơ",
+      "ninh kiều",
+      "tiền giang",
+      "cái bè",
+      "mỹ tho",
+      "đồng tháp",
+      "an giang",
+      "sóc trăng",
+      "hậu giang",
+      "kiên giang",
+      "bạc liêu",
+      "cà mau",
+      "long an",
+      "hồ chí minh",
+      "sài gòn",
+      "hà nội",
+      "đà nẵng",
+      "huế",
+      "nha trang",
+      "đà lạt",
+      "phú quốc",
+      "vũng tàu",
+      "bình dương",
+      "đồng nai",
+      "tây ninh",
+      "bình phước"
     ],
     "tooGenericKeywords": [
-      "vĩnh long", "bến tre", "trà vinh", "long hồ",
-      "tỉnh vĩnh long", "tỉnh bến tre", "tỉnh trà vinh",
-      "huyện tam bình", "huyện mang thít", "huyện vũng liêm",
-      "sông tiền", "sông hậu", "sông cổ chiên", "sông mê kông",
-      "đồng bằng sông cửu long", "miền tây", "nam bộ",
-      "du lịch", "ẩm thực", "văn hóa", "lịch sử"
+      "vĩnh long",
+      "bến tre",
+      "trà vinh",
+      "long hồ",
+      "tỉnh vĩnh long",
+      "tỉnh bến tre",
+      "tỉnh trà vinh",
+      "huyện tam bình",
+      "huyện mang thít",
+      "huyện vũng liêm",
+      "sông tiền",
+      "sông hậu",
+      "sông cổ chiên",
+      "sông mê kông",
+      "đồng bằng sông cửu long",
+      "miền tây",
+      "nam bộ",
+      "du lịch",
+      "ẩm thực",
+      "văn hóa",
+      "lịch sử"
     ],
     "seasonalEvents": {
       "1": [
-        { "type": "festival", "text": "Tết Nguyên Đán — chợ hoa, bánh tét, đua ghe" },
-        { "type": "fruit", "text": "Mùa bưởi Năm Roi chín rộ" }
+        {
+          "type": "festival",
+          "text": "Tết Nguyên Đán — chợ hoa, bánh tét, đua ghe"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa bưởi Năm Roi chín rộ"
+        }
       ],
       "2": [
-        { "type": "festival", "text": "Lễ hội Chùa Bà (rằm tháng Giêng)" },
-        { "type": "fruit", "text": "Bắt đầu mùa xoài cát Hòa Lộc" }
+        {
+          "type": "festival",
+          "text": "Lễ hội Chùa Bà (rằm tháng Giêng)"
+        },
+        {
+          "type": "fruit",
+          "text": "Bắt đầu mùa xoài cát Hòa Lộc"
+        }
       ],
       "3": [
-        { "type": "festival", "text": "Lễ Chôl Chnăm Thmây (Tết Khmer) — chùa Trà Vinh" },
-        { "type": "fruit", "text": "Mùa cam sành Tam Bình" }
+        {
+          "type": "festival",
+          "text": "Lễ Chôl Chnăm Thmây (Tết Khmer) — chùa Trà Vinh"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa cam sành Tam Bình"
+        }
       ],
       "4": [
-        { "type": "event", "text": "Mùa đờn ca tài tử — hòa nhạc sông nước" },
-        { "type": "fruit", "text": "Mùa sầu riêng bắt đầu" }
+        {
+          "type": "event",
+          "text": "Mùa đờn ca tài tử — hòa nhạc sông nước"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa sầu riêng bắt đầu"
+        }
       ],
       "5": [
-        { "type": "nature", "text": "Mùa nước nổi bắt đầu — cảnh quan đẹp nhất" },
-        { "type": "fruit", "text": "Mùa chôm chôm An Bình rộ" }
+        {
+          "type": "nature",
+          "text": "Mùa nước nổi bắt đầu — cảnh quan đẹp nhất"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa chôm chôm An Bình rộ"
+        }
       ],
       "6": [
-        { "type": "fruit", "text": "Mùa chôm chôm & măng cụt chín rộ" },
-        { "type": "experience", "text": "Mùa mưa — chèo xuồng rạch An Bình" }
+        {
+          "type": "fruit",
+          "text": "Mùa chôm chôm & măng cụt chín rộ"
+        },
+        {
+          "type": "experience",
+          "text": "Mùa mưa — chèo xuồng rạch An Bình"
+        }
       ],
       "7": [
-        { "type": "nature", "text": "Mùa nước nổi — lũ về, cá linh nhiều" },
-        { "type": "fruit", "text": "Mùa cam sành vụ 2" }
+        {
+          "type": "nature",
+          "text": "Mùa nước nổi — lũ về, cá linh nhiều"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa cam sành vụ 2"
+        }
       ],
       "8": [
-        { "type": "festival", "text": "Lễ hội đua ghe Ngo — Trà Vinh" },
-        { "type": "nature", "text": "Mùa cá linh — đặc sản mùa nước nổi" }
+        {
+          "type": "festival",
+          "text": "Lễ hội đua ghe Ngo — Trà Vinh"
+        },
+        {
+          "type": "nature",
+          "text": "Mùa cá linh — đặc sản mùa nước nổi"
+        }
       ],
       "9": [
-        { "type": "festival", "text": "Tết Trung Thu — lồng đèn truyền thống" },
-        { "type": "fruit", "text": "Mùa dừa sáp Cầu Kè" }
+        {
+          "type": "festival",
+          "text": "Tết Trung Thu — lồng đèn truyền thống"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa dừa sáp Cầu Kè"
+        }
       ],
       "10": [
-        { "type": "festival", "text": "Lễ Ok Om Bok (cúng trăng Khmer) — Trà Vinh" },
-        { "type": "nature", "text": "Mùa nước rút — hoa súng nở rộ" }
+        {
+          "type": "festival",
+          "text": "Lễ Ok Om Bok (cúng trăng Khmer) — Trà Vinh"
+        },
+        {
+          "type": "nature",
+          "text": "Mùa nước rút — hoa súng nở rộ"
+        }
       ],
       "11": [
-        { "type": "event", "text": "Mùa trái cây đặc sản Vĩnh Long" },
-        { "type": "fruit", "text": "Mùa quýt đường" }
+        {
+          "type": "event",
+          "text": "Mùa trái cây đặc sản Vĩnh Long"
+        },
+        {
+          "type": "fruit",
+          "text": "Mùa quýt đường"
+        }
       ],
       "12": [
-        { "type": "fruit", "text": "Mùa bưởi da xanh Bến Tre" },
-        { "type": "event", "text": "Mùa du lịch cao điểm — nên đặt trước" }
+        {
+          "type": "fruit",
+          "text": "Mùa bưởi da xanh Bến Tre"
+        },
+        {
+          "type": "event",
+          "text": "Mùa du lịch cao điểm — nên đặt trước"
+        }
       ]
     },
     "timeSuggestions": {
@@ -611,24 +824,150 @@
       }
     },
     "upcomingEvents": [
-      { "month": 1, "dayStart": 1, "dayEnd": 7, "title": "Tết Nguyên Đán", "area": "all", "type": "festival" },
-      { "month": 1, "dayStart": 15, "dayEnd": 15, "title": "Rằm tháng Giêng (Lễ Chùa Bà)", "area": "vinh-long", "type": "festival" },
-      { "month": 2, "dayStart": 14, "dayEnd": 14, "title": "Valentine — Đờn ca tài tử cho đôi", "area": "vinh-long", "type": "event" },
-      { "month": 3, "dayStart": 14, "dayEnd": 16, "title": "Chôl Chnăm Thmây (Tết Khmer)", "area": "tra-vinh", "type": "festival" },
-      { "month": 4, "dayStart": 30, "dayEnd": 30, "title": "Ngày Giải Phóng — Di tích lịch sử", "area": "all", "type": "festival" },
-      { "month": 5, "dayStart": 1, "dayEnd": 5, "title": "Tuần lễ Du lịch miệt vườn", "area": "vinh-long", "type": "event" },
-      { "month": 5, "dayStart": 19, "dayEnd": 19, "title": "Ngày sinh Chủ tịch Hồ Chí Minh", "area": "all", "type": "history" },
-      { "month": 6, "dayStart": 1, "dayEnd": 1, "title": "Ngày Quốc tế Thiếu nhi — Vườn trái cây", "area": "all", "type": "event" },
-      { "month": 7, "dayStart": 15, "dayEnd": 15, "title": "Lễ Vu Lan — Chùa chiền", "area": "all", "type": "festival" },
-      { "month": 8, "dayStart": 20, "dayEnd": 22, "title": "Lễ hội đua ghe Ngo", "area": "tra-vinh", "type": "festival" },
-      { "month": 9, "dayStart": 2, "dayEnd": 2, "title": "Quốc Khánh — Di tích lịch sử", "area": "all", "type": "history" },
-      { "month": 9, "dayStart": 15, "dayEnd": 15, "title": "Tết Trung Thu — Lồng đèn", "area": "all", "type": "festival" },
-      { "month": 10, "dayStart": 13, "dayEnd": 15, "title": "Ok Om Bok (Cúng Trăng Khmer)", "area": "tra-vinh", "type": "festival" },
-      { "month": 10, "dayStart": 20, "dayEnd": 22, "title": "Lễ hội Dừa Bến Tre", "area": "ben-tre", "type": "festival" },
-      { "month": 11, "dayStart": 15, "dayEnd": 20, "title": "Festival trái cây Vĩnh Long", "area": "vinh-long", "type": "event" },
-      { "month": 11, "dayStart": 20, "dayEnd": 20, "title": "Ngày Nhà giáo — Văn hóa giáo dục", "area": "all", "type": "history" },
-      { "month": 12, "dayStart": 24, "dayEnd": 25, "title": "Giáng sinh — Nhà thờ cổ", "area": "all", "type": "event" },
-      { "month": 12, "dayStart": 30, "dayEnd": 31, "title": "Countdown — Du lịch cuối năm", "area": "all", "type": "event" }
+      {
+        "month": 1,
+        "dayStart": 1,
+        "dayEnd": 7,
+        "title": "Tết Nguyên Đán",
+        "area": "all",
+        "type": "festival"
+      },
+      {
+        "month": 1,
+        "dayStart": 15,
+        "dayEnd": 15,
+        "title": "Rằm tháng Giêng (Lễ Chùa Bà)",
+        "area": "vinh-long",
+        "type": "festival"
+      },
+      {
+        "month": 2,
+        "dayStart": 14,
+        "dayEnd": 14,
+        "title": "Valentine — Đờn ca tài tử cho đôi",
+        "area": "vinh-long",
+        "type": "event"
+      },
+      {
+        "month": 3,
+        "dayStart": 14,
+        "dayEnd": 16,
+        "title": "Chôl Chnăm Thmây (Tết Khmer)",
+        "area": "tra-vinh",
+        "type": "festival"
+      },
+      {
+        "month": 4,
+        "dayStart": 30,
+        "dayEnd": 30,
+        "title": "Ngày Giải Phóng — Di tích lịch sử",
+        "area": "all",
+        "type": "festival"
+      },
+      {
+        "month": 5,
+        "dayStart": 1,
+        "dayEnd": 5,
+        "title": "Tuần lễ Du lịch miệt vườn",
+        "area": "vinh-long",
+        "type": "event"
+      },
+      {
+        "month": 5,
+        "dayStart": 19,
+        "dayEnd": 19,
+        "title": "Ngày sinh Chủ tịch Hồ Chí Minh",
+        "area": "all",
+        "type": "history"
+      },
+      {
+        "month": 6,
+        "dayStart": 1,
+        "dayEnd": 1,
+        "title": "Ngày Quốc tế Thiếu nhi — Vườn trái cây",
+        "area": "all",
+        "type": "event"
+      },
+      {
+        "month": 7,
+        "dayStart": 15,
+        "dayEnd": 15,
+        "title": "Lễ Vu Lan — Chùa chiền",
+        "area": "all",
+        "type": "festival"
+      },
+      {
+        "month": 8,
+        "dayStart": 20,
+        "dayEnd": 22,
+        "title": "Lễ hội đua ghe Ngo",
+        "area": "tra-vinh",
+        "type": "festival"
+      },
+      {
+        "month": 9,
+        "dayStart": 2,
+        "dayEnd": 2,
+        "title": "Quốc Khánh — Di tích lịch sử",
+        "area": "all",
+        "type": "history"
+      },
+      {
+        "month": 9,
+        "dayStart": 15,
+        "dayEnd": 15,
+        "title": "Tết Trung Thu — Lồng đèn",
+        "area": "all",
+        "type": "festival"
+      },
+      {
+        "month": 10,
+        "dayStart": 13,
+        "dayEnd": 15,
+        "title": "Ok Om Bok (Cúng Trăng Khmer)",
+        "area": "tra-vinh",
+        "type": "festival"
+      },
+      {
+        "month": 10,
+        "dayStart": 20,
+        "dayEnd": 22,
+        "title": "Lễ hội Dừa Bến Tre",
+        "area": "ben-tre",
+        "type": "festival"
+      },
+      {
+        "month": 11,
+        "dayStart": 15,
+        "dayEnd": 20,
+        "title": "Festival trái cây Vĩnh Long",
+        "area": "vinh-long",
+        "type": "event"
+      },
+      {
+        "month": 11,
+        "dayStart": 20,
+        "dayEnd": 20,
+        "title": "Ngày Nhà giáo — Văn hóa giáo dục",
+        "area": "all",
+        "type": "history"
+      },
+      {
+        "month": 12,
+        "dayStart": 24,
+        "dayEnd": 25,
+        "title": "Giáng sinh — Nhà thờ cổ",
+        "area": "all",
+        "type": "event"
+      },
+      {
+        "month": 12,
+        "dayStart": 30,
+        "dayEnd": 31,
+        "title": "Countdown — Du lịch cuối năm",
+        "area": "all",
+        "type": "event"
+      }
     ]
   }
 }

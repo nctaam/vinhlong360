@@ -170,13 +170,11 @@ describe('Milestone M3: Adversarial Stress & Edge Case Harness (Challenger m3_2_
   // Stress Dimension 4: Cryptographic Invariants (B1, B6, B7)
   // ──────────────────────────────────────────────────────────────────────────
   describe('Cryptographic Data Store Invariants', () => {
-    const BASELINE_JSON_HASH = 'f37812bf2645a9b274f536eeb3982eb39cc1ac6f42e09cb7676f1051a5d1009d'
-
     it('checks if web/data.json strictly matches baseline', () => {
       const dataPath = resolve(root, '../web/data.json')
       expect(existsSync(dataPath)).toBe(true)
       const dataHash = createHash('sha256').update(readFileSync(dataPath)).digest('hex')
-      expect(dataHash).toBe(BASELINE_JSON_HASH)
+      expect(dataHash).toBe(PROVINCE_CONFIG.dataHashes?.dataJsonSha256)
     })
   })
 })

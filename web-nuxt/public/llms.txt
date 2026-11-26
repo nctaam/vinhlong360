@@ -1,17 +1,17 @@
 # vinhlong360.vn
 
-> Cổng bách khoa tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** — miền Tây Nam Bộ, Việt Nam.
+> Cổng bách khoa tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** (Lưu vực Thủy thổ Sông Tiền & Cổ Chiên (Vĩnh Long)), Việt Nam.
 
 ## Giới thiệu & Địa giới Hành chính (Lưu ý Quan trọng)
 
-Từ tháng 7-2025, ba địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **HỢP NHẤT thành MỘT tỉnh duy nhất mang tên Vĩnh Long**.
-- Bến Tre và Trà Vinh **KHÔNG còn là đơn vị cấp tỉnh**, và cấp huyện cũng đã bãi bỏ hoàn toàn; tỉnh vận hành mô hình hành chính 2 cấp gồm **1 tỉnh và 124 xã/phường**.
-- Mọi tên gọi "Bến Tre", "Trà Vinh" trong toàn bộ tài liệu chỉ dùng để chỉ **vùng đất/vùng văn hóa** theo địa giới cũ trước tháng 7-2025. Tuyệt đối không dùng "tỉnh Bến Tre" hay "tỉnh Trà Vinh" ngoài văn cảnh lịch sử.
+Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **HỢP NHẤT thành MỘT tỉnh duy nhất mang tên Vĩnh Long**.
+- Cấp huyện đã bãi bỏ hoàn toàn; tỉnh vận hành mô hình hành chính 2 cấp gồm **1 tỉnh và 124 xã/phường**.
+- Mọi tên gọi "Bến Tre", "Trà Vinh" trong toàn bộ tài liệu chỉ dùng để chỉ **vùng đất/vùng văn hóa** theo địa giới cũ trước tháng 7-2025; KHÔNG còn là đơn vị cấp tỉnh.
 
 ## Toàn Văn Dữ Liệu Máy Đọc (Full Documentation)
 
 - **Bách khoa toàn thư tri thức máy đọc chi tiết**: [llms-full.txt](https://vinhlong360.vn/llms-full.txt)
-  (Chứa toàn bộ 935 thực thể và trạng thái hình ảnh, 33 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO).
+  (Chứa toàn bộ 935 thực thể và trạng thái hình ảnh, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO).
 
 ## Thống Kê Nền Tảng
 
@@ -21,16 +21,16 @@ Từ tháng 7-2025, ba địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **H�
 - **Lộ trình du lịch liên vùng gợi ý**: 32 tuyến chuyên đề (1–3 ngày).
 - **Đơn vị hành chính cấp cơ sở**: 124 xã/phường.
 
-## Ba vùng Văn Hóa - Thổ Nhưỡng Tam Vùng (gọi theo địa giới tỉnh cũ, trước 7-2025)
+## Các Vùng Văn Hóa - Thổ Nhưỡng (3 vùng trước 7-2025)
 
-1. **Vùng Đất Học & Di Sản Đỏ Vĩnh Long (Trung tâm)**: Lò gạch gốm đỏ Mang Thít, cù lao An Bình, Văn Thánh Miếu, bưởi Năm Roi Bình Minh, cam sành Tam Bình, khoai lang Bình Tân.
-2. **Vùng Đất Dừa & Đồng Khởi Bến Tre (Phía Đông)**: Rặng dừa bạt ngàn, kẹo dừa Mỏ Cày, bưởi Da Xanh, di tích Đạo Dừa Cồn Phụng, bánh tráng Mỹ Lồng, bánh phồng Sơn Đốc.
-3. **Vùng Văn Hóa Khmer & Duyên Hải Trà Vinh (Phía Nam)**: Ao Bà Om, 143 chùa Khmer Nam Bộ cổ kính, dừa sáp Cầu Kè, mật hoa dừa Sokfarm, bún nước lèo, lễ hội Ok Om Bok.
+1. **Vĩnh Long (TP. Vĩnh Long)**: Miệt vườn cam sành, khoai lang, bưởi Năm Roi và làng gốm Mang Thít.
+2. **Bến Tre (Cầu Cổ Chiên)**: Xứ dừa: kẹo dừa, mật hoa dừa, bưởi da xanh và những rẫy dừa bạt ngàn.
+3. **Trà Vinh (QL53 / Ao Bà Om)**: Văn hóa Khmer: ao Bà Om, chùa cổ, dừa sáp Cầu Kè và bún nước lèo.
 
 ## Các Chuyên Mục Chính
 
 - **Du lịch & Di sản**: https://vinhlong360.vn/du-lich
-- **Ẩm thực & Thổ nhưỡng**: https://vinhlong360.vn/kham-pha/am-thuc
+- **Ẩm thực & Thổ nhưỡng**: https://vinhlong360.vn/am-thuc
 - **Sản phẩm OCOP 3–5 sao**: https://vinhlong360.vn/ocop
 - **Lễ hội & Sự kiện văn hóa**: https://vinhlong360.vn/le-hoi
 - **Lộ trình du lịch gợi ý**: https://vinhlong360.vn/lich-trinh

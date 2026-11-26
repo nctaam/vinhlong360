@@ -1,11 +1,11 @@
 # vinhlong360 — Bách Khoa Toàn Thư Tri Thức & Dữ Liệu Du Lịch, Thổ Nhưỡng, OCOP Vĩnh Long (llms-full.txt)
 
-> vinhlong360.vn là nền tảng tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** (hợp nhất từ ba vùng Vĩnh Long, Bến Tre, Trà Vinh cũ từ tháng 7-2025). Tỉnh vận hành hành chính 2 cấp gồm 124 xã/phường (không có cấp huyện).
+> vinhlong360.vn là nền tảng tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** (hợp nhất từ Vĩnh Long, Bến Tre và Trà Vinh từ tháng 7-2025). Tỉnh vận hành hành chính 2 cấp gồm 124 xã/phường (không có cấp huyện).
 
 ## 1. Quy Chuẩn Địa Giới Hành Chính (Rule R10.7)
 - Toàn bộ lãnh thổ 3 vùng cũ nay thuộc một đơn vị hành chính cấp tỉnh duy nhất: **tỉnh Vĩnh Long**.
-- 124 đơn vị hành chính trực thuộc gồm 35 phường và 89 xã.
-- Cấp huyện đã bãi bỏ; các địa danh huyện cũ (Long Hồ, Mang Thít, Ba Tri, Châu Thành, Càng Long, Cầu Kè, Trà Cú...) chỉ mang giá trị lịch sử và chỉ dẫn vị trí địa lý dân gian.
+- 124 đơn vị hành chính trực thuộc gồm phường và xã theo danh mục hiện hành.
+- Cấp huyện đã bãi bỏ; mọi tên gọi địa bàn cũ chỉ mang giá trị lịch sử và chỉ dẫn vùng văn hóa địa phương.
 
 ## 2. Danh Mục 935 Thực Thể Và Trạng Thái Hình Ảnh
 
@@ -29,7 +29,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khu lưu niệm Nguyễn Đình Chiểu](https://vinhlong360.vn/dia-diem/khu-luu-niem-nguyen-dinh-chieu)
 - **Mã ID**: `khu-luu-niem-nguyen-dinh-chieu` | **Phân loại**: `attraction` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0381, 106.5862]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đền thờ, nhà bia và khu mộ Nguyễn Đình Chiểu quy tụ tại ấp Giồng Cụt, xã An Đức, huyện Ba Tri — nơi an táng và thờ tự nhà thơ yêu nước, thầy giáo, thầy thuốc, tác giả "Lục Vân Tiên" và "Văn tế nghĩa sĩ Cần Giuộc".
+- **Tóm lược**: Đền thờ, nhà bia và khu mộ Nguyễn Đình Chiểu quy tụ tại ấp Giồng Cụt, xã An Đức, huyện Ba Tri (trước 7-2025) — nơi an táng và thờ tự nhà thơ yêu nước, thầy giáo, thầy thuốc, tác giả "Lục Vân Tiên" và "Văn tế nghĩa sĩ Cần Giuộc".
 
 #### [Làng nghề đan đát Phước Tuy](https://vinhlong360.vn/dia-diem/lang-nghe-dan-dat-phuoc-tuy)
 - **Mã ID**: `lang-nghe-dan-dat-phuoc-tuy` | **Phân loại**: `craft_village` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
@@ -84,7 +84,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đồng Văn Cống](https://vinhlong360.vn/dia-diem/dong-van-cong)
 - **Mã ID**: `dong-van-cong` | **Phân loại**: `person` | **Địa bàn**: xa-tan-hao | **Tọa độ**: [10.1505, 106.5097]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trung tướng Quân đội Nhân dân Việt Nam (1918–2005), sinh tại huyện Giồng Trôm, Bến Tre.
+- **Tóm lược**: Trung tướng Quân đội Nhân dân Việt Nam (1918–2005), sinh tại huyện Giồng Trôm (trước 7-2025), Bến Tre.
 
 #### [Khu mộ thân nhân Thoại Ngọc Hầu](https://vinhlong360.vn/dia-diem/khu-mo-than-nhan-thoai-ngoc-hau)
 - **Mã ID**: `khu-mo-than-nhan-thoai-ngoc-hau` | **Phân loại**: `history` | **Địa bàn**: xa-quoi-thien | **Tọa độ**: [10.0055, 106.2845]
@@ -184,7 +184,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng Hoa Kiểng Cái Mơn – Chợ Lách](https://vinhlong360.vn/dia-diem/lang-hoa-kieng-cai-mon-cho-lach)
 - **Mã ID**: `lang-hoa-kieng-cai-mon-cho-lach` | **Phân loại**: `craft_village` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2081, 106.1749]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng Hoa Kiểng Cái Mơn thuộc xã Vĩnh Thành, huyện Chợ Lách, tỉnh Vĩnh Long — một trong hai vựa hoa kiểng lớn nhất Việt Nam (cùng với làng hoa Sa Đéc, Đồng Tháp), với gần 100 năm lịch sử hình thành từ nghề nhân giống cây trồng do các cha xứ người Pháp du nhập từ đảo Penang truyền lại cho giáo dân Công giáo địa phương.
+- **Tóm lược**: Làng Hoa Kiểng Cái Mơn thuộc xã Vĩnh Thành, huyện Chợ Lách (trước 7-2025), tỉnh Vĩnh Long — một trong hai vựa hoa kiểng lớn nhất Việt Nam (cùng với làng hoa Sa Đéc, Đồng Tháp), với gần 100 năm lịch sử hình thành từ nghề nhân giống cây trồng do các cha xứ người Pháp du nhập từ đảo Penang truyền lại cho giáo dân Công giáo địa phương.
 
 #### [Làng nghề hoa kiểng Thanh Tân](https://vinhlong360.vn/dia-diem/lang-nghe-hoa-kieng-thanh-tan)
 - **Mã ID**: `lang-nghe-hoa-kieng-thanh-tan` | **Phân loại**: `craft_village` | **Địa bàn**: xa-phuoc-my-trung | **Tọa độ**: [10.1424, 106.3425]
@@ -219,7 +219,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nước mắm rươi Long Vinh](https://vinhlong360.vn/dia-diem/nuoc-mam-ruoi-long-vinh)
 - **Mã ID**: `nuoc-mam-ruoi-long-vinh` | **Phân loại**: `product` | **Địa bàn**: xa-long-vinh | **Tọa độ**: [9.5801, 106.3598]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sản phẩm OCOP 4 sao của tỉnh Vĩnh Long, được quảng bá gắn với Phường 1 TP Trà Vinh.
+- **Tóm lược**: Sản phẩm OCOP 4 sao của tỉnh Vĩnh Long, được quảng bá gắn với Phường 1 TP Trà Vinh (trước 7-2025).
 
 #### [Phường An Hội](https://vinhlong360.vn/dia-diem/p-an-hoi)
 - **Mã ID**: `p-an-hoi` | **Phân loại**: `place` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2009, 106.3728]
@@ -284,17 +284,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Rừng đước Long Khánh](https://vinhlong360.vn/dia-diem/rung-duoc-long-khanh)
 - **Mã ID**: `rung-duoc-long-khanh` | **Phân loại**: `nature` | **Địa bàn**: xa-long-thanh | **Tọa độ**: [9.6380, 106.4920]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu sinh thái rừng ngập mặn rộng gần 700ha tại xã Long Khánh, huyện Duyên Hải — một trong những khu rừng đước nguyên sinh đặc trưng của Nam Bộ.
+- **Tóm lược**: Khu sinh thái rừng ngập mặn rộng gần 700ha tại xã Long Khánh, huyện Duyên Hải (trước 7-2025) — một trong những khu rừng đước nguyên sinh đặc trưng của Nam Bộ.
 
 #### [Rừng ngập mặn Hiệp Thạnh - Gò Công Biển](https://vinhlong360.vn/dia-diem/rung-ngap-man-hiep-thanh-duyen-hai-tra-vinh)
 - **Mã ID**: `rung-ngap-man-hiep-thanh-duyen-hai-tra-vinh` | **Phân loại**: `nature` | **Địa bàn**: xa-long-huu | **Tọa độ**: [9.7039, 106.5329]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Rừng ngập mặn ven biển tại xã Hiệp Thạnh, huyện Duyên Hải — một phần hệ sinh thái 6.100 ha rừng phòng hộ ven biển Trà Vinh với đước, mắm, bần, dừa nước.
+- **Tóm lược**: Rừng ngập mặn ven biển tại xã Hiệp Thạnh, huyện Duyên Hải (trước 7-2025) — một phần hệ sinh thái 6.100 ha rừng phòng hộ ven biển Trà Vinh với đước, mắm, bần, dừa nước.
 
 #### [Rừng Ngập Mặn Phòng Hộ Bình Đại](https://vinhlong360.vn/dia-diem/rung-ngap-man-phong-ho-binh-dai-ben-tre)
 - **Mã ID**: `rung-ngap-man-phong-ho-binh-dai-ben-tre` | **Phân loại**: `nature` | **Địa bàn**: xa-thanh-phuoc | **Tọa độ**: [10.1372, 106.6945]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Rừng ngập mặn phòng hộ tại huyện Bình Đại, tỉnh Vĩnh Long, thuộc vành đai xanh ven biển với gần 18.000 ha.
+- **Tóm lược**: Rừng ngập mặn phòng hộ tại huyện Bình Đại (trước 7-2025), tỉnh Vĩnh Long, thuộc vành đai xanh ven biển với gần 18.000 ha.
 
 #### [Sông Hậu đoạn cửa Định An](https://vinhlong360.vn/dia-diem/song-hau-doan-cua-dinh-an-tra-vinh)
 - **Mã ID**: `song-hau-doan-cua-dinh-an-tra-vinh` | **Phân loại**: `nature` | **Địa bàn**: xa-dai-an | **Tọa độ**: [10.0260, 106.2930]
@@ -309,7 +309,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Viễn Châu (Huỳnh Trí Bá)](https://vinhlong360.vn/dia-diem/vien-chau-huynh-tri-ba)
 - **Mã ID**: `vien-chau-huynh-tri-ba` | **Phân loại**: `person` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Soạn giả cải lương lừng danh bậc nhất Nam Bộ, quê tại huyện Duyên Hải, tỉnh Trà Vinh cũ (cũ).
+- **Tóm lược**: Soạn giả cải lương lừng danh bậc nhất Nam Bộ, quê tại huyện Duyên Hải (trước 7-2025), tỉnh Trà Vinh cũ (cũ).
 
 #### [Xã Thạnh Phong](https://vinhlong360.vn/dia-diem/xa-thanh-phong)
 - **Mã ID**: `xa-thanh-phong` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-phong | **Tọa độ**: [9.9788, 106.6095]
@@ -324,7 +324,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bánh dừa Giồng Luông](https://vinhlong360.vn/dia-diem/banh-dua-giong-luong)
 - **Mã ID**: `banh-dua-giong-luong` | **Phân loại**: `dish` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0033, 106.4435]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản bánh dừa truyền thống trăm năm của xã Đại Điền, huyện Thạnh Phú, Bến Tre, gói nếp dẻo trộn cơm dừa nạo và đậu xanh trong lá dừa nước hình trụ.
+- **Tóm lược**: Đặc sản bánh dừa truyền thống trăm năm của xã Đại Điền, huyện Thạnh Phú (trước 7-2025), Bến Tre, gói nếp dẻo trộn cơm dừa nạo và đậu xanh trong lá dừa nước hình trụ.
 
 #### [Bánh tét Tứ Quý (Hai Lý)](https://vinhlong360.vn/dia-diem/banh-tet-tu-quy-hai-ly)
 - **Mã ID**: `banh-tet-tu-quy-hai-ly` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.7869, 106.4326]
@@ -334,7 +334,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bánh xèo biển Bình Đại](https://vinhlong360.vn/dia-diem/banh-xeo-bien-binh-dai)
 - **Mã ID**: `banh-xeo-bien-binh-dai` | **Phân loại**: `dish` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản ẩm thực trứ danh của huyện Bình Đại, với nhân hải sản tươi gồm tôm, cua, ghẹ, thịt ba chỉ và giá đỗ.
+- **Tóm lược**: Đặc sản ẩm thực trứ danh của huyện Bình Đại (trước 7-2025), với nhân hải sản tươi gồm tôm, cua, ghẹ, thịt ba chỉ và giá đỗ.
 
 #### [Bảo tàng Bến Tre](https://vinhlong360.vn/dia-diem/bao-tang-ben-tre)
 - **Mã ID**: `bao-tang-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2360, 106.3870]
@@ -354,12 +354,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cá bông lau một nắng Bình Đại](https://vinhlong360.vn/dia-diem/ca-bong-lau-mot-nang-binh-dai)
 - **Mã ID**: `ca-bong-lau-mot-nang-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sản phẩm OCOP đặc trưng của huyện Bình Đại, được chế biến từ cá bông lau tươi đánh bắt tại vùng biển và sông nước địa phương.
+- **Tóm lược**: Sản phẩm OCOP đặc trưng của huyện Bình Đại (trước 7-2025), được chế biến từ cá bông lau tươi đánh bắt tại vùng biển và sông nước địa phương.
 
 #### [Cá đối khô một nắng Bình Đại](https://vinhlong360.vn/dia-diem/ca-doi-kho-mot-nang-binh-dai)
 - **Mã ID**: `ca-doi-kho-mot-nang-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cá đối khô một nắng là sản phẩm OCOP đặc trưng của huyện Bình Đại, Bến Tre, được sản xuất bởi Công ty Anfoods.
+- **Tóm lược**: Cá đối khô một nắng là sản phẩm OCOP đặc trưng của huyện Bình Đại (trước 7-2025), Bến Tre, được sản xuất bởi Công ty Anfoods.
 
 #### [Cảng thị Ba Vát (Di chỉ khảo cổ)](https://vinhlong360.vn/dia-diem/cang-thi-ba-vat-di-chi-khao-co)
 - **Mã ID**: `cang-thi-ba-vat-di-chi-khao-co` | **Phân loại**: `history` | **Địa bàn**: xa-phuoc-my-trung | **Tọa độ**: [10.1787, 106.2582]
@@ -369,7 +369,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa An Linh](https://vinhlong360.vn/dia-diem/chua-an-linh)
 - **Mã ID**: `chua-an-linh` | **Phân loại**: `history` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8983, 106.5582]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Di tích văn hóa lịch sử cấp tỉnh nằm tại xã An Nhơn, huyện Thạnh Phú.
+- **Tóm lược**: Di tích văn hóa lịch sử cấp tỉnh nằm tại xã An Nhơn, huyện Thạnh Phú (trước 7-2025).
 
 #### [Chùa Can Snom (Căn Nom)](https://vinhlong360.vn/dia-diem/chua-can-snom-can-nom)
 - **Mã ID**: `chua-can-snom-can-nom` | **Phân loại**: `history` | **Địa bàn**: xa-nhi-truong | **Tọa độ**: [9.8140, 106.1896]
@@ -404,12 +404,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Cái Gà](https://vinhlong360.vn/dia-diem/con-cai-ga)
 - **Mã ID**: `con-cai-ga` | **Phân loại**: `nature` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2235, 106.1911]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu vực vui chơi giải trí và du lịch sinh thái tại cồn Cái Gà, thuộc xã Long Thới, là điểm du lịch cộng đồng gắn với chương trình OCOP huyện Chợ Lách.
+- **Tóm lược**: Khu vực vui chơi giải trí và du lịch sinh thái tại cồn Cái Gà, thuộc xã Long Thới, là điểm du lịch cộng đồng gắn với chương trình OCOP huyện Chợ Lách (trước 7-2025).
 
 #### [Cồn Tam Hiệp (đảo Tam Hiệp)](https://vinhlong360.vn/dia-diem/con-tam-hiep-dao-tam-hiep)
 - **Mã ID**: `con-tam-hiep-dao-tam-hiep` | **Phân loại**: `nature` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.2749, 106.4933]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cồn Tam Hiệp thuộc huyện Bình Đại là điểm du lịch sinh thái, nơi có thể tham quan vườn vải và cây dược liệu, trải nghiệm làm bánh tráng giòn, chèo xuồng qua các con rạch và thưởng thức đặc sản địa phương.
+- **Tóm lược**: Cồn Tam Hiệp thuộc huyện Bình Đại (trước 7-2025) là điểm du lịch sinh thái, nơi có thể tham quan vườn vải và cây dược liệu, trải nghiệm làm bánh tráng giòn, chèo xuồng qua các con rạch và thưởng thức đặc sản địa phương.
 
 #### [Cồn Tân Quy (Cù lao Tân Quy)](https://vinhlong360.vn/dia-diem/con-tan-quy-cu-lao-tan-quy)
 - **Mã ID**: `con-tan-quy-cu-lao-tan-quy` | **Phân loại**: `nature` | **Địa bàn**: xa-an-phu-tan | **Tọa độ**: [9.8627, 106.0262]
@@ -429,7 +429,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Củ cải muối Chịt Sa](https://vinhlong360.vn/dia-diem/cu-cai-muoi-chit-sa)
 - **Mã ID**: `cu-cai-muoi-chit-sa` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản củ cải muối của đồng bào Khmer ấp Trà Kháo, xã Hòa Ân, huyện Cầu Kè. Năm 2019 được UBND Trà Vinh trao giấy chứng nhận 3 sao OCOP cấp tỉnh.
+- **Tóm lược**: Đặc sản củ cải muối của đồng bào Khmer ấp Trà Kháo, xã Hòa Ân, huyện Cầu Kè (trước 7-2025). Năm 2019 được UBND Trà Vinh trao giấy chứng nhận 3 sao OCOP cấp tỉnh.
 
 #### [Cù lao An Lộc](https://vinhlong360.vn/dia-diem/cu-lao-an-loc)
 - **Mã ID**: `cu-lao-an-loc` | **Phân loại**: `nature` | **Địa bàn**: xa-an-phu-tan | **Tọa độ**: [9.8627, 106.0262]
@@ -504,17 +504,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Huỳnh Ngọc Khiêm (Hương Liêm)](https://vinhlong360.vn/dia-diem/huynh-ngoc-khiem-huong-liem)
 - **Mã ID**: `huynh-ngoc-khiem-huong-liem` | **Phân loại**: `person` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0033, 106.4435]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Điền chủ giàu có tại xã Đại Điền, huyện Thạnh Phú (1843-1927), sở hữu điền sản lên tới 2.000 mẫu đất.
+- **Tóm lược**: Điền chủ giàu có tại xã Đại Điền, huyện Thạnh Phú (trước 7-2025) (1843-1927), sở hữu điền sản lên tới 2.000 mẫu đất.
 
 #### [Khô cá biển Thạnh Phú](https://vinhlong360.vn/dia-diem/kho-ca-bien-thanh-phu)
 - **Mã ID**: `kho-ca-bien-thanh-phu` | **Phân loại**: `product` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.8317, 106.6563]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản thủy sản chế biến của huyện Thạnh Phú, bao gồm khô cá bông lau, cá đù đỏ, cá bống cát một nắng — các sản phẩm OCOP đạt tiêu chuẩn 3 sao và 4 sao. Huyện Thạnh Phú có tổng cộng 38 sản phẩm đạt chứng nhận OCOP (3 sản phẩm 4 sao, 35 sản phẩm 3 sao) gắn với chuỗi giá trị nông sản chủ lực.
+- **Tóm lược**: Đặc sản thủy sản chế biến của huyện Thạnh Phú (trước 7-2025), bao gồm khô cá bông lau, cá đù đỏ, cá bống cát một nắng — các sản phẩm OCOP đạt tiêu chuẩn 3 sao và 4 sao. Huyện Thạnh Phú (trước 7-2025) có tổng cộng 38 sản phẩm đạt chứng nhận OCOP (3 sản phẩm 4 sao, 35 sản phẩm 3 sao) gắn với chuỗi giá trị nông sản chủ lực.
 
 #### [Đình Lộc Thuận](https://vinhlong360.vn/dia-diem/dinh-loc-thuan)
 - **Mã ID**: `dinh-loc-thuan` | **Phân loại**: `history` | **Địa bàn**: xa-loc-thuan | **Tọa độ**: [10.2356, 106.5743]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đình làng Lộc Thuận là di tích lịch sử văn hóa cấp tỉnh, một trong 6 di tích được công nhận tại huyện Bình Đại, Bến Tre.
+- **Tóm lược**: Đình làng Lộc Thuận là di tích lịch sử văn hóa cấp tỉnh, một trong 6 di tích được công nhận tại huyện Bình Đại (trước 7-2025), Bến Tre.
 
 #### [Khu du lịch sinh thái Người Giữ Rừng](https://vinhlong360.vn/dia-diem/khu-du-lich-sinh-thai-nguoi-giu-rung)
 - **Mã ID**: `khu-du-lich-sinh-thai-nguoi-giu-rung` | **Phân loại**: `nature` | **Địa bàn**: xa-thanh-phuoc | **Tọa độ**: [10.1372, 106.6945]
@@ -529,7 +529,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề bó chổi Mỹ An](https://vinhlong360.vn/dia-diem/lang-nghe-bo-choi-my-an)
 - **Mã ID**: `lang-nghe-bo-choi-my-an` | **Phân loại**: `craft_village` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9577, 106.5266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề truyền thống bó chổi từ lá dừa, lá cau và dừa nước tại xã Mỹ An, huyện Thạnh Phú.
+- **Tóm lược**: Làng nghề truyền thống bó chổi từ lá dừa, lá cau và dừa nước tại xã Mỹ An, huyện Thạnh Phú (trước 7-2025).
 
 #### [Làng nghề chỉ xơ dừa Khánh Thạnh Tân](https://vinhlong360.vn/dia-diem/lang-nghe-chi-xo-dua-khanh-thanh-tan)
 - **Mã ID**: `lang-nghe-chi-xo-dua-khanh-thanh-tan` | **Phân loại**: `craft_village` | **Địa bàn**: xa-nhuan-phu-tan | **Tọa độ**: [10.1228, 106.2628]
@@ -539,7 +539,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề đan đát Ba Tri](https://vinhlong360.vn/dia-diem/lang-nghe-dan-dat-ba-tri)
 - **Mã ID**: `lang-nghe-dan-dat-ba-tri` | **Phân loại**: `craft_village` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0463, 106.5917]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề đan đát truyền thống trên 100 năm tuổi tại huyện Ba Tri, Bến Tre, tập trung ở các xã Phú Lễ, An Đức, An Bình Tây, Phước Ngãi.
+- **Tóm lược**: Làng nghề đan đát truyền thống trên 100 năm tuổi tại huyện Ba Tri (trước 7-2025), Bến Tre, tập trung ở các xã Phú Lễ, An Đức, An Bình Tây, Phước Ngãi.
 
 #### [Làng nghề đan đát Đại An](https://vinhlong360.vn/dia-diem/lang-nghe-dan-dat-dai-an)
 - **Mã ID**: `lang-nghe-dan-dat-dai-an` | **Phân loại**: `craft_village` | **Địa bàn**: xa-dai-an | **Tọa độ**: [9.6285, 106.2840]
@@ -549,7 +549,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề kẹo dừa Ba Tri](https://vinhlong360.vn/dia-diem/lang-nghe-keo-dua-ba-tri)
 - **Mã ID**: `lang-nghe-keo-dua-ba-tri` | **Phân loại**: `craft_village` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề truyền thống sản xuất kẹo dừa và các sản phẩm từ dừa tại huyện Ba Tri, Bến Tre.
+- **Tóm lược**: Làng nghề truyền thống sản xuất kẹo dừa và các sản phẩm từ dừa tại huyện Ba Tri (trước 7-2025), Bến Tre.
 
 #### [Phường Phú Túc](https://vinhlong360.vn/dia-diem/p-phu-tuc)
 - **Mã ID**: `p-phu-tuc` | **Phân loại**: `place` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.2947, 106.3019]
@@ -559,7 +559,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề thạch dừa Hưng Phong](https://vinhlong360.vn/dia-diem/lang-nghe-thach-dua-hung-phong)
 - **Mã ID**: `lang-nghe-thach-dua-hung-phong` | **Phân loại**: `craft_village` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2496, 106.3736]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề sản xuất thạch dừa thô tại xã Hưng Phong (Cồn Ốc), huyện Giồng Trôm. Khu vực có gần 500 ha dừa, hơn 60 cơ sở sản xuất với trên 600 lao động.
+- **Tóm lược**: Làng nghề sản xuất thạch dừa thô tại xã Hưng Phong (Cồn Ốc), huyện Giồng Trôm (trước 7-2025). Khu vực có gần 500 ha dừa, hơn 60 cơ sở sản xuất với trên 600 lao động.
 
 #### [Làng Nghề Thủ Công Dừa Phước Long](https://vinhlong360.vn/dia-diem/lang-nghe-thu-cong-dua-phuoc-long)
 - **Mã ID**: `lang-nghe-thu-cong-dua-phuoc-long` | **Phân loại**: `craft_village` | **Địa bàn**: xa-phuoc-long | **Tọa độ**: [10.1385, 106.4289]
@@ -569,7 +569,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề thủ công mỹ nghệ dừa Mỏ Cày Nam](https://vinhlong360.vn/dia-diem/lang-nghe-thu-cong-my-nghe-dua-mo-cay-nam)
 - **Mã ID**: `lang-nghe-thu-cong-my-nghe-dua-mo-cay-nam` | **Phân loại**: `craft_village` | **Địa bàn**: p-mo-cay | **Tọa độ**: [10.0711, 106.3585]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề chế tác các sản phẩm thủ công mỹ nghệ từ cây dừa tại huyện Mỏ Cày Nam, bao gồm đồ dùng từ gỗ dừa, vỏ dừa, xơ dừa.
+- **Tóm lược**: Làng nghề chế tác các sản phẩm thủ công mỹ nghệ từ cây dừa tại huyện Mỏ Cày Nam (trước 7-2025), bao gồm đồ dùng từ gỗ dừa, vỏ dừa, xơ dừa.
 
 #### [Làng nghề thủ công mỹ nghệ từ dừa tại Tân Thạch](https://vinhlong360.vn/dia-diem/lang-nghe-thu-cong-my-nghe-tu-dua-tai-tan-thach)
 - **Mã ID**: `lang-nghe-thu-cong-my-nghe-tu-dua-tai-tan-thach` | **Phân loại**: `craft_village` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.2902, 106.2974]
@@ -584,7 +584,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề tre trúc Ba Tri](https://vinhlong360.vn/dia-diem/lang-nghe-tre-truc-ba-tri)
 - **Mã ID**: `lang-nghe-tre-truc-ba-tri` | **Phân loại**: `craft_village` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề truyền thống đan lát, chẻ tre trúc tồn tại hơn một trăm năm tại huyện Ba Tri, tỉnh Vĩnh Long.
+- **Tóm lược**: Làng nghề truyền thống đan lát, chẻ tre trúc tồn tại hơn một trăm năm tại huyện Ba Tri (trước 7-2025), tỉnh Vĩnh Long.
 
 #### [Lạp xưởng Ngọc Hương](https://vinhlong360.vn/dia-diem/lap-xuong-ngoc-huong)
 - **Mã ID**: `lap-xuong-ngoc-huong` | **Phân loại**: `product` | **Địa bàn**: xa-tap-son | **Tọa độ**: [9.7376, 106.2599]
@@ -664,12 +664,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhơn Thạnh Homestay](https://vinhlong360.vn/dia-diem/nhon-thanh-homestay)
 - **Mã ID**: `nhon-thanh-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Homestay sinh thái tại Xã Nhơn Thạnh, Thành Phố Bến Tre, Gần khu Vực An Nhơn, với Không Gian Thoáng Đãng, Nhìn Ra Vườn Cây.
+- **Tóm lược**: Homestay sinh thái tại Xã Nhơn Thạnh, Thành Phố Bến Tre (trước 7-2025), Gần khu Vực An Nhơn, với Không Gian Thoáng Đãng, Nhìn Ra Vườn Cây.
 
 #### [Ốc viết Bến Tre](https://vinhlong360.vn/dia-diem/oc-viet-ben-tre)
 - **Mã ID**: `oc-viet-ben-tre` | **Phân loại**: `dish` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.2855, 106.5045]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ốc viết là sản vật thiên nhiên đặc trưng của Bến Tre vào mùa gió chướng, phổ biến tại vùng ven biển huyện Bình Đại.
+- **Tóm lược**: Ốc viết là sản vật thiên nhiên đặc trưng của Bến Tre vào mùa gió chướng, phổ biến tại vùng ven biển huyện Bình Đại (trước 7-2025).
 
 #### [Rooster Mekong Resort](https://vinhlong360.vn/dia-diem/rooster-mekong-resort)
 - **Mã ID**: `rooster-mekong-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.1574, 106.3893]
@@ -679,12 +679,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Rừng tràm Trà Vinh - Khu vực Càng Long](https://vinhlong360.vn/dia-diem/rung-tram-cang-long-tra-vinh)
 - **Mã ID**: `rung-tram-cang-long-tra-vinh` | **Phân loại**: `nature` | **Địa bàn**: xa-nhi-long | **Tọa độ**: [9.9976, 106.2059]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu rừng tràm thuộc huyện Càng Long, tỉnh Vĩnh Long, mang hệ sinh thái đặc trưng của vùng đất ngập nước ĐBSCL.
+- **Tóm lược**: Khu rừng tràm thuộc huyện Càng Long (trước 7-2025), tỉnh Vĩnh Long, mang hệ sinh thái đặc trưng của vùng đất ngập nước ĐBSCL.
 
 #### [Rượu Quách Cầu Ngang](https://vinhlong360.vn/dia-diem/ruou-quach-cau-ngang)
 - **Mã ID**: `ruou-quach-cau-ngang` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7904, 106.4524]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sản phẩm OCOP 3 sao được công nhận tại huyện Cầu Ngang năm 2022. Rượu được chưng cất từ trái quách - loại quả đặc trưng của vùng đất Trà Vinh, mang hương vị riêng của vùng đồng bằng sông Cửu Long.
+- **Tóm lược**: Sản phẩm OCOP 3 sao được công nhận tại huyện Cầu Ngang (trước 7-2025) năm 2022. Rượu được chưng cất từ trái quách - loại quả đặc trưng của vùng đất Trà Vinh, mang hương vị riêng của vùng đồng bằng sông Cửu Long.
 
 #### [Sản phẩm xà bông dừa và tranh dừa OCOP Khánh Thạnh Tân](https://vinhlong360.vn/dia-diem/san-pham-xa-bong-dua-va-tranh-dua-ocop-khanh-thanh-tan)
 - **Mã ID**: `san-pham-xa-bong-dua-va-tranh-dua-ocop-khanh-thanh-tan` | **Phân loại**: `product` | **Địa bàn**: xa-nhuan-phu-tan | **Tọa độ**: [10.1246, 106.2556]
@@ -699,12 +699,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Sầu riêng cấp đông Chánh Thu](https://vinhlong360.vn/dia-diem/sau-rieng-cap-dong-chanh-thu)
 - **Mã ID**: `sau-rieng-cap-dong-chanh-thu` | **Phân loại**: `product` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2238, 106.1914]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sản phẩm sầu riêng cấp đông của Công ty TNHH XNK Trái cây Chánh Thu — một trong những sản phẩm OCOP tiêu biểu của huyện Chợ Lách — đã được xuất khẩu ra thị trường quốc tế.
+- **Tóm lược**: Sản phẩm sầu riêng cấp đông của Công ty TNHH XNK Trái cây Chánh Thu — một trong những sản phẩm OCOP tiêu biểu của huyện Chợ Lách (trước 7-2025) — đã được xuất khẩu ra thị trường quốc tế.
 
 #### [Sò điệp Bình Đại](https://vinhlong360.vn/dia-diem/so-diep-binh-dai)
 - **Mã ID**: `so-diep-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sò điệp là hải sản đặc trưng vùng biển huyện Bình Đại, vỏ cứng, thịt ngọt và giòn.
+- **Tóm lược**: Sò điệp là hải sản đặc trưng vùng biển huyện Bình Đại (trước 7-2025), vỏ cứng, thịt ngọt và giòn.
 
 #### [Sương Nguyệt Anh](https://vinhlong360.vn/dia-diem/suong-nguyet-anh)
 - **Mã ID**: `suong-nguyet-anh` | **Phân loại**: `person` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0414, 106.5950]
@@ -714,7 +714,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tôm sú Bình Đại](https://vinhlong360.vn/dia-diem/tom-su-binh-dai)
 - **Mã ID**: `tom-su-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.2006, 106.7081]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tôm sú là sản vật đặc trưng của vùng ven biển huyện Bình Đại, thịt chắc, ngọt tự nhiên, ít tanh.
+- **Tóm lược**: Tôm sú là sản vật đặc trưng của vùng ven biển huyện Bình Đại (trước 7-2025), thịt chắc, ngọt tự nhiên, ít tanh.
 
 #### [Vàm Tắc Thủ - Rừng bần ven sông Cổ Chiên](https://vinhlong360.vn/dia-diem/vam-tac-thu-rung-ban-song-co-chien-tra-vinh)
 - **Mã ID**: `vam-tac-thu-rung-ban-song-co-chien-tra-vinh` | **Phân loại**: `nature` | **Địa bàn**: xa-hoa-minh | **Tọa độ**: [9.9167, 106.4274]
@@ -939,7 +939,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quán Cháo Lươn Bà Năm (chợ Vĩnh Long)](https://vinhlong360.vn/dia-diem/quan-chao-luon-ba-nam-cho-vinh-long)
 - **Mã ID**: `quan-chao-luon-ba-nam-cho-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán Cháo Lươn Bà Năm tại khu chợ Vĩnh Long, phường 1, TP. Vĩnh Long. Chuyên lươn đồng và cá đồng tươi.
+- **Tóm lược**: Quán Cháo Lươn Bà Năm tại khu chợ Vĩnh Long, phường 1, TP. Vĩnh Long (trước 7-2025). Chuyên lươn đồng và cá đồng tươi.
 
 #### [Bún suông](https://vinhlong360.vn/dia-diem/bun-suong)
 - **Mã ID**: `bun-suong` | **Phân loại**: `dish` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0468, 106.2947]
@@ -1379,7 +1379,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Trà Vinh Palace Hotel](https://vinhlong360.vn/dia-diem/tra-vinh-palace-hotel)
 - **Mã ID**: `tra-vinh-palace-hotel` | **Phân loại**: `accommodation` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn 3 sao lớn nhất TP Trà Vinh, phòng rộng trang bị đầy đủ.
+- **Tóm lược**: Khách sạn 3 sao lớn nhất TP Trà Vinh (trước 7-2025), phòng rộng trang bị đầy đủ.
 
 #### [Cánh đồng Điện Gió Duyên Hải](https://vinhlong360.vn/dia-diem/canh-dong-dien-gio-duyen-hai)
 - **Mã ID**: `canh-dong-dien-gio-duyen-hai` | **Phân loại**: `attraction` | **Địa bàn**: xa-dong-hai | **Tọa độ**: [9.5646, 106.4500]
@@ -1414,7 +1414,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà thờ Chánh tòa Trà Vinh (Nhà thờ Mẹ Vô Nhiễm)](https://vinhlong360.vn/dia-diem/nha-tho-chanh-toa-tra-vinh-tra-vinh)
 - **Mã ID**: `nha-tho-chanh-toa-tra-vinh-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hai tháp chuông Gothic cao 30 m đứng sừng sững trên đường Lê Lợi từ năm 1885 — nhà thờ Mẹ Vô Nhiễm là công trình Công giáo thuộc địa Pháp lớn nhất còn lại giữa thành phố Trà Vinh, thuộc Giáo phận Vĩnh Long.
+- **Tóm lược**: Hai tháp chuông Gothic cao 30 m đứng sừng sững trên đường Lê Lợi từ năm 1885 — nhà thờ Mẹ Vô Nhiễm là công trình Công giáo thuộc địa Pháp lớn nhất còn lại giữa thành phố Trà Vinh (trước 7-2025), thuộc Giáo phận Vĩnh Long.
 
 #### [Chùa Vàm Ray](https://vinhlong360.vn/dia-diem/chua-vam-ray)
 - **Mã ID**: `chua-vam-ray` | **Phân loại**: `attraction` | **Địa bàn**: xa-ham-giang | **Tọa độ**: [9.6555, 106.2747]
@@ -1494,7 +1494,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Thạch Sok Xane](https://vinhlong360.vn/dia-diem/thach-sok-xane)
 - **Mã ID**: `thach-sok-xane` | **Phân loại**: `person` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9513, 106.3346]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hòa thượng, trụ trì chùa Âng (Angkorajaborey), TP Trà Vinh — Trưởng Ban Trị sự GHPGVN tỉnh Trà Vinh cũ (nhiệm kỳ VII, 2022-2027), Phó Chủ tịch Hội đồng Trị sự GHPGVN. Sinh khoảng năm 1949.
+- **Tóm lược**: Hòa thượng, trụ trì chùa Âng (Angkorajaborey), TP Trà Vinh (trước 7-2025) — Trưởng Ban Trị sự GHPGVN tỉnh Trà Vinh cũ (nhiệm kỳ VII, 2022-2027), Phó Chủ tịch Hội đồng Trị sự GHPGVN. Sinh khoảng năm 1949.
 
 #### [Tống Hữu Định](https://vinhlong360.vn/dia-diem/tong-huu-dinh)
 - **Mã ID**: `tong-huu-dinh` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
@@ -1504,12 +1504,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Trần Quang Quờn](https://vinhlong360.vn/dia-diem/tran-quang-quon)
 - **Mã ID**: `tran-quang-quon` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sinh năm 1875 tại làng Thiềng Đức, TP Vĩnh Long — "Kinh lịch Quờn", thủ lĩnh nhóm đờn ca tài tử miền Tây. Soạn lời ca "Bá Lý Hề" theo điệu Văn Thiên Tường và Tứ đại oán — hai bài bản chính còn hát trên sân khấu cải lương ngày nay.
+- **Tóm lược**: Sinh năm 1875 tại làng Thiềng Đức, TP Vĩnh Long (trước 7-2025) — "Kinh lịch Quờn", thủ lĩnh nhóm đờn ca tài tử miền Tây. Soạn lời ca "Bá Lý Hề" theo điệu Văn Thiên Tường và Tứ đại oán — hai bài bản chính còn hát trên sân khấu cải lương ngày nay.
 
 #### [Sông Long Bình](https://vinhlong360.vn/dia-diem/song-long-binh)
 - **Mã ID**: `song-long-binh` | **Phân loại**: `nature` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9513, 106.3346]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Con sông chảy qua TP Trà Vinh — nơi tổ chức giải đua ghe ngo truyền thống mừng lễ hội Ok Om Bok hàng năm, quy tụ hàng nghìn người cổ vũ hai bên bờ.
+- **Tóm lược**: Con sông chảy qua TP Trà Vinh (trước 7-2025) — nơi tổ chức giải đua ghe ngo truyền thống mừng lễ hội Ok Om Bok hàng năm, quy tụ hàng nghìn người cổ vũ hai bên bờ.
 
 #### [Làng nghề gốm đỏ Mang Thít](https://vinhlong360.vn/dia-diem/lang-nghe-gom-do-mang-thit)
 - **Mã ID**: `lang-nghe-gom-do-mang-thit` | **Phân loại**: `craft_village` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
@@ -1579,7 +1579,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tôm càng xanh lột An Thạnh](https://vinhlong360.vn/dia-diem/tom-cang-xanh-lot-an-thanh)
 - **Mã ID**: `tom-cang-xanh-lot-an-thanh` | **Phân loại**: `product` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2415, 106.3759]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tôm càng xanh nuôi trong ruộng lúa, lột vỏ tươi nguyên con — OCOP 3 sao của HTX An Thạnh, huyện Thạnh Phú, Bến Tre.
+- **Tóm lược**: Tôm càng xanh nuôi trong ruộng lúa, lột vỏ tươi nguyên con — OCOP 3 sao của HTX An Thạnh, huyện Thạnh Phú (trước 7-2025), Bến Tre.
 
 #### [Ao Bà Om](https://vinhlong360.vn/dia-diem/ao-ba-om)
 - **Mã ID**: `ao-ba-om` | **Phân loại**: `attraction` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9177, 106.3040]
@@ -1654,7 +1654,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Samrông Ek](https://vinhlong360.vn/dia-diem/chua-samrong-ek)
 - **Mã ID**: `chua-samrong-ek` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Pho tượng thần Vishnu bằng đá bốn tay, cao 1,2 m, có niên đại thế kỷ 6 — cổ hơn ngôi chùa vài trăm năm. Chùa Samrông Ek (Khmer: cây gòn cổ thụ cô đơn) khởi dựng khoảng năm 1642, dựng lại trên nền cũ năm 1850, nay trải rộng 4 ha giữa phường 8 TP Trà Vinh với 18 tháp stupa và chánh điện trùng tu từ 1944.
+- **Tóm lược**: Pho tượng thần Vishnu bằng đá bốn tay, cao 1,2 m, có niên đại thế kỷ 6 — cổ hơn ngôi chùa vài trăm năm. Chùa Samrông Ek (Khmer: cây gòn cổ thụ cô đơn) khởi dựng khoảng năm 1642, dựng lại trên nền cũ năm 1850, nay trải rộng 4 ha giữa phường 8 TP Trà Vinh (trước 7-2025) với 18 tháp stupa và chánh điện trùng tu từ 1944.
 
 #### [Nhà Cổ Huỳnh Phủ Thạnh Phú](https://vinhlong360.vn/dia-diem/nha-co-huynh-phu-thanh-phu)
 - **Mã ID**: `nha-co-huynh-phu-thanh-phu` | **Phân loại**: `history` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0033, 106.4435]
@@ -1689,7 +1689,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng Kẹo Dừa Bến Tre](https://vinhlong360.vn/dia-diem/lang-keo-dua-phuong-7-ben-tre)
 - **Mã ID**: `lang-keo-dua-phuong-7-ben-tre` | **Phân loại**: `craft_village` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2361, 106.3764]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề làm kẹo dừa thủ công truyền thống đặc trưng nhất TP Bến Tre, tập trung ở phường 7.
+- **Tóm lược**: Làng nghề làm kẹo dừa thủ công truyền thống đặc trưng nhất TP Bến Tre (trước 7-2025), tập trung ở phường 7.
 
 #### [Bảo tàng dừa sáp Trà Vinh](https://vinhlong360.vn/dia-diem/bao-tang-dua-sap-tra-vinh)
 - **Mã ID**: `bao-tang-dua-sap-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
@@ -1699,7 +1699,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chợ đêm Bến Tre](https://vinhlong360.vn/dia-diem/cho-dem-ben-tre)
 - **Mã ID**: `cho-dem-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2375, 106.3778]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phố ẩm thực đêm tại phường Phú Khương, TP Bến Tre — hơn 10 gian hàng bán chè, xôi, nước dừa tươi, đồ nướng. Mở cửa 17:00-22:00 hàng ngày.
+- **Tóm lược**: Phố ẩm thực đêm tại phường Phú Khương, TP Bến Tre (trước 7-2025) — hơn 10 gian hàng bán chè, xôi, nước dừa tươi, đồ nướng. Mở cửa 17:00-22:00 hàng ngày.
 
 #### [Bưng Lạc Địa](https://vinhlong360.vn/dia-diem/bung-lac-dia)
 - **Mã ID**: `bung-lac-dia` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [9.8317, 106.6563]
@@ -1764,7 +1764,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cù lao An Bình](https://vinhlong360.vn/dia-diem/cu-lao-an-binh)
 - **Mã ID**: `cu-lao-an-binh` | **Phân loại**: `nature` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Qua phà mười lăm phút từ bến sông Tiền giữa lòng thành phố Vĩnh Long là tới cù lao rộng hơn 60 km² — bốn xã An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú kẹp giữa sông Tiền và sông Cổ Chiên, nơi dịch vụ homestay miệt vườn hình thành hơn ba mươi năm.
+- **Tóm lược**: Qua phà mười lăm phút từ bến sông Tiền giữa lòng thành phố Vĩnh Long (trước 7-2025) là tới cù lao rộng hơn 60 km² — bốn xã An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú kẹp giữa sông Tiền và sông Cổ Chiên, nơi dịch vụ homestay miệt vườn hình thành hơn ba mươi năm.
 
 #### [Văn Thánh Miếu Vĩnh Long](https://vinhlong360.vn/dia-diem/van-thanh-mieu)
 - **Mã ID**: `van-thanh-mieu` | **Phân loại**: `attraction` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2429, 105.9846]
@@ -1794,7 +1794,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khu di tích Đồng Khởi](https://vinhlong360.vn/dia-diem/khu-di-tich-dong-khoi)
 - **Mã ID**: `khu-di-tich-dong-khoi` | **Phân loại**: `history` | **Địa bàn**: xa-dong-khoi | **Tọa độ**: [10.1307, 106.3674]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đêm 17 tháng Giêng 1960, quân dân xã Định Thủy nổ phát súng mở màn phong trào Đồng Khởi khắp miền Nam — Nguyễn Thị Định trực tiếp chỉ huy từ căn cứ ba xã Định Thủy, Phước Hiệp, Bình Khánh ở huyện Mỏ Cày.
+- **Tóm lược**: Đêm 17 tháng Giêng 1960, quân dân xã Định Thủy nổ phát súng mở màn phong trào Đồng Khởi khắp miền Nam — Nguyễn Thị Định trực tiếp chỉ huy từ căn cứ ba xã Định Thủy, Phước Hiệp, Bình Khánh ở huyện Mỏ Cày (trước 7-2025).
 
 #### [Lò gạch Mang Thít](https://vinhlong360.vn/dia-diem/lo-gach-mang-thit)
 - **Mã ID**: `lo-gach-mang-thit` | **Phân loại**: `attraction` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.1830, 106.0963]
@@ -1824,7 +1824,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chuối Nướng Gia Truyền](https://vinhlong360.vn/dia-diem/chuoi-nuong-gia-truyen)
 - **Mã ID**: `chuoi-nuong-gia-truyen` | **Phân loại**: `restaurant` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2531, 105.9668]
 - **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
-- **Tóm lược**: Quán chuối nếp nướng than hồng gia truyền tại TP. Vĩnh Long từ năm 1990, nếp giòn vỏ dẻo lòng chan nước cốt dừa béo ngậy rắc mỡ hành thơm phức.
+- **Tóm lược**: Quán chuối nếp nướng than hồng gia truyền tại TP. Vĩnh Long (trước 7-2025) từ năm 1990, nếp giòn vỏ dẻo lòng chan nước cốt dừa béo ngậy rắc mỡ hành thơm phức.
 
 #### [Út An - Vườn Ẩm Thực](https://vinhlong360.vn/dia-diem/ut-an---vuon-am-thuc)
 - **Mã ID**: `ut-an---vuon-am-thuc` | **Phân loại**: `restaurant` | **Địa bàn**: p-son-dong | **Tọa độ**: [10.2714, 106.3394]
@@ -1844,7 +1844,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quán 71 - Ẩm Thực Chay, Xôi Chè](https://vinhlong360.vn/dia-diem/quan-71---am-thuc-chay-xoi-che)
 - **Mã ID**: `quan-71---am-thuc-chay-xoi-che` | **Phân loại**: `restaurant` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2366, 106.3755]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trên đường 30/4 ở TP Bến Tre, Quán 71 dọn món chay cùng xôi và chè tại số 89. Ba nhóm món ấy gói trọn thực đơn quán tự giới thiệu.
+- **Tóm lược**: Trên đường 30/4 ở TP Bến Tre (trước 7-2025), Quán 71 dọn món chay cùng xôi và chè tại số 89. Ba nhóm món ấy gói trọn thực đơn quán tự giới thiệu.
 
 #### [Nhà Hàng Làng Chài](https://vinhlong360.vn/dia-diem/nha-hang-lang-chai)
 - **Mã ID**: `nha-hang-lang-chai` | **Phân loại**: `restaurant` | **Địa bàn**: p-son-dong | **Tọa độ**: [10.2714, 106.3394]
@@ -1884,7 +1884,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Hồ Trúc Giang](https://vinhlong360.vn/dia-diem/ho-truc-giang)
 - **Mã ID**: `ho-truc-giang` | **Phân loại**: `nature` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2386, 106.3782]
 - **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
-- **Tóm lược**: Có từ khoảng đầu thập niên 1930 ngay trung tâm thành phố Bến Tre, Hồ Trúc Giang rộng gần 2 ha là chỗ hẹn quen của dân xứ dừa — ai cũng gọi Bờ Hồ. Đường dạo trải đá quanh bờ rợp bóng cổ thụ, giữa hồ có nhà thủy tạ, chiều tà ghế đá ven nước luôn kín người hóng mát.
+- **Tóm lược**: Có từ khoảng đầu thập niên 1930 ngay trung tâm thành phố Bến Tre (trước 7-2025), Hồ Trúc Giang rộng gần 2 ha là chỗ hẹn quen của dân xứ dừa — ai cũng gọi Bờ Hồ. Đường dạo trải đá quanh bờ rợp bóng cổ thụ, giữa hồ có nhà thủy tạ, chiều tà ghế đá ven nước luôn kín người hóng mát.
 
 #### [Cồn Phú Đa](https://vinhlong360.vn/dia-diem/con-phu-da)
 - **Mã ID**: `con-phu-da` | **Phân loại**: `nature` | **Địa bàn**: xa-phu-phung | **Tọa độ**: [10.2517, 106.0655]
@@ -1899,7 +1899,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Biển Cồn Bửng](https://vinhlong360.vn/dia-diem/bien-con-bung)
 - **Mã ID**: `bien-con-bung` | **Phân loại**: `nature` | **Địa bàn**: xa-thanh-hai | **Tọa độ**: [9.8246, 106.6491]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cách thành phố Bến Tre 70 km, nằm giữa hai cửa sông Hàm Luông và Cổ Chiên, bãi biển Cồn Bửng ở Thạnh Hải vẫn giữ nguyên nét hoang sơ — nước ròng để lộ ba vũng nông tự nhiên gọi là hủng, nước trong, không bùn, tắm được cả trẻ nhỏ.
+- **Tóm lược**: Cách thành phố Bến Tre (trước 7-2025) 70 km, nằm giữa hai cửa sông Hàm Luông và Cổ Chiên, bãi biển Cồn Bửng ở Thạnh Hải vẫn giữ nguyên nét hoang sơ — nước ròng để lộ ba vũng nông tự nhiên gọi là hủng, nước trong, không bùn, tắm được cả trẻ nhỏ.
 
 #### [Cù lao Dài](https://vinhlong360.vn/dia-diem/cu-lao-dai)
 - **Mã ID**: `cu-lao-dai` | **Phân loại**: `nature` | **Địa bàn**: xa-quoi-thien | **Tọa độ**: [10.1222, 106.2180]
@@ -1914,7 +1914,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Tiên](https://vinhlong360.vn/dia-diem/con-tien)
 - **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.3659, 106.3542]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bảy hecta cát nổi giữa sông Hàm Luông chỉ lộ khi nước ròng — cồn Tiên thuộc xã Tiên Long, huyện Châu Thành, mỗi Tết Đoan Ngọ đón hàng vạn người tắm trưa theo tục xưa.
+- **Tóm lược**: Bảy hecta cát nổi giữa sông Hàm Luông chỉ lộ khi nước ròng — cồn Tiên thuộc xã Tiên Long, huyện Châu Thành (trước 7-2025), mỗi Tết Đoan Ngọ đón hàng vạn người tắm trưa theo tục xưa.
 
 #### [Chùa Tuyên Linh](https://vinhlong360.vn/dia-diem/chua-tuyen-linh)
 - **Mã ID**: `chua-tuyen-linh` | **Phân loại**: `history` | **Địa bàn**: xa-an-dinh | **Tọa độ**: [10.0711, 106.3585]
@@ -1999,7 +1999,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cá cháy Trà Ôn rim/kho](https://vinhlong360.vn/dia-diem/ca-chay-tra-on-rim-kho)
 - **Mã ID**: `ca-chay-tra-on-rim-kho` | **Phân loại**: `dish` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Món ăn ẩm thực truyền thống rục xương kỳ công của huyện Trà Ôn, kho rim cá cháy trong nồi đất với nước mía và nước dừa xiêm suốt 8 tiếng lửa than.
+- **Tóm lược**: Món ăn ẩm thực truyền thống rục xương kỳ công của huyện Trà Ôn (trước 7-2025), kho rim cá cháy trong nồi đất với nước mía và nước dừa xiêm suốt 8 tiếng lửa than.
 
 #### [Cá lăng hơ nhúng giấm](https://vinhlong360.vn/dia-diem/ca-lang-ho-nhung-giam)
 - **Mã ID**: `ca-lang-ho-nhung-giam` | **Phân loại**: `dish` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
@@ -2124,7 +2124,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bánh ú Đa Lộc](https://vinhlong360.vn/dia-diem/banh-u-da-loc)
 - **Mã ID**: `banh-u-da-loc` | **Phân loại**: `product` | **Địa bàn**: p-hoa-thuan | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản bánh ú nước tro lá ngót lâu đời tại xã Đa Lộc, huyện Châu Thành, nếp ngọc trong veo nhân đậu xanh thanh ngọt gói lá chuối hình chóp nón.
+- **Tóm lược**: Đặc sản bánh ú nước tro lá ngót lâu đời tại xã Đa Lộc, huyện Châu Thành (trước 7-2025), nếp ngọc trong veo nhân đậu xanh thanh ngọt gói lá chuối hình chóp nón.
 
 #### [Loi choi sả ớt](https://vinhlong360.vn/dia-diem/loi-choi-sa-ot)
 - **Mã ID**: `loi-choi-sa-ot` | **Phân loại**: `dish` | **Địa bàn**: xa-nhi-long | **Tọa độ**: [10.0260, 106.2930]
@@ -2144,17 +2144,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chợ Trà Vinh (Chợ trung tâm)](https://vinhlong360.vn/dia-diem/cho-tra-vinh-cho-trung-tam-tra-vinh)
 - **Mã ID**: `cho-tra-vinh-cho-trung-tam-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9353, 106.3424]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chợ trung tâm và lớn nhất TP. Trà Vinh, nằm trên đường Nguyễn Thị Minh Khai, bày bán nông sản, hải sản tươi và đặc sản vùng miền.
+- **Tóm lược**: Chợ trung tâm và lớn nhất TP. Trà Vinh (trước 7-2025), nằm trên đường Nguyễn Thị Minh Khai, bày bán nông sản, hải sản tươi và đặc sản vùng miền.
 
 #### [Cơ sở Muối Tôm và Mắm Ba Động](https://vinhlong360.vn/dia-diem/co-so-muoi-tom-va-mam-ba-dong-tra-vinh)
 - **Mã ID**: `co-so-muoi-tom-va-mam-ba-dong-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: xa-long-huu | **Tọa độ**: [9.7039, 106.5329]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cơ sở sản xuất muối tôm và nước mắm truyền thống tại xã Hiệp Thạnh, huyện Duyên Hải, Trà Vinh.
+- **Tóm lược**: Cơ sở sản xuất muối tôm và nước mắm truyền thống tại xã Hiệp Thạnh, huyện Duyên Hải (trước 7-2025), Trà Vinh.
 
 #### [Nhà trưng bày và bán sản phẩm OCOP Cầu Ngang](https://vinhlong360.vn/dia-diem/nha-trung-bay-va-ban-san-pham-ocop-cau-ngang-tra-vinh)
 - **Mã ID**: `nha-trung-bay-va-ban-san-pham-ocop-cau-ngang-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Điểm trưng bày và bán lẻ sản phẩm OCOP tại thị trấn Cầu Ngang, huyện Cầu Ngang, Trà Vinh.
+- **Tóm lược**: Điểm trưng bày và bán lẻ sản phẩm OCOP tại thị trấn Cầu Ngang, huyện Cầu Ngang (trước 7-2025), Trà Vinh.
 
 #### [Sông Long Hồ](https://vinhlong360.vn/dia-diem/song-long-ho-vinh-long)
 - **Mã ID**: `song-long-ho-vinh-long` | **Phân loại**: `nature` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2383, 105.9889]
@@ -2179,7 +2179,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quán Tôm Càng Xanh Hai Lúa (cù lao An Bình)](https://vinhlong360.vn/dia-diem/quan-tom-cang-xanh-hai-lua-cu-lao-an-binh-vinh-long)
 - **Mã ID**: `quan-tom-cang-xanh-hai-lua-cu-lao-an-binh-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán tôm càng xanh tại cù lao An Bình, Long Hồ – phải qua phà từ TP. Vĩnh Long.
+- **Tóm lược**: Quán tôm càng xanh tại cù lao An Bình, Long Hồ – phải qua phà từ TP. Vĩnh Long (trước 7-2025).
 
 #### [Vườn Ổi Tư Sang](https://vinhlong360.vn/dia-diem/vuon-oi-tu-sang-ben-tre)
 - **Mã ID**: `vuon-oi-tu-sang-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
@@ -2214,52 +2214,52 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quán hải sản Sáu Hùng (6 Hùng)](https://vinhlong360.vn/dia-diem/quan-hai-san-sau-hung-6-hung-ben-tre)
 - **Mã ID**: `quan-hai-san-sau-hung-6-hung-ben-tre` | **Phân loại**: `restaurant` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chuyên Tôm càng xanh, cua biển, hải sản tươi sống chọn từ hồ. Phú Khương, Thành phố Bến Tre.
+- **Tóm lược**: Chuyên Tôm càng xanh, cua biển, hải sản tươi sống chọn từ hồ. Phú Khương, Thành phố Bến Tre (trước 7-2025).
 
 #### [Nhà hàng Nam Sơn](https://vinhlong360.vn/dia-diem/nha-hang-nam-son-ben-tre)
 - **Mã ID**: `nha-hang-nam-son-ben-tre` | **Phân loại**: `restaurant` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2354, 106.3785]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ốc biển và hải sản còn bơi trong bể là món chính của Nhà hàng Nam Sơn, số 40 Phan Ngọc Tòng, thành phố Bến Tre.
+- **Tóm lược**: Ốc biển và hải sản còn bơi trong bể là món chính của Nhà hàng Nam Sơn, số 40 Phan Ngọc Tòng, thành phố Bến Tre (trước 7-2025).
 
 #### [Quán hải sản Duyên Hải (chợ Duyên Hải)](https://vinhlong360.vn/dia-diem/quan-hai-san-duyen-hai-cho-duyen-hai-tra-vinh)
 - **Mã ID**: `quan-hai-san-duyen-hai-cho-duyen-hai-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán hải sản Duyên Hải gần chợ thị trấn Duyên Hải, huyện Duyên Hải, Trà Vinh. Chuyên tôm biển, mực, cá biển tươi sống.
+- **Tóm lược**: Quán hải sản Duyên Hải gần chợ thị trấn Duyên Hải, huyện Duyên Hải (trước 7-2025), Trà Vinh. Chuyên tôm biển, mực, cá biển tươi sống.
 
 #### [Ẩm Thực Sân Vườn 1985](https://vinhlong360.vn/dia-diem/am-thuc-san-vuon-1985-vinh-long)
 - **Mã ID**: `am-thuc-san-vuon-1985-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tại TP. Vĩnh Long, không gian sân vườn cây xanh đèn dây trang trí hoài cổ Nam Bộ, 50-70 chỗ. Chuyên món đồng quê: cá kèo nướng muối ớt, bông súng, tôm đất. Món đặc sắc: cá kèo nướng muối ớt ăn kèm rau đồng.
+- **Tóm lược**: Tại TP. Vĩnh Long (trước 7-2025), không gian sân vườn cây xanh đèn dây trang trí hoài cổ Nam Bộ, 50-70 chỗ. Chuyên món đồng quê: cá kèo nướng muối ớt, bông súng, tôm đất. Món đặc sắc: cá kèo nướng muối ớt ăn kèm rau đồng.
 
 #### [Tiệm Ăn Đồng Khánh](https://vinhlong360.vn/dia-diem/tiem-an-dong-khanh-vinh-long)
 - **Mã ID**: `tiem-an-dong-khanh-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2538, 105.9284]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tại 49B Đường 2/9, Phường 1, TP Vĩnh Long. Bán hủ tiếu khô sốt cà chua đặc trưng, nước dùng xương hầm, ăn kèm tôm, thịt heo, gan, hẹ, hành phi, tóp mỡ. Điểm ăn sáng quen thuộc của người Vĩnh Long.
+- **Tóm lược**: Tại 49B Đường 2/9, Phường 1, TP Vĩnh Long (trước 7-2025). Bán hủ tiếu khô sốt cà chua đặc trưng, nước dùng xương hầm, ăn kèm tôm, thịt heo, gan, hẹ, hành phi, tóp mỡ. Điểm ăn sáng quen thuộc của người Vĩnh Long.
 
 #### [Hủ Tiếu Phượng (Phượng - Hủ Tiếu & Bún Mắm)](https://vinhlong360.vn/dia-diem/hu-tieu-phuong-phuong-hu-tieu-bun-mam-vinh-long)
 - **Mã ID**: `hu-tieu-phuong-phuong-hu-tieu-bun-mam-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2500, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hủ Tiếu Phượng tại 21/3 Nguyễn Thái Học, Phường 1, TP Vĩnh Long. Quán sáng sớm bán đến hết, chuyên hủ tiếu hải sản và bún mắm nước lèo đặc trưng Vĩnh Long.
+- **Tóm lược**: Hủ Tiếu Phượng tại 21/3 Nguyễn Thái Học, Phường 1, TP Vĩnh Long (trước 7-2025). Quán sáng sớm bán đến hết, chuyên hủ tiếu hải sản và bún mắm nước lèo đặc trưng Vĩnh Long.
 
 #### [Quán 45 - Sủi Cảo Cháo Lòng Hủ Tiếu](https://vinhlong360.vn/dia-diem/quan-45-sui-cao-chao-long-hu-tieu-vinh-long)
 - **Mã ID**: `quan-45-sui-cao-chao-long-hu-tieu-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2500, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán 45 tại 45 Nguyễn Thái Học, Phường 1, TP Vĩnh Long. Phong cách ẩm thực người Hoa Tiều với hủ tiếu sủi cảo, cháo lòng truyền thống.
+- **Tóm lược**: Quán 45 tại 45 Nguyễn Thái Học, Phường 1, TP Vĩnh Long (trước 7-2025). Phong cách ẩm thực người Hoa Tiều với hủ tiếu sủi cảo, cháo lòng truyền thống.
 
 #### [Bún Nước Lèo Trà Vinh (tại Vĩnh Long)](https://vinhlong360.vn/dia-diem/bun-nuoc-leo-tra-vinh-tai-vinh-long)
 - **Mã ID**: `bun-nuoc-leo-tra-vinh-tai-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán bún giao thoa văn hóa ẩm thực tại số 39/2A Mậu Thân, Phường 3, TP. Vĩnh Long, đưa hương vị mắm prohoc nguyên bản vượt sông Cổ Chiên phục vụ thực khách từ năm 2005.
+- **Tóm lược**: Quán bún giao thoa văn hóa ẩm thực tại số 39/2A Mậu Thân, Phường 3, TP. Vĩnh Long (trước 7-2025), đưa hương vị mắm prohoc nguyên bản vượt sông Cổ Chiên phục vụ thực khách từ năm 2005.
 
 #### [Quán Thuận Phúc](https://vinhlong360.vn/dia-diem/quan-thuan-phuc-vinh-long)
 - **Mã ID**: `quan-thuan-phuc-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tại 135 Phạm Thái Bường, Phường 4 gần đài THVL, TP Vĩnh Long. Phục vụ nhiều món điểm tâm và ăn trưa: phở bò, bún, mì, cơm gà gấc. Nước dùng xương hầm trong ngọt.
+- **Tóm lược**: Tại 135 Phạm Thái Bường, Phường 4 gần đài THVL, TP Vĩnh Long (trước 7-2025). Phục vụ nhiều món điểm tâm và ăn trưa: phở bò, bún, mì, cơm gà gấc. Nước dùng xương hầm trong ngọt.
 
 #### [Hủ Tiếu Xưa và Nay](https://vinhlong360.vn/dia-diem/hu-tieu-xua-va-nay-vinh-long)
 - **Mã ID**: `hu-tieu-xua-va-nay-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tại 1 Đường Mười Bốn Tháng Chín, Phường 5, TP Vĩnh Long. Hủ tiếu nấu kiểu truyền thống Vĩnh Long với nước dùng xương heo hầm ngọt, topping tôm, thịt heo, gan, hành phi, hẹ.
+- **Tóm lược**: Tại 1 Đường Mười Bốn Tháng Chín, Phường 5, TP Vĩnh Long (trước 7-2025). Hủ tiếu nấu kiểu truyền thống Vĩnh Long với nước dùng xương heo hầm ngọt, topping tôm, thịt heo, gan, hành phi, hẹ.
 
 #### [Nhà hàng Hải Sản Sông Tiền](https://vinhlong360.vn/dia-diem/nha-hang-hai-san-song-tien-vinh-long)
 - **Mã ID**: `nha-hang-hai-san-song-tien-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
@@ -2284,7 +2284,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà hàng Bình An (khu công nghiệp Hòa Phú)](https://vinhlong360.vn/dia-diem/nha-hang-binh-an-khu-cong-nghiep-hoa-phu-vinh-long)
 - **Mã ID**: `nha-hang-binh-an-khu-cong-nghiep-hoa-phu-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2558, 105.9726]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nhà hàng Bình An tại Đường 3/2, phường Tân Ngãi, TP. Vĩnh Long. Hải sản biển nhập tươi cao cấp: tôm hùm, cua biển, ghẹ nuôi sống tại bể.
+- **Tóm lược**: Nhà hàng Bình An tại Đường 3/2, phường Tân Ngãi, TP. Vĩnh Long (trước 7-2025). Hải sản biển nhập tươi cao cấp: tôm hùm, cua biển, ghẹ nuôi sống tại bể.
 
 #### [Quán Ốc Cô Ba (gần cầu Mỹ Thuận phía Vĩnh Long)](https://vinhlong360.vn/dia-diem/quan-oc-co-ba-gan-cau-my-thuan-phia-vinh-long)
 - **Mã ID**: `quan-oc-co-ba-gan-cau-my-thuan-phia-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2681, 105.9253]
@@ -2359,22 +2359,22 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Hủ tiếu Bà Tám Cầu Kè](https://vinhlong360.vn/dia-diem/hu-tieu-ba-tam-cau-ke-tra-vinh)
 - **Mã ID**: `hu-tieu-ba-tam-cau-ke-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hủ tiếu Bà Tám gần chợ Cầu Kè, huyện Cầu Kè, Trà Vinh. Nổi bật với nước dùng xương heo hầm trong ngọt tự nhiên, topping thịt nạc, lòng heo, giá trụng, hành phi.
+- **Tóm lược**: Hủ tiếu Bà Tám gần chợ Cầu Kè, huyện Cầu Kè (trước 7-2025), Trà Vinh. Nổi bật với nước dùng xương heo hầm trong ngọt tự nhiên, topping thịt nạc, lòng heo, giá trụng, hành phi.
 
 #### [Quán hủ tiếu Tiểu Cần (hủ tiếu mực)](https://vinhlong360.vn/dia-diem/quan-hu-tieu-tieu-can-hu-tieu-muc-tra-vinh)
 - **Mã ID**: `quan-hu-tieu-tieu-can-hu-tieu-muc-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tieu-can | **Tọa độ**: [9.8403, 106.1729]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán hủ tiếu Tiểu Cần tại thị trấn Tiểu Cần, huyện Tiểu Cần, Trà Vinh. Chuyên hủ tiếu mực với nước dùng hải sản tôm mực hầm ngọt thanh.
+- **Tóm lược**: Quán hủ tiếu Tiểu Cần tại thị trấn Tiểu Cần, huyện Tiểu Cần (trước 7-2025), Trà Vinh. Chuyên hủ tiếu mực với nước dùng hải sản tôm mực hầm ngọt thanh.
 
 #### [Quán bún riêu cua Chợ Cũ Trà Vinh](https://vinhlong360.vn/dia-diem/quan-bun-rieu-cua-cho-cu-tra-vinh-tra-vinh)
 - **Mã ID**: `quan-bun-rieu-cua-cho-cu-tra-vinh-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9763, 106.3446]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán bún riêu cua Chợ Cũ tại đường Nguyễn Thái Học, phường 4, TP. Trà Vinh. Nước dùng cua đồng giã lọc, cà chua, mắm tôm nhẹ, chua ngọt dịu.
+- **Tóm lược**: Quán bún riêu cua Chợ Cũ tại đường Nguyễn Thái Học, phường 4, TP. Trà Vinh (trước 7-2025). Nước dùng cua đồng giã lọc, cà chua, mắm tôm nhẹ, chua ngọt dịu.
 
 #### [Nhà hàng Sông Quê Trà Vinh](https://vinhlong360.vn/dia-diem/nha-hang-song-que-tra-vinh-tra-vinh)
 - **Mã ID**: `nha-hang-song-que-tra-vinh-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nhà hàng Sông Quê trên đường Nguyễn Đáng, TP. Trà Vinh, tọa lạc bên bờ sông. Chuyên cá lóc đồng, cá rô, tôm càng xanh nuôi sống.
+- **Tóm lược**: Nhà hàng Sông Quê trên đường Nguyễn Đáng, TP. Trà Vinh (trước 7-2025), tọa lạc bên bờ sông. Chuyên cá lóc đồng, cá rô, tôm càng xanh nuôi sống.
 
 #### [Quán cá đồng bờ sông Cổ Chiên (khu vực bến phà Cổ Chiên)](https://vinhlong360.vn/dia-diem/quan-ca-ong-bo-song-co-chien-khu-vuc-ben-pha-co-chien-tra-vinh)
 - **Mã ID**: `quan-ca-ong-bo-song-co-chien-khu-vuc-ben-pha-co-chien-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: xa-nhi-long | **Tọa độ**: [10.0260, 106.2930]
@@ -2384,22 +2384,22 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà hàng Biển Nhớ Ba Động](https://vinhlong360.vn/dia-diem/nha-hang-bien-nho-ba-ong-tra-vinh)
 - **Mã ID**: `nha-hang-bien-nho-ba-ong-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-truong-long-hoa | **Tọa độ**: [9.6427, 106.5489]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nhà hàng Biển Nhớ tại khu du lịch Ba Động, xã Trường Long Hòa, huyện Duyên Hải, Trà Vinh.
+- **Tóm lược**: Nhà hàng Biển Nhớ tại khu du lịch Ba Động, xã Trường Long Hòa, huyện Duyên Hải (trước 7-2025), Trà Vinh.
 
 #### [Nhà hàng Phù Sa (bờ sông Trà Vinh)](https://vinhlong360.vn/dia-diem/nha-hang-phu-sa-bo-song-tra-vinh-tra-vinh)
 - **Mã ID**: `nha-hang-phu-sa-bo-song-tra-vinh-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nhà hàng Phù Sa trên đường Lê Lợi, TP. Trà Vinh, khu vực bờ sông. Chuyên cá thác lác, cá bông lau, tôm càng xanh sông Hậu.
+- **Tóm lược**: Nhà hàng Phù Sa trên đường Lê Lợi, TP. Trà Vinh (trước 7-2025), khu vực bờ sông. Chuyên cá thác lác, cá bông lau, tôm càng xanh sông Hậu.
 
 #### [Quán cá sông Hai Bờ (khu vực cầu Trà Vinh)](https://vinhlong360.vn/dia-diem/quan-ca-song-hai-bo-khu-vuc-cau-tra-vinh-tra-vinh)
 - **Mã ID**: `quan-ca-song-hai-bo-khu-vuc-cau-tra-vinh-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán cá sông Hai Bờ gần cầu Trà Vinh, TP. Trà Vinh. Chuyên cá đồng sông nội địa: cá linh, cá chép, cá trê, cá rô đồng.
+- **Tóm lược**: Quán cá sông Hai Bờ gần cầu Trà Vinh, TP. Trà Vinh (trước 7-2025). Chuyên cá đồng sông nội địa: cá linh, cá chép, cá trê, cá rô đồng.
 
 #### [Nhà hàng Thiên Hương (Trà Vinh)](https://vinhlong360.vn/dia-diem/nha-hang-thien-huong-tp-tra-vinh-tra-vinh)
 - **Mã ID**: `nha-hang-thien-huong-tp-tra-vinh-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nhà hàng Thiên Hương trên đường Đinh Tiên Hoàng, TP. Trà Vinh. Chuyên hải sản nhập tươi từ Duyên Hải: cua, ghẹ, tôm.
+- **Tóm lược**: Nhà hàng Thiên Hương trên đường Đinh Tiên Hoàng, TP. Trà Vinh (trước 7-2025). Chuyên hải sản nhập tươi từ Duyên Hải: cua, ghẹ, tôm.
 
 #### [Chùa Giác Thiên (Chùa Gò Công Vĩnh Long)](https://vinhlong360.vn/dia-diem/chua-giac-thien-vinh-long)
 - **Mã ID**: `chua-giac-thien-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
@@ -2414,17 +2414,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quán hải sản Mỹ Long (bãi biển Mỹ Long)](https://vinhlong360.vn/dia-diem/quan-hai-san-my-long-bai-bien-my-long-tra-vinh)
 - **Mã ID**: `quan-hai-san-my-long-bai-bien-my-long-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.7847, 106.5059]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán hải sản Mỹ Long tại bãi biển Mỹ Long, xã Mỹ Long Nam, huyện Cầu Ngang, Trà Vinh.
+- **Tóm lược**: Quán hải sản Mỹ Long tại bãi biển Mỹ Long, xã Mỹ Long Nam, huyện Cầu Ngang (trước 7-2025), Trà Vinh.
 
 #### [Cháo Ám Bà Năm](https://vinhlong360.vn/dia-diem/chao-am-ba-nam-tra-vinh)
 - **Mã ID**: `chao-am-ba-nam-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9454, 106.3419]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán cháo ám gia truyền của Bà Năm tại số 56 Lê Lợi, Phường 1, TP. Trà Vinh, gìn giữ công thức nấu cháo ám cá lóc đồng chuẩn vị hơn 50 năm qua.
+- **Tóm lược**: Quán cháo ám gia truyền của Bà Năm tại số 56 Lê Lợi, Phường 1, TP. Trà Vinh (trước 7-2025), gìn giữ công thức nấu cháo ám cá lóc đồng chuẩn vị hơn 50 năm qua.
 
 #### [Bún Nước Lèo Hương Trà](https://vinhlong360.vn/dia-diem/bun-nuoc-leo-huong-tra-tra-vinh)
 - **Mã ID**: `bun-nuoc-leo-huong-tra-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9552, 106.3408]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán bún nước lèo gia truyền ba đời tại số 260 Phạm Ngũ Lão, Phường 1, TP. Trà Vinh, nổi tiếng từ năm 1982 với nước dùng mắm prohoc trong veo và cá lóc đồng rút xương.
+- **Tóm lược**: Quán bún nước lèo gia truyền ba đời tại số 260 Phạm Ngũ Lão, Phường 1, TP. Trà Vinh (trước 7-2025), nổi tiếng từ năm 1982 với nước dùng mắm prohoc trong veo và cá lóc đồng rút xương.
 
 #### [Cà phê Xưa - Trà Vinh](https://vinhlong360.vn/dia-diem/ca-phe-xua-tra-vinh)
 - **Mã ID**: `ca-phe-xua-tra-vinh` | **Phân loại**: `cafe` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
@@ -2434,12 +2434,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bún Nước Lèo Cây Sung](https://vinhlong360.vn/dia-diem/bun-nuoc-leo-cay-sung-tra-vinh)
 - **Mã ID**: `bun-nuoc-leo-cay-sung-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9334, 106.3122]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Địa chỉ bún nước lèo Khmer lâu năm tại số 676 Võ Nguyên Giáp, Phường 8, TP. Trà Vinh, gìn giữ công thức nấu nồi đất trên bếp củi từ năm 1995.
+- **Tóm lược**: Địa chỉ bún nước lèo Khmer lâu năm tại số 676 Võ Nguyên Giáp, Phường 8, TP. Trà Vinh (trước 7-2025), gìn giữ công thức nấu nồi đất trên bếp củi từ năm 1995.
 
 #### [Hủ Tiếu Xí Quách A Linh](https://vinhlong360.vn/dia-diem/hu-tieu-xi-quach-a-linh-tra-vinh)
 - **Mã ID**: `hu-tieu-xi-quach-a-linh-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán hủ tiếu xí quách Quảng Đông danh tiếng tại đường Lê Lợi, TP. Trà Vinh, nổi bật với khúc xương ống hầm mềm rục tủy béo ngọt từ năm 2004.
+- **Tóm lược**: Quán hủ tiếu xí quách Quảng Đông danh tiếng tại đường Lê Lợi, TP. Trà Vinh (trước 7-2025), nổi bật với khúc xương ống hầm mềm rục tủy béo ngọt từ năm 2004.
 
 #### [Bún Suông Dư Vân](https://vinhlong360.vn/dia-diem/bun-suong-du-van-tra-vinh)
 - **Mã ID**: `bun-suong-du-van-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [10.0260, 106.2930]
@@ -2494,7 +2494,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mì Tàu Đỉnh Phong](https://vinhlong360.vn/dia-diem/mi-tau-dinh-phong-vinh-long)
 - **Mã ID**: `mi-tau-dinh-phong-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2410, 105.9706]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán mì tàu Đỉnh Phong trên đường Mậu Thân TP. Vĩnh Long (thêm chi nhánh Trần Văn Ơn).
+- **Tóm lược**: Quán mì tàu Đỉnh Phong trên đường Mậu Thân TP. Vĩnh Long (trước 7-2025) (thêm chi nhánh Trần Văn Ơn).
 
 #### [Cà phê Vườn Cau (khu Cồn Phụng – Cồn Phước)](https://vinhlong360.vn/dia-diem/ca-phe-vuon-cau-khu-con-phung-con-phuoc-vinh-long)
 - **Mã ID**: `ca-phe-vuon-cau-khu-con-phung-con-phuoc-vinh-long` | **Phân loại**: `cafe` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2542, 105.9628]
@@ -2519,17 +2519,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Kem Đất Vĩnh Long (khu Cầu Lầu)](https://vinhlong360.vn/dia-diem/kem-dat-vinh-long-khu-cau-lau-vinh-long)
 - **Mã ID**: `kem-dat-vinh-long-khu-cau-lau-vinh-long` | **Phân loại**: `cafe` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Kem đất (kem ly) truyền thống khu Cầu Lầu, đường Nguyễn Huệ, phường 2 TP. Vĩnh Long.
+- **Tóm lược**: Kem đất (kem ly) truyền thống khu Cầu Lầu, đường Nguyễn Huệ, phường 2 TP. Vĩnh Long (trước 7-2025).
 
 #### [Ẩm Thực Chay Hoa Sen](https://vinhlong360.vn/dia-diem/am-thuc-chay-hoa-sen-vinh-long)
 - **Mã ID**: `am-thuc-chay-hoa-sen-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nhà hàng chay Hoa Sen tại 191/2 đường Lò Rèn, phường 4 TP. Vĩnh Long, gần Công viên Đài Truyền hình.
+- **Tóm lược**: Nhà hàng chay Hoa Sen tại 191/2 đường Lò Rèn, phường 4 TP. Vĩnh Long (trước 7-2025), gần Công viên Đài Truyền hình.
 
 #### [Cơm Chay Thanh Đạm](https://vinhlong360.vn/dia-diem/com-chay-thanh-dam-vinh-long)
 - **Mã ID**: `com-chay-thanh-dam-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quán cơm chay Thanh Đạm tại 101 đường 2/9, chân cầu Phạm Thái Bường TP. Vĩnh Long.
+- **Tóm lược**: Quán cơm chay Thanh Đạm tại 101 đường 2/9, chân cầu Phạm Thái Bường TP. Vĩnh Long (trước 7-2025).
 
 #### [Quán chè bà Hai - chợ Trà Vinh](https://vinhlong360.vn/dia-diem/quan-che-ba-hai-cho-tra-vinh)
 - **Mã ID**: `quan-che-ba-hai-cho-tra-vinh` | **Phân loại**: `cafe` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
@@ -2579,7 +2579,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quán hủ tiếu người Hoa (Trà Vinh)](https://vinhlong360.vn/dia-diem/quan-hu-tieu-nguoi-hoa-khu-phuong-1-tra-vinh)
 - **Mã ID**: `quan-hu-tieu-nguoi-hoa-khu-phuong-1-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Không gian ẩm thực di sản gốc Triều Châu tại khu phố người Hoa, đường Lê Lợi, Phường 1, TP. Trà Vinh, gìn giữ xe hủ tiếu gõ thùng gỗ hơn 60 năm qua.
+- **Tóm lược**: Không gian ẩm thực di sản gốc Triều Châu tại khu phố người Hoa, đường Lê Lợi, Phường 1, TP. Trà Vinh (trước 7-2025), gìn giữ xe hủ tiếu gõ thùng gỗ hơn 60 năm qua.
 
 #### [Quán cơm chay gần chùa Âng (Angkor Rajaborei)](https://vinhlong360.vn/dia-diem/quan-com-chay-gan-chua-ang-angkor-rajaborei-tra-vinh)
 - **Mã ID**: `quan-com-chay-gan-chua-ang-angkor-rajaborei-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
@@ -2604,7 +2604,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chợ Vĩnh Long](https://vinhlong360.vn/dia-diem/cho-vinh-long)
 - **Mã ID**: `cho-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2558, 105.9731]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chợ truyền thống trung tâm thành phố Vĩnh Long, mua sắm đặc sản địa phương.
+- **Tóm lược**: Chợ truyền thống trung tâm thành phố Vĩnh Long (trước 7-2025), mua sắm đặc sản địa phương.
 
 #### [Nghề dệt lục bình Vĩnh Long](https://vinhlong360.vn/dia-diem/nghe-det-luc-binh-vinh-long)
 - **Mã ID**: `nghe-det-luc-binh-vinh-long` | **Phân loại**: `craft_village` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2460, 105.9301]
@@ -2649,7 +2649,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khu ẩm thực Phố chợ Phú Khương](https://vinhlong360.vn/dia-diem/khu-am-thuc-pho-cho-phu-khuong)
 - **Mã ID**: `khu-am-thuc-pho-cho-phu-khuong` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2415, 106.4044]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu ẩm thực chợ đêm nằm tại khu đô thị Phú Khương, bên hông chợ Lạc Hồng mới, thành phố Bến Tre.
+- **Tóm lược**: Khu ẩm thực chợ đêm nằm tại khu đô thị Phú Khương, bên hông chợ Lạc Hồng mới, thành phố Bến Tre (trước 7-2025).
 
 #### [Cơ sở kẹo dừa Hồng Vân](https://vinhlong360.vn/dia-diem/co-so-keo-dua-hong-van)
 - **Mã ID**: `co-so-keo-dua-hong-van` | **Phân loại**: `craft_village` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.2947, 106.3019]
@@ -2734,12 +2734,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Hủ tiếu Vĩnh Long](https://vinhlong360.vn/dia-diem/hu-tieu-vinh-long)
 - **Mã ID**: `hu-tieu-vinh-long` | **Phân loại**: `dish` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2403, 105.9312]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Món hủ tiếu truyền thống tại trung tâm TP. Vĩnh Long, nước dùng ninh từ xương ống heo và tôm khô sông Cổ Chiên ngọt thanh tao từ năm 1985.
+- **Tóm lược**: Món hủ tiếu truyền thống tại trung tâm TP. Vĩnh Long (trước 7-2025), nước dùng ninh từ xương ống heo và tôm khô sông Cổ Chiên ngọt thanh tao từ năm 1985.
 
 #### [Lẩu cá linh bông điên điển](https://vinhlong360.vn/dia-diem/lau-ca-linh-bong-dien-dien)
 - **Mã ID**: `lau-ca-linh-bong-dien-dien` | **Phân loại**: `dish` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2496, 105.9653]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản mùa nước nổi của vùng đồng bằng sông Cửu Long, phổ biến tại các nhà hàng ẩm thực TP Vĩnh Long.
+- **Tóm lược**: Đặc sản mùa nước nổi của vùng đồng bằng sông Cửu Long, phổ biến tại các nhà hàng ẩm thực TP Vĩnh Long (trước 7-2025).
 
 #### [Chùa Quan Âm Tân Hạnh](https://vinhlong360.vn/dia-diem/chua-quan-am-phuong-8)
 - **Mã ID**: `chua-quan-am-phuong-8` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-hanh | **Tọa độ**: [10.2539, 105.9722]
@@ -2749,17 +2749,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tịnh Xá Ngọc Nhẫn](https://vinhlong360.vn/dia-diem/tinh-xa-ngoc-nhan)
 - **Mã ID**: `tinh-xa-ngoc-nhan` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-hanh | **Tọa độ**: [10.2557, 105.9647]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tịnh xá Phật giáo Khất sĩ trên địa bàn Phường 8, TP Vĩnh Long — một trong các cơ sở tín ngưỡng của cộng đồng Phật tử tại phường.
+- **Tóm lược**: Tịnh xá Phật giáo Khất sĩ trên địa bàn Phường 8, TP Vĩnh Long (trước 7-2025) — một trong các cơ sở tín ngưỡng của cộng đồng Phật tử tại phường.
 
 #### [Bánh phồng khoai lang Nhật Ngọc](https://vinhlong360.vn/dia-diem/banh-phong-khoai-lang-nhat-ngoc)
 - **Mã ID**: `banh-phong-khoai-lang-nhat-ngoc` | **Phân loại**: `product` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sản phẩm bánh phồng khoai lang của Công ty TNHH Bánh Nhật Ngọc, được công nhận sản phẩm OCOP 4 sao tỉnh Vĩnh Long. Đây là đặc sản truyền thống của vùng Vĩnh Long, gắn với địa bàn TP Vĩnh Long.
+- **Tóm lược**: Sản phẩm bánh phồng khoai lang của Công ty TNHH Bánh Nhật Ngọc, được công nhận sản phẩm OCOP 4 sao tỉnh Vĩnh Long. Đây là đặc sản truyền thống của vùng Vĩnh Long, gắn với địa bàn TP Vĩnh Long (trước 7-2025).
 
 #### [Bến Cảng Hành Khách Vĩnh Long](https://vinhlong360.vn/dia-diem/ben-cang-hanh-khach-vinh-long)
 - **Mã ID**: `ben-cang-hanh-khach-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2581, 105.9586]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bến cảng hành khách trung tâm tại Số 01 Ngô Quyền, Phường 1, TP. Vĩnh Long, cửa ngõ đường thủy đón tàu cao tốc và cano du lịch sông Cổ Chiên.
+- **Tóm lược**: Bến cảng hành khách trung tâm tại Số 01 Ngô Quyền, Phường 1, TP. Vĩnh Long (trước 7-2025), cửa ngõ đường thủy đón tàu cao tốc và cano du lịch sông Cổ Chiên.
 
 #### [Khu du lịch Trường An](https://vinhlong360.vn/dia-diem/khu-du-lich-truong-an)
 - **Mã ID**: `khu-du-lich-truong-an` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2539, 105.9722]
@@ -2859,7 +2859,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cá chuồn khô Bình Đại](https://vinhlong360.vn/dia-diem/ca-chuon-kho-binh-dai)
 - **Mã ID**: `ca-chuon-kho-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.2006, 106.7081]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sản phẩm OCOP đặc trưng của huyện Bình Đại gồm cá chuồn đông lạnh tươi và cá chuồn phơi khô do Công ty Cổ phần Anfoods sản xuất, được đánh giá và xếp hạng OCOP năm 2023, là đặc sản thủy hải sản của vùng biển Bình Đại.
+- **Tóm lược**: Sản phẩm OCOP đặc trưng của huyện Bình Đại (trước 7-2025) gồm cá chuồn đông lạnh tươi và cá chuồn phơi khô do Công ty Cổ phần Anfoods sản xuất, được đánh giá và xếp hạng OCOP năm 2023, là đặc sản thủy hải sản của vùng biển Bình Đại.
 
 #### [Tôm khô Bình Đại](https://vinhlong360.vn/dia-diem/tom-kho-binh-dai)
 - **Mã ID**: `tom-kho-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
@@ -2869,12 +2869,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mứt dừa hữu cơ Bình Đại](https://vinhlong360.vn/dia-diem/mut-dua-huu-co-binh-dai)
 - **Mã ID**: `mut-dua-huu-co-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Mứt dừa hữu cơ từ huyện Bình Đại — sản phẩm OCOP khai thác thế mạnh dừa của địa phương.
+- **Tóm lược**: Mứt dừa hữu cơ từ huyện Bình Đại (trước 7-2025) — sản phẩm OCOP khai thác thế mạnh dừa của địa phương.
 
 #### [Vườn dừa xiêm xanh ấp Thành Hóa 1](https://vinhlong360.vn/dia-diem/vuon-dua-xiem-xanh-ap-thanh-hoa-1)
 - **Mã ID**: `vuon-dua-xiem-xanh-ap-thanh-hoa-1` | **Phân loại**: `nature` | **Địa bàn**: xa-tan-thanh-binh | **Tọa độ**: [10.1729, 106.3155]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vườn dừa xiêm xanh nằm trong tuyến du lịch thành phố Bến Tre - Mỏ Cày Bắc - Mỏ Cày Nam, là điểm tham quan sinh thái miệt vườn đặc trưng của xã Tân Thành Bình.
+- **Tóm lược**: Vườn dừa xiêm xanh nằm trong tuyến du lịch thành phố Bến Tre (trước 7-2025) - Mỏ Cày Bắc - Mỏ Cày Nam, là điểm tham quan sinh thái miệt vườn đặc trưng của xã Tân Thành Bình.
 
 #### [Chùa Long Quang (Chùa Dừa)](https://vinhlong360.vn/dia-diem/chua-long-quang-chua-dua)
 - **Mã ID**: `chua-long-quang-chua-dua` | **Phân loại**: `attraction` | **Địa bàn**: xa-phuoc-my-trung | **Tọa độ**: [10.1787, 106.2582]
@@ -2884,7 +2884,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khô cá kèo Duyên Hải](https://vinhlong360.vn/dia-diem/kho-ca-keo-duyen-hai)
 - **Mã ID**: `kho-ca-keo-duyen-hai` | **Phân loại**: `product` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6468, 106.5051]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cá kèo đỏ vùng cửa biển Duyên Hải phơi khô tự nhiên — thịt nhiều, ngọt dịu, không tanh — OCOP 3 sao (đợt 1/2024) của thị xã Duyên Hải.
+- **Tóm lược**: Cá kèo đỏ vùng cửa biển Duyên Hải phơi khô tự nhiên — thịt nhiều, ngọt dịu, không tanh — OCOP 3 sao (đợt 1/2024) của thị xã Duyên Hải (trước 7-2025).
 
 #### [Nhà Thờ Kinh Long Hội](https://vinhlong360.vn/dia-diem/nha-tho-kinh-long-hoi)
 - **Mã ID**: `nha-tho-kinh-long-hoi` | **Phân loại**: `attraction` | **Địa bàn**: xa-tan-an | **Tọa độ**: [9.8627, 106.0262]
@@ -2974,7 +2974,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mứt me Cái Vồn](https://vinhlong360.vn/dia-diem/mut-me-cai-von)
 - **Mã ID**: `mut-me-cai-von` | **Phân loại**: `dish` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0654, 105.8073]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trái me chua chát qua tay hơn 60 hộ ở phường Cái Vồn biến thành từng miếng mứt ngọt dịu, dai mềm — đặc sản xóm nghề trăm tuổi của thị xã Bình Minh, cao điểm mỗi dịp Tết.
+- **Tóm lược**: Trái me chua chát qua tay hơn 60 hộ ở phường Cái Vồn biến thành từng miếng mứt ngọt dịu, dai mềm — đặc sản xóm nghề trăm tuổi của thị xã Bình Minh (trước 7-2025), cao điểm mỗi dịp Tết.
 
 #### [Thiền viện Trúc Lâm Duyên Hải](https://vinhlong360.vn/dia-diem/thien-vien-truc-lam-duyen-hai)
 - **Mã ID**: `thien-vien-truc-lam-duyen-hai` | **Phân loại**: `attraction` | **Địa bàn**: p-truong-long-hoa | **Tọa độ**: [9.6459, 106.5704]
@@ -2989,7 +2989,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ Hạ điền Đình Tân Hoa](https://vinhlong360.vn/dia-diem/le-ha-dien-dinh-tan-hoa)
 - **Mã ID**: `le-ha-dien-dinh-tan-hoa` | **Phân loại**: `event` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ hội truyền thống tổ chức hàng năm tại Đình Tân Hoa, xã Tân Hòa, TP Vĩnh Long vào ngày 14-15 tháng 3 âm lịch.
+- **Tóm lược**: Lễ hội truyền thống tổ chức hàng năm tại Đình Tân Hoa, xã Tân Hòa, TP Vĩnh Long (trước 7-2025) vào ngày 14-15 tháng 3 âm lịch.
 
 #### [Lễ Thượng điền Đình Tân Ngãi](https://vinhlong360.vn/dia-diem/le-thuong-dien-dinh-tan-ngai)
 - **Mã ID**: `le-thuong-dien-dinh-tan-ngai` | **Phân loại**: `event` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2542, 105.9628]
@@ -2999,12 +2999,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ giỗ Phan Thanh Giản tại Văn Thánh Miếu](https://vinhlong360.vn/dia-diem/le-gio-phan-thanh-gian-tai-van-thanh-mieu)
 - **Mã ID**: `le-gio-phan-thanh-gian-tai-van-thanh-mieu` | **Phân loại**: `event` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ giỗ hàng năm tưởng nhớ danh thần Phan Thanh Giản - người chủ xướng xây dựng Văn Thánh Miếu Vĩnh Long, tổ chức vào mùng 4-5 tháng 7 âm lịch tại Văn Thánh Miếu, Phường 4, TP Vĩnh Long.
+- **Tóm lược**: Lễ giỗ hàng năm tưởng nhớ danh thần Phan Thanh Giản - người chủ xướng xây dựng Văn Thánh Miếu Vĩnh Long, tổ chức vào mùng 4-5 tháng 7 âm lịch tại Văn Thánh Miếu, Phường 4, TP Vĩnh Long (trước 7-2025).
 
 #### [Lễ Cúng biển Động Cao](https://vinhlong360.vn/dia-diem/le-cung-bien-dong-cao)
 - **Mã ID**: `le-cung-bien-dong-cao` | **Phân loại**: `event` | **Địa bàn**: xa-dong-hai | **Tọa độ**: [9.5646, 106.4500]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ hội cúng biển truyền thống của ngư dân xã Đông Hải, thị xã Duyên Hải, gắn với tín ngưỡng thờ thần biển và cầu mong mưa thuận gió hòa, tôm cá đầy khoang.
+- **Tóm lược**: Lễ hội cúng biển truyền thống của ngư dân xã Đông Hải, thị xã Duyên Hải (trước 7-2025), gắn với tín ngưỡng thờ thần biển và cầu mong mưa thuận gió hòa, tôm cá đầy khoang.
 
 #### [Lễ hội Nghinh Ông Bình Thắng](https://vinhlong360.vn/dia-diem/le-hoi-nghinh-ong-binh-thang)
 - **Mã ID**: `le-hoi-nghinh-ong-binh-thang` | **Phân loại**: `event` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
@@ -3029,17 +3029,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Biển An Thủy](https://vinhlong360.vn/dia-diem/bien-an-thuy)
 - **Mã ID**: `bien-an-thuy` | **Phân loại**: `nature` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cách TP Bến Tre chừng 35 km về phía đông, biển An Thủy trải dài bãi cát thoai thoải xen rặng dừa — bãi biển hoang sơ vùng Ba Tri.
+- **Tóm lược**: Cách TP Bến Tre (trước 7-2025) chừng 35 km về phía đông, biển An Thủy trải dài bãi cát thoai thoải xen rặng dừa — bãi biển hoang sơ vùng Ba Tri.
 
 #### [Tàu hủ ky Mỹ Hòa](https://vinhlong360.vn/dia-diem/tau-hu-ky-my-hoa)
 - **Mã ID**: `tau-hu-ky-my-hoa` | **Phân loại**: `product` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0701, 105.8245]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm 1912, ông Châu Xưởng từ Quảng Đông sang lập nghề vớt váng đậu nành bên bờ sông Cái Vồn — nay phường Cái Vồn (thị xã Bình Minh) có gần 30 hộ giữ nghề, sản xuất 2-3 tấn tàu hủ ky mỗi ngày, Di sản văn hóa phi vật thể quốc gia từ tháng 8/2022.
+- **Tóm lược**: Năm 1912, ông Châu Xưởng từ Quảng Đông sang lập nghề vớt váng đậu nành bên bờ sông Cái Vồn — nay phường Cái Vồn (thị xã Bình Minh (trước 7-2025)) có gần 30 hộ giữ nghề, sản xuất 2-3 tấn tàu hủ ky mỗi ngày, Di sản văn hóa phi vật thể quốc gia từ tháng 8/2022.
 
 #### [Bánh tét Trà Cuôn](https://vinhlong360.vn/dia-diem/banh-tet-tra-cuon)
 - **Mã ID**: `banh-tet-tra-cuon` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
 - **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
-- **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, huyện Cầu Ngang, đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
+- **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, huyện Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
 
 #### [Đạp xe khám phá miệt vườn An Bình](https://vinhlong360.vn/dia-diem/dap-xe-miet-vuon)
 - **Mã ID**: `dap-xe-miet-vuon` | **Phân loại**: `experience` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2542, 105.9628]
@@ -3104,7 +3104,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lệ Thủy](https://vinhlong360.vn/dia-diem/le-thuy)
 - **Mã ID**: `le-thuy` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Dương Thị Lệ Thủy, sinh ngày 20/5/1948 tại làng Đông Thạnh, huyện Bình Minh, Vĩnh Long. Giải Thanh Tâm năm 1964 khi mới 16 tuổi — người trẻ nhất nhận giải thưởng này. Cặp đôi Lệ Thủy-Minh Vương là biểu tượng cải lương.
+- **Tóm lược**: Tên thật Dương Thị Lệ Thủy, sinh ngày 20/5/1948 tại làng Đông Thạnh, huyện Bình Minh (trước 7-2025), Vĩnh Long. Giải Thanh Tâm năm 1964 khi mới 16 tuổi — người trẻ nhất nhận giải thưởng này. Cặp đôi Lệ Thủy-Minh Vương là biểu tượng cải lương.
 
 #### [Thanh Loan](https://vinhlong360.vn/dia-diem/thanh-loan)
 - **Mã ID**: `thanh-loan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2527, 105.9410]
@@ -3119,7 +3119,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Trường Xuân](https://vinhlong360.vn/dia-diem/truong-xuan)
 - **Mã ID**: `truong-xuan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Hồ Trường Xuân, sinh năm 1929 tại huyện Trà Ôn (xưa thuộc tỉnh Cần Thơ, nay thuộc Vĩnh Long). NSƯT, "kép đầu trọc" — biệt danh gắn với phong cách diễn xuất cá tính. Kép chính các đoàn Kim Chưởng, Thái Dương, Kim Chung (1959-1975).
+- **Tóm lược**: Tên thật Hồ Trường Xuân, sinh năm 1929 tại huyện Trà Ôn (trước 7-2025) (xưa thuộc tỉnh Cần Thơ, nay thuộc Vĩnh Long). NSƯT, "kép đầu trọc" — biệt danh gắn với phong cách diễn xuất cá tính. Kép chính các đoàn Kim Chưởng, Thái Dương, Kim Chung (1959-1975).
 
 #### [Nhà sàn ông Mười Đầy](https://vinhlong360.vn/dia-diem/nha-san-ong-muoi-day)
 - **Mã ID**: `nha-san-ong-muoi-day` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.1174, 105.7438]
@@ -3154,7 +3154,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà Hàng Nổi Bến Tre](https://vinhlong360.vn/dia-diem/nha-hang-noi-ben-tre)
 - **Mã ID**: `nha-hang-noi-ben-tre` | **Phân loại**: `restaurant` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2415, 106.3759]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ngồi ăn trên sàn nổi ngay khu bến Hùng Vương, Thành phố Bến Tre — Nhà Hàng Nổi Bến Tre chuyên các món kiểu Vĩnh Long.
+- **Tóm lược**: Ngồi ăn trên sàn nổi ngay khu bến Hùng Vương, Thành phố Bến Tre (trước 7-2025) — Nhà Hàng Nổi Bến Tre chuyên các món kiểu Vĩnh Long.
 
 #### [Sầu riêng Ri6](https://vinhlong360.vn/dia-diem/sau-rieng-ri6)
 - **Mã ID**: `sau-rieng-ri6` | **Phân loại**: `product` | **Địa bàn**: p-tam-binh | **Tọa độ**: [10.1592, 106.1919]
@@ -3169,7 +3169,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nem Vũng Liêm](https://vinhlong360.vn/dia-diem/nem-vung-liem)
 - **Mã ID**: `nem-vung-liem` | **Phân loại**: `product` | **Địa bàn**: p-vung-liem | **Tọa độ**: [10.0577, 106.1592]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nem chua Vũng Liêm — thịt heo tươi ủ chua tự nhiên, vị chua ngọt cân bằng — đặc sản truyền thống huyện Vũng Liêm, Vĩnh Long.
+- **Tóm lược**: Nem chua Vũng Liêm — thịt heo tươi ủ chua tự nhiên, vị chua ngọt cân bằng — đặc sản truyền thống huyện Vũng Liêm (trước 7-2025), Vĩnh Long.
 
 #### [Tôm Duyên Hải](https://vinhlong360.vn/dia-diem/tom-duyen-hai)
 - **Mã ID**: `tom-duyen-hai` | **Phân loại**: `product` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
@@ -3219,7 +3219,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tôm Sú Nướng Than Bình Đại](https://vinhlong360.vn/dia-diem/tom-su-nuong-than-binh-dai)
 - **Mã ID**: `tom-su-nuong-than-binh-dai` | **Phân loại**: `dish` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vùng nước lợ huyện Bình Đại nơi sông gặp biển nuôi hơn bốn nghìn sáu trăm hecta tôm sú — con vỏ đỏ nâu bóng, thịt ngọt đậm, nướng than hoa chấm muối tiêu chanh ngay bến cá giá chỉ bằng một phần ba so với thành phố.
+- **Tóm lược**: Vùng nước lợ huyện Bình Đại (trước 7-2025) nơi sông gặp biển nuôi hơn bốn nghìn sáu trăm hecta tôm sú — con vỏ đỏ nâu bóng, thịt ngọt đậm, nướng than hoa chấm muối tiêu chanh ngay bến cá giá chỉ bằng một phần ba so với thành phố.
 
 #### [Hàu Sữa Thạnh Phú](https://vinhlong360.vn/dia-diem/hau-sua-thanh-phu)
 - **Mã ID**: `hau-sua-thanh-phu` | **Phân loại**: `dish` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9577, 106.5266]
@@ -3264,7 +3264,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhãn tiêu da bò](https://vinhlong360.vn/dia-diem/nhan-tieu-da-bo)
 - **Mã ID**: `nhan-tieu-da-bo` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vỏ sẫm màu da bò, cơm dày hạt nhỏ — nhãn tiêu da bò từng phủ kín vườn huyện Châu Thành, Bến Tre trước khi bệnh chổi rồng tàn phá.
+- **Tóm lược**: Vỏ sẫm màu da bò, cơm dày hạt nhỏ — nhãn tiêu da bò từng phủ kín vườn huyện Châu Thành (trước 7-2025), Bến Tre trước khi bệnh chổi rồng tàn phá.
 
 #### [Nhãn Ido An Bình](https://vinhlong360.vn/dia-diem/nhan-ido-an-binh)
 - **Mã ID**: `nhan-ido-an-binh` | **Phân loại**: `product` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2317, 105.9824]
@@ -3314,7 +3314,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quýt đường Long Trị](https://vinhlong360.vn/dia-diem/quyt-duong-long-tri)
 - **Mã ID**: `quyt-duong-long-tri` | **Phân loại**: `product` | **Địa bàn**: xa-binh-phu | **Tọa độ**: [9.9582, 106.2589]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, huyện Càng Long — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng ươm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
+- **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, huyện Càng Long (trước 7-2025) — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng ươm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
 
 #### [Sò huyết Trà Vinh](https://vinhlong360.vn/dia-diem/so-huyet-tra-vinh)
 - **Mã ID**: `so-huyet-tra-vinh` | **Phân loại**: `product` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
@@ -3344,7 +3344,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đậu phộng Trà Vinh](https://vinhlong360.vn/dia-diem/dau-phong-tra-vinh)
 - **Mã ID**: `dau-phong-tra-vinh` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trên gần năm ngàn hecta đất giồng cát ven biển các huyện Cầu Ngang, Trà Cú và Duyên Hải, Trà Vinh mỗi năm thu hoạch hơn hai mươi ngàn tấn đậu phộng — hạt lớn, vỏ sáng, ít lép.
+- **Tóm lược**: Trên gần năm ngàn hecta đất giồng cát ven biển các huyện Cầu Ngang (trước 7-2025), Trà Cú và Duyên Hải, Trà Vinh mỗi năm thu hoạch hơn hai mươi ngàn tấn đậu phộng — hạt lớn, vỏ sáng, ít lép.
 
 #### [Xoài Cát Núm Vũng Liêm](https://vinhlong360.vn/dia-diem/xoai-cat-num-vung-liem)
 - **Mã ID**: `xoai-cat-num-vung-liem` | **Phân loại**: `product` | **Địa bàn**: xa-quoi-thien | **Tọa độ**: [10.1125, 106.2263]
@@ -3499,12 +3499,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Phú Lễ](https://vinhlong360.vn/dia-diem/dinh-phu-le)
 - **Mã ID**: `dinh-phu-le` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0663, 106.6115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vua Minh Mạng cho phép lập đình năm 1826, vua Tự Đức sắc phong Thành hoàng Bổn cảnh năm 1852 — đình Phú Lễ ở huyện Ba Tri là một trong những ngôi đình gỗ sơn son thếp vàng còn nguyên vẹn nhất Bến Tre, di tích cấp quốc gia từ 1993.
+- **Tóm lược**: Vua Minh Mạng cho phép lập đình năm 1826, vua Tự Đức sắc phong Thành hoàng Bổn cảnh năm 1852 — đình Phú Lễ ở huyện Ba Tri (trước 7-2025) là một trong những ngôi đình gỗ sơn son thếp vàng còn nguyên vẹn nhất Bến Tre, di tích cấp quốc gia từ 1993.
 
 #### [Khu di tích mộ và đền thờ Phan Thanh Giản](https://vinhlong360.vn/dia-diem/khu-di-tich-mo-va-den-tho-phan-thanh-gian)
 - **Mã ID**: `khu-di-tich-mo-va-den-tho-phan-thanh-gian` | **Phân loại**: `history` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0639, 106.6711]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phan Thanh Giản (1796–1867) — tiến sĩ khai khoa Nam Kỳ lục tỉnh — yên nghỉ tại quê nhà xã Bảo Thạnh, huyện Ba Tri, Bến Tre.
+- **Tóm lược**: Phan Thanh Giản (1796–1867) — tiến sĩ khai khoa Nam Kỳ lục tỉnh — yên nghỉ tại quê nhà xã Bảo Thạnh, huyện Ba Tri (trước 7-2025), Bến Tre.
 
 #### [Tòa thánh Cao Đài Ban Chỉnh Đạo](https://vinhlong360.vn/dia-diem/toa-thanh-cao-dai-ban-chinh-dao)
 - **Mã ID**: `toa-thanh-cao-dai-ban-chinh-dao` | **Phân loại**: `history` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2773, 106.2562]
@@ -3549,7 +3549,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Miếu Bà Chúa Xứ Bến Tre](https://vinhlong360.vn/dia-diem/mieu-ba-chua-xu-ben-tre)
 - **Mã ID**: `mieu-ba-chua-xu-ben-tre` | **Phân loại**: `history` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2694, 106.4456]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hai bà Chánh Hiền và Cả Mười khai phá cồn Cát, đắp nền dựng ngôi miếu nhỏ thờ Bà Chúa Xứ — gần trăm năm sau, miếu vẫn đứng giữa ấp Thành Long, xã Thành Thới A, huyện Mỏ Cày Nam.
+- **Tóm lược**: Hai bà Chánh Hiền và Cả Mười khai phá cồn Cát, đắp nền dựng ngôi miếu nhỏ thờ Bà Chúa Xứ — gần trăm năm sau, miếu vẫn đứng giữa ấp Thành Long, xã Thành Thới A, huyện Mỏ Cày Nam (trước 7-2025).
 
 #### [Chùa Kompong Ksan](https://vinhlong360.vn/dia-diem/chua-kompong-ksan)
 - **Mã ID**: `chua-kompong-ksan` | **Phân loại**: `history` | **Địa bàn**: xa-tra-cu | **Tọa độ**: [9.6997, 106.2732]
@@ -3559,7 +3559,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cây đa cửa Hữu](https://vinhlong360.vn/dia-diem/cay-da-cua-huu)
 - **Mã ID**: `cay-da-cua-huu` | **Phân loại**: `history` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Giữa lòng thành phố Vĩnh Long hiện đại, cây đa cửa Hữu sừng sững như người lính gác cuối cùng còn sót lại của thành Vĩnh Long xưa.
+- **Tóm lược**: Giữa lòng thành phố Vĩnh Long (trước 7-2025) hiện đại, cây đa cửa Hữu sừng sững như người lính gác cuối cùng còn sót lại của thành Vĩnh Long xưa.
 
 #### [Chùa Bồ Đề](https://vinhlong360.vn/dia-diem/chua-bo-de)
 - **Mã ID**: `chua-bo-de` | **Phân loại**: `history` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0382, 105.8148]
@@ -3664,7 +3664,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Sóc Tro](https://vinhlong360.vn/dia-diem/chua-soc-tro)
 - **Mã ID**: `chua-soc-tro` | **Phân loại**: `history` | **Địa bàn**: xa-luu-nghiep-anh | **Tọa độ**: [9.7127, 106.1925]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chùa Khmer Theravada dựng năm 1915 tại ấp Sóc Trò, xã An Quảng Hữu, huyện Trà Cú — khuôn viên 16.800 m², tên Pali Campaburisiserivararama, nằm trong cụm khoảng 37 chùa Khmer của huyện Trà Cú.
+- **Tóm lược**: Chùa Khmer Theravada dựng năm 1915 tại ấp Sóc Trò, xã An Quảng Hữu, huyện Trà Cú (trước 7-2025) — khuôn viên 16.800 m², tên Pali Campaburisiserivararama, nằm trong cụm khoảng 37 chùa Khmer của huyện Trà Cú (trước 7-2025).
 
 #### [Chùa Lưỡng Xuyên](https://vinhlong360.vn/dia-diem/chua-luong-xuyen)
 - **Mã ID**: `chua-luong-xuyen` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9434, 106.3414]
@@ -3674,7 +3674,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Khải Tường](https://vinhlong360.vn/dia-diem/chua-khai-tuong)
 - **Mã ID**: `chua-khai-tuong` | **Phân loại**: `history` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chùa Phật giáo tại xã Phú Lễ, huyện Ba Tri — khuôn viên rộng với hồ sen, cổng tam quan và chánh điện. Không liên quan đến Quốc Ân Khải Tường Tự ở Sài Gòn (nơi sinh vua Minh Mạng).
+- **Tóm lược**: Chùa Phật giáo tại xã Phú Lễ, huyện Ba Tri (trước 7-2025) — khuôn viên rộng với hồ sen, cổng tam quan và chánh điện. Không liên quan đến Quốc Ân Khải Tường Tự ở Sài Gòn (nơi sinh vua Minh Mạng).
 
 #### [Khu Tưởng niệm Nguyễn Thị Út (Út Tịch)](https://vinhlong360.vn/dia-diem/khu-tuong-niem-nguyen-thi-ut-ut-tich)
 - **Mã ID**: `khu-tuong-niem-nguyen-thi-ut-ut-tich` | **Phân loại**: `history` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8689, 106.0540]
@@ -3704,7 +3704,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tòa Giám mục Giáo phận Vĩnh Long](https://vinhlong360.vn/dia-diem/toa-giam-muc-giao-phan-vinh-long)
 - **Mã ID**: `toa-giam-muc-giao-phan-vinh-long` | **Phân loại**: `history` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2530, 105.9640]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trụ sở của Giáo phận Vĩnh Long, nằm tại trung tâm Phường 1 TP Vĩnh Long. Giáo phận Vĩnh Long được thành lập năm 1938, là một trong những giáo phận lâu đời ở vùng đồng bằng sông Cửu Long.
+- **Tóm lược**: Trụ sở của Giáo phận Vĩnh Long, nằm tại trung tâm Phường 1 TP Vĩnh Long (trước 7-2025). Giáo phận Vĩnh Long được thành lập năm 1938, là một trong những giáo phận lâu đời ở vùng đồng bằng sông Cửu Long.
 
 #### [Đình Long Thanh (Long Thanh Võ Miếu)](https://vinhlong360.vn/dia-diem/dinh-long-thanh-long-thanh-vo-mieu)
 - **Mã ID**: `dinh-long-thanh-long-thanh-vo-mieu` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2429, 105.9846]
@@ -3784,7 +3784,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bến Phà An Bình](https://vinhlong360.vn/dia-diem/ben-pha-an-binh-vinh-long)
 - **Mã ID**: `ben-pha-an-binh-vinh-long` | **Phân loại**: `facility` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2483, 105.9713]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bến phà dân sinh và du lịch bên bờ sông Cổ Chiên tại Phường 1, TP. Vĩnh Long, kết nối trực tiếp sang 4 xã cù lao An Bình.
+- **Tóm lược**: Bến phà dân sinh và du lịch bên bờ sông Cổ Chiên tại Phường 1, TP. Vĩnh Long (trước 7-2025), kết nối trực tiếp sang 4 xã cù lao An Bình.
 
 #### [Khu di tích lịch sử Căn cứ Tỉnh ủy Bến Tre (Rừng lá Thạnh Phú)](https://vinhlong360.vn/dia-diem/can-cu-tinh-uy-ben-tre-rung-la-thanh-phu)
 - **Mã ID**: `can-cu-tinh-uy-ben-tre-rung-la-thanh-phu` | **Phân loại**: `history` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9577, 106.5266]
@@ -3794,7 +3794,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tượng đài Chiến thắng Mậu Thân (Công viên Mậu Thân)](https://vinhlong360.vn/dia-diem/tuong-dai-chien-thang-mau-than-vinh-long)
 - **Mã ID**: `tuong-dai-chien-thang-mau-than-vinh-long` | **Phân loại**: `history` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2408, 105.9606]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tượng đài khánh thành năm 1982 tại ngã ba Chiều Tím, TP Vĩnh Long — tưởng niệm 43 chiến sĩ đặc công tỉnh và Đại đội 203 hy sinh trong Tổng tiến công Mậu Thân 1968.
+- **Tóm lược**: Tượng đài khánh thành năm 1982 tại ngã ba Chiều Tím, TP Vĩnh Long (trước 7-2025) — tưởng niệm 43 chiến sĩ đặc công tỉnh và Đại đội 203 hy sinh trong Tổng tiến công Mậu Thân 1968.
 
 #### [Nhà hàng Hàm Luông](https://vinhlong360.vn/dia-diem/nha-hang-ham-luong-ben-tre)
 - **Mã ID**: `nha-hang-ham-luong-ben-tre` | **Phân loại**: `restaurant` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2342, 106.3687]
@@ -3814,7 +3814,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Hội thi Đua Ghe Ngo truyền thống Trà Vinh](https://vinhlong360.vn/dia-diem/hoi-thi-ghe-ngo-mo-rong-tinh-tra-vinh-dua-ghe-ngo-truyen-thong-tra-vinh)
 - **Mã ID**: `hoi-thi-ghe-ngo-mo-rong-tinh-tra-vinh-dua-ghe-ngo-truyen-thong-tra-vinh` | **Phân loại**: `event` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Mỗi rằm tháng 10, sông Long Bình TP Trà Vinh dậy tiếng trống khai mạc Hội thi Ghe Ngo mở rộng — ngày hội đua ghe lớn nhất của đồng bào Khmer.
+- **Tóm lược**: Mỗi rằm tháng 10, sông Long Bình TP Trà Vinh (trước 7-2025) dậy tiếng trống khai mạc Hội thi Ghe Ngo mở rộng — ngày hội đua ghe lớn nhất của đồng bào Khmer.
 
 #### [Giải Đua Ghe Ngo truyền thống Bến Tre](https://vinhlong360.vn/dia-diem/giai-dua-ghe-ngo-truyen-thong-tinh-ben-tre-ben-tre)
 - **Mã ID**: `giai-dua-ghe-ngo-truyen-thong-tinh-ben-tre-ben-tre` | **Phân loại**: `event` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
@@ -3834,12 +3834,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mekong Hotel & Restaurant](https://vinhlong360.vn/dia-diem/mekong-hotel-restaurant)
 - **Mã ID**: `mekong-hotel-restaurant` | **Phân loại**: `accommodation` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2342, 106.3687]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn và nhà hàng sang trọng tọa lạc trên đại lộ Đồng Khởi, phường Phú Khương, thành phố Bến Tre, cung cấp dịch vụ lưu trú và ẩm thực cao cấp.
+- **Tóm lược**: Khách sạn và nhà hàng sang trọng tọa lạc trên đại lộ Đồng Khởi, phường Phú Khương, thành phố Bến Tre (trước 7-2025), cung cấp dịch vụ lưu trú và ẩm thực cao cấp.
 
 #### [Bình Minh Ecolodge Riverside](https://vinhlong360.vn/dia-diem/binh-minh-ecolodge-riverside)
 - **Mã ID**: `binh-minh-ecolodge-riverside` | **Phân loại**: `accommodation` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0654, 105.8073]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu nghỉ dưỡng sinh thái ven sông Hậu tại thị xã Bình Minh, sở hữu tầm nhìn khoáng đạt ngắm cầu Cần Thơ lung linh và không gian vườn bưởi Năm Roi trĩu quả.
+- **Tóm lược**: Khu nghỉ dưỡng sinh thái ven sông Hậu tại thị xã Bình Minh (trước 7-2025), sở hữu tầm nhìn khoáng đạt ngắm cầu Cần Thơ lung linh và không gian vườn bưởi Năm Roi trĩu quả.
 
 #### [Mekong Pottery Homestay](https://vinhlong360.vn/dia-diem/mekong-pottery-homestay)
 - **Mã ID**: `mekong-pottery-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2596, 105.9922]
@@ -3874,7 +3874,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Duyên Hải Homestay](https://vinhlong360.vn/dia-diem/duyen-hai-homestay)
 - **Mã ID**: `duyen-hai-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Homestay sinh thái mang phong cách nhà gỗ kết hợp gạch đỏ đặc trưng tại thị xã Duyên Hải, cửa ngõ kết nối bãi biển Ba Động và rừng ngập mặn duyên hải.
+- **Tóm lược**: Homestay sinh thái mang phong cách nhà gỗ kết hợp gạch đỏ đặc trưng tại thị xã Duyên Hải (trước 7-2025), cửa ngõ kết nối bãi biển Ba Động và rừng ngập mặn duyên hải.
 
 #### [Homestay SokFram](https://vinhlong360.vn/dia-diem/homestay-sokfram)
 - **Mã ID**: `homestay-sokfram` | **Phân loại**: `accommodation` | **Địa bàn**: p-tieu-can | **Tọa độ**: [9.8002, 106.1809]
@@ -3889,7 +3889,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Homestay Khmer Trà Vinh](https://vinhlong360.vn/dia-diem/homestay-khmer-tra-vinh)
 - **Mã ID**: `homestay-khmer-tra-vinh` | **Phân loại**: `accommodation` | **Địa bàn**: xa-chau-thanh | **Tọa độ**: [9.8432, 106.3356]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Không gian homestay văn hóa Khmer độc đáo tại huyện Châu Thành, nằm giữa phum sóc rợp bóng thốt nốt và gần các ngôi chùa cổ trăm năm tuổi.
+- **Tóm lược**: Không gian homestay văn hóa Khmer độc đáo tại huyện Châu Thành (trước 7-2025), nằm giữa phum sóc rợp bóng thốt nốt và gần các ngôi chùa cổ trăm năm tuổi.
 
 #### [Homestay Cô Chín](https://vinhlong360.vn/dia-diem/homestay-co-chin-an-binh)
 - **Mã ID**: `homestay-co-chin-an-binh` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2596, 105.9922]
@@ -3899,7 +3899,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Ba Động Beach Resort](https://vinhlong360.vn/dia-diem/ba-dong-beach-resort)
 - **Mã ID**: `ba-dong-beach-resort` | **Phân loại**: `accommodation` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu nghỉ dưỡng ven biển Ba Động tại thị xã Duyên Hải, sở hữu bãi biển trải dài rợp bóng phi lao xanh ngắt và các phòng nghỉ view biển khoáng đạt.
+- **Tóm lược**: Khu nghỉ dưỡng ven biển Ba Động tại thị xã Duyên Hải (trước 7-2025), sở hữu bãi biển trải dài rợp bóng phi lao xanh ngắt và các phòng nghỉ view biển khoáng đạt.
 
 #### [Mekong Lodge Resort](https://vinhlong360.vn/dia-diem/mekong-lodge-resort)
 - **Mã ID**: `mekong-lodge-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2733, 105.9870]
@@ -3909,17 +3909,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khách sạn Cửu Long](https://vinhlong360.vn/dia-diem/khach-san-cuu-long)
 - **Mã ID**: `khach-san-cuu-long` | **Phân loại**: `accommodation` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2576, 105.9718]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn 3 sao trung tâm TP Vĩnh Long, phòng rộng rãi view sông Cổ Chiên.
+- **Tóm lược**: Khách sạn 3 sao trung tâm TP Vĩnh Long (trước 7-2025), phòng rộng rãi view sông Cổ Chiên.
 
 #### [Vilabasi Hotel](https://vinhlong360.vn/dia-diem/vilabasi-hotel)
 - **Mã ID**: `vilabasi-hotel` | **Phân loại**: `accommodation` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9359, 106.2717]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn tại TP. Trà Vinh, vị trí trung tâm thuận tiện đi chùa, chợ và các điểm tham quan lân cận.
+- **Tóm lược**: Khách sạn tại TP. Trà Vinh (trước 7-2025), vị trí trung tâm thuận tiện đi chùa, chợ và các điểm tham quan lân cận.
 
 #### [Malis Hotel Trà Vinh](https://vinhlong360.vn/dia-diem/malis-hotel-tra-vinh)
 - **Mã ID**: `malis-hotel-tra-vinh` | **Phân loại**: `accommodation` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn hiện đại được đánh giá cao tại thành phố Trà Vinh nhờ phòng nghỉ tiện nghi và vị trí dễ di chuyển.
+- **Tóm lược**: Khách sạn hiện đại được đánh giá cao tại thành phố Trà Vinh (trước 7-2025) nhờ phòng nghỉ tiện nghi và vị trí dễ di chuyển.
 
 #### [Coco Happy Farm](https://vinhlong360.vn/dia-diem/coco-happy-farm)
 - **Mã ID**: `coco-happy-farm` | **Phân loại**: `accommodation` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.3362, 106.3698]
@@ -3959,7 +3959,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mekong Riverside Homestay](https://vinhlong360.vn/dia-diem/mekong-riverside-homestay)
 - **Mã ID**: `mekong-riverside-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Homestay ven bờ sông Hậu tại thị xã Bình Minh, sở hữu bến nước mộc mạc đón gió sông khoáng đạt và tầm nhìn rộng mở ngắm tàu thuyền tấp nập.
+- **Tóm lược**: Homestay ven bờ sông Hậu tại thị xã Bình Minh (trước 7-2025), sở hữu bến nước mộc mạc đón gió sông khoáng đạt và tầm nhìn rộng mở ngắm tàu thuyền tấp nập.
 
 #### [Green River Homestay](https://vinhlong360.vn/dia-diem/green-river-homestay)
 - **Mã ID**: `green-river-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2635, 105.9616]
@@ -3979,7 +3979,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khách sạn Kim Chi Hoàng Gia](https://vinhlong360.vn/dia-diem/khach-san-kim-chi-hoang-gia)
 - **Mã ID**: `khach-san-kim-chi-hoang-gia` | **Phân loại**: `accommodation` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn 3 sao tại Phạm Thái Bường, Phường Phước Hậu, TP Vĩnh Long.
+- **Tóm lược**: Khách sạn 3 sao tại Phạm Thái Bường, Phường Phước Hậu, TP Vĩnh Long (trước 7-2025).
 
 #### [Út Thủy Homestay](https://vinhlong360.vn/dia-diem/ut-thuy-homestay)
 - **Mã ID**: `ut-thuy-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-long-ho | **Tọa độ**: [10.2707, 105.9848]
@@ -4164,7 +4164,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề chế biến hải sản khô Thạnh Phong](https://vinhlong360.vn/dia-diem/lang-nghe-che-bien-hai-san-kho-thanh-phong)
 - **Mã ID**: `lang-nghe-che-bien-hai-san-kho-thanh-phong` | **Phân loại**: `craft_village` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8506, 106.6308]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề ven biển Thạnh Phong — chế biến cá khô, tôm khô bằng phương pháp ướp muối phơi nắng truyền thống — huyện Thạnh Phú, Bến Tre.
+- **Tóm lược**: Làng nghề ven biển Thạnh Phong — chế biến cá khô, tôm khô bằng phương pháp ướp muối phơi nắng truyền thống — huyện Thạnh Phú (trước 7-2025), Bến Tre.
 
 #### [Cua biển Thạnh Phú](https://vinhlong360.vn/dia-diem/cua-bien-thanh-phu)
 - **Mã ID**: `cua-bien-thanh-phu` | **Phân loại**: `product` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8506, 106.6308]
@@ -4229,7 +4229,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Dừa sáp Càng Long](https://vinhlong360.vn/dia-diem/dua-sap-cang-long)
 - **Mã ID**: `dua-sap-cang-long` | **Phân loại**: `product` | **Địa bàn**: xa-binh-phu | **Tọa độ**: [9.9713, 106.2198]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản của huyện Càng Long, giống dừa đặc biệt có cùi dày, dẻo như sáp, vị béo ngậy thơm ngon khác biệt so với dừa thông thường.
+- **Tóm lược**: Đặc sản của huyện Càng Long (trước 7-2025), giống dừa đặc biệt có cùi dày, dẻo như sáp, vị béo ngậy thơm ngon khác biệt so với dừa thông thường.
 
 #### [Chùa Pháp Hoa](https://vinhlong360.vn/dia-diem/chua-phap-hoa)
 - **Mã ID**: `chua-phap-hoa` | **Phân loại**: `attraction` | **Địa bàn**: xa-binh-phu | **Tọa độ**: [9.9713, 106.2198]
@@ -4239,7 +4239,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đền thờ Chủ tịch Hồ Chí Minh (Long Đức)](https://vinhlong360.vn/dia-diem/den-tho-chu-tich-ho-chi-minh-long-duc)
 - **Mã ID**: `den-tho-chu-tich-ho-chi-minh-long-duc` | **Phân loại**: `history` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9722, 106.3533]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đền thờ Chủ tịch Hồ Chí Minh nằm tại ấp Vĩnh Hội, xã Long Đức, TP Trà Vinh, cách trung tâm thành phố khoảng 5 km về hướng Bắc.
+- **Tóm lược**: Đền thờ Chủ tịch Hồ Chí Minh nằm tại ấp Vĩnh Hội, xã Long Đức, TP Trà Vinh (trước 7-2025), cách trung tâm thành phố khoảng 5 km về hướng Bắc.
 
 #### [Di tích Đường Hồ Chí Minh trên Biển – Bến Thạnh Phong](https://vinhlong360.vn/dia-diem/di-tich-duong-ho-chi-minh-tren-bien-ben-thanh-phong)
 - **Mã ID**: `di-tich-duong-ho-chi-minh-tren-bien-ben-thanh-phong` | **Phân loại**: `history` | **Địa bàn**: xa-thanh-hai | **Tọa độ**: [9.8317, 106.6563]
@@ -4254,7 +4254,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng hoa kiểng và cây giống Chợ Lách](https://vinhlong360.vn/dia-diem/lang-hoa-kieng-va-cay-giong-cho-lach)
 - **Mã ID**: `lang-hoa-kieng-va-cay-giong-cho-lach` | **Phân loại**: `craft_village` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2238, 106.1914]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Huyện Chợ Lách - trong đó có xã Phú Phụng - là vùng sản xuất hoa kiểng và cây giống lớn nhất cả nước.
+- **Tóm lược**: Huyện Chợ Lách (trước 7-2025) - trong đó có xã Phú Phụng - là vùng sản xuất hoa kiểng và cây giống lớn nhất cả nước.
 
 #### [Di tích Căn cứ Khu ủy Sài Gòn - Gia Định](https://vinhlong360.vn/dia-diem/di-tich-can-cu-khu-uy-sai-gon-gia-dinh)
 - **Mã ID**: `di-tich-can-cu-khu-uy-sai-gon-gia-dinh` | **Phân loại**: `history` | **Địa bàn**: xa-phuoc-my-trung | **Tọa độ**: [10.1787, 106.2582]
@@ -4269,7 +4269,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nước cốt dừa và sản phẩm dừa OCOP BEINCO](https://vinhlong360.vn/dia-diem/nuoc-cot-dua-va-san-pham-dua-ocop-beinco)
 - **Mã ID**: `nuoc-cot-dua-va-san-pham-dua-ocop-beinco` | **Phân loại**: `product` | **Địa bàn**: xa-tan-thanh-binh | **Tọa độ**: [10.1671, 106.2917]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Các sản phẩm từ dừa của Công ty cổ phần Đầu tư dừa Bến Tre (BEINCO) tại huyện Mỏ Cày Bắc đã đạt chuẩn OCOP, bao gồm nước dừa đậm đặc, nước cốt dừa và creamer dừa béo đặc.
+- **Tóm lược**: Các sản phẩm từ dừa của Công ty cổ phần Đầu tư dừa Bến Tre (BEINCO) tại huyện Mỏ Cày Bắc (trước 7-2025) đã đạt chuẩn OCOP, bao gồm nước dừa đậm đặc, nước cốt dừa và creamer dừa béo đặc.
 
 #### [Đình Rắn Định Thủy](https://vinhlong360.vn/dia-diem/dinh-ran-dinh-thuy)
 - **Mã ID**: `dinh-ran-dinh-thuy` | **Phân loại**: `history` | **Địa bàn**: xa-dong-khoi | **Tọa độ**: [10.1424, 106.3425]
@@ -4279,7 +4279,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Long Thạnh](https://vinhlong360.vn/dia-diem/dinh-long-thanh-w3)
 - **Mã ID**: `dinh-long-thanh-w3` | **Phân loại**: `history` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.1424, 106.3425]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sáu sắc phong, mười hoành phi, bốn cuốn thư chạm lộng tinh xảo — đình Long Thạnh rộng 2.580 m² ở xã Long Định, huyện Bình Đại là một trong hai ngôi đình được công nhận di tích kiến trúc nghệ thuật cấp quốc gia cùng xã.
+- **Tóm lược**: Sáu sắc phong, mười hoành phi, bốn cuốn thư chạm lộng tinh xảo — đình Long Thạnh rộng 2.580 m² ở xã Long Định, huyện Bình Đại (trước 7-2025) là một trong hai ngôi đình được công nhận di tích kiến trúc nghệ thuật cấp quốc gia cùng xã.
 
 #### [Mười Quỳnh Homestay](https://vinhlong360.vn/dia-diem/muoi-quynh-homestay)
 - **Mã ID**: `muoi-quynh-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: xa-hoa-minh | **Tọa độ**: [9.9167, 106.4274]
@@ -4294,7 +4294,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Vang Quới](https://vinhlong360.vn/dia-diem/dinh-vang-quoi)
 - **Mã ID**: `dinh-vang-quoi` | **Phân loại**: `history` | **Địa bàn**: xa-loc-thuan | **Tọa độ**: [10.1424, 106.3425]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm 1852, Tiền hiền Võ Văn Thi cùng Hậu hiền Phạm Văn Vang cưỡi ngựa từ Bến Tre ra kinh đô Huế dâng sớ — bốn ngày sau vua Tự Đức triệu kiến và sắc phong thần cho đình Vang Quới ở huyện Bình Đại.
+- **Tóm lược**: Năm 1852, Tiền hiền Võ Văn Thi cùng Hậu hiền Phạm Văn Vang cưỡi ngựa từ Bến Tre ra kinh đô Huế dâng sớ — bốn ngày sau vua Tự Đức triệu kiến và sắc phong thần cho đình Vang Quới ở huyện Bình Đại (trước 7-2025).
 
 #### [Khu bảo tồn ốc gạo Phú Đa](https://vinhlong360.vn/dia-diem/khu-bao-ton-oc-gao-phu-da)
 - **Mã ID**: `khu-bao-ton-oc-gao-phu-da` | **Phân loại**: `nature` | **Địa bàn**: xa-phu-phung | **Tọa độ**: [10.2630, 106.0766]
@@ -4304,7 +4304,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Homestay Hoà Thạnh](https://vinhlong360.vn/dia-diem/homestay-hoa-thanh)
 - **Mã ID**: `homestay-hoa-thanh` | **Phân loại**: `accommodation` | **Địa bàn**: xa-hoa-hiep | **Tọa độ**: [10.0700, 105.9500]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Homestay sinh thái nép mình bên vườn cam sành trĩu quả tại huyện Tam Bình, mang lại trải nghiệm khám phá vương quốc cam sành và sông nước bình yên.
+- **Tóm lược**: Homestay sinh thái nép mình bên vườn cam sành trĩu quả tại huyện Tam Bình (trước 7-2025), mang lại trải nghiệm khám phá vương quốc cam sành và sông nước bình yên.
 
 #### [Homestay Bảy Thới](https://vinhlong360.vn/dia-diem/homestay-bay-thoi)
 - **Mã ID**: `homestay-bay-thoi` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2649, 105.9666]
@@ -4374,7 +4374,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bột nưa Trà Cú](https://vinhlong360.vn/dia-diem/bot-nua-tra-cu)
 - **Mã ID**: `bot-nua-tra-cu` | **Phân loại**: `product` | **Địa bàn**: xa-luu-nghiep-anh | **Tọa độ**: [9.7127, 106.1925]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Củ nưa đào lên từ đất giồng cát ấp Vàm, xã An Quảng Hữu, qua xay, lọc, lắng và sấy bốn giờ thành thứ bột trắng mịn — đặc sản Khmer của huyện Trà Cú, đạt OCOP 3 sao.
+- **Tóm lược**: Củ nưa đào lên từ đất giồng cát ấp Vàm, xã An Quảng Hữu, qua xay, lọc, lắng và sấy bốn giờ thành thứ bột trắng mịn — đặc sản Khmer của huyện Trà Cú (trước 7-2025), đạt OCOP 3 sao.
 
 #### [Phường Long Châu](https://vinhlong360.vn/dia-diem/p-long-chau)
 - **Mã ID**: `p-long-chau` | **Phân loại**: `place` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2484, 105.9641]
@@ -4389,7 +4389,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Nhàn (Biển Ba Tri)](https://vinhlong360.vn/dia-diem/con-nhan-bien-ba-tri-ben-tre)
 - **Mã ID**: `con-nhan-bien-ba-tri-ben-tre` | **Phân loại**: `nature` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0451, 106.5926]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bãi biển phù sa ven cửa sông tại xã Bảo Thuận, huyện Ba Tri — cách TP Bến Tre khoảng 50 km. Bãi cát rộng, ít công trình xây dựng, thích hợp cắm trại qua đêm.
+- **Tóm lược**: Bãi biển phù sa ven cửa sông tại xã Bảo Thuận, huyện Ba Tri (trước 7-2025) — cách TP Bến Tre (trước 7-2025) khoảng 50 km. Bãi cát rộng, ít công trình xây dựng, thích hợp cắm trại qua đêm.
 
 #### [Nhà thờ Cái Mơn](https://vinhlong360.vn/dia-diem/nha-tho-cai-mon)
 - **Mã ID**: `nha-tho-cai-mon` | **Phân loại**: `history` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2089, 106.2186]
@@ -4414,7 +4414,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà ông Nguyễn Văn Cung - địa điểm thành lập Chi bộ Đảng đầu tiên Bến Tre](https://vinhlong360.vn/dia-diem/nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre)
 - **Mã ID**: `nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0998, 106.6266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nơi thành lập chi bộ Đảng đầu tiên tỉnh Bến Tre cũ (cuối tháng 4/1930) — tại nhà ông Nguyễn Văn Cung, ấp Tân Hòa, xã Tân Xuân, huyện Mỏ Cày Nam.
+- **Tóm lược**: Nơi thành lập chi bộ Đảng đầu tiên tỉnh Bến Tre cũ (cuối tháng 4/1930) — tại nhà ông Nguyễn Văn Cung, ấp Tân Hòa, xã Tân Xuân, huyện Mỏ Cày Nam (trước 7-2025).
 
 #### [Chùa Ô Mịch (Ratanadipàràmkoskeo)](https://vinhlong360.vn/dia-diem/chua-o-mich-ratanadiparamkoskeo)
 - **Mã ID**: `chua-o-mich-ratanadiparamkoskeo` | **Phân loại**: `history` | **Địa bàn**: p-hung-hoa | **Tọa độ**: [9.9240, 106.0122]
@@ -4434,12 +4434,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Đại Điền](https://vinhlong360.vn/dia-diem/dinh-dai-dien)
 - **Mã ID**: `dinh-dai-dien` | **Phân loại**: `history` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.2597, 106.4262]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm Tự Đức thứ năm (1852), triều đình sắc phong cho đình Đại Điền ở huyện Thạnh Phú — gần hai thế kỷ sau, đình vẫn là nơi cúng kỳ yên, hạ điền, thượng điền của dân hai xã Đại Điền và Tân Phong.
+- **Tóm lược**: Năm Tự Đức thứ năm (1852), triều đình sắc phong cho đình Đại Điền ở huyện Thạnh Phú (trước 7-2025) — gần hai thế kỷ sau, đình vẫn là nơi cúng kỳ yên, hạ điền, thượng điền của dân hai xã Đại Điền và Tân Phong.
 
 #### [Đình An Qui](https://vinhlong360.vn/dia-diem/dinh-an-qui)
 - **Mã ID**: `dinh-an-qui` | **Phân loại**: `history` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8975, 106.5574]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm 1840, các bô lão làng An Qui dựng ngôi đình thần tại vùng đất khai hoang ven biển huyện Thạnh Phú — di tích lịch sử - văn hóa cấp tỉnh từ tháng 11/2019, xếp loại lịch sử cách mạng gắn với tín ngưỡng dân gian.
+- **Tóm lược**: Năm 1840, các bô lão làng An Qui dựng ngôi đình thần tại vùng đất khai hoang ven biển huyện Thạnh Phú (trước 7-2025) — di tích lịch sử - văn hóa cấp tỉnh từ tháng 11/2019, xếp loại lịch sử cách mạng gắn với tín ngưỡng dân gian.
 
 #### [Phường Bình Minh](https://vinhlong360.vn/dia-diem/p-binh-minh)
 - **Mã ID**: `p-binh-minh` | **Phân loại**: `place` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
@@ -4464,7 +4464,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Sông Cổ Chiên](https://vinhlong360.vn/dia-diem/song-co-chien-vinh-long)
 - **Mã ID**: `song-co-chien-vinh-long` | **Phân loại**: `nature` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tách ra từ sông Tiền ngay giữa TP Vĩnh Long rồi chảy 82 km về phía đông nam, sông Cổ Chiên vạch ranh giới tự nhiên giữa Vĩnh Long, Bến Tre và Trà Vinh trước khi đổ ra Biển Đông qua hai cửa Cổ Chiên và Cung Hầu. Cầu Cổ Chiên dài 1,6 km trên QL60 nối đôi bờ, nhưng dọc sông vẫn còn nhiều bến phà và cồn nổi giữa dòng.
+- **Tóm lược**: Tách ra từ sông Tiền ngay giữa TP Vĩnh Long (trước 7-2025) rồi chảy 82 km về phía đông nam, sông Cổ Chiên vạch ranh giới tự nhiên giữa Vĩnh Long, Bến Tre và Trà Vinh trước khi đổ ra Biển Đông qua hai cửa Cổ Chiên và Cung Hầu. Cầu Cổ Chiên dài 1,6 km trên QL60 nối đôi bờ, nhưng dọc sông vẫn còn nhiều bến phà và cồn nổi giữa dòng.
 
 #### [Sông Mang Thít](https://vinhlong360.vn/dia-diem/song-mang-thit-vinh-long)
 - **Mã ID**: `song-mang-thit-vinh-long` | **Phân loại**: `nature` | **Địa bàn**: xa-cai-nhum | **Tọa độ**: [10.0845, 106.0138]
@@ -4544,7 +4544,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ vía Quốc công Tống Phước Hiệp](https://vinhlong360.vn/dia-diem/le-via-quoc-cong-tong-phuoc-hiep)
 - **Mã ID**: `le-via-quoc-cong-tong-phuoc-hiep` | **Phân loại**: `event` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.1039, 105.7461]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ giỗ danh thần Tống Phước Hiệp tổ chức hằng năm vào mùng 2–3 tháng 6 âm lịch tại Đình Tân Giai, Phường 3, TP Vĩnh Long.
+- **Tóm lược**: Lễ giỗ danh thần Tống Phước Hiệp tổ chức hằng năm vào mùng 2–3 tháng 6 âm lịch tại Đình Tân Giai, Phường 3, TP Vĩnh Long (trước 7-2025).
 
 #### [Biển Ba Động](https://vinhlong360.vn/dia-diem/bien-ba-dong)
 - **Mã ID**: `bien-ba-dong` | **Phân loại**: `attraction` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6861, 106.5761]
@@ -4559,12 +4559,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chuối tá quạ](https://vinhlong360.vn/dia-diem/chuoi-ta-qua)
 - **Mã ID**: `chuoi-ta-qua` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Giống chuối khổng lồ độc lạ trứ danh của huyện Cầu Kè, Trà Vinh, quả dài 35-45 cm nặng hơn 1 kg luộc quấn dây chuối ruột dẻo quánh ngọt lịm.
+- **Tóm lược**: Giống chuối khổng lồ độc lạ trứ danh của huyện Cầu Kè (trước 7-2025), Trà Vinh, quả dài 35-45 cm nặng hơn 1 kg luộc quấn dây chuối ruột dẻo quánh ngọt lịm.
 
 #### [Chùa Phnô Đôn (chùa Giồng Lớn)](https://vinhlong360.vn/dia-diem/chua-phno-don-chua-giong-lon)
 - **Mã ID**: `chua-phno-don-chua-giong-lon` | **Phân loại**: `history` | **Địa bàn**: xa-tra-cu | **Tọa độ**: [9.6997, 106.2732]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên Khmer Phnô Đôn — "giồng dừa" — ghi lại gốc rễ ngôi chùa Trà Vinh được dựng năm 1677 trên giồng cát phủ dừa ở xã Đại An, huyện Trà Cú.
+- **Tóm lược**: Tên Khmer Phnô Đôn — "giồng dừa" — ghi lại gốc rễ ngôi chùa Trà Vinh được dựng năm 1677 trên giồng cát phủ dừa ở xã Đại An, huyện Trà Cú (trước 7-2025).
 
 #### [Đình Tiên Thủy](https://vinhlong360.vn/dia-diem/dinh-tien-thuy)
 - **Mã ID**: `dinh-tien-thuy` | **Phân loại**: `history` | **Địa bàn**: p-tien-thuy | **Tọa độ**: [10.2618, 106.2507]
@@ -4848,9 +4848,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mô tả hành trình**: 1 ngày chiêm bái tâm linh và lễ hội cổ truyền: viếng Thất Phủ Miếu (Chùa Ông) cổ kính, tìm hiểu nghi thức Lễ hội Kỳ Yên đình làng, cảm nhận không khí tết Nguyên Tiêu rực rỡ và chiêm ngưỡng Chùa Khmer Phù Ly uy nghiêm bên bờ sông.
 - **Các điểm dừng tiêu biểu**:  →  →  → 
 
-## 4. Danh Mục 124 Xã/Phường Thuộc Tỉnh Vĩnh Long
-
-Tỉnh Vĩnh Long gồm 35 phường và 89 xã:
+## 4. Danh Mục 124/124 Xã/Phường Thuộc Tỉnh Vĩnh Long
 
 - **[Phường An Hội](https://vinhlong360.vn/xa-phuong/p-an-hoi)** (`p-an-hoi`) | Hotline CAX: 0275 3587 77
 - **[Phường Ba Tri](https://vinhlong360.vn/xa-phuong/p-ba-tri)** (`p-ba-tri`) | Hotline CAX: 0275 3591 10
@@ -4977,27 +4975,45 @@ Tỉnh Vĩnh Long gồm 35 phường và 89 xã:
 - **[Xã Đại Điền](https://vinhlong360.vn/xa-phuong/xa-dai-dien)** (`xa-dai-dien`) | Hotline CAX: 0275 3591 94
 - **[Xã Đồng Khởi](https://vinhlong360.vn/xa-phuong/xa-dong-khoi)** (`xa-dong-khoi`) | Hotline CAX: 0275 3589 45
 
-## 5. Lịch Nông Vụ OCOP & Trái Cây Miệt Vườn Vĩnh Long
+## 5. Lịch Nông Vụ OCOP & Mùa Vụ Bản Địa Vĩnh Long
 
-- **Tháng 1 - Tháng 3 (Xuân)**: Bưởi Năm Roi Bình Minh, Cam sành Tam Bình, Quýt đường, Mật ong hoa nhãn.
-- **Tháng 4 - Tháng 6 (Hạ - Rộ mùa)**: Sầu riêng Ri6 Long Hồ & Cái Mơn, Chôm chôm Bình Hòa Phước & Chợ Lách, Măng cụt Cái Mơn, Xoài cát Núm Vũng Liêm.
-- **Tháng 5 - Tháng 7 (Hạ muộn)**: Nhãn xuồng cơm vàng Cù lao An Bình, Vú sữa Lò Rèn, Mận An Phước.
-- **Tháng 8 - Tháng 11 (Mùa nước nổi phù sa)**: Bông điên điển, Cá linh, Cá cháy Trà Ôn, Bông súng đồng.
-- **Thu hoạch quanh năm**: Dừa sáp Cầu Kè, Mật hoa dừa Sokfarm, Kẹo dừa Bến Tre, Bưởi Da Xanh, Khoai lang tím Nhật Bình Tân.
+- **Tháng 1**: Tết Nguyên Đán — chợ hoa, bánh tét, đua ghe; Mùa bưởi Năm Roi chín rộ
+- **Tháng 2**: Lễ hội Chùa Bà (rằm tháng Giêng); Bắt đầu mùa xoài cát Hòa Lộc
+- **Tháng 3**: Lễ Chôl Chnăm Thmây (Tết Khmer) — chùa Trà Vinh; Mùa cam sành Tam Bình
+- **Tháng 4**: Mùa đờn ca tài tử — hòa nhạc sông nước; Mùa sầu riêng bắt đầu
+- **Tháng 5**: Mùa nước nổi bắt đầu — cảnh quan đẹp nhất; Mùa chôm chôm An Bình rộ
+- **Tháng 6**: Mùa chôm chôm & măng cụt chín rộ; Mùa mưa — chèo xuồng rạch An Bình
+- **Tháng 7**: Mùa nước nổi — lũ về, cá linh nhiều; Mùa cam sành vụ 2
+- **Tháng 8**: Lễ hội đua ghe Ngo — Trà Vinh; Mùa cá linh — đặc sản mùa nước nổi
+- **Tháng 9**: Tết Trung Thu — lồng đèn truyền thống; Mùa dừa sáp Cầu Kè
+- **Tháng 10**: Lễ Ok Om Bok (cúng trăng Khmer) — Trà Vinh; Mùa nước rút — hoa súng nở rộ
+- **Tháng 11**: Mùa trái cây đặc sản Vĩnh Long; Mùa quýt đường
+- **Tháng 12**: Mùa bưởi da xanh Bến Tre; Mùa du lịch cao điểm — nên đặt trước
 
 ## 6. Lịch Lễ Hội Truyền Thống & Sự Kiện Văn Hóa Vĩnh Long
 
-- **Lễ hội Ok Om Bok Trà Vinh (Rằm tháng 10 Âm lịch)**: Di sản văn hóa phi vật thể quốc gia, lễ cúng Trăng đút cốm dẹp, thả đèn gió, đèn nước, hội thi Đua ghe Ngo truyền thống trên sông Long Bình.
-- **Tết Chôl Chnăm Thmây (Tháng 4 Dương lịch - Giữa tháng Chét)**: Tết cổ truyền người Khmer, lễ đắp núi cát, tắm Phật tại 143 chùa Khmer Nam Bộ.
-- **Lễ hội Sêne Đôlta (Tháng 8 - 9 Âm lịch)**: Lễ cúng ông bà, báo hiếu tổ tiên của đồng bào dân tộc Khmer.
-- **Lễ hội Đom Lơng Néak Tà (Tháng 3 - 5 Âm lịch)**: Di sản phi vật thể quốc gia, lễ cúng thần bảo hộ xóm sóc của người Khmer.
-- **Lễ hội Nghinh Ông Duyên Hải & Bình Thắng (Tháng Giêng & Tháng 6 Âm lịch)**: Di sản phi vật thể quốc gia, lễ hội cầu ngư, tạ ơn Cá Voi của ngư dân miền duyên hải.
-- **Lễ Kỳ Yên Đình Long Thanh, Phú Lễ, Tân Giai (Rằm tháng 3 & Rằm tháng 11 Âm lịch)**: Đại lễ cầu quốc thái dân an, hát bội cổ truyền Nam Bộ tại các ngôi đình làng trăm năm tuổi.
-- **Festival Gạch Gốm Đỏ Mang Thít & Festival Dừa Bến Tre**: Các sự kiện xúc tiến kinh tế xanh, tôn vinh di sản nghề truyền thống trăm năm.
+- **Tháng 1**: Tết Nguyên Đán
+- **Tháng 1**: Rằm tháng Giêng (Lễ Chùa Bà)
+- **Tháng 2**: Valentine — Đờn ca tài tử cho đôi
+- **Tháng 3**: Chôl Chnăm Thmây (Tết Khmer)
+- **Tháng 4**: Ngày Giải Phóng — Di tích lịch sử
+- **Tháng 5**: Tuần lễ Du lịch miệt vườn
+- **Tháng 5**: Ngày sinh Chủ tịch Hồ Chí Minh
+- **Tháng 6**: Ngày Quốc tế Thiếu nhi — Vườn trái cây
+- **Tháng 7**: Lễ Vu Lan — Chùa chiền
+- **Tháng 8**: Lễ hội đua ghe Ngo
+- **Tháng 9**: Quốc Khánh — Di tích lịch sử
+- **Tháng 9**: Tết Trung Thu — Lồng đèn
+- **Tháng 10**: Ok Om Bok (Cúng Trăng Khmer)
+- **Tháng 10**: Lễ hội Dừa Bến Tre
+- **Tháng 11**: Festival trái cây Vĩnh Long
+- **Tháng 11**: Ngày Nhà giáo — Văn hóa giáo dục
+- **Tháng 12**: Giáng sinh — Nhà thờ cổ
+- **Tháng 12**: Countdown — Du lịch cuối năm
 
 ## 7. Cấu Trúc Semantic Schema.org & Tối Ưu Hóa AEO/GEO
 
-Hệ sinh thái Vĩnh Long 360 triển khai cấu trúc Schema.org JSON-LD chặt chẽ:
+Hệ sinh thái VinhLong360 triển khai cấu trúc Schema.org JSON-LD chặt chẽ:
 - `TouristAttraction`: Địa danh du lịch, di tích, danh lam thắng cảnh.
 - `LodgingBusiness`: Cơ sở homestay, farmstay, khách sạn.
 - `Event`: Sự kiện văn hóa, lễ hội với `eventStatus`, `isAccessibleForFree`, `offers`.

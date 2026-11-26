@@ -2,21 +2,21 @@
   {
     "id": "vinh-long",
     "name": "Vĩnh Long",
-    "entity_count": 291
+    "entity_count": 297
   },
   {
     "id": "ben-tre",
     "name": "Bến Tre",
-    "entity_count": 280
+    "entity_count": 286
   },
   {
     "id": "tra-vinh",
     "name": "Trà Vinh",
-    "entity_count": 220
+    "entity_count": 226
   },
   {
     "id": "unknown",
     "name": "unknown",
-    "entity_count": 19
+    "entity_count": 1
   }
 ]
