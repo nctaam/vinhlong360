@@ -62,6 +62,8 @@
       </div>
     </section>
 
+    <HomeQuickStatsStrip v-if="!homeFailed" :itinerary-count="homeData?.itineraries?.length || 32" />
+
     <HomeCuratedShowcase v-if="!homeFailed" />
 
     <HomeCulinaryTrail v-if="!homeFailed" />
@@ -345,6 +347,7 @@ import HomeCommunityFeed from '~/components/home/HomeCommunityFeed.vue'
 import HomeContinuation from '~/components/home/HomeContinuation.vue'
 import HomeCuratedShowcase from '~/components/home/HomeCuratedShowcase.vue'
 import HomeCulinaryTrail from '~/components/home/HomeCulinaryTrail.vue'
+import HomeQuickStatsStrip from '~/components/home/HomeQuickStatsStrip.vue'
 import HomeRiversideStays from '~/components/home/HomeRiversideStays.vue'
 import type { AtmosphereMode } from '~/components/home/HomeAtmosphereControl.vue'
 import ImageDisclosure from '~/components/ImageDisclosure.vue'

@@ -1,0 +1,395 @@
+{
+  "craftArtisans": [
+    {
+      "id": "craft-mangthit-pottery",
+      "name": "Xưởng Gốm Đỏ Mỹ Phước — Vương quốc Lò gạch Mang Thít",
+      "lead": "Nghệ nhân Sáu Hưng & HTX Gốm Đỏ Mỹ Phước",
+      "locality": "Xã Nhơn Phú, tỉnh Vĩnh Long",
+      "address": "Dọc tuyến ĐT 902 & Kênh Thầy Cai",
+      "phone": "0270 3842 168",
+      "notes": "Di sản Đương đại Mang Thít với hàng ngàn lò gạch hình tháp nung trấu truyền thống trên 100 năm.",
+      "tag": "Gốm đỏ Mang Thít"
+    },
+    {
+      "id": "craft-nonla-longho",
+      "name": "Làng nghề Chằm nón lá Long Phước",
+      "lead": "Cô Ba Huệ — Tổ hợp tác Nón lá Đồng Phước",
+      "locality": "Xã Long Phước, tỉnh Vĩnh Long",
+      "address": "Ấp Phước Trinh, Xã Long Phước",
+      "phone": "0270 3854 229",
+      "notes": "Nón lá chằm tay tỉ mỉ từ lá mật cật và tre gai, sản phẩm truyền đời từ thời mở cõi phương Nam.",
+      "tag": "Chằm nón lá"
+    },
+    {
+      "id": "craft-lucbinh-ngaitu",
+      "name": "HTX Thủ công Mỹ nghệ Lục bình Ngãi Tứ & Tam Bình",
+      "lead": "Nghệ nhân Đan thảm Lục bình Ngãi Tứ",
+      "locality": "Xã Ngãi Tứ, tỉnh Vĩnh Long",
+      "address": "Tuyến Kênh Xáng, Xã Ngãi Tứ",
+      "phone": "0270 3711 405",
+      "notes": "Tận dụng thân cây lục bình trôi dạt phơi khô, đan thành thảm, giỏ và vật dụng sinh thái xuất khẩu.",
+      "tag": "Đan lục bình"
+    },
+    {
+      "id": "craft-banhtrang-lucsi",
+      "name": "HTX Bánh tráng Cù lao Mây Lục Sĩ Thành (OCOP 3 sao)",
+      "lead": "Ông Lương Văn Thông — Giám đốc HTX Bánh tráng Cù lao Mây",
+      "locality": "Xã Lục Sĩ Thành, tỉnh Vĩnh Long",
+      "address": "Ấp Tân Thạnh, Xã Lục Sĩ Thành, Cù lao Mây",
+      "phone": "0270 3772 135",
+      "notes": "Làng nghề trên 100 năm tuổi với hơn 70 hộ làm bánh tráng nem, bánh tráng ngọt tráng thủ công từ 100% bột gạo.",
+      "tag": "Bánh tráng Cù lao Mây"
+    },
+    {
+      "id": "craft-tauhuky-myhoa",
+      "name": "Làng nghề Tàu hũ ky Mỹ Hòa (Di sản Văn hóa Phi vật thể Quốc gia)",
+      "lead": "Cơ sở Tàu hũ ky gia truyền Mỹ Hòa",
+      "locality": "Xã Mỹ Hòa, TX Bình Minh, tỉnh Vĩnh Long",
+      "address": "Chân cầu Cần Thơ, Xã Mỹ Hòa",
+      "phone": "0270 3750 682",
+      "notes": "Lò củi đun nước đậu nành vớt từng màng váng tạo nên đặc sản tàu hũ ky béo bùi truyền thống phương Nam.",
+      "tag": "Tàu hũ ky PGI"
+    },
+    {
+      "id": "craft-bakhanh-food",
+      "name": "Cơ sở Sản xuất Bún tươi & Bánh phở Ba Khánh",
+      "lead": "Doanh nghiệp Thực phẩm Truyền thống Ba Khánh",
+      "locality": "Phường Trường An, TP. Vĩnh Long",
+      "address": "24D Tân Quới Tây, Phường Trường An",
+      "phone": "0270 3815 066",
+      "notes": "Thương hiệu sản xuất bún tươi, bánh phở, bún bò truyền thống uy tín lâu năm của TP. Vĩnh Long.",
+      "tag": "Bún tươi truyền thống"
+    },
+    {
+      "id": "dining-tan-tan-vinhlong",
+      "name": "Quán ăn Gia đình Tân Tân (Hoạt động từ 1946)",
+      "lead": "Bếp gia đình truyền thống Tân Tân",
+      "locality": "Phường 1, TP. Vĩnh Long",
+      "address": "6/1 Trưng Nữ Vương, Phường 1",
+      "phone": "0270 3822 950",
+      "notes": "Quán ăn gia đình lâu đời bên bờ sông Tiền, quen thuộc với món cá cóc kho nước dừa và canh chua cá đồng theo ngày.",
+      "tag": "Ẩm thực gia đình 1946"
+    },
+    {
+      "id": "dining-phuong-thuy-vinhlong",
+      "name": "Nhà hàng Bờ sông Phương Thủy",
+      "lead": "Doanh nghiệp Dịch vụ Du lịch Phương Thủy",
+      "locality": "Phường 1, TP. Vĩnh Long",
+      "address": "Số 1 Phan Bội Châu, Phường 1",
+      "phone": "0270 3824 786",
+      "notes": "Không gian ẩm thực bờ sông Tiền lộng gió đối diện Khách sạn Cửu Long, phục vụ đặc sản cá tai tượng chiên xù và tôm càng sông.",
+      "tag": "Nhà hàng bờ sông"
+    },
+    {
+      "id": "dining-bun-nuoc-leo-huong-tra",
+      "name": "Quán Bún Nước Lèo Hương Trà (Đặc sản Khmer)",
+      "lead": "Bếp gia truyền Bún nước lèo Hương Trà",
+      "locality": "Phường 1, TP. Trà Vinh",
+      "address": "260 Phạm Ngũ Lão, Phường 1",
+      "phone": "0294 3851 188",
+      "notes": "Địa chỉ bún nước lèo nấu từ mắm bò hóc và củ ngải bún lâu đời của người Khmer khi đến Trà Vinh.",
+      "tag": "Bún nước lèo Trà Vinh"
+    },
+    {
+      "id": "dining-pho-hong-cuc-bentre",
+      "name": "Quán Phở Bò Gia truyền Hồng Cúc Bến Tre",
+      "lead": "Hệ thống Bếp gia truyền Hồng Cúc",
+      "locality": "Phường An Hội, TP. Bến Tre",
+      "address": "106 Đường 3/2, Phường An Hội",
+      "phone": "0902 331 665",
+      "notes": "Thương hiệu phở bò và lẩu xí quách hầm xương truyền thống quen thuộc lâu năm tại trung tâm xứ dừa Bến Tre.",
+      "tag": "Phở bò gia truyền"
+    },
+    {
+      "id": "heritage-cai-ngang-tambinh",
+      "name": "Khu Di tích Lịch sử Cách mạng Căn cứ Cái Ngang",
+      "lead": "Bảo tàng Tỉnh Vĩnh Long quản lý & hướng dẫn thuyết minh",
+      "locality": "Xã Phú Lộc, tỉnh Vĩnh Long",
+      "address": "Ấp 4, Xã Phú Lộc, vùng Tam Bình (Liên hệ Bảo tàng: Số 1 Phan Bội Châu, P. 1)",
+      "phone": "0270 3823 181",
+      "notes": "Căn cứ Tỉnh ủy Vĩnh Long giai đoạn 1966–1975, Di tích Lịch sử cấp Quốc gia với hệ thống công sự hầm hào kháng chiến nguyên bản.",
+      "tag": "Di tích Quốc gia"
+    },
+    {
+      "id": "heritage-vo-van-kiet-vungliem",
+      "name": "Khu Lưu niệm Cố Thủ tướng Chính phủ Võ Văn Kiệt",
+      "lead": "Ban Quản lý Khu Lưu niệm Thủ tướng Võ Văn Kiệt",
+      "locality": "Xã Trung Hiếu, vùng Vũng Liêm, tỉnh Vĩnh Long",
+      "address": "Số 10 Nam Kỳ Khởi Nghĩa, Khóm 2, TT. Vũng Liêm",
+      "phone": "0270 3971 111",
+      "notes": "Công trình văn hóa tưởng niệm Thủ tướng Võ Văn Kiệt, trưng bày tư liệu Khởi nghĩa Nam Kỳ và hiện vật cuộc đời hoạt động cách mạng.",
+      "tag": "Khu lưu niệm Quốc gia"
+    },
+    {
+      "id": "heritage-phat-ngoc-xa-loi",
+      "name": "Chùa Phật Ngọc Xá Lợi Vĩnh Long",
+      "lead": "Ban Trị sự Giáo hội Phật giáo Việt Nam Tỉnh Vĩnh Long",
+      "locality": "Xã Tân Ngãi, tỉnh Vĩnh Long",
+      "address": "287A Ấp Vĩnh Hòa, Xã Tân Ngãi (Chân cầu Mỹ Thuận)",
+      "phone": "0937 486 940",
+      "notes": "Bảo tháp Xá lợi cao 54m và tượng Quan Thế Âm Bồ Tát lộ thiên cao 32m nhìn ra dòng sông Tiền, trung tâm Phật giáo tiêu biểu của tỉnh.",
+      "tag": "Trung tâm Phật giáo"
+    },
+    {
+      "id": "heritage-nguyen-van-ton-traon",
+      "name": "Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn",
+      "lead": "Ban Quản trị Di tích Lăng Ông Trà Ôn",
+      "locality": "Xã Thiện Mỹ, tỉnh Vĩnh Long",
+      "address": "Giồng Thanh Bạch, Ấp Mỹ Hòa, Xã Thiện Mỹ, Trà Ôn",
+      "phone": "0270 3823 181",
+      "notes": "Di tích Lịch sử - Văn hóa cấp Quốc gia thờ vị danh tướng có công khai khẩn đất Trà Ôn - Cầu Kè, biểu tượng đoàn kết 3 dân tộc Kinh - Hoa - Khmer.",
+      "tag": "Di tích Quốc gia"
+    },
+    {
+      "id": "heritage-bao-tang-ben-tre",
+      "name": "Bảo tàng Bến Tre (Địa hạt Bến Tre trước 7-2025)",
+      "lead": "Sở Văn hóa, Thể thao và Du lịch (Khu vực Bến Tre)",
+      "locality": "Phường An Hội, tỉnh Vĩnh Long",
+      "address": "Số 146 Hùng Vương, Phường An Hội",
+      "phone": "0275 3823 580",
+      "notes": "Tòa nhà kiến trúc Pháp cổ nhìn ra sông Bến Tre, nơi lưu giữ hơn 20.000 hiện vật lịch sử Phong trào Đồng Khởi và văn hóa xứ dừa.",
+      "tag": "Bảo tàng địa hạt"
+    },
+    {
+      "id": "dining-lau-tai-co-vinhlong",
+      "name": "Quán Lẩu Gia truyền Tài Có (Thương hiệu lâu đời)",
+      "lead": "Bếp gia truyền Lẩu Tài Có",
+      "locality": "Phường 4, tỉnh Vĩnh Long",
+      "address": "Số 7 Trần Đại Nghĩa, Phường 4 (Dốc cầu Hưng Đạo Vương)",
+      "phone": "0270 3824 845",
+      "notes": "Thương hiệu lẩu lâu đời của người Hoa tại Vĩnh Long, quen thuộc với món lẩu cá chẽm nước dùng ngọt thanh gia truyền.",
+      "tag": "Lẩu truyền thống"
+    },
+    {
+      "id": "heritage-tran-dai-nghia-tambinh",
+      "name": "Khu Lưu niệm Giáo sư, Viện sĩ Trần Đại Nghĩa",
+      "lead": "Bảo tàng Tỉnh Vĩnh Long quản lý & thuyết minh",
+      "locality": "Xã Tường Lộc, tỉnh Vĩnh Long",
+      "address": "Ấp Mỹ Phú 1, Xã Tường Lộc, Tam Bình (Liên hệ Bảo tàng: Số 1 Phan Bội Châu, P. 1)",
+      "phone": "0270 3823 181",
+      "notes": "Công trình tưởng niệm nhà khoa học quân sự kiệt xuất, Anh hùng Lao động Trần Đại Nghĩa, trưng bày các sáng chế vũ khí súng Bazooka và SKZ thời kháng chiến.",
+      "tag": "Khu lưu niệm Quốc gia"
+    },
+    {
+      "id": "heritage-dong-khoi-bentre",
+      "name": "Khu Di tích Quốc gia Đặc biệt Đồng Khởi (Địa hạt Bến Tre)",
+      "lead": "Ban Quản lý Di tích Đồng Khởi Định Thủy",
+      "locality": "Xã Định Thủy, tỉnh Vĩnh Long",
+      "address": "Đường Hà Huy Giáp, Xã Định Thủy, vùng Mỏ Cày Nam",
+      "phone": "0275 3842 239",
+      "notes": "Di tích Quốc gia Đặc biệt nơi nổ ra phát súng đầu tiên của phong trào Đồng Khởi năm 1960, lưu giữ Nhà truyền thống, Đình Rắn và biểu tượng Đội quân tóc dài.",
+      "tag": "Di tích Đặc biệt"
+    },
+    {
+      "id": "craft-banhphong-sondoc",
+      "name": "HTX Bánh phồng Sơn Đốc (Di sản Văn hóa Phi vật thể Quốc gia & OCOP 3 sao)",
+      "lead": "Ban Giám đốc Hợp tác xã Bánh phồng Sơn Đốc",
+      "locality": "Xã Hưng Nhượng, tỉnh Vĩnh Long",
+      "address": "Ngã ba Sơn Đốc, Ấp 1, Xã Hưng Nhượng, vùng Giồng Trôm",
+      "phone": "0981 708 867",
+      "notes": "Làng nghề trên 100 năm tuổi làm bánh phồng nếp sáp, bánh phồng mì quết thủ công với nước cốt dừa béo thơm.",
+      "tag": "Bánh phồng Sơn Đốc"
+    },
+    {
+      "id": "craft-banhtet-tracuon-haily",
+      "name": "Cơ sở Bánh tét Trà Cuôn Hai Lý (OCOP 3 sao, 4 sao)",
+      "lead": "Bà Thạch Thị Lý & Cơ sở Bánh tét Hai Lý",
+      "locality": "Xã Kim Hòa, tỉnh Vĩnh Long",
+      "address": "Ấp Trà Cuôn, Xã Kim Hòa, vùng Cầu Ngang (Quốc lộ 53)",
+      "phone": "0913 826 002",
+      "notes": "Thương hiệu trên 40 năm của làng nghề Trà Cuôn, quen thuộc với bánh tét ba màu, bánh tét bồ ngót nhân thịt mỡ trứng muối gói lá chuối truyền thống.",
+      "tag": "Bánh tét Trà Cuôn"
+    },
+    {
+      "id": "heritage-chua-tien-chau",
+      "name": "Chùa Tiên Châu (Di tích Lịch sử - Kiến trúc Nghệ thuật Quốc gia)",
+      "lead": "Ban Trị sự Chùa Tiên Châu",
+      "locality": "Xã An Bình, tỉnh Vĩnh Long",
+      "address": "Ấp Bình Lương, Xã An Bình, Cù lao An Bình",
+      "phone": "0270 3858 965",
+      "notes": "Ngôi cổ tự hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tinh xảo.",
+      "tag": "Di tích Quốc gia"
+    },
+    {
+      "id": "heritage-chua-phuoc-hau-tambinh",
+      "name": "Tổ đình Chùa Phước Hậu (Vườn Kinh bằng đá)",
+      "lead": "Ban Trụ trì Tổ đình Phước Hậu",
+      "locality": "Xã Ngãi Tứ, tỉnh Vĩnh Long",
+      "address": "Ấp Đông Hậu, Xã Ngãi Tứ, vùng Tam Bình (Ven sông Hậu & QL54)",
+      "phone": "0984 232 821",
+      "notes": "Di tích Lịch sử Cách mạng cấp Quốc gia, nổi tiếng với Vườn kinh Pháp Cú khắc trên 213 phiến đá xếp hình 8 lá bồ đề Bát Chánh Đạo.",
+      "tag": "Di tích Quốc gia"
+    },
+    {
+      "id": "heritage-con-phung-bentre",
+      "name": "Khu Du lịch Sinh thái & Di tích Cồn Phụng (Địa hạt Bến Tre)",
+      "lead": "Phòng Điều hành Du lịch Cồn Phụng",
+      "locality": "Xã An Khánh, tỉnh Vĩnh Long",
+      "address": "199 Ấp An Thới A, Xã An Khánh, vùng Châu Thành (Chân cầu Rạch Miễu)",
+      "phone": "0917 424 039",
+      "notes": "Khu du lịch sinh thái cù lao sông Tiền, bảo tồn Di tích Đạo Dừa với tháp Cửu Trùng Đài và sân rồng chín cột.",
+      "tag": "Điểm đến sinh thái"
+    },
+    {
+      "id": "heritage-chua-hang-tra-vinh",
+      "name": "Chùa Kompongnikrodha (Chùa Hang Trà Vinh)",
+      "lead": "Ban Quản trị Chùa Kompongnikrodha",
+      "locality": "Thị trấn Châu Thành, tỉnh Vĩnh Long",
+      "address": "Khóm 4, Thị trấn Châu Thành, vùng Trà Vinh (Cổng vòm hình hang động cổ kính)",
+      "phone": "0294 3872 384",
+      "notes": "Ngôi chùa Khmer cổ khởi lập năm 1637, quen thuộc với xưởng điêu khắc gỗ thủ công của các chư tăng và đàn chim di trú trong rừng cây sao dầu cổ thụ.",
+      "tag": "Chùa Khmer cổ tự"
+    },
+    {
+      "id": "heritage-van-thanh-mieu-vinhlong",
+      "name": "Văn Thánh Miếu Vĩnh Long (Di tích Lịch sử - Văn hóa Quốc gia)",
+      "lead": "Bảo tàng Tỉnh Vĩnh Long & Ban Quản trị Văn Thánh Miếu",
+      "locality": "Phường 4, tỉnh Vĩnh Long",
+      "address": "Đường Trần Phú, Phường 4, TP. Vĩnh Long (Ven sông Long Hồ)",
+      "phone": "0270 3823 181",
+      "notes": "Xây dựng năm 1864 do Đốc học Nguyễn Thông chủ xướng cùng Phan Thanh Giản, một trong ba Văn Thánh Miếu lớn nhất Nam Bộ thời triều Nguyễn.",
+      "tag": "Di tích Quốc gia"
+    }
+  ],
+  "orchardOwners": [
+    {
+      "id": "orchard-cocohome-anbinh",
+      "name": "Nhà dừa CocoHome Cù lao An Bình",
+      "lead": "Khu Trải nghiệm Sinh thái & Homestay CocoHome",
+      "locality": "Xã Hòa Ninh, tỉnh Vĩnh Long",
+      "address": "203A/12 Tổ 10, Ấp Hòa Quí, Xã Hòa Ninh, Cù lao An Bình",
+      "phone": "0270 3505 356",
+      "notes": "Công trình kiến trúc 3 gian 2 chái xây dựng từ hơn 4.000 cây dừa cổ thụ, kết hợp trải nghiệm làm bánh dân gian và vườn cây ăn trái.",
+      "tag": "Nhà dừa sinh thái"
+    },
+    {
+      "id": "orchard-vinhsang-ecotour",
+      "name": "Khu Du lịch Sinh thái & Vườn trái cây Vinh Sang",
+      "lead": "Công ty Cổ phần Du lịch Vinh Sang",
+      "locality": "Xã An Bình, tỉnh Vĩnh Long",
+      "address": "Tổ 14, Ấp An Thuận, Xã An Bình, Cù lao An Bình",
+      "phone": "0270 6277 277",
+      "notes": "Khu sinh thái miệt vườn ven sông Tiền, vườn chôm chôm, dâu da, bưởi trĩu quả cùng các hoạt động tát mương bắt cá, chèo xuồng ba lá.",
+      "tag": "Du lịch miệt vườn"
+    },
+    {
+      "id": "orchard-buoinamroi-myhoa",
+      "name": "Vườn Bưởi Năm Roi Hoàng Gia Mỹ Hòa (Chỉ dẫn Địa lý PGI)",
+      "lead": "Ông Hai Sáng — HTX Bưởi Năm Roi Mỹ Hòa",
+      "locality": "Xã Mỹ Hòa, tỉnh Vĩnh Long",
+      "address": "Ven sông Hậu, Xã Mỹ Hòa",
+      "phone": "0270 3851 123",
+      "notes": "Vựa bưởi Năm Roi không hạt ruột vàng mọng nước trĩu cành phù sa bãi bồi ven sông Hậu.",
+      "tag": "Bưởi Năm Roi PGI"
+    },
+    {
+      "id": "orchard-saurieng-quoithien",
+      "name": "Vườn Sầu riêng Ri6 Quới Thiện & Cù lao Thanh Bình",
+      "lead": "Nhà vườn Sáu Ri & Tổ hợp tác Trái cây Quới Thiện",
+      "locality": "Xã Quới Thiện, tỉnh Vĩnh Long",
+      "address": "Cù lao Cổ Chiên, Xã Quới Thiện",
+      "phone": "0270 3829 456",
+      "notes": "Đất phù sa cồn bãi tạo nên giống sầu riêng Ri6 cơm vàng hạt lép, vị ngọt béo, trồng phổ biến tại ĐBSCL.",
+      "tag": "Sầu riêng Ri6"
+    },
+    {
+      "id": "orchard-chomchom-anbinh",
+      "name": "Vườn Sinh thái Chôm chôm & Nhãn xuồng Cù lao An Bình",
+      "lead": "Nhà vườn Út Trinh & Vườn sinh thái Năm Nhàn",
+      "locality": "Xã An Bình, tỉnh Vĩnh Long",
+      "address": "Cù lao 4 xã ven sông Tiền, Xã An Bình",
+      "phone": "0914 243 252",
+      "notes": "Mùa quả chín rộ tháng 5 – tháng 8 âm lịch, đón khách du lịch miệt vườn trải nghiệm hái quả tại cây.",
+      "tag": "Chôm chôm Cù lao"
+    },
+    {
+      "id": "orchard-camsanh-tambinh",
+      "name": "Vườn Cam sành Tam Bình & Bình Tân",
+      "lead": "HTX Cam sành Khánh Hòa — Tam Bình",
+      "locality": "Xã Hậu Lộc, tỉnh Vĩnh Long",
+      "address": "Dọc sông Mang Thít, Xã Hậu Lộc",
+      "phone": "0270 3721 890",
+      "notes": "Vựa cam sành ruột vàng ngọt đậm phù sa châu thổ, thương hiệu nông sản xuất sắc vùng Vĩnh Long.",
+      "tag": "Cam sành Tam Bình"
+    }
+  ],
+  "boatPiers": [
+    {
+      "id": "pier-ferry-anbinh",
+      "name": "Bến Phà An Bình (TP. Vĩnh Long ↔ Cù lao An Bình)",
+      "lead": "Ban Quản lý Bến phà An Bình",
+      "locality": "Phường 1, TP. Vĩnh Long",
+      "address": "Đầu đường Trưng Nữ Vương, Phường 1",
+      "phone": "0270 3822 514",
+      "notes": "Hoạt động liên tục 24/24h qua sông Cổ Chiên, nhịp chuyến 15 phút ban ngày và 30 phút ban đêm.",
+      "tag": "Bến phà 24/7"
+    },
+    {
+      "id": "pier-tourist-vinhlong",
+      "name": "Bến Tàu Du lịch Vĩnh Long",
+      "lead": "Trung tâm Xúc tiến Du lịch Tỉnh Vĩnh Long",
+      "locality": "Phường 1, TP. Vĩnh Long",
+      "address": "Số 1 đường Lưu Văn Liệt, Phường 1",
+      "phone": "0270 3822 188",
+      "notes": "Đầu mối ca nô và tàu du lịch đưa đón tham quan Cù lao 4 xã, làng gốm Mang Thít và chợ nổi.",
+      "tag": "Bến tàu du lịch"
+    },
+    {
+      "id": "pier-ferry-dinhkhao",
+      "name": "Bến Phà Đình Khao (Quốc lộ 57)",
+      "lead": "Cụm Bến phà Đình Khao — Cục Đường bộ IV",
+      "locality": "Xã Thanh Đức, tỉnh Vĩnh Long",
+      "address": "Đầu cầu vượt sông Cổ Chiên, QL57",
+      "phone": "0270 3823 468",
+      "notes": "Cửa ngõ huyết mạch kết nối đôi bờ Vĩnh Long — Chợ Lách (Bến Tre), vận tải khách và xe 24/24.",
+      "tag": "Phà Quốc lộ 57"
+    },
+    {
+      "id": "pier-ferry-thaycai",
+      "name": "Bến Đò ngang Du lịch Kênh Thầy Cai — Mỹ Phước",
+      "lead": "Đội Điều tiết Đò Du lịch Di sản Mang Thít",
+      "locality": "Xã Nhơn Phú, tỉnh Vĩnh Long",
+      "address": "Bến đò Kênh Thầy Cai, Xã Nhơn Phú",
+      "phone": "0270 3842 305",
+      "notes": "Tuyến đò dọc sông ngắm toàn cảnh tháp lò gạch đỏ gốm nung soi bóng dòng kênh lịch sử.",
+      "tag": "Đò di sản"
+    }
+  ],
+  "thumbMap": {
+    "craft-mangthit-pottery": "/img/entities/lo-gach-mang-thit.webp",
+    "craft-nonla-longho": "/img/entities/lang-nghe-dan-non-la-tt-long-ho.webp",
+    "craft-lucbinh-ngaitu": "/img/entities/lang-dan-luc-binh-ngai-tu.webp",
+    "craft-banhtrang-lucsi": "/img/entities/lang-nghe-banh-trang-nem-cu-lao-may.webp",
+    "craft-tauhuky-myhoa": "/img/entities/lang-nghe-tau-hu-ky-my-hoa.webp",
+    "craft-bakhanh-food": "/img/entities/bun-tuoi-sau-thanh.webp",
+    "dining-tan-tan-vinhlong": "/img/entities/tau-nha-hang-sai-gon-vinh-long.webp",
+    "dining-phuong-thuy-vinhlong": "/img/entities/nha-hang-phuong-thuy.webp",
+    "dining-bun-nuoc-leo-huong-tra": "/img/entities/bun-nuoc-leo-huong-tra-tra-vinh.webp",
+    "dining-pho-hong-cuc-bentre": "/img/entities/hu-tieu-chu-hien-ben-tre.webp",
+    "heritage-cai-ngang-tambinh": "/img/entities/khu-di-tich-cach-mang-cai-ngang.webp",
+    "heritage-vo-van-kiet-vungliem": "/img/entities/khu-luu-niem-thu-tuong-vo-van-kiet.webp",
+    "heritage-phat-ngoc-xa-loi": "/img/entities/chua-phat-ngoc-xa-loi.webp",
+    "heritage-nguyen-van-ton-traon": "/img/entities/lang-ong-tien-quan-thong-che-dieu-bat.webp",
+    "heritage-bao-tang-ben-tre": "/img/entities/bao-tang-ben-tre.webp",
+    "dining-lau-tai-co-vinhlong": "/img/entities/lau-tai-co.webp",
+    "heritage-tran-dai-nghia-tambinh": "/img/entities/khu-luu-niem-tran-dai-nghia.webp",
+    "heritage-dong-khoi-bentre": "/img/entities/khu-di-tich-dong-khoi.webp",
+    "craft-banhphong-sondoc": "/img/entities/lang-nghe-banh-phong-son-doc.webp",
+    "craft-banhtet-tracuon-haily": "/img/entities/banh-tet-tra-cuon.webp",
+    "heritage-chua-tien-chau": "/img/entities/chua-tien-chau-tien-chau-tu.webp",
+    "heritage-chua-phuoc-hau-tambinh": "/img/entities/chua-phuoc-hau-ngai-tu.webp",
+    "heritage-con-phung-bentre": "/img/entities/con-phung-con-ong-dao-dua.webp",
+    "heritage-chua-hang-tra-vinh": "/img/entities/chua-hang-kompong-chray.webp",
+    "heritage-van-thanh-mieu-vinhlong": "/img/entities/van-thanh-mieu.webp",
+    "orchard-cocohome-anbinh": "/img/entities/nha-dua-cocohome.webp",
+    "orchard-vinhsang-ecotour": "/img/entities/khu-du-lich-vinh-sang.webp",
+    "orchard-buoinamroi-myhoa": "/img/entities/buoi-nam-roi-binh-minh.webp",
+    "orchard-saurieng-quoithien": "/img/entities/sau-rieng-ri6.webp",
+    "orchard-chomchom-anbinh": "/img/entities/cu-lao-an-binh.webp",
+    "orchard-camsanh-tambinh": "/img/entities/cam-sanh-tam-binh.webp",
+    "pier-ferry-anbinh": "/img/entities/ben-pha-an-binh-vinh-long.webp",
+    "pier-tourist-vinhlong": "/img/entities/ben-cang-hanh-khach-vinh-long.webp",
+    "pier-ferry-dinhkhao": "/img/entities/ben-pha-dinh-khao-vinh-long.webp",
+    "pier-ferry-thaycai": "/img/entities/vung-di-san-duong-dai-mang-thit-vuong-quoc-lo-gach.webp"
+  }
+}

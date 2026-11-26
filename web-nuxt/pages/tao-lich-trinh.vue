@@ -15,6 +15,8 @@
     </section>
 
     <!-- Guided flow indicator -->
+    <div class="smart-upgrade-callout" role="region" aria-label="Trình lập lịch trình tự động"><span>Muốn tự động gợi ý tuyến theo ngân sách, nhịp độ và con nước trong 1 chạm?</span><NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="wand" aria-hidden="true" /> Mở trình lập tự động</NuxtLink></div>
+
     <PlannerSteps :stop-count="stops.length" :active-step="activeStep" @select-step="step => activeStep = step" />
 
     <!-- Mobile Wizard Stepper Nav -->
@@ -1046,6 +1048,8 @@ await plannerAsyncData
 .dark .picker-list::-webkit-scrollbar-thumb:hover { background: rgba(var(--white-rgb),.2); }
 .dark .route-leg-info, .dark .route-total { background: rgba(var(--white-rgb),.04); }
 .dark .builder-title, .dark .stop-time-input, .dark .stop-note-input { background: var(--bg-alt); border-color: var(--line); color: var(--ink); }
+
+.smart-upgrade-callout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); }
 
 /* ── Mobile-first 3-step wizard stepper ── */
 .planner-wizard-nav { display: none; }

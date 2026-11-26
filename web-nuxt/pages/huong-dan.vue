@@ -237,14 +237,19 @@
 </template>
 
 <script setup lang="ts">
-import {
-  guideSections as sections,
-  guideTroubleshooting as troubleshooting,
-  getCoreGuideFaqs,
-  type GuideSection as Section,
+import type {
+  GuideSection as Section,
+  TroubleshootCategory,
 } from '~/utils/guideContent'
 
 useReveal()
+
+const { data: guideData } = useFetch<{ sections: Section[]; troubleshooting: TroubleshootCategory[] }>(
+  '/data/guide-content.json',
+  { key: 'guide-content', default: () => ({ sections: [], troubleshooting: [] }) },
+)
+const sections = computed(() => guideData.value?.sections || [])
+const troubleshooting = computed(() => guideData.value?.troubleshooting || [])
 
 const updatedDate = '26/06/2026'
 
@@ -280,7 +285,6 @@ function scrollTo(id: string) {
 // Intersection Observer for active section tracking
 onMounted(() => {
   if (typeof IntersectionObserver === 'undefined') return
-  const ids = ['bat-dau', ...sections.map(s => s.id), 'khac-phuc']
   const observer = new IntersectionObserver(
     entries => {
       for (const e of entries) {
@@ -289,17 +293,23 @@ onMounted(() => {
     },
     { rootMargin: '-80px 0px -60% 0px', threshold: 0 }
   )
-  for (const id of ids) {
-    const el = document.getElementById(id)
-    if (el) observer.observe(el)
+  const observeAll = () => {
+    const ids = ['bat-dau', ...sections.value.map(s => s.id), 'khac-phuc']
+    for (const id of ids) {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    }
   }
+  observeAll()
+  watch(sections, () => nextTick(observeAll))
   onUnmounted(() => observer.disconnect())
 })
 
 const filteredSections = computed(() => {
-  if (!search.value.trim()) return sections
+  const list = sections.value
+  if (!search.value.trim()) return list
   const q = search.value.toLowerCase()
-  return sections
+  return list
     .map(s => {
       const topics = s.topics.filter(t =>
         t.title.toLowerCase().includes(q) ||
@@ -330,12 +340,17 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
+const coreGuideFaqs = computed(() => {
+  const items = sections.value.flatMap(s => s.faqs ?? [])
+  return items.length ? items : guideAeoEntries.map(e => ({ q: e.heading, a: e.text }))
+})
+
 // Schema.org unified @graph: WebPage, Organization, WebSite, FAQPage (no BreadcrumbList duplicate)
 const guideSchema = computed(() =>
   buildGuideSchemaGraph({
     title: 'Hướng dẫn sử dụng vinhlong360',
     description: 'Cẩm nang đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp thực địa, cài đặt tài khoản và nhiều tính năng khác.',
-    faqs: getCoreGuideFaqs(),
+    faqs: coreGuideFaqs.value,
   })
 )
 

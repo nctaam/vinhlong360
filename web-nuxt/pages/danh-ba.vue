@@ -544,12 +544,31 @@ const priorityHotlines = computed(() => emergencyHotlines.filter(item => item.pr
 const secondaryHotlines = computed(() => emergencyHotlines.filter(item => !item.priority))
 
 // ── Monocle Gazetteer Taxonomy & Curated Registry ──
-import {
-  craftArtisans,
-  orchardOwners,
-  boatPiers,
-  gazetteerThumb,
-} from '~/utils/directoryCuratedData'
+import type { GazetteerEntry } from '~/utils/directoryCuratedData'
+
+const { data: curatedData } = useFetch<{
+  craftArtisans: GazetteerEntry[]
+  orchardOwners: GazetteerEntry[]
+  boatPiers: GazetteerEntry[]
+  thumbMap?: Record<string, string>
+}>('/data/directory-curated.json', {
+  key: 'dir-curated',
+  default: () => ({ craftArtisans: [], orchardOwners: [], boatPiers: [], thumbMap: {} }),
+})
+
+const craftArtisans = computed(() => curatedData.value?.craftArtisans || [])
+const orchardOwners = computed(() => curatedData.value?.orchardOwners || [])
+const boatPiers = computed(() => curatedData.value?.boatPiers || [])
+
+function gazetteerThumb(id: string): string {
+  const hit = curatedData.value?.thumbMap?.[id]
+  if (hit) return hit
+  if (id.includes('mangthit')) return '/img/entities/lo-gach-mang-thit.webp'
+  if (id.startsWith('dining-')) return '/img/cat-am-thuc.webp'
+  if (id.startsWith('orchard-')) return '/img/spread/cu-lao-an-binh-640.webp'
+  if (id.startsWith('pier-')) return '/img/spread/song-nuoc-640.webp'
+  return '/img/entities/van-thanh-mieu.webp'
+}
 
 type GazetteerTabKey = 'artisans' | 'orchards' | 'piers' | 'facilities'
 const activeGazetteerTab = ref<GazetteerTabKey>(
@@ -557,9 +576,9 @@ const activeGazetteerTab = ref<GazetteerTabKey>(
 )
 
 const gazetteerTabs = computed(() => [
-  { id: 'artisans' as const, label: 'Di sản & Nghệ nhân', icon: 'vase', count: craftArtisans.length },
-  { id: 'orchards' as const, label: 'Nhà vườn & Cây ăn trái', icon: 'fruit', count: orchardOwners.length },
-  { id: 'piers' as const, label: 'Bến phà & Bến tàu', icon: 'compass', count: boatPiers.length },
+  { id: 'artisans' as const, label: 'Di sản & Nghệ nhân', icon: 'vase', count: craftArtisans.value.length },
+  { id: 'orchards' as const, label: 'Nhà vườn & Cây ăn trái', icon: 'fruit', count: orchardOwners.value.length },
+  { id: 'piers' as const, label: 'Bến phà & Bến tàu', icon: 'compass', count: boatPiers.value.length },
   { id: 'facilities' as const, label: 'Cơ quan 124 xã/phường', icon: 'landmark', count: totalWards.value },
 ])
 

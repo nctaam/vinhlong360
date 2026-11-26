@@ -15,6 +15,21 @@
       </NuxtLink>
     </div>
 
+    <div class="curated-filter-tabs" role="tablist" aria-label="Lọc nhanh điểm đến nổi bật">
+      <button
+        v-for="tab in SHOWCASE_TABS"
+        :key="tab.key"
+        type="button"
+        role="tab"
+        :aria-selected="activeCategory === tab.key"
+        class="curated-filter-tab"
+        :class="{ active: activeCategory === tab.key }"
+        @click="selectShowcaseTab(tab.key)"
+      >
+        {{ tab.label }}
+      </button>
+    </div>
+
     <!-- Asymmetric Editorial Exhibition: 62% Monumental Plate + 38% Open Hairline Index -->
     <div class="home-curated-showcase__layout">
       <!-- 62% Lead Exhibition Plate: Chùa Âng (Trà Vinh cũ) -->
@@ -22,8 +37,8 @@
         <div class="home-curated-lead__media-container">
           <img
             class="home-curated-lead__img"
-            :src="leadItem.coverSrc"
-            :alt="leadItem.title"
+            :src="activeLead.coverSrc"
+            :alt="activeLead.title"
             width="1200"
             height="800"
             loading="lazy"
@@ -36,13 +51,13 @@
             <button
               type="button"
               class="home-bookmark-btn"
-              :class="{ 'is-saved': isSaved(leadItem.id) }"
-              :aria-label="isSaved(leadItem.id) ? `Bỏ lưu ${leadItem.title}` : `Lưu ${leadItem.title}`"
-              :aria-pressed="isSaved(leadItem.id)"
-              @click.prevent.stop="toggleBookmark(leadItem)"
+              :class="{ 'is-saved': isSaved(activeLead.id) }"
+              :aria-label="isSaved(activeLead.id) ? `Bỏ lưu ${activeLead.title}` : `Lưu ${activeLead.title}`"
+              :aria-pressed="isSaved(activeLead.id)"
+              @click.prevent.stop="toggleBookmark(activeLead)"
             >
-              <IconLine :name="isSaved(leadItem.id) ? 'heart' : 'bookmark'" aria-hidden="true" />
-              <span class="sr-only">{{ isSaved(leadItem.id) ? 'Đã lưu' : 'Lưu điểm đến' }}</span>
+              <IconLine :name="isSaved(activeLead.id) ? 'heart' : 'bookmark'" aria-hidden="true" />
+              <span class="sr-only">{{ isSaved(activeLead.id) ? 'Đã lưu' : 'Lưu điểm đến' }}</span>
             </button>
           </div>
 
@@ -50,22 +65,22 @@
             <div class="home-curated-lead__meta">
               <span class="home-curated-lead__location">
                 <IconLine name="pin" aria-hidden="true" />
-                <span>{{ leadItem.location }}</span>
+                <span>{{ activeLead.location }}</span>
               </span>
             </div>
 
             <h3 class="home-curated-lead__title">
-              <NuxtLink :to="leadItem.to">{{ leadItem.title }}</NuxtLink>
+              <NuxtLink :to="activeLead.to">{{ activeLead.title }}</NuxtLink>
             </h3>
 
-            <p class="home-curated-lead__desc">{{ leadItem.desc }}</p>
+            <p class="home-curated-lead__desc">{{ activeLead.desc }}</p>
 
             <div class="home-curated-lead__actions">
-              <NuxtLink :to="leadItem.to" class="btn btn-primary" data-color-role="action-primary">
+              <NuxtLink :to="activeLead.to" class="btn btn-primary" data-color-role="action-primary">
                 <span>Khám phá hồ sơ</span>
                 <IconLine name="arrow-right" aria-hidden="true" />
               </NuxtLink>
-              <NuxtLink :to="leadItem.mapTo" class="btn home-curated-lead__map-btn">
+              <NuxtLink :to="activeLead.mapTo" class="btn home-curated-lead__map-btn">
                 <IconLine name="map" aria-hidden="true" />
                 <span>Mở bản đồ</span>
               </NuxtLink>
@@ -77,7 +92,7 @@
       <!-- 38% Open Architectural Hairline Index (4 rows, zero dark scrims, zero pills) -->
       <div class="home-curated-satellites" role="list" aria-label="Chỉ mục di sản nổi bật">
         <article
-          v-for="(item, idx) in satelliteItems"
+          v-for="(item, idx) in activeSatellites"
           :key="item.id"
           class="home-curated-satellite"
           data-curated-satellite
@@ -129,6 +144,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import IconLine from '~/components/IconLine.vue'
 import { useFavorites } from '~/composables/useFavorites'
 import {
@@ -139,6 +155,13 @@ import {
 
 type CuratedLead = ProvinceCuratedLead
 type CuratedSatellite = ProvinceCuratedSatellite
+
+const SHOWCASE_TABS = [
+  { key: 'all', label: 'Tất cả' },
+  { key: 'history', label: 'Di tích' },
+  { key: 'nature', label: 'Sinh thái' },
+  { key: 'craft_village', label: 'Làng nghề' },
+] as const
 
 const { isSaved, toggle } = useFavorites()
 
@@ -155,6 +178,53 @@ function toggleBookmark(target: { id: string; title: string; coverSrc?: string }
 const showcaseCfg = PROVINCE_CONFIG.home.curatedShowcase
 const leadItem: CuratedLead = showcaseCfg.lead
 const satelliteItems: readonly CuratedSatellite[] = showcaseCfg.satellites
+
+const activeCategory = ref<'all' | 'history' | 'nature' | 'craft_village'>('all')
+const indexPool = ref<Array<Record<string, any>>>([])
+
+async function selectShowcaseTab(key: 'all' | 'history' | 'nature' | 'craft_village') {
+  activeCategory.value = key
+  if (key === 'all' || indexPool.value.length || typeof window === 'undefined') return
+  try {
+    const res = await fetch('/data/entity-index.json')
+    if (res.ok) {
+      const data = await res.json()
+      if (Array.isArray(data)) indexPool.value = data
+    }
+  } catch { /* keep default fallback */ }
+}
+
+const filteredSlice = computed(() => {
+  if (activeCategory.value === 'all' || !indexPool.value.length) return []
+  return indexPool.value.filter(e => e.type === activeCategory.value).slice(0, 5)
+})
+
+const activeLead = computed<CuratedLead>(() => {
+  const first = filteredSlice.value[0]
+  if (!first) return leadItem
+  return {
+    id: first.id,
+    title: first.name,
+    desc: first.summary || '',
+    coverSrc: `/img/entities/${encodeURIComponent(first.id)}.webp`,
+    location: [first.place_name, first.place_area].filter(Boolean).join(' · ') || 'Vĩnh Long',
+    to: `/dia-diem/${first.id}`,
+    mapTo: `/ban-do?focus=${encodeURIComponent(first.id)}`,
+  }
+})
+
+const activeSatellites = computed<readonly CuratedSatellite[]>(() => {
+  const rest = filteredSlice.value.slice(1, 5)
+  if (!rest.length) return satelliteItems
+  return rest.map(item => ({
+    id: item.id,
+    title: item.name,
+    summary: item.summary || '',
+    coverSrc: `/img/entities/${encodeURIComponent(item.id)}.webp`,
+    area: item.place_area || item.place_name || 'Vĩnh Long',
+    to: `/dia-diem/${item.id}`,
+  }))
+})
 
 function onImgFallback(e: Event) {
   const img = e.target as HTMLImageElement
@@ -184,6 +254,10 @@ function onImgFallback(e: Event) {
   letter-spacing: var(--tracking-caps);
   margin-block-end: var(--space-2);
 }
+
+.curated-filter-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.curated-filter-tab { min-height: 44px; padding: 6px var(--space-4); border-radius: var(--radius-pill, 999px); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--ink); font-size: var(--text-sm); cursor: pointer; }
+.curated-filter-tab.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
 
 .home-curated-showcase__layout {
   display: grid;

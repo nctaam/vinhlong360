@@ -37,6 +37,43 @@
       </div>
     </section>
 
+    <!-- Mode Tabs: Smart Builder vs Curated Itineraries -->
+    <div ref="studioSection" class="pace-chips" style="margin: var(--space-5) 0 var(--space-4)" role="tablist" aria-label="Chế độ xem lịch trình">
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeModeTab === 'builder'"
+        class="pace-chip"
+        :class="{ active: activeModeTab === 'builder' }"
+        @click="activeModeTab = 'builder'"
+      >
+        <IconLine name="wand" aria-hidden="true" />
+        <span>Tự lập lịch trình</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="activeModeTab === 'samples'"
+        class="pace-chip"
+        :class="{ active: activeModeTab === 'samples' }"
+        @click="activeModeTab = 'samples'"
+      >
+        <IconLine name="calendar" aria-hidden="true" />
+        <span>Lộ trình mẫu ({{ itineraries?.length || 0 }})</span>
+      </button>
+    </div>
+
+    <section v-show="activeModeTab === 'builder'" class="block" aria-label="Trình lập lịch trình tự động">
+      <ClientOnly>
+        <PlannerSmartStudio ref="smartStudioRef" />
+        <template #fallback>
+          <div class="card" style="padding: var(--space-6); text-align: center; color: var(--muted)">Đang khởi tạo trình lập lịch trình thông minh…</div>
+        </template>
+      </ClientOnly>
+    </section>
+
+    <div v-show="activeModeTab === 'samples'" class="samples-tab-panel">
+
     <!-- Đã lưu (client-only, từ localStorage) -->
     <ClientOnly>
       <section v-if="count > 0" class="block saved-section reveal">
@@ -134,12 +171,12 @@
           <div v-for="shelf in paceShelves" :key="shelf.key" class="pace-shelf">
             <p class="pace-shelf-kicker"><IconLine :name="shelf.icon" aria-hidden="true" /> {{ shelf.label }}</p>
             <div class="grid itin grid--asymmetric">
-              <ItineraryCard v-for="it in shelf.items" :key="it.id" :itinerary="it" />
+              <ItineraryCard v-for="it in shelf.items" :key="it.id" :itinerary="it" show-customize @customize="handleCustomizeItinerary" />
             </div>
           </div>
         </div>
         <div v-else class="grid itin grid--asymmetric">
-          <ItineraryCard v-for="it in filtered" :key="it.id" :itinerary="it" />
+          <ItineraryCard v-for="it in filtered" :key="it.id" :itinerary="it" show-customize @customize="handleCustomizeItinerary" />
         </div>
       </template>
       <div v-else class="block empty-state itin-empty">
@@ -155,6 +192,7 @@
         <NuxtLink to="/tao-lich-trinh" no-prefetch class="btn btn-primary"><IconLine name="plus" /> Tự tạo lịch trình</NuxtLink>
       </div>
     </section>
+    </div>
 
     <!-- Editorial (placed below itinerary shelves so visual cards appear first) -->
     <section v-once class="page-article reveal">
@@ -205,9 +243,23 @@
 
 <script setup lang="ts">
 import type { Itinerary } from '~/types'
+import PlannerSmartStudio from '~/components/planner/PlannerSmartStudio.vue'
 import { AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
 
 useReveal()
+
+const route = useRoute()
+const initialSamples = route.query.tab === 'mau' || Boolean(route.query.vung || route.query.nhip)
+const activeModeTab = ref<'builder' | 'samples'>(initialSamples ? 'samples' : 'builder')
+const studioSection = ref<HTMLElement | null>(null)
+const smartStudioRef = ref<{ importCuratedItinerary?: (it: Record<string, any>) => Promise<void> } | null>(null)
+
+async function handleCustomizeItinerary(itinerary: Record<string, any>) {
+  activeModeTab.value = 'builder'
+  await nextTick()
+  await smartStudioRef.value?.importCuratedItinerary?.(itinerary)
+  studioSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const { favorites, byType, count, clear } = useFavorites()
 const { confirmDialog } = useConfirm()

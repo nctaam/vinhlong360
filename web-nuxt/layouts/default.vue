@@ -39,7 +39,7 @@
           </nav>
 
           <search class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
-            <SearchAutocomplete class="topbar-search public-shell-search" />
+            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" shortcut-hint="⌘K" />
           </search>
 
           <div class="auth-area">
@@ -156,6 +156,7 @@ const { isLoggedIn, user } = useAuth()
 const { get: ss } = useSiteSettings()
 const { tide, isOffline, isEcoTerroir, toggleElderMode, toggleHighGlare } = useCognitiveTerroir()
 const searchDrawerOpen = ref(false)
+const topbarSearchRef = ref<{ focusInput?: () => void } | null>(null)
 
 const currentHour = useState<number>(`${PROVINCE_STORAGE_PREFIX}-current-hour`, () => (new Date().getUTCHours() + 7) % 24)
 const livingAmbientDayClass = computed(() => {
@@ -426,6 +427,15 @@ const onDoc = (e: MouseEvent) => {
 }
 
 const onGlobalKeydown = (e: KeyboardEvent) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    if (typeof window !== 'undefined' && window.innerWidth >= 960 && topbarSearchRef.value?.focusInput) {
+      topbarSearchRef.value.focusInput()
+    } else {
+      searchDrawerOpen.value = true
+    }
+    return
+  }
   if (e.key === 'Escape') {
     catalogOpen.value = false
     closeNav()

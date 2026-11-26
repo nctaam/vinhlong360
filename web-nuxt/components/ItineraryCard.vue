@@ -1,40 +1,48 @@
 <template>
-  <NuxtLink :to="`/lich-trinh/${itinerary.id}`" class="card cat-itinerary">
-    <div
-      v-if="coverSrc && !imgErr"
-      class="cover cover-img cat-itinerary"
-    >
-      <img
-        :src="coverSrc"
-        :alt="itinerary.title || itinerary.name"
-        loading="lazy" width="400" height="240" decoding="async"
-        @load="($event.target as HTMLElement)?.classList.add('loaded')"
-        @error="imgErr = true"
-      />
-    </div>
-    <div
-      v-else
-      class="cover cover-img cover-generated cat-itinerary"
-      :style="{ backgroundImage: placeholderBg }"
-    >
-      <span class="cover-grain" aria-hidden="true"></span>
-      <span class="cover-svg-icon" v-html="placeholderSvg" />
-    </div>
-    <div class="card-b">
-      <span class="card-dateline">{{ dateline }}</span>
-      <h3 class="card-name">{{ itinerary.title || itinerary.name }}</h3>
-      <span class="card-rule" aria-hidden="true"></span>
-      <div class="itinerary-badge-row">
-        <span v-if="itinerary.duration" class="itinerary-duration-badge">{{ itinerary.duration }}</span>
-        <span class="itinerary-stops-badge">{{ stopCount }} điểm dừng</span>
-        <span v-if="isMangThitHeritage" class="itinerary-heritage-badge">
-          <IconLine name="shield" aria-hidden="true" />
-          <span>Di sản Mang Thít</span>
-        </span>
+  <article class="card cat-itinerary">
+    <NuxtLink :to="`/lich-trinh/${itinerary.id}`" class="itinerary-card-link">
+      <div
+        v-if="coverSrc && !imgErr"
+        class="cover cover-img cat-itinerary"
+      >
+        <img
+          :src="coverSrc"
+          :alt="itinerary.title || itinerary.name"
+          loading="lazy" width="400" height="240" decoding="async"
+          @load="($event.target as HTMLElement)?.classList.add('loaded')"
+          @error="imgErr = true"
+        />
       </div>
-      <p class="summary card-teaser">{{ itinerary.summary || itinerary.description || '' }}</p>
+      <div
+        v-else
+        class="cover cover-img cover-generated cat-itinerary"
+        :style="{ backgroundImage: placeholderBg }"
+      >
+        <span class="cover-grain" aria-hidden="true"></span>
+        <span class="cover-svg-icon" v-html="placeholderSvg" />
+      </div>
+      <div class="card-b">
+        <span class="card-dateline">{{ dateline }}</span>
+        <h3 class="card-name">{{ itinerary.title || itinerary.name }}</h3>
+        <span class="card-rule" aria-hidden="true"></span>
+        <div class="itinerary-badge-row">
+          <span v-if="itinerary.duration" class="itinerary-duration-badge">{{ itinerary.duration }}</span>
+          <span class="itinerary-stops-badge">{{ stopCount }} điểm dừng</span>
+          <span v-if="isMangThitHeritage" class="itinerary-heritage-badge">
+            <IconLine name="shield" aria-hidden="true" />
+            <span>Di sản Mang Thít</span>
+          </span>
+        </div>
+        <p class="summary card-teaser">{{ itinerary.summary || itinerary.description || '' }}</p>
+      </div>
+    </NuxtLink>
+    <div v-if="showCustomize" class="itinerary-card-foot">
+      <button type="button" class="btn btn-sm btn-outline itinerary-customize-btn" @click="$emit('customize', itinerary)">
+        <IconLine name="sliders" aria-hidden="true" />
+        <span>Đưa lên tùy chỉnh</span>
+      </button>
     </div>
-  </NuxtLink>
+  </article>
 </template>
 
 <script setup lang="ts">
@@ -43,6 +51,11 @@ import { generateCategoryPlaceholder, generateCategoryIcon } from '~/composables
 
 const props = defineProps<{
   itinerary: Record<string, any>
+  showCustomize?: boolean
+}>()
+
+defineEmits<{
+  (e: 'customize', itinerary: Record<string, any>): void
 }>()
 
 const imgErr = ref(false)
@@ -187,4 +200,21 @@ const isMangThitHeritage = computed(() => {
   background-image: var(--grain); background-size: 120px 120px; opacity: .06;
 }
 .dark .cover-grain { opacity: .09; }
+.itinerary-card-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  color: inherit;
+  text-decoration: none;
+}
+.itinerary-card-foot {
+  padding: 0 var(--space-4) var(--space-4);
+  margin-top: auto;
+}
+.itinerary-customize-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+  justify-content: center;
+}
 </style>
