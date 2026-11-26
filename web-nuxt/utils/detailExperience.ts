@@ -177,3 +177,61 @@ export function parseDescriptionSections(description?: string | null, summary?: 
   if (current.paragraphs.length || current.heading) sections.push(current)
   return sections
 }
+
+export interface DetailSourceCitation {
+  title: string
+  url: string
+}
+
+export function parseSourceCitations(
+  raw: unknown,
+  sanitizeUrl: (url: string) => string,
+): DetailSourceCitation[] {
+  if (!Array.isArray(raw)) return []
+  return raw.flatMap((entry) => {
+    const item = record(entry)
+    if (!item) return []
+    const title = typeof item.title === 'string' ? item.title.trim() : ''
+    const url = typeof item.url === 'string' ? sanitizeUrl(item.url.trim()) : ''
+    return title ? [{ title, url }] : []
+  })
+}
+
+export interface DetailExtraSection {
+  icon: string
+  title: string
+  text: string
+}
+
+type ExtraSectionSpec = {
+  key: string
+  icon: string
+  title: string
+  when?: (attrs: UnknownRecord) => boolean
+}
+
+const EXTRA_SECTION_SPECS: readonly ExtraSectionSpec[] = [
+  { key: 'cultural_notes', icon: 'landmark', title: 'Khảo cứu Văn hóa Thổ nhưỡng' },
+  { key: 'visual_narrative', icon: 'camera', title: 'Chỉ dẫn Thị giác Thổ nhưỡng' },
+  { key: 'culinary_secrets', icon: 'flame', title: 'Bí quyết Ẩm thực Bản địa' },
+  { key: 'stay_experience', icon: 'compass', title: 'Trải nghiệm Lưu trú Bản địa' },
+  { key: 'welcome_menu', icon: 'bowl', title: 'Thức quà Đón khách' },
+  { key: 'transit_guidance', icon: 'route', title: 'Chỉ dẫn Kết nối & Lộ trình' },
+  { key: 'waterway_access', icon: 'route', title: 'Tiếp cận Đường thủy' },
+  { key: 'significance', icon: 'landmark', title: 'Ý nghĩa', when: a => Boolean(a.highlight || a.famous_for) },
+  { key: 'atmosphere', icon: 'leaf', title: 'Không gian' },
+  { key: 'famous_for', icon: 'star', title: 'Điểm đặc trưng', when: a => Boolean(a.highlight) },
+  { key: 'note_for_tourists', icon: 'bulb', title: 'Lưu ý cho Du khách' },
+]
+
+export function buildDetailExtraSections(attrs?: UnknownRecord | null): DetailExtraSection[] {
+  if (!attrs) return []
+  const sections: DetailExtraSection[] = []
+  for (const spec of EXTRA_SECTION_SPECS) {
+    const value = attrs[spec.key]
+    if (typeof value !== 'string' || !value) continue
+    if (spec.when && !spec.when(attrs)) continue
+    sections.push({ icon: spec.icon, title: spec.title, text: value })
+  }
+  return sections
+}

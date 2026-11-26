@@ -359,21 +359,32 @@ function suppliedUgcDescriptor(value: unknown, sourceKind: 'post-ugc' | 'review-
   })
 }
 
-function imageRows(input: any): unknown[] {
+function asRecord(input: unknown): Record<string, unknown> | null {
+  return input && typeof input === 'object' && !Array.isArray(input)
+    ? input as Record<string, unknown>
+    : null
+}
+
+function imageRows(input: unknown): unknown[] {
   if (Array.isArray(input)) return input
-  if (Array.isArray(input?.images)) return input.images
+  const obj = asRecord(input)
+  if (obj && Array.isArray(obj.images)) return obj.images
   return []
 }
 
-function descriptorRows(input: any): unknown[] {
-  if (Array.isArray(input?.image_descriptors)) return input.image_descriptors
-  if (Object.prototype.hasOwnProperty.call(input || {}, 'image_descriptor')) return [input.image_descriptor]
+function descriptorRows(input: unknown): unknown[] {
+  const obj = asRecord(input)
+  if (!obj) return []
+  if (Array.isArray(obj.image_descriptors)) return obj.image_descriptors
+  if (Object.prototype.hasOwnProperty.call(obj, 'image_descriptor')) return [obj.image_descriptor]
   return []
 }
 
-function creditAt(input: any, index: number): unknown {
-  const credits = input?.image_credits ?? input?.credits ?? input?.imageCredits
-  return Array.isArray(credits) ? credits[index] : input?.credit
+function creditAt(input: unknown, index: number): unknown {
+  const obj = asRecord(input)
+  if (!obj) return undefined
+  const credits = obj.image_credits ?? obj.credits ?? obj.imageCredits
+  return Array.isArray(credits) ? credits[index] : obj.credit
 }
 
 function describedCredit(value: unknown): string | null {
@@ -384,75 +395,58 @@ function describedAlt(value: unknown, fallback: string): string {
   return typeof value === 'string' && value.trim() ? value.trim() : fallback
 }
 
+function describeUgcImages(
+  input: unknown,
+  sourceClass: 'post-ugc' | 'review-ugc',
+  contextKind: 'post' | 'review',
+  fallbackLabel: string,
+  captionNoun: string,
+): ImageDescriptor[] {
+  const supplied = descriptorRows(input).flatMap(value => {
+    const descriptor = suppliedUgcDescriptor(value, sourceClass)
+    return descriptor ? [descriptor] : []
+  })
+  if (descriptorRows(input).length) return supplied
+
+  const obj = asRecord(input)
+  const name = typeof obj?.display_name === 'string' && obj.display_name.trim()
+    ? obj.display_name.trim()
+    : fallbackLabel
+  return imageRows(input).flatMap((value, index) => {
+    const row = asRecord(value)
+    if (row) {
+      const descriptor = suppliedUgcDescriptor(row, sourceClass)
+      if (descriptor) return [descriptor]
+      if (Object.prototype.hasOwnProperty.call(row, 'source_class')) return []
+      const normalized = normalizeUgcPhoto({
+        url: row.url,
+        alt: describedAlt(row.alt, `${name} — ${captionNoun} ${index + 1}`),
+        credit: describedCredit(row.credit ?? creditAt(input, index)),
+      }, sourceClass, contextKind)
+      return normalized ? [normalized] : []
+    }
+    const descriptor = normalizeUgcPhoto({
+      url: value,
+      alt: `${name} — ${captionNoun} ${index + 1}`,
+      credit: describedCredit(creditAt(input, index)),
+    }, sourceClass, contextKind)
+    return descriptor ? [descriptor] : []
+  })
+}
+
 /** Normalize post-uploaded media without inferring or changing its source classification. */
 export function normalizePostPhoto(input: UGCPhotoInput): Readonly<ImageDescriptor> | null {
   return normalizeUgcPhoto(input, 'post-ugc', 'post')
 }
 
 /** Describe only post UGC; pre-classified non-post descriptors are ignored, never reclassified. */
-export function describePostImages(input: any): ImageDescriptor[] {
-  const supplied = descriptorRows(input).flatMap(value => {
-    const descriptor = suppliedUgcDescriptor(value, 'post-ugc')
-    return descriptor ? [descriptor] : []
-  })
-  if (descriptorRows(input).length) return supplied
-
-  const name = typeof input?.display_name === 'string' && input.display_name.trim()
-    ? input.display_name.trim()
-    : 'Bài viết'
-  return imageRows(input).flatMap((value, index) => {
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      const row = value as Record<string, unknown>
-      const descriptor = suppliedUgcDescriptor(row, 'post-ugc')
-      if (descriptor) return [descriptor]
-      if (Object.prototype.hasOwnProperty.call(row, 'source_class')) return []
-      const normalized = normalizePostPhoto({
-        url: row.url,
-        alt: describedAlt(row.alt, `${name} — ảnh bài viết ${index + 1}`),
-        credit: describedCredit(row.credit ?? creditAt(input, index)),
-      })
-      return normalized ? [normalized] : []
-    }
-    const descriptor = normalizePostPhoto({
-      url: value,
-      alt: `${name} — ảnh bài viết ${index + 1}`,
-      credit: describedCredit(creditAt(input, index)),
-    })
-    return descriptor ? [descriptor] : []
-  })
+export function describePostImages(input: unknown): ImageDescriptor[] {
+  return describeUgcImages(input, 'post-ugc', 'post', 'Bài viết', 'ảnh bài viết')
 }
 
 /** Describe only review UGC; pre-classified non-review descriptors are ignored, never reclassified. */
-export function describeReviewImages(input: any): ImageDescriptor[] {
-  const supplied = descriptorRows(input).flatMap(value => {
-    const descriptor = suppliedUgcDescriptor(value, 'review-ugc')
-    return descriptor ? [descriptor] : []
-  })
-  if (descriptorRows(input).length) return supplied
-
-  const name = typeof input?.display_name === 'string' && input.display_name.trim()
-    ? input.display_name.trim()
-    : 'Đánh giá'
-  return imageRows(input).flatMap((value, index) => {
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      const row = value as Record<string, unknown>
-      const descriptor = suppliedUgcDescriptor(row, 'review-ugc')
-      if (descriptor) return [descriptor]
-      if (Object.prototype.hasOwnProperty.call(row, 'source_class')) return []
-      const normalized = normalizeUgcPhoto({
-        url: row.url,
-        alt: describedAlt(row.alt, `${name} — ảnh đánh giá ${index + 1}`),
-        credit: describedCredit(row.credit ?? creditAt(input, index)),
-      }, 'review-ugc', 'review')
-      return normalized ? [normalized] : []
-    }
-    const descriptor = normalizeUgcPhoto({
-      url: value,
-      alt: `${name} — ảnh đánh giá ${index + 1}`,
-      credit: describedCredit(creditAt(input, index)),
-    }, 'review-ugc', 'review')
-    return descriptor ? [descriptor] : []
-  })
+export function describeReviewImages(input: unknown): ImageDescriptor[] {
+  return describeUgcImages(input, 'review-ugc', 'review', 'Đánh giá', 'ảnh đánh giá')
 }
 
 export type UgcPreviewRow = Readonly<{
@@ -466,12 +460,13 @@ export type UgcPreviewRow = Readonly<{
 const INVALID_UGC_PREVIEW_AUDIT_TEXT = 'Ảnh xem trước không hợp lệ; ảnh không được hiển thị.'
 
 function describeUgcPreviewRows(
-  input: any,
-  describeImages: (isolatedInput: any) => ImageDescriptor[],
+  input: unknown,
+  describeImages: (isolatedInput: unknown) => ImageDescriptor[],
 ): UgcPreviewRow[] {
+  const obj = asRecord(input)
   return imageRows(input).map((rawValue, rawIndex) => {
     const descriptor = describeImages({
-      display_name: input?.display_name,
+      display_name: obj?.display_name,
       images: [rawValue],
       image_credits: [creditAt(input, rawIndex)],
     })[0] ?? null
@@ -486,12 +481,12 @@ function describeUgcPreviewRows(
 }
 
 /** Preserve raw composer indices even when post image validation fails closed. */
-export function describePostPreviewRows(input: any): UgcPreviewRow[] {
+export function describePostPreviewRows(input: unknown): UgcPreviewRow[] {
   return describeUgcPreviewRows(input, describePostImages)
 }
 
 /** Preserve raw uploader indices even when review image validation fails closed. */
-export function describeReviewPreviewRows(input: any): UgcPreviewRow[] {
+export function describeReviewPreviewRows(input: unknown): UgcPreviewRow[] {
   return describeUgcPreviewRows(input, describeReviewImages)
 }
 

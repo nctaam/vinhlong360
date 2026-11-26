@@ -1,3 +1,4 @@
+import type { Entity } from '../types'
 import type { ImageDescriptor } from '../types/image'
 import { normalizeRenderableImageUrl } from '../utils/imageDescriptors'
 import { PROVINCE_CONFIG, PROVINCE_DEFAULT_OG, PROVINCE_EMERGENCY_HOTLINES, PROVINCE_SITE_URL } from '../utils/provinceConfig'
@@ -66,7 +67,7 @@ export interface ImageObject {
   copyrightNotice?: string
   license?: string
   acquireLicensePage?: string
-  [key: string]: any
+  [key: string]: unknown
 }
 
 export function descriptorToImageObject(descriptor?: ImageDescriptor | null): ImageObject | null {
@@ -97,7 +98,7 @@ export function profileOgImage(images?: string[] | null, fallback = DEFAULT_OG):
 const SCRIPT_CLOSE_RE = /<\//g
 
 export function safeJsonLd(obj: unknown): string {
-  const target = (obj && typeof obj === 'object' && 'value' in obj) ? (obj as any).value : obj
+  const target = (obj && typeof obj === 'object' && 'value' in obj) ? (obj as { value: unknown }).value : obj
   return JSON.stringify(target).replace(SCRIPT_CLOSE_RE, '<\\/')
 }
 
@@ -265,7 +266,7 @@ export const TYPE_TO_SCHEMA: Record<string, string> = {
 }
 
 export interface EntityDetailSchemaOptions {
-  entity: any
+  entity: Entity | null | undefined
   typeLabel?: string
   areaName?: string
   adminUnitBreadcrumb?: { label: string; to?: string } | null
@@ -283,7 +284,15 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   const typeLabel = options.typeLabel || ''
   const typeBreadcrumbUrl = options.typeBreadcrumbUrl || '/du-lich'
 
-  const ld: Record<string, any> = {
+  const postalAddress: Record<string, unknown> = {
+    '@type': 'PostalAddress',
+    addressLocality: e.place_name || '',
+    addressRegion: areaName,
+    addressCountry: 'VN',
+  }
+  if (e.attributes?.address) postalAddress.streetAddress = e.attributes.address
+
+  const ld: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': ldType,
     '@id': `${entityUrl}#entity`,
@@ -291,12 +300,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     description: e.description || e.summary,
     inLanguage: 'vi-VN',
     url: entityUrl,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: e.place_name || '',
-      addressRegion: areaName,
-      addressCountry: 'VN',
-    },
+    address: postalAddress,
   }
 
   const imageObject = descriptorToImageObject(options.heroDescriptor)
@@ -322,7 +326,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   const sameAs = [e.attributes?.website, e.quality?.source_url].filter(Boolean)
   if (sameAs.length) ld.sameAs = sameAs.length === 1 ? sameAs[0] : sameAs
   if (Array.isArray(e.attributes?.source_citations) && e.attributes.source_citations.length) {
-    ld.citation = e.attributes.source_citations.map((c: any) => ({
+    ld.citation = e.attributes.source_citations.map((c: { title?: string; url?: string }) => ({
       '@type': 'CreativeWork',
       name: c.title || c.url,
       url: c.url,
@@ -336,7 +340,6 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   }
   if (e.attributes?.cultural_notes) ld.disambiguatingDescription = e.attributes.cultural_notes
   if (e.attributes?.visual_narrative) ld.abstract = e.attributes.visual_narrative
-  if (e.attributes?.address) ld.address.streetAddress = e.attributes.address
   const geoCoords = normalizeCoords(e.coordinates)
   if (geoCoords) {
     ld.geo = { '@type': 'GeoCoordinates', latitude: geoCoords[0], longitude: geoCoords[1] }
@@ -363,14 +366,15 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     if (e.attributes?.date_start) ld.startDate = e.attributes.date_start
     if (e.attributes?.date_end) ld.endDate = e.attributes.date_end
     if (e.place_name || areaName) {
-      ld.location = {
+      const eventLocation: Record<string, unknown> = {
         '@type': 'Place',
         name: e.place_name || areaName,
         address: { '@type': 'PostalAddress', addressRegion: areaName, addressCountry: 'VN' },
       }
       if (geoCoords) {
-        ld.location.geo = { '@type': 'GeoCoordinates', latitude: geoCoords[0], longitude: geoCoords[1] }
+        eventLocation.geo = { '@type': 'GeoCoordinates', latitude: geoCoords[0], longitude: geoCoords[1] }
       }
+      ld.location = eventLocation
     }
     ld.eventStatus = 'https://schema.org/EventScheduled'
     ld.eventAttendanceMode = 'https://schema.org/OfflineEventAttendanceMode'
@@ -389,7 +393,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
         url: entityUrl,
       }
     }
-    const ocopLabel = ocopBadgeLabel(e as any)
+    const ocopLabel = ocopBadgeLabel(e)
     if (ocopLabel) {
       ld.brand = { '@type': 'Brand', name: ocopLabel }
       ld.award = ocopLabel
@@ -407,7 +411,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   }
 
   // BreadcrumbList
-  const bcItems: any[] = [
+  const bcItems: Array<Record<string, unknown>> = [
     { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_URL}/` },
     { '@type': 'ListItem', position: 2, name: typeLabel, item: `${SITE_URL}${typeBreadcrumbUrl}` },
   ]
@@ -1071,7 +1075,7 @@ export function buildAboutPageSchemaGraph(options: AboutPageSchemaOptions = {}):
     speakable: buildSpeakableSpecification(['.about-intro', 'h1', '.about-mission-quote', '#ban-bien-tap', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
   }
 
-  const nodes: any[] = [
+  const nodes: Array<Record<string, unknown>> = [
     buildWebSiteSchema(),
     buildOrganizationSchema(),
     webpageNode,

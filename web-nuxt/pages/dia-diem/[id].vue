@@ -914,44 +914,11 @@ const heroPhotoCaption = computed(() => {
   return cap
 })
 
-const sourceCitations = computed(() => {
-  const raw = entity.value?.attributes?.source_citations
-  if (!Array.isArray(raw)) return []
-  return raw.flatMap((c: any) => {
-    const title = typeof c?.title === 'string' ? c.title.trim() : ''
-    const url = typeof c?.url === 'string' ? safeUrl(c.url.trim()) : ''
-    return title ? [{ title, url }] : []
-  })
-})
+const sourceCitations = computed(() =>
+  parseSourceCitations(entity.value?.attributes?.source_citations, safeUrl))
 
-const extraContentSections = computed(() => {
-  const a = entity.value?.attributes
-  if (!a) return []
-  const sections: { icon: string; title: string; text: string }[] = []
-  if (a.cultural_notes && typeof a.cultural_notes === 'string')
-    sections.push({ icon: 'landmark', title: 'Khảo cứu Văn hóa Thổ nhưỡng', text: a.cultural_notes })
-  if (a.visual_narrative && typeof a.visual_narrative === 'string')
-    sections.push({ icon: 'camera', title: 'Chỉ dẫn Thị giác Thổ nhưỡng', text: a.visual_narrative })
-  if (a.culinary_secrets && typeof a.culinary_secrets === 'string')
-    sections.push({ icon: 'flame', title: 'Bí quyết Ẩm thực Bản địa', text: a.culinary_secrets })
-  if (a.stay_experience && typeof a.stay_experience === 'string')
-    sections.push({ icon: 'compass', title: 'Trải nghiệm Lưu trú Bản địa', text: a.stay_experience })
-  if (a.welcome_menu && typeof a.welcome_menu === 'string')
-    sections.push({ icon: 'bowl', title: 'Thức quà Đón khách', text: a.welcome_menu })
-  if (a.transit_guidance && typeof a.transit_guidance === 'string')
-    sections.push({ icon: 'route', title: 'Chỉ dẫn Kết nối & Lộ trình', text: a.transit_guidance })
-  if (a.waterway_access && typeof a.waterway_access === 'string')
-    sections.push({ icon: 'route', title: 'Tiếp cận Đường thủy', text: a.waterway_access })
-  if (a.significance && typeof a.significance === 'string' && (a.highlight || a.famous_for))
-    sections.push({ icon: 'landmark', title: 'Ý nghĩa', text: a.significance })
-  if (a.atmosphere && typeof a.atmosphere === 'string')
-    sections.push({ icon: 'leaf', title: 'Không gian', text: a.atmosphere })
-  if (a.famous_for && typeof a.famous_for === 'string' && a.highlight)
-    sections.push({ icon: 'star', title: 'Nổi tiếng với', text: a.famous_for })
-  if (a.note_for_tourists && typeof a.note_for_tourists === 'string')
-    sections.push({ icon: 'bulb', title: 'Lưu ý cho Du khách', text: a.note_for_tourists })
-  return sections
-})
+const extraContentSections = computed(() =>
+  buildDetailExtraSections(entity.value?.attributes))
 
 // GĐ13.2: link Zalo từ attributes.zalo (số hoặc URL). KHÔNG đặt hàng — chỉ liên hệ.
 const zaloLink = computed(() => {
@@ -1080,8 +1047,8 @@ const bylineText = computed(() => sourceFreshness.value?.verified_at
 
 // Xem ~/utils/ocop.ts: `attributes.ocop` là văn xuôi, và bản parseInt cũ vừa
 // trả 0 cho gần như mọi sản phẩm vừa để chuỗi thô lọt lên giao diện.
-const ocopStars = computed(() => Math.min(ocopStarsOf(entity.value as any), 5))
-const ocopBadge = computed(() => ocopBadgeLabel(entity.value as any))
+const ocopStars = computed(() => Math.min(ocopStarsOf(entity.value), 5))
+const ocopBadge = computed(() => ocopBadgeLabel(entity.value))
 
 // ── Reactive SEO meta: updates when entity changes (client-side navigation) ──
 const seoDesc = computed(() => {

@@ -80,17 +80,24 @@
 import { entityPath, userPath } from '~/utils/routePaths'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
+export interface SuggestedUserItem {
+  id: string
+  display_name?: string
+  username?: string
+  _following?: boolean
+}
+
 defineProps<{
   feedStats: { postCount: string | number; reviewCount: string | number }
   recentMentions: Array<{ entity_id: string; entity_name: string; count: number }>
   topMembers: Array<{ id: string; display_name: string; points: number; username?: string }>
-  suggestedUsers: any[]
+  suggestedUsers: SuggestedUserItem[]
   trendingTags: Array<{ tag: string; count: number }>
-  isLoggedIn?: boolean | any
+  isLoggedIn?: boolean
 }>()
 
 defineEmits<{
-  (e: 'follow', user: any): void
+  (e: 'follow', user: SuggestedUserItem): void
 }>()
 </script>
 

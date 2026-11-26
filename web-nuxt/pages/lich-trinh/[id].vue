@@ -241,7 +241,9 @@
 </template>
 
 <script setup lang="ts">
-import type { Itinerary } from '~/types'
+import type { Map as MapLibreMap, Marker as MapLibreMarker } from 'maplibre-gl'
+import type { Itinerary, ItineraryStop } from '~/types'
+import type { MapLibreModule } from '~/utils/maplibre-loader'
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { fetchRoute, formatDistance, formatDuration, type TransportMode, type RouteResult, type RouteLeg } from '~/composables/useRouting'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
@@ -261,13 +263,16 @@ const goBack = () => goBackOr('/lich-trinh')
 const { openReport } = useReport()
 const showPassModal = ref(false)
 
+type ItineraryStopView = ItineraryStop & { place?: string; duration_minutes?: number }
+
 function exportItineraryIcs() {
-  if (!itinerary.value?.stops?.length) return
+  const stops = itinerary.value?.stops as ItineraryStopView[] | undefined
+  if (!stops?.length) return
   downloadItineraryIcs({
     id,
     title: itineraryTitle.value,
-    summary: itinerary.value.summary || itinerary.value.description,
-    stops: itinerary.value.stops.map((s: any, i: number) => ({
+    summary: itinerary.value?.summary || itinerary.value?.description,
+    stops: stops.map((s, i) => ({
       id: String(s.id || s.entityId || s.entity_id || `stop-${i + 1}`),
       name: s.name || `Điểm dừng ${i + 1}`,
       place_name: s.place_name || s.place || '',
@@ -280,14 +285,15 @@ function exportItineraryIcs() {
 }
 
 const modalStops = computed(() => {
-  return (itinerary.value?.stops || []).map((s: any, i: number) => ({
+  const stops = (itinerary.value?.stops || []) as ItineraryStopView[]
+  return stops.map((s, i) => ({
     id: String(s.id || s.entityId || s.entity_id || `stop-${i}`),
     name: s.name || `Điểm dừng ${i + 1}`,
     place_name: s.place_name || s.place || '',
   }))
 })
 
-function isMangThitStop(stop: any) {
+function isMangThitStop(stop: ItineraryStopView | null | undefined) {
   const text = `${stop?.name || ''} ${stop?.summary || ''} ${stop?.note || ''} ${stop?.place_name || ''}`.toLowerCase()
   return text.includes('mang thít') || text.includes('gốm') || text.includes('thầy cai')
 }
@@ -327,11 +333,11 @@ function catClass(type?: string) {
   return TYPE_META[type]?.cat || 'place'
 }
 
-function stopIdentity(stop: any): string {
+function stopIdentity(stop: ItineraryStopView | null | undefined): string {
   return String(stop?.id || stop?.entityId || stop?.entity_id || '')
 }
 
-function cleanStopNote(stop: any): string {
+function cleanStopNote(stop: ItineraryStopView | null | undefined): string {
   const note = typeof stop?.note === 'string' ? stop.note.trim() : ''
   if (!note || note === stop?.summary) return ''
   const sid = stopIdentity(stop)
@@ -451,12 +457,12 @@ interface StopCoord {
 const stopsWithCoords = ref<StopCoord[]>([])
 
 const { createMap: createNDAMap } = useNDAMap()
-let mapInstance: any = null
-let maplibre: any = null
-let markers: any[] = []
+let mapInstance: MapLibreMap | null = null
+let maplibre: MapLibreModule | null = null
+let markers: MapLibreMarker[] = []
 
 // F3: dùng chuẩn chung normalizeCoords (validate hữu hạn + tự hoán đổi lat/lng đảo)
-function extractCoords(raw: any): [number, number] | null {
+function extractCoords(raw: unknown): [number, number] | null {
   return normalizeCoords(raw)
 }
 
@@ -505,10 +511,15 @@ async function renderMap(result: RouteResult | null) {
     const res = await createNDAMap(routeMapEl.value as unknown as HTMLElement)
     mapInstance = res.map
     maplibre = res.maplibregl
-    mapInstance.on('styleimagemissing', (e: any) => {
-      if (!mapInstance.hasImage(e.id)) mapInstance.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) })
+    const createdMap = res.map
+    createdMap.on('styleimagemissing', (e: { id: string }) => {
+      if (!createdMap.hasImage(e.id)) createdMap.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) })
     })
   }
+
+  const map = mapInstance
+  const gl = maplibre
+  if (!map || !gl) return
 
   markers.forEach(m => m.remove())
   markers = []
@@ -521,49 +532,50 @@ async function renderMap(result: RouteResult | null) {
     const el = document.createElement('div')
     el.className = 'route-marker'
     el.innerHTML = `<div class="rm-num">${num}</div>`
-    const marker = new maplibre.Marker({ element: el })
+    const marker = new gl.Marker({ element: el })
       .setLngLat([s.coords[1], s.coords[0]])
-      .setPopup(new maplibre.Popup({ offset: 25 }).setHTML(`<strong>${num}. ${escapeHtml(s.name)}</strong>`))
-      .addTo(mapInstance)
+      .setPopup(new gl.Popup({ offset: 25 }).setHTML(`<strong>${num}. ${escapeHtml(s.name)}</strong>`))
+      .addTo(map)
     markers.push(marker)
   })
 
   function addRouteLine() {
-    if (mapInstance.getSource('route')) {
-      mapInstance.removeLayer('route-line')
-      mapInstance.removeSource('route')
+    if (!map || !gl) return
+    if (map.getSource('route')) {
+      map.removeLayer('route-line')
+      map.removeSource('route')
     }
     if (result?.geometry?.length) {
-      const coords = result.geometry.map((p: [number, number]) => [p[1], p[0]])
-      mapInstance.addSource('route', {
+      const coords: [number, number][] = result.geometry.map((p: [number, number]) => [p[1], p[0]])
+      map.addSource('route', {
         type: 'geojson',
         data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } },
       })
-      mapInstance.addLayer({
+      map.addLayer({
         id: 'route-line',
         type: 'line',
         source: 'route',
         paint: { 'line-color': 'rgb(var(--blue-rgb))', 'line-width': 4, 'line-opacity': 0.8 },
       })
       const bounds = coords.reduce(
-        (b: { extend: (c: number[]) => typeof b }, c: number[]) => b.extend(c),
-        new maplibre.LngLatBounds(coords[0], coords[0])
+        (b, c) => b.extend(c),
+        new gl.LngLatBounds(coords[0]!, coords[0]!)
       )
-      mapInstance.fitBounds(bounds, { padding: 40 })
+      map.fitBounds(bounds, { padding: 40 })
     } else {
-      const coords = stops.map(s => [s.coords[1], s.coords[0]])
+      const coords: [number, number][] = stops.map(s => [s.coords[1], s.coords[0]])
       const bounds = coords.reduce(
-        (b: { extend: (c: number[]) => typeof b }, c: number[]) => b.extend(c),
-        new maplibre.LngLatBounds(coords[0], coords[0])
+        (b, c) => b.extend(c),
+        new gl.LngLatBounds(coords[0]!, coords[0]!)
       )
-      mapInstance.fitBounds(bounds, { padding: 40 })
+      map.fitBounds(bounds, { padding: 40 })
     }
   }
 
-  if (mapInstance.isStyleLoaded()) {
+  if (map.isStyleLoaded()) {
     addRouteLine()
   } else {
-    mapInstance.once('load', addRouteLine)
+    map.once('load', addRouteLine)
   }
 
   } finally { renderingMap = false }
@@ -581,7 +593,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  if (mapInstance && typeof (mapInstance as any).remove === 'function') (mapInstance as any).remove()
+  mapInstance?.remove()
   mapInstance = null
 })
 

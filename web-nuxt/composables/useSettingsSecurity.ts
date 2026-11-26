@@ -1,4 +1,5 @@
 import { ref, computed, type Ref } from 'vue'
+import type { User } from '~/types'
 import { getStatusCode, extractErrorMessage } from '~/composables/useFetchError'
 
 export const COMMON_PASSWORDS = new Set([
@@ -24,7 +25,9 @@ const PW_STRENGTH_BY_LEVEL = Object.freeze([
 ])
 
 function isAbortError(err: unknown): boolean {
-  return Boolean(err && typeof err === 'object' && ((err as any).name === 'AbortError' || (err as any).cause?.name === 'AbortError'))
+  if (!err || typeof err !== 'object') return false
+  const e = err as { name?: unknown; cause?: { name?: unknown } }
+  return e.name === 'AbortError' || e.cause?.name === 'AbortError'
 }
 
 export function isInternalUA(ua: string): boolean {
@@ -41,8 +44,31 @@ export function shortUA(ua: string): string {
   return ua.slice(0, 30)
 }
 
+export interface SessionItem {
+  id: string
+  is_current?: boolean
+  user_agent: string
+  ip_address?: string
+  created_at: string
+}
+
+export interface LoginHistoryItem {
+  id: string
+  method?: string
+  success?: boolean
+  ip?: string
+  created_at: string
+}
+
+export interface TrustedDeviceItem {
+  id: string
+  device_name?: string
+  ip?: string
+  last_used_at: string
+}
+
 export interface UseSettingsSecurityOptions {
-  user?: Ref<any>
+  user?: Ref<User | null>
   authHeaders?: () => Record<string, string>
   fetchMe?: () => Promise<unknown>
   handleSessionExpired?: () => void
@@ -50,7 +76,7 @@ export interface UseSettingsSecurityOptions {
 }
 
 export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
-  const user = options.user ?? ref<any>(null)
+  const user = options.user ?? ref<User | null>(null)
   const authHeaders = options.authHeaders ?? (() => ({}))
   const fetchMe = options.fetchMe ?? (() => Promise.resolve())
   const handleSessionExpired = options.handleSessionExpired ?? (() => {})
@@ -125,7 +151,7 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
   }
 
   // ── Sessions ──
-  const sessions = ref<any[]>([])
+  const sessions = ref<SessionItem[]>([])
   const sessionsLoading = ref(true)
   const hiddenSystemSessions = ref(0)
   let sessionsAbort: AbortController | null = null
@@ -137,12 +163,12 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
     sessionsAbort = controller
     sessionsLoading.value = true
     try {
-      const res = await $fetch<{ sessions: any[]; hidden_internal_count?: number }>('/auth/sessions', {
+      const res = await $fetch<{ sessions: SessionItem[]; hidden_internal_count?: number }>('/auth/sessions', {
         headers: authHeaders(),
         signal: controller.signal,
       })
       if (sessionsAbort !== controller) return
-      const visible: any[] = []
+      const visible: SessionItem[] = []
       let hidden = Number(res.hidden_internal_count || 0)
       for (const session of res.sessions || []) {
         if (!session.is_current && isInternalUA(session.user_agent)) hidden += 1
@@ -176,7 +202,7 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
   }
 
   // ── Login History ──
-  const loginHistory = ref<any[]>([])
+  const loginHistory = ref<LoginHistoryItem[]>([])
   const loginHistoryLoading = ref(true)
   let loginHistoryAbort: AbortController | null = null
 
@@ -186,7 +212,7 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
     loginHistoryAbort = controller
     loginHistoryLoading.value = true
     try {
-      const res = await $fetch<{ history: any[] }>('/auth/login-history', {
+      const res = await $fetch<{ history: LoginHistoryItem[] }>('/auth/login-history', {
         headers: authHeaders(),
         signal: controller.signal,
       })
@@ -209,7 +235,7 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
   const setupCode = ref('')
   const recoveryCodes = ref<string[]>([])
   const disableCode = ref('')
-  const trustedDevices = ref<any[]>([])
+  const trustedDevices = ref<TrustedDeviceItem[]>([])
   let twoFAAbort: AbortController | null = null
   let trustedDevicesAbort: AbortController | null = null
   const removingDeviceIds = new Set<string>()
@@ -277,7 +303,7 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
     const controller = new AbortController()
     trustedDevicesAbort = controller
     try {
-      const r = await $fetch<{ devices: any[] }>('/auth/trusted-devices', {
+      const r = await $fetch<{ devices: TrustedDeviceItem[] }>('/auth/trusted-devices', {
         headers: authHeaders(),
         signal: controller.signal,
       })
