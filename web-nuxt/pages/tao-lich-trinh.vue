@@ -324,6 +324,9 @@
           >
             <IconLine name="ticket" aria-hidden="true" /> Thẻ thực địa
           </button>
+          <button v-if="stops.length" type="button" class="btn btn-outline" aria-label="Tải lịch trình định dạng lịch (.ics)" @click="exportPlanIcs">
+            <IconLine name="calendar" aria-hidden="true" /> Tải lịch (.ics)
+          </button>
           <button type="button" class="btn btn-ghost" @click="clearPlan" :disabled="!stops.length || saving">Xóa tất cả</button>
         </ActionDock>
 
@@ -365,6 +368,7 @@ import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransit
 import PlannerMobilePassModal from '~/components/planner/PlannerMobilePassModal.vue'
 import PocketPassModal from '~/components/PocketPassModal.vue'
 import type { PlanStop, SavedPlan } from '~/utils/plannerSnapshots'
+import { downloadItineraryIcs } from '~/utils/itineraryIcal'
 import { usePlannerStopOperations } from '~/composables/usePlannerStopOperations'
 import { usePlannerServerPlans, LS_PLANS } from '~/composables/usePlannerServerPlans'
 import { usePlannerRouteOptimization } from '~/composables/usePlannerRouteOptimization'
@@ -375,6 +379,8 @@ const route = useRoute()
 const router = useRouter()
 const showPassModal = ref(false)
 const activeStep = ref(1)
+
+const exportPlanIcs = () => downloadItineraryIcs({ title: planTitle.value.trim() || 'Lịch trình tự tạo', stops: stops.value })
 const runtimeConfig = useRuntimeConfig()
 const itineraryScheduleV2 = runtimeConfig.public.itineraryScheduleV2 === true
 

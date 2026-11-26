@@ -51,6 +51,15 @@
           <IconLine name="ticket" aria-hidden="true" />
           <span>Thẻ bỏ túi</span>
         </button>
+        <button
+          type="button"
+          class="btn btn-outline btn-sm btn-export-ics"
+          aria-label="Tải lịch trình định dạng lịch (.ics)"
+          @click="exportItineraryIcs"
+        >
+          <IconLine name="calendar" aria-hidden="true" />
+          <span>Tải lịch (.ics)</span>
+        </button>
         <button type="button" class="btn btn-ghost btn-sm" aria-label="Báo cáo lịch trình" @click="openReport('entity', id)"><IconLine name="flag" /> Báo cáo</button>
       </ClientOnly>
       <NuxtLink to="/tao-lich-trinh" no-prefetch class="btn btn-outline btn-sm"><IconLine name="plus" aria-hidden="true" /> Tự tạo lịch trình</NuxtLink>
@@ -236,6 +245,7 @@ import type { Itinerary } from '~/types'
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { fetchRoute, formatDistance, formatDuration, type TransportMode, type RouteResult, type RouteLeg } from '~/composables/useRouting'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
+import { downloadItineraryIcs } from '~/utils/itineraryIcal'
 import MekongWaterBadge from '~/components/MekongWaterBadge.vue'
 import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransitWarning.vue'
 import PocketPassModal from '~/components/PocketPassModal.vue'
@@ -250,6 +260,24 @@ const goBack = () => goBackOr('/lich-trinh')
 
 const { openReport } = useReport()
 const showPassModal = ref(false)
+
+function exportItineraryIcs() {
+  if (!itinerary.value?.stops?.length) return
+  downloadItineraryIcs({
+    id,
+    title: itineraryTitle.value,
+    summary: itinerary.value.summary || itinerary.value.description,
+    stops: itinerary.value.stops.map((s: any, i: number) => ({
+      id: String(s.id || s.entityId || s.entity_id || `stop-${i + 1}`),
+      name: s.name || `Điểm dừng ${i + 1}`,
+      place_name: s.place_name || s.place || '',
+      time: s.time || '',
+      duration_minutes: typeof s.duration_minutes === 'number' ? s.duration_minutes : undefined,
+      summary: s.summary || '',
+      note: s.note || '',
+    })),
+  })
+}
 
 const modalStops = computed(() => {
   return (itinerary.value?.stops || []).map((s: any, i: number) => ({

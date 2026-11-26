@@ -25,6 +25,16 @@
             <span v-else class="cmsg-body">{{ msg.content }}</span>
             <span v-if="msg.retryOf" class="cmsg-retry-state">Đang gửi lại</span>
             <time class="cmsg-time" :datetime="msg.createdAt">{{ formatMessageTime(msg.createdAt) }}</time>
+            <button
+              v-if="msg.role === 'assistant' && !msg.failed"
+              type="button"
+              class="cmsg-copy"
+              :aria-label="copiedMessageId === msg.id ? 'Đã sao chép câu trả lời' : 'Sao chép câu trả lời'"
+              @click="copyAssistantMessage(msg)"
+            >
+              <IconLine :name="copiedMessageId === msg.id ? 'check' : 'copy'" aria-hidden="true" />
+              <span>{{ copiedMessageId === msg.id ? 'Đã sao chép' : 'Sao chép' }}</span>
+            </button>
             <button v-if="msg.failed && (msg.role === 'user' || msg.role === 'error')" type="button" class="cmsg-retry" aria-label="Gửi lại" @click="resend(msg)">
               <IconLine name="repeat" class="retry-icon" aria-hidden="true" />
               <span>Thử lại</span>
@@ -54,6 +64,7 @@
         </div>
 
         <p v-if="chatDisclaimer" class="chat-disclaimer">{{ chatDisclaimer }}</p>
+        <span class="chat-live-status" role="status" aria-live="polite">{{ copyAnnouncement }}</span>
       </div>
     </div>
   </ClientOnly>
@@ -62,6 +73,7 @@
 <script setup lang="ts">
 import { consumeJsonSseStream } from '~/utils/sse'
 import { consumeLifecycleClearInstruction } from '~/composables/useLifecycleClear'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const CHAT_STORAGE_KEY = 'chat_sid'
 
@@ -72,8 +84,8 @@ const isEntityDetail = computed(() => route.name === 'dia-diem-id')
 const { get: ss } = useSiteSettings()
 const { enabled: ff } = useFeature()
 const { authHeaders } = useAuth()
-const chatTitle = computed(() => ss('chat.title', 'Hỏi về Vĩnh Long'))
-const chatPlaceholder = computed(() => ss('chat.placeholder', 'Hỏi gì đó về Vĩnh Long…'))
+const chatTitle = computed(() => ss('chat.title', PROVINCE_CONFIG.identity.chatTitle))
+const chatPlaceholder = computed(() => ss('chat.placeholder', PROVINCE_CONFIG.identity.chatPlaceholder))
 const chatDisclaimer = computed(() => ss('chat.disclaimer', 'Thông tin thực địa mang tính tham khảo — vui lòng kiểm chứng trước khi khởi hành.'))
 const open = ref(false)
 const inputText = ref('')
@@ -132,17 +144,19 @@ watch(open, (isOpen) => {
 
 // Default per-route suggestion lists (inline fallback — keeps behavior identical
 // when no DB seed exists). Keys are route prefixes; 'default' is the catch-all.
+const provinceLabel = PROVINCE_CONFIG.identity.provinceName
+const secondaryAreaLabel = PROVINCE_CONFIG.areas.items[1]?.name || PROVINCE_CONFIG.identity.provinceName
 const defaultSuggestionsByRoute: Record<string, string[]> = {
   '/dia-diem/': ['Nên đi vào mùa nào?', 'Gần đây có gì ăn?', 'Đi cùng gia đình được không?'],
   '/du-lich': ['Nên đi đâu cuối tuần?', 'Trải nghiệm miệt vườn?', 'Lịch trình 1 ngày không cần đặt trước'],
   '/luu-tru': ['Homestay yên tĩnh ở đâu?', 'Chỗ ở gần cù lao?', 'Chỗ nào phù hợp gia đình?'],
-  '/lich-trinh': ['Gợi ý lịch trình cuối tuần 2N1Đ', 'Đi Bến Tre 1 ngày nên ghé đâu?', 'Lịch trình có trẻ em?'],
-  '/tao-lich-trinh': ['Gợi ý lịch trình cuối tuần 2N1Đ', 'Đi Bến Tre 1 ngày nên ghé đâu?', 'Lịch trình có trẻ em?'],
-  '/ocop': ['Quà OCOP dưới 200k?', 'Mua quà gì ở Vĩnh Long?', 'OCOP 5 sao có gì?'],
-  '/san-pham': ['Quà OCOP dưới 200k?', 'Mua quà gì ở Vĩnh Long?', 'OCOP 5 sao có gì?'],
-  '/ban-do': ['Quán ăn ngon gần đây?', 'Đi thuyền ở đâu?', 'Đường đến cù lao An Bình'],
+  '/lich-trinh': ['Gợi ý lịch trình cuối tuần 2N1Đ', `Đi ${secondaryAreaLabel} 1 ngày nên ghé đâu?`, 'Lịch trình có trẻ em?'],
+  '/tao-lich-trinh': ['Gợi ý lịch trình cuối tuần 2N1Đ', `Đi ${secondaryAreaLabel} 1 ngày nên ghé đâu?`, 'Lịch trình có trẻ em?'],
+  '/ocop': ['Quà OCOP dưới 200k?', `Mua quà gì ở ${provinceLabel}?`, 'OCOP 5 sao có gì?'],
+  '/san-pham': ['Quà OCOP dưới 200k?', `Mua quà gì ở ${provinceLabel}?`, 'OCOP 5 sao có gì?'],
+  '/ban-do': ['Quán ăn ngon gần đây?', 'Đi thuyền ở đâu?', `Điểm nổi bật tại ${provinceLabel}`],
   '/khu-vuc/': ['Nên ở đâu ở vùng này?', 'Đặc sản vùng này?', 'Lịch trình 1 ngày ở đây'],
-  default: ['Lịch trình 1 ngày không cần đặt trước', 'Đặc sản nổi tiếng?', 'Đi đâu cuối tuần này?'],
+  default: ['Lịch trình 1 ngày không cần đặt trước', `Đặc sản nổi tiếng ở ${provinceLabel}?`, 'Đi đâu cuối tuần này?'],
 }
 
 const contextSuggestions = computed<string[]>(() => {
@@ -165,8 +179,12 @@ const contextSuggestions = computed<string[]>(() => {
 })
 
 const suggestions = ref<string[]>([])
-const activeSuggestions = computed<string[]>(() => suggestions.value.length ? suggestions.value : (messages.value.length === 0 ? contextSuggestions.value : []))
 const streaming = ref(false)
+const activeSuggestions = computed<string[]>(() => (
+  streaming.value
+    ? []
+    : (suggestions.value.length ? suggestions.value : (messages.value.length === 0 ? contextSuggestions.value : []))
+))
 const streamText = ref('')
 const abortCtrl = ref<AbortController | null>(null)  // P1-1: cho phép dừng/timeout SSE
 function stopStream() { abortCtrl.value?.abort() }
@@ -400,9 +418,53 @@ async function sendMessage(text: string, retryOf?: string) {
   }
 }
 
+const copiedMessageId = ref('')
+const copyAnnouncement = ref('')
+let copyFeedbackTimer: ReturnType<typeof setTimeout> | null = null
+
+function markMessageCopied(id: string) {
+  copiedMessageId.value = id
+  copyAnnouncement.value = 'Đã sao chép câu trả lời vào bộ nhớ tạm'
+  if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer)
+  copyFeedbackTimer = setTimeout(() => {
+    copiedMessageId.value = ''
+    copyAnnouncement.value = ''
+  }, 2500)
+}
+
+async function copyAssistantMessage(msg: ChatMessage) {
+  const text = msg.content.trim()
+  if (!text) return
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      markMessageCopied(msg.id)
+      return
+    }
+  } catch {
+    // Fall through to execCommand fallback below.
+  }
+  if (typeof document === 'undefined') return
+  const ta = document.createElement('textarea')
+  ta.value = text
+  ta.setAttribute('readonly', '')
+  ta.style.position = 'fixed'
+  ta.style.opacity = '0'
+  document.body.appendChild(ta)
+  ta.select()
+  try {
+    if (document.execCommand('copy')) markMessageCopied(msg.id)
+  } catch {
+    // Clipboard unavailable in restricted browser context.
+  } finally {
+    document.body.removeChild(ta)
+  }
+}
+
 onBeforeUnmount(() => {
   abortCtrl.value?.abort()
   if (scrollRaf) cancelAnimationFrame(scrollRaf)
+  if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer)
 })
 </script>
 
@@ -443,6 +505,38 @@ onBeforeUnmount(() => {
   transform: rotate(180deg);
 }
 .cmsg-retry:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cmsg-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: 2px var(--space-2);
+  min-height: 44px;
+  font-size: var(--text-2xs);
+  line-height: var(--leading-snug);
+  color: var(--text-muted, var(--muted));
+  background: transparent;
+  border: 1px solid var(--color-border, var(--line));
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.cmsg-copy:hover {
+  color: var(--color-action);
+  border-color: var(--color-action);
+}
+.cmsg-copy:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.chat-live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .csuggestions button { min-height: 44px; line-height: var(--leading-snug); overflow-wrap: break-word; }
 .chat-panel-input button {
   display: inline-flex;
