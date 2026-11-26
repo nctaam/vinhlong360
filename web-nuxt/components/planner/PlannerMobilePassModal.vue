@@ -17,7 +17,7 @@
               <span>Khả dụng ngoại tuyến</span>
             </span>
           </div>
-          <h2 id="pass-modal-title" class="planner-pass-modal__title">{{ title || 'Lịch trình Vĩnh Long' }}</h2>
+          <h2 id="pass-modal-title" class="planner-pass-modal__title">{{ title || `Lịch trình ${PROVINCE_CONFIG.identity.provinceName}` }}</h2>
         </div>
         <button
           type="button"
@@ -53,7 +53,7 @@
 
         <div class="planner-pass-modal__notice">
           <p>
-            <strong>Cứu hộ &amp; Hỗ trợ địa phương:</strong> Phà An Bình (24/7) · Hotline 0270 3822 188.
+            <strong>Cứu hộ &amp; Hỗ trợ địa phương:</strong> {{ supportHeadline }}
           </p>
         </div>
       </div>
@@ -72,6 +72,14 @@
 </template>
 
 <script setup lang="ts">
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '~/utils/provinceConfig'
+
+const supportHotline = PROVINCE_EMERGENCY_HOTLINES.find(h => h.phone.includes('3822 188')) || PROVINCE_EMERGENCY_HOTLINES[0]
+const supportNoteTitle = PROVINCE_CONFIG.offlineFieldNotes?.notes?.[0]?.title
+const supportHeadline = supportNoteTitle
+  ? `${supportNoteTitle} (24/7) · Hotline ${supportHotline?.phone || '114'}.`
+  : `${supportHotline?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Hotline ${supportHotline?.phone || '114'}.`
+
 const props = defineProps<{
   open: boolean
   title: string

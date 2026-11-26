@@ -25,6 +25,7 @@ from scripts.checks.check_tinh_cu import TinhCuCheck  # noqa: E402
 DONG_THAP_EXAMPLE = ROOT / "config" / "province.dongthap.example.json"
 
 
+@pytest.mark.province_data
 def test_vinhlong_default_config_matches_runtime_contracts(monkeypatch):
     cfg = province_config.load_province_config()
     assert cfg.slug == "vinhlong360"
@@ -51,6 +52,27 @@ def test_vinhlong_default_config_matches_runtime_contracts(monkeypatch):
         {"to": "/khu-vuc/vinh-long", "label": "Vĩnh Long"},
         {"to": "/khu-vuc/ben-tre", "label": "Bến Tre"},
         {"to": "/khu-vuc/tra-vinh", "label": "Trà Vinh"},
+    ]
+
+
+def test_active_province_config_matches_runtime_contracts(monkeypatch):
+    cfg = province_config.load_province_config()
+    assert cfg.schema_version == 1
+    assert cfg.site_url.startswith("https://")
+    assert cfg.primary_area_slug in {area.slug for area in cfg.areas}
+
+    monkeypatch.delenv("CORS_ORIGINS", raising=False)
+    monkeypatch.delenv("ESMS_BRANDNAME", raising=False)
+    default_settings = config.Settings(_env_file=None)
+    assert default_settings.ESMS_BRANDNAME == cfg.esms_brandname
+    assert cfg.site_url.rstrip("/") in default_settings.cors_origins_list
+    assert set(realtime.AREA_COORDS) == {area.slug for area in cfg.areas}
+    assert seo.SITE == cfg.site_url
+    assert seo.AREA_NAMES == cfg.area_names
+    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == cfg.brand_name
+    assert seed_site_settings.DEFAULTS["contact.email"]["value"] == cfg.contact_email
+    assert seed_site_settings.DEFAULTS["footer.columns"]["value"][2]["links"] == [
+        {"to": f"/khu-vuc/{area.slug}", "label": area.name} for area in cfg.areas
     ]
 
 

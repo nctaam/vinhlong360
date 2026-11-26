@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import MapPage from '../pages/ban-do.vue'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 const wrappers: Array<{ unmount: () => void }> = []
 afterEach(() => {
@@ -58,7 +59,10 @@ describe('/ban-do — Outdoor ergonomics & Riverine/Pottery presets', () => {
     const presetButtons = wrapper.findAll('.map-quick-preset-btn')
     expect(presetButtons.length).toBe(3)
     expect(wrapper.text()).toContain('Cù lao & Ven sông')
-    expect(wrapper.text()).toContain('Lò gốm Mang Thít')
+    const expectedPrimaryPreset = PROVINCE_CONFIG.identity.slug === 'vinhlong360'
+      ? 'Lò gốm Mang Thít'
+      : (PROVINCE_CONFIG.areas.items[0]?.hub || 'Điểm di sản & Làng nghề')
+    expect(wrapper.text()).toContain(expectedPrimaryPreset)
     expect(wrapper.text()).toContain('Bến phà & Đò ngang')
   })
 

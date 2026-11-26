@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { buildOcopLedgerSchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Milestone 141: OCOP Honor Ledger Taste, Tactile Ergonomics & Schema Graph', () => {
   const root = resolve(process.cwd())
@@ -34,7 +35,7 @@ describe('Milestone 141: OCOP Honor Ledger Taste, Tactile Ergonomics & Schema Gr
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain('Sản phẩm OCOP Vĩnh Long')
+      expect(collection.name).toContain(`Sản phẩm OCOP ${PROVINCE_CONFIG.identity.provinceName}`)
       expect(collection.about).toBeDefined()
       expect(collection.about.name).toContain('OCOP')
 
@@ -54,14 +55,14 @@ describe('Milestone 141: OCOP Honor Ledger Taste, Tactile Ergonomics & Schema Gr
       expect(firstProductItem.position).toBe(1)
       expect(firstProductItem.item['@type']).toBe('Product')
       expect(firstProductItem.item.name).toBe('Bưởi Năm Roi Bình Minh')
-      expect(firstProductItem.item.award).toBe('Chứng nhận OCOP 5 sao Tỉnh Vĩnh Long')
+      expect(firstProductItem.item.award).toBe(`Chứng nhận OCOP 5 sao ${PROVINCE_CONFIG.identity.provinceFullName}`)
       expect(firstProductItem.item.category).toBe('OCOP Certified Products')
 
       // FAQPage with OCOP questions
       const faq = nodes.find(n => n['@type'] === 'FAQPage')
       expect(faq).toBeDefined()
       expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
-      expect(faq.mainEntity[0].name).toContain('Sản phẩm OCOP Vĩnh Long là gì')
+      expect(faq.mainEntity[0].name).toContain(PROVINCE_CONFIG.identity.provinceName)
     })
   })
 

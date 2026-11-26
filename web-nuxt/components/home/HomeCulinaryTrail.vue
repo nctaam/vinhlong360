@@ -15,8 +15,8 @@
       </NuxtLink>
     </div>
 
-    <!-- 4-Column Light Print Gallery: 0 Scrims, 0 Pills Over Food, 0 Orphan Slots -->
-    <div class="home-culinary-trail__grid">
+    <!-- Responsive Light Print Gallery: 0 Scrims, 0 Pills Over Food, 0 Orphan Slots -->
+    <div class="home-culinary-trail__grid" :data-count="SIGNATURE_DISHES.length">
       <article
         v-for="dish in SIGNATURE_DISHES"
         :key="dish.id"
@@ -121,6 +121,12 @@ function onImgFallback(e: Event) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-5);
     align-items: stretch;
+  }
+  .home-culinary-trail__grid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-culinary-trail__grid[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

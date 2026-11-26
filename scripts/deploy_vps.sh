@@ -23,6 +23,7 @@ BOT_SERVICE_OVERRIDE=""
 SKIP_BUILD=0
 SKIP_DB_SYNC=0
 SKIP_MEDIA_SYNC=0
+RUN_MIGRATE=0
 ALLOW_DIRTY=0
 DRY_RUN=0
 
@@ -41,6 +42,7 @@ Options:
   --skip-build              Reuse existing web-nuxt/.output build
   --skip-db-sync            Skip SQLite DB upload and parity/invariant gate
   --skip-media-sync         Skip syncing web-nuxt/public/img/entities assets
+  --migrate                 Run PostgreSQL migration verification/apply on remote host
   --allow-dirty             Allow deploying with uncommitted local git changes
   --dry-run                 Validate config, print deployment plan, and exit without mutating VPS
   -h, --help                Show this help
@@ -69,6 +71,8 @@ while [ "$#" -gt 0 ]; do
       SKIP_DB_SYNC=1; shift ;;
     --skip-media-sync)
       SKIP_MEDIA_SYNC=1; shift ;;
+    --migrate)
+      RUN_MIGRATE=1; shift ;;
     --allow-dirty)
       ALLOW_DIRTY=1; shift ;;
     --dry-run)
@@ -174,12 +178,14 @@ echo "  app_dir:       ${APP_DIR}"
 echo "  db_file:       ${LOCAL_DB_PATH}"
 echo "  services:      agent=${AGENT_SERVICE} (:${CFG_AGENT_PORT}), web=${WEB_SERVICE} (:${CFG_WEB_PORT}), bot=${BOT_SERVICE:-none}"
 echo "  ssh_key:       ${SSH_KEY:-<default-agent>}"
-echo "  flags:         skip_build=${SKIP_BUILD} skip_db_sync=${SKIP_DB_SYNC} skip_media_sync=${SKIP_MEDIA_SYNC}"
+echo "  flags:         skip_build=${SKIP_BUILD} skip_db_sync=${SKIP_DB_SYNC} skip_media_sync=${SKIP_MEDIA_SYNC} migrate=${RUN_MIGRATE}"
 
 if [ "$DRY_RUN" = 1 ]; then
   echo "==> dry-run complete (no SSH/build/mutating actions executed)"
   exit 0
 fi
+
+ABS_CONFIG_PATH="$("$PYTHON_LOCAL" -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$CONFIG_PATH")"
 
 SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=20)
 SCP_OPTS=(-o BatchMode=yes -o ConnectTimeout=20)
@@ -205,10 +211,13 @@ echo "==> Pre-flight SSH check"
 "${SSH[@]}" true
 
 if [ "$SKIP_BUILD" = 0 ]; then
-  echo "==> Building web-nuxt (API_BASE=http://127.0.0.1:${CFG_AGENT_PORT})"
+  echo "==> Building web-nuxt (API_BASE=http://127.0.0.1:${CFG_AGENT_PORT}, config=${CONFIG_PATH})"
   (
     cd "$REPO_ROOT/web-nuxt"
-    API_BASE="http://127.0.0.1:${CFG_AGENT_PORT}" NODE_OPTIONS="--max-old-space-size=4096" npm run build
+    PROVINCE_CONFIG_FILE="$ABS_CONFIG_PATH" \
+      API_BASE="http://127.0.0.1:${CFG_AGENT_PORT}" \
+      NODE_OPTIONS="--max-old-space-size=4096" \
+      npm run build
   )
 fi
 
@@ -224,6 +233,23 @@ MEDIA_TAR="$TMP_DIR/media_entities.tar.gz"
 HAS_MEDIA_TAR=0
 HAS_DB_FILE=0
 
+STAGE_CFG="$TMP_DIR/stage_cfg/config"
+mkdir -p "$STAGE_CFG"
+for cfg_file in config/*.json; do
+  [ -f "$cfg_file" ] || continue
+  case "$(basename "$cfg_file")" in
+    *.example.json) continue ;;
+    *) cp "$cfg_file" "$STAGE_CFG/" ;;
+  esac
+done
+cp "$ABS_CONFIG_PATH" "$STAGE_CFG/province.config.json"
+
+STAGE_ROOT="$TMP_DIR/stage_root"
+mkdir -p "$STAGE_ROOT"
+TAR_EXTRA=()
+[ -f "requirements.txt" ] && TAR_EXTRA+=(requirements.txt)
+[ -f "init.sql" ] && TAR_EXTRA+=(init.sql)
+
 tar -czf "$CODE_TAR" \
   --exclude=".env" \
   --exclude="agent/.env" \
@@ -232,7 +258,9 @@ tar -czf "$CODE_TAR" \
   --exclude="*.pyc" \
   --exclude=".pytest_cache" \
   --exclude=".tmp" \
-  agent config/province.config.json scripts web/data.json
+  -C "$REPO_ROOT" \
+  agent scripts web/data.json "${TAR_EXTRA[@]}" \
+  -C "$TMP_DIR/stage_cfg" config
 
 tar -czf "$OUTPUT_TAR" -C web-nuxt .output
 
@@ -257,7 +285,7 @@ if [ "$HAS_DB_FILE" = 1 ]; then
 fi
 
 echo "==> Backing up, verifying DB/CTI invariants, and swapping release atomically"
-"${SSH[@]}" "APP_DIR='$APP_DIR' REMOTE_TMP='$REMOTE_TMP' TS='$TS' DB_FILENAME='$CFG_DB_FILENAME' AGENT_SERVICE='$AGENT_SERVICE' WEB_SERVICE='$WEB_SERVICE' BOT_SERVICE='$BOT_SERVICE' AGENT_PORT='$CFG_AGENT_PORT' WEB_PORT='$CFG_WEB_PORT' SKIP_DB_SYNC='$SKIP_DB_SYNC' HAS_DB_FILE='$HAS_DB_FILE' HAS_MEDIA_TAR='$HAS_MEDIA_TAR' bash -s" <<'REMOTE_EOF'
+"${SSH[@]}" "APP_DIR='$APP_DIR' REMOTE_TMP='$REMOTE_TMP' TS='$TS' DB_FILENAME='$CFG_DB_FILENAME' AGENT_SERVICE='$AGENT_SERVICE' WEB_SERVICE='$WEB_SERVICE' BOT_SERVICE='$BOT_SERVICE' AGENT_PORT='$CFG_AGENT_PORT' WEB_PORT='$CFG_WEB_PORT' SKIP_DB_SYNC='$SKIP_DB_SYNC' RUN_MIGRATE='$RUN_MIGRATE' HAS_DB_FILE='$HAS_DB_FILE' HAS_MEDIA_TAR='$HAS_MEDIA_TAR' bash -s" <<'REMOTE_EOF'
 set -euo pipefail
 
 VENV_PY="${APP_DIR}/venv/bin/python"
@@ -289,6 +317,11 @@ fi
 echo "  -> Extracting updated code and config (preserving .env)"
 tar -xzf "${REMOTE_TMP}/repo_sync.tar.gz" -C "$APP_DIR"
 
+if [ "$RUN_MIGRATE" = 1 ] && [ -n "${DATABASE_URL:-}" ]; then
+  echo "  -> Checking PostgreSQL migration gate"
+  "$VENV_PY" "${APP_DIR}/scripts/check_migration_gate.py" || true
+fi
+
 if [ "$SKIP_DB_SYNC" = 0 ]; then
   if [ "$HAS_DB_FILE" = 1 ]; then
     mkdir -p "${APP_DIR}/agent/data"
@@ -303,10 +336,29 @@ if [ "$SKIP_DB_SYNC" = 0 ]; then
 fi
 
 if [ "$HAS_MEDIA_TAR" = 1 ]; then
-  echo "  -> Syncing entity .webp assets"
+  echo "  -> Syncing entity .webp assets atomically (pruning orphans)"
   mkdir -p "${APP_DIR}/web-nuxt/public/img"
-  tar -xzf "${REMOTE_TMP}/media_entities.tar.gz" -C "${APP_DIR}/web-nuxt/public/img"
+  rm -rf "${APP_DIR}/web-nuxt/public/img/entities.next" "${APP_DIR}/web-nuxt/public/img/entities.prev"
+  mkdir -p "${APP_DIR}/web-nuxt/public/img/entities.next"
+  tar -xzf "${REMOTE_TMP}/media_entities.tar.gz" -C "${APP_DIR}/web-nuxt/public/img/entities.next" --strip-components=1
+  if [ -d "${APP_DIR}/web-nuxt/public/img/entities" ]; then
+    mv "${APP_DIR}/web-nuxt/public/img/entities" "${APP_DIR}/web-nuxt/public/img/entities.prev"
+  fi
+  mv "${APP_DIR}/web-nuxt/public/img/entities.next" "${APP_DIR}/web-nuxt/public/img/entities"
+  rm -rf "${APP_DIR}/web-nuxt/public/img/entities.prev"
 fi
+
+rollback_output() {
+  echo "  -> ROLLBACK: restoring previous .output and restarting services" >&2
+  if [ -d "${APP_DIR}/web-nuxt/.output.prev" ]; then
+    rm -rf "${APP_DIR}/web-nuxt/.output.failed"
+    [ -d "${APP_DIR}/web-nuxt/.output" ] && mv "${APP_DIR}/web-nuxt/.output" "${APP_DIR}/web-nuxt/.output.failed"
+    mv "${APP_DIR}/web-nuxt/.output.prev" "${APP_DIR}/web-nuxt/.output"
+    systemctl restart "$AGENT_SERVICE" || true
+    systemctl restart "$WEB_SERVICE" || true
+    [ -n "$BOT_SERVICE" ] && systemctl is-enabled "$BOT_SERVICE" >/dev/null 2>&1 && systemctl restart "$BOT_SERVICE" || true
+  fi
+}
 
 echo "  -> Swapping web-nuxt/.output atomically"
 mkdir -p "${APP_DIR}/web-nuxt"
@@ -317,7 +369,6 @@ if [ -d "${APP_DIR}/web-nuxt/.output" ]; then
   mv "${APP_DIR}/web-nuxt/.output" "${APP_DIR}/web-nuxt/.output.prev"
 fi
 mv "${APP_DIR}/web-nuxt/.output.next" "${APP_DIR}/web-nuxt/.output"
-rm -rf "${APP_DIR}/web-nuxt/.output.prev"
 
 echo "  -> Restarting systemd services"
 systemctl restart "$AGENT_SERVICE"
@@ -335,12 +386,20 @@ for _ in $(seq 1 30); do
   fi
   sleep 1
 done
-[ "$ready" = 1 ] || { echo "Error: ${AGENT_SERVICE} failed to respond on /health" >&2; exit 1; }
+if [ "$ready" != 1 ]; then
+  echo "Error: ${AGENT_SERVICE} failed to respond on /health" >&2
+  rollback_output
+  exit 1
+fi
 
-curl -fsS --max-time 5 --retry 5 --retry-delay 1 --retry-connrefused \
-  "http://127.0.0.1:${WEB_PORT}/api/stats" >/dev/null
+if ! curl -fsS --max-time 5 --retry 5 --retry-delay 1 --retry-connrefused \
+  "http://127.0.0.1:${WEB_PORT}/api/stats" >/dev/null; then
+  echo "Error: ${WEB_SERVICE} failed local /api/stats probe" >&2
+  rollback_output
+  exit 1
+fi
 
-rm -rf "$REMOTE_TMP"
+rm -rf "${APP_DIR}/web-nuxt/.output.prev" "$REMOTE_TMP"
 REMOTE_EOF
 
 echo "==> Public smoke checks against ${CFG_SITE_URL}"

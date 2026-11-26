@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import PocketPassModal from '../components/PocketPassModal.vue'
 import SearchDrawer from '../components/SearchDrawer.vue'
 import ErrorPage from '../error.vue'
+import { PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const root = resolve(__dirname, '..')
 const readSource = (relPath: string) => readFileSync(resolve(root, relPath), 'utf8')
@@ -83,7 +84,7 @@ describe('Empirical Challenger M3 Remediation Stress Suite', () => {
         )
       )
 
-      expect(focusables.length).toBeGreaterThanOrEqual(8)
+      expect(focusables.length).toBeGreaterThanOrEqual(PROVINCE_EMERGENCY_HOTLINES.length + 3)
       const first = focusables[0]
       const last = focusables[focusables.length - 1]
       expect(first).toBeDefined()
@@ -183,15 +184,13 @@ describe('Empirical Challenger M3 Remediation Stress Suite', () => {
       })
 
       const contactCards = wrapper.findAll('a.emergency-contact-card')
-      expect(contactCards.length).toBe(5)
+      expect(contactCards.length).toBe(PROVINCE_EMERGENCY_HOTLINES.length)
 
-      const expectedContacts = [
-        { tel: 'tel:114', name: 'Cứu hộ PCCC & CNCH đường sông', phone: '114' },
-        { tel: 'tel:115', name: 'Cấp cứu Y tế sông nước', phone: '115' },
-        { tel: 'tel:02703823888', name: 'Cứu hộ Giao thông Thủy Vĩnh Long', phone: '0270 3823 888' },
-        { tel: 'tel:02703822114', name: 'Cứu nạn Công an Tỉnh Vĩnh Long', phone: '0270 3822 114' },
-        { tel: 'tel:02703833456', name: 'Điều hành Bến phà & Cứu hộ', phone: '0270 3833 456' },
-      ]
+      const expectedContacts = PROVINCE_EMERGENCY_HOTLINES.map(hotline => ({
+        tel: hotline.tel_uri,
+        name: hotline.name,
+        phone: hotline.phone,
+      }))
 
       expectedContacts.forEach(expected => {
         const matchingCard = contactCards.find(card => card.attributes('href') === expected.tel)

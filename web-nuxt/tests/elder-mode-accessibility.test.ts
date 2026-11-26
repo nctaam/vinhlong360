@@ -17,6 +17,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { useCognitiveTerroir } from '../composables/useCognitiveTerroir'
+import { PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
+
+const ELDER_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}_elder_mode`
 
 describe('Chế Độ Kính Lão Điền Dã (Elder Reading Mode - 125%)', () => {
   const root = resolve(__dirname, '..')
@@ -101,24 +104,24 @@ describe('Chế Độ Kính Lão Điền Dã (Elder Reading Mode - 125%)', () =>
   // Suite 3: LocalStorage Persistence & Cold Hydration
   // ──────────────────────────────────────────────────────────────────────────
   describe('Suite 3: Lưu trữ bền vững LocalStorage', () => {
-    it('TC3.1: Ghi nhận giá trị "true" vào vl360_elder_mode khi bật', () => {
+    it('TC3.1: Ghi nhận giá trị "true" vào storage khi bật', () => {
       const terroir = useCognitiveTerroir()
       terroir.toggleElderMode(true)
-      expect(localStorage.getItem('vl360_elder_mode')).toBe('true')
+      expect(localStorage.getItem(ELDER_STORAGE_KEY)).toBe('true')
     })
 
-    it('TC3.2: Ghi nhận giá trị "false" vào vl360_elder_mode khi tắt', () => {
+    it('TC3.2: Ghi nhận giá trị "false" vào storage khi tắt', () => {
       const terroir = useCognitiveTerroir()
       terroir.toggleElderMode(true)
       terroir.toggleElderMode(false)
-      expect(localStorage.getItem('vl360_elder_mode')).toBe('false')
+      expect(localStorage.getItem(ELDER_STORAGE_KEY)).toBe('false')
     })
 
     it('TC3.3: Khôi phục đúng trạng thái đã lưu khi khởi động lại', () => {
-      localStorage.setItem('vl360_elder_mode', 'true')
+      localStorage.setItem(ELDER_STORAGE_KEY, 'true')
       const terroir = useCognitiveTerroir()
       // Giả lập phục hồi trạng thái lưu trữ
-      if (localStorage.getItem('vl360_elder_mode') === 'true') {
+      if (localStorage.getItem(ELDER_STORAGE_KEY) === 'true') {
         terroir.toggleElderMode(true)
       }
       expect(terroir.isElderMode.value).toBe(true)

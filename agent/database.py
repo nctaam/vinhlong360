@@ -65,7 +65,9 @@ class TransactionOutcomeUnknown(RuntimeError):
 
 DB_DIR = Path(__file__).resolve().parent / "data"
 DB_DIR.mkdir(exist_ok=True)
-DB_PATH = DB_DIR / "vinhlong360.db"
+_PROVINCE = load_province_config()
+DB_PATH = DB_DIR / _PROVINCE.db_filename
+_PG_APP_ROLE = os.getenv("PG_APP_ROLE", "").strip() or _PROVINCE.pg_app_role
 
 DATABASE_URL = os.getenv("DATABASE_URL", "")
 USE_PG = is_postgresql_url(DATABASE_URL)
@@ -775,7 +777,7 @@ def _case_security_catalog_issues(cur) -> list[str]:
         cur.execute("SELECT tablename, tableowner FROM pg_tables WHERE schemaname='public'")
         owners = {row["tablename"]: row["tableowner"] for row in cur.fetchall()}
         for table in CASE_KERNEL_REQUIRED_TABLES:
-            if owners.get(table) != "vl360":
+            if owners.get(table) != _PG_APP_ROLE:
                 case_security_issues.append(f"table owner drift: {table}")
         return case_security_issues
 
@@ -957,22 +959,25 @@ def _append_type_filter(conditions: list, params: list, ph: str,
 def _append_area_filter(conditions: list, params: list, ph: str,
                         use_pg: bool, area) -> None:
     place_col = 'e."placeId"' if use_pg else "e.placeId"
-    if area == "vinh-long":
+    cfg = load_province_config()
+    if area == cfg.canonical_area_slug:
         # Current scope is one province; legacy area values remain provenance only.
+        area_slugs = list(cfg.area_slugs_tuple)
+        area_phs = ", ".join([ph] * len(area_slugs))
         level_col = '"level"' if use_pg else "level"
         parent_col = '"parentId"' if use_pg else "parentId"
         conditions.append(f"""
-                (e.area IN ({ph}, {ph}, {ph}) OR {place_col} IN (
+                (e.area IN ({area_phs}) OR {place_col} IN (
                     SELECT id FROM entities
                     WHERE type = 'place'
                       AND {level_col} IN ({ph}, {ph})
-                      AND ({parent_col} = {ph} OR area IN ({ph}, {ph}, {ph}))
+                      AND ({parent_col} = {ph} OR area IN ({area_phs}))
                 ))
             """)
         params.extend([
-            "vinh-long", "ben-tre", "tra-vinh",
-            "xa", "phuong", "vinh-long",
-            "vinh-long", "ben-tre", "tra-vinh",
+            *area_slugs,
+            "xa", "phuong", cfg.canonical_area_slug,
+            *area_slugs,
         ])
         return
     conditions.append(f"""

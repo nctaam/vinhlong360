@@ -180,6 +180,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import IconLine from './IconLine.vue'
 import { usePersonalizationPreferences } from '~/composables/usePersonalizationPreferences'
 import type { LocationResolution, PreferenceRegionChoice } from '~/types/personalization'
+import { PROVINCE_CANONICAL_REGION_ID, PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const props = withDefaults(defineProps<{ modelValue?: boolean }>(), { modelValue: false })
 const emit = defineEmits<{
@@ -218,7 +219,7 @@ const steps = [
 ] as const
 
 const regions = [
-  { id: 'province-vl', label: 'Vĩnh Long', scope: 'province', icon: 'fruit' },
+  { id: PROVINCE_CANONICAL_REGION_ID, label: PROVINCE_CONFIG.identity.provinceName, scope: 'province', icon: 'fruit' },
   { id: null, label: 'Toàn tỉnh', scope: 'all', icon: 'map' },
 ] satisfies Array<PreferenceRegionChoice & { icon: string }>
 

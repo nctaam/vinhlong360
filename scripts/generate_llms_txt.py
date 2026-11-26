@@ -10,11 +10,17 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT_DIR = Path(r"c:\Users\NCTaam\Documents\vinhlong360-correction-case-pilot")
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR / "agent") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "agent"))
+
+from province_config import load_province_config  # noqa: E402
+
 DATA_JSON_PATH = ROOT_DIR / "web" / "data.json"
 LLMS_TXT_PATH = ROOT_DIR / "web-nuxt" / "public" / "llms.txt"
 LLMS_FULL_TXT_PATH = ROOT_DIR / "web-nuxt" / "public" / "llms-full.txt"
-SITE_URL = "https://vinhlong360.vn"
+_PROVINCE = load_province_config()
+SITE_URL = _PROVINCE.site_url.rstrip("/")
 
 
 def load_data(data_path: Path = DATA_JSON_PATH):
@@ -22,11 +28,12 @@ def load_data(data_path: Path = DATA_JSON_PATH):
         return json.load(f)
 
 
-def sanitize_historical(text: str) -> str:
-    return (
-        text.replace("tỉnh Bến Tre", "tỉnh Bến Tre cũ")
-        .replace("tỉnh Trà Vinh", "tỉnh Trà Vinh cũ")
-    )
+def sanitize_historical(text: str, cfg=None) -> str:
+    cfg = cfg or _PROVINCE
+    out = text
+    for name in cfg.legacy_province_names:
+        out = out.replace(f"tỉnh {name}", f"tỉnh {name} cũ")
+    return out
 
 
 @dataclass(frozen=True)
@@ -81,42 +88,67 @@ def media_lines(entity: dict) -> list[str]:
     return ["- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc."]
 
 
-def format_entity_block(e: dict) -> list:
+def format_entity_block(e: dict, cfg=None) -> list:
+    cfg = cfg or load_province_config()
+    site_url = cfg.site_url.rstrip("/")
     eid = e["id"]
-    summary = sanitize_historical(e.get("summary") or e.get("description") or "")
+    summary = sanitize_historical(e.get("summary") or e.get("description") or "", cfg=cfg)
     coords = e.get("coordinates")
     coord_str = f"[{coords[0]:.4f}, {coords[1]:.4f}]" if coords and len(coords) >= 2 else "N/A"
-    place = e.get("place_name") or e.get("placeId") or "Vĩnh Long"
+    place = e.get("place_name") or e.get("placeId") or cfg.province_name
     entity_type = e.get("type", "attraction")
 
-    name = sanitize_historical(e.get('name') or '')
+    name = sanitize_historical(e.get("name") or "", cfg=cfg)
     return [
-        f"#### [{name}]({SITE_URL}/dia-diem/{eid})",
+        f"#### [{name}]({site_url}/dia-diem/{eid})",
         f"- **Mã ID**: `{eid}` | **Phân loại**: `{entity_type}` | **Địa bàn**: {place} | **Tọa độ**: {coord_str}",
         *media_lines(e),
         f"- **Tóm lược**: {summary}",
-        ""
+        "",
     ]
 
 
-def build_llms_txt(entities, itineraries, verified_entities, wards):
+def _format_merged_names(cfg) -> str:
+    names = list(cfg.merged_from or ())
+    if not names:
+        return cfg.province_name
+    if len(names) == 1:
+        return names[0]
+    return ", ".join(names[:-1]) + f" và {names[-1]}"
+
+
+def build_llms_txt(entities, itineraries, verified_entities, wards, cfg=None):
+    cfg = cfg or load_province_config()
+    site_url = cfg.site_url.rstrip("/")
     count_verified = len(verified_entities)
     count_ai = sum((e.get("attributes") or {}).get("image_type") == "ai-generated" for e in entities)
     count_placeholder = sum((e.get("attributes") or {}).get("image_type") == "generated-placeholder" for e in entities)
-    return f"""# vinhlong360.vn
+    merged_names = _format_merged_names(cfg)
+    legacy_names = ", ".join(f'"{n}"' for n in cfg.legacy_province_names) or f'"{cfg.province_name}"'
+    legacy_banned = " hay ".join(f'"tỉnh {n}"' for n in cfg.legacy_province_names)
+    legacy_rule_line = (
+        f'- Mọi tên gọi {legacy_names} trong toàn bộ tài liệu chỉ dùng để chỉ **vùng đất/vùng văn hóa** theo địa giới cũ trước tháng {cfg.merged_date}.'
+        + (f" Tuyệt đối không dùng {legacy_banned} ngoài văn cảnh lịch sử." if legacy_banned else "")
+    )
+    area_lines = "\n".join(
+        f"{idx}. **{area.name} ({area.hub})**: {area.blurb}"
+        for idx, area in enumerate(cfg.areas, 1)
+    )
+    province_lower = f"tỉnh {cfg.province_name}"
+    return f"""# {cfg.domain}
 
-> Cổng bách khoa tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** — miền Tây Nam Bộ, Việt Nam.
+> Cổng bách khoa tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **{province_lower}** ({cfg.terroir_basin}), Việt Nam.
 
 ## Giới thiệu & Địa giới Hành chính (Lưu ý Quan trọng)
 
-Từ tháng 7-2025, ba địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **HỢP NHẤT thành MỘT tỉnh duy nhất mang tên Vĩnh Long**.
-- Bến Tre và Trà Vinh **KHÔNG còn là đơn vị cấp tỉnh**, và cấp huyện cũng đã bãi bỏ hoàn toàn; tỉnh vận hành mô hình hành chính 2 cấp gồm **1 tỉnh và 124 xã/phường**.
-- Mọi tên gọi "Bến Tre", "Trà Vinh" trong toàn bộ tài liệu chỉ dùng để chỉ **vùng đất/vùng văn hóa** theo địa giới cũ trước tháng 7-2025. Tuyệt đối không dùng "tỉnh Bến Tre" hay "tỉnh Trà Vinh" ngoài văn cảnh lịch sử.
+Từ tháng {cfg.merged_date}, các địa bàn {merged_names} đã **HỢP NHẤT thành MỘT tỉnh duy nhất mang tên {cfg.province_name}**.
+- Cấp huyện đã bãi bỏ hoàn toàn; tỉnh vận hành mô hình hành chính 2 cấp gồm **1 tỉnh và {cfg.ward_count} xã/phường**.
+{legacy_rule_line}
 
 ## Toàn Văn Dữ Liệu Máy Đọc (Full Documentation)
 
-- **Bách khoa toàn thư tri thức máy đọc chi tiết**: [llms-full.txt]({SITE_URL}/llms-full.txt)
-  (Chứa toàn bộ {len(entities)} thực thể và trạng thái hình ảnh, 33 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO).
+- **Bách khoa toàn thư tri thức máy đọc chi tiết**: [llms-full.txt]({site_url}/llms-full.txt)
+  (Chứa toàn bộ {len(entities)} thực thể và trạng thái hình ảnh, {len(itineraries)} tuyến lộ trình, {cfg.ward_count} xã/phường, lịch mùa vụ và lễ hội AEO).
 
 ## Thống Kê Nền Tảng
 
@@ -126,22 +158,20 @@ Từ tháng 7-2025, ba địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **H�
 - **Lộ trình du lịch liên vùng gợi ý**: {len(itineraries)} tuyến chuyên đề (1–3 ngày).
 - **Đơn vị hành chính cấp cơ sở**: {len(wards)} xã/phường.
 
-## Ba vùng Văn Hóa - Thổ Nhưỡng Tam Vùng (gọi theo địa giới tỉnh cũ, trước 7-2025)
+## Các Vùng Văn Hóa - Thổ Nhưỡng ({len(cfg.areas)} vùng trước {cfg.merged_date})
 
-1. **Vùng Đất Học & Di Sản Đỏ Vĩnh Long (Trung tâm)**: Lò gạch gốm đỏ Mang Thít, cù lao An Bình, Văn Thánh Miếu, bưởi Năm Roi Bình Minh, cam sành Tam Bình, khoai lang Bình Tân.
-2. **Vùng Đất Dừa & Đồng Khởi Bến Tre (Phía Đông)**: Rặng dừa bạt ngàn, kẹo dừa Mỏ Cày, bưởi Da Xanh, di tích Đạo Dừa Cồn Phụng, bánh tráng Mỹ Lồng, bánh phồng Sơn Đốc.
-3. **Vùng Văn Hóa Khmer & Duyên Hải Trà Vinh (Phía Nam)**: Ao Bà Om, 143 chùa Khmer Nam Bộ cổ kính, dừa sáp Cầu Kè, mật hoa dừa Sokfarm, bún nước lèo, lễ hội Ok Om Bok.
+{area_lines}
 
 ## Các Chuyên Mục Chính
 
-- **Du lịch & Di sản**: {SITE_URL}/du-lich
-- **Ẩm thực & Thổ nhưỡng**: {SITE_URL}/kham-pha/am-thuc
-- **Sản phẩm OCOP 3–5 sao**: {SITE_URL}/ocop
-- **Lễ hội & Sự kiện văn hóa**: {SITE_URL}/le-hoi
-- **Lộ trình du lịch gợi ý**: {SITE_URL}/lich-trinh
-- **Bản đồ tương tác 124 xã/phường**: {SITE_URL}/ban-do
-- **Danh mục 124 xã/phường**: {SITE_URL}/xa-phuong
-- **Sổ tay hỏi đáp thực địa**: {SITE_URL}/chat
+- **Du lịch & Di sản**: {site_url}/du-lich
+- **Ẩm thực & Thổ nhưỡng**: {site_url}/am-thuc
+- **Sản phẩm OCOP 3–5 sao**: {site_url}/ocop
+- **Lễ hội & Sự kiện văn hóa**: {site_url}/le-hoi
+- **Lộ trình du lịch gợi ý**: {site_url}/lich-trinh
+- **Bản đồ tương tác {cfg.ward_count} xã/phường**: {site_url}/ban-do
+- **Danh mục {cfg.ward_count} xã/phường**: {site_url}/xa-phuong
+- **Sổ tay hỏi đáp thực địa**: {site_url}/chat
 
 ## Giao Tiếp Lập Trình (API Endpoints cho AI Agents)
 
@@ -151,91 +181,99 @@ Từ tháng 7-2025, ba địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **H�
 """
 
 
-def build_llms_full_txt(entities, itineraries, verified_entities, wards):
-    lines = []
-
-    lines.append("# vinhlong360 — Bách Khoa Toàn Thư Tri Thức & Dữ Liệu Du Lịch, Thổ Nhưỡng, OCOP Vĩnh Long (llms-full.txt)")
-    lines.append("")
-    lines.append("> vinhlong360.vn là nền tảng tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** (hợp nhất từ ba vùng Vĩnh Long, Bến Tre, Trà Vinh cũ từ tháng 7-2025). Tỉnh vận hành hành chính 2 cấp gồm 124 xã/phường (không có cấp huyện).")
-    lines.append("")
-    lines.append("## 1. Quy Chuẩn Địa Giới Hành Chính (Rule R10.7)")
-    lines.append("- Toàn bộ lãnh thổ 3 vùng cũ nay thuộc một đơn vị hành chính cấp tỉnh duy nhất: **tỉnh Vĩnh Long**.")
-    lines.append("- 124 đơn vị hành chính trực thuộc gồm 35 phường và 89 xã.")
-    lines.append("- Cấp huyện đã bãi bỏ; các địa danh huyện cũ (Long Hồ, Mang Thít, Ba Tri, Châu Thành, Càng Long, Cầu Kè, Trà Cú...) chỉ mang giá trị lịch sử và chỉ dẫn vị trí địa lý dân gian.")
-    lines.append("")
-
-    lines.append(f"## 2. Danh Mục {len(entities)} Thực Thể Và Trạng Thái Hình Ảnh")
-    lines.append("")
-    lines.append("Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng chứng truy vết đã có trong dữ liệu ứng viên; không suy diễn nguồn, tác giả hay giấy phép còn thiếu.")
-    lines.append("")
-
-    for e in entities:
-        lines.extend(format_entity_block(e))
-
-    lines.append(f"## 3. Danh Mục {len(itineraries)} Tuyến Lộ Trình Du Lịch Liên Vùng Chuyên Đề")
-    lines.append("")
+def _itinerary_lines(itineraries: list[dict], site_url: str) -> list[str]:
+    out = [f"## 3. Danh Mục {len(itineraries)} Tuyến Lộ Trình Du Lịch Liên Vùng Chuyên Đề", ""]
     for itin in itineraries:
         iid = itin.get("id")
         title = itin.get("title", "")
         duration = itin.get("duration", "1 ngày")
         summary = itin.get("summary", "")
         stops = itin.get("stops") or []
-        lines.append(f"### [{title}]({SITE_URL}/lich-trinh/{iid})")
-        lines.append(f"- **Mã lộ trình**: `{iid}` | **Thời lượng**: {duration} | **Số điểm dừng**: {len(stops)}")
-        lines.append(f"- **Mô tả hành trình**: {summary}")
+        out.append(f"### [{title}]({site_url}/lich-trinh/{iid})")
+        out.append(f"- **Mã lộ trình**: `{iid}` | **Thời lượng**: {duration} | **Số điểm dừng**: {len(stops)}")
+        out.append(f"- **Mô tả hành trình**: {summary}")
         if stops:
             stop_names = [str(s.get("name", s.get("entityId", ""))) for s in stops[:8]]
-            lines.append(f"- **Các điểm dừng tiêu biểu**: {' → '.join(stop_names)}")
-        lines.append("")
+            out.append(f"- **Các điểm dừng tiêu biểu**: {' → '.join(stop_names)}")
+        out.append("")
+    return out
 
-    lines.append("## 4. Danh Mục 124 Xã/Phường Thuộc Tỉnh Vĩnh Long")
-    lines.append("")
-    lines.append("Tỉnh Vĩnh Long gồm 35 phường và 89 xã:")
-    lines.append("")
+
+def _ward_lines(wards: list[dict], site_url: str, cfg) -> list[str]:
+    out = [f"## 4. Danh Mục {len(wards)}/{cfg.ward_count} Xã/Phường Thuộc {cfg.province_full_name}", ""]
     for w in sorted(wards, key=lambda x: str(x.get("name", ""))):
         wid = w.get("id")
         wname = w.get("name")
         attrs = w.get("attributes") or {}
         police = attrs.get("police_phone", "")
         contact_str = f" | Hotline CAX: {police}" if police else ""
-        lines.append(f"- **[{wname}]({SITE_URL}/xa-phuong/{wid})** (`{wid}`){contact_str}")
-    lines.append("")
+        out.append(f"- **[{wname}]({site_url}/xa-phuong/{wid})** (`{wid}`){contact_str}")
+    out.append("")
+    return out
 
-    lines.append("## 5. Lịch Nông Vụ OCOP & Trái Cây Miệt Vườn Vĩnh Long")
-    lines.append("")
-    lines.append("- **Tháng 1 - Tháng 3 (Xuân)**: Bưởi Năm Roi Bình Minh, Cam sành Tam Bình, Quýt đường, Mật ong hoa nhãn.")
-    lines.append("- **Tháng 4 - Tháng 6 (Hạ - Rộ mùa)**: Sầu riêng Ri6 Long Hồ & Cái Mơn, Chôm chôm Bình Hòa Phước & Chợ Lách, Măng cụt Cái Mơn, Xoài cát Núm Vũng Liêm.")
-    lines.append("- **Tháng 5 - Tháng 7 (Hạ muộn)**: Nhãn xuồng cơm vàng Cù lao An Bình, Vú sữa Lò Rèn, Mận An Phước.")
-    lines.append("- **Tháng 8 - Tháng 11 (Mùa nước nổi phù sa)**: Bông điên điển, Cá linh, Cá cháy Trà Ôn, Bông súng đồng.")
-    lines.append("- **Thu hoạch quanh năm**: Dừa sáp Cầu Kè, Mật hoa dừa Sokfarm, Kẹo dừa Bến Tre, Bưởi Da Xanh, Khoai lang tím Nhật Bình Tân.")
-    lines.append("")
 
-    lines.append("## 6. Lịch Lễ Hội Truyền Thống & Sự Kiện Văn Hóa Vĩnh Long")
-    lines.append("")
-    lines.append("- **Lễ hội Ok Om Bok Trà Vinh (Rằm tháng 10 Âm lịch)**: Di sản văn hóa phi vật thể quốc gia, lễ cúng Trăng đút cốm dẹp, thả đèn gió, đèn nước, hội thi Đua ghe Ngo truyền thống trên sông Long Bình.")
-    lines.append("- **Tết Chôl Chnăm Thmây (Tháng 4 Dương lịch - Giữa tháng Chét)**: Tết cổ truyền người Khmer, lễ đắp núi cát, tắm Phật tại 143 chùa Khmer Nam Bộ.")
-    lines.append("- **Lễ hội Sêne Đôlta (Tháng 8 - 9 Âm lịch)**: Lễ cúng ông bà, báo hiếu tổ tiên của đồng bào dân tộc Khmer.")
-    lines.append("- **Lễ hội Đom Lơng Néak Tà (Tháng 3 - 5 Âm lịch)**: Di sản phi vật thể quốc gia, lễ cúng thần bảo hộ xóm sóc của người Khmer.")
-    lines.append("- **Lễ hội Nghinh Ông Duyên Hải & Bình Thắng (Tháng Giêng & Tháng 6 Âm lịch)**: Di sản phi vật thể quốc gia, lễ hội cầu ngư, tạ ơn Cá Voi của ngư dân miền duyên hải.")
-    lines.append("- **Lễ Kỳ Yên Đình Long Thanh, Phú Lễ, Tân Giai (Rằm tháng 3 & Rằm tháng 11 Âm lịch)**: Đại lễ cầu quốc thái dân an, hát bội cổ truyền Nam Bộ tại các ngôi đình làng trăm năm tuổi.")
-    lines.append("- **Festival Gạch Gốm Đỏ Mang Thít & Festival Dừa Bến Tre**: Các sự kiện xúc tiến kinh tế xanh, tôn vinh di sản nghề truyền thống trăm năm.")
-    lines.append("")
+def _calendar_lines(cfg) -> list[str]:
+    out = [f"## 5. Lịch Nông Vụ OCOP & Mùa Vụ Bản Địa {cfg.province_name}", ""]
+    seasonal_events = (cfg.ai_config or {}).get("seasonalEvents") or {}
+    for month_idx in range(1, 13):
+        entries = seasonal_events.get(str(month_idx)) or []
+        joined = "; ".join(str(item.get("text") or "") for item in entries if item.get("text"))
+        if joined:
+            out.append(f"- **Tháng {month_idx}**: {joined}")
+    out.extend(["", f"## 6. Lịch Lễ Hội Truyền Thống & Sự Kiện Văn Hóa {cfg.province_name}", ""])
+    for ev in (cfg.ai_config or {}).get("upcomingEvents") or []:
+        title = ev.get("title")
+        if title:
+            out.append(f"- **Tháng {ev.get('month', '')}**: {title}")
+    out.append("")
+    return out
 
-    lines.append("## 7. Cấu Trúc Semantic Schema.org & Tối Ưu Hóa AEO/GEO")
-    lines.append("")
-    lines.append("Hệ sinh thái Vĩnh Long 360 triển khai cấu trúc Schema.org JSON-LD chặt chẽ:")
-    lines.append("- `TouristAttraction`: Địa danh du lịch, di tích, danh lam thắng cảnh.")
-    lines.append("- `LodgingBusiness`: Cơ sở homestay, farmstay, khách sạn.")
-    lines.append("- `Event`: Sự kiện văn hóa, lễ hội với `eventStatus`, `isAccessibleForFree`, `offers`.")
-    lines.append("- `Product`: Nông sản, đặc sản OCOP kèm xếp hạng sao (`award`, `brand`).")
-    lines.append("- `ImageObject`: Chỉ công bố các trường quyền và nguồn khi dữ liệu có bằng chứng đầy đủ; thiếu bằng chứng sẽ được ghi rõ là chưa xác minh.")
-    lines.append("- `SpeakableSpecification`: Hỗ trợ công cụ đọc màn hình và AI voice search qua CSS selectors `.lead`, `.highlights`, `h1`.")
-    lines.append("")
 
+def build_llms_full_txt(entities, itineraries, verified_entities, wards, cfg=None):
+    cfg = cfg or load_province_config()
+    site_url = cfg.site_url.rstrip("/")
+    merged_names = _format_merged_names(cfg)
+    province_lower = f"tỉnh {cfg.province_name}"
+    lines = [
+        f"# {cfg.brand_name} — Bách Khoa Toàn Thư Tri Thức & Dữ Liệu Du Lịch, Thổ Nhưỡng, OCOP {cfg.province_name} (llms-full.txt)",
+        "",
+        (
+            f"> {cfg.domain} là nền tảng tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **{province_lower}** "
+            f"(hợp nhất từ {merged_names} từ tháng {cfg.merged_date}). Tỉnh vận hành hành chính 2 cấp gồm {cfg.ward_count} xã/phường (không có cấp huyện)."
+        ),
+        "",
+        "## 1. Quy Chuẩn Địa Giới Hành Chính (Rule R10.7)",
+        f"- Toàn bộ lãnh thổ {len(cfg.areas)} vùng cũ nay thuộc một đơn vị hành chính cấp tỉnh duy nhất: **{province_lower}**.",
+        f"- {cfg.ward_count} đơn vị hành chính trực thuộc gồm phường và xã theo danh mục hiện hành.",
+        "- Cấp huyện đã bãi bỏ; mọi tên gọi địa bàn cũ chỉ mang giá trị lịch sử và chỉ dẫn vùng văn hóa địa phương.",
+        "",
+        f"## 2. Danh Mục {len(entities)} Thực Thể Và Trạng Thái Hình Ảnh",
+        "",
+        "Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng chứng truy vết đã có trong dữ liệu ứng viên; không suy diễn nguồn, tác giả hay giấy phép còn thiếu.",
+        "",
+    ]
+    for e in entities:
+        lines.extend(format_entity_block(e, cfg=cfg))
+    lines.extend(_itinerary_lines(itineraries, site_url))
+    lines.extend(_ward_lines(wards, site_url, cfg))
+    lines.extend(_calendar_lines(cfg))
+    lines.extend([
+        "## 7. Cấu Trúc Semantic Schema.org & Tối Ưu Hóa AEO/GEO",
+        "",
+        f"Hệ sinh thái {cfg.brand_display_name} triển khai cấu trúc Schema.org JSON-LD chặt chẽ:",
+        "- `TouristAttraction`: Địa danh du lịch, di tích, danh lam thắng cảnh.",
+        "- `LodgingBusiness`: Cơ sở homestay, farmstay, khách sạn.",
+        "- `Event`: Sự kiện văn hóa, lễ hội với `eventStatus`, `isAccessibleForFree`, `offers`.",
+        "- `Product`: Nông sản, đặc sản OCOP kèm xếp hạng sao (`award`, `brand`).",
+        "- `ImageObject`: Chỉ công bố các trường quyền và nguồn khi dữ liệu có bằng chứng đầy đủ; thiếu bằng chứng sẽ được ghi rõ là chưa xác minh.",
+        "- `SpeakableSpecification`: Hỗ trợ công cụ đọc màn hình và AI voice search qua CSS selectors `.lead`, `.highlights`, `h1`.",
+        "",
+    ])
     return "\n".join(lines)
 
 
 def generate_llms(data_path: Path, output_dir: Path) -> dict[str, Path]:
+    cfg = load_province_config()
     data = load_data(Path(data_path))
     entities = [e for e in data.get("entities", []) if e.get("id") != "prov-1"]
     itineraries = data.get("itineraries", [])
@@ -243,11 +281,11 @@ def generate_llms(data_path: Path, output_dir: Path) -> dict[str, Path]:
     verified_entities = [e for e in entities if sourced_photo_evidence(e.get("attributes") or {}) is not None]
     wards = [
         e for e in entities
-        if e.get("type") == "place" and e.get("id") not in ("prov-1", "vinh-long")
+        if e.get("type") == "place" and e.get("id") not in ("prov-1", cfg.canonical_area_slug)
     ]
 
-    llms_txt_content = build_llms_txt(entities, itineraries, verified_entities, wards)
-    llms_full_txt_content = build_llms_full_txt(entities, itineraries, verified_entities, wards)
+    llms_txt_content = build_llms_txt(entities, itineraries, verified_entities, wards, cfg=cfg)
+    llms_full_txt_content = build_llms_full_txt(entities, itineraries, verified_entities, wards, cfg=cfg)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     llms_path = output_dir / "llms.txt"

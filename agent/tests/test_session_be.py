@@ -244,8 +244,9 @@ def test_admin_activity_feed_empty(tmp_path, monkeypatch):
 # ── SEO og:image ────────────────────────────────────────────────────────
 
 def test_og_meta_site_default():
+    from province_config import load_province_config
     meta = seo.build_og_meta()
-    assert meta["og:site_name"] == "VinhLong360"
+    assert meta["og:site_name"] == load_province_config().brand_display_name
     assert "og:image" not in meta
     assert "twitter:image" not in meta
     assert meta["og:type"] == "website"
@@ -261,7 +262,7 @@ def test_og_meta_entity_with_image():
     }
     meta = seo.build_og_meta(entity)
     assert meta["og:title"] == "Cam sành"
-    assert meta["og:image"] == "https://vinhlong360.vn/img/entities/cam-sanh.webp"
+    assert meta["og:image"] == f"{seo.SITE}/img/entities/cam-sanh.webp"
     assert meta["twitter:image"] == meta["og:image"]
     assert meta["og:type"] == "article"
     assert "Cam sành" in meta["og:description"]
@@ -294,7 +295,7 @@ def test_twitter_card_meta_entity():
     assert meta["twitter:card"] == "summary_large_image"
     assert meta["twitter:title"] == "Test Entity"
     assert meta["twitter:description"] == "A test attraction"
-    assert meta["twitter:image"] == "https://vinhlong360.vn/img/entities/test-entity.webp"
+    assert meta["twitter:image"] == f"{seo.SITE}/img/entities/test-entity.webp"
     assert meta["og:image"] == meta["twitter:image"]
 
 
@@ -342,12 +343,13 @@ def test_og_endpoints_mounted():
 
 
 def test_og_site_endpoint():
+    from province_config import load_province_config
     app = FastAPI()
     app.include_router(seo.router)
     client = TestClient(app)
     resp = client.get("/seo/og")
     assert resp.status_code == 200
-    assert resp.json()["og:site_name"] == "VinhLong360"
+    assert resp.json()["og:site_name"] == load_province_config().brand_display_name
 
 
 # ── Consent logging helper ──────────────────────────────────────────────

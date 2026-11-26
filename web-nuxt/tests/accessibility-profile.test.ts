@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 
 import {
+  ACCESSIBILITY_STORAGE_KEY,
   applyAccessibilityProfile,
   readAccessibilityPreferences,
   resolveAccessibilityProfile,
@@ -77,7 +78,7 @@ describe('public accessibility profile', () => {
   })
 
   it('combines persisted choices with live accessibility media preferences', () => {
-    localStorage.setItem('vl360-accessibility-profile', JSON.stringify({
+    localStorage.setItem(ACCESSIBILITY_STORAGE_KEY, JSON.stringify({
       theme: 'parchment',
       density: 'compact',
       textScale: 1.5,

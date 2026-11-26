@@ -415,7 +415,13 @@ def call_tool(name: str, args: dict, usage_accumulator=None) -> str:
         return json.dumps({"error": "Không thực hiện được công cụ (thiếu hoặc sai tham số)."}, ensure_ascii=False)
 
 
-_PROV_NAMES = {"ben-tre": "Bến Tre", "tra-vinh": "Trà Vinh", "vinh-long": "Vĩnh Long"}
+try:
+    from province_config import load_province_config as _load_province_config
+except ImportError:
+    from ..province_config import load_province_config as _load_province_config
+
+_PROVINCE = _load_province_config()
+_PROV_NAMES = dict(_PROVINCE.area_names)
 
 
 _OCOP_CRAFT_KW = ["đan", "dệt", "gốm", "tre", "lá", "chiếu", "mây", "thủ công"]
@@ -438,8 +444,8 @@ _ACCOM_FAMILY_KW = ["gia đình", "trẻ em", "vườn", "sân chơi", "an toàn
 def _area_matches(e: dict, attrs: dict, area) -> bool:
     if not area:
         return True
-    if area == "vinh-long":
-        # The current province contains the three historical provenance buckets.
+    if area == _PROVINCE.canonical_area_slug:
+        # The current province contains the historical provenance buckets.
         return knowledge.current_scope_matches(e)
     place = knowledge.get_place(e["id"])
     prov = attrs.get("province_old", "")
@@ -2193,11 +2199,16 @@ def _kb_fallback_reply(corrected_message: str) -> tuple[str | None, list, set, b
             _relevant = [it for it in kb_data if knowledge.query_relevance(corrected_message, it)]
             if not _relevant:
                 logger.info("KB fallback: no relevant entity → abstaining")
+                legacy_note = (
+                    f" (gồm cả vùng {' và '.join(_PROVINCE.legacy_province_names)} trước {_PROVINCE.merged_date})"
+                    if _PROVINCE.legacy_province_names
+                    else ""
+                )
                 reply = (
                     "Xin lỗi, hệ thống AI đang bảo trì và mình chưa tìm thấy thông tin "
-                    "xác thực về câu hỏi này trong cơ sở dữ liệu Vĩnh Long 360. "
+                    f"xác thực về câu hỏi này trong cơ sở dữ liệu {_PROVINCE.brand_display_name}. "
                     "Bạn thử hỏi về điểm tham quan, ẩm thực, đặc sản, lễ hội hoặc lịch trình "
-                    "trên toàn tỉnh Vĩnh Long (gồm cả vùng Bến Tre và Trà Vinh trước 7-2025) nhé!"
+                    f"trên toàn tỉnh {_PROVINCE.province_name}{legacy_note} nhé!"
                 )
                 return reply, ["abstain (kb-fallback)"], set(), False
             kb_data = _relevant

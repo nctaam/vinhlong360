@@ -29,10 +29,11 @@
 <script setup lang="ts">
 import { AREA_META } from '~/composables/useConstants'
 import type { RegionSlug } from '~/composables/useRegionPref'
+import { PROVINCE_CANONICAL_AREA_SLUG, PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const { region, setRegion } = useRegionPref()
 const { envelope } = usePublicContextEnvelope()
-const allRegionsSummary = 'Toàn tỉnh Vĩnh Long'
+const allRegionsSummary = `Toàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}`
 
 // Prefix "Vùng" distinguishes the province choice from the whole-province option.
 const zoneLabel = (slug: RegionSlug, fallback: string) =>
@@ -40,7 +41,11 @@ const zoneLabel = (slug: RegionSlug, fallback: string) =>
 
 const regionOptions = computed<Array<{ value: RegionSlug; label: string; summary: string }>>(() => [
   { value: 'all', label: 'Tất cả khu vực', summary: allRegionsSummary },
-  { value: 'vinh-long', label: zoneLabel('vinh-long', 'Vĩnh Long'), summary: zoneLabel('vinh-long', 'Vĩnh Long') },
+  {
+    value: PROVINCE_CANONICAL_AREA_SLUG as RegionSlug,
+    label: zoneLabel(PROVINCE_CANONICAL_AREA_SLUG as RegionSlug, PROVINCE_CONFIG.identity.provinceName),
+    summary: zoneLabel(PROVINCE_CANONICAL_AREA_SLUG as RegionSlug, PROVINCE_CONFIG.identity.provinceName),
+  },
 ])
 
 const selectedRegion = computed<RegionSlug>({

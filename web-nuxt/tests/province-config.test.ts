@@ -15,15 +15,14 @@ import {
 import { PROVINCE_TEST_FILES } from './testSuites.mjs'
 
 describe('province configuration layer & test boundary', () => {
-  it('loads canonical Vĩnh Long configuration cleanly', () => {
+  it('loads active province configuration cleanly without empty invariants', () => {
     expect(PROVINCE_CONFIG.schemaVersion).toBe(1)
-    expect(PROVINCE_CONFIG.identity.slug).toBe('vinhlong360')
-    expect(PROVINCE_CONFIG.identity.domain).toBe('vinhlong360.vn')
-    expect(PROVINCE_CONFIG.identity.siteUrl).toBe('https://vinhlong360.vn')
-    expect(PROVINCE_CONFIG.areas.items).toHaveLength(3)
-    expect(PROVINCE_CURRENT_ALIASES.has('vinh-long')).toBe(true)
-    expect(PROVINCE_CURRENT_ALIASES.has('ben-tre')).toBe(true)
-    expect(PROVINCE_AREA_META['lien-vung']?.name).toBe('Liên vùng')
+    expect(PROVINCE_CONFIG.identity.slug.length).toBeGreaterThan(0)
+    expect(PROVINCE_CONFIG.identity.domain.length).toBeGreaterThan(0)
+    expect(PROVINCE_CONFIG.identity.siteUrl).toMatch(/^https:\/\//)
+    expect(PROVINCE_CONFIG.areas.items.length).toBeGreaterThanOrEqual(1)
+    expect(PROVINCE_CURRENT_ALIASES.has(PROVINCE_CONFIG.areas.canonicalAreaSlug)).toBe(true)
+    expect(PROVINCE_AREA_META[PROVINCE_CONFIG.areas.multiRegionSlug]?.name).toBeTruthy()
   })
 
   it('validates the 2-region Đồng Tháp clone template cleanly', () => {

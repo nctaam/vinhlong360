@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { buildProductCatalogSchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Milestone 142: Product Catalog Market Shelf, Tactile Ergonomics & Schema Graph', () => {
   const root = resolve(process.cwd())
@@ -35,7 +36,7 @@ describe('Milestone 142: Product Catalog Market Shelf, Tactile Ergonomics & Sche
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain('Đặc sản & Sản phẩm Vĩnh Long')
+      expect(collection.name).toContain(`Đặc sản & Sản phẩm ${PROVINCE_CONFIG.identity.provinceName}`)
       expect(collection.about).toBeDefined()
       expect(collection.about.name).toContain('Đặc sản')
 
@@ -63,7 +64,7 @@ describe('Milestone 142: Product Catalog Market Shelf, Tactile Ergonomics & Sche
       const faq = nodes.find(n => n['@type'] === 'FAQPage')
       expect(faq).toBeDefined()
       expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
-      expect(faq.mainEntity[0].name).toContain('Vĩnh Long có những loại đặc sản nào nổi tiếng nhất')
+      expect(faq.mainEntity[0].name).toContain(PROVINCE_CONFIG.identity.provinceName)
     })
   })
 

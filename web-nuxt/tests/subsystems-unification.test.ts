@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto'
 import SearchDrawer from '../components/SearchDrawer.vue'
 import PocketPassModal from '../components/PocketPassModal.vue'
 import OfflineTerroirPanel from '../components/OfflineTerroirPanel.vue'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const root = resolve(__dirname, '..')
 const readSource = (relPath: string) => readFileSync(resolve(root, relPath), 'utf8')
@@ -147,7 +148,8 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       })
 
       const text = wrapper.text()
-      expect(text).toContain('Phà An Bình · Hotline 0270 3822 188')
+      const expectedHeadlinePhone = (PROVINCE_EMERGENCY_HOTLINES.find(h => h.phone.includes('3822 188')) || PROVINCE_EMERGENCY_HOTLINES[0])!.phone
+      expect(text).toContain(expectedHeadlinePhone)
     })
 
     it('supports window.print() execution on print button trigger', async () => {
@@ -202,13 +204,14 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
         },
       })
 
+      const expectedCoords = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
       const text = wrapper.text()
       expect(text).toContain('Chế độ Thực địa Ngoại tuyến')
-      expect(text).toContain('10.254° N, 105.972° E')
+      expect(text).toContain(expectedCoords)
       expect(text).toMatch(/Nước (lớn|ròng|êm|đứng)/)
     })
 
-    it('renders 5 emergency rescue hotline numbers with functional tel: links', () => {
+    it('renders emergency rescue hotline numbers from config with functional tel: links', () => {
       const wrapper = mount(OfflineTerroirPanel, {
         props: { isOffline: true },
         global: {
@@ -220,14 +223,12 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       })
 
       const telLinks = wrapper.findAll('a[href^="tel:"]')
-      expect(telLinks.length).toBeGreaterThanOrEqual(5)
+      expect(telLinks.length).toBe(PROVINCE_EMERGENCY_HOTLINES.length)
 
       const hrefs = telLinks.map(l => l.attributes('href'))
-      expect(hrefs).toContain('tel:02703822188')
-      expect(hrefs).toContain('tel:02703858200')
-      expect(hrefs).toContain('tel:02703823520')
-      expect(hrefs).toContain('tel:0693706112')
-      expect(hrefs).toContain('tel:114')
+      for (const h of PROVINCE_EMERGENCY_HOTLINES) {
+        expect(hrefs).toContain(h.tel_uri)
+      }
     })
 
     it('toggles collapsible emergency guidance and meets touch target requirements', async () => {
@@ -325,7 +326,7 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       const map = readSource('pages/ban-do.vue')
       expect(map).toContain('data-outdoor-contrast')
       expect(map).toContain('map-field-dock')
-      expect(map).toContain('10.254° N, 105.972° E')
+      expect(map).toContain('fieldCoordsText')
       expect(map).toContain('is-fullbleed')
     })
 

@@ -17,13 +17,13 @@
         role="region"
         aria-label="Ngữ cảnh địa bàn"
       >
-        Tỉnh Vĩnh Long
+        {{ PROVINCE_CONFIG.identity.provinceFullName }}
       </div>
       <header class="public-shell-header">
         <div class="public-shell-command-row">
-          <NuxtLink class="brand" to="/" aria-label="Về trang chủ vinhlong360">
+          <NuxtLink class="brand" to="/" :aria-label="'Về trang chủ ' + PROVINCE_CONFIG.identity.brandName">
             <span class="logo">{{ brandSitePrefix }}<span class="dot">360</span></span>
-            <span class="tld">{{ ss('branding.logo_suffix', '.vn') }}</span>
+            <span class="tld">{{ ss('branding.logo_suffix', PROVINCE_CONFIG.identity.logoSuffix) }}</span>
           </NuxtLink>
 
           <nav class="public-shell-inline-nav" aria-label="Điều hướng chính">
@@ -112,9 +112,9 @@
         <div class="footer-top">
           <div class="footer-brand">
             <NuxtLink to="/" class="footer-logo">
-              <span class="logo">{{ brandSitePrefix }}<span class="dot">360</span></span><span class="tld">{{ ss('branding.logo_suffix', '.vn') }}</span>
+              <span class="logo">{{ brandSitePrefix }}<span class="dot">360</span></span><span class="tld">{{ ss('branding.logo_suffix', PROVINCE_CONFIG.identity.logoSuffix) }}</span>
             </NuxtLink>
-            <p>{{ ss('footer.tagline', 'Khám phá tỉnh Vĩnh Long\ntheo cách của người bản địa.') }}</p>
+            <p>{{ ss('footer.tagline', PROVINCE_CONFIG.identity.footerTagline) }}</p>
             <nav v-if="socialLinks.length" class="footer-social" aria-label="Mạng xã hội">
               <a v-for="s in socialLinks" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer" :aria-label="s.label" :title="s.label">
                 <span class="fs-icon" aria-hidden="true">{{ s.icon }}</span>
@@ -134,7 +134,7 @@
         <div class="footer-bottom">
           <p class="disclaimer">{{ ss('footer.disclaimer', 'Thông tin mùa vụ, giá & địa điểm mang tính tham khảo — vui lòng xác nhận với địa phương trước khi sử dụng.') }}</p>
           <div class="footer-bottom-row">
-            <p>{{ ss('footer.copyright', '© 2024–2026 vinhlong360') }}</p>
+            <p>{{ ss('footer.copyright', PROVINCE_CONFIG.identity.copyright) }}</p>
             <nav class="footer-legal" aria-label="Pháp lý">
               <NuxtLink v-for="link in footerLegalLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
             </nav>
@@ -148,6 +148,7 @@
 
 <script setup lang="ts">
 import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
+import { PROVINCE_CONFIG, PROVINCE_STORAGE_PREFIX } from '~/utils/provinceConfig'
 
 const route = useRoute()
 const { envelope } = usePublicContextEnvelope()
@@ -156,7 +157,7 @@ const { get: ss } = useSiteSettings()
 const { tide, isOffline, isEcoTerroir, toggleElderMode, toggleHighGlare } = useCognitiveTerroir()
 const searchDrawerOpen = ref(false)
 
-const currentHour = useState<number>('vl360-current-hour', () => (new Date().getUTCHours() + 7) % 24)
+const currentHour = useState<number>(`${PROVINCE_STORAGE_PREFIX}-current-hour`, () => (new Date().getUTCHours() + 7) % 24)
 const livingAmbientDayClass = computed(() => {
   const h = currentHour.value
   if (h >= 5 && h < 10) return 'ambient-dawn'
@@ -164,11 +165,12 @@ const livingAmbientDayClass = computed(() => {
   if (h >= 16 && h < 19) return 'ambient-dusk'
   return 'ambient-night'
 })
+const defaultBrandPrefix = PROVINCE_CONFIG.identity.brandName.replace(/(?:\s*360)+$/i, '').trim()
 const brandSitePrefix = computed(() => {
-  const raw = String(ss('branding.site_name', 'vinhlong360') || 'vinhlong')
-  const cleaned = raw.replace(/\b360\b/gi, '').replace(/[-–—\s]+$/, '').trim()
-  if (!cleaned || cleaned.toLowerCase() === 'vinhlong') return 'vinhlong'
-  return cleaned + ' '
+  const raw = String(ss('branding.site_name', PROVINCE_CONFIG.identity.brandName) || defaultBrandPrefix)
+  const cleaned = raw.replace(/(?:\s*360)+$/i, '').replace(/[-–—\s]+$/, '').trim()
+  if (!cleaned) return defaultBrandPrefix
+  return cleaned.includes(' ') ? `${cleaned} ` : cleaned
 })
 const hasAuthSession = computed(() => isLoggedIn.value)
 const headerDisplayName = computed(() => user.value?.display_name || user.value?.phone || 'Tài khoản')
@@ -256,11 +258,7 @@ const DEFAULT_FOOTER_COLUMNS = [
     { to: '/cong-dong', label: 'Cộng đồng' },
     { to: '/huong-dan', label: 'Hướng dẫn sử dụng' },
   ] },
-  { title: 'Khu vực', links: [
-    { to: '/khu-vuc/vinh-long', label: 'Vĩnh Long' },
-    { to: '/khu-vuc/ben-tre', label: 'Bến Tre' },
-    { to: '/khu-vuc/tra-vinh', label: 'Trà Vinh' },
-  ] },
+  { title: 'Khu vực', links: PROVINCE_CONFIG.areas.items.map(area => ({ to: `/khu-vuc/${area.slug}`, label: area.name })) },
   { title: 'Dành cho cơ sở', links: [
     { to: '/lien-he?ref=claim', label: 'Đăng ký quản lý trang' },
     { to: '/lien-he', label: 'Hợp tác quảng bá' },

@@ -21,7 +21,12 @@ from pathlib import Path
 from threading import Lock
 
 import knowledge
+if __package__:
+    from .province_config import load_province_config as _load_province_config
+else:
+    from province_config import load_province_config as _load_province_config
 
+_PROVINCE = _load_province_config()
 _VN_TZ = timezone(timedelta(hours=7))
 _TRENDING_LOCK = Lock()
 _trending_cache_key: tuple[str, int, int] | None = None
@@ -30,105 +35,29 @@ _trending_sorted_hits: list[tuple[str, int]] = []
 logger = logging.getLogger(__name__)
 
 # ══════════════════════════════════════════════════
-#  SEASONAL CALENDAR — Lịch mùa vụ Vĩnh Long
+#  SEASONAL CALENDAR — Lịch mùa vụ theo cấu hình tỉnh
 # ══════════════════════════════════════════════════
 
-SEASONAL_EVENTS = {
-    1: [
-        {"type": "festival", "text": "Tết Nguyên Đán — chợ hoa, bánh tét, đua ghe"},
-        {"type": "fruit", "text": "Mùa bưởi Năm Roi chín rộ"},
-    ],
-    2: [
-        {"type": "festival", "text": "Lễ hội Chùa Bà (rằm tháng Giêng)"},
-        {"type": "fruit", "text": "Bắt đầu mùa xoài cát Hòa Lộc"},
-    ],
-    3: [
-        {"type": "festival", "text": "Lễ Chôl Chnăm Thmây (Tết Khmer) — chùa Trà Vinh"},
-        {"type": "fruit", "text": "Mùa cam sành Tam Bình"},
-    ],
-    4: [
-        {"type": "event", "text": "Mùa đờn ca tài tử — hòa nhạc sông nước"},
-        {"type": "fruit", "text": "Mùa sầu riêng bắt đầu"},
-    ],
-    5: [
-        {"type": "nature", "text": "Mùa nước nổi bắt đầu — cảnh quan đẹp nhất"},
-        {"type": "fruit", "text": "Mùa chôm chôm An Bình rộ"},
-    ],
-    6: [
-        {"type": "fruit", "text": "Mùa chôm chôm & măng cụt chín rộ"},
-        {"type": "experience", "text": "Mùa mưa — chèo xuồng rạch An Bình"},
-    ],
-    7: [
-        {"type": "nature", "text": "Mùa nước nổi — lũ về, cá linh nhiều"},
-        {"type": "fruit", "text": "Mùa cam sành vụ 2"},
-    ],
-    8: [
-        {"type": "festival", "text": "Lễ hội đua ghe Ngo — Trà Vinh"},
-        {"type": "nature", "text": "Mùa cá linh — đặc sản mùa nước nổi"},
-    ],
-    9: [
-        {"type": "festival", "text": "Tết Trung Thu — lồng đèn truyền thống"},
-        {"type": "fruit", "text": "Mùa dừa sáp Cầu Kè"},
-    ],
-    10: [
-        {"type": "festival", "text": "Lễ Ok Om Bok (cúng trăng Khmer) — Trà Vinh"},
-        {"type": "nature", "text": "Mùa nước rút — hoa súng nở rộ"},
-    ],
-    11: [
-        {"type": "event", "text": "Mùa trái cây đặc sản Vĩnh Long"},
-        {"type": "fruit", "text": "Mùa quýt đường"},
-    ],
-    12: [
-        {"type": "fruit", "text": "Mùa bưởi da xanh Bến Tre"},
-        {"type": "event", "text": "Mùa du lịch cao điểm — nên đặt trước"},
-    ],
-}
+
+def _load_seasonal_events() -> dict[int, list[dict]]:
+    raw = _PROVINCE.ai_config.get("seasonalEvents")
+    if isinstance(raw, dict) and raw:
+        return {int(k): v for k, v in raw.items() if str(k).isdigit() and isinstance(v, list)}
+    return {}
+
+
+SEASONAL_EVENTS = _load_seasonal_events()
 
 # ══════════════════════════════════════════════════
 #  TIME-OF-DAY SUGGESTIONS
 # ══════════════════════════════════════════════════
 
-TIME_SUGGESTIONS = {
-    "early_morning": {  # 5-8h
-        "text": "Buổi sáng sớm",
-        "activities": [
-            "Chợ nổi Trà Ôn hoặc bến sông Long Hồ (5h-8h)",
-            "Ngắm bình minh sông Cổ Chiên",
-            "Tập thể dục ven sông",
-        ],
-    },
-    "morning": {  # 8-11h
-        "text": "Buổi sáng",
-        "activities": [
-            "Tham quan vườn trái cây",
-            "Đạp xe miệt vườn",
-            "Tham quan di tích lịch sử",
-        ],
-    },
-    "noon": {  # 11-14h
-        "text": "Giờ trưa",
-        "activities": [
-            "Thưởng thức ẩm thực địa phương",
-            "Nghỉ ngơi tại homestay",
-            "Mua đặc sản OCOP",
-        ],
-    },
-    "afternoon": {  # 14-17h
-        "text": "Buổi chiều",
-        "activities": [
-            "Chèo xuồng rạch",
-            "Làm bánh dân gian",
-            "Tham quan làng nghề",
-        ],
-    },
-    "evening": {  # 17-21h
-        "text": "Buổi tối",
-        "activities": [
-            "Đờn ca tài tử trên sông",
-            "Dạo phố đêm",
-            "Ngắm hoàng hôn sông Tiền",
-        ],
-    },
+TIME_SUGGESTIONS = dict(_PROVINCE.ai_config.get("timeSuggestions") or {}) or {
+    "early_morning": {"text": "Buổi sáng sớm", "activities": ["Khám phá địa phương buổi sáng sớm"]},
+    "morning": {"text": "Buổi sáng", "activities": ["Tham quan điểm nổi bật địa phương"]},
+    "noon": {"text": "Giờ trưa", "activities": ["Thưởng thức ẩm thực địa phương"]},
+    "afternoon": {"text": "Buổi chiều", "activities": ["Tham quan làng nghề & sinh thái"]},
+    "evening": {"text": "Buổi tối", "activities": ["Khám phá ẩm thực đêm địa phương"]},
 }
 
 
@@ -240,7 +169,7 @@ def generate_welcome_message(user_preferences: dict = None) -> dict:
     seasonal = get_seasonal_suggestions(month)
 
     # Build personalized greeting
-    greeting = "Chào bạn, sổ tay thực địa Vĩnh Long sẵn sàng hỗ trợ tra cứu lịch trình, ẩm thực và điểm đến tại 124 xã/phường."
+    greeting = f"Chào bạn, sổ tay thực địa {_PROVINCE.province_name} sẵn sàng hỗ trợ tra cứu lịch trình, ẩm thực và điểm đến tại {_PROVINCE.ward_count} xã/phường."
 
     # Add seasonal highlight
     if seasonal:
@@ -281,10 +210,10 @@ def _followup_nearby(entities_mentioned: list[str]) -> list[str]:
 def _followup_cross_area(area: str) -> list[str]:
     """Block 2 — gợi ý khu vực khác. Verbatim từ get_followup_suggestions."""
     out = []
-    all_areas = {"vinh-long", "ben-tre", "tra-vinh"}
+    all_areas = set(_PROVINCE.area_slugs_tuple)
     if area:
         other_areas = all_areas - {area}
-        area_names = {"vinh-long": "Vĩnh Long", "ben-tre": "Bến Tre", "tra-vinh": "Trà Vinh"}
+        area_names = dict(_PROVINCE.area_names)
         for other in list(other_areas)[:1]:
             out.append(f"Còn ở {area_names.get(other, other)} thì sao?")
     return out
@@ -309,7 +238,7 @@ def _followup_pad_defaults(suggestions: list[str]) -> None:
     """Block 4 — bảo đảm đủ 3 gợi ý (mutate in-place). Verbatim từ get_followup_suggestions."""
     defaults = [
         f"Tháng {datetime.now(_VN_TZ).month} nên trải nghiệm gì?",
-        "So sánh 3 khu vực",
+        f"So sánh {len(_PROVINCE.areas)} khu vực",
         "Sản phẩm OCOP nổi bật",
     ]
     while len(suggestions) < 3:

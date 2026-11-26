@@ -15,6 +15,7 @@ import {
   resolveAdminPageLabel,
   type AdminNavItem,
 } from '../utils/adminNavigation'
+import { PROVINCE_CANONICAL_AREA_SLUG, PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 const mocks = vi.hoisted(() => ({
   authUser: { value: null as null | { id: string; role: string; admin_scopes?: string[] } },
@@ -182,14 +183,15 @@ describe('UI foundation shell', () => {
     }
   })
 
-  it('exposes only current Vinh Long scope choices', async () => {
+  it('exposes only current province scope choices', async () => {
     const wrapper = await mountSuspended(PublicContextBar)
     wrappers.push(wrapper)
 
     const options = wrapper.findAll('option')
-    expect(options.map(option => option.attributes('value'))).toEqual(['all', 'vinh-long'])
-    expect(wrapper.find('[value="ben-tre"]').exists()).toBe(false)
-    expect(wrapper.find('[value="tra-vinh"]').exists()).toBe(false)
+    expect(options.map(option => option.attributes('value'))).toEqual(['all', PROVINCE_CANONICAL_AREA_SLUG])
+    for (const legacyId of PROVINCE_CONFIG.areas.legacyRegionIds) {
+      expect(wrapper.find(`[value="${legacyId}"]`).exists()).toBe(false)
+    }
   })
 
   it('separates the all-region option from its current-context summary', async () => {
@@ -198,7 +200,7 @@ describe('UI foundation shell', () => {
     await wrapper.get('select').setValue('all')
 
     expect(wrapper.get('option[value="all"]').text()).toBe('Tất cả khu vực')
-    expect(wrapper.get('.public-context-current').text()).toBe('Toàn tỉnh Vĩnh Long')
+    expect(wrapper.get('.public-context-current').text()).toBe(`Toàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}`)
   })
 
   it('renders five mobile destinations and marks the current route', async () => {
@@ -218,11 +220,11 @@ describe('UI foundation shell', () => {
     const router = (wrapper.vm as unknown as { $router: { currentRoute: { value: { path: string } } } }).$router
     expect(router.currentRoute.value.path).toBe('/ban-do')
 
-    await wrapper.get('select').setValue('vinh-long')
+    await wrapper.get('select').setValue(PROVINCE_CANONICAL_AREA_SLUG)
 
     expect(router.currentRoute.value.path).toBe('/ban-do')
     expect(wrapper.get('[data-public-context-line]').attributes('data-location-mode')).toBe('unavailable')
-    expect(wrapper.get('.public-context-current').text()).toContain('Vùng Vĩnh Long')
+    expect(wrapper.get('.public-context-current').text()).toContain(`Vùng ${PROVINCE_CONFIG.identity.provinceName}`)
     expect(wrapper.html()).not.toMatch(/\b(?:latitude|longitude|lat|lng|coordinates?)\b/i)
   })
 

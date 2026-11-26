@@ -90,11 +90,14 @@ def test_get_weather_uses_bounded_exact_origin_policy_and_encoded_parameters(
         raising=False,
     )
 
-    result = realtime.get_weather("vinh-long")
+    from province_config import load_province_config
+    cfg = load_province_config()
+    primary = cfg.areas[0]
+    result = realtime.get_weather(primary.slug)
 
     assert result is not None
-    assert result["area"] == "vinh-long"
-    assert result["area_name"] == "Vĩnh Long"
+    assert result["area"] == primary.slug
+    assert result["area_name"] == primary.name
     assert result["temp_c"] == 30.6
     assert result["feels_like_c"] == 34.4
     assert result["humidity"] == 78
@@ -107,9 +110,9 @@ def test_get_weather_uses_bounded_exact_origin_policy_and_encoded_parameters(
     assert len(requested) == 1
     assert str(requested[0].url) == (
         "https://api.openweathermap.org/data/2.5/weather?"
-        "lat=10.2537&lon=105.9722&appid=key+%2B%2F%3F&units=metric&lang=vi"
+        f"lat={primary.lat}&lon={primary.lon}&appid=key+%2B%2F%3F&units=metric&lang=vi"
     )
-    assert requested[0].headers["user-agent"] == "vinhlong360-weather/1.0"
+    assert requested[0].headers["user-agent"] == cfg.weather_user_agent
     assert requested[0].headers["accept-encoding"] == "gzip, identity"
     assert policies == [
         ph.EgressPolicy(
@@ -157,8 +160,11 @@ def test_get_weather_blocks_off_origin_redirect_without_logging_api_key(
         raising=False,
     )
 
+    from province_config import load_province_config
+    cfg = load_province_config()
+    primary = cfg.areas[0]
     with caplog.at_level("WARNING"):
-        result = realtime.get_weather("vinh-long")
+        result = realtime.get_weather(primary.slug)
 
     assert result is not None and result["fallback"] is True
     assert resolved == [(WEATHER_HOST, 443)]
@@ -193,8 +199,11 @@ def test_get_weather_reuses_cached_live_result_without_second_request(
         raising=False,
     )
 
-    first = realtime.get_weather("tra-vinh")
-    second = realtime.get_weather("tra-vinh")
+    from province_config import load_province_config
+    cfg = load_province_config()
+    secondary = cfg.areas[-1]
+    first = realtime.get_weather(secondary.slug)
+    second = realtime.get_weather(secondary.slug)
 
     assert first is second
     assert len(requested) == 1
@@ -220,14 +229,17 @@ def test_get_weather_transport_failure_logs_safe_metadata_without_api_key(
         raising=False,
     )
 
+    from province_config import load_province_config
+    cfg = load_province_config()
+    primary = cfg.areas[0]
     with caplog.at_level("WARNING"):
-        result = realtime.get_weather("vinh-long")
+        result = realtime.get_weather(primary.slug)
 
     assert result is not None and result["fallback"] is True
     records = [record for record in caplog.records if record.name == realtime.__name__]
     assert len(records) == 1
     assert records[0].getMessage() == (
-        "Weather API failed for area vinh-long, using fallback (PinnedTransportError)"
+        f"Weather API failed for area {primary.slug}, using fallback (PinnedTransportError)"
     )
     assert all(secret not in record.getMessage() for record in caplog.records)
 
@@ -247,7 +259,10 @@ def test_get_weather_without_api_key_keeps_seasonal_fallback(
         raising=False,
     )
 
-    result = realtime.get_weather("ben-tre")
+    from province_config import load_province_config
+    cfg = load_province_config()
+    secondary = cfg.areas[1] if len(cfg.areas) > 1 else cfg.areas[0]
+    result = realtime.get_weather(secondary.slug)
 
     assert result is not None and result["fallback"] is True
-    assert result["area_name"] == "Bến Tre"
+    assert result["area_name"] == secondary.name

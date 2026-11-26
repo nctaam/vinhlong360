@@ -40,6 +40,7 @@ ROUTE_CORPUS = json.loads(ROUTE_CORPUS_PATH.read_text(encoding="utf-8"))
 VALIDATOR_CORPUS = json.loads(VALIDATOR_CORPUS_PATH.read_text(encoding="utf-8"))
 STATIC_SITEMAP_PATHS = (
     "/",
+    "/am-thuc",
     "/ban-do",
     "/chinh-sach-bao-mat",
     "/danh-ba",
@@ -49,7 +50,6 @@ STATIC_SITEMAP_PATHS = (
     "/gioi-thieu",
     "/huong-dan",
     "/huong-dan-thanh-vien",
-    "/kham-pha/am-thuc",
     "/kham-pha/lang-nghe",
     "/kham-pha/mua-sam",
     "/kham-pha/thien-nhien",

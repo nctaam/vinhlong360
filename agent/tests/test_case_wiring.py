@@ -35,9 +35,14 @@ class _Settings(SimpleNamespace):
         return list(self._origins)
 
 
+def _active_site_url() -> str:
+    from province_config import load_province_config
+    return load_province_config().site_url.rstrip("/")
+
+
 def _settings(**overrides):
     origins = overrides.pop(
-        "origins", ["http://localhost:3000", "https://vinhlong360.vn"],
+        "origins", ["http://localhost:3000", _active_site_url()],
     )
     base = dict(
         CASE_KERNEL_ENABLED=True,
@@ -100,7 +105,7 @@ def test_raising_the_flag_configures_every_module():
 
 
 def test_the_public_origin_is_the_deployment_https_origin():
-    assert wiring.site_origin(_settings()) == "https://vinhlong360.vn"
+    assert wiring.site_origin(_settings()) == _active_site_url()
 
 
 def test_a_broken_key_leaves_the_kernel_dormant_not_half_alive():
@@ -140,9 +145,9 @@ def test_the_fetcher_pins_exactly_our_own_origin(monkeypatch):
 
     assert fetcher is not None
     assert fetcher("p-1") == {"id": "p-1", "revision": 4}
-    assert seen["url"] == "https://vinhlong360.vn/api/entities/p-1"
+    assert seen["url"] == f"{_active_site_url()}/api/entities/p-1"
     # The policy canonicalises origins to include the port.
-    assert seen["policy"].allowed_origins == ("https://vinhlong360.vn:443",)
+    assert seen["policy"].allowed_origins == (f"{_active_site_url()}:443",)
     assert seen["policy"].max_redirects == 0
     assert seen["audit_context"] == "projection_verify"
 
@@ -177,7 +182,7 @@ def test_failed_commit_cannot_be_reactivated_by_public_configuration(monkeypatch
 
     public_api.configure_case_public_api(
         service=object(), settings=_settings(CASE_KERNEL_ENABLED=True),
-        allowed_origin="https://vinhlong360.vn",
+        allowed_origin=_active_site_url(),
     )
 
     assert wiring.case_kernel_ready() is False

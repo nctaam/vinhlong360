@@ -6,6 +6,7 @@ import {
   buildContemporaryEventSchemaGraph,
   buildTourismCatalogSchemaGraph,
 } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema Graphs', () => {
   const root = resolve(process.cwd())
@@ -32,7 +33,7 @@ describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema G
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain('Sự kiện & Hội chợ Vĩnh Long')
+      expect(collection.name).toContain(`Sự kiện & Hội chợ ${PROVINCE_CONFIG.identity.provinceName}`)
 
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()
@@ -57,7 +58,7 @@ describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema G
       const faq = nodes.find(n => n['@type'] === 'FAQPage')
       expect(faq).toBeDefined()
       expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
-      expect(faq.mainEntity[0].name).toContain('Vĩnh Long thường tổ chức những sự kiện hoặc hội chợ lớn nào')
+      expect(faq.mainEntity[0].name).toContain(PROVINCE_CONFIG.identity.provinceName)
     })
   })
 
@@ -80,10 +81,10 @@ describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema G
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain('Du lịch Vĩnh Long')
+      expect(collection.name).toContain(`Du lịch ${PROVINCE_CONFIG.identity.provinceName}`)
       expect(collection.about).toBeDefined()
       expect(collection.about['@type']).toBe('TouristDestination')
-      expect(collection.about.geo.box).toBe('9.8 105.8 10.4 106.7')
+      expect(collection.about.geo.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
 
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()
@@ -105,7 +106,7 @@ describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema G
       const faq = nodes.find(n => n['@type'] === 'FAQPage')
       expect(faq).toBeDefined()
       expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
-      expect(faq.mainEntity[0].name).toContain('Đi du lịch Vĩnh Long mùa nào')
+      expect(faq.mainEntity[0].name).toContain(PROVINCE_CONFIG.identity.provinceName)
     })
   })
 

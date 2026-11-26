@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const root = resolve(process.cwd())
 const doc = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
@@ -171,7 +172,8 @@ describe('R1: Mekong Expedition Itinerary Builder & Pocket Field Journal (Moc 13
       expect(modal).toContain('Khả dụng ngoại tuyến')
       expect(modal).toContain('Thẻ hành trình thực địa')
       expect(modal).toContain('Cứu hộ &amp; Hỗ trợ địa phương:')
-      expect(modal).toContain('Phà An Bình (24/7) · Hotline 0270 3822 188')
+      expect(modal).toContain('PROVINCE_EMERGENCY_HOTLINES')
+      expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThan(0)
       expect(modal).toContain('printPass')
       expect(modal).toContain('window.print()')
     })

@@ -237,38 +237,64 @@ class DataStoreHashGuard:
     def root(self) -> Path:
         return self._root or repo_root()
 
-    def run(self, files: list[str] | None = None) -> dict:
+    def _expected_hashes(self) -> tuple[set[str] | None, str | None, str]:
+        cfg_path = self.root / "config" / "province.config.json"
+        if cfg_path.exists():
+            try:
+                cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
+                db_name = (cfg.get("deploy") or {}).get("dbFilename") or "vinhlong360.db"
+                hashes = cfg.get("dataHashes")
+                if isinstance(hashes, dict):
+                    raw_json_hash = hashes.get("dataJsonSha256")
+                    raw_db_hash = hashes.get("dbSha256")
+                    json_set = {str(raw_json_hash).lower()} if isinstance(raw_json_hash, str) and raw_json_hash else None
+                    db_hash = str(raw_db_hash).lower() if isinstance(raw_db_hash, str) and raw_db_hash else None
+                    return json_set, db_hash, f"agent/data/{db_name}"
+            except (OSError, ValueError, TypeError):
+                pass
+        return CANONICAL_JSON_HASHES, CANONICAL_DB_HASH, "agent/data/vinhlong360.db"
+
+    def _should_check(self, rel_path: str, files: list[str] | None, *, check_when_all: bool) -> bool:
+        if files is None:
+            return check_when_all
+        normalized = {f.replace("\\", "/") for f in files}
+        return rel_path in normalized
+
+    def _verify_hash(self, rel_path: str, allowed_hashes: set[str], msg_builder) -> list[dict]:
         import hashlib
+
+        target = self.root / rel_path
+        if not target.exists():
+            return []
+        digest = hashlib.sha256(target.read_bytes()).hexdigest().lower()
+        if digest in allowed_hashes:
+            return []
+        return [{"file": rel_path, "line": 0, "rule": self.rule, "msg": msg_builder(digest)}]
+
+    def run(self, files: list[str] | None = None) -> dict:
         import os
 
         if os.environ.get("ALLOW_DATA_MUTATION") == "1":
             return {"check": self.name, "level": self.level, "rule": self.rule, "count": 0, "violations": []}
 
-        violations = []
-        if files is None or DATA_REL in [f.replace("\\", "/") for f in files]:
-            data_file = self.root / DATA_REL
-            if data_file.exists():
-                h = hashlib.sha256(data_file.read_bytes()).hexdigest().lower()
-                if h not in CANONICAL_JSON_HASHES:
-                    violations.append({
-                        "file": DATA_REL,
-                        "line": 0,
-                        "rule": self.rule,
-                        "msg": f"data.json có mã băm SHA-256 {h} không khớp baseline ({list(CANONICAL_JSON_HASHES)[0]}). Nghiêm cấm sửa trực tiếp data.json!",
-                    })
-
-        db_rel = "agent/data/vinhlong360.db"
-        if files is not None and db_rel in [f.replace("\\", "/") for f in files]:
-            db_file = self.root / db_rel
-            if db_file.exists():
-                db_h = hashlib.sha256(db_file.read_bytes()).hexdigest().lower()
-                if db_h != CANONICAL_DB_HASH:
-                    violations.append({
-                        "file": db_rel,
-                        "line": 0,
-                        "rule": self.rule,
-                        "msg": f"{db_rel} có mã băm {db_h} lệch chuẩn ({CANONICAL_DB_HASH})!",
-                    })
+        json_hashes, db_expected, db_rel = self._expected_hashes()
+        violations: list[dict] = []
+        if json_hashes and self._should_check(DATA_REL, files, check_when_all=True):
+            violations.extend(
+                self._verify_hash(
+                    DATA_REL,
+                    json_hashes,
+                    lambda h: f"data.json có mã băm SHA-256 {h} không khớp baseline ({sorted(json_hashes)[0]}). Nghiêm cấm sửa trực tiếp data.json!",
+                )
+            )
+        if db_expected and self._should_check(db_rel, files, check_when_all=False):
+            violations.extend(
+                self._verify_hash(
+                    db_rel,
+                    {db_expected},
+                    lambda h: f"{db_rel} có mã băm {h} lệch chuẩn ({db_expected})!",
+                )
+            )
 
         return {
             "check": self.name,

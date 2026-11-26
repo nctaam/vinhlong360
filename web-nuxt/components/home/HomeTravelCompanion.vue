@@ -17,30 +17,21 @@
         <span class="home-companion-utility-pill__pulse" aria-hidden="true" />
         <IconLine name="phone" aria-hidden="true" />
         <span class="home-companion-utility-pill__text">
-          <strong>Hỗ trợ lữ khách:</strong> Trung tâm tư vấn & hướng dẫn thực địa Vĩnh Long 360 · <em>Trực tuyến 24/7</em>
+          <strong>Hỗ trợ lữ khách:</strong> Trung tâm tư vấn & hướng dẫn thực địa {{ PROVINCE_CONFIG.identity.brandDisplayName }} · <em>Trực tuyến 24/7</em>
         </span>
       </div>
       <div class="home-companion-quick-hotlines">
         <a
-          href="tel:+842703822305"
+          v-for="qh in QUICK_HOTLINES"
+          :key="qh.phone"
+          :href="qh.telUri"
           class="home-hotline-btn home-hotline-btn--quick"
-          title="Hotline cứu hộ đường thủy 24/7: (0270) 3822 305"
-          aria-label="Gọi hotline Cứu hộ đường thủy 24/7: (0270) 3822 305"
+          :title="`Đường dây nóng ${qh.name}: ${qh.phone}`"
+          :aria-label="`Gọi hotline ${qh.name}: ${qh.phone}`"
         >
           <div class="home-hotline-btn__call">
-            <IconLine name="phone" aria-hidden="true" />
-            <span class="home-hotline-btn__num">(0270) 3822 305</span>
-          </div>
-        </a>
-        <a
-          href="tel:+842703822994"
-          class="home-hotline-btn home-hotline-btn--quick"
-          title="Đường dây nóng hỗ trợ du khách 24/7: 0270 3822 994"
-          aria-label="Gọi hotline Hỗ trợ du khách 24/7: 0270 3822 994"
-        >
-          <div class="home-hotline-btn__call">
-            <IconLine name="shield-check" aria-hidden="true" />
-            <span class="home-hotline-btn__num">0270 3822 994</span>
+            <IconLine :name="qh.icon" aria-hidden="true" />
+            <span class="home-hotline-btn__num">{{ qh.phone }}</span>
           </div>
         </a>
       </div>
@@ -161,7 +152,7 @@
           </div>
         </div>
         <p class="home-companion-card__desc">
-          Kết nối trực tiếp trung tâm thông tin du lịch và các lực lượng cứu hộ thực địa Vĩnh Long khi cần trợ giúp 24/7.
+          Kết nối trung tâm hỗ trợ và lực lượng cứu hộ thực địa {{ provinceName }} 24/7.
         </p>
 
         <div class="home-companion-hotlines-list">
@@ -189,6 +180,9 @@
 
 <script setup lang="ts">
 import IconLine from '~/components/IconLine.vue'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '~/utils/provinceConfig'
+
+const provinceName = PROVINCE_CONFIG.identity.provinceName
 
 interface EmergencyContact {
   readonly name: string
@@ -198,42 +192,20 @@ interface EmergencyContact {
   readonly priority: boolean
 }
 
-const HOTLINES: readonly EmergencyContact[] = [
-  {
-    name: 'Cứu hộ Đường thủy CSGT (24/7)',
-    phone: '(0270) 3822 305',
-    telUri: 'tel:+842703822305',
-    scope: 'Sự cố đò phà, tàu thuyền sông Tiền & Cổ Chiên',
-    priority: true,
-  },
-  {
-    name: 'Cứu hộ & Hỗ trợ Du khách Vĩnh Long',
-    phone: '0270 3822 994',
-    telUri: 'tel:+842703822994',
-    scope: 'Cứu hộ du khách, hỗ trợ an toàn thực địa 24/7',
-    priority: true,
-  },
-  {
-    name: 'Tư vấn Du lịch Vĩnh Long 360',
-    phone: '0270 3822 188',
-    telUri: 'tel:+842703822188',
-    scope: 'Tư vấn thực địa, phản ánh chất lượng dịch vụ',
-    priority: false,
-  },
-  {
-    name: 'Cấp cứu Y tế Toàn tỉnh',
-    phone: '115',
-    telUri: 'tel:115',
-    scope: 'Cứu thương khẩn cấp, bệnh viện đa khoa tỉnh',
-    priority: true,
-  },
-  {
-    name: 'Công an Phản ứng nhanh',
-    phone: '113',
-    telUri: 'tel:113',
-    scope: 'Bảo đảm an ninh trật tự và an toàn du khách',
-    priority: false,
-  },
+const HOTLINES: readonly EmergencyContact[] = PROVINCE_EMERGENCY_HOTLINES.map(h => ({
+  name: h.name,
+  phone: h.phone,
+  telUri: h.tel_uri,
+  scope: h.service_scope,
+  priority: Boolean(h.priority),
+}))
+
+const QUICK_HOTLINES = [
+  ...(HOTLINES[0] ? [{ ...HOTLINES[0], icon: 'phone' as const }] : []),
+  ...(() => {
+    const secondary = HOTLINES.find(h => h.telUri !== HOTLINES[0]?.telUri && !h.priority) || HOTLINES[1]
+    return secondary ? [{ ...secondary, icon: 'shield-check' as const }] : []
+  })(),
 ]
 </script>
 

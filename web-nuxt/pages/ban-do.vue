@@ -13,7 +13,7 @@
       <div class="catalog-hero-inner map-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="map" /></span>
         <div>
-          <span class="dateline-eyebrow">Bản đồ thực địa · 124 xã, phường tỉnh Vĩnh Long · 10.254° N, 105.972° E</span>
+          <span class="dateline-eyebrow">Bản đồ thực địa · {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} · {{ fieldCoordsText }}</span>
           <h1>Bản đồ</h1>
           <p>So sánh vị trí bằng bản đồ, đối chiếu bằng danh sách và địa chỉ ngay cả khi tile không tải.</p>
         </div>
@@ -73,12 +73,12 @@
             <button
               type="button"
               class="map-terroir-gps-btn"
-              title="Tâm điểm thổ nhưỡng Mang Thít (10.254° N, 105.972° E)"
-              aria-label="Định vị tâm điểm thổ nhưỡng 10.254° N, 105.972° E"
+              :title="`${fieldHubLabel} (${fieldCoordsText})`"
+              :aria-label="`Định vị tâm điểm ${fieldCoordsText}`"
               @click="resetToTerroirEpicenter"
             >
               <IconLine name="pin" aria-hidden="true" />
-              <span>10.254° N, 105.972° E</span>
+              <span>{{ fieldCoordsText }}</span>
             </button>
             <button
               type="button"
@@ -180,7 +180,15 @@ import type { Entity } from '~/types'
 import type { MapViewport } from '~/types/publicExperience'
 import { normalizeCoords } from '~/composables/useCoords'
 import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
+import { PROVINCE_CONFIG, PROVINCE_MAP_CENTER, PROVINCE_MAP_ZOOM } from '~/utils/provinceConfig'
 import { viewportTileBounds } from '~/utils/publicStateUrl'
+
+const fieldHubLabel = PROVINCE_CONFIG.offlineFieldNotes?.hubLabel || PROVINCE_CONFIG.weather.measurePoint.label
+const fieldCoordsText = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
+const epicenterCoords: [number, number] = [
+  PROVINCE_CONFIG.weather.measurePoint.coordinates[1],
+  PROVINCE_CONFIG.weather.measurePoint.coordinates[0],
+]
 
 type MapListResult = Entity & {
   lat?: number | string
@@ -223,9 +231,13 @@ const outdoorContrast = computed({
 const isFullBleed = ref(false)
 const activeWaterPreset = ref<'all' | 'river' | 'pottery' | 'ferry'>('all')
 
+const primaryPresetLabel = PROVINCE_CONFIG.identity.slug === 'vinhlong360'
+  ? 'Lò gốm Mang Thít'
+  : (PROVINCE_CONFIG.areas.items[0]?.hub || 'Điểm di sản & Làng nghề')
+
 const quickWaterPresets = [
   { id: 'river' as const, label: 'Cù lao & Ven sông', icon: 'droplet' },
-  { id: 'pottery' as const, label: 'Lò gốm Mang Thít', icon: 'flame' },
+  { id: 'pottery' as const, label: primaryPresetLabel, icon: 'flame' },
   { id: 'ferry' as const, label: 'Bến phà & Đò ngang', icon: 'compass' },
 ]
 
@@ -234,20 +246,20 @@ function toggleWaterPreset(presetId: 'river' | 'pottery' | 'ferry') {
 }
 
 function zoomIn() {
-  const current = searchView.state.value.viewport || { center: [105.972, 10.254], zoom: 10 }
-  const newZoom = Math.min(18, (current.zoom || 10) + 1)
+  const current = searchView.state.value.viewport || { center: [...PROVINCE_MAP_CENTER] as [number, number], zoom: PROVINCE_MAP_ZOOM }
+  const newZoom = Math.min(18, (current.zoom || PROVINCE_MAP_ZOOM) + 1)
   searchView.setViewport({ center: current.center, zoom: newZoom })
 }
 
 function zoomOut() {
-  const current = searchView.state.value.viewport || { center: [105.972, 10.254], zoom: 10 }
-  const newZoom = Math.max(5, (current.zoom || 10) - 1)
+  const current = searchView.state.value.viewport || { center: [...PROVINCE_MAP_CENTER] as [number, number], zoom: PROVINCE_MAP_ZOOM }
+  const newZoom = Math.max(5, (current.zoom || PROVINCE_MAP_ZOOM) - 1)
   searchView.setViewport({ center: current.center, zoom: newZoom })
 }
 
 function resetToTerroirEpicenter() {
-  searchView.setViewport({ center: [105.972, 10.254], zoom: 12 })
-  scopeAnnouncement.value = 'Đã định vị về tâm điểm thổ nhưỡng Mang Thít (10.254° N, 105.972° E).'
+  searchView.setViewport({ center: [...epicenterCoords] as [number, number], zoom: 12 })
+  scopeAnnouncement.value = `Đã định vị về ${fieldHubLabel} (${fieldCoordsText}).`
 }
 
 function filterTypes(value: unknown) {
@@ -405,9 +417,9 @@ await mapAsyncData
 useReveal()
 
 useSeoMeta({
-  title: 'Bản đồ du lịch Vĩnh Long — vinhlong360',
-  description: 'Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-  ogTitle: 'Bản đồ du lịch — vinhlong360',
+  title: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.provinceName} — ${PROVINCE_CONFIG.identity.brandName}`,
+  description: `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`,
+  ogTitle: `Bản đồ du lịch — ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: 'Khám phá vị trí và đối chiếu địa chỉ trên danh sách luôn khả dụng.',
   ogUrl: () => canonicalUrl('/ban-do'),
   twitterCard: 'summary_large_image',
@@ -420,13 +432,13 @@ useHead({
     innerHTML: safeJsonLd({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'Bản đồ du lịch vinhlong360',
+      name: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.brandName}`,
       description: 'Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú và làng nghề.',
       url: canonicalUrl('/ban-do'),
       spatialCoverage: {
         '@type': 'Place',
-        name: 'Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025)',
-        geo: { '@type': 'GeoShape', box: '9.8 105.8 10.4 106.7' },
+        name: `${PROVINCE_CONFIG.identity.provinceFullName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate})`,
+        geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
       },
     }),
   }],

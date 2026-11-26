@@ -58,9 +58,8 @@ describe('§1.6 — bề mặt máy đọc phải nói đúng tỉnh hợp nhấ
 
   it('footer tagline không liệt kê ba tỉnh', () => {
     const src = doc('layouts/default.vue')
-    const m = src.match(/'footer\.tagline',\s*'([^']*)'/)
-    expect(m).toBeTruthy()
-    expect(sachTheo16(m![1]!)).toBe(true)
+    expect(src).toContain('PROVINCE_CONFIG.identity.footerTagline')
+    expect(sachTheo16(PROVINCE_CONFIG.identity.footerTagline)).toBe(true)
   })
 
   it('manifest.json (PWA) mô tả đúng tỉnh', () => {

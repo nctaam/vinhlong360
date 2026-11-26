@@ -8,8 +8,9 @@ import {
   type AccessibilityTextScale,
   type AccessibilityTheme,
 } from '~/types/accessibility'
+import { PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
 
-export const ACCESSIBILITY_STORAGE_KEY = 'vl360-accessibility-profile'
+export const ACCESSIBILITY_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}-accessibility-profile`
 
 type AccessibilityStorage = Pick<Storage, 'getItem' | 'setItem'>
 type AccessibilityRoot = Pick<HTMLElement, 'dataset' | 'style'>
@@ -39,7 +40,7 @@ let fallbackProfile: Ref<AccessibilityProfile> | null = null
 
 function sharedProfileState(): Ref<AccessibilityProfile> {
   try {
-    return useState<AccessibilityProfile>('vl360-accessibility-profile', () => ({ ...DEFAULT_ACCESSIBILITY_PROFILE }))
+    return useState<AccessibilityProfile>(ACCESSIBILITY_STORAGE_KEY, () => ({ ...DEFAULT_ACCESSIBILITY_PROFILE }))
   } catch {
     // Direct unit tests may call the composable without a Nuxt app context.
     fallbackProfile ??= ref({ ...DEFAULT_ACCESSIBILITY_PROFILE })

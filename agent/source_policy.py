@@ -5,8 +5,12 @@ import re
 from collections.abc import Mapping, Sequence
 from urllib.parse import urlsplit
 
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
 
-_SELF_DOMAIN = "vinhlong360.vn"
+_SELF_DOMAIN = load_province_config().domain.lower()
 _SPECIAL_USE_DOMAINS = frozenset({"test", "invalid", "example", "home.arpa"})
 _HOST_LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 _NUMERIC_HOST_LABEL = re.compile(r"(?:0x[0-9a-f]+|[0-9]+)")

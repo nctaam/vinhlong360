@@ -35,6 +35,9 @@
     "mergedFrom": ["Đồng Tháp", "Tiền Giang"],
     "legacyProvinceNames": ["Tiền Giang"],
     "terroirBasin": "Lưu vực Thủy thổ Đồng Tháp Mười & Cửa Tiền Giang",
+    "isoCode": "VN-45",
+    "contactPhone": "",
+    "legacyDomains": [],
     "knowsAbout": [
       "Du lịch Đồng Tháp",
       "Vườn Quốc gia Tràm Chim",
@@ -272,11 +275,263 @@
   "deploy": {
     "appDir": "/opt/dongthap360",
     "dbFilename": "dongthap360.db",
+    "pgAppRole": "dt360",
+    "r2Bucket": "",
+    "r2PublicBase": "",
+    "s3Bucket": "",
     "agentService": "dt-agent",
     "webService": "dt-nuxt",
     "botService": "dt-bot",
     "agentPort": 8360,
     "webPort": 3000,
     "defaultSshKey": "~/.ssh/dongthap_vps"
+  },
+  "dataHashes": {
+    "dataJsonSha256": null,
+    "dbSha256": null
+  },
+  "map": {
+    "center": [105.6325, 10.4592],
+    "zoom": 10,
+    "presets": [
+      { "id": "dong-thap", "label": "Trung tâm Cao Lãnh / Sa Đéc", "center": [105.6325, 10.4592], "zoom": 11 },
+      { "id": "tien-giang", "label": "Cụm Mỹ Tho / Cái Bè (cũ)", "center": [106.36, 10.36], "zoom": 11 }
+    ]
+  },
+  "offlineFieldNotes": {
+    "hubLabel": "Tâm điểm Cao Lãnh & Sa Đéc",
+    "coordsText": "10.459° N, 105.633° E",
+    "notes": [
+      { "title": "Trục Sông Tiền — Sa Đéc", "detail": "Qua cầu Cao Lãnh hoặc cầu Mỹ Thuận 2 kết nối nhanh giữa đồng sen Tháp Mười và làng hoa Sa Đéc." },
+      { "title": "Chợ nổi & Rạch Cái Bè", "detail": "Chú ý mực triều cửa Tiểu khi đi xuồng vào cù lao Thới Sơn và Tân Phong." },
+      { "title": "Rừng tràm Tràm Chim", "detail": "Điểm sinh thái ngập nước Ramsar — nên đi xuồng máy tuyến quy định vào sáng sớm." }
+    ]
+  },
+  "seo": {
+    "faqs": {
+      "tourism": [
+        {
+          "q": "Đi du lịch Đồng Tháp mùa nào trong năm là đẹp nhất?",
+          "a": "Mùa nước nổi từ tháng 8 đến tháng 11 tại Vườn Quốc gia Tràm Chim và đồng sen Tháp Mười rất đặc sắc, còn dịp giáp Tết từ tháng 12 đến tháng 2 rực rỡ mùa hoa Sa Đéc và vườn quýt hồng Lai Vung."
+        },
+        {
+          "q": "Những điểm đến nổi bật nhất tại Đồng Tháp hợp nhất gồm những nơi nào?",
+          "a": "Du khách có thể tham quan Vườn Quốc gia Tràm Chim, làng hoa kiểng Sa Đéc, nhà cổ Huỳnh Thủy Lê, khu di tích Xẻo Quýt, chợ nổi Cái Bè và cù lao Thới Sơn."
+        },
+        {
+          "q": "Di chuyển từ TP.HCM đến Đồng Tháp mất bao lâu và đi bằng phương tiện gì?",
+          "a": "Từ TP.HCM theo cao tốc Trung Lương – Mỹ Thuận mất khoảng 2 đến 2,5 giờ bằng ô tô hoặc xe khách để tới Sa Đéc, Cao Lãnh, Mỹ Tho và Cái Bè."
+        }
+      ],
+      "product": [
+        {
+          "q": "Đồng Tháp có những đặc sản và sản phẩm OCOP nào nổi tiếng?",
+          "a": "Tiêu biểu gồm trà tim sen và hạt sen sấy Tháp Mười, quýt hồng Lai Vung, xoài Cao Lãnh, bánh phồng tôm Sa Giang, hủ tiếu Mỹ Tho, vú sữa Lò Rèn và mắm tôm chà Gò Công."
+        },
+        {
+          "q": "Mua hoa kiểng và đặc sản Đồng Tháp ở đâu bảo đảm nguồn gốc?",
+          "a": "Nên ghé trực tiếp các nhà vườn tại làng hoa Sa Đéc, hợp tác xã xoài Cao Lãnh, điểm trưng bày OCOP tỉnh và các cơ sở có tem truy xuất nguồn gốc rõ ràng."
+        },
+        {
+          "q": "Các cơ sở sản xuất tại Đồng Tháp có hỗ trợ đóng gói mang đi xa không?",
+          "a": "Nhiều cơ sở OCOP đóng gói hút chân không cho hủ tiếu khô, bánh phồng, xoài sấy dẻo và đóng thùng thoáng khí cho trái cây tươi gửi xe liên tỉnh."
+        }
+      ],
+      "stay": [
+        {
+          "q": "Đồng Tháp có những loại hình lưu trú nào phổ biến?",
+          "a": "Du khách thường chọn nhà nghỉ sinh thái bên đồng sen Tháp Mười, homestay vườn hoa tại Sa Đéc, nhà vườn cổ Đông Hòa Hiệp ở Cái Bè và khách sạn trung tâm Cao Lãnh, Mỹ Tho."
+        },
+        {
+          "q": "Nên lưu ý gì khi đặt phòng homestay mùa nước nổi hoặc mùa hoa Sa Đéc?",
+          "a": "Dịp cận Tết Âm lịch và mùa sen nở rộ nên đặt phòng trước ít nhất 1–2 tuần và hỏi trước giờ đón khách xuồng vào khu sinh thái."
+        },
+        {
+          "q": "Homestay tại Đồng Tháp có phục vụ bữa cơm mùa nước nổi không?",
+          "a": "Nhiều nhà vườn tại Tháp Mười, Tam Nông và Cái Bè phục vụ cơm đồng với cá lóc nướng lá sen non, lẩu mắm bông súng và canh chua cá linh bông điên điển."
+        }
+      ],
+      "event": [
+        {
+          "q": "Đồng Tháp có những lễ hội và sự kiện lớn nào trong năm?",
+          "a": "Nổi bật có Festival Hoa – Kiểng Sa Đéc, Lễ hội Sen Đồng Tháp, Lễ hội Văn hóa – Du lịch làng cổ Đông Hòa Hiệp và mùa ngắm sếu đầu đỏ tại Tràm Chim."
+        },
+        {
+          "q": "Theo dõi lịch sự kiện sắp diễn ra tại Đồng Tháp ở đâu?",
+          "a": "Trang Sự Kiện trên DongThap360 cập nhật thời gian, địa điểm các lễ hội hoa, lễ hội sen và sự kiện cộng đồng toàn tỉnh."
+        },
+        {
+          "q": "Các lễ hội hoa kiểng và lễ hội sen có mở cửa tự do không?",
+          "a": "Phần lớn không gian trưng bày công cộng tại lễ hội mở cửa tự do; một số tuyến trải nghiệm vườn hoặc tham quan xuồng thu vé theo niêm yết của địa phương."
+        }
+      ]
+    },
+    "areaEditorial": {
+      "dong-thap": {
+        "title": "Khu vực Đồng Tháp (trung tâm) — đất sen hồng & mùa nước nổi",
+        "paragraphs": [
+          "Vùng Đồng Tháp trung tâm mang dấu ấn vùng đất ngập nước Đồng Tháp Mười với Vườn Quốc gia Tràm Chim, khu di tích Xẻo Quýt, đồng sen Tháp Mười và làng hoa kiểng Sa Đéc trăm năm bên dòng sông Tiền.",
+          "Các nghề thủ công và đặc sản gắn bó mật thiết với mùa nước nổi và phù sa: quýt hồng Lai Vung, chiếu Định Yên, xoài Cao Lãnh, hủ tiếu Sa Đéc và cá lóc nướng lá sen non."
+        ]
+      },
+      "tien-giang": {
+        "title": "Khu vực Tiền Giang (trước 7-2025) — miệt vườn Cái Bè & cửa biển Gò Công",
+        "paragraphs": [
+          "Vùng Tiền Giang cũ nằm dọc hạ lưu sông Tiền ra tới cửa biển Gò Công, nổi tiếng với chợ nổi Cái Bè, làng cổ Đông Hòa Hiệp, cù lao Thới Sơn và vựa trái cây vú sữa, sầu riêng, thanh long Chợ Gạo.",
+          "Nét ẩm thực và văn hóa đặc sắc trải dài từ tô hủ tiếu Mỹ Tho, bánh giá Giồng, mắm tôm chà Gò Công đến trải nghiệm chèo xuồng rạch dừa nước ven sông."
+        ]
+      }
+    },
+    "areaAeoDigest": {
+      "dong-thap": {
+        "title": "Đặc Trưng Thổ Nhưỡng & Văn Hóa Đồng Tháp",
+        "kicker": "Góc nhìn bản địa · Đồng Tháp Mười & Làng hoa Sa Đéc",
+        "accent": "leaf",
+        "icon": "leaf",
+        "entries": [
+          { "heading": "Sinh cảnh Tràm Chim & Đồng Sen", "text": "Vùng đất ngập nước Ramsar bảo tồn sếu đầu đỏ cùng những cánh đồng sen bát ngát mùa nước nổi." },
+          { "heading": "Làng hoa kiểng Sa Đéc trăm tuổi", "text": "Hàng nghìn loài hoa kiểng trồng trên giàn cao độc đáo bên rạch Sa Nhiên dọc sông Tiền." },
+          { "heading": "Đặc sản mùa nước nổi & Xoài Cao Lãnh", "text": "Hủ tiếu Sa Đéc, quýt hồng Lai Vung, chiếu Định Yên và các sản phẩm OCOP từ sen." }
+        ],
+        "ctaTo": "/kham-pha/thien-nhien",
+        "ctaLabel": "Khám phá sinh thái Đồng Tháp"
+      },
+      "tien-giang": {
+        "title": "Đặc Trưng Thổ Nhưỡng & Văn Hóa Tiền Giang (Cũ)",
+        "kicker": "Góc nhìn bản địa · Miệt vườn Cái Bè & Cửa biển Gò Công",
+        "accent": "clay",
+        "icon": "fruit",
+        "entries": [
+          { "heading": "Làng cổ Đông Hòa Hiệp & Chợ nổi Cái Bè", "text": "Quần thể nhà vườn cổ thế kỷ XIX bên hợp lưu sông Tiền và kênh rạch miệt vườn trái cây." },
+          { "heading": "Cù lao Thới Sơn & Mỹ Tho", "text": "Trải nghiệm xuồng ba lá, nghề nuôi ong mật, làm kẹo thủ công và thưởng thức hủ tiếu Mỹ Tho." },
+          { "heading": "Vùng ven biển Gò Công", "text": "Bãi biển Tân Thành phù sa đen, di tích Trương Định và đặc sản mắm tôm chà truyền thống." }
+        ],
+        "ctaTo": "/kham-pha/van-hoa",
+        "ctaLabel": "Khám phá văn hóa sông Tiền"
+      }
+    }
+  },
+  "ai": {
+    "transportNotes": [
+      "**Từ TP.HCM đến Đồng Tháp**: qua cao tốc Trung Lương – Mỹ Thuận (~2–2.5 giờ đến Mỹ Tho, Cái Bè, Sa Đéc, Cao Lãnh).",
+      "Các địa danh Tiền Giang cũ (Mỹ Tho, Cái Bè, Gò Công, Cai Lậy) là địa danh lịch sử thuộc tỉnh Đồng Tháp hiện hành.",
+      "**Vườn Quốc gia Tràm Chim**: từ P. Cao Lãnh đi ĐT843 khoảng 35km (~45 phút).",
+      "**Làng hoa Sa Đéc**: ngay trung tâm P. Sa Đéc, di chuyển thuận tiện bằng xe máy hoặc xe điện.",
+      "**Cù lao Thới Sơn**: đi thuyền từ bến tàu du lịch P. Mỹ Tho (~15 phút qua sông Tiền).",
+      "Di chuyển nội tỉnh: xe khách tuyến tỉnh, taxi/xe công nghệ hoặc thuê xe máy ~150.000đ/ngày."
+    ],
+    "outsideKeywords": [
+      "vĩnh long", "bến tre", "trà vinh", "mang thít", "cầu kè", "trà cú", "ao bà om",
+      "cần thơ", "an giang", "sóc trăng", "hậu giang", "kiên giang", "bạc liêu", "cà mau",
+      "hồ chí minh", "sài gòn", "hà nội", "đà nẵng", "huế", "nha trang", "đà lạt", "phú quốc",
+      "vũng tàu", "bình dương", "đồng nai", "tây ninh", "bình phước"
+    ],
+    "tooGenericKeywords": [
+      "đồng tháp", "tiền giang", "cao lãnh", "sa đéc", "mỹ tho", "cái bè", "gò công",
+      "tỉnh đồng tháp", "tỉnh tiền giang", "đồng tháp mười",
+      "sông tiền", "sông hậu", "đồng bằng sông cửu long", "nam bộ",
+      "du lịch", "ẩm thực", "văn hóa", "lịch sử"
+    ],
+    "seasonalEvents": {
+      "1": [
+        { "type": "festival", "text": "Lễ hội Hoa Xuân Sa Đéc — rực rỡ muôn sắc hoa giáp Tết" },
+        { "type": "fruit", "text": "Mùa quýt hồng Lai Vung chín rộ đón Tết" }
+      ],
+      "2": [
+        { "type": "festival", "text": "Hội hoa kiểng đầu năm tại Sa Đéc và Mỹ Tho" },
+        { "type": "fruit", "text": "Mùa vú sữa Lò Rèn và xoài Cao Lãnh đầu vụ" }
+      ],
+      "3": [
+        { "type": "nature", "text": "Mùa sếu đầu đỏ về kiếm ăn tại Vườn Quốc gia Tràm Chim" },
+        { "type": "fruit", "text": "Mùa xoài cát Chu và thanh long Chợ Gạo" }
+      ],
+      "4": [
+        { "type": "nature", "text": "Mùa nắng khô ráo — ngắm rừng tràm Xẻo Quýt" },
+        { "type": "event", "text": "Tham quan cù lao Thới Sơn và chợ nổi Cái Bè" }
+      ],
+      "5": [
+        { "type": "festival", "text": "Mùa sen Đồng Tháp Mười bắt đầu nở rộ" },
+        { "type": "fruit", "text": "Mùa chôm chôm, sầu riêng Cái Bè và Cai Lậy" }
+      ],
+      "6": [
+        { "type": "fruit", "text": "Trái cây miệt vườn sông Tiền vào chính vụ" },
+        { "type": "nature", "text": "Trải nghiệm xuồng ba lá trong rừng tràm Xẻo Quýt" }
+      ],
+      "7": [
+        { "type": "nature", "text": "Đầu mùa nước nổi Đồng Tháp Mười" },
+        { "type": "fruit", "text": "Mùa nhãn xuồng và mận An Phước" }
+      ],
+      "8": [
+        { "type": "nature", "text": "Nước nổi tràn đồng Tràm Chim — mùa bông điên điển & cá linh" },
+        { "type": "festival", "text": "Lễ hội truyền thống Anh hùng dân tộc Trương Định (Gò Công)" }
+      ],
+      "9": [
+        { "type": "nature", "text": "Đỉnh mùa nước nổi — bông súng trắng và sen Tháp Mười" },
+        { "type": "festival", "text": "Tết Trung Thu truyền thống tại Cao Lãnh & Mỹ Tho" }
+      ],
+      "10": [
+        { "type": "nature", "text": "Ngắm chim nước sinh sản tại Vườn Quốc gia Tràm Chim" },
+        { "type": "festival", "text": "Lễ giỗ Cụ Phó bảng Nguyễn Sinh Sắc (tháng 10 âm lịch)" }
+      ],
+      "11": [
+        { "type": "festival", "text": "Lễ hội Văn hóa – Du lịch Làng cổ Đông Hòa Hiệp" },
+        { "type": "nature", "text": "Mùa nước rút — hái sen và câu cá đồng" }
+      ],
+      "12": [
+        { "type": "festival", "text": "Festival Hoa – Kiểng Sa Đéc và chuẩn bị hoa Tết" },
+        { "type": "fruit", "text": "Quýt hồng Lai Vung bắt đầu lên màu" }
+      ]
+    },
+    "timeSuggestions": {
+      "early_morning": {
+        "text": "Buổi sáng sớm",
+        "activities": [
+          "Chợ nổi Cái Bè & ngắm bình minh sông Tiền (5h-8h)",
+          "Xuồng máy ngắm chim tại Vườn Quốc gia Tràm Chim",
+          "Thưởng thức hủ tiếu Sa Đéc hoặc hủ tiếu Mỹ Tho buổi sáng"
+        ]
+      },
+      "morning": {
+        "text": "Buổi sáng",
+        "activities": [
+          "Dạo làng hoa kiểng Sa Đéc",
+          "Tham quan khu di tích Xẻo Quýt",
+          "Thăm nhà cổ Huỳnh Thủy Lê & làng cổ Đông Hòa Hiệp"
+        ]
+      },
+      "noon": {
+        "text": "Giờ trưa",
+        "activities": [
+          "Thưởng thức cơm đồng sen & cá lóc nướng lá sen non",
+          "Nghỉ ngơi tại nhà vườn Tháp Mười hoặc Cái Bè",
+          "Mua đặc sản OCOP sen sấy, bánh phồng tôm Sa Giang"
+        ]
+      },
+      "afternoon": {
+        "text": "Buổi chiều",
+        "activities": [
+          "Chèo xuồng qua cù lao Thới Sơn",
+          "Thăm vườn quýt hồng Lai Vung hoặc vườn xoài Cao Lãnh",
+          "Ghé làng chiếu Định Yên"
+        ]
+      },
+      "evening": {
+        "text": "Buổi tối",
+        "activities": [
+          "Dạo công viên Văn Miếu Cao Lãnh hoặc bến Bạch Đằng Mỹ Tho",
+          "Nghe đờn ca tài tử bên sông Tiền",
+          "Khám phá ẩm thực đêm Sa Đéc"
+        ]
+      }
+    },
+    "upcomingEvents": [
+      { "month": 1, "dayStart": 1, "dayEnd": 7, "title": "Tết Nguyên Đán", "area": "all", "type": "festival" },
+      { "month": 1, "dayStart": 20, "dayEnd": 25, "title": "Lễ hội Hoa Xuân Sa Đéc", "area": "dong-thap", "type": "festival" },
+      { "month": 5, "dayStart": 16, "dayEnd": 19, "title": "Lễ hội Sen Đồng Tháp", "area": "dong-thap", "type": "festival" },
+      { "month": 8, "dayStart": 18, "dayEnd": 20, "title": "Lễ hội Anh hùng dân tộc Trương Định", "area": "tien-giang", "type": "festival" },
+      { "month": 9, "dayStart": 2, "dayEnd": 2, "title": "Quốc Khánh — Khu di tích Xẻo Quýt", "area": "all", "type": "history" },
+      { "month": 11, "dayStart": 15, "dayEnd": 18, "title": "Lễ hội Làng cổ Đông Hòa Hiệp", "area": "tien-giang", "type": "festival" },
+      { "month": 12, "dayStart": 26, "dayEnd": 31, "title": "Tuần lễ Hoa – Kiểng Sa Đéc", "area": "dong-thap", "type": "event" }
+    ]
   }
 }

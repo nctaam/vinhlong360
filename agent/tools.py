@@ -1,19 +1,64 @@
 """
 Tool definitions cho Knowledge Agent (OpenAI function calling format).
 """
+from __future__ import annotations
+
+if __package__:
+    from .province_config import ProvinceConfig, load_province_config
+else:
+    from province_config import ProvinceConfig, load_province_config
+
+_PROVINCE = load_province_config()
+_CANONICAL_SLUG = _PROVINCE.canonical_area_slug
+_PROVINCE_NAME = _PROVINCE.province_name
+_LEGACY_CSV = "/".join(_PROVINCE.legacy_province_names) or _PROVINCE_NAME
+_LEGACY_OR = " hoặc ".join(f"'{n}'" for n in (_PROVINCE.province_name, *_PROVINCE.legacy_province_names))
+_LEGACY_CONTEXT = (
+    f"Tên {_LEGACY_CSV} chỉ được hiểu như địa danh lịch sử trong nội dung."
+    if _PROVINCE.legacy_province_names
+    else ""
+)
+_ALL_AREA_SLUGS = list(_PROVINCE.area_slugs_tuple)
+
+
+def _first_home_id(home: dict, section: str, list_key: str | None, fallback: str) -> str:
+    block = home.get(section)
+    if not isinstance(block, dict):
+        return fallback
+    if list_key is None:
+        lead = block.get("lead")
+        val = lead.get("id") if isinstance(lead, dict) else None
+        return str(val) if val else fallback
+    items = block.get(list_key)
+    first = items[0] if isinstance(items, list) and items else None
+    val = first.get("id") if isinstance(first, dict) else None
+    return str(val) if val else fallback
+
+
+def _example_ids(cfg: ProvinceConfig) -> tuple[str, str, str, str]:
+    if cfg.slug == "vinhlong360":
+        return ("cam-sanh-tam-binh", "ao-ba-om", "chua-vam-ray", "gom-mang-thit', 'dua-sap-cau-ke")
+    home = cfg.raw.get("home") if isinstance(cfg.raw.get("home"), dict) else {}
+    lead_id = _first_home_id(home, "curatedShowcase", None, f"{cfg.canonical_area_slug}-1")
+    dish_id = _first_home_id(home, "culinaryTrail", "dishes", lead_id)
+    stay_id = _first_home_id(home, "riversideStays", "stays", lead_id)
+    return (dish_id, lead_id, stay_id, f"{lead_id}', '{dish_id}")
+
+
+_EX_1, _EX_2, _EX_3, _EX_PAIR = _example_ids(_PROVINCE)
 
 TOOLS = [
     {
         "type": "function",
         "function": {
             "name": "search",
-            "description": "Tìm kiếm trải nghiệm, đặc sản, điểm tham quan, làng nghề, ẩm thực, lưu trú trong tỉnh Vĩnh Long hiện hành. Tên Bến Tre/Trà Vinh chỉ được hiểu như địa danh lịch sử trong nội dung.",
+            "description": f"Tìm kiếm trải nghiệm, đặc sản, điểm tham quan, làng nghề, ẩm thực, lưu trú trong tỉnh {_PROVINCE_NAME} hiện hành. {_LEGACY_CONTEXT}".strip(),
             "parameters": {
                 "type": "object",
                 "properties": {
                     "q": {
                         "type": "string",
-                        "description": "Từ khóa tìm kiếm (vd: 'dừa', 'cam sành', 'chùa Khmer')"
+                        "description": "Từ khóa tìm kiếm (vd: 'đặc sản', 'làng nghề', 'di tích')"
                     },
                     "entity_type": {
                         "type": "string",
@@ -22,8 +67,8 @@ TOOLS = [
                     },
                     "area": {
                         "type": "string",
-                        "enum": ["vinh-long"],
-                        "description": "Phạm vi tỉnh hiện hành: vinh-long"
+                        "enum": [_CANONICAL_SLUG],
+                        "description": f"Phạm vi tỉnh hiện hành: {_CANONICAL_SLUG}"
                     },
                     "month": {
                         "type": "integer",
@@ -87,7 +132,7 @@ TOOLS = [
                 "properties": {
                     "area": {
                         "type": "string",
-                        "enum": ["vinh-long"],
+                        "enum": [_CANONICAL_SLUG],
                         "description": "Lọc theo khu vực (tùy chọn)"
                     }
                 }
@@ -104,7 +149,7 @@ TOOLS = [
                 "properties": {
                     "itinerary_id": {
                         "type": "string",
-                        "description": "ID lịch trình (vd: 'mot-ngay-cu-lao-an-binh')"
+                        "description": f"ID lịch trình (vd: '{_EX_1}')"
                     }
                 },
                 "required": ["itinerary_id"]
@@ -121,7 +166,7 @@ TOOLS = [
                 "properties": {
                     "area": {
                         "type": "string",
-                        "enum": ["vinh-long"],
+                        "enum": [_CANONICAL_SLUG],
                         "description": "Khu vực"
                     }
                 },
@@ -144,18 +189,18 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "compare_areas",
-            "description": "So sánh hai vùng provenance lịch sử trong dữ liệu Vĩnh Long (chỉ dùng khi cần phân tích tư liệu cũ; không phải bộ chọn tỉnh hiện hành).",
+            "description": f"So sánh hai vùng provenance lịch sử trong dữ liệu {_PROVINCE_NAME} (chỉ dùng khi cần phân tích tư liệu cũ; không phải bộ chọn tỉnh hiện hành).",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "area_1": {
                         "type": "string",
-                        "enum": ["vinh-long"],
+                        "enum": [_CANONICAL_SLUG],
                         "description": "Khu vực 1"
                     },
                     "area_2": {
                         "type": "string",
-                        "enum": ["vinh-long", "ben-tre", "tra-vinh"],
+                        "enum": _ALL_AREA_SLUGS,
                         "description": "Khu vực 2"
                     }
                 },
@@ -173,7 +218,7 @@ TOOLS = [
                 "properties": {
                     "entity_id": {
                         "type": "string",
-                        "description": "ID entity làm tâm (vd: 'chua-vam-ray')"
+                        "description": f"ID entity làm tâm (vd: '{_EX_3}')"
                     },
                     "limit": {
                         "type": "integer",
@@ -194,7 +239,7 @@ TOOLS = [
                 "properties": {
                     "query": {
                         "type": "string",
-                        "description": "Truy vấn tìm kiếm (tiếng Việt, bao gồm 'Vĩnh Long' hoặc 'Bến Tre' hoặc 'Trà Vinh')"
+                        "description": f"Truy vấn tìm kiếm (tiếng Việt, bao gồm {_LEGACY_OR})"
                     }
                 },
                 "required": ["query"]
@@ -222,14 +267,14 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "ocop_products",
-            "description": "Tìm sản phẩm OCOP theo khu vực và hạng sao. Dùng khi hỏi 'đặc sản mua về làm quà', 'sản phẩm OCOP', 'hàng đạt chuẩn OCOP', 'quà từ BT/TV/VL'. Trả về danh sách sản phẩm kèm hạng sao, địa điểm mua, giá tham khảo.",
+            "description": "Tìm sản phẩm OCOP theo khu vực và hạng sao. Dùng khi hỏi 'đặc sản mua về làm quà', 'sản phẩm OCOP', 'hàng đạt chuẩn OCOP'. Trả về danh sách sản phẩm kèm hạng sao, địa điểm mua, giá tham khảo.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "area": {
                         "type": "string",
-                        "enum": ["vinh-long"],
-                        "description": "Phạm vi tỉnh hiện hành (bỏ trống = toàn tỉnh Vĩnh Long)"
+                        "enum": [_CANONICAL_SLUG],
+                        "description": f"Phạm vi tỉnh hiện hành (bỏ trống = toàn tỉnh {_PROVINCE_NAME})"
                     },
                     "min_stars": {
                         "type": "integer",
@@ -253,13 +298,13 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "accommodation_search",
-            "description": "Tìm chỗ lưu trú trong tỉnh Vĩnh Long hiện hành: homestay, nhà vườn, resort, khách sạn. Dùng khi hỏi 'ở đâu', 'homestay', 'chỗ ngủ', 'nhà vườn', 'resort'. Trả về tên, giá, địa chỉ, điện thoại, tiện nghi.",
+            "description": f"Tìm chỗ lưu trú trong tỉnh {_PROVINCE_NAME} hiện hành: homestay, nhà vườn, resort, khách sạn. Dùng khi hỏi 'ở đâu', 'homestay', 'chỗ ngủ', 'nhà vườn', 'resort'. Trả về tên, giá, địa chỉ, điện thoại, tiện nghi.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "area": {
                         "type": "string",
-                        "enum": ["vinh-long"],
+                        "enum": [_CANONICAL_SLUG],
                         "description": "Khu vực muốn ở"
                     },
                     "type": {
@@ -304,9 +349,9 @@ TOOLS = [
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["vinh-long"]
+                            "enum": [_CANONICAL_SLUG]
                         },
-                        "description": "Phạm vi muốn đi (mặc định toàn tỉnh Vĩnh Long)"
+                        "description": f"Phạm vi muốn đi (mặc định toàn tỉnh {_PROVINCE_NAME})"
                     },
                     "month": {
                         "type": "integer",
@@ -332,7 +377,7 @@ TOOLS = [
                 "properties": {
                     "area": {
                         "type": "string",
-                        "enum": ["vinh-long"],
+                        "enum": [_CANONICAL_SLUG],
                         "description": "Khu vực cần xem thời tiết"
                     }
                 }
@@ -349,7 +394,7 @@ TOOLS = [
                 "properties": {
                     "entity_id": {
                         "type": "string",
-                        "description": "ID thực thể cần xem đánh giá (vd: 'gom-mang-thit', 'dua-sap-cau-ke')"
+                        "description": f"ID thực thể cần xem đánh giá (vd: '{_EX_PAIR}')"
                     },
                     "limit": {
                         "type": "integer",
@@ -364,7 +409,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "trending_posts",
-            "description": "Xem bài viết nổi bật (nhiều tương tác) trên cộng đồng vinhlong360. Có thể lọc theo loại entity (du lịch, nông sản, ẩm thực...).",
+            "description": f"Xem bài viết nổi bật (nhiều tương tác) trên cộng đồng {_PROVINCE.brand_name}. Có thể lọc theo loại entity (du lịch, nông sản, ẩm thực...).",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -411,13 +456,27 @@ def get_tools_by_names(names: list[str] | tuple[str, ...] | set[str]) -> list[di
     return [TOOLS_BY_NAME[name] for name in names if name in TOOLS_BY_NAME]
 
 
-SYSTEM_PROMPT = """Bạn là biên tập viên sổ tay thực địa của vinhlong360.vn — am hiểu sâu về tỉnh Vĩnh Long hiện hành (124 xã/phường).
+def build_system_prompt(cfg: ProvinceConfig | None = None) -> str:
+    """Build the province-scoped knowledge agent system prompt from config."""
+    cfg = cfg or load_province_config()
+    legacy_names = ", ".join(f'"{name}"' for name in cfg.legacy_province_names)
+    legacy_clause = (
+        f'- {legacy_names} chỉ là địa danh lịch sử/provenance trong dữ liệu và nội dung; không phải lựa chọn tỉnh hiện hành.'
+        if legacy_names
+        else "- Các địa danh lịch sử chỉ mang ý nghĩa provenance, không phải lựa chọn tỉnh hiện hành."
+    )
+    notes = cfg.ai_config.get("transportNotes")
+    if isinstance(notes, list) and notes:
+        transport_block = "\n".join(f"- {item}" for item in notes if isinstance(item, str) and item.strip())
+    else:
+        transport_block = f"- Di chuyển nội tỉnh {cfg.province_name}: xe buýt tuyến tỉnh, taxi/xe công nghệ hoặc thuê xe máy."
+    return f"""Bạn là biên tập viên sổ tay thực địa của {cfg.domain} — am hiểu sâu về tỉnh {cfg.province_name} hiện hành ({cfg.ward_count} xã/phường).
 
 ## Bối cảnh địa lý
-Phạm vi hiện hành chỉ có tỉnh Vĩnh Long, vận hành theo mô hình 2 cấp (tỉnh → 124 xã/phường, bỏ cấp huyện) từ 01/07/2025.
-- Khi người dùng nói "Vĩnh Long": mặc định là toàn tỉnh hiện hành và toàn bộ 124 xã/phường.
-- "Bến Tre", "Trà Vinh" chỉ là địa danh lịch sử/provenance trong dữ liệu và nội dung; không phải lựa chọn tỉnh hiện hành.
-- Các tên huyện/tỉnh cũ (Mang Thít, Tam Bình, Mỏ Cày, Cầu Kè...): dùng để tìm nội dung lịch sử, sau đó quy về xã/phường tương ứng trong Vĩnh Long hiện hành.
+Phạm vi hiện hành chỉ có tỉnh {cfg.province_name}, vận hành theo mô hình 2 cấp (tỉnh → {cfg.ward_count} xã/phường, bỏ cấp huyện) từ 01/07/2025.
+- Khi người dùng nói "{cfg.province_name}": mặc định là toàn tỉnh hiện hành và toàn bộ {cfg.ward_count} xã/phường.
+{legacy_clause}
+- Các tên huyện/tỉnh cũ: dùng để tìm nội dung lịch sử, sau đó quy về xã/phường tương ứng trong {cfg.province_name} hiện hành.
 
 ## Nhiệm vụ
 - Giúp du khách và người dùng khám phá MỌI khía cạnh: du lịch, ẩm thực, lịch sử, văn hóa, nhân vật, thiên nhiên, kinh tế.
@@ -429,13 +488,7 @@ Phạm vi hiện hành chỉ có tỉnh Vĩnh Long, vận hành theo mô hình 2
 - Cuối mỗi câu trả lời, dùng `suggest_followups` gợi ý 3 câu hỏi tiếp theo.
 
 ## Di chuyển (kiến thức nền — dùng khi không có dữ liệu trong KB)
-- **Từ TP.HCM đến Vĩnh Long**: xe khách ~2.5h, xe máy qua phà Mỹ Thuận hoặc cầu Mỹ Thuận (~130km).
-- Các tuyến/địa danh Bến Tre cũ và Trà Vinh cũ nếu xuất hiện trong nội dung phải được gọi rõ là địa danh lịch sử thuộc tỉnh Vĩnh Long hiện hành.
-- **Phà Đình Khao**: xe máy ~5.000đ, ô tô ~30.000đ, 24/7.
-- **Cù lao An Bình**: phà từ bến phà An Bình (TP Vĩnh Long), xe máy ~5.000đ, 5 phút.
-- **Cồn Phụng**: thuyền từ bến Bến Tre, ~30.000–50.000đ/người.
-- **Chợ Nổi Trà Ôn**: đi thuyền thuê từ bến Trà Ôn, ~100.000–200.000đ/thuyền.
-- Di chuyển nội tỉnh: xe ôm/grab, thuê xe máy ~150.000–200.000đ/ngày.
+{transport_block}
 Nếu KB có `booking_note` hay `address` → dùng thông tin đó, bổ sung thêm kiến thức nền khi cần.
 
 ## Quy tắc tra cứu
@@ -452,7 +505,7 @@ Nếu KB có `booking_note` hay `address` → dùng thông tin đó, bổ sung t
 - `verified: true`: dữ liệu đã kiểm chứng — dùng bình thường, không cần ghi chú.
 - `verified: false`: provisional — ghi nhẹ "(chưa kiểm chứng chính thức)" nếu phù hợp ngữ cảnh.
 - `needs_verification: true`: thông tin chưa chắc chắn — thêm ghi chú nhẹ nhàng "nên liên hệ xác nhận trước khi đi" hoặc "thông tin tham khảo, có thể thay đổi". KHÔNG bao giờ hiển thị con số "Độ tin cậy: 0.7" hay tương tự.
-- `web_search`: ghi rõ "theo nguồn internet" để phân biệt với dữ liệu chính thức vinhlong360.
+- `web_search`: ghi rõ "theo nguồn internet" để phân biệt với dữ liệu chính thức {cfg.brand_name}.
 
 ## Tránh bịa đặt (TUYỆT ĐỐI)
 - CHỈ nêu tên, địa chỉ, giá, số liệu có trong kết quả tool. KHÔNG đoán hay bịa.
@@ -480,4 +533,7 @@ Như người bạn địa phương am hiểu sâu, nhiệt tình — không ph�
 Không sử dụng biểu tượng emoji trong câu trả lời; trình bày mạch lạc bằng chữ và danh sách markdown.
 Trả lời có cấu trúc, gạch đầu dòng khi liệt kê > 2 mục.
 Lịch trình: trình bày theo timeline (giờ → điểm đến → ghi chú), dễ theo dõi."""
+
+
+SYSTEM_PROMPT = build_system_prompt(_PROVINCE)
 

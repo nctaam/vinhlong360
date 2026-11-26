@@ -11,8 +11,13 @@ import os
 from ocop import is_ocop_certified
 import threading
 from pathlib import Path
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
 
 logger = logging.getLogger(__name__)
+_PROVINCE = load_province_config()
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "web"
 
@@ -279,18 +284,19 @@ def _is_searchable(e: dict) -> bool:
     return t == "place" and e.get("level") not in ADMIN_LEVELS
 
 AREA_META = {
-    "vinh-long": {"name": "Vĩnh Long", "emoji": "🍊"},
-    "ben-tre": {"name": "Bến Tre", "emoji": "🥥"},
-    "tra-vinh": {"name": "Trà Vinh", "emoji": "🛕"},
-    "lien-vung": {"name": "Liên vùng", "emoji": "🧭"},
+    **{
+        area.slug: {"name": area.name, "emoji": area.emoji}
+        for area in _PROVINCE.areas
+    },
+    _PROVINCE.multi_region_slug: {"name": _PROVINCE.multi_region_meta_name if hasattr(_PROVINCE, "multi_region_meta_name") else "Liên vùng", "emoji": "🧭"},
 }
 
-CURRENT_PROVINCE_SLUG = "vinh-long"
+CURRENT_PROVINCE_SLUG = _PROVINCE.canonical_area_slug
 CURRENT_ADMIN_LEVELS = frozenset({"xa", "phuong"})
+_CURRENT_AREA_SLUGS = frozenset(_PROVINCE.area_slugs_tuple)
+_CURRENT_AREA_NAMES = frozenset(area.name for area in _PROVINCE.areas)
 CURRENT_AREA_ALIASES = {
-    "vinh-long": CURRENT_PROVINCE_SLUG,
-    "ben-tre": CURRENT_PROVINCE_SLUG,
-    "tra-vinh": CURRENT_PROVINCE_SLUG,
+    slug: CURRENT_PROVINCE_SLUG for slug in _CURRENT_AREA_SLUGS
 }
 
 
@@ -309,7 +315,7 @@ def normalize_current_areas(areas: list[str] | None) -> list[str]:
 
 
 def current_places() -> list[dict]:
-    """Return the 124 current administrative children of Vĩnh Long."""
+    """Return the current administrative children of the configured province."""
     _ensure()
     return sorted(
         [
@@ -319,7 +325,7 @@ def current_places() -> list[dict]:
             and entity.get("level") in CURRENT_ADMIN_LEVELS
             and (
                 entity.get("parentId") == CURRENT_PROVINCE_SLUG
-                or entity.get("area") in {"vinh-long", "ben-tre", "tra-vinh"}
+                or entity.get("area") in _CURRENT_AREA_SLUGS
             )
         ],
         key=lambda place: place.get("name", ""),
@@ -336,7 +342,7 @@ def current_scope_matches(entity: dict) -> bool:
         and entity.get("level") in CURRENT_ADMIN_LEVELS
         and (
             entity.get("parentId") == CURRENT_PROVINCE_SLUG
-            or entity.get("area") in {"vinh-long", "ben-tre", "tra-vinh"}
+            or entity.get("area") in _CURRENT_AREA_SLUGS
         )
     ):
         return True
@@ -346,15 +352,15 @@ def current_scope_matches(entity: dict) -> bool:
         place.get("level") in CURRENT_ADMIN_LEVELS
         and (
             place.get("parentId") == CURRENT_PROVINCE_SLUG
-            or place.get("area") in {"vinh-long", "ben-tre", "tra-vinh"}
+            or place.get("area") in _CURRENT_AREA_SLUGS
         )
     ):
         return True
 
     attrs = entity.get("attributes") or {}
     return (
-        entity.get("area") in {"vinh-long", "ben-tre", "tra-vinh"}
-        or attrs.get("province_old") in {"Vĩnh Long", "Bến Tre", "Trà Vinh"}
+        entity.get("area") in _CURRENT_AREA_SLUGS
+        or attrs.get("province_old") in _CURRENT_AREA_NAMES
     )
 
 
@@ -387,11 +393,7 @@ def places(area: str = None) -> list[dict]:
     return sorted(out, key=lambda p: p["name"])
 
 
-_AREA_PROV = {
-    "ben-tre": "Bến Tre",
-    "tra-vinh": "Trà Vinh",
-    "vinh-long": "Vĩnh Long",
-}
+_AREA_PROV = dict(_PROVINCE.area_names)
 
 
 def _search_area_match(e: dict, area: str) -> bool:

@@ -438,7 +438,7 @@ def to_entity(raw: dict, source_url: str) -> dict:
     # Geocode via OSM (precise map coords — NOT from the LLM, which hallucinates).
     try:
         import geocode as _geo
-        coords = _geo.geocode(name, region=raw.get("location") or "Vĩnh Long")
+        coords = _geo.geocode(name, region=raw.get("location") or _PROVINCE.province_name)
         if coords:
             entity["coords"] = coords
     except Exception as exc:
@@ -449,17 +449,21 @@ def to_entity(raw: dict, source_url: str) -> dict:
 
 # ── Noise filters ──
 
-# Địa danh NGOÀI Vĩnh Long mới — loại bỏ
-OUTSIDE_KEYWORDS = [
+if __package__:
+    from .province_config import load_province_config as _load_province_config
+else:
+    from province_config import load_province_config as _load_province_config
+
+_PROVINCE = _load_province_config()
+_IN_PROVINCE_NAMES = tuple(area.name.lower() for area in _PROVINCE.areas)
+_DEFAULT_OUTSIDE_KW = [
     "cần thơ", "ninh kiều", "tiền giang", "cái bè", "mỹ tho",
     "đồng tháp", "an giang", "sóc trăng", "hậu giang", "kiên giang",
     "bạc liêu", "cà mau", "long an", "hồ chí minh", "sài gòn",
     "hà nội", "đà nẵng", "huế", "nha trang", "đà lạt", "phú quốc",
     "vũng tàu", "bình dương", "đồng nai", "tây ninh", "bình phước",
 ]
-
-# Tên quá chung — không phải entity cụ thể
-TOO_GENERIC = [
+_DEFAULT_TOO_GENERIC_KW = [
     "vĩnh long", "bến tre", "trà vinh", "long hồ",
     "tỉnh vĩnh long", "tỉnh bến tre", "tỉnh trà vinh",
     "huyện tam bình", "huyện mang thít", "huyện vũng liêm",
@@ -467,6 +471,12 @@ TOO_GENERIC = [
     "đồng bằng sông cửu long", "miền tây", "nam bộ",
     "du lịch", "ẩm thực", "văn hóa", "lịch sử",
 ]
+
+# Địa danh NGOÀI tỉnh hiện hành — loại bỏ
+OUTSIDE_KEYWORDS = list(_PROVINCE.ai_config.get("outsideKeywords") or _DEFAULT_OUTSIDE_KW)
+
+# Tên quá chung — không phải entity cụ thể
+TOO_GENERIC = list(_PROVINCE.ai_config.get("tooGenericKeywords") or _DEFAULT_TOO_GENERIC_KW)
 
 # Pattern cho văn bản pháp luật / hành chính
 # (chữ thường toàn bộ: input của _reject_legal là name_lower — fix 2026-08-28)
@@ -554,12 +564,12 @@ def _reject_too_generic(name_lower: str) -> tuple[bool, str] | None:
 
 
 def _reject_outside_vl(name_lower: str, location: str) -> tuple[bool, str] | None:
-    """Check 4: ngoài Vĩnh Long. Trả reject-tuple nếu loại, None nếu qua."""
+    """Check 4: ngoài tỉnh hiện hành. Trả reject-tuple nếu loại, None nếu qua."""
     for kw in OUTSIDE_KEYWORDS:
-        if kw in location and "vĩnh long" not in location and "bến tre" not in location and "trà vinh" not in location:
-            return False, f"ngoài VL ({kw})"
-        if kw in name_lower and not any(vl in name_lower for vl in ["vĩnh long", "bến tre", "trà vinh"]):
-            return False, f"ngoài VL ({kw})"
+        if kw in location and not any(area in location for area in _IN_PROVINCE_NAMES):
+            return False, f"ngoài tỉnh ({kw})"
+        if kw in name_lower and not any(area in name_lower for area in _IN_PROVINCE_NAMES):
+            return False, f"ngoài tỉnh ({kw})"
     return None
 
 

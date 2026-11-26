@@ -20,7 +20,7 @@
         Đặc trưng thổ nhưỡng &amp; Lưu ý hành trình
       </h2>
       <p class="ward-terroir-digest__dek">
-        Chỉ dẫn đặc sản OCOP chủ lực, nhịp điệu đò giang sông Cổ Chiên &amp; liên lạc cứu hộ tại địa bàn.
+        Chỉ dẫn đặc sản OCOP chủ lực, nhịp điệu {{ PROVINCE_CONFIG.identity.terroirBasin }} &amp; liên lạc cứu hộ tại địa bàn.
       </p>
     </header>
 
@@ -117,21 +117,21 @@
 
           <div class="ward-terroir-digest__contact-row">
             <div class="ward-terroir-digest__contact-meta">
-              <span class="ward-terroir-digest__contact-label">Cứu hộ Du lịch Vĩnh Long 360</span>
+              <span class="ward-terroir-digest__contact-label">{{ supportHotline.name }}</span>
               <span class="ward-terroir-digest__contact-sub">Hỗ trợ thông tin &amp; Sự cố</span>
             </div>
             <a
-              :href="telHref('02703822188')"
+              :href="telHref(supportHotlineTel)"
               class="ward-terroir-digest__call-btn"
               data-contact-action="phone"
               data-contact-surface="ward-detail"
               data-contact-outcome="navigation"
-              data-contact-entity-id="vl360-helpline"
-              aria-label="Gọi Cứu hộ Du lịch Vĩnh Long 360: 0270 3822 188"
-              @click="trackContactView('vl360-helpline', 'phone')"
+              :data-contact-entity-id="`${PROVINCE_STORAGE_PREFIX}-helpline`"
+              :aria-label="`Gọi ${supportHotline.name}: ${supportHotline.phone}`"
+              @click="trackContactView(`${PROVINCE_STORAGE_PREFIX}-helpline`, 'phone')"
             >
               <IconLine name="phone" aria-hidden="true" />
-              <span>0270 3822 188</span>
+              <span>{{ supportHotline.phone }}</span>
             </a>
           </div>
 
@@ -184,6 +184,7 @@
 import { computed, useId } from 'vue'
 import { trackContactView } from '~/composables/useContactBeacon'
 import { telHref } from '~/utils/safe'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES, PROVINCE_STORAGE_PREFIX } from '~/utils/provinceConfig'
 
 interface PlaceInput {
   id: string
@@ -204,8 +205,16 @@ const placeName = computed(() => props.place?.name || 'Xã/Phường')
 const areaKey = computed(() => props.place?.area || '')
 const attrs = computed(() => (props.place?.attributes || {}) as Record<string, any>)
 
+const supportHotline = PROVINCE_EMERGENCY_HOTLINES.find(h => h.id === 'rescue-tourism') || PROVINCE_EMERGENCY_HOTLINES[0] || {
+  name: `Cứu hộ Du lịch ${PROVINCE_CONFIG.identity.brandDisplayName}`,
+  phone: '114',
+  tel_uri: 'tel:114',
+}
+const supportHotlineTel = supportHotline.tel_uri.replace(/^tel:/, '')
+const fallbackPolicePhone = PROVINCE_EMERGENCY_HOTLINES.find(h => h.id === 'rescue-police')?.phone || '113'
+
 const policePhone = computed(() => {
-  return attrs.value.police_phone || '0270 3822 224'
+  return attrs.value.police_phone || fallbackPolicePhone
 })
 
 const healthPhone = computed(() => {

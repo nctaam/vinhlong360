@@ -134,44 +134,55 @@ TYPE_BREADCRUMB_LABEL = {
 # Catalog collections served as ItemList JSON-LD. Each maps a public route to
 # the set of entity types it lists, plus SEO/GEO name + description. Pages exist
 # at web-nuxt/pages/{du-lich,ocop,san-pham,luu-tru,le-hoi}.vue.
-COLLECTIONS: dict[str, dict[str, Any]] = {
-    "du-lich": {
-        "types": {"experience", "attraction", "nature", "craft_village", "history", "dish"},
-        "name": "Du lịch — Trải nghiệm Vĩnh Long",
-        "description": (
-            "Khám phá điểm tham quan, trải nghiệm, vườn cây trái, làng nghề và "
-            "di tích trên toàn tỉnh Vĩnh Long (gồm vùng Vĩnh Long, Bến Tre, Trà Vinh trước 7-2025)."
-        ),
-    },
-    "ocop": {
-        "types": {"product", "dish"},
-        "name": "Sản phẩm OCOP — Mỗi xã một sản phẩm",
-        "description": (
-            "Sản phẩm OCOP chất lượng cao từ 3 vùng: đặc sản, thủ công mỹ nghệ, "
-            "ẩm thực địa phương."
-        ),
-        # OCOP only lists products/dishes carrying an OCOP rating.
-        "require_attr": "ocop",
-    },
-    "san-pham": {
-        "types": {"product", "dish", "drink"},
-        "name": "Đặc sản & Sản phẩm địa phương",
-        "description": (
-            "Các sản phẩm đặc trưng của ba dải phù sa Vĩnh Long: đặc sản, thủ công mỹ "
-            "nghệ, ẩm thực và đồ uống địa phương."
-        ),
-    },
-    "luu-tru": {
-        "types": {"accommodation"},
-        "name": "Lưu trú & Nơi ở",
-        "description": "Khách sạn, homestay, resort, nhà vườn lưu trú trên toàn tỉnh Vĩnh Long (gồm vùng Bến Tre, Trà Vinh trước 7-2025).",
-    },
-    "le-hoi": {
-        "types": {"event"},
-        "name": "Lễ hội & Sự kiện",
-        "description": "Lễ hội truyền thống, sự kiện cộng đồng, ngày hội đặc sắc quanh năm.",
-    },
-}
+def _build_collections() -> dict[str, dict[str, Any]]:
+    pname = _PROVINCE.province_name
+    legacy_csv = ", ".join(_PROVINCE.legacy_province_names)
+    merged_note = (
+        f" (gồm vùng {legacy_csv} trước {_PROVINCE.merged_date})"
+        if legacy_csv
+        else ""
+    )
+    area_count = len(_PROVINCE.areas)
+    return {
+        "du-lich": {
+            "types": {"experience", "attraction", "nature", "craft_village", "history", "dish"},
+            "name": f"Du lịch — Trải nghiệm {pname}",
+            "description": (
+                f"Khám phá điểm tham quan, trải nghiệm, vườn cây trái, làng nghề và "
+                f"di tích trên toàn tỉnh {pname}{merged_note}."
+            ),
+        },
+        "ocop": {
+            "types": {"product", "dish"},
+            "name": "Sản phẩm OCOP — Mỗi xã một sản phẩm",
+            "description": (
+                f"Sản phẩm OCOP chất lượng cao từ {area_count} khu vực: đặc sản, thủ công mỹ nghệ, "
+                "ẩm thực địa phương."
+            ),
+            "require_attr": "ocop",
+        },
+        "san-pham": {
+            "types": {"product", "dish", "drink"},
+            "name": "Đặc sản & Sản phẩm địa phương",
+            "description": (
+                f"Các sản phẩm đặc trưng của {pname}: đặc sản, thủ công mỹ "
+                "nghệ, ẩm thực và đồ uống địa phương."
+            ),
+        },
+        "luu-tru": {
+            "types": {"accommodation"},
+            "name": "Lưu trú & Nơi ở",
+            "description": f"Khách sạn, homestay, resort, nhà vườn lưu trú trên toàn tỉnh {pname}{merged_note}.",
+        },
+        "le-hoi": {
+            "types": {"event"},
+            "name": "Lễ hội & Sự kiện",
+            "description": "Lễ hội truyền thống, sự kiện cộng đồng, ngày hội đặc sắc quanh năm.",
+        },
+    }
+
+
+COLLECTIONS: dict[str, dict[str, Any]] = _build_collections()
 
 _EMPTY_DATA: dict[str, Any] = {"entities": [], "relationships": [], "itineraries": []}
 
@@ -1106,7 +1117,7 @@ def site_jsonld():
             "@context": "https://schema.org",
             "@type": "WebSite",
             "@id": f"{SITE}/#website",
-            "name": "VinhLong360",
+            "name": _PROVINCE.brand_display_name,
             "url": SITE,
             "publisher": {"@id": f"{SITE}/#organization"},
             "potentialAction": {
@@ -1119,11 +1130,11 @@ def site_jsonld():
             "@context": "https://schema.org",
             "@type": "Organization",
             "@id": f"{SITE}/#organization",
-            "name": "VinhLong360",
+            "name": _PROVINCE.brand_display_name,
             "url": SITE,
             "logo": f"{SITE}/logo.png",
             "sameAs": [
-                "https://www.facebook.com/vinhlong360",
+                f"https://www.facebook.com/{_PROVINCE.slug}",
             ],
         },
     ]
@@ -1276,7 +1287,7 @@ def build_area_jsonld(area_slug: str, data: dict[str, Any] | None = None) -> dic
         "@id": area_url,
         "name": name,
         "url": area_url,
-        "description": f"Khám phá {name} — điểm đến, ẩm thực, sản phẩm OCOP, lưu trú và trải nghiệm Vĩnh Long.",
+        "description": f"Khám phá {name} — điểm đến, ẩm thực, sản phẩm OCOP, lưu trú và trải nghiệm {_PROVINCE.province_name}.",
         "containedInPlace": {"@type": "Country", "name": "Việt Nam"},
         "inLanguage": "vi-VN",
     }
@@ -1585,15 +1596,15 @@ Sitemap: {SITE}/sitemap-index.xml
 def build_og_meta(entity: dict[str, Any] | None = None) -> dict[str, str]:
     """Open Graph + Twitter Card + Zalo meta data."""
     meta: dict[str, str] = {
-        "og:site_name": "VinhLong360",
+        "og:site_name": _PROVINCE.brand_display_name,
         "og:locale": "vi_VN",
         "og:type": "website",
         "twitter:card": "summary_large_image",
-        "twitter:site": "@vinhlong360",
+        "twitter:site": _PROVINCE.twitter_handle,
     }
     if not entity:
-        title = "VinhLong360 — Khám phá toàn tỉnh Vĩnh Long (Vĩnh Long, Bến Tre, Trà Vinh trước 7-2025)"
-        desc = "Điểm đến, ẩm thực, OCOP, lưu trú và cộng đồng toàn tỉnh Vĩnh Long."
+        title = _PROVINCE.seo_title
+        desc = _PROVINCE.og_description
         meta["og:title"] = title
         meta["og:description"] = desc
         meta["og:url"] = SITE

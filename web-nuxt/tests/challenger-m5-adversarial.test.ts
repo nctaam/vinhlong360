@@ -23,6 +23,7 @@ import {
   calculateEcoRouting,
 } from '../composables/useCognitiveTerroir'
 import overviewHandler from '../server/api/v1/terroir/overview.get'
+import { PROVINCE_SITE_URL, PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
 import routesHandler from '../server/api/v1/terroir/routes.get'
 import {
   calculateAstronomicalTide,
@@ -241,10 +242,10 @@ describe('Challenger M5: Empirical Adversarial Stress Test Suite', () => {
       const terroir = useCognitiveTerroir()
 
       terroir.toggleEcoMode(true)
-      expect(localStorage.getItem('vl360_eco_mode')).toBe('true')
+      expect(localStorage.getItem(`${PROVINCE_STORAGE_PREFIX}_eco_mode`)).toBe('true')
 
       terroir.toggleEcoMode(false)
-      expect(localStorage.getItem('vl360_eco_mode')).toBe('false')
+      expect(localStorage.getItem(`${PROVINCE_STORAGE_PREFIX}_eco_mode`)).toBe('false')
 
       // Mock localStorage.setItem throwing (e.g. QuotaExceededError or SecurityError in private browsing)
       const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -367,7 +368,7 @@ describe('Challenger M5: Empirical Adversarial Stress Test Suite', () => {
       expect(event.node.res.statusCode).toBe(400)
       expect(event.node.res.getHeader('content-type')).toBe('application/problem+json; charset=utf-8')
       expect(event.node.res.getHeader('cache-control')).toBe('no-store, no-cache, must-revalidate')
-      expect(result.type).toBe('https://vinhlong360.vn/problems/invalid-query-parameter')
+      expect(result.type).toBe(`${PROVINCE_SITE_URL}/problems/invalid-query-parameter`)
       expect(result.title).toBe('Invalid Query Parameter')
       expect(result.status).toBe(400)
       expect(result.code).toBe('TERROIR_UNSUPPORTED_CRAFT_TYPE')
@@ -413,7 +414,7 @@ describe('Challenger M5: Empirical Adversarial Stress Test Suite', () => {
       const result = (await routesHandler(event)) as any
 
       expect(event.node.res.statusCode).toBe(404)
-      expect(result.type).toBe('https://vinhlong360.vn/problems/resource-not-found')
+      expect(result.type).toBe(`${PROVINCE_SITE_URL}/problems/resource-not-found`)
       expect(result.code).toBe('TERROIR_ROUTE_NOT_FOUND')
     })
 
@@ -484,7 +485,7 @@ describe('Challenger M5: Empirical Adversarial Stress Test Suite', () => {
 
         expect(event.node.res.statusCode).toBe(400)
         expect(result.code).toBe('TERROIR_INVALID_DATE_FORMAT')
-        expect(result.type).toBe('https://vinhlong360.vn/problems/invalid-query-parameter')
+        expect(result.type).toBe(`${PROVINCE_SITE_URL}/problems/invalid-query-parameter`)
       }
     })
   })

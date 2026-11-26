@@ -55,7 +55,11 @@
     </article>
 
     <!-- Tier 2: Twin Companion Split Prints (Zero Orphan Slots, Zero Floating Pills) -->
-    <div class="home-riverside-stays__companions">
+    <div
+      v-if="companionStays.length"
+      class="home-riverside-stays__companions"
+      :data-companion-count="companionStays.length"
+    >
       <article
         v-for="stay in companionStays"
         :key="stay.id"
@@ -172,6 +176,13 @@ function onImgFallback(e: Event) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: var(--space-6);
   margin-block-start: var(--space-6);
+}
+@media (min-width: 860px) {
+  .home-riverside-stays__companions[data-companion-count="1"] .home-stay-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: stretch;
+  }
 }
 
 .home-stay-card:hover {

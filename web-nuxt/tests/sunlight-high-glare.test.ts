@@ -14,6 +14,9 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { useCognitiveTerroir } from '../composables/useCognitiveTerroir'
+import { PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
+
+const HIGH_GLARE_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}_high_glare`
 
 // ─────────────────────────────────────────────────────────────────────────────
 // HÀM TIỆN ÍCH TÍNH TOÁN QUANG HỌC CHUẨN WCAG 2.2
@@ -106,12 +109,12 @@ describe('High-Glare Outdoor Sunlight Mode (Nắng Gắt Miền Tây >= 14:1)', 
       terroir.toggleHighGlare(true)
       expect(terroir.isHighGlare.value).toBe(true)
       expect(document.documentElement.getAttribute('data-outdoor-contrast')).toBe('high')
-      expect(localStorage.getItem('vl360_high_glare')).toBe('true')
+      expect(localStorage.getItem(HIGH_GLARE_STORAGE_KEY)).toBe('true')
 
       terroir.toggleHighGlare(false)
       expect(terroir.isHighGlare.value).toBe(false)
       expect(document.documentElement.hasAttribute('data-outdoor-contrast')).toBe(false)
-      expect(localStorage.getItem('vl360_high_glare')).toBe('false')
+      expect(localStorage.getItem(HIGH_GLARE_STORAGE_KEY)).toBe('false')
     })
   })
 

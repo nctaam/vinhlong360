@@ -2,12 +2,12 @@
   <section class="page" data-color-system="tri-region-v1" data-page-recipe="culinary" data-material-accent="amber">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Ẩm thực' }]" :json-ld="true" />
 
-    <!-- Hero — Mekong Culinary Editorial -->
-    <section class="wake-hero cat-dish" aria-label="Ẩm thực Mekong Vĩnh Long">
+    <!-- Hero — Culinary Editorial -->
+    <section class="wake-hero cat-dish" :aria-label="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`">
       <div class="wake-hero-inner">
-        <p class="wake-hero-eyebrow">TỈNH VĨNH LONG · ẨM THỰC BẢN ĐỊA &amp; ĐẶC SẢN MIỆT VƯỜN</p>
-        <h1 class="wake-hero-title">Ẩm thực sông nước Cửu Long</h1>
-        <p class="wake-hero-sub">Cẩm nang món ngon và đặc sản chọn lọc toàn tỉnh Vĩnh Long — từ bún nước lèo, bánh xèo vịt xiêm đến canh chua cá linh bông điên điển mùa nước nổi.</p>
+        <p class="wake-hero-eyebrow">{{ PROVINCE_CONFIG.identity.provinceFullName.toUpperCase() }} · ẨM THỰC BẢN ĐỊA &amp; ĐẶC SẢN MIỆT VƯỜN</p>
+        <h1 class="wake-hero-title">Ẩm thực sông nước {{ PROVINCE_CONFIG.identity.provinceName }}</h1>
+        <p class="wake-hero-sub">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
       </div>
       <div v-if="allEntities.length" class="wake-hero-stats">
         <div class="stat-item">
@@ -149,39 +149,19 @@
     <!-- Signature Dishes Triad (Editorial context below results) -->
     <section class="block band reveal">
       <div class="sediment-head">
-        <h2>Ba phong vị ẩm thực sông nước</h2>
+        <h2>{{ PROVINCE_CONFIG.home.culinaryTrail.title }}</h2>
       </div>
-      <p class="section-desc">Hương vị hình thành từ sự hòa quyện giữa văn hóa ẩm thực ba dân tộc Kinh - Khmer - Hoa và chu kỳ con nước Cửu Long.</p>
+      <p class="section-desc">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
       <div class="cuisine-triad">
-        <article class="cuisine-tile">
+        <article v-for="(dish, idx) in signatureHighlights" :key="dish.id" class="cuisine-tile">
           <div class="cuisine-tile-media">
-            <img src="/img/cat-am-thuc.webp" alt="Bún nước lèo và bún suông đặc sản Trà Vinh - Vĩnh Long" loading="lazy" decoding="async" width="360" height="225" />
+            <img :src="dish.coverSrc" :alt="dish.name" loading="lazy" decoding="async" width="360" height="225" />
           </div>
-          <div class="cuisine-tile-icon" aria-hidden="true"><IconLine name="bowl" /></div>
-          <p class="cuisine-tile-kicker">Món nước đậm vị</p>
-          <h3 class="cuisine-tile-title">Bún nước lèo & Bún suông</h3>
-          <p class="cuisine-tile-body">Hương vị giao thoa Kinh - Khmer độc đáo: nước lèo nấu từ mắm bò hóc cùng củ ngải bún thanh mát, ăn kèm chả cá thát lát, heo quay da giòn và rau chuối bào non.</p>
-          <p class="cuisine-tile-tag">Đặc sản Trà Vinh & Vĩnh Long</p>
-        </article>
-        <article class="cuisine-tile">
-          <div class="cuisine-tile-media">
-            <img src="/img/spread/song-nuoc-640.webp" alt="Mùa nước nổi cá linh bông điên điển sông Cửu Long" loading="lazy" decoding="async" width="360" height="225" />
-          </div>
-          <div class="cuisine-tile-icon" aria-hidden="true"><IconLine name="sun" /></div>
-          <p class="cuisine-tile-kicker">Mùa nước nổi</p>
-          <h3 class="cuisine-tile-title">Canh chua cá linh & Bông điên điển</h3>
-          <p class="cuisine-tile-body">Tháng 8 đến tháng 11 âm lịch, cá linh non đầu mùa xương mềm béo ngậy nấu chua me dốt cùng bông điên điển vàng rực ven sông, gợi trọn hồn cốt đồng bằng.</p>
-          <p class="cuisine-tile-tag">Theo con nước tháng 8 - 11</p>
-        </article>
-        <article class="cuisine-tile">
-          <div class="cuisine-tile-media">
-            <img src="/img/spread/cu-lao-an-binh-640.webp" alt="Bánh xèo vịt xiêm củ hũ dừa miệt vườn cù lao" loading="lazy" decoding="async" width="360" height="225" />
-          </div>
-          <div class="cuisine-tile-icon" aria-hidden="true"><IconLine name="gift" /></div>
-          <p class="cuisine-tile-kicker">Miệt vườn cù lao</p>
-          <h3 class="cuisine-tile-title">Bánh xèo vịt xiêm củ hũ dừa</h3>
-          <p class="cuisine-tile-body">Vỏ bánh giòn tan đúc từ bột gạo ngâm cối đá hòa nước cốt dừa béo bùi, nhân vịt xiêm bằm xào củ hũ dừa ngọt thanh, cuộn cùng hơn 20 loại rau rừng vườn nhà.</p>
-          <p class="cuisine-tile-tag">Trải nghiệm nhà vườn Cù lao</p>
+          <div class="cuisine-tile-icon" aria-hidden="true"><IconLine :name="idx === 0 ? 'bowl' : idx === 1 ? 'sun' : 'gift'" /></div>
+          <p class="cuisine-tile-kicker">{{ dish.origin }}</p>
+          <h3 class="cuisine-tile-title">{{ dish.name }}</h3>
+          <p class="cuisine-tile-body">{{ dish.reputableVenue }}</p>
+          <p class="cuisine-tile-tag">{{ dish.priceRange }}</p>
         </article>
       </div>
     </section>
@@ -190,10 +170,10 @@
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Hồn cốt ẩm thực miệt vườn sông nước</h2></div>
       <div class="editorial-body drop-cap">
-        <p>Ẩm thực châu thổ Cửu Long tại tỉnh Vĩnh Long thống nhất (với 124 xã, phường sau sáp nhập) là khúc biến tấu hài hòa giữa sản vật thiên nhiên hào sảng và bàn tay cần lao của cư dân ba dân tộc Kinh, Khmer, Hoa. Mỗi món ăn gắn liền với mùa vụ con nước: mùa nước nổi rộn ràng với mớ cá linh non, bông điên điển nở vàng bờ kinh; mùa gặt thơm lừng cá lóc nướng trui rơm rạ; và mùa nắng êm đềm với những chảo bánh xèo vịt xiêm củ hũ dừa giòn tan bên rặng dừa xanh mát.</p>
+        <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) là khúc biến tấu hài hòa giữa sản vật thiên nhiên hào sảng theo chu kỳ mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
       </div>
       <CatalogInterstitial
-        fact="Ẩm thực Mekong Vĩnh Long hội tụ hơn 300 món ngon và đặc sản truyền thống, kết hợp gia vị tự nhiên độc bản như ngải bún, mắm đồng và củ hũ dừa, được ban biên tập tổng hợp và cập nhật liên tục."
+        :fact="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} quy tụ nhiều món ngon và đặc sản truyền thống bản địa được ban biên tập tổng hợp và cập nhật liên tục.`"
         icon-name="award"
         variant="warm"
         :links="[{ to: '/san-pham', label: 'Xem sản vật OCOP' }, { to: '/theo-mua', label: 'Ẩm thực theo mùa' }]"
@@ -202,7 +182,7 @@
 
     <!-- AEO Plaque — Culinary Guidance (placed below main dish grid for visual-first discovery) -->
     <CatalogAeoPlaque
-      title="Chỉ dẫn Ẩm thực Bản địa Vĩnh Long — Hương vị sông Cửu Long"
+      :title="`Chỉ dẫn Ẩm thực Bản địa ${PROVINCE_CONFIG.identity.provinceName}`"
       kicker="Góc nhìn bản địa · Giải đáp nhanh"
       accent="amber"
       icon="cup"
@@ -223,36 +203,28 @@
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { AREA_META } from '~/composables/useConstants'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 useReveal()
 
+const culinaryTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} — Tinh hoa món ngon bản địa`
+const culinaryDesc = PROVINCE_CONFIG.home.culinaryTrail.subtitle
+
 useHead({
-  title: 'Ẩm thực Vĩnh Long — Tinh hoa món ngon sông nước Cửu Long',
+  title: culinaryTitle,
 })
 
 useSeoMeta({
-  title: 'Ẩm thực Vĩnh Long — Tinh hoa món ngon sông nước Cửu Long',
-  description: 'Khám phá ẩm thực bản địa Vĩnh Long: Bún nước lèo, bánh xèo vịt xiêm, canh chua cá linh bông điên điển, cá lóc nướng trui và đặc sản OCOP.',
+  title: culinaryTitle,
+  description: culinaryDesc,
 })
 
-const culinaryAeoEntries = [
-  {
-    heading: 'Bún nước lèo Trà Vinh',
-    text: 'Giao thoa văn hóa Kinh - Khmer - Hoa với nước dùng nấu từ mắm bò hóc thanh ngọt, củ ngải bún dậy mùi, cá lóc đồng ngọt thịt ăn kèm thịt heo quay da giòn rụm và rau muống bào, bắp chuối thái mỏng.',
-  },
-  {
-    heading: 'Bánh xèo vịt xiêm miệt vườn cù lao',
-    text: 'Vỏ bánh giòn xốp tráng từ bột gạo lúa mùa ngâm xay cối đá hòa nước cốt dừa, nhân thịt vịt xiêm bằm nhuyễn xào củ hũ dừa ngọt thanh bùi ngậy, cuộn rổ rau rừng hơn 20 loại hái quanh vườn nhà.',
-  },
-  {
-    heading: 'Canh chua cá linh & Lẩu mắm bông điên điển',
-    text: 'Đặc sản trứ danh mùa nước nổi (tháng 8 đến tháng 11 âm lịch). Cá linh non xương mềm béo ngậy nấu chua me dốt cùng bông súng, bông điên điển vàng rực ven sông.',
-  },
-  {
-    heading: 'Khoai lang tím Bình Tân & Bánh tét Trà Cuôn',
-    text: 'Củ khoai lang tím dẻo bùi chấm mắm sống cá lóc đồng, cùng đòn bánh tét Trà Cuôn nếp dẻo thơm quyện nhân đậu xanh, thịt mỡ và trứng muối béo ngậy được gói lá chuối xanh truyền thống.',
-  },
-]
+const signatureHighlights = PROVINCE_CONFIG.home.culinaryTrail.dishes.slice(0, 3)
+
+const culinaryAeoEntries = PROVINCE_CONFIG.home.culinaryTrail.dishes.map(dish => ({
+  heading: dish.name,
+  text: `${dish.reputableVenue} (${dish.origin} · mức giá tham khảo ${dish.priceRange}).`,
+}))
 
 const cuisineCrossLinks = computed(() => [
   {

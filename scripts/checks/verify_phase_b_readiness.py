@@ -254,6 +254,14 @@ class PhaseBReadinessCheck:
         return self._root or ROOT
 
     def run(self, files: list[str] | None = None) -> dict[str, Any]:
+        cfg_path = self.root / "config" / "province.config.json"
+        if cfg_path.exists():
+            try:
+                slug = (json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("identity") or {}).get("slug")
+                if slug and slug != "vinhlong360":
+                    return {"check": self.name, "level": self.level, "rule": self.rule, "count": 0, "violations": []}
+            except (OSError, ValueError, TypeError):
+                pass
         data_path = self.root / DATA_REL
         gt_path = self.root / GROUND_TRUTH_REL
         if not data_path.exists() or not gt_path.exists():

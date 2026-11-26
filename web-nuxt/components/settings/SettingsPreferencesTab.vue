@@ -166,6 +166,7 @@
 <script setup lang="ts">
 import type { PreferencePatch, PreferenceRegionChoice, PreferenceSnapshot } from '~/types/personalization'
 import { usePersonalizationPreferences } from '~/composables/usePersonalizationPreferences'
+import { PROVINCE_CANONICAL_REGION_ID, PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const props = defineProps<{
   active: boolean
@@ -173,7 +174,7 @@ const props = defineProps<{
 
 const preferences = usePersonalizationPreferences()
 const PREFERENCE_REGIONS = [
-  { id: 'province-vl', label: 'Vĩnh Long', scope: 'province' },
+  { id: PROVINCE_CANONICAL_REGION_ID, label: PROVINCE_CONFIG.identity.provinceName, scope: 'province' },
   { id: null, label: 'Toàn tỉnh', scope: 'all' },
 ] satisfies PreferenceRegionChoice[]
 

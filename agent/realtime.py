@@ -278,28 +278,32 @@ def weather_for_llm(payload: object) -> dict:
 #  EVENT CALENDAR
 # ══════════════════════════════════════════════════
 
+def _load_upcoming_events() -> list[tuple[int, int, int, str, str, str]]:
+    raw = _PROVINCE.ai_config.get("upcomingEvents")
+    if isinstance(raw, list) and raw:
+        events: list[tuple[int, int, int, str, str, str]] = []
+        for item in raw:
+            if not isinstance(item, dict):
+                continue
+            events.append((
+                int(item["month"]),
+                int(item["dayStart"]),
+                int(item["dayEnd"]),
+                str(item["title"]),
+                str(item["area"]),
+                str(item["type"]),
+            ))
+        if events:
+            return events
+    return [
+        (1, 1, 7, "Tết Nguyên Đán", "all", "festival"),
+        (4, 30, 30, "Ngày Giải Phóng — Di tích lịch sử", "all", "festival"),
+        (9, 2, 2, "Quốc Khánh — Di tích lịch sử", "all", "history"),
+    ]
+
+
 # Local event database (extends proactive.py's SEASONAL_EVENTS with exact dates)
-UPCOMING_EVENTS = [
-    # Format: (month, day_start, day_end, title, area, type)
-    (1, 1, 7, "Tết Nguyên Đán", "all", "festival"),
-    (1, 15, 15, "Rằm tháng Giêng (Lễ Chùa Bà)", "vinh-long", "festival"),
-    (2, 14, 14, "Valentine — Đờn ca tài tử cho đôi", "vinh-long", "event"),
-    (3, 14, 16, "Chôl Chnăm Thmây (Tết Khmer)", "tra-vinh", "festival"),
-    (4, 30, 30, "Ngày Giải Phóng — Di tích lịch sử", "all", "festival"),
-    (5, 1, 5, "Tuần lễ Du lịch miệt vườn", "vinh-long", "event"),
-    (5, 19, 19, "Ngày sinh Chủ tịch Hồ Chí Minh", "all", "history"),
-    (6, 1, 1, "Ngày Quốc tế Thiếu nhi — Vườn trái cây", "all", "event"),
-    (7, 15, 15, "Lễ Vu Lan — Chùa chiền", "all", "festival"),
-    (8, 20, 22, "Lễ hội đua ghe Ngo", "tra-vinh", "festival"),
-    (9, 2, 2, "Quốc Khánh — Di tích lịch sử", "all", "history"),
-    (9, 15, 15, "Tết Trung Thu — Lồng đèn", "all", "festival"),
-    (10, 13, 15, "Ok Om Bok (Cúng Trăng Khmer)", "tra-vinh", "festival"),
-    (10, 20, 22, "Lễ hội Dừa Bến Tre", "ben-tre", "festival"),
-    (11, 15, 20, "Festival trái cây miền Tây", "vinh-long", "event"),
-    (11, 20, 20, "Ngày Nhà giáo — Văn hóa giáo dục", "all", "history"),
-    (12, 24, 25, "Giáng sinh — Nhà thờ cổ", "all", "event"),
-    (12, 30, 31, "Countdown — Du lịch cuối năm", "all", "event"),
-]
+UPCOMING_EVENTS = _load_upcoming_events()
 
 
 def get_upcoming_events(days_ahead: int = 30, area: str = None) -> list[dict]:

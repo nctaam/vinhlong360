@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { buildRoutesCatalogSchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Milestone 143: Routes Catalog Tactile Ergonomics & Linked Trip Schema Graph', () => {
   const root = resolve(process.cwd())
@@ -44,10 +45,10 @@ describe('Milestone 143: Routes Catalog Tactile Ergonomics & Linked Trip Schema 
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain('Tuyến đường gợi ý Vĩnh Long')
+      expect(collection.name).toContain(`Tuyến đường gợi ý ${PROVINCE_CONFIG.identity.provinceName}`)
       expect(collection.about).toBeDefined()
       expect(collection.about['@type']).toBe('TouristTrip')
-      expect(collection.about.spatialCoverage.geo.box).toBe('9.8 105.8 10.4 106.7')
+      expect(collection.about.spatialCoverage.geo.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
 
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()

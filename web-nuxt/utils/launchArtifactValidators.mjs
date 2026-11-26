@@ -173,13 +173,17 @@ function deepFreeze(value) {
   return value
 }
 
-export function parseLaunchRouteManifestArtifact(value, expectedRevision = ROUTE_REVISION) {
+export function parseLaunchRouteManifestArtifact(
+  value,
+  expectedRevision = ROUTE_REVISION,
+  expectedOrigin = 'https://vinhlong360.vn',
+) {
   const manifest = plainRecord(value, 'root', 'route manifest')
   exactKeys(manifest, ROUTE_ROOT_KEYS, 'root', 'route manifest')
   if (
     manifest.schema_version !== 1
     || manifest.revision !== expectedRevision
-    || manifest.canonical_origin !== 'https://vinhlong360.vn'
+    || manifest.canonical_origin !== expectedOrigin
     || manifest.unknown_policy !== 'noindex-follow-public'
   ) throw new Error('route manifest fixed fields mismatch')
 
@@ -270,7 +274,7 @@ export function parseLaunchRouteManifestArtifact(value, expectedRevision = ROUTE
   return deepFreeze({
     schema_version: 1,
     revision: manifest.revision,
-    canonical_origin: 'https://vinhlong360.vn',
+    canonical_origin: expectedOrigin,
     unknown_policy: 'noindex-follow-public',
     normalization: { ...NORMALIZATION },
     exact_routes: exactRoutes,

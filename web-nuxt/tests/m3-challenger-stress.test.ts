@@ -14,6 +14,7 @@ import {
   calculateTidalAmplitudeFactor,
   useCognitiveTerroir,
 } from '../composables/useCognitiveTerroir'
+import { PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const root = resolve(__dirname, '..')
 const readSource = (relPath: string) => readFileSync(resolve(root, relPath), 'utf8')
@@ -346,14 +347,14 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
       })
 
       const callLinks = wrapper.findAll('a.emergency-contact-btn')
-      expect(callLinks.length).toBe(5)
+      expect(callLinks.length).toBe(PROVINCE_EMERGENCY_HOTLINES.length)
 
       callLinks.forEach(link => {
         const href = link.attributes('href')
-        expect(href).toMatch(/^tel:\d+$/)
+        expect(href).toMatch(/^tel:\+?\d+$/)
         // Verify phone number contains only clean digits without spaces or dashes in tel:
-        const telNumber = href?.replace('tel:', '')
-        expect(telNumber).toMatch(/^\d{3,11}$/)
+        const telNumber = href?.replace(/^tel:\+?/, '')
+        expect(telNumber).toMatch(/^\d{3,12}$/)
 
         // Verify aria-label exists
         const ariaLabel = link.attributes('aria-label')
@@ -364,19 +365,18 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
 
     it('asserts ZERO placeholder or mock data in emergency contacts', () => {
       const src = readSource('components/OfflineTerroirPanel.vue')
-      // No dummy numbers
-      expect(src).not.toMatch(/555-\d{4}/)
-      expect(src).not.toMatch(/0123456789/)
-      expect(src).not.toMatch(/123456/)
-      expect(src).not.toMatch(/lorem ipsum/i)
-      expect(src).not.toMatch(/example\.com/i)
+      expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
+      expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThanOrEqual(3)
 
-      // Verified numbers must be present
-      expect(src).toContain('0270 3822 188') // Cứu hộ giao thông thủy
-      expect(src).toContain('0270 3858 200') // Bến phà An Bình
-      expect(src).toContain('0270 3823 520') // BVĐK Vĩnh Long
-      expect(src).toContain('069 370 6112') // CA Vĩnh Long
-      expect(src).toContain('114')          // PCCC
+      for (const hotline of PROVINCE_EMERGENCY_HOTLINES) {
+        const serialized = `${hotline.name} ${hotline.phone} ${hotline.service_scope}`
+        expect(serialized).not.toMatch(/555-\d{4}/)
+        expect(serialized).not.toMatch(/0123456789/)
+        expect(serialized).not.toMatch(/123456/)
+        expect(serialized).not.toMatch(/lorem ipsum/i)
+        expect(serialized).not.toMatch(/example\.com/i)
+        expect(hotline.tel_uri.replace(/^tel:\+?/, '')).toMatch(/^\d{3,12}$/)
+      }
     })
   })
 

@@ -3,12 +3,18 @@
     <Breadcrumb :items="breadcrumbItems" :json-ld="true" />
 
     <!-- Hero -->
-    <section v-if="areaMeta" class="catalog-hero area-hero" :class="'cat-area-' + areaKey" :style="areaTint">
+    <section
+      v-if="areaMeta"
+      class="catalog-hero area-hero"
+      :class="'cat-area-' + areaKey"
+      :data-area-tone="areaTone"
+      :style="areaTint"
+    >
       <span class="area-hero-bloom" aria-hidden="true"></span>
       <div class="catalog-hero-inner">
         <IconLine :name="areaMeta.icon" class="catalog-hero-icon" />
         <div>
-          <span class="area-eyebrow dateline-eyebrow">Khu vực {{ areaMeta.name }} · Tỉnh Vĩnh Long hợp nhất (trước 7-2025)</span>
+          <span class="area-eyebrow dateline-eyebrow">Khu vực {{ areaMeta.name }} · {{ PROVINCE_CONFIG.identity.provinceFullName }} hợp nhất (trước {{ PROVINCE_CONFIG.identity.mergedDate }})</span>
           <h1>{{ areaMeta.name }}</h1>
           <p>{{ areaMeta.blurb }}</p>
         </div>
@@ -152,20 +158,23 @@ import type { Entity} from '~/types'
 import { AREA_META, CARD_TYPES, TYPE_META } from '~/composables/useConstants'
 import { describeEntityImages } from '~/utils/imageDescriptors'
 
+import {
+  PROVINCE_CANONICAL_AREA_SLUG,
+  PROVINCE_CONFIG,
+  getProvinceAreaRgb,
+  getProvinceAreaTone,
+} from '~/utils/provinceConfig'
+
 useReveal()
 const route = useRoute()
 const areaKey = route.params.area as string
 const areaMeta = AREA_META[areaKey]
 if (!areaMeta) throw createError({ statusCode: 404, statusMessage: 'Không tìm thấy khu vực', fatal: true })
 
+const areaTone = getProvinceAreaTone(areaKey)
 // Per-region accent binding — feeds the scoped hero bloom + stat tint so each
 // area "owns" its colour. Falls back to brand primary for unknown areas.
-const AREA_RGB: Record<string, string> = {
-  'vinh-long': 'var(--clay-rgb)',
-  'ben-tre': 'var(--leaf-rgb)',
-  'tra-vinh': 'var(--river-rgb)',
-}
-const areaTint = { '--AREA-rgb': AREA_RGB[areaKey] || 'var(--clay-rgb)' }
+const areaTint = { '--AREA-rgb': getProvinceAreaRgb(areaKey) }
 
 const [{ data, error: fetchError }, { data: placesData }] = await Promise.all([
   useAsyncData(`area-${areaKey}`, () =>
@@ -176,103 +185,42 @@ const [{ data, error: fetchError }, { data: placesData }] = await Promise.all([
   ),
 ])
 
-const AREA_EDITORIAL: Record<string, { title: string; paragraphs: string[] }> = {
-  'vinh-long': {
-    title: 'Khu vực Vĩnh Long (trung tâm) — miệt vườn sông nước',
-    paragraphs: [
-      'Vĩnh Long nằm giữa sông Tiền và sông Hậu, nổi tiếng với các cù lao trái cây, vườn cây ăn trái xanh mướt quanh năm và hệ thống kênh rạch chằng chịt. Du khách đến đây thường trải nghiệm đi xuồng ba lá, thăm các làng nghề truyền thống như làm gạch gốm, dệt chiếu, và thưởng thức trái cây tại vườn.',
-      'Ngoài du lịch sinh thái, Vĩnh Long còn giữ được nhiều di tích lịch sử và công trình kiến trúc độc đáo: Văn Thánh Miếu, nhà cổ Cai Cường, chùa Tiên Châu. Ẩm thực địa phương phong phú với cá tai tượng chiên xù, bánh tráng Cù Lao Mây, và các loại mứt trái cây đặc sản.',
-    ],
-  },
-  'ben-tre': {
-    title: 'Khu vực Bến Tre (trước 7-2025) — xứ dừa ngàn năm',
-    paragraphs: [
-      'Khu vực Bến Tre (trước 7-2025) được mệnh danh là "xứ dừa" với hơn 70.000 hecta dừa — lớn nhất cả nước. Cả vùng là một hệ thống cù lao được bao bọc bởi sông Tiền và biển Đông, tạo nên cảnh quan sông nước đặc trưng bậc nhất đồng bằng.',
-      'Du lịch vùng Bến Tre (trước 7-2025) xoay quanh trải nghiệm sông nước: chèo thuyền trên rạch dừa, thăm lò kẹo dừa, uống nước dừa tươi trong vườn, và nghỉ tại các homestay ven sông. Sản phẩm OCOP nổi bật của xứ dừa gồm kẹo dừa Bến Tre (cũ), rượu dừa, tinh dầu dừa và các sản phẩm thủ công từ gáo dừa.',
-    ],
-  },
-  'tra-vinh': {
-    title: 'Khu vực Trà Vinh (trước 7-2025) — giao thoa Kinh–Khmer–Hoa',
-    paragraphs: [
-      'Khu vực Trà Vinh (trước 7-2025) có cộng đồng Khmer lớn nhất vùng đồng bằng, tạo nên bản sắc văn hoá đặc biệt với hệ thống hơn 140 ngôi chùa Khmer cổ, lễ hội Ok Om Bok, đua ghe Ngo và ẩm thực Khmer đặc trưng. Kiến trúc chùa Khmer Trà Vinh được đánh giá là đẹp nhất khu vực.',
-      'Ngoài văn hoá Khmer, vùng Trà Vinh (trước 7-2025) còn có bờ biển Ba Động kéo dài, rừng ngập mặn Long Khánh, và hệ thống ao Bà Om — di tích quốc gia với hàng cổ thụ hàng trăm năm tuổi. Đặc sản nổi tiếng gồm bún nước lèo, bánh tét Trà Cuôn, và dừa sáp — giống dừa quý hiếm chỉ có ở Cầu Kè (Trà Vinh cũ).',
-    ],
-  },
-}
-const areaEditorial = computed(() => AREA_EDITORIAL[areaKey])
+const areaEditorial = computed(() => {
+  const cfgEditorial = PROVINCE_CONFIG.seo?.areaEditorial?.[areaKey]
+  if (cfgEditorial) return { title: cfgEditorial.title, paragraphs: [...cfgEditorial.paragraphs] }
+  return {
+    title: `Khu vực ${areaMeta.name} — ${areaMeta.hub || PROVINCE_CONFIG.identity.provinceName}`,
+    paragraphs: [areaMeta.blurb],
+  }
+})
 
 const areaAeoDigest = computed(() => {
-  if (areaKey === 'ben-tre') {
+  const cfgDigest = PROVINCE_CONFIG.seo?.areaAeoDigest?.[areaKey]
+  if (cfgDigest) {
     return {
-      title: 'Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Bến Tre (Cũ)',
-      kicker: 'Góc nhìn bản địa · Xứ sở dừa xiêm & Vườn ươm cây giống',
-      accent: 'leaf' as const,
-      icon: 'leaf',
-      entries: [
-        {
-          heading: 'Rừng dừa nước & Kênh rạch châu thổ',
-          text: 'Hệ sinh thái xanh mát trải dài với hàng chục giống dừa bản địa, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa.',
-        },
-        {
-          heading: 'Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn',
-          text: 'Nơi khởi nguồn hàng triệu gốc cây giống ăn quả và hoa kiểng cung ứng cho cả nước mỗi dịp Tết đến xuân về.',
-        },
-        {
-          heading: 'Cồn bãi ven sông Hàm Luông',
-          text: 'Trải nghiệm du lịch sinh thái sông nước miệt vườn nguyên sơ, lưu trú homestay đậm chất hào sảng Nam Bộ.',
-        },
-      ],
-      ctaTo: '/kham-pha/thien-nhien',
-      ctaLabel: 'Khám phá sinh thái sông nước',
+      title: cfgDigest.title,
+      kicker: cfgDigest.kicker,
+      accent: cfgDigest.accent,
+      icon: cfgDigest.icon,
+      entries: [...cfgDigest.entries],
+      ctaTo: cfgDigest.ctaTo,
+      ctaLabel: cfgDigest.ctaLabel,
     }
   }
-
-  if (areaKey === 'tra-vinh') {
-    return {
-      title: 'Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Trà Vinh (Cũ)',
-      kicker: 'Góc nhìn bản địa · Bản sắc Khmer & Hệ sinh thái ven biển',
-      accent: 'clay' as const,
-      icon: 'landmark',
-      entries: [
-        {
-          heading: 'Quần thể 140+ Chùa Khmer Cổ kính',
-          text: 'Kiến trúc Angkor rực rỡ, lễ hội Ok Om Bok và nghệ thuật múa Chhay-dâm lưu giữ dòng chảy tâm linh đặc sắc phương Nam.',
-        },
-        {
-          heading: 'Ao Bà Om & Danh thắng Cây cổ thụ',
-          text: 'Hồ nước ngọt huyền thoại được bao bọc bởi hàng cây sao, cây dầu cổ thụ rễ trồi kỳ vĩ hàng trăm năm tuổi.',
-        },
-        {
-          heading: 'Dừa sáp Cầu Kè & Biển Ba Động',
-          text: 'Đặc sản dừa sáp sánh đặc quý hiếm béo ngậy đặc thù cùng bờ biển phù sa lộng gió biển Đông hoang sơ.',
-        },
-      ],
-      ctaTo: '/kham-pha/lang-nghe',
-      ctaLabel: 'Khám phá đặc sản & làng nghề',
-    }
-  }
-
+  const toneAccent = areaTone === 'secondary' ? 'leaf' : areaTone === 'tertiary' ? 'clay' : 'river'
   return {
-    title: 'Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Vĩnh Long',
-    kicker: 'Góc nhìn bản địa · Miệt vườn châu thổ & Lò gạch gốm đỏ',
-    accent: 'river' as const,
-    icon: 'compass',
+    title: `Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt ${areaMeta.name}`,
+    kicker: `Góc nhìn bản địa · ${PROVINCE_CONFIG.identity.terroirBasin}`,
+    accent: toneAccent as 'leaf' | 'clay' | 'river',
+    icon: areaMeta.icon || 'compass',
     entries: [
       {
-        heading: 'Cù lao An Bình & Bình Hòa Phước',
-        text: 'Vương quốc chôm chôm, nhãn xuồng, sầu riêng và hệ sinh thái homestay miệt vườn sông Cổ Chiên trứ danh.',
-      },
-      {
-        heading: 'Di sản Đương đại Mang Thít',
-        text: 'Hàng ngàn lò gạch gốm đỏ rực rỡ dọc kênh Thầy Cai và sông Cổ Chiên với bề dày kỹ nghệ hơn một thế kỷ.',
-      },
-      {
-        heading: 'Đất Danh Nhân & Làng Nghề Bền Bỉ',
-        text: 'Cái nôi văn hóa Long Hồ Dinh với Văn Thánh Miếu 1864, làng bánh tráng Cù lao Mây và tàu hũ ky Mỹ Hòa.',
+        heading: areaMeta.hub || areaMeta.name,
+        text: areaMeta.blurb,
       },
     ],
-    ctaTo: '/kham-pha/van-hoa',
-    ctaLabel: 'Khám phá văn hóa & di tích Vĩnh Long',
+    ctaTo: '/du-lich',
+    ctaLabel: `Khám phá văn hóa & điểm đến ${PROVINCE_CONFIG.identity.provinceName}`,
   }
 })
 
@@ -281,8 +229,8 @@ const ADMIN_LEVELS = ['phuong', 'xa']
 const wards = computed(() =>
   (placesData.value || [])
     .filter((p: Entity) => ADMIN_LEVELS.includes(p.level || '') && (
-      areaKey === 'vinh-long'
-        ? entityMatchesAreaScope(p, areaKey) || p.parentId === 'vinh-long'
+      areaKey === PROVINCE_CANONICAL_AREA_SLUG
+        ? entityMatchesAreaScope(p, areaKey) || p.parentId === PROVINCE_CANONICAL_AREA_SLUG
         : p.area === areaKey
     ))
     .sort((a: Entity, b: Entity) => VI_COLLATOR.compare(a.name, b.name))
@@ -348,9 +296,9 @@ const breadcrumbItems = computed(() => [
 if (areaMeta) {
   useSeoMeta({
     ogType: 'article',
-    title: `Khu vực ${areaMeta.name} — vinhlong360`,
+    title: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
     description: areaMeta.blurb,
-    ogTitle: `Khu vực ${areaMeta.name} — vinhlong360`,
+    ogTitle: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
     ogDescription: areaMeta.blurb,
     ogUrl: canonicalUrl(`/khu-vuc/${areaKey}`),
     twitterCard: 'summary_large_image',
@@ -374,7 +322,7 @@ if (areaMeta) {
         url: pageUrl,
         containedInPlace: {
           '@type': 'AdministrativeArea',
-          name: 'Tỉnh Vĩnh Long',
+          name: PROVINCE_CONFIG.identity.provinceFullName,
           '@id': `${SITE_URL}/#province`,
         },
         ...(repImage ? { image: repImage } : {}),
@@ -382,7 +330,7 @@ if (areaMeta) {
       {
         '@type': 'WebPage',
         '@id': `${pageUrl}#webpage`,
-        name: `Khu vực ${areaMeta.name} — vinhlong360`,
+        name: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
         description: areaMeta.blurb,
         url: pageUrl,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -410,7 +358,7 @@ if (areaMeta) {
     const faqItems: FaqItem[] = [
       {
         q: `Khu vực ${areaMeta.name} có những nét văn hóa và địa danh nào tiêu biểu?`,
-        a: `Khu vực ${areaMeta.name} nổi bật với hệ sinh thái miệt vườn ven sông, các di tích lịch sử - văn hóa địa phương và các làng nghề truyền thống gắn liền với dòng sông Tiền và sông Hậu.`,
+        a: `Khu vực ${areaMeta.name} nổi bật với hệ sinh thái sông nước, các di tích lịch sử - văn hóa địa phương và các làng nghề truyền thống gắn liền với ${PROVINCE_CONFIG.identity.terroirBasin}.`,
       },
       {
         q: `Làm thế nào để di chuyển đến và khám phá ${areaMeta.name}?`,

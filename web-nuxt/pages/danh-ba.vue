@@ -18,7 +18,7 @@
         </div>
         <div class="stat-item">
           <span class="stat-num">1</span>
-          <span class="stat-label">tỉnh Vĩnh Long thống nhất</span>
+          <span class="stat-label">{{ PROVINCE_CONFIG.identity.provinceFullName }} thống nhất</span>
         </div>
       </div>
     </section>
@@ -32,7 +32,7 @@
         </div>
         <h2 id="dir-emergency-title" class="sediment-head">Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7</h2>
         <p class="dir-emergency-dek">
-          Đầu mối cứu hộ cứu nạn sông Tiền, cấp cứu y tế, an ninh trật tự và phà vượt sông luôn túc trực phục vụ du khách.
+          Đầu mối cứu hộ cứu nạn sông nước, cấp cứu y tế, an ninh trật tự và hỗ trợ thực địa luôn túc trực phục vụ du khách.
         </p>
       </div>
 
@@ -284,13 +284,13 @@
       </div>
     </section>
 
-    <!-- Panel 4: Administrative Facilities (124 Wards) -->
+    <!-- Panel 4: Administrative Facilities -->
     <section
       v-if="activeGazetteerTab === 'facilities'"
       id="gazetteer-panel-facilities"
       class="block gazetteer-panel reveal"
       role="tabpanel"
-      aria-label="Cơ quan hành chính 124 xã/phường"
+      :aria-label="`Cơ quan hành chính ${PROVINCE_CONFIG.identity.wardCount} xã/phường`"
     >
       <!-- Error state -->
       <EmptyState v-if="placesError && !places?.length" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Vui lòng thử lại sau.">
@@ -302,13 +302,13 @@
       <!-- Region quick-picks -->
       <section v-if="!placesError" class="block band reveal">
         <div class="section-head">
-          <h3 class="sediment-head">Địa bàn tỉnh Vĩnh Long</h3>
+          <h3 class="sediment-head">Địa bàn tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</h3>
         </div>
-        <div class="quick-picks region-quick-picks district-filter-tabs" role="group" aria-label="Địa bàn tỉnh Vĩnh Long">
+        <div class="quick-picks region-quick-picks district-filter-tabs" role="group" :aria-label="`Địa bàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}`">
           <button type="button"
             v-for="g in wardGroups" :key="g.area"
             :class="['quick-pick', { active: selectedArea === g.area }]"
-            :style="{ '--AREA-rgb': AREA_RGB[g.area] }"
+            :style="{ '--AREA-rgb': getProvinceAreaRgb(g.area) }"
             :aria-pressed="selectedArea === g.area"
             @click="selectedArea = selectedArea === g.area ? '' : g.area"
           >
@@ -322,15 +322,15 @@
       <!-- Ward picker -->
       <section ref="wardSection" class="block reveal">
         <label class="ward-pick">
-          <span class="control-label">Chọn xã, phường (124 xã/phường toàn tỉnh):</span>
+          <span class="control-label">Chọn xã, phường ({{ PROVINCE_CONFIG.identity.wardCount }} xã/phường toàn tỉnh):</span>
           <select v-model="wardId" aria-label="Chọn xã/phường">
-            <option value="">— Chọn trong 124 xã/phường —</option>
-            <optgroup v-for="g in filteredGroups" :key="g.area" :label="`Tỉnh Vĩnh Long — ${g.label}`">
+            <option value="">— Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường —</option>
+            <optgroup v-for="g in filteredGroups" :key="g.area" :label="`${PROVINCE_CONFIG.identity.provinceFullName} — ${g.label}`">
               <option v-for="w in g.wards" :key="w.id" :value="w.id">{{ w.name }}</option>
             </optgroup>
           </select>
         </label>
-        <p class="ward-caveat">Sau sáp nhập, toàn bộ 124 xã/phường thuộc 1 tỉnh Vĩnh Long thống nhất — thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
+        <p class="ward-caveat">Sau sáp nhập, toàn bộ {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường thuộc 1 tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất — thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
       </section>
 
       <p class="sr-only" role="status" aria-live="polite">{{ statusAnnouncement }}</p>
@@ -397,20 +397,20 @@ import type { Entity, EntitySource } from '~/types'
 import { OFFICE_KIND, AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
 import { trackContactView } from '~/composables/useContactBeacon'
 import { telHref } from '~/utils/safe'
+import {
+  PROVINCE_CANONICAL_AREA_SLUG,
+  PROVINCE_CONFIG,
+  PROVINCE_EMERGENCY_HOTLINES,
+  getProvinceAreaRgb,
+} from '~/utils/provinceConfig'
 
 const VI_COLLATOR = new Intl.Collator('vi')
-
-const AREA_RGB: Record<string, string> = {
-  'vinh-long': 'var(--clay-rgb)',
-  'ben-tre': 'var(--leaf-rgb)',
-  'tra-vinh': 'var(--river-rgb)',
-}
 
 useReveal()
 const { f: pc } = usePageContent('danh_ba')
 const { show: showToast } = useToast()
 
-const ADMIN_LEVELS = ['phuong', 'xa']  // danh-bạ chỉ xã/phường (124), KHÔNG gộp cấp tỉnh
+const ADMIN_LEVELS = ['phuong', 'xa']  // danh bạ chỉ xã/phường, KHÔNG gộp cấp tỉnh
 const route = useRoute()
 
 const placesAsyncData = useAsyncData('dir-places', () => apiFetch<Entity[]>('/api/places'))
@@ -418,7 +418,7 @@ const { data: places, error: placesError } = placesAsyncData
 
 const areaFromQuery = computed(() => {
   const a = route.query.area as string
-  return a && isCurrentProvinceArea(a) ? 'vinh-long' : ''
+  return a && isCurrentProvinceArea(a) ? PROVINCE_CANONICAL_AREA_SLUG : ''
 })
 
 const selectedArea = ref(areaFromQuery.value)
@@ -431,7 +431,7 @@ watch(selectedArea, () => {
 const wardGroups = computed(() => {
   const grouped: Record<string, Entity[]> = {}
   for (const p of (places.value || [])) {
-    const area = isCurrentProvinceArea(p.area) ? 'vinh-long' : p.area
+    const area = isCurrentProvinceArea(p.area) ? PROVINCE_CANONICAL_AREA_SLUG : p.area
     if (!p.level || !ADMIN_LEVELS.includes(p.level) || !area || !AREA_META[area]) continue
     if (!grouped[area]) grouped[area] = []
     grouped[area].push(p)
@@ -522,50 +522,23 @@ interface EmergencyHotline {
   priority?: boolean
 }
 
-const emergencyHotlines: EmergencyHotline[] = [
-  {
-    id: 'rescue-waterway',
-    name: 'CSGT & Cứu nạn Đường thủy',
-    phone: '0270 3822 305',
-    desc: 'Tuần tra sông Tiền & Cổ Chiên, cứu hộ sự cố đò phà và tàu thuyền du lịch 24/7.',
-    badge: 'Đường thủy 24/7',
-    icon: 'shield',
-    priority: true,
-  },
-  {
-    id: 'rescue-medical',
-    name: 'Cấp cứu Y tế 115 & BV Đa khoa',
-    phone: '115',
-    desc: 'Điều phối xe cấp cứu lưu động và tiếp nhận hỗ trợ y tế khẩn cấp toàn tỉnh.',
-    badge: 'Khẩn cấp 115',
-    icon: 'phone',
-    priority: true,
-  },
-  {
-    id: 'rescue-police',
-    name: 'Công an Tỉnh (Phản ứng nhanh)',
-    phone: '113',
-    desc: 'Bảo đảm an ninh trật tự, hỗ trợ du khách bị thất lạc hoặc gặp sự cố an ninh.',
-    badge: 'Trực ban 113',
-    icon: 'shield-check',
-  },
-  {
-    id: 'rescue-ferry',
-    name: 'Điều phối Phà An Bình',
-    phone: '0270 3822 514',
-    desc: 'Hỗ trợ phương tiện qua sông Cổ Chiên, giải quyết sự cố bến phà đêm ngày.',
-    badge: 'Vượt sông',
-    icon: 'route',
-  },
-  {
-    id: 'rescue-tourism',
-    name: 'Cứu hộ Du lịch Vĩnh Long 360',
-    phone: '0270 3822 188',
-    desc: 'Hỗ trợ hướng dẫn thực địa, giải quyết khúc mắc dịch vụ và phản ánh du lịch.',
-    badge: 'Hỗ trợ du khách',
-    icon: 'compass',
-  },
-]
+const HOTLINE_ICONS: Record<string, string> = {
+  'rescue-waterway': 'shield',
+  'rescue-medical': 'phone',
+  'rescue-police': 'shield-check',
+  'rescue-ferry': 'route',
+  'rescue-tourism': 'compass',
+}
+
+const emergencyHotlines: EmergencyHotline[] = PROVINCE_EMERGENCY_HOTLINES.map(item => ({
+  id: item.id,
+  name: item.name,
+  phone: item.phone,
+  desc: item.service_scope,
+  badge: item.badge,
+  icon: HOTLINE_ICONS[item.id] || 'phone',
+  priority: Boolean(item.priority),
+}))
 
 const priorityHotlines = computed(() => emergencyHotlines.filter(item => item.priority))
 const secondaryHotlines = computed(() => emergencyHotlines.filter(item => !item.priority))
@@ -1049,12 +1022,15 @@ async function loadFacilities() {
 }
 watch(wardId, loadFacilities)
 
+const defaultDirectoryTitle = `Danh bạ hành chính — ${PROVINCE_CONFIG.identity.brandName}`
+const defaultDirectoryDesc = `Danh bạ ${PROVINCE_CONFIG.identity.wardCount} xã/phường, cơ quan hành chính tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+
 // Đồ thị tri thức hợp nhất: '@type': 'CollectionPage', GovernmentService, ContactPoint, GovernmentOffice, FAQPage
 const directorySchema = computed(() => buildDirectorySchemaGraph({
   totalWards: totalWards.value,
   selectedArea: selectedArea.value,
-  dirTitle: pc('seo_title') || 'Danh bạ hành chính — vinhlong360',
-  dirDesc: pc('seo_description') || 'Danh bạ 124 xã/phường, cơ quan hành chính tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
+  dirTitle: pc('seo_title') || defaultDirectoryTitle,
+  dirDesc: pc('seo_description') || defaultDirectoryDesc,
   facilities: facilities.value.map((f: Entity) => ({
     id: f.id,
     name: f.name,
@@ -1067,9 +1043,9 @@ const directorySchema = computed(() => buildDirectorySchemaGraph({
 
 useSeoMeta({
   ogType: 'website',
-  title: () => pc('seo_title') || 'Danh bạ hành chính — vinhlong360',
-  description: () => pc('seo_description') || 'Danh bạ 124 xã/phường, cơ quan hành chính tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-  ogTitle: () => pc('og_title') || 'Danh bạ — vinhlong360',
+  title: () => pc('seo_title') || defaultDirectoryTitle,
+  description: () => pc('seo_description') || defaultDirectoryDesc,
+  ogTitle: () => pc('og_title') || `Danh bạ — ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: () => pc('og_description') || 'Tra cứu thông tin hành chính địa phương.',
   ogUrl: () => canonicalUrl('/danh-ba'),
   twitterCard: 'summary_large_image',

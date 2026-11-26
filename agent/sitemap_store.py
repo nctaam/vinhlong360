@@ -49,8 +49,13 @@ _RENDERER_EVIDENCE_KEYS = frozenset(
         "backend_policy_revision",
     )
 )
+try:
+    from .province_config import load_province_config as _load_province_config
+except ImportError:
+    from province_config import load_province_config as _load_province_config
+
 SITEMAP_METADATA_SCHEMA_VERSION = 1
-SITEMAP_CANONICAL_ORIGIN = "https://vinhlong360.vn"
+SITEMAP_CANONICAL_ORIGIN = _load_province_config().site_url.rstrip("/")
 _REQUIRED_METADATA_KEYS = frozenset(
     ("schema_version", "batch_revision", "documents", "renderer_evidence")
 )

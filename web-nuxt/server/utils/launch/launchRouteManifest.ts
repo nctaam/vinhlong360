@@ -1,5 +1,6 @@
 import manifestJson from '#launch-config/launch-indexing-policy.json'
 import { parseLaunchRouteManifestArtifact } from '#launch-validators'
+import { PROVINCE_SITE_URL } from '../../../utils/provinceConfig'
 
 const EXPECTED_REVISION = 'launch-indexing-policy-v1'
 const NORMALIZATION = Object.freeze({
@@ -19,7 +20,7 @@ const RESIDUAL_PERCENT_ESCAPE = /%[0-9A-Fa-f]{2}/
 export interface LaunchRouteManifest {
   readonly schema_version: 1
   readonly revision: string
-  readonly canonical_origin: 'https://vinhlong360.vn'
+  readonly canonical_origin: string
   readonly unknown_policy: 'noindex-follow-public'
   readonly normalization: typeof NORMALIZATION
   readonly exact_routes: ReadonlyArray<{
@@ -178,8 +179,9 @@ function segmentMatch(path: string, prefix: string): boolean {
 export function parseLaunchRouteManifest(
   value: unknown,
   expectedRevision = EXPECTED_REVISION,
+  expectedOrigin = PROVINCE_SITE_URL,
 ): LaunchRouteManifest {
-  const parsed = parseLaunchRouteManifestArtifact(value, expectedRevision) as LaunchRouteManifest
+  const parsed = parseLaunchRouteManifestArtifact(value, expectedRevision, expectedOrigin) as LaunchRouteManifest
   getManifestIndex(parsed)
   return parsed
 }

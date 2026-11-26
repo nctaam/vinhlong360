@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import WardTerroirDigest from '../components/ward/WardTerroirDigest.vue'
+import { PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const wrappers: Array<{ unmount: () => void }> = []
 afterEach(() => {
@@ -107,13 +108,11 @@ describe('WardTerroirDigest & 24/7 Emergency Directory Ergonomics (Moc 127)', ()
       const src = readPage('pages/danh-ba.vue')
       expect(src).toContain('data-dir-emergency')
       expect(src).toContain('Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7')
-      expect(src).toContain('CSGT & Cứu nạn Đường thủy')
-      expect(src).toContain('0270 3822 305')
-      expect(src).toContain('115')
-      expect(src).toContain('113')
-      expect(src).toContain('Phà An Bình')
-      expect(src).toContain('0270 3822 514')
-      expect(src).toContain('0270 3822 188')
+      expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
+      expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThanOrEqual(3)
+      for (const h of PROVINCE_EMERGENCY_HOTLINES) {
+        expect(h.phone.trim().length).toBeGreaterThanOrEqual(3)
+      }
     })
 
     it('provides accessible direct calling links for emergency hotlines', () => {

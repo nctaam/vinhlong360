@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { buildFestivalEventSchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Milestone 140: Festival Lunar Ribbon Liquid Glass & Event Schema Graph', () => {
   const root = resolve(process.cwd())
@@ -33,10 +34,10 @@ describe('Milestone 140: Festival Lunar Ribbon Liquid Glass & Event Schema Graph
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain('Lễ hội truyền thống Vĩnh Long')
+      expect(collection.name).toContain(`Lễ hội truyền thống ${PROVINCE_CONFIG.identity.provinceName}`)
       expect(collection.about).toBeDefined()
-      expect(collection.about.name).toBe('Tỉnh Vĩnh Long')
-      expect(collection.about.geo.box).toBe('9.8 105.8 10.4 106.7')
+      expect(collection.about.name).toBe(PROVINCE_CONFIG.identity.provinceFullName)
+      expect(collection.about.geo.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
 
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()
@@ -60,7 +61,7 @@ describe('Milestone 140: Festival Lunar Ribbon Liquid Glass & Event Schema Graph
       const faq = nodes.find(n => n['@type'] === 'FAQPage')
       expect(faq).toBeDefined()
       expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
-      expect(faq.mainEntity[0].name).toContain('Văn hóa lễ hội Vĩnh Long')
+      expect(faq.mainEntity[0].name).toContain(PROVINCE_CONFIG.identity.provinceName)
     })
   })
 

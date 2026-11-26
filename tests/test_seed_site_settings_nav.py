@@ -147,10 +147,12 @@ def test_seed_nav_footer_synchronized_and_emoji_free():
         "agent/seed_site_settings.py không được chứa ký tự emoji (QW-16)"
     )
 
+    from province_config import load_province_config
+    cfg = load_province_config()
     for key in ("branding.tagline", "footer.tagline"):
         val = defaults[key]["value"]
         assert "Bến Tre, Trà Vinh" not in val, f"{key} còn câu khẩu hiệu 3 tỉnh cũ"
-        assert "Khám phá tỉnh Vĩnh Long" in val
+        assert cfg.province_name in val
 
     assert "Trợ lý AI" not in defaults["homepage.chatbot_cta_text"]["value"]
 

@@ -30,7 +30,12 @@ from cryptography.fernet import Fernet
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-_ISSUER = "vinhlong360"
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
+
+_ISSUER = load_province_config().brand_name
 
 
 def _app_secret() -> bytes:

@@ -199,11 +199,24 @@ def evaluate_retrieval_relevance(query: str, results: list[dict]) -> dict:
         }
 
 
+if __package__:
+    from .province_config import load_province_config as _load_province_config
+else:
+    from province_config import load_province_config as _load_province_config
+
+
+def _fold_vi(text: str) -> str:
+    from unicodedata import normalize as _ud_norm
+    nfd = _ud_norm("NFD", text.lower())
+    return "".join(c for c in nfd if ord(c) < 0x300 or ord(c) > 0x36F).replace("đ", "d")
+
+
+_PROVINCE = _load_province_config()
 _REFORMULATE_PREFIX_RE = re.compile(
     r"^(cho tôi biết|hãy|xin|vui lòng|bạn có thể)\s+", re.IGNORECASE
 )
 _TRAILING_QMARK_RE = re.compile(r"\?+$")
-_REFORMULATE_AREAS: tuple[str, ...] = ("vĩnh long", "bến tre", "trà vinh")
+_REFORMULATE_AREAS: tuple[str, ...] = tuple(area.name.lower() for area in _PROVINCE.areas)
 
 
 def _reformulate_query(query: str) -> str:
@@ -215,7 +228,7 @@ def _reformulate_query(query: str) -> str:
     # Add location context if missing
     q_lower = q.lower()
     if not any(a in q_lower for a in _REFORMULATE_AREAS):
-        q += " Vĩnh Long"
+        q += f" {_PROVINCE.province_name}"
 
     return q
 
@@ -805,15 +818,15 @@ def _detect_entities(query: str) -> list[str]:
     return detected
 
 
-_AREA_KW: tuple[str, ...] = ("vĩnh long", "bến tre", "trà vinh")
-_AREA_KW_NORM: tuple[str, ...] = ("vinh long", "ben tre", "tra vinh")
+_AREA_KW: tuple[str, ...] = _REFORMULATE_AREAS
+_AREA_KW_NORM: tuple[str, ...] = tuple(_fold_vi(a) for a in _REFORMULATE_AREAS)
 
 
 def _detect_areas(query: str) -> list[str]:
     """Map current and legacy province names to the single current scope."""
     q = query.lower()
     q_norm = _normalize(q)
-    return ["vinh-long"] if _match_kw(q, q_norm, _AREA_KW, _AREA_KW_NORM) else []
+    return [_PROVINCE.canonical_area_slug] if _match_kw(q, q_norm, _AREA_KW, _AREA_KW_NORM) else []
 
 
 # Intent rules: (intent, có-dấu keywords, không-dấu keywords).

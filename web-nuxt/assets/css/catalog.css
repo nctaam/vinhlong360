@@ -931,6 +931,11 @@
   background-size: cover;
   background-position: center right;
 }
+.catalog-hero[data-area-tone="primary"],
+.catalog-hero[data-area-tone="secondary"],
+.catalog-hero[data-area-tone="tertiary"] {
+  background-color: var(--color-surface);
+}
 .catalog-hero.cat-directory {
   background-color: var(--color-surface);
   background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 72%, transparent) 100%), url('/img/spread/song-nuoc-1024.webp');
@@ -947,7 +952,8 @@
 .catalog-hero.cat-directory::before,
 .catalog-hero.cat-area-vinh-long::before,
 .catalog-hero.cat-area-ben-tre::before,
-.catalog-hero.cat-area-tra-vinh::before {
+.catalog-hero.cat-area-tra-vinh::before,
+.catalog-hero[data-area-tone]::before {
   display: none;
 }
 
@@ -959,7 +965,7 @@
 .catalog-hero.cat-route { background: linear-gradient(135deg, rgba(var(--alluvial-gold-rgb), .08) 0%, rgba(var(--color-success-rgb), .04) 100%); }
 
 /* ── Dark mode (catalog) ── */
-.dark .catalog-hero:not(.cat-product):not(.cat-ocop):not(.cat-festival):not(.cat-event):not(.cat-itinerary):not(.cat-season):not(.cat-directory):not(.cat-area-vinh-long):not(.cat-area-ben-tre):not(.cat-area-tra-vinh) {
+.dark .catalog-hero:not(.cat-product):not(.cat-ocop):not(.cat-festival):not(.cat-event):not(.cat-itinerary):not(.cat-season):not(.cat-directory):not(.cat-area-vinh-long):not(.cat-area-ben-tre):not(.cat-area-tra-vinh):not([data-area-tone]) {
   background: linear-gradient(135deg, rgba(var(--white-rgb), .03) 0%, rgba(var(--white-rgb), .01) 100%);
   border-color: var(--line);
 }

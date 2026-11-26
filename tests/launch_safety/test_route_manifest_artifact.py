@@ -79,6 +79,7 @@ def test_route_manifest_contains_exact_reviewed_schema_and_inventory():
 
     expected_exact_routes = [
         {"path": "/", "classification": "indexable-public", "sitemap": True},
+        {"path": "/am-thuc", "classification": "indexable-public", "sitemap": True},
         {"path": "/du-lich", "classification": "indexable-public", "sitemap": True},
         {"path": "/dia-diem", "classification": "indexable-public", "sitemap": True},
         {"path": "/san-pham", "classification": "indexable-public", "sitemap": True},
@@ -110,8 +111,8 @@ def test_route_manifest_contains_exact_reviewed_schema_and_inventory():
         },
         {
             "path": "/kham-pha/am-thuc",
-            "classification": "indexable-public",
-            "sitemap": True,
+            "classification": "noindex-follow-public",
+            "sitemap": False,
         },
         {
             "path": "/kham-pha/thien-nhien",

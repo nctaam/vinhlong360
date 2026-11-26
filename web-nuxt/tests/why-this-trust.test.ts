@@ -12,6 +12,7 @@ import { useAuth } from '../composables/useAuth'
 import type { Entity } from '../types'
 import type { RecommendationCard, RecommendationSource } from '../types/api'
 import type { PreferenceSnapshot } from '../types/personalization'
+import { PROVINCE_CANONICAL_REGION_ID, PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 const apiFetchMock = vi.hoisted(() => vi.fn())
 const pageFetchMock = vi.hoisted(() => vi.fn())
@@ -35,8 +36,8 @@ const wrappers: Array<{ unmount: () => void }> = []
 let userSequence = 0
 
 const preferenceSnapshot = (overrides: Partial<PreferenceSnapshot> = {}): PreferenceSnapshot => ({
-  region_id: 'province-vl',
-  region_label: 'Vĩnh Long',
+  region_id: PROVINCE_CANONICAL_REGION_ID,
+  region_label: PROVINCE_CONFIG.identity.provinceName,
   region_scope: 'province',
   location_source: 'manual',
   location_accuracy: 'province',

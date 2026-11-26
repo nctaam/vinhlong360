@@ -16,7 +16,11 @@
 
 import { ref, computed, onMounted, onUnmounted, getCurrentInstance, type Ref } from 'vue'
 import { solarToLunar, todayInVietnam, type LunarDate } from './useLunar'
-import { PROVINCE_CONFIG } from '../utils/provinceConfig'
+import { PROVINCE_CONFIG, PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
+
+const ELDER_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}_elder_mode`
+const HIGH_GLARE_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}_high_glare`
+const ECO_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}_eco_mode`
 
 export type TidePhase = 'rong' | 'kem' | 'chuyen'
 export type WaterFlowState = 'nuoc_lon' | 'nuoc_rong_can' | 'nuoc_dung'
@@ -341,9 +345,9 @@ function sharedTerroirRef(key: string, clientSingleton: Ref<boolean>): Ref<boole
  * Master Cognitive Terroir Composable.
  */
 export function useCognitiveTerroir() {
-  const isElderMode = sharedTerroirRef('vl360-terroir-elder-mode', clientElderMode)
-  const isHighGlare = sharedTerroirRef('vl360-terroir-high-glare', clientHighGlare)
-  const isEcoMode = sharedTerroirRef('vl360-terroir-eco-mode', clientEcoMode)
+  const isElderMode = sharedTerroirRef(`${PROVINCE_STORAGE_PREFIX}-terroir-elder-mode`, clientElderMode)
+  const isHighGlare = sharedTerroirRef(`${PROVINCE_STORAGE_PREFIX}-terroir-high-glare`, clientHighGlare)
+  const isEcoMode = sharedTerroirRef(`${PROVINCE_STORAGE_PREFIX}-terroir-eco-mode`, clientEcoMode)
   const seedDate = new Date(Math.floor(Date.now() / 300_000) * 300_000)
   const tide = ref<TideCalculationResult>(calculateAstronomicalTide(seedDate))
   const network = ref<NetworkCondition>(detectNetworkCondition())
@@ -408,7 +412,7 @@ export function useCognitiveTerroir() {
     applyDomAttributes()
     try {
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('vl360_elder_mode', isElderMode.value ? 'true' : 'false')
+        localStorage.setItem(ELDER_STORAGE_KEY, isElderMode.value ? 'true' : 'false')
       }
     } catch {
       // LocalStorage access may be restricted
@@ -424,7 +428,7 @@ export function useCognitiveTerroir() {
     applyDomAttributes()
     try {
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('vl360_high_glare', isHighGlare.value ? 'true' : 'false')
+        localStorage.setItem(HIGH_GLARE_STORAGE_KEY, isHighGlare.value ? 'true' : 'false')
       }
     } catch {
       // LocalStorage access may be restricted
@@ -440,7 +444,7 @@ export function useCognitiveTerroir() {
     applyDomAttributes()
     try {
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('vl360_eco_mode', isEcoMode.value ? 'true' : 'false')
+        localStorage.setItem(ECO_STORAGE_KEY, isEcoMode.value ? 'true' : 'false')
       }
     } catch {
       // LocalStorage access may be restricted
@@ -480,13 +484,13 @@ export function useCognitiveTerroir() {
       // 2. Restore saved preferences
       try {
         if (typeof localStorage !== 'undefined') {
-          if (localStorage.getItem('vl360_elder_mode') === 'true') {
+          if (localStorage.getItem(ELDER_STORAGE_KEY) === 'true') {
             isElderMode.value = true
           }
-          if (localStorage.getItem('vl360_high_glare') === 'true') {
+          if (localStorage.getItem(HIGH_GLARE_STORAGE_KEY) === 'true') {
             isHighGlare.value = true
           }
-          if (localStorage.getItem('vl360_eco_mode') === 'true') {
+          if (localStorage.getItem(ECO_STORAGE_KEY) === 'true') {
             isEcoMode.value = true
           }
           applyDomAttributes()

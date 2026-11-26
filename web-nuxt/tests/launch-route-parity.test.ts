@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import validatorCorpusJson from '../../tests/fixtures/launch-route-validator-corpus.json'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 import {
   classifyRequestTarget,
   extractStaticSitemapPaths,
@@ -43,6 +44,7 @@ const routeCorpus = JSON.parse(readFileSync(
 const validatorCorpus = validatorCorpusJson as ValidatorMutation[]
 const staticSitemapPaths = [
   '/',
+  '/am-thuc',
   '/ban-do',
   '/chinh-sach-bao-mat',
   '/danh-ba',
@@ -52,14 +54,11 @@ const staticSitemapPaths = [
   '/gioi-thieu',
   '/huong-dan',
   '/huong-dan-thanh-vien',
-  '/kham-pha/am-thuc',
   '/kham-pha/lang-nghe',
   '/kham-pha/mua-sam',
   '/kham-pha/thien-nhien',
   '/kham-pha/van-hoa',
-  '/khu-vuc/ben-tre',
-  '/khu-vuc/tra-vinh',
-  '/khu-vuc/vinh-long',
+  ...PROVINCE_CONFIG.areas.items.map(area => `/khu-vuc/${area.slug}`),
   '/le-hoi',
   '/lien-he',
   '/luu-tru',
@@ -68,7 +67,7 @@ const staticSitemapPaths = [
   '/su-kien',
   '/theo-mua',
   '/tuyen-duong',
-]
+].sort((left, right) => (left < right ? -1 : left > right ? 1 : 0))
 
 function pointerParts(pointer: string): string[] {
   return pointer.slice(1).split('/').map(part => part.replaceAll('~1', '/').replaceAll('~0', '~'))

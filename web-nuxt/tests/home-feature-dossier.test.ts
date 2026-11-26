@@ -3,6 +3,9 @@ import { defineComponent, h } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import HomeFeatureDossier from '../components/home/HomeFeatureDossier.vue'
 import type { ImageDescriptor } from '../types/image'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
+
+const expectedCoordsText = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
 
 const NuxtImgStub = defineComponent({
   inheritAttrs: false,
@@ -25,7 +28,8 @@ const BASE_DESCRIPTOR: ImageDescriptor = {
   disclosure_key: 'entity-ai',
   short_label: 'Ảnh thực địa',
   full_disclosure: 'Ảnh chụp thực địa bởi Ban biên tập vinhlong360.',
-  credit: 'VinhLong360',
+  credit: 'VinhLong360',
+
   source_url: null,
 
   width: 960,
@@ -77,12 +81,12 @@ describe('HomeFeatureDossier — Empirical Stress Testing', () => {
       expect(wrapper.find('.home-feature-dossier__coords--link').exists()).toBe(false)
       expect(wrapper.find('.home-feature-dossier__coords').exists()).toBe(true)
       // Default fallback coordinates applied
-      expect(wrapper.find('.home-feature-dossier__coords').text()).toContain('10.254° N, 105.972° E')
+      expect(wrapper.find('.home-feature-dossier__coords').text()).toContain(expectedCoordsText)
     })
 
     it('falls back to default coordinates when coordinates prop is null or empty', async () => {
       const wrapper = await mountDossier({ coordinates: null })
-      expect(wrapper.get('.home-feature-dossier__coords').text()).toContain('10.254° N, 105.972° E')
+      expect(wrapper.get('.home-feature-dossier__coords').text()).toContain(expectedCoordsText)
     })
   })
 

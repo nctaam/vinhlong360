@@ -11,6 +11,7 @@ import {
 } from '../composables/useCognitiveTerroir'
 import VernacularGlyph from '../components/VernacularGlyph.vue'
 import TufteSidenote from '../components/TufteSidenote.vue'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Cognitive Terroir Engine & Epistemic Components (Milestone M2)', () => {
   // ──────────────────────────────────────────────────────────────────────────
@@ -68,11 +69,11 @@ describe('Cognitive Terroir Engine & Epistemic Components (Milestone M2)', () =>
       expect(res.flowVelocityMs).toBeGreaterThanOrEqual(0.05)
       expect(res.flowVelocityMs).toBeLessThanOrEqual(1.6)
 
-      // Azimuth check: Seaward (135°) during ebb vs Landward (315°) during flood
+      // Azimuth check: Seaward during ebb vs Landward during flood
       if (res.waterFlowState === 'nuoc_rong_can') {
-        expect(res.currentAzimuth).toBe(135.0)
+        expect(res.currentAzimuth).toBe(PROVINCE_CONFIG.tide.riverAzimuthSeaward)
       } else if (res.waterFlowState === 'nuoc_lon') {
-        expect(res.currentAzimuth).toBe(315.0)
+        expect(res.currentAzimuth).toBe(PROVINCE_CONFIG.tide.riverAzimuthLandward)
       }
     })
   })
@@ -143,18 +144,31 @@ describe('Cognitive Terroir Engine & Epistemic Components (Milestone M2)', () =>
     })
 
     it('identifies cross-current routes when heading perpendicular', () => {
-      // Due South / North vs current 135°
+      // Perpendicular to configured seaward azimuth during an active ebb tide
       const origin = { lat: 10.280, lng: 105.950 }
-      const destination = { lat: 10.220, lng: 105.950 }
+      const perpBearingDeg = (PROVINCE_CONFIG.tide.riverAzimuthSeaward + 90) % 360
+      const R = 6371
+      const distanceKm = 5
+      const brngRad = (perpBearingDeg * Math.PI) / 180
+      const lat1 = (origin.lat * Math.PI) / 180
+      const lon1 = (origin.lng * Math.PI) / 180
+      const lat2 = Math.asin(Math.sin(lat1) * Math.cos(distanceKm / R) + Math.cos(lat1) * Math.sin(distanceKm / R) * Math.cos(brngRad))
+      const lon2 = lon1 + Math.atan2(Math.sin(brngRad) * Math.sin(distanceKm / R) * Math.cos(lat1), Math.cos(distanceKm / R) - Math.sin(lat1) * Math.sin(lat2))
+      const destination = { lat: (lat2 * 180) / Math.PI, lng: (lon2 * 180) / Math.PI }
 
-      let testDate = new Date('2026-09-13T12:00:00+07:00')
-      const routing = calculateEcoRouting(origin, destination, testDate)
-
-      if (routing.alignmentCos > -0.60 && routing.alignmentCos < 0.60) {
-        expect(routing.direction).toBe('cross_current')
-        expect(routing.effortSavingsPercentage).toBe(0)
-        expect(routing.narrativeAdvice).toContain('Dòng chảy ngang')
+      let testDate = new Date('2026-09-13T00:00:00+07:00')
+      for (let h = 0; h < 24; h++) {
+        const candidate = new Date(`2026-09-13T${String(h).padStart(2, '0')}:00:00+07:00`)
+        if (calculateAstronomicalTide(candidate).waterFlowState === 'nuoc_rong_can') {
+          testDate = candidate
+          break
+        }
       }
+
+      const routing = calculateEcoRouting(origin, destination, testDate)
+      expect(routing.direction).toBe('cross_current')
+      expect(routing.effortSavingsPercentage).toBe(0)
+      expect(routing.narrativeAdvice).toContain('Dòng chảy ngang')
     })
   })
 

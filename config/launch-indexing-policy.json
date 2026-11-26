@@ -13,6 +13,7 @@
   },
   "exact_routes": [
     {"path": "/", "classification": "indexable-public", "sitemap": true},
+    {"path": "/am-thuc", "classification": "indexable-public", "sitemap": true},
     {"path": "/du-lich", "classification": "indexable-public", "sitemap": true},
     {"path": "/dia-diem", "classification": "indexable-public", "sitemap": true},
     {"path": "/san-pham", "classification": "indexable-public", "sitemap": true},
@@ -30,7 +31,7 @@
     {"path": "/lien-he", "classification": "indexable-public", "sitemap": true},
     {"path": "/chinh-sach-bao-mat", "classification": "indexable-public", "sitemap": true},
     {"path": "/dieu-khoan-su-dung", "classification": "indexable-public", "sitemap": true},
-    {"path": "/kham-pha/am-thuc", "classification": "indexable-public", "sitemap": true},
+    {"path": "/kham-pha/am-thuc", "classification": "noindex-follow-public", "sitemap": false},
     {"path": "/kham-pha/thien-nhien", "classification": "indexable-public", "sitemap": true},
     {"path": "/kham-pha/van-hoa", "classification": "indexable-public", "sitemap": true},
     {"path": "/kham-pha/lang-nghe", "classification": "indexable-public", "sitemap": true},

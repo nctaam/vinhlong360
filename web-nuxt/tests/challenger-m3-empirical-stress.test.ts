@@ -222,18 +222,17 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
 
   // ─── STRESS TEST 5: Dual Hotlines Verification ((0270) 3822 305 and 0270 3822 994) ───
   describe('Stress Test 5: Dual Hotlines Verification ((0270) 3822 305 and 0270 3822 994)', () => {
-    it('verifies HomeTravelCompanion includes water rescue hotline (0270) 3822 305 and tel:+842703822305', () => {
-      expect(companionContent).toContain('(0270) 3822 305')
-      expect(companionContent).toContain('tel:+842703822305')
+    it('verifies HomeTravelCompanion binds quick emergency hotlines from PROVINCE_EMERGENCY_HOTLINES', () => {
+      expect(companionContent).toContain('PROVINCE_EMERGENCY_HOTLINES')
+      expect(PROVINCE_CONFIG.emergencyHotlines.length).toBeGreaterThanOrEqual(2)
+      for (const h of PROVINCE_CONFIG.emergencyHotlines.slice(0, 2)) {
+        expect(h.tel_uri).toMatch(/^tel:/)
+        expect(h.phone.trim().length).toBeGreaterThanOrEqual(3)
+      }
     })
 
-    it('verifies HomeTravelCompanion includes traveler support hotline 0270 3822 994 and tel:+842703822994', () => {
-      expect(companionContent).toContain('0270 3822 994')
-      expect(companionContent).toContain('tel:+842703822994')
-    })
-
-    it('verifies quick utility bar contains both emergency hotline buttons', () => {
-      expect(companionContent).toMatch(/class="home-companion-quick-hotlines"[\s\S]*?\(0270\) 3822 305[\s\S]*?0270 3822 994/)
+    it('verifies quick utility bar renders reactive emergency hotline buttons', () => {
+      expect(companionContent).toMatch(/class="home-companion-quick-hotlines"[\s\S]*?v-for="qh in QUICK_HOTLINES"/)
     })
 
     it('verifies HomeTravelCompanion quick hotline buttons have focus-visible and active states', () => {

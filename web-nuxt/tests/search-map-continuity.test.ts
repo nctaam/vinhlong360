@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import MapListSurface from '../components/public/MapListSurface.vue'
 import MapPage from '../pages/ban-do.vue'
 import { useSearchViewState } from '../composables/useSearchViewState'
+import { PROVINCE_MAP_CENTER, PROVINCE_MAP_ZOOM } from '../utils/provinceConfig'
 
 const apiFetchMock = vi.hoisted(() => vi.fn())
 mockNuxtImport('apiFetch', () => apiFetchMock)
@@ -553,7 +554,7 @@ describe('MapListSurface coordination and recovery', () => {
     await nextTick()
 
     expect(mapHarness.jumpTo).toHaveBeenCalledTimes(1)
-    expect(mapHarness.jumpTo).toHaveBeenCalledWith({ center: [106, 10.25], zoom: 10 })
+    expect(mapHarness.jumpTo).toHaveBeenCalledWith({ center: [...PROVINCE_MAP_CENTER], zoom: PROVINCE_MAP_ZOOM })
     for (const callback of mapHarness.listeners.get('moveend') || []) callback()
     expect(wrapper.emitted('viewport-change')).toBeUndefined()
   })

@@ -1,13 +1,24 @@
 import type { ImageDescriptor } from '../types/image'
 import { normalizeRenderableImageUrl } from '../utils/imageDescriptors'
-import { PROVINCE_CONFIG, PROVINCE_DEFAULT_OG, PROVINCE_SITE_URL } from '../utils/provinceConfig'
+import { PROVINCE_CONFIG, PROVINCE_DEFAULT_OG, PROVINCE_EMERGENCY_HOTLINES, PROVINCE_SITE_URL } from '../utils/provinceConfig'
 import { entityPath, userPath } from '../utils/routePaths'
 
 export const SITE_URL = PROVINCE_SITE_URL
 const DEFAULT_OG = PROVINCE_DEFAULT_OG
 const BRAND_NAME = PROVINCE_CONFIG.identity.brandName
+const BRAND_DISPLAY = PROVINCE_CONFIG.identity.brandDisplayName
+const DOMAIN_NAME = PROVINCE_CONFIG.identity.domain
+const CONTACT_EMAIL = PROVINCE_CONFIG.identity.contactEmail
 const PROVINCE_NAME = PROVINCE_CONFIG.identity.provinceName
 const PROVINCE_FULL_NAME = PROVINCE_CONFIG.identity.provinceFullName
+const ISO_CODE = PROVINCE_CONFIG.identity.isoCode || 'VN'
+const CONTACT_PHONE = PROVINCE_CONFIG.identity.contactPhone || PROVINCE_EMERGENCY_HOTLINES[0]?.phone || ''
+const WARD_COUNT = PROVINCE_CONFIG.identity.wardCount
+const MERGED_DATE = PROVINCE_CONFIG.identity.mergedDate
+const AREA_COUNT = PROVINCE_CONFIG.areas.items.length
+const AREA_NAMES_SUMMARY = PROVINCE_CONFIG.areas.items.map(a => a.name).join(', ')
+const SPATIAL_BOX = PROVINCE_CONFIG.bounds.spatialBox
+const TERROIR_BASIN = PROVINCE_CONFIG.identity.terroirBasin
 
 export interface ImageMeta {
   ogImage?: string
@@ -114,65 +125,61 @@ export interface FaqItem {
   a: string
 }
 
-export const TOURISM_CATALOG_FAQS: FaqItem[] = [
-  {
-    q: 'Đi du lịch Vĩnh Long mùa nào trong năm là đẹp nhất?',
-    a: 'Mùa trái cây chín rộ từ tháng 5 đến tháng 8 tại các vườn cù lao An Bình là thời điểm nhộn nhịp nhất. Ngoài ra, mùa phù sa từ tháng 9 đến tháng 11 mang đến trải nghiệm cảnh quan sông nước đặc sắc.',
-  },
-  {
-    q: 'Những điểm đến du lịch nổi bật nhất tại Vĩnh Long gồm những nơi nào?',
-    a: 'Du khách nên ghé thăm di sản đương đại lò gạch gốm đỏ Mang Thít, hệ thống nhà vườn cù lao An Bình, chùa Phật Ngọc Xá Lợi, làng bánh tráng cù lao Mây và các điểm sinh thái ven sông.',
-  },
-  {
-    q: 'Phương tiện di chuyển phổ biến và thuận tiện nhất khi du lịch Vĩnh Long là gì?',
-    a: 'Xe máy và ô tô thuận tiện để kết nối các tuyến đường liên huyện, kết hợp trải nghiệm đò ngang, phà sông hoặc xuồng chèo len lỏi qua các rạch nhỏ miệt vườn.',
-  },
-]
+export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.tourism?.length
+  ? PROVINCE_CONFIG.seo.faqs.tourism.map(item => ({ q: item.q, a: item.a }))
+  : [
+      {
+        q: `Đi du lịch ${PROVINCE_NAME} mùa nào trong năm là đẹp nhất?`,
+        a: `Khí hậu sông nước tại ${PROVINCE_NAME} dễ chịu quanh năm; mùa khô và mùa nước nổi mỗi giai đoạn đều có sản vật, lễ hội và trải nghiệm miệt vườn đặc trưng.`,
+      },
+      {
+        q: `Những điểm đến du lịch nổi bật nhất tại ${PROVINCE_NAME} gồm những nơi nào?`,
+        a: `Du khách có thể tra cứu danh mục điểm đến, di tích văn hóa, làng nghề và sinh thái theo ${AREA_COUNT} khu vực (${AREA_NAMES_SUMMARY}) trên ${BRAND_NAME}.`,
+      },
+      {
+        q: `Phương tiện di chuyển phổ biến và thuận tiện nhất khi du lịch ${PROVINCE_NAME} là gì?`,
+        a: `Xe máy và ô tô thuận tiện kết nối các trục đường liên vùng, kết hợp trải nghiệm đò sông hoặc xuồng chèo qua kênh rạch bản địa.`,
+      },
+    ])
 
-export const PRODUCT_CATALOG_FAQS: FaqItem[] = [
-  {
-    q: 'Vĩnh Long có những loại đặc sản nào nổi tiếng nhất để mua làm quà?',
-    a: 'Các đặc sản tiêu biểu gồm bưởi năm roi Bình Minh, khoai lang Bình Tân, sầu riêng Ri6, bánh tráng cù lao Mây, cam sành Tam Bình và các sản phẩm thủ công gốm đỏ Mang Thít.',
-  },
-  {
-    q: 'Làm thế nào để chọn mua được trái cây và đặc sản Vĩnh Long đúng nguồn gốc?',
-    a: 'Du khách nên ghé trực tiếp các nhà vườn tại cù lao An Bình, các hợp tác xã đạt chứng nhận OCOP hoặc các điểm trưng bày có tem truy xuất nguồn gốc rõ ràng.',
-  },
-  {
-    q: 'Các cơ sở sản xuất tại Vĩnh Long có hỗ trợ đóng gói trái cây gửi đi xa không?',
-    a: 'Nhiều nhà vườn và cơ sở chế biến hỗ trợ đóng thùng chống sốc cho trái cây tươi, hút chân không cho bánh tráng và nông sản khô để du khách tiện mang theo đường dài.',
-  },
-]
+export const PRODUCT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.product?.length
+  ? PROVINCE_CONFIG.seo.faqs.product.map(item => ({ q: item.q, a: item.a }))
+  : [
+      {
+        q: `${PROVINCE_NAME} có những loại đặc sản nào nổi tiếng nhất để mua làm quà?`,
+        a: `Đặc sản và sản phẩm OCOP 3–5 sao của ${PROVINCE_NAME} được tổng hợp kèm xuất xứ địa bàn và cơ sở sản xuất trên ${BRAND_NAME}.`,
+      },
+      {
+        q: `Làm thế nào để chọn mua được trái cây và đặc sản ${PROVINCE_NAME} đúng nguồn gốc?`,
+        a: `Du khách nên ưu tiên hợp tác xã đạt chứng nhận OCOP và các điểm bán có địa chỉ, thông tin truy xuất rõ ràng.`,
+      },
+    ])
 
-export const STAY_CATALOG_FAQS: FaqItem[] = [
-  {
-    q: 'Vĩnh Long có những loại hình lưu trú nào phổ biến nhất?',
-    a: 'Nổi bật nhất là các homestay miệt vườn tại cù lao An Bình với trải nghiệm ngủ nhà gỗ truyền thống Nam Bộ, sinh hoạt cùng gia đình chủ nhà và hái trái cây tại vườn. Ngoài ra còn có hệ thống khách sạn trung tâm thành phố và nhà nghỉ tiện nghi.',
-  },
-  {
-    q: 'Du khách nên lưu ý điều gì khi đặt phòng homestay cù lao tại Vĩnh Long?',
-    a: 'Nên liên hệ đặt trước vào các dịp cuối tuần, mùa lễ hội hoặc mùa trái cây rộ (tháng 5 đến tháng 8). Kiểm tra trước khung giờ hoạt động của phà hoặc đò sang cù lao để chủ động lịch trình di chuyển.',
-  },
-  {
-    q: 'Các cơ sở lưu trú tại Vĩnh Long có cung cấp dịch vụ ẩm thực bản địa không?',
-    a: 'Đa số các homestay sinh thái Vĩnh Long đều phục vụ bữa cơm gia đình nấu theo hương vị truyền thống địa phương với cá tai tượng chiên xù, canh chua cá lóc bông điên điển, cá kèo kho tộ và bánh xèo giòn rụm.',
-  },
-]
+export const STAY_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.stay?.length
+  ? PROVINCE_CONFIG.seo.faqs.stay.map(item => ({ q: item.q, a: item.a }))
+  : [
+      {
+        q: `${PROVINCE_NAME} có những loại hình lưu trú nào phổ biến nhất?`,
+        a: `Hệ thống lưu trú tại ${PROVINCE_NAME} gồm homestay nhà vườn, khu nghỉ dưỡng ven sông và khách sạn trung tâm phân bố qua ${AREA_COUNT} khu vực.`,
+      },
+      {
+        q: `Du khách nên lưu ý điều gì khi đặt phòng homestay tại ${PROVINCE_NAME}?`,
+        a: `Nên đặt trước vào cuối tuần, dịp lễ hội và kiểm tra khung giờ di chuyển bến phà, tuyến đường kết nối trước khi khởi hành.`,
+      },
+    ])
 
-export const EVENT_CATALOG_FAQS: FaqItem[] = [
-  {
-    q: 'Vĩnh Long thường tổ chức những sự kiện hoặc hội chợ lớn nào trong năm?',
-    a: 'Các sự kiện tiêu biểu gồm Ngày hội Du lịch Vĩnh Long, Ngày đồng hành cùng gốm đỏ Mang Thít, Hội chợ Xúc tiến Thương mại - Nông nghiệp cùng các giải đua ghe Ngo truyền thống trên sông.',
-  },
-  {
-    q: 'Người dân và du khách có thể theo dõi lịch sự kiện sắp diễn ra ở đâu?',
-    a: 'Trang Sự Kiện trên VinhLong360 cập nhật liên tục các sự kiện đang diễn ra và sắp khai mạc, kèm tiện ích xuất file .ics nhắc hẹn trực tiếp vào điện thoại.',
-  },
-  {
-    q: 'Tham gia các sự kiện văn hóa và hội chợ tại Vĩnh Long có cần mua vé không?',
-    a: 'Đa số các sự kiện văn hóa cộng đồng, hội chợ xúc tiến thương mại và ngày hội du lịch tại Vĩnh Long đều mở cửa miễn phí phục vụ nhân dân và du khách.',
-  },
-]
+export const EVENT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.event?.length
+  ? PROVINCE_CONFIG.seo.faqs.event.map(item => ({ q: item.q, a: item.a }))
+  : [
+      {
+        q: `${PROVINCE_NAME} thường tổ chức những sự kiện hoặc hội chợ lớn nào trong năm?`,
+        a: `Trang Sự Kiện trên ${BRAND_DISPLAY} cập nhật các lễ hội văn hóa truyền thống, hội chợ nông sản OCOP và sự kiện du lịch trong năm tại ${PROVINCE_NAME}.`,
+      },
+      {
+        q: 'Người dân và du khách có thể theo dõi lịch sự kiện sắp diễn ra ở đâu?',
+        a: `Trang Sự Kiện trên ${BRAND_DISPLAY} hỗ trợ tra cứu lịch diễn ra và tải tệp .ics nhắc hẹn trực tiếp vào điện thoại.`,
+      },
+    ])
 
 export function buildFaqPageSchema(faqItems: FaqItem[], id?: string): Record<string, any> | null {
   if (!Array.isArray(faqItems) || faqItems.length === 0) return null
@@ -477,8 +484,8 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     '@type': 'WebPage',
     '@id': `${SITE_URL}/#webpage`,
     url: `${SITE_URL}/`,
-    name: 'vinhlong360 — Cổng Thông Tin Du Lịch & Văn Hóa Vĩnh Long',
-    description: 'Cổng thông tin du lịch thông minh, đặc sản OCOP, di tích văn hóa và làng nghề truyền thống Vĩnh Long.',
+    name: `${BRAND_NAME} — Cổng Thông Tin Du Lịch & Văn Hóa ${PROVINCE_NAME}`,
+    description: PROVINCE_CONFIG.identity.seoDescription || `Cổng thông tin du lịch thông minh, đặc sản OCOP, di tích văn hóa và làng nghề truyền thống ${PROVINCE_NAME}.`,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
@@ -501,10 +508,10 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     { name: 'Điểm đến du lịch', url: `${SITE_URL}/du-lich` },
     { name: 'Khách sạn & Lưu trú', url: `${SITE_URL}/luu-tru` },
     { name: 'Sản phẩm địa phương', url: `${SITE_URL}/san-pham` },
-    { name: 'Đặc sản OCOP Vĩnh Long', url: `${SITE_URL}/ocop` },
+    { name: `Đặc sản OCOP ${PROVINCE_NAME}`, url: `${SITE_URL}/ocop` },
     { name: 'Lễ hội truyền thống', url: `${SITE_URL}/le-hoi` },
     { name: 'Sự kiện nổi bật', url: `${SITE_URL}/su-kien` },
-    { name: 'Du lịch theo mùa Mekong', url: `${SITE_URL}/theo-mua` },
+    { name: 'Du lịch theo mùa', url: `${SITE_URL}/theo-mua` },
     { name: 'Tuyến đường du lịch', url: `${SITE_URL}/tuyen-duong` },
     { name: 'Bản đồ số du lịch', url: `${SITE_URL}/ban-do` },
     { name: 'Danh bạ cơ sở dịch vụ', url: `${SITE_URL}/danh-ba` },
@@ -513,7 +520,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
   const itemList = {
     '@type': 'ItemList',
     '@id': `${SITE_URL}/#catalog-hubs`,
-    name: 'Danh mục Khám phá Du lịch & Đặc sản Vĩnh Long',
+    name: `Danh mục Khám phá Du lịch & Đặc sản ${PROVINCE_NAME}`,
     numberOfItems: catalogHubs.length,
     itemListElement: catalogHubs.map((hub, index) => ({
       '@type': 'ListItem',
@@ -525,20 +532,20 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
 
   const faqNode = buildFaqPageSchema([
     {
-      q: 'Cổng thông tin vinhlong360 cung cấp những tiện ích du lịch gì?',
-      a: 'vinhlong360 cung cấp thông tin tra cứu điểm đến, cơ sở lưu trú, sản phẩm OCOP đạt chuẩn, tuyến đường du lịch, lịch vạn niên và công cụ tạo lịch trình thông minh tại tỉnh Vĩnh Long.',
+      q: `Cổng thông tin ${BRAND_NAME} cung cấp những tiện ích du lịch gì?`,
+      a: `${BRAND_NAME} cung cấp thông tin tra cứu điểm đến, cơ sở lưu trú, sản phẩm OCOP đạt chuẩn, tuyến đường du lịch, lịch vạn niên và công cụ tạo lịch trình thông minh tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     },
     {
-      q: 'Du lịch Vĩnh Long vào mùa nào đẹp nhất trong năm?',
-      a: 'Vĩnh Long đẹp quanh năm với miệt vườn sông nước Mekong. Mùa trái cây rộ từ tháng 5 đến tháng 8, mùa nước nổi từ tháng 9 đến tháng 11, và mùa hoa xuân lễ hội từ tháng 12 đến tháng 2 âm lịch.',
+      q: `Du lịch ${PROVINCE_NAME} vào mùa nào đẹp nhất trong năm?`,
+      a: `${PROVINCE_NAME} đẹp quanh năm với mùa trái cây, mùa nước nổi và chuỗi lễ hội truyền thống phân bổ qua ${AREA_COUNT} vùng (${AREA_NAMES_SUMMARY}).`,
     },
     {
-      q: 'Làm thế nào để tìm mua sản phẩm OCOP chính gốc tại Vĩnh Long?',
-      a: 'Du khách có thể tra cứu danh mục OCOP trên vinhlong360 để xem hạng sao (3-5 sao), địa chỉ cơ sở sản xuất đạt chuẩn, và số điện thoại liên hệ trực tiếp với chủ thể sản phẩm.',
+      q: `Làm thế nào để tìm mua sản phẩm OCOP chính gốc tại ${PROVINCE_NAME}?`,
+      a: `Du khách có thể tra cứu danh mục OCOP trên ${BRAND_NAME} để xem hạng sao (3-5 sao), địa chỉ cơ sở sản xuất đạt chuẩn, và số điện thoại liên hệ trực tiếp với chủ thể sản phẩm.`,
     },
     {
-      q: 'vinhlong360 có hỗ trợ lập kế hoạch và lịch trình tham quan không?',
-      a: 'Có, tính năng Tạo Lịch Trình trên vinhlong360 giúp du khách gợi ý lộ trình tự động theo sở thích, số ngày lưu trú và kết nối bản đồ số thông minh.',
+      q: `${BRAND_NAME} có hỗ trợ lập kế hoạch và lịch trình tham quan không?`,
+      a: `Có, tính năng Tạo Lịch Trình trên ${BRAND_NAME} giúp du khách gợi ý lộ trình tự động theo sở thích, số ngày lưu trú và kết nối bản đồ số thông minh.`,
     },
   ], `${SITE_URL}/#faq`)
 
@@ -805,7 +812,7 @@ export function buildItineraryDetailSchemaGraph(options: ItineraryDetailSchemaOp
   if (it.stops?.length) {
     faqItems.push({
       q: `Lịch trình "${itTitle}" có bao nhiêu điểm dừng tham quan?`,
-      a: `Lịch trình gồm ${it.stops.length} điểm dừng chân trải nghiệm tiêu biểu tại Vĩnh Long.`,
+      a: `Lịch trình gồm ${it.stops.length} điểm dừng chân trải nghiệm tiêu biểu tại ${PROVINCE_NAME}.`,
     })
   }
   const faqNode = faqItems.length ? buildFaqPageSchema(faqItems, `${itUrl}#faq`) : null
@@ -838,9 +845,9 @@ export interface DirectorySchemaOptions {
 
 export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}): Record<string, any> {
   const dirUrl = options.dirUrl || canonicalUrl('/danh-ba')
-  const dirTitle = options.dirTitle || 'Danh bạ hành chính — vinhlong360'
-  const dirDesc = options.dirDesc || 'Danh bạ 124 xã/phường, cơ quan hành chính tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).'
-  const total = options.totalWards || 124
+  const dirTitle = options.dirTitle || `Danh bạ hành chính — ${BRAND_NAME}`
+  const dirDesc = options.dirDesc || `Danh bạ ${WARD_COUNT} xã/phường, cơ quan hành chính ${PROVINCE_FULL_NAME.toLowerCase()} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}).`
+  const total = options.totalWards || WARD_COUNT
 
   const webpageNode: Record<string, any> = {
     '@type': 'CollectionPage',
@@ -871,22 +878,22 @@ export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}):
   const govServiceNode = {
     '@type': 'GovernmentService',
     '@id': `${dirUrl}#service`,
-    name: 'Dịch vụ tra cứu danh bạ hành chính và hỗ trợ du khách Vĩnh Long',
+    name: `Dịch vụ tra cứu danh bạ hành chính và hỗ trợ du khách ${PROVINCE_NAME}`,
     serviceType: 'Administrative Directory & Visitor Support',
     provider: { '@id': `${SITE_URL}/#organization` },
     serviceArea: {
       '@type': 'AdministrativeArea',
-      name: 'Tỉnh Vĩnh Long',
-      description: 'Bao gồm 124 xã/phường hợp nhất từ 3 vùng trước tháng 7-2025.',
+      name: PROVINCE_FULL_NAME,
+      description: `Bao gồm ${WARD_COUNT} xã/phường hợp nhất từ ${AREA_COUNT} vùng trước tháng ${MERGED_DATE}.`,
     },
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: dirUrl,
       servicePhone: {
         '@type': 'ContactPoint',
-        telephone: '+84-270-3822182',
+        telephone: CONTACT_PHONE,
         contactType: 'customer support, emergency, administrative information',
-        areaServed: 'VN-49',
+        areaServed: ISO_CODE,
         availableLanguage: ['vi', 'en'],
       },
     },
@@ -903,7 +910,7 @@ export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}):
         address: {
           '@type': 'PostalAddress',
           streetAddress: f.address,
-          addressRegion: 'Vĩnh Long',
+          addressRegion: PROVINCE_NAME,
           addressCountry: 'VN',
         },
       } : {}),
@@ -913,8 +920,8 @@ export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}):
 
   const faqItems: FaqItem[] = [
     {
-      q: 'Danh bạ hành chính vinhlong360 gồm những đơn vị nào?',
-      a: 'Danh bạ tra cứu gồm 124 xã, phường và thị trấn thuộc tỉnh Vĩnh Long hợp nhất (bao gồm cả các địa phương của Bến Tre và Trà Vinh trước tháng 7-2025).',
+      q: `Danh bạ hành chính ${BRAND_NAME} gồm những đơn vị nào?`,
+      a: `Danh bạ tra cứu gồm ${WARD_COUNT} xã, phường thuộc ${PROVINCE_FULL_NAME.toLowerCase()} hợp nhất từ ${AREA_COUNT} khu vực (${AREA_NAMES_SUMMARY}) trước tháng ${MERGED_DATE}.`,
     },
     {
       q: 'Làm thế nào để tra cứu số điện thoại UBND và Công an xã/phường?',
@@ -973,7 +980,7 @@ export function buildNewsArticleSchemaGraph(options: NewsArticleSchemaOptions): 
     '@type': 'WebPage',
     '@id': `${articleUrl}#webpage`,
     url: articleUrl,
-    name: `${title} — Tin tức Vĩnh Long 360`,
+    name: `${title} — Tin tức ${BRAND_DISPLAY}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -993,7 +1000,7 @@ export function buildNewsArticleSchemaGraph(options: NewsArticleSchemaOptions): 
     ],
   }
 
-  const authorName = typeof a.author === 'string' ? a.author : (a.author?.name || 'Ban biên tập vinhlong360')
+  const authorName = typeof a.author === 'string' ? a.author : (a.author?.name || `Ban biên tập ${BRAND_NAME}`)
   const authorNode = {
     '@type': 'Person',
     name: authorName,
@@ -1047,14 +1054,14 @@ export interface AboutPageSchemaOptions {
 
 export function buildAboutPageSchemaGraph(options: AboutPageSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/gioi-thieu')
-  const title = options.title || 'Giới thiệu về vinhlong360'
-  const desc = options.description || 'Về vinhlong360: Sứ mệnh, văn hóa, con người và phương pháp biên tập cổng du lịch Vĩnh Long.'
+  const title = options.title || `Giới thiệu về ${BRAND_NAME}`
+  const desc = options.description || `Về ${BRAND_NAME}: Sứ mệnh, văn hóa, con người và phương pháp biên tập cổng du lịch ${PROVINCE_NAME}.`
 
   const webpageNode = {
     '@type': 'AboutPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1084,16 +1091,16 @@ export interface ContactPageSchemaOptions {
 
 export function buildContactPageSchemaGraph(options: ContactPageSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/lien-he')
-  const title = options.title || 'Liên hệ vinhlong360'
-  const desc = options.description || 'Liên hệ vinhlong360.vn: yêu cầu sửa thông tin, hợp tác quảng bá, đăng ký quản lý trang.'
-  const email = options.email || 'lienhe@vinhlong360.vn'
-  const hotline = options.hotline || '+84-270-3822182'
+  const title = options.title || `Liên hệ ${BRAND_NAME}`
+  const desc = options.description || `Liên hệ ${DOMAIN_NAME}: yêu cầu sửa thông tin, hợp tác quảng bá, đăng ký quản lý trang.`
+  const email = options.email || CONTACT_EMAIL
+  const hotline = options.hotline || CONTACT_PHONE
 
   const webpageNode = {
     '@type': 'ContactPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1108,7 +1115,7 @@ export function buildContactPageSchemaGraph(options: ContactPageSchemaOptions = 
     telephone: hotline,
     email,
     contactType: 'customer support',
-    areaServed: { '@type': 'AdministrativeArea', name: 'Vĩnh Long' },
+    areaServed: { '@type': 'AdministrativeArea', name: PROVINCE_NAME },
     availableLanguage: ['vi', 'en'],
   }
 
@@ -1131,21 +1138,21 @@ export interface CatalogDirectorySchemaOptions {
 export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchemaOptions): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/dia-diem')
   const total = options.total || 0
-  const title = 'Danh bạ địa điểm du lịch & văn hóa Vĩnh Long'
-  const desc = 'Toàn bộ điểm đến, đặc sản OCOP, làng nghề, lưu trú và di tích lịch sử tỉnh Vĩnh Long. Lọc theo 3 vùng và loại hình.'
+  const title = `Danh bạ địa điểm du lịch & văn hóa ${PROVINCE_NAME}`
+  const desc = `Toàn bộ điểm đến, đặc sản OCOP, làng nghề, lưu trú và di tích lịch sử ${PROVINCE_FULL_NAME.toLowerCase()}. Lọc theo ${AREA_COUNT} vùng và loại hình.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     about: {
       '@type': 'Thing',
-      name: 'Địa điểm du lịch và đặc sản tỉnh Vĩnh Long',
+      name: `Địa điểm du lịch và đặc sản ${PROVINCE_FULL_NAME.toLowerCase()}`,
     },
     speakable: buildSpeakableSpecification(['.catalog-hero-inner h1', '.catalog-hero-inner p', '.almanac-stats', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
   }
@@ -1169,19 +1176,19 @@ export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchema
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: 'Danh sách địa điểm nổi bật tại Vĩnh Long',
+    name: `Danh sách địa điểm nổi bật tại ${PROVINCE_NAME}`,
     numberOfItems: total,
     itemListElement: itemListElements,
   }
 
   const faqItems = [
     {
-      q: 'Danh bạ địa điểm Vĩnh Long 360 bao gồm những danh mục nào?',
-      a: 'Danh bạ tổng hợp đầy đủ các điểm tham quan sinh thái, di tích lịch sử văn hóa, homestay nhà vườn, quán ăn đặc sản và cơ sở OCOP trên địa bàn toàn tỉnh Vĩnh Long.',
+      q: `Danh bạ địa điểm ${BRAND_DISPLAY} bao gồm những danh mục nào?`,
+      a: `Danh bạ tổng hợp đầy đủ các điểm tham quan sinh thái, di tích lịch sử văn hóa, homestay nhà vườn, quán ăn đặc sản và cơ sở OCOP trên địa bàn toàn ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     },
     {
       q: 'Làm thế nào để lọc điểm đến theo khu vực hành chính hoặc khoảng cách?',
-      a: 'Bạn có thể bấm chọn các con dấu khu vực (Vĩnh Long trung tâm, Trà Vinh ven biển, Bến Tre cù lao) hoặc lọc theo loại hình để tìm đúng địa điểm mong muốn.',
+      a: `Bạn có thể bấm chọn các con dấu khu vực (${AREA_NAMES_SUMMARY}) hoặc lọc theo loại hình để tìm đúng địa điểm mong muốn.`,
     },
     {
       q: 'Thông tin giờ mở cửa và số điện thoại trên danh bạ có được cập nhật thường xuyên không?',
@@ -1209,14 +1216,14 @@ export interface GuideSchemaOptions {
 
 export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/huong-dan')
-  const title = options.title || 'Hướng dẫn sử dụng vinhlong360'
-  const desc = options.description || 'Cẩm nang đầy đủ mọi tính năng trên vinhlong360: tìm kiếm, bản đồ, tạo lịch trình, cộng đồng, điểm thưởng và xử lý sự cố.'
+  const title = options.title || `Hướng dẫn sử dụng ${BRAND_NAME}`
+  const desc = options.description || `Cẩm nang đầy đủ mọi tính năng trên ${BRAND_NAME}: tìm kiếm, bản đồ, tạo lịch trình, cộng đồng, điểm thưởng và xử lý sự cố.`
 
   const webpageNode = {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1227,7 +1234,7 @@ export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<
 
   const defaultFaqs = [
     {
-      q: 'Làm thế nào để tìm kiếm địa điểm và sản phẩm OCOP trên vinhlong360?',
+      q: `Làm thế nào để tìm kiếm địa điểm và sản phẩm OCOP trên ${BRAND_NAME}?`,
       a: 'Bạn chỉ cần nhập từ khóa vào thanh tìm kiếm ở đầu trang hoặc chọn các danh mục Du lịch, Ẩm thực, OCOP để duyệt nhanh mà không cần tạo tài khoản.',
     },
     {
@@ -1235,11 +1242,11 @@ export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<
       a: 'Du khách có thể chọn các điểm đến yêu thích từ danh sách đã lưu, kéo thả sắp xếp thứ tự và hệ thống sẽ tự động tính toán lộ trình hiển thị trực quan trên bản đồ.',
     },
     {
-      q: 'Bản đồ số du lịch vinhlong360 có hỗ trợ tìm điểm quanh tôi không?',
+      q: `Bản đồ số du lịch ${BRAND_NAME} có hỗ trợ tìm điểm quanh tôi không?`,
       a: 'Có, tính năng Tìm quanh tôi trên bản đồ số giúp bạn định vị vị trí hiện tại và lọc các điểm tham quan, ẩm thực, lưu trú gần nhất trong bán kính mong muốn.',
     },
     {
-      q: 'Tham gia cộng đồng du lịch Vĩnh Long mang lại những quyền lợi gì?',
+      q: `Tham gia cộng đồng du lịch ${PROVINCE_NAME} mang lại những quyền lợi gì?`,
       a: 'Thành viên đăng nhập có thể viết bài chia sẻ kinh nghiệm, đánh giá địa điểm, lưu trữ hành trình đám mây và tích lũy điểm danh tiếng để thăng hạng huy hiệu.',
     },
   ]
@@ -1275,13 +1282,13 @@ export interface LeaderboardSchemaOptions {
 export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/bang-xep-hang')
   const title = options.title || 'Thành viên tích cực — Bảng xếp hạng'
-  const desc = options.description || 'Bảng xếp hạng thành viên đóng góp tích cực nhất cộng đồng vinhlong360: đánh giá, bài viết, ảnh và lượt theo dõi.'
+  const desc = options.description || `Bảng xếp hạng thành viên đóng góp tích cực nhất cộng đồng ${BRAND_NAME}: đánh giá, bài viết, ảnh và lượt theo dõi.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1293,7 +1300,7 @@ export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = 
   const podiumList = options.podium || []
   const itemListElements = podiumList.map((m, index) => {
     const position = m.rank ?? (index + 1)
-    const name = m.display_name || 'Thành viên vinhlong360'
+    const name = m.display_name || `Thành viên ${BRAND_NAME}`
     const memberUrl = m.username || m.id ? canonicalUrl(userPath(m.username || m.id)) : pageUrl
     return {
       '@type': 'ListItem',
@@ -1312,19 +1319,19 @@ export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = 
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#leaderboard`,
-    name: 'Bảng xếp hạng thành viên tích cực — vinhlong360',
-    description: 'Danh sách các thành viên đóng góp tích cực nhất trong cộng đồng vinhlong360.',
+    name: `Bảng xếp hạng thành viên tích cực — ${BRAND_NAME}`,
+    description: `Danh sách các thành viên đóng góp tích cực nhất trong cộng đồng ${BRAND_NAME}.`,
     numberOfItems: options.totalCount ?? podiumList.length,
     itemListElement: itemListElements,
   }
 
   const defaultFaqs = [
     {
-      q: 'Bảng xếp hạng thành viên vinhlong360 được tính điểm như thế nào?',
+      q: `Bảng xếp hạng thành viên ${BRAND_NAME} được tính điểm như thế nào?`,
       a: 'Điểm danh tiếng được tính tự động từ các hoạt động đóng góp hữu ích: viết đánh giá địa điểm (tối đa 130 điểm), đăng bài viết (tối đa 45 điểm), chia sẻ ảnh (tối đa 40 điểm), lượt thích nhận được và người theo dõi.',
     },
     {
-      q: 'Bao lâu thì bảng xếp hạng cộng đồng vinhlong360 được làm mới một lần?',
+      q: `Bao lâu thì bảng xếp hạng cộng đồng ${BRAND_NAME} được làm mới một lần?`,
       a: 'Bảng xếp hạng được cập nhật liên tục theo thời gian thực khi các hoạt động đánh giá và bài viết được hệ thống kiểm duyệt và ghi nhận thành công.',
     },
     {
@@ -1355,13 +1362,13 @@ export interface MemberGuideSchemaOptions {
 export function buildMemberGuideSchemaGraph(options: MemberGuideSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/huong-dan-thanh-vien')
   const title = options.title || 'Hướng dẫn thành viên — Hệ thống cấp bậc & điểm danh tiếng'
-  const desc = options.description || 'Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng vinhlong360.'
+  const desc = options.description || `Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng ${BRAND_NAME}.`
 
   const webpageNode = {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1372,7 +1379,7 @@ export function buildMemberGuideSchemaGraph(options: MemberGuideSchemaOptions = 
 
   const defaultFaqs = [
     {
-      q: 'Hệ thống cấp bậc thành viên trên vinhlong360 gồm những cấp độ nào?',
+      q: `Hệ thống cấp bậc thành viên trên ${BRAND_NAME} gồm những cấp độ nào?`,
       a: 'Hệ thống gồm 4 cấp bậc chính: Cấp 1 (Người mới: 0–19 điểm), Cấp 2 (Người đóng góp: 20–79 điểm), Cấp 3 (Đóng góp tích cực: 80–199 điểm) và Cấp 4 (Đại sứ: từ 200 điểm trở lên).',
     },
     {
@@ -1380,7 +1387,7 @@ export function buildMemberGuideSchemaGraph(options: MemberGuideSchemaOptions = 
       a: 'Có, mỗi loại hoạt động đều có mức trần điểm tối đa nhằm tránh lạm phát và khuyến khích đóng góp đa dạng. Tổng điểm tối đa lý thuyết là 315 điểm.',
     },
     {
-      q: 'Làm thế nào để nhận huy hiệu thành tích trên vinhlong360?',
+      q: `Làm thế nào để nhận huy hiệu thành tích trên ${BRAND_NAME}?`,
       a: 'Huy hiệu được trao tự động ngay khi thành viên hoàn thành điều kiện tương ứng, ví dụ: Đánh giá đầu tiên (1 đánh giá), Nhiếp ảnh cộng đồng (10 bài có ảnh), Người khám phá (10 địa điểm khác nhau), và Đa năng.',
     },
     {
@@ -1412,13 +1419,13 @@ export interface LegalDocumentSchemaOptions {
 export function buildPrivacyPolicySchemaGraph(options: LegalDocumentSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/chinh-sach-bao-mat')
   const title = options.title || 'Chính sách bảo mật'
-  const desc = options.description || 'Chính sách bảo mật và quyền riêng tư dữ liệu trên vinhlong360.'
+  const desc = options.description || `Chính sách bảo mật và quyền riêng tư dữ liệu trên ${BRAND_NAME}.`
 
   const webpageNode = {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1429,15 +1436,15 @@ export function buildPrivacyPolicySchemaGraph(options: LegalDocumentSchemaOption
 
   const defaultFaqs = [
     {
-      q: 'Dữ liệu cá nhân nào được thu thập khi người dùng sử dụng vinhlong360?',
-      a: 'vinhlong360 chỉ thu thập các thông tin cần thiết để xác thực tài khoản và tương tác cộng đồng (tên hiển thị, email/số điện thoại, bài viết, đánh giá) và thông tin kỹ thuật cơ bản (cookie phiên làm việc, tùy biến giao diện).',
+      q: `Dữ liệu cá nhân nào được thu thập khi người dùng sử dụng ${BRAND_NAME}?`,
+      a: `${BRAND_NAME} chỉ thu thập các thông tin cần thiết để xác thực tài khoản và tương tác cộng đồng (tên hiển thị, email/số điện thoại, bài viết, đánh giá) và thông tin kỹ thuật cơ bản (cookie phiên làm việc, tùy biến giao diện).`,
     },
     {
       q: 'Người dùng có quyền yêu cầu trích xuất hoặc xóa dữ liệu tài khoản không?',
       a: 'Có, người dùng có đầy đủ quyền yêu cầu cung cấp bản sao dữ liệu cá nhân hoặc yêu cầu khóa và xóa dữ liệu tài khoản theo quy định bảo vệ dữ liệu cá nhân.',
     },
     {
-      q: 'Cookie trên hệ thống vinhlong360 được phân loại và kiểm soát như thế nào?',
+      q: `Cookie trên hệ thống ${BRAND_NAME} được phân loại và kiểm soát như thế nào?`,
       a: 'Cookie bắt buộc dùng cho bảo mật phiên và xác thực biểu mẫu. Cookie tùy chọn lưu các cấu hình giao diện người dùng và có thể xóa bất cứ lúc nào qua trang cài đặt hoặc trình duyệt.',
     },
   ]
@@ -1456,13 +1463,13 @@ export function buildPrivacyPolicySchemaGraph(options: LegalDocumentSchemaOption
 export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/dieu-khoan-su-dung')
   const title = options.title || 'Điều khoản sử dụng'
-  const desc = options.description || 'Điều khoản sử dụng và quy định dịch vụ trên vinhlong360.'
+  const desc = options.description || `Điều khoản sử dụng và quy định dịch vụ trên ${BRAND_NAME}.`
 
   const webpageNode = {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1473,12 +1480,12 @@ export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptio
 
   const defaultFaqs = [
     {
-      q: 'Quy định đối với việc chia sẻ bài viết, đánh giá và ảnh trên cộng đồng vinhlong360?',
+      q: `Quy định đối với việc chia sẻ bài viết, đánh giá và ảnh trên cộng đồng ${BRAND_NAME}?`,
       a: 'Nội dung chia sẻ phải là trải nghiệm thực tế, trung thực, tôn trọng văn hóa bản địa, không sao chép hình ảnh không thuộc quyền sở hữu, không phát tán thư rác hoặc thông tin sai lệch.',
     },
     {
-      q: 'Bản quyền đối với tư liệu và đồ thị dữ liệu trên vinhlong360 thuộc về ai?',
-      a: 'Cơ sở dữ liệu biên tập, hình ảnh bản quyền và đồ thị dữ liệu số thuộc sở hữu của vinhlong360 và các đối tác ủy quyền. Tác giả giữ quyền đối với các bài viết và đánh giá đóng góp cá nhân.',
+      q: `Bản quyền đối với tư liệu và đồ thị dữ liệu trên ${BRAND_NAME} thuộc về ai?`,
+      a: `Cơ sở dữ liệu biên tập, hình ảnh bản quyền và đồ thị dữ liệu số thuộc sở hữu của ${BRAND_NAME} và các đối tác ủy quyền. Tác giả giữ quyền đối với các bài viết và đánh giá đóng góp cá nhân.`,
     },
     {
       q: 'Quy trình xử lý khi phát hiện nội dung có dấu hiệu vi phạm điều khoản?',
@@ -1513,14 +1520,14 @@ export interface InterestCategorySchemaOptions {
 
 export function buildInterestCategorySchemaGraph(options: InterestCategorySchemaOptions): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl(`/kham-pha/${encodeURIComponent(options.interestKey)}`)
-  const title = options.title || 'Khám phá Vĩnh Long'
-  const desc = options.description || 'Chuyên mục khám phá du lịch, ẩm thực và văn hóa tỉnh Vĩnh Long.'
+  const title = options.title || `Khám phá ${PROVINCE_NAME}`
+  const desc = options.description || `Chuyên mục khám phá du lịch, ẩm thực và văn hóa ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1547,16 +1554,16 @@ export function buildInterestCategorySchemaGraph(options: InterestCategorySchema
 
   const defaultFaqs = [
     {
-      q: `Chuyên mục ${title} trên vinhlong360 bao gồm những trải nghiệm gì?`,
-      a: `Chuyên mục tổng hợp các địa điểm, hoạt động văn hóa, ẩm thực đặc sản và trải nghiệm thực địa tiêu biểu nhất tại tỉnh Vĩnh Long và các cù lao lân cận.`,
+      q: `Chuyên mục ${title} trên ${BRAND_NAME} bao gồm những trải nghiệm gì?`,
+      a: `Chuyên mục tổng hợp các địa điểm, hoạt động văn hóa, ẩm thực đặc sản và trải nghiệm thực địa tiêu biểu nhất tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     },
     {
-      q: `Làm thế nào để lọc kết quả theo vùng hoặc loại hình trải nghiệm?`,
-      a: `Du khách có thể sử dụng bộ lọc danh mục và bộ lọc 3 vùng địa lý (Vĩnh Long trung tâm, Trà Vinh ven biển, Bến Tre cù lao) để thu hẹp kết quả tìm kiếm.`,
+      q: 'Làm thế nào để lọc kết quả theo vùng hoặc loại hình trải nghiệm?',
+      a: `Du khách có thể sử dụng bộ lọc danh mục và bộ lọc ${AREA_COUNT} vùng địa lý (${AREA_NAMES_SUMMARY}) để thu hẹp kết quả tìm kiếm.`,
     },
     {
-      q: `Thông tin về giờ mở cửa, địa chỉ và số điện thoại liên hệ có chính xác không?`,
-      a: `Mọi địa điểm trong danh mục đều được Ban biên tập đối soát thực địa, xác minh tọa độ số và cập nhật liên tục từ cộng đồng địa phương.`,
+      q: 'Thông tin về giờ mở cửa, địa chỉ và số điện thoại liên hệ có chính xác không?',
+      a: 'Mọi địa điểm trong danh mục đều được Ban biên tập đối soát thực địa, xác minh tọa độ số và cập nhật liên tục từ cộng đồng địa phương.',
     },
   ]
 
@@ -1586,21 +1593,21 @@ export interface SeasonalitySchemaOptions {
 export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): Record<string, any> {
   const m = options.currentMonth || options.month || 1
   const pageUrl = options.canonicalUrl || canonicalUrl('/theo-mua')
-  const title = `Tháng ${m}: đi đâu, ăn gì ở Vĩnh Long — Lịch mùa vụ nông sản & sông nước`
-  const desc = `Những sản vật đang mùa, ngon nhất vào tháng ${m} tại Vĩnh Long — trái cây, nông sản miệt vườn, và nhịp nước sông Mekong.`
+  const title = `Tháng ${m}: đi đâu, ăn gì ở ${PROVINCE_NAME} — Lịch mùa vụ nông sản & sông nước`
+  const desc = `Những sản vật đang mùa, ngon nhất vào tháng ${m} tại ${PROVINCE_NAME} — trái cây, nông sản miệt vườn, và nhịp nước ${TERROIR_BASIN}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Place',
-      name: 'Tỉnh Vĩnh Long',
-      geo: { '@type': 'GeoShape', box: '9.8 105.8 10.4 106.7' },
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
     },
     speakable: buildSpeakableSpecification([
       '.catalog-hero h1',
@@ -1631,7 +1638,7 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: `Đặc sản và điểm đến tháng ${m} tại Vĩnh Long`,
+    name: `Đặc sản và điểm đến tháng ${m} tại ${PROVINCE_NAME}`,
     description: `Danh mục sản vật và điểm đến ngon nhất vào tháng ${m}.`,
     numberOfItems: options.totalInSeason ?? (options.items?.length || 0),
     itemListElement: itemListElements,
@@ -1639,16 +1646,16 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
 
   const defaultFaqs = [
     {
-      q: 'Mùa trái cây rộ nhất tại Vĩnh Long diễn ra vào những tháng nào?',
-      a: 'Thời điểm trái cây trĩu cành ngon nhất là từ tháng 5 đến tháng 8, tiêu biểu với chôm chôm, sầu riêng, bưởi năm roi, măng cụt và nhãn xuồng cơm vàng tại các vườn cù lao An Bình.',
+      q: `Mùa trái cây rộ nhất tại ${PROVINCE_NAME} diễn ra vào những tháng nào?`,
+      a: `Thời điểm trái cây trĩu cành và mùa vụ ngon nhất tại ${PROVINCE_NAME} thường tập trung từ tháng 5 đến tháng 8 tại các nhà vườn sinh thái ven sông.`,
     },
     {
-      q: 'Đến Vĩnh Long vào mùa nước nổi (tháng 9 đến tháng 11) có gì đặc sắc?',
-      a: 'Mùa nước nổi đem lại nguồn thủy sản phong phú với cá linh non, bông điên điển, cá lóc đồng cùng các trải nghiệm giăng lưới, chèo xuồng ngắm cảnh sông nước phù sa.',
+      q: `Đến ${PROVINCE_NAME} vào mùa nước nổi (tháng 9 đến tháng 11) có gì đặc sắc?`,
+      a: 'Mùa nước nổi đem lại nguồn thủy sản phong phú cùng trải nghiệm đồng quê sông nước phù sa đặc sắc qua các khu vực địa phương.',
     },
     {
-      q: `Nhịp con nước và nông vụ Vĩnh Long trong tháng ${m} ra sao?`,
-      a: options.quarterNote || 'Khám phá các sản vật và hành trình miệt vườn phong phú theo chu kỳ con nước sông Mekong.',
+      q: `Nhịp con nước và nông vụ ${PROVINCE_NAME} trong tháng ${m} ra sao?`,
+      a: options.quarterNote || 'Khám phá các sản vật và hành trình miệt vườn phong phú theo chu kỳ con nước đồng bằng.',
     },
   ]
 
@@ -1683,21 +1690,21 @@ export interface FestivalEventSchemaOptions {
 export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/le-hoi')
   const total = options.totalCount ?? (options.events?.length || 0)
-  const title = 'Lễ hội truyền thống Vĩnh Long — Giao thoa văn hóa Kinh - Khmer - Hoa'
-  const desc = 'Lễ hội đình miếu Kỳ Yên, lễ hội Ok Om Bok cúng trăng, Chôl Chnăm Thmây và Nghinh Ông miền duyên hải — truyền thống văn hóa tỉnh Vĩnh Long.'
+  const title = `Lễ hội truyền thống ${PROVINCE_NAME} — Di sản văn hóa & lễ hội bản địa`
+  const desc = `Lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Place',
-      name: 'Tỉnh Vĩnh Long',
-      geo: { '@type': 'GeoShape', box: '9.8 105.8 10.4 106.7' },
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
     },
     speakable: buildSpeakableSpecification([
       '.catalog-hero h1',
@@ -1735,7 +1742,7 @@ export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOption
       itemNode.location = {
         '@type': 'Place',
         name: e.place_name,
-        address: { '@type': 'PostalAddress', addressRegion: 'Vĩnh Long', addressCountry: 'VN' },
+        address: { '@type': 'PostalAddress', addressRegion: PROVINCE_NAME, addressCountry: 'VN' },
       }
     }
     return {
@@ -1748,7 +1755,7 @@ export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOption
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#events`,
-    name: 'Danh sách lễ hội truyền thống tiêu biểu tại Vĩnh Long',
+    name: `Danh sách lễ hội truyền thống tiêu biểu tại ${PROVINCE_NAME}`,
     description: 'Các sự kiện văn hóa, lễ hội dân gian và nghi thức tâm linh.',
     numberOfItems: total,
     itemListElement: eventListElements,
@@ -1756,16 +1763,16 @@ export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOption
 
   const defaultFaqs = [
     {
-      q: 'Văn hóa lễ hội Vĩnh Long có những nét đặc trưng gì?',
-      a: 'Vĩnh Long là nơi giao thoa văn hóa độc đáo của ba dân tộc Kinh, Khmer và Hoa với các lễ hội đình miếu Kỳ Yên, lễ hội Ok Om Bok cúng trăng, Chôl Chnăm Thmây và lễ hội Nghinh Ông miền duyên hải.',
+      q: `Văn hóa lễ hội ${PROVINCE_NAME} có những nét đặc trưng gì?`,
+      a: `${PROVINCE_NAME} lưu giữ hệ thống lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt cộng đồng đặc sắc gắn liền với ${AREA_NAMES_SUMMARY}.`,
     },
     {
-      q: 'Du khách tham gia lễ hội ở Vĩnh Long cần lưu ý những quy tắc gì?',
-      a: 'Hầu hết các lễ hội truyền thống mở cửa tự do không thu phí. Du khách nên mặc trang phục lịch sự khi vào chánh điện; tháo giày dép khi vào chùa Khmer và nên tham dự các nghi thức chính vào buổi sáng.',
+      q: `Du khách tham gia lễ hội ở ${PROVINCE_NAME} cần lưu ý những quy tắc gì?`,
+      a: 'Hầu hết các lễ hội truyền thống mở cửa tự do không thu phí. Du khách nên mặc trang phục lịch sự khi vào không gian di tích và tham dự nghi thức chính vào buổi sáng.',
     },
     {
       q: 'Làm thế nào để theo dõi lịch diễn ra các lễ hội theo cả âm lịch và dương lịch?',
-      a: 'Trang Lễ hội trên VinhLong360 tích hợp bảng chuyển đổi âm - dương lịch, chu kỳ trăng và tải lịch nhắc sự kiện dạng tập tin .ics về điện thoại tiện lợi.',
+      a: `Trang Lễ hội trên ${BRAND_DISPLAY} tích hợp bảng chuyển đổi âm - dương lịch, chu kỳ trăng và tải lịch nhắc sự kiện dạng tập tin .ics về điện thoại tiện lợi.`,
     },
   ]
 
@@ -1799,21 +1806,21 @@ export interface OcopLedgerSchemaOptions {
 export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/ocop')
   const total = options.totalCount ?? (options.items?.length || 0)
-  const title = 'Sản phẩm OCOP Vĩnh Long — Sổ vàng vinh danh đặc sản quốc gia'
-  const desc = 'Chương trình Mỗi xã một sản phẩm (OCOP) tỉnh Vĩnh Long xếp hạng 3 đến 5 sao — nông sản sạch, thủ công mỹ nghệ và ẩm thực miệt vườn kiểm định chất lượng cao.'
+  const title = `Sản phẩm OCOP ${PROVINCE_NAME} — Sổ vàng vinh danh đặc sản quốc gia`
+  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_FULL_NAME.toLowerCase()} xếp hạng 3 đến 5 sao — nông sản sạch, thủ công mỹ nghệ và ẩm thực bản địa kiểm định chất lượng cao.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Thing',
       name: 'Chương trình Mỗi xã Một sản phẩm (OCOP)',
-      description: 'Chương trình phát triển kinh tế nông thôn nâng cao giá trị đặc sản địa phương tỉnh Vĩnh Long.',
+      description: `Chương trình phát triển kinh tế nông thôn nâng cao giá trị đặc sản địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     },
     speakable: buildSpeakableSpecification([
       '.catalog-hero h1',
@@ -1846,7 +1853,7 @@ export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}
       category: 'OCOP Certified Products',
     }
     if (e.stars) {
-      itemNode.award = `Chứng nhận OCOP ${e.stars} sao Tỉnh Vĩnh Long`
+      itemNode.award = `Chứng nhận OCOP ${e.stars} sao ${PROVINCE_FULL_NAME}`
     }
     return {
       '@type': 'ListItem',
@@ -1858,7 +1865,7 @@ export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: 'Sổ vàng sản phẩm OCOP Vĩnh Long',
+    name: `Sổ vàng sản phẩm OCOP ${PROVINCE_NAME}`,
     description: 'Danh mục sản phẩm nông nghiệp và làng nghề đạt chuẩn OCOP từ 3 đến 5 sao.',
     numberOfItems: total,
     itemListElement: itemListElements,
@@ -1866,16 +1873,16 @@ export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}
 
   const defaultFaqs = [
     {
-      q: 'Sản phẩm OCOP Vĩnh Long là gì?',
-      a: 'Chương trình Mỗi xã một sản phẩm (OCOP) tại Vĩnh Long tôn vinh và chứng nhận các đặc sản nông nghiệp, làng nghề thủ công và ẩm thực truyền thống đạt tiêu chuẩn chất lượng cao từ 3 sao đến 5 sao.',
+      q: `Sản phẩm OCOP ${PROVINCE_NAME} là gì?`,
+      a: `Chương trình Mỗi xã một sản phẩm (OCOP) tại ${PROVINCE_NAME} tôn vinh và chứng nhận các đặc sản nông nghiệp, làng nghề thủ công và ẩm thực truyền thống đạt tiêu chuẩn chất lượng cao từ 3 sao đến 5 sao.`,
     },
     {
-      q: 'Vĩnh Long hiện có những sản phẩm OCOP 5 sao nào tiêu biểu?',
-      a: 'Vĩnh Long sở hữu các sản phẩm OCOP đạt hạng cao tiêu biểu như bưởi năm roi Bình Minh, khoai lang Bình Tân, bánh tráng cù lao Mây, các sản phẩm chế biến từ dừa và gốm đỏ Mang Thít.',
+      q: `${PROVINCE_NAME} hiện có những sản phẩm OCOP nổi bật nào?`,
+      a: `${PROVINCE_NAME} quy tụ nhiều nông sản chế biến, trái cây đặc sản và sản phẩm thủ công truyền thống đạt chứng nhận OCOP 3–5 sao qua ${AREA_COUNT} khu vực (${AREA_NAMES_SUMMARY}).`,
     },
     {
-      q: 'Làm thế nào để tìm và mua đặc sản OCOP Vĩnh Long chính gốc?',
-      a: 'Du khách và người tiêu dùng có thể tra cứu thông tin nhà sản xuất, địa chỉ điểm bán, số điện thoại liên hệ và định vị bản đồ trực tiếp trên hệ thống VinhLong360.',
+      q: `Làm thế nào để tìm và mua đặc sản OCOP ${PROVINCE_NAME} chính gốc?`,
+      a: `Du khách và người tiêu dùng có thể tra cứu thông tin nhà sản xuất, địa chỉ điểm bán, số điện thoại liên hệ và định vị bản đồ trực tiếp trên hệ thống ${BRAND_DISPLAY}.`,
     },
   ]
 
@@ -1913,21 +1920,21 @@ export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOpti
   const pageUrl = options.canonicalUrl || canonicalUrl('/san-pham')
   const total = options.totalCount ?? items.length
   const month = options.currentMonth || new Date().getMonth() + 1
-  const title = `Đặc sản & Sản phẩm Vĩnh Long — Chợ phiên tháng ${month} đất phù sa`
-  const desc = 'Trái cây nhiệt đới tươi ngon chính vụ, nông sản thượng hạng, đặc sản OCOP và quà quê bản địa tỉnh Vĩnh Long.'
+  const title = `Đặc sản & Sản phẩm ${PROVINCE_NAME} — Chợ phiên tháng ${month} đất phù sa`
+  const desc = `Trái cây nhiệt đới tươi ngon chính vụ, nông sản thượng hạng, đặc sản OCOP và quà quê bản địa ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Thing',
-      name: 'Đặc sản và Sản phẩm địa phương Vĩnh Long',
-      description: 'Trái cây nhiệt đới, nông sản chất lượng cao, sản phẩm OCOP và làng nghề truyền thống Vĩnh Long.',
+      name: `Đặc sản và Sản phẩm địa phương ${PROVINCE_NAME}`,
+      description: `Trái cây nhiệt đới, nông sản chất lượng cao, sản phẩm OCOP và làng nghề truyền thống ${PROVINCE_NAME}.`,
     },
     speakable: buildSpeakableSpecification([
       '.catalog-hero h1',
@@ -1956,7 +1963,7 @@ export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOpti
       name: e.name,
       description: e.summary || e.name,
       url: itemUrl,
-      category: e.category || 'Nông sản đặc sản Vĩnh Long',
+      category: e.category || `Nông sản đặc sản ${PROVINCE_NAME}`,
     }
     if (e.ocop_stars) {
       itemNode.award = `Chứng nhận OCOP ${e.ocop_stars} sao`
@@ -1971,7 +1978,7 @@ export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOpti
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: `Danh mục đặc sản Vĩnh Long phiên chợ tháng ${month}`,
+    name: `Danh mục đặc sản ${PROVINCE_NAME} phiên chợ tháng ${month}`,
     description: 'Sản phẩm nông nghiệp và đặc sản địa phương đang chính vụ.',
     numberOfItems: total,
     itemListElement: itemListElements,
@@ -2008,25 +2015,25 @@ export interface RoutesCatalogSchemaOptions {
 export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/tuyen-duong')
   const total = options.totalCount ?? (options.routes?.length || 0)
-  const title = 'Tuyến đường gợi ý Vĩnh Long — Lộ trình du lịch miệt vườn & sông nước'
-  const desc = 'Các cung đường du lịch tự khám phá bằng xe máy và ô tô kết nối cù lao An Bình, lò gốm Mang Thít và sông nước Cửu Long.'
+  const title = `Tuyến đường gợi ý ${PROVINCE_NAME} — Lộ trình du lịch miệt vườn & sông nước`
+  const desc = `Các cung đường du lịch tự khám phá bằng xe máy và ô tô kết nối các điểm di sản và sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'TouristTrip',
-      name: 'Hành trình du lịch khám phá Vĩnh Long',
-      description: 'Tuyến đường gợi ý khám phá miệt vườn, di sản gốm đỏ Mang Thít và cù lao sông Tiền.',
+      name: `Hành trình du lịch khám phá ${PROVINCE_NAME}`,
+      description: `Tuyến đường gợi ý khám phá miệt vườn, làng nghề và sông nước tại ${PROVINCE_NAME}.`,
       spatialCoverage: {
         '@type': 'Place',
-        name: 'Tỉnh Vĩnh Long',
-        geo: { '@type': 'GeoShape', box: '9.8 105.8 10.4 106.7' },
+        name: PROVINCE_FULL_NAME,
+        geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
       },
     },
     speakable: buildSpeakableSpecification([
@@ -2080,7 +2087,7 @@ export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOption
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: 'Danh sách các tuyến đường du lịch gợi ý tại Vĩnh Long',
+    name: `Danh sách các tuyến đường du lịch gợi ý tại ${PROVINCE_NAME}`,
     description: 'Lộ trình khám phá tự túc qua các danh lam, làng nghề và cù lao.',
     numberOfItems: total,
     itemListElement: itemListElements,
@@ -2088,16 +2095,16 @@ export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOption
 
   const defaultFaqs = [
     {
-      q: 'Nên chọn phương tiện gì để đi các tuyến đường khám phá Vĩnh Long?',
-      a: 'Xe máy phù hợp nhất cho các cung đường miệt vườn ngõ nhỏ, cù lao và phà sông. Ô tô thuận tiện cho các tuyến trục quốc lộ và liên tỉnh kết nối Bến Tre, Trà Vinh.',
+      q: `Nên chọn phương tiện gì để đi các tuyến đường khám phá ${PROVINCE_NAME}?`,
+      a: `Xe máy phù hợp nhất cho các cung đường miệt vườn, đường làng và phà sông; ô tô thuận tiện cho các trục quốc lộ liên kết ${AREA_NAMES_SUMMARY}.`,
     },
     {
       q: 'Thời điểm nào trong năm thích hợp nhất để trải nghiệm các cung đường này?',
-      a: 'Từ tháng 5 đến tháng 8 là mùa trái cây chín rộ tại cù lao An Bình; từ tháng 9 đến tháng 11 là mùa phù sa ven sông Tiền - sông Hậu với nhiều trải nghiệm đồng quê sông nước đặc sắc.',
+      a: `Từ tháng 5 đến tháng 8 là mùa trái cây chín rộ; từ tháng 9 đến tháng 11 là mùa phù sa với cảnh quan sông nước ${PROVINCE_NAME} đặc sắc.`,
     },
     {
       q: 'Các cung đường gợi ý có dễ tìm trạm xăng và điểm dừng chân nghỉ ngơi không?',
-      a: 'Dọc các trục đường tỉnh lộ và quốc lộ đều có trạm xăng và quán cà phê võng ven sông mát mẻ. Khi vào sâu đường làng cù lao An Bình, nên đổ đầy bình xăng trước khi qua phà.',
+      a: 'Dọc các trục đường tỉnh lộ và quốc lộ đều có trạm xăng và điểm dừng chân ven sông; khi vào sâu đường cù lao nên đổ đầy nhiên liệu trước khi qua phà.',
     },
   ]
 
@@ -2133,21 +2140,21 @@ export interface ContemporaryEventSchemaOptions {
 export function buildContemporaryEventSchemaGraph(options: ContemporaryEventSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/su-kien')
   const total = options.totalCount ?? (options.events?.length || 0)
-  const title = 'Sự kiện & Hội chợ Vĩnh Long — Nhịp đập văn hóa & xúc tiến thương mại'
-  const desc = 'Hội chợ, triển lãm nông nghiệp OCOP, ngày hội du lịch sông nước và festival gốm đỏ Mang Thít tại Vĩnh Long.'
+  const title = `Sự kiện & Hội chợ ${PROVINCE_NAME} — Nhịp đập văn hóa & xúc tiến thương mại`
+  const desc = `Hội chợ, triển lãm nông nghiệp OCOP, ngày hội du lịch và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Thing',
-      name: 'Sự kiện văn hóa và hội chợ thương mại Vĩnh Long',
-      description: 'Các hoạt động sự kiện xúc tiến thương mại, ngày hội văn hóa và festival nghệ thuật tại Vĩnh Long.',
+      name: `Sự kiện văn hóa và hội chợ thương mại ${PROVINCE_NAME}`,
+      description: `Các hoạt động sự kiện xúc tiến thương mại, ngày hội văn hóa và triển lãm nghệ thuật tại ${PROVINCE_NAME}.`,
     },
     speakable: buildSpeakableSpecification([
       '.catalog-hero h1',
@@ -2185,7 +2192,7 @@ export function buildContemporaryEventSchemaGraph(options: ContemporaryEventSche
       itemNode.location = {
         '@type': 'Place',
         name: e.place_name,
-        address: { '@type': 'PostalAddress', addressRegion: 'Vĩnh Long', addressCountry: 'VN' },
+        address: { '@type': 'PostalAddress', addressRegion: PROVINCE_NAME, addressCountry: 'VN' },
       }
     }
     return {
@@ -2198,7 +2205,7 @@ export function buildContemporaryEventSchemaGraph(options: ContemporaryEventSche
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#events`,
-    name: 'Danh sách sự kiện và hội chợ tiêu biểu tại Vĩnh Long',
+    name: `Danh sách sự kiện và hội chợ tiêu biểu tại ${PROVINCE_NAME}`,
     description: 'Các sự kiện văn hóa, ngày hội du lịch và triển lãm thương mại.',
     numberOfItems: total,
     itemListElement: eventListElements,
@@ -2233,22 +2240,22 @@ export interface TourismCatalogSchemaOptions {
 export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/du-lich')
   const total = options.totalCount ?? (options.items?.length || 0)
-  const title = 'Du lịch Vĩnh Long — Chỉ mục khám phá 3 vùng sông nước Cửu Long'
-  const desc = 'Trải nghiệm bản địa, điểm tham quan sinh thái, làng nghề gốm đỏ Mang Thít, cù lao An Bình và ẩm thực miệt vườn Vĩnh Long.'
+  const title = `Du lịch ${PROVINCE_NAME} — Chỉ mục khám phá ${AREA_COUNT} vùng sông nước`
+  const desc = `Trải nghiệm bản địa, điểm tham quan sinh thái, di sản văn hóa, làng nghề và ẩm thực miệt vườn ${PROVINCE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — vinhlong360`,
+    name: `${title} — ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'TouristDestination',
-      name: 'Điểm đến du lịch Vĩnh Long',
-      description: 'Du lịch sinh thái, di sản làng nghề gốm Mang Thít và cù lao sông Tiền.',
-      geo: { '@type': 'GeoShape', box: '9.8 105.8 10.4 106.7' },
+      name: `Điểm đến du lịch ${PROVINCE_NAME}`,
+      description: `Du lịch sinh thái, di sản làng nghề và miệt vườn ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
     },
     speakable: buildSpeakableSpecification([
       '.atlas-hero-title',
@@ -2287,8 +2294,8 @@ export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOpti
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: 'Danh mục điểm đến và trải nghiệm du lịch Vĩnh Long',
-    description: 'Trải nghiệm bản địa, điểm tham quan, lưu trú, làng nghề và ẩm thực Vĩnh Long.',
+    name: `Danh mục điểm đến và trải nghiệm du lịch ${PROVINCE_NAME}`,
+    description: `Trải nghiệm bản địa, điểm tham quan, lưu trú, làng nghề và ẩm thực ${PROVINCE_NAME}.`,
     numberOfItems: total,
     itemListElement: itemListElements,
   }
@@ -2323,7 +2330,7 @@ export interface StayCatalogSchemaOptions {
 }
 
 /**
- * Đồ thị tri thức hợp nhất danh mục Lưu trú & Nghỉ dưỡng Vĩnh Long (Mốc 145):
+ * Đồ thị tri thức hợp nhất danh mục Lưu trú & Nghỉ dưỡng (Mốc 145):
  * CollectionPage + LodgingBusiness/BedAndBreakfast ItemList + BreadcrumbList + GeoShape + FAQPage
  */
 export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): Record<string, any> {
@@ -2334,8 +2341,8 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: 'Lưu trú Tỉnh Vĩnh Long',
-    description: 'Hệ thống homestay miệt vườn cù lao, khách sạn trung tâm và khu nghỉ dưỡng sinh thái ven sông Tiền, Cổ Chiên.',
+    name: `Lưu trú ${PROVINCE_FULL_NAME}`,
+    description: `Hệ thống homestay miệt vườn, khách sạn trung tâm và khu nghỉ dưỡng sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     inLanguage: 'vi',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
@@ -2343,21 +2350,21 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
     about: [
       {
         '@type': 'Thing',
-        name: 'Dịch vụ lưu trú và Homestay Vĩnh Long',
-        description: 'Hệ thống homestay nhà vườn cù lao An Bình, khách sạn tiện nghi và khu nghỉ dưỡng ven sông tại Vĩnh Long.',
+        name: `Dịch vụ lưu trú và Homestay ${PROVINCE_NAME}`,
+        description: `Hệ thống homestay nhà vườn, khách sạn tiện nghi và khu nghỉ dưỡng ven sông tại ${PROVINCE_NAME}.`,
       },
       {
         '@type': 'TouristDestination',
-        name: 'Vĩnh Long',
-        description: 'Điểm đến du lịch sinh thái sông nước miệt vườn Mekong.',
+        name: PROVINCE_NAME,
+        description: 'Điểm đến du lịch sinh thái sông nước miệt vườn đồng bằng sông Cửu Long.',
       },
     ],
     spatialCoverage: {
       '@type': 'Place',
-      name: 'Tỉnh Vĩnh Long',
+      name: PROVINCE_FULL_NAME,
       geo: {
         '@type': 'GeoShape',
-        box: '10.0 105.8 10.4 106.2',
+        box: SPATIAL_BOX,
       },
     },
     speakable: buildSpeakableSpecification([
@@ -2381,8 +2388,8 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: 'Danh sách cơ sở lưu trú Vĩnh Long',
-    description: 'Homestay miệt vườn cù lao An Bình, khách sạn trung tâm và khu nghỉ dưỡng sinh thái Vĩnh Long.',
+    name: `Danh sách cơ sở lưu trú ${PROVINCE_NAME}`,
+    description: `Homestay miệt vườn, khách sạn trung tâm và khu nghỉ dưỡng sinh thái ${PROVINCE_NAME}.`,
     numberOfItems: total,
     itemListElement: options.items.slice(0, 30).map((item, index) => {
       const isHomestay = (item.type || '').toLowerCase().includes('homestay') || item.name.toLowerCase().includes('homestay')
@@ -2398,7 +2405,7 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
             address: {
               '@type': 'PostalAddress',
               addressLocality: item.place_name,
-              addressRegion: 'Vĩnh Long',
+              addressRegion: PROVINCE_NAME,
               addressCountry: 'VN',
             },
           } : {}),

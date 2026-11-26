@@ -326,9 +326,13 @@ describe('launch readiness manifest', () => {
     })
   })
 
+  const routeManifestPath = () => (process.env.LAUNCH_INDEXING_POLICY_FILE
+    ? resolve(process.env.LAUNCH_INDEXING_POLICY_FILE)
+    : resolve(process.cwd(), '../config/launch-indexing-policy.json'))
+
   it('rejects built-server artifact bytes that differ from the root artifacts', async () => {
     const generator = await loadGenerator()
-    const routeSource = readFileSync(resolve(process.cwd(), '../config/launch-indexing-policy.json'))
+    const routeSource = readFileSync(routeManifestPath())
     const disclosureSource = readFileSync(resolve(process.cwd(), '../config/ai-disclosure.json'))
     const staleSource = [
       `const disclosureArtifactSource = ${JSON.stringify(disclosureSource.toString('utf8'))};`,
@@ -355,7 +359,7 @@ describe('launch readiness manifest', () => {
 
   it('rejects same-revision route artifacts with invalid schema, keys, types, or semantics', async () => {
     const generator = await loadGenerator()
-    const canonical = JSON.parse(readFileSync(resolve(process.cwd(), '../config/launch-indexing-policy.json'), 'utf8')) as RouteArtifactFixture
+    const canonical = JSON.parse(readFileSync(routeManifestPath(), 'utf8')) as RouteArtifactFixture
     const mutations = [
       { ...canonical, extra: true },
       { ...canonical, canonical_origin: 'https://example.test' },

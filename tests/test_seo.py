@@ -1,32 +1,36 @@
 from __future__ import annotations
 
+from province_config import load_province_config
 import seo
 
 
 def test_entity_jsonld_accepts_list_coordinates() -> None:
+    cfg = load_province_config()
+    secondary_area = cfg.areas[-1]
     by_id = {
-        "xa-ao-ba-om": {"id": "xa-ao-ba-om", "type": "place", "name": "Xa Ao Ba Om", "area": "tra-vinh"},
-        "ao-ba-om": {
-            "id": "ao-ba-om",
+        "xa-test": {"id": "xa-test", "type": "place", "name": "Xa Test", "area": secondary_area.slug},
+        "diem-test": {
+            "id": "diem-test",
             "type": "attraction",
-            "name": "Ao Ba Om",
-            "summary": "Diem tham quan van hoa Khmer.",
-            "placeId": "xa-ao-ba-om",
-            "coordinates": [9.934, 106.345],
-            "source": {"title": "Verified", "url": "https://example.com/ao-ba-om"},
+            "name": "Diem Test",
+            "summary": "Diem tham quan van hoa.",
+            "placeId": "xa-test",
+            "coordinates": [secondary_area.lat, secondary_area.lon],
+            "source": {"title": "Verified", "url": "https://example.com/diem-test"},
         },
     }
 
-    ld = seo.build_entity_jsonld(by_id["ao-ba-om"], by_id)
+    ld = seo.build_entity_jsonld(by_id["diem-test"], by_id)
 
     assert ld["@type"] == "TouristAttraction"
-    assert ld["geo"] == {"@type": "GeoCoordinates", "latitude": 9.934, "longitude": 106.345}
-    assert ld["address"]["addressRegion"] == "Trà Vinh"
-    assert ld["citation"]["url"] == "https://example.com/ao-ba-om"
+    assert ld["geo"] == {"@type": "GeoCoordinates", "latitude": secondary_area.lat, "longitude": secondary_area.lon}
+    assert ld["address"]["addressRegion"] == secondary_area.name
+    assert ld["citation"]["url"] == "https://example.com/diem-test"
 
 
 def test_itinerary_jsonld_keeps_fixed_detail_url_contract() -> None:
+    cfg = load_province_config()
     itinerary_ld = seo.build_itinerary_jsonld(
         {"id": "hanh-trinh-a", "title": "Hanh trinh A", "stops": []}, {}
     )
-    assert itinerary_ld["url"] == "https://vinhlong360.vn/lich-trinh/hanh-trinh-a"
+    assert itinerary_ld["url"] == f"{cfg.site_url}/lich-trinh/hanh-trinh-a"

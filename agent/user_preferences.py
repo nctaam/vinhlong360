@@ -17,6 +17,12 @@ from location_resolver import (
     is_normalized_region_id,
     is_normalized_region_label,
 )
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
+
+_PROVINCE = load_province_config()
 
 
 REGION_SCOPES = frozenset({"ward", "district", "province", "all", "unknown"})
@@ -37,27 +43,28 @@ _SOURCE_PRIORITY = {"default": 0, "ip": 1, "gps": 2, "manual": 3}
 _REGION_FIELDS = frozenset(
     {"region_id", "region_label", "region_scope", "location_source", "location_accuracy"}
 )
+_CANONICAL_REGION_ID = _PROVINCE.canonical_region_id
+_CANONICAL_REGION_LABEL = _PROVINCE.province_name
+_LEGACY_CURRENT_PROVINCES = _PROVINCE.legacy_region_ids
+_LEGACY_MANUAL_REGION_LABELS = _PROVINCE.legacy_region_labels
+
 _CANONICAL_MANUAL_REGIONS = {
-    "province-vl": {
-        "region_id": "province-vl",
-        "region_label": "Vĩnh Long",
+    _CANONICAL_REGION_ID: {
+        "region_id": _CANONICAL_REGION_ID,
+        "region_label": _CANONICAL_REGION_LABEL,
         "region_scope": "province",
         "location_source": "manual",
         "location_accuracy": "province",
     },
-    "province-bt": {
-        "region_id": "province-bt",
-        "region_label": "Bến Tre",
-        "region_scope": "province",
-        "location_source": "manual",
-        "location_accuracy": "province",
-    },
-    "province-tv": {
-        "region_id": "province-tv",
-        "region_label": "Trà Vinh",
-        "region_scope": "province",
-        "location_source": "manual",
-        "location_accuracy": "province",
+    **{
+        rid: {
+            "region_id": rid,
+            "region_label": label,
+            "region_scope": "province",
+            "location_source": "manual",
+            "location_accuracy": "province",
+        }
+        for rid, label in _LEGACY_MANUAL_REGION_LABELS.items()
     },
     None: {
         "region_id": None,
@@ -67,11 +74,6 @@ _CANONICAL_MANUAL_REGIONS = {
         "location_accuracy": "unknown",
     },
 }
-_LEGACY_CURRENT_PROVINCES = frozenset({"province-bt", "province-tv"})
-_LEGACY_MANUAL_REGION_LABELS = {
-    "province-bt": "Bến Tre",
-    "province-tv": "Trà Vinh",
-}
 
 
 def _normalize_legacy_current_province(fields: dict[str, Any]) -> dict[str, Any]:
@@ -80,8 +82,8 @@ def _normalize_legacy_current_province(fields: dict[str, Any]) -> dict[str, Any]
         return fields
     fields.update(
         {
-            "region_id": "province-vl",
-            "region_label": "Vĩnh Long",
+            "region_id": _CANONICAL_REGION_ID,
+            "region_label": _CANONICAL_REGION_LABEL,
             "region_scope": "province",
         }
     )
@@ -659,7 +661,7 @@ def quarantine_invalid_preferences_batch(limit: int = 100) -> dict[str, int]:
                     location_source = 'manual'
                     AND location_provenance_version IS NULL
                     AND (
-                        (region_id = 'province-vl' AND region_label = 'Vĩnh Long' AND region_scope = 'province' AND location_accuracy = 'province')
+                        (region_id ~ '^province-[a-z0-9-]+$' AND region_label IS NOT NULL AND btrim(region_label) <> '' AND region_scope = 'province' AND location_accuracy = 'province')
                         OR (region_id IS NULL AND region_label IS NULL AND region_scope = 'all' AND location_accuracy = 'unknown')
                     )
                 )

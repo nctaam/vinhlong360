@@ -480,7 +480,9 @@ app = FastAPI(
     ],
     lifespan=lifespan,
 )
-_raw_origins = os.environ.get("CORS_ORIGINS", "http://localhost:8360,http://localhost:3000,https://vinhlong360.vn")
+from province_config import load_province_config as _load_province_config
+_SITE_ORIGIN = _load_province_config().site_url.rstrip("/")
+_raw_origins = os.environ.get("CORS_ORIGINS", f"http://localhost:8360,http://localhost:3000,{_SITE_ORIGIN}")
 ALLOWED_ORIGINS = [o.strip() for o in _raw_origins.split(",") if o.strip()]
 _env_name = os.environ.get("ENVIRONMENT", "").strip().lower()
 if _env_name in ("production", "prod", "prd"):

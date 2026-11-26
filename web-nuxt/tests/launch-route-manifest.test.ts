@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { PROVINCE_CONFIG, PROVINCE_SITE_URL } from '../utils/provinceConfig'
 import {
   launchRouteManifest,
   parseLaunchRouteManifest,
@@ -8,7 +9,7 @@ import {
 const validManifest = {
   schema_version: 1,
   revision: 'launch-indexing-policy-v1',
-  canonical_origin: 'https://vinhlong360.vn',
+  canonical_origin: PROVINCE_SITE_URL,
   unknown_policy: 'noindex-follow-public',
   normalization: {
     percent_decode: 'utf8-once',
@@ -20,6 +21,7 @@ const validManifest = {
   },
   exact_routes: [
     { path: '/', classification: 'indexable-public', sitemap: true },
+    { path: '/am-thuc', classification: 'indexable-public', sitemap: true },
     { path: '/du-lich', classification: 'indexable-public', sitemap: true },
     { path: '/dia-diem', classification: 'indexable-public', sitemap: true },
     { path: '/san-pham', classification: 'indexable-public', sitemap: true },
@@ -37,14 +39,16 @@ const validManifest = {
     { path: '/lien-he', classification: 'indexable-public', sitemap: true },
     { path: '/chinh-sach-bao-mat', classification: 'indexable-public', sitemap: true },
     { path: '/dieu-khoan-su-dung', classification: 'indexable-public', sitemap: true },
-    { path: '/kham-pha/am-thuc', classification: 'indexable-public', sitemap: true },
+    { path: '/kham-pha/am-thuc', classification: 'noindex-follow-public', sitemap: false },
     { path: '/kham-pha/thien-nhien', classification: 'indexable-public', sitemap: true },
     { path: '/kham-pha/van-hoa', classification: 'indexable-public', sitemap: true },
     { path: '/kham-pha/lang-nghe', classification: 'indexable-public', sitemap: true },
     { path: '/kham-pha/mua-sam', classification: 'indexable-public', sitemap: true },
-    { path: '/khu-vuc/vinh-long', classification: 'indexable-public', sitemap: true },
-    { path: '/khu-vuc/ben-tre', classification: 'indexable-public', sitemap: true },
-    { path: '/khu-vuc/tra-vinh', classification: 'indexable-public', sitemap: true },
+    ...PROVINCE_CONFIG.areas.items.map(area => ({
+      path: `/khu-vuc/${area.slug}`,
+      classification: 'indexable-public' as const,
+      sitemap: true,
+    })),
     { path: '/tim-kiem', classification: 'noindex-follow-public', sitemap: false },
     { path: '/lich-van-nien', classification: 'noindex-follow-public', sitemap: false },
     { path: '/lich-trinh', classification: 'noindex-follow-public', sitemap: false },

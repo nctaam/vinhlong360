@@ -18,8 +18,13 @@ from fastapi import APIRouter, Depends
 
 from database import db
 from auth_middleware import require_user, require_pg as _require_pg
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
 
 logger = logging.getLogger("achievements")
+_AREA_COUNT = len(load_province_config().areas)
 
 router = APIRouter(prefix="/api", tags=["achievements"], dependencies=[Depends(_require_pg)])
 
@@ -32,7 +37,7 @@ ACHIEVEMENTS: list[dict] = [
     {"id": "photographer",  "name": "Nhiếp ảnh gia",     "description": "Đăng 10 bài có ảnh",        "icon": "camera",       "category": "content",  "target": 10,  "metric": "photos"},
     {"id": "explorer_5",    "name": "Nhà thám hiểm",     "description": "Ghé thăm 5 địa điểm",       "icon": "compass",      "category": "explorer", "target": 5,   "metric": "visits"},
     {"id": "explorer_20",   "name": "Lữ khách",          "description": "Ghé thăm 20 địa điểm",      "icon": "map",          "category": "explorer", "target": 20,  "metric": "visits"},
-    {"id": "local_3",       "name": "Người địa phương",  "description": "Khám phá 3 khu vực",        "icon": "home",         "category": "explorer", "target": 3,   "metric": "areas"},
+    {"id": "local_3",       "name": "Người địa phương",  "description": f"Khám phá {_AREA_COUNT} khu vực",        "icon": "home",         "category": "explorer", "target": _AREA_COUNT, "metric": "areas"},
     {"id": "social_10",     "name": "Kết nối",           "description": "Có 10 người theo dõi",      "icon": "users",        "category": "social",   "target": 10,  "metric": "followers"},
     {"id": "social_50",     "name": "Ảnh hưởng",         "description": "Có 50 người theo dõi",      "icon": "heart",        "category": "social",   "target": 50,  "metric": "followers"},
     {"id": "helpful_5",     "name": "Hữu ích",           "description": "Có 5 câu trả lời hay nhất", "icon": "bulb",         "category": "social",   "target": 5,   "metric": "best_answers"},

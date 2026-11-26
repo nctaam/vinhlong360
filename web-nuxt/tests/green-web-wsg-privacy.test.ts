@@ -12,6 +12,7 @@ import {
   SovereignVaultError,
 } from '../composables/useSovereignVault'
 import * as legalContent from '../utils/legalContent'
+import { PROVINCE_CONFIG, PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
 
 // ── Sustainable Web Design Mathematical Model ──
 const SWD_ENERGY_PER_GB = 0.81 // kWh/GB
@@ -116,7 +117,7 @@ describe('Milestone M5: Green Web WSG, Core Web Vitals & Sovereign Privacy Suite
       terroir.toggleEcoMode(true)
       expect(terroir.isEcoTerroir.value).toBe(true)
       expect(document.documentElement.getAttribute('data-eco-mode')).toBe('true')
-      expect(localStorage.getItem('vl360_eco_mode')).toBe('true')
+      expect(localStorage.getItem(`${PROVINCE_STORAGE_PREFIX}_eco_mode`)).toBe('true')
 
       terroir.toggleEcoMode(false)
       expect(terroir.isEcoTerroir.value).toBe(false)
@@ -215,7 +216,7 @@ describe('Milestone M5: Green Web WSG, Core Web Vitals & Sovereign Privacy Suite
       const cookies = legalContent.privacy.cookieInventory
       expect(cookies.length).toBeGreaterThanOrEqual(6)
       for (const cookie of cookies) {
-        expect(cookie.owner).toBe('vinhlong360')
+        expect(cookie.owner).toBe(PROVINCE_CONFIG.identity.brandName)
         expect(cookie.sameSite).toBe('Lax')
         expect(cookie.purpose).toBeTruthy()
         expect(cookie.consentControl).toBeTruthy()

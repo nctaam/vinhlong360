@@ -780,7 +780,7 @@ class TestBE18SeoOgImage:
             "images": ["/img/entities/e1.webp", "/img/entities/e1-alt.webp"],
         }
         meta = seo.build_og_meta(entity)
-        assert meta["og:image"] == "https://vinhlong360.vn/img/entities/e1.webp"
+        assert meta["og:image"] == f"{seo.SITE}/img/entities/e1.webp"
         assert meta["twitter:image"] == meta["og:image"]
 
     def test_og_entity_without_ai_image_has_no_image_meta(self):
@@ -815,8 +815,8 @@ class TestBE18SeoOgImage:
         ld = seo.build_entity_jsonld(entity, {})
         assert ld["image"] == [{
             "@type": "ImageObject",
-            "url": "https://vinhlong360.vn/img/entities/e3.webp",
-            "contentUrl": "https://vinhlong360.vn/img/entities/e3.webp",
+            "url": f"{seo.SITE}/img/entities/e3.webp",
+            "contentUrl": f"{seo.SITE}/img/entities/e3.webp",
             "name": "Photo Place — 1",
             "caption": "Ảnh minh họa do AI dựng — không phải ảnh chụp tại chỗ.",
             "description": (

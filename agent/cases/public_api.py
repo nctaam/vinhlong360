@@ -27,6 +27,12 @@ else:
 
 from .domain import PublicCaseStatus
 from .security import CaseCrypto, CaseSecurityError
+try:
+    from province_config import load_province_config
+except ImportError:
+    from ..province_config import load_province_config
+
+_PROVINCE = load_province_config()
 
 # Deliberately not named `router`: the standards resolver matches an imported
 # alias by its original symbol name, so a second module exporting `router`
@@ -36,7 +42,7 @@ case_public_router = APIRouter(prefix="/api/cases", tags=["cases"])
 ACCESS_COOKIE = "vl360_case_access"
 CSRF_COOKIE = "vl360_case_csrf"
 PROBLEM_MEDIA_TYPE = "application/problem+json"
-_PROBLEM_BASE = "https://vinhlong360.vn/problems/"
+_PROBLEM_BASE = f"{_PROVINCE.site_url.rstrip('/')}/problems/"
 _NO_STORE = {"Cache-Control": "no-store"}
 _CONTACT_RECEIPT_RE = re.compile(r"^[A-Za-z0-9_-]{8,512}={0,2}$")
 _REPORTED_KNOWN_FIELDS = frozenset({"reported_value_known", "reportedValueKnown"})
@@ -92,7 +98,8 @@ def _allowed_origin() -> str | None:
 
 
 def _production() -> bool:
-    return bool(getattr(_settings(), "IS_PRODUCTION", False))
+    s = _settings()
+    return bool(getattr(s, "is_production", False) or getattr(s, "IS_PRODUCTION", False))
 
 
 # ── Problem details ──

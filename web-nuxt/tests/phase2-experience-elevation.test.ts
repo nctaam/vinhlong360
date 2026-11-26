@@ -40,7 +40,7 @@ describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
     it('equips HomeFeatureDossier with coordinates and mapTo props', () => {
       expect(featureDossierVue).toMatch(/coordinates\?:\s*string\s*\|\s*null/)
       expect(featureDossierVue).toMatch(/mapTo\?:\s*string\s*\|\s*null/)
-      expect(featureDossierVue).toContain("coordinates: '10.254° N, 105.972° E'")
+      expect(featureDossierVue).toContain('PROVINCE_CONFIG.offlineFieldNotes?.coordsText')
     })
 
     it('renders NuxtLink for coordinates when mapTo is supplied', () => {

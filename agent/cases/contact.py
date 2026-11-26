@@ -26,7 +26,12 @@ VERIFY_ATTEMPT_LIMIT = 5
 VERIFY_ATTEMPT_WINDOW = 900
 _PUBLIC_ERROR = "invalid_case_credential"
 _DIGITS = re.compile(r"[^0-9]")
-_MESSAGE = "vinhlong360: ma xac nhan {code}. Ma het han sau 10 phut. Khong chia se ma nay."
+try:
+    from province_config import load_province_config as _load_province_config
+except ImportError:
+    from ..province_config import load_province_config as _load_province_config
+_BRAND_NAME = _load_province_config().brand_name
+_MESSAGE = f"{_BRAND_NAME}: ma xac nhan {{code}}. Ma het han sau 10 phut. Khong chia se ma nay."
 
 _DATABASE = None
 _CRYPTO = None

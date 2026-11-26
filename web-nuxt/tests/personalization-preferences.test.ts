@@ -11,6 +11,7 @@ import WhyThisDrawer from '../components/WhyThisDrawer.vue'
 import { usePersonalizationPreferences } from '../composables/usePersonalizationPreferences'
 import SettingsPage from '../pages/cai-dat.vue'
 import type { PreferenceSnapshot } from '../types/personalization'
+import { PROVINCE_CANONICAL_REGION_ID } from '../utils/provinceConfig'
 
 const apiFetchMock = vi.hoisted(() => vi.fn())
 const pageFetchMock = vi.hoisted(() => vi.fn())
@@ -797,7 +798,7 @@ describe('usePersonalizationPreferences contract', () => {
     })
     await flushUi()
     const body = () => document.body
-    ;(body().querySelector('[data-region="province-vl"]') as HTMLButtonElement).click()
+    ;(body().querySelector(`[data-region="${PROVINCE_CANONICAL_REGION_ID}"]`) as HTMLButtonElement).click()
     ;(body().querySelector('[data-action="continue"]') as HTMLButtonElement).click()
     await flushUi()
     ;(body().querySelector('[data-action="continue"]') as HTMLButtonElement).click()

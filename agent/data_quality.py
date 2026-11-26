@@ -101,8 +101,13 @@ def _is_external_url(url: Any) -> bool:
     """Valid http(s) URL that is NOT our own site (self-citation is not a source)."""
     if not is_valid_url(url):
         return False
+    if __package__:
+        from .province_config import load_province_config
+    else:
+        from province_config import load_province_config
+    domain = load_province_config().domain.lower()
     u = str(url).lower()
-    return ("//vinhlong360.vn" not in u) and ("//www.vinhlong360.vn" not in u)
+    return (f"//{domain}" not in u) and (f"//www.{domain}" not in u)
 
 
 def source_info(entity: dict[str, Any]) -> dict[str, Any]:

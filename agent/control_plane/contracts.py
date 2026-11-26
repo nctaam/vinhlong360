@@ -95,8 +95,13 @@ def problem_detail(
     correlation_id: str | None = None,
 ) -> dict[str, object]:
     """Build the stable problem envelope consumed by FE and operators."""
+    try:
+        from province_config import load_province_config
+    except ImportError:
+        from ..province_config import load_province_config
+    site_url = load_province_config().site_url.rstrip("/")
     result: dict[str, object] = {
-        "type": f"https://vinhlong360.vn/problems/{code}",
+        "type": f"{site_url}/problems/{code}",
         "title": code.replace("_", " "),
         "status": status,
         "detail": detail,

@@ -99,10 +99,14 @@ else:
 
 if __package__:
     from .launch_evidence import current_policy_evidence
+    from .province_config import load_province_config
     from .profile_access import resolve_profile_access
 else:
     from launch_evidence import current_policy_evidence  # noqa: F401  (be mat va cua test — mien entity sang goi rieng 2026-08-28)
+    from province_config import load_province_config
     from profile_access import resolve_profile_access
+
+_PROVINCE = load_province_config()
 
 # Tầng đọc entity dùng chung — tách 2026-08-28 (bước 1a của lát entities/).
 # Cả gói entities/ sắp bóc LẪN file này đều gọi; để nguyên chỗ cũ là buộc
@@ -1422,7 +1426,7 @@ def _search_users_for_contract(q: str, user: dict | None, limit: int) -> tuple[l
 def _is_current_admin_child(place: dict) -> bool:
     return (
         place.get("type") == "place"
-        and place.get("parentId") == "vinh-long"
+        and place.get("parentId") == _PROVINCE.canonical_area_slug
         and place.get("level") in {"xa", "phuong"}
     )
 
@@ -1431,7 +1435,7 @@ def _is_current_admin_child(place: dict) -> bool:
             summary="List areas with places",
             description="Returns all administrative areas grouped with their places (wards/communes). Cached for 1 hour.")
 async def list_areas(response: Response):
-    """Return the single current Vinh Long province hierarchy.
+    """Return the single current configured province hierarchy.
 
     ``area`` remains historical/editorial metadata; it is intentionally not
     used to partition the current administrative children.
@@ -1453,13 +1457,13 @@ async def list_areas(response: Response):
                 "name": p["name"],
                 "type": p["level"],
                 "level": p["level"],
-                "parentId": "vinh-long",
+                "parentId": _PROVINCE.canonical_area_slug,
             }
             for p in current_places
-        ][:124]
+        ][: _PROVINCE.ward_count]
         province = {
-            "id": "vinh-long",
-            "name": "Vĩnh Long",
+            "id": _PROVINCE.canonical_area_slug,
+            "name": _PROVINCE.province_name,
             "parentId": None,
             # Preserve the established public key while exposing the hierarchy alias.
             "places": children,
@@ -1959,20 +1963,27 @@ def _compute_homepage_area_counts(public: list[dict]) -> dict[str, int]:
     return area_counts
 
 
-_HOMEPAGE_TAGLINES = {
-    1: "Sắc xuân Vĩnh Long bên sông và vườn Tết",
-    2: "Đầu xuân ghé vườn, thử đặc sản mới",
-    3: "Tháng lễ hội đình làng và nếp xưa Nam Bộ",
-    4: "Chôl Chnăm Thmây rộn ràng phum sóc",
-    5: "Trái ngọt đầu mùa, hành trình miệt vườn bắt đầu",
-    6: "Vườn chín rộ, đặc sản địa phương lên hương",
-    7: "Mùa miệt vườn đang mở cửa",
-    8: "Vu Lan bên sông, chùa cổ và món chay",
-    9: "Trung thu miền Tây, đèn lồng và bánh dân gian",
-    10: "Ok Om Bok rộn ràng, ghe ngo trên dòng nước",
-    11: "Cuối năm ghé làng nghề, chọn quà đặc sản",
-    12: "Mùa Tết đang về, tìm quà ngon Vĩnh Long",
-}
+_HOMEPAGE_TAGLINES = (
+    {
+        1: "Sắc xuân Vĩnh Long bên sông và vườn Tết",
+        2: "Đầu xuân ghé vườn, thử đặc sản mới",
+        3: "Tháng lễ hội đình làng và nếp xưa Nam Bộ",
+        4: "Chôl Chnăm Thmây rộn ràng phum sóc",
+        5: "Trái ngọt đầu mùa, hành trình miệt vườn bắt đầu",
+        6: "Vườn chín rộ, đặc sản địa phương lên hương",
+        7: "Mùa miệt vườn đang mở cửa",
+        8: "Vu Lan bên sông, chùa cổ và món chay",
+        9: "Trung thu miền Tây, đèn lồng và bánh dân gian",
+        10: "Ok Om Bok rộn ràng, ghe ngo trên dòng nước",
+        11: "Cuối năm ghé làng nghề, chọn quà đặc sản",
+        12: "Mùa Tết đang về, tìm quà ngon Vĩnh Long",
+    }
+    if _PROVINCE.slug == "vinhlong360"
+    else {
+        m: _PROVINCE.tagline
+        for m in range(1, 13)
+    }
+)
 
 
 def _resolve_seasonal_tagline(month: int) -> str:
@@ -1987,7 +1998,7 @@ def _resolve_seasonal_tagline(month: int) -> str:
         logger.warning("Failed to load seasonal taglines override", exc_info=True)
         seasonal_tagline = ""
     if not seasonal_tagline:
-        seasonal_tagline = _HOMEPAGE_TAGLINES.get(month, "Khám phá Vĩnh Long theo cách của người bản địa")
+        seasonal_tagline = _HOMEPAGE_TAGLINES.get(month, _PROVINCE.tagline)
     return seasonal_tagline
 
 
@@ -2079,7 +2090,24 @@ _LEAD_MAX_SUMMARY = 400     # dài hơn thì kẹp 2 dòng cắt giữa ý
 _LEAD_MAX_NAME = 42         # dài hơn thì vỡ dòng ở cỡ chữ tin chính
 
 _RE_STALE_LEVEL = re.compile(r"\bhuyen\b", re.IGNORECASE)
-_RE_STALE_PROVINCE = re.compile(r"(ben\s*tre|tra\s*vinh)", re.IGNORECASE)
+
+
+def _legacy_province_regex():
+    if _PROVINCE.slug == "vinhlong360":
+        return re.compile(r"(ben\s*tre|tra\s*vinh)", re.IGNORECASE)
+    from unicodedata import normalize as _ud_norm
+    tokens = []
+    for name in _PROVINCE.legacy_province_names:
+        folded = "".join(ch for ch in _ud_norm("NFD", name) if ord(ch) < 0x300 or ord(ch) > 0x36F)
+        folded = folded.replace("đ", "d").replace("Đ", "D").strip().lower()
+        parts = [re.escape(p) for p in folded.split() if p]
+        if parts:
+            tokens.append(r"\s*".join(parts))
+    pattern = "(" + "|".join(tokens) + ")" if tokens else r"(?!x)x"
+    return re.compile(pattern, re.IGNORECASE)
+
+
+_RE_STALE_PROVINCE = _legacy_province_regex()
 # Dấu lịch sử dò trên chuỗi CÒN DẤU, không dò trên chuỗi đã bỏ dấu. Bản đầu là
 # r"\b(cu|truoc)\b" chạy SAU khi bỏ dấu, nên mọi âm tiết cù/củ/cú/cứ/cụ/cư đều
 # thành token "cu" và được tính là đã ghi "cũ" — cổng §1.6 fail-OPEN. Đo trên
@@ -3155,13 +3183,13 @@ async def transparency_report(response: Response):
     """ND 147/2024 transparency: moderation policy, contact, takedown SLA."""
     response.headers["Cache-Control"] = "public, max-age=86400, stale-while-revalidate=172800"
     return {
-        "platform": "VinhLong360",
-        "legal_entity": "Cá nhân vận hành — vinhlong360.vn",
-        "contact_email": "lienhe@vinhlong360.vn",
+        "platform": _PROVINCE.brand_display_name,
+        "legal_entity": f"Cá nhân vận hành — {_PROVINCE.domain}",
+        "contact_email": _PROVINCE.contact_email,
         "content_policy": {
             "moderation": "Tất cả nội dung người dùng được kiểm duyệt tự động trước khi hiển thị.",
             "takedown_sla_hours": 24,
-            "appeal_process": "Gửi email đến lienhe@vinhlong360.vn trong 7 ngày.",
+            "appeal_process": f"Gửi email đến {_PROVINCE.contact_email} trong 7 ngày.",
             "prohibited_content": [
                 "Vi phạm pháp luật Việt Nam",
                 "Thông tin sai sự thật gây hoang mang",

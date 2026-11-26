@@ -360,7 +360,11 @@ _PROSE_PATCHES: dict[str, tuple[str | None, str | None]] = {
 
 
 def _apply_prose_patch(e: dict, eid: str) -> dict:
-    if eid not in _PROSE_PATCHES:
+    if __package__:
+        from .province_config import load_province_config
+    else:
+        from province_config import load_province_config
+    if load_province_config().slug != "vinhlong360" or eid not in _PROSE_PATCHES:
         return e
     s_patch, d_patch = _PROSE_PATCHES[eid]
     out = dict(e)
@@ -428,9 +432,14 @@ def _clean_trailing_double_dot(desc: str) -> str:
 def _clean_place_summary(s: str) -> str:
     if "thuộc huyện" not in s:
         return s
+    if __package__:
+        from .province_config import load_province_config
+    else:
+        from province_config import load_province_config
+    pname = load_province_config().province_name
     return re.sub(
-        r"thuộc huyện ([^,]+?)(?:\s*\(cũ\))?,\s*tỉnh Vĩnh Long",
-        r"thuộc tỉnh Vĩnh Long (khu vực \1 cũ)",
+        rf"thuộc huyện ([^,]+?)(?:\s*\(cũ\))?,\s*tỉnh {re.escape(pname)}",
+        rf"thuộc tỉnh {pname} (khu vực \1 cũ)",
         s,
     )
 
@@ -472,7 +481,11 @@ def _repair_trunc_price(desc: str, attrs: dict) -> str:
 
 
 def _repair_mojibake(e: dict, eid: str) -> dict:
-    if eid in _MOJIBAKE_FIXES and "?" in str(e.get("description") or ""):
+    if __package__:
+        from .province_config import load_province_config
+    else:
+        from province_config import load_province_config
+    if load_province_config().slug == "vinhlong360" and eid in _MOJIBAKE_FIXES and "?" in str(e.get("description") or ""):
         return {**e, "description": _MOJIBAKE_FIXES[eid]}
     return e
 

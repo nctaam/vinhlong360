@@ -118,6 +118,7 @@ import { entityPath } from '~/utils/routePaths'
 import { resolveFreshnessStatus, resolveRegionalAccent, resolveSourceTier } from '~/utils/regionalColor'
 import { normalizeCoords } from '~/composables/useCoords'
 import { useNDAMap, type NDAMapState } from '~/composables/useNDAMap'
+import { PROVINCE_MAP_CENTER, PROVINCE_MAP_ZOOM } from '~/utils/provinceConfig'
 import { yieldToMain } from '~/utils/yieldToMain'
 
 type MapListResult = Entity & {
@@ -128,7 +129,7 @@ type MapListResult = Entity & {
 }
 
 type PublicMapState = 'loading' | 'ready' | 'partial' | 'stale' | 'error' | 'offline'
-const DEFAULT_VIEWPORT: MapViewport = { center: [106, 10.25], zoom: 10 }
+const DEFAULT_VIEWPORT: MapViewport = { center: [...PROVINCE_MAP_CENTER], zoom: PROVINCE_MAP_ZOOM }
 
 const props = withDefaults(defineProps<{
   results: MapListResult[]

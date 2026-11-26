@@ -2,7 +2,8 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import ThemeModeControl from '../components/shell/ThemeModeControl.vue'
-import { useAccessibilityProfile } from '../composables/useAccessibilityProfile'
+import { ACCESSIBILITY_STORAGE_KEY, useAccessibilityProfile } from '../composables/useAccessibilityProfile'
+import { PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
 
 const colorMode = vi.hoisted(() => ({ value: 'dark' as unknown, preference: 'dark' as unknown }))
 mockNuxtImport('useColorMode', () => () => colorMode)
@@ -47,17 +48,17 @@ describe('public theme mode control', () => {
     await light.trigger('click')
     expect(colorMode.preference).toBe('light')
     expect(document.documentElement.dataset.theme).toBe('parchment')
-    expect(JSON.parse(localStorage.getItem('vl360-accessibility-profile') || '{}')).toMatchObject({ theme: 'parchment' })
+    expect(JSON.parse(localStorage.getItem(ACCESSIBILITY_STORAGE_KEY) || '{}')).toMatchObject({ theme: 'parchment' })
     expect(document.activeElement).toBe(light.element)
   })
 
   it('hydrates the explicit Parchment choice even when legacy color-mode storage disagrees', async () => {
-    localStorage.setItem('vl360-accessibility-profile', JSON.stringify({
+    localStorage.setItem(ACCESSIBILITY_STORAGE_KEY, JSON.stringify({
       theme: 'parchment',
       density: 'comfortable',
       textScale: 1,
     }))
-    localStorage.setItem('vl360-color-mode', 'dark')
+    localStorage.setItem(`${PROVINCE_STORAGE_PREFIX}-color-mode`, 'dark')
     const wrapper = await mountSuspended(ThemeModeControl, { attachTo: document.body })
     wrappers.push(wrapper)
 

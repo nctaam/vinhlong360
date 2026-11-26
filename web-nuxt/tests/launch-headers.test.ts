@@ -281,7 +281,10 @@ describe('exact launch response header authority', () => {
 
 describe('request-scoped launch decision middleware', () => {
   it('uses the exact raw canonical artifact bytes for build evidence', () => {
-    const route = readFileSync(resolve(process.cwd(), '../config/launch-indexing-policy.json'))
+    const routePath = process.env.LAUNCH_INDEXING_POLICY_FILE
+      ? resolve(process.env.LAUNCH_INDEXING_POLICY_FILE)
+      : resolve(process.cwd(), '../config/launch-indexing-policy.json')
+    const route = readFileSync(routePath)
     const disclosure = readFileSync(resolve(process.cwd(), '../config/ai-disclosure.json'))
 
     expect(launchBuildEvidence).toEqual({

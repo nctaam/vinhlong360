@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { buildSeasonalitySchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG, PROVINCE_SITE_URL } from '../utils/provinceConfig'
 
 describe('Milestone 139: Seasonal Almanac, Mekong River Tides & Stitch Tactile Ergonomics', () => {
   const root = resolve(process.cwd())
@@ -18,7 +19,7 @@ describe('Milestone 139: Seasonal Almanac, Mekong River Tides & Stitch Tactile E
           { id: 'chom-chom-binh-hoa-phuoc', name: 'Chôm chôm Bình Hòa Phước', type: 'product' },
           { id: 'sau-rieng-ri6', name: 'Sầu riêng Ri6 Long Hồ', type: 'product' },
         ],
-        canonicalUrl: 'https://vinhlong360.vn/theo-mua',
+        canonicalUrl: `${PROVINCE_SITE_URL}/theo-mua`,
       })
 
       const nodes = graph['@graph'] as any[]
@@ -26,8 +27,8 @@ describe('Milestone 139: Seasonal Almanac, Mekong River Tides & Stitch Tactile E
       expect(collection).toBeDefined()
       expect(collection.name).toContain('Tháng 6')
       expect(collection.about).toBeDefined()
-      expect(collection.about.name).toBe('Tỉnh Vĩnh Long')
-      expect(collection.about.geo.box).toBe('9.8 105.8 10.4 106.7')
+      expect(collection.about.name).toBe(PROVINCE_CONFIG.identity.provinceFullName)
+      expect(collection.about.geo.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
 
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()
@@ -40,7 +41,7 @@ describe('Milestone 139: Seasonal Almanac, Mekong River Tides & Stitch Tactile E
       expect(itemList.numberOfItems).toBe(18)
       expect(itemList.itemListElement).toHaveLength(2)
       expect(itemList.itemListElement[0].name).toBe('Chôm chôm Bình Hòa Phước')
-      expect(itemList.itemListElement[0].url).toBe('https://vinhlong360.vn/dia-diem/chom-chom-binh-hoa-phuoc')
+      expect(itemList.itemListElement[0].url).toBe(`${PROVINCE_SITE_URL}/dia-diem/chom-chom-binh-hoa-phuoc`)
 
       // FAQPage
       const faq = nodes.find(n => n['@type'] === 'FAQPage')

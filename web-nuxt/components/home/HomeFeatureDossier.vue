@@ -49,20 +49,20 @@
           v-if="mapTo"
           :to="mapTo"
           class="home-feature-dossier__coords home-feature-dossier__coords--link"
-          :data-geo-coordinates="coordinates || '10.254° N, 105.972° E'"
-          :title="`Xem vị trí trên bản đồ (${coordinates || '10.254° N, 105.972° E'})`"
+          :data-geo-coordinates="coordinates || defaultCoordsText"
+          :title="`Xem vị trí trên bản đồ (${coordinates || defaultCoordsText})`"
         >
           <IconLine name="compass" aria-hidden="true" />
-          <span>{{ coordinates || '10.254° N, 105.972° E' }}</span>
+          <span>{{ coordinates || defaultCoordsText }}</span>
         </NuxtLink>
         <span
           v-else
           class="home-feature-dossier__coords"
-          :data-geo-coordinates="coordinates || '10.254° N, 105.972° E'"
-          :title="`Tọa độ thực địa: ${coordinates || '10.254° N, 105.972° E'}`"
+          :data-geo-coordinates="coordinates || defaultCoordsText"
+          :title="`Tọa độ thực địa: ${coordinates || defaultCoordsText}`"
         >
           <IconLine name="compass" aria-hidden="true" />
-          <span>{{ coordinates || '10.254° N, 105.972° E' }}</span>
+          <span>{{ coordinates || defaultCoordsText }}</span>
         </span>
         <SourceMark
           :tier="sourceTier"
@@ -101,9 +101,11 @@
 <script setup lang="ts">
 import SourceMark from '~/components/SourceMark.vue'
 import type { ImageDescriptor } from '~/types/image'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 import type { SourceTier } from '~/utils/regionalColor'
 
 const isRemote = isRemoteUrl
+const defaultCoordsText = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
 
 withDefaults(defineProps<{
   eyebrow: string
@@ -127,7 +129,7 @@ withDefaults(defineProps<{
   sourceTitle: undefined,
   sourceUrl: undefined,
   verifiedAt: undefined,
-  coordinates: '10.254° N, 105.972° E',
+  coordinates: undefined,
   mapTo: undefined,
 })
 </script>

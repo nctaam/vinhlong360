@@ -25,23 +25,29 @@ from urllib.parse import urlencode
 from pinned_http import EgressPolicy, PinnedHTTPClient
 from search_contract import normalize_search_text
 from versioned_json_store import atomic_write_json
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
 
 logger = logging.getLogger(__name__)
+_PROVINCE = load_province_config()
 
 AGENT_DIR = Path(__file__).resolve().parent
 DATA_DIR = AGENT_DIR / "data"
 DATA_DIR.mkdir(exist_ok=True)
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
-# Bounding box of merged Vĩnh Long (Vĩnh Long + Bến Tre + Trà Vinh).
-LAT_MIN, LAT_MAX = 9.40, 10.55
-LON_MIN, LON_MAX = 105.70, 106.85
+# Bounding box of configured province.
+_BBOX = _PROVINCE.schema_bbox
+LAT_MIN, LAT_MAX = _BBOX["lat"]
+LON_MIN, LON_MAX = _BBOX["lng"]
 # OpenMap.vn bounds = left,top,right,bottom = lon_min,lat_max,lon_max,lat_min
 _VIEWBOX = f"{LON_MIN},{LAT_MAX},{LON_MAX},{LAT_MIN}"
 
 NOMINATIM = "https://mapapis.openmap.vn/v1/geocode/forward"
 NOMINATIM_ORIGIN = "https://mapapis.openmap.vn"
-USER_AGENT = "vinhlong360-agent/1.0 (tourism knowledge-base geocoder)"
+USER_AGENT = f"{_PROVINCE.slug}-agent/1.0 (tourism knowledge-base geocoder)"
 MIN_INTERVAL = 1.1  # seconds between requests (politeness)
 
 _NOMINATIM_EGRESS_POLICY = EgressPolicy(
@@ -257,12 +263,14 @@ def _query_nominatim(query: str) -> list | None:
     return None
 
 
-def geocode(name: str, region: str = "Vĩnh Long", use_cache: bool = True) -> list | None:
+def geocode(name: str, region: str | None = None, use_cache: bool = True) -> list | None:
     """Return [lat, lon] for a place name within the province, or None.
 
     Tries "<name>, <region>" first, then "<name>" alone (viewbox keeps it local).
     Caches both hits and misses.
     """
+    if region is None:
+        region = _PROVINCE.province_name
     if not name or len(name.strip()) < 3:
         return None
     cache = _load_cache()

@@ -13,6 +13,7 @@ export const PROVINCE_TEST_FILES = [
   'home-deep-simplify.test.ts',
   'home-editorial-e2e.test.ts',
   'location-consent.test.ts',
+  'province-vinhlong-snapshot.test.ts',
   'river-ecology-routes.test.ts',
   'seo-tinh-hop-nhat.test.ts',
   'smoke.test.ts',

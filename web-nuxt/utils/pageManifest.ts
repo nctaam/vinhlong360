@@ -9,6 +9,20 @@
 // else the `default` below. So these defaults stay the canonical content and
 // the site renders identically when no override exists / Postgres is down.
 
+import { PROVINCE_CONFIG } from './provinceConfig'
+
+const _BRAND = PROVINCE_CONFIG.identity.brandName
+const _DOMAIN = PROVINCE_CONFIG.identity.domain
+const _PNAME = PROVINCE_CONFIG.identity.provinceName
+const _PFULL = PROVINCE_CONFIG.identity.provinceFullName
+const _WARD_COUNT = PROVINCE_CONFIG.identity.wardCount
+const _AREA_COUNT = PROVINCE_CONFIG.areas.items.length
+const _MERGED_DATE = PROVINCE_CONFIG.identity.mergedDate
+const _LEGACY_CSV = PROVINCE_CONFIG.identity.legacyProvinceNames.join(', ')
+const _MERGED_FROM_DOTS = PROVINCE_CONFIG.identity.mergedFrom.join(' · ')
+const _LEGACY_NOTE = _LEGACY_CSV ? `gồm các vùng ${_LEGACY_CSV} trước ${_MERGED_DATE}` : `${_AREA_COUNT} vùng trước ${_MERGED_DATE}`
+const _MERGED_TAG = `${_AREA_COUNT} vùng trước ${_MERGED_DATE}`
+
 export type PageFieldType = 'text' | 'textarea' | 'url'
 
 export interface PageField {
@@ -51,22 +65,22 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'du_lich', title: 'Du lịch & trải nghiệm', icon: 'leaf', route: '/du-lich',
     fields: heroSeoFields({
       heroTitle: 'Du lịch & trải nghiệm',
-      heroSubtitle: 'Miệt vườn sông nước, cù lao xanh mát, làng nghề trăm năm — khám phá Vĩnh Long theo cách của người bản địa.',
-      seoTitle: 'Du lịch Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) — vinhlong360',
-      seoDescription: 'Trải nghiệm bản địa, điểm tham quan, lưu trú, làng nghề và ẩm thực khắp tỉnh Vĩnh Long hợp nhất (gồm các vùng Bến Tre, Trà Vinh trước 7-2025). Lọc theo loại hình, mùa vụ và khu vực.',
-      ogTitle: 'Du lịch Vĩnh Long — vinhlong360',
-      ogDescription: 'Trải nghiệm miệt vườn, điểm tham quan, làng nghề và ẩm thực khắp Vĩnh Long.',
+      heroSubtitle: `Miệt vườn sông nước, cù lao xanh mát, làng nghề trăm năm — khám phá ${_PNAME} theo cách của người bản địa.`,
+      seoTitle: `Du lịch ${_PFULL} hợp nhất (${_MERGED_TAG}) — ${_BRAND}`,
+      seoDescription: `Trải nghiệm bản địa, điểm tham quan, lưu trú, làng nghề và ẩm thực khắp ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}). Lọc theo loại hình, mùa vụ và khu vực.`,
+      ogTitle: `Du lịch ${_PNAME} — ${_BRAND}`,
+      ogDescription: `Trải nghiệm miệt vườn, điểm tham quan, làng nghề và ẩm thực khắp ${_PNAME}.`,
     }),
   },
   ocop: {
     slug: 'ocop', title: 'Sản phẩm OCOP', icon: 'star', route: '/ocop',
     fields: heroSeoFields({
       heroTitle: 'Sản phẩm OCOP',
-      heroSubtitle: 'Mỗi xã một sản phẩm — sản phẩm đạt chuẩn OCOP từ tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025), chất lượng được chứng nhận.',
-      seoTitle: 'Sản phẩm OCOP Vĩnh Long — Mỗi xã một sản phẩm — vinhlong360',
-      seoDescription: 'Sản phẩm đạt chuẩn OCOP (Mỗi xã một sản phẩm) từ tỉnh Vĩnh Long hợp nhất (gồm vùng Bến Tre, Trà Vinh trước 7-2025) — đặc sản theo mùa, xếp hạng sao. Lọc theo số sao, khu vực và mùa vụ.',
-      ogTitle: 'Sản phẩm OCOP Vĩnh Long — vinhlong360',
-      ogDescription: 'Sản phẩm đạt chuẩn OCOP 3-5 sao từ tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
+      heroSubtitle: `Mỗi xã một sản phẩm — sản phẩm đạt chuẩn OCOP từ ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}), chất lượng được chứng nhận.`,
+      seoTitle: `Sản phẩm OCOP ${_PNAME} — Mỗi xã một sản phẩm — ${_BRAND}`,
+      seoDescription: `Sản phẩm đạt chuẩn OCOP (Mỗi xã một sản phẩm) từ ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}) — đặc sản theo mùa, xếp hạng sao. Lọc theo số sao, khu vực và mùa vụ.`,
+      ogTitle: `Sản phẩm OCOP ${_PNAME} — ${_BRAND}`,
+      ogDescription: `Sản phẩm đạt chuẩn OCOP 3-5 sao từ ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
     }),
   },
   san_pham: {
@@ -74,9 +88,9 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     fields: heroSeoFields({
       heroTitle: 'Đặc sản địa phương',
       heroSubtitle: 'Trái cây theo mùa, đặc sản làm quà, sản phẩm OCOP — biết mùa nào ngon, mua ở đâu, ai sản xuất.',
-      seoTitle: 'Đặc sản & sản phẩm OCOP Vĩnh Long — vinhlong360',
-      seoDescription: 'Đặc sản & sản phẩm OCOP Vĩnh Long theo mùa — biết mùa nào ngon, mua ở đâu, ai sản xuất. Lọc theo mùa vụ, sao OCOP và khu vực.',
-      ogTitle: 'Đặc sản Vĩnh Long theo mùa — vinhlong360',
+      seoTitle: `Đặc sản & sản phẩm OCOP ${_PNAME} — ${_BRAND}`,
+      seoDescription: `Đặc sản & sản phẩm OCOP ${_PNAME} theo mùa — biết mùa nào ngon, mua ở đâu, ai sản xuất. Lọc theo mùa vụ, sao OCOP và khu vực.`,
+      ogTitle: `Đặc sản ${_PNAME} theo mùa — ${_BRAND}`,
       ogDescription: 'Sản phẩm OCOP, trái cây, đặc sản miệt vườn theo mùa vụ.',
     }),
   },
@@ -84,55 +98,55 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'luu_tru', title: 'Lưu trú', icon: 'home', route: '/luu-tru',
     fields: heroSeoFields({
       heroTitle: 'Lưu trú',
-      heroSubtitle: 'Homestay miệt vườn, nhà nghỉ ven sông, khách sạn phố — chọn nơi nghỉ phù hợp cho chuyến đi Vĩnh Long.',
-      seoTitle: 'Lưu trú Vĩnh Long — Homestay, nhà vườn, khách sạn — vinhlong360',
-      seoDescription: 'Homestay, nhà vườn, khách sạn và nơi nghỉ ở tỉnh Vĩnh Long hợp nhất (gồm vùng Bến Tre, Trà Vinh trước 7-2025) — chọn chỗ ở phù hợp cho chuyến đi.',
-      ogTitle: 'Lưu trú Vĩnh Long — vinhlong360',
-      ogDescription: 'Homestay, nhà vườn, khách sạn và nơi nghỉ ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
+      heroSubtitle: `Homestay miệt vườn, nhà nghỉ ven sông, khách sạn phố — chọn nơi nghỉ phù hợp cho chuyến đi ${_PNAME}.`,
+      seoTitle: `Lưu trú ${_PNAME} — Homestay, nhà vườn, khách sạn — ${_BRAND}`,
+      seoDescription: `Homestay, nhà vườn, khách sạn và nơi nghỉ ở ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}) — chọn chỗ ở phù hợp cho chuyến đi.`,
+      ogTitle: `Lưu trú ${_PNAME} — ${_BRAND}`,
+      ogDescription: `Homestay, nhà vườn, khách sạn và nơi nghỉ ở ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
     }),
   },
   le_hoi: {
     slug: 'le_hoi', title: 'Lễ hội truyền thống', icon: 'calendar', route: '/le-hoi',
     fields: heroSeoFields({
       heroTitle: 'Lễ hội truyền thống',
-      heroSubtitle: 'Lễ hội đình miếu, lễ Khmer, Nghinh Ông, giỗ danh nhân — truyền thống văn hóa 3 vùng tỉnh Vĩnh Long hợp nhất (trước 7-2025).',
-      seoTitle: 'Lễ hội truyền thống — vinhlong360',
-      seoDescription: 'Lễ hội đình miếu, lễ Khmer, Nghinh Ông, giỗ danh nhân — truyền thống văn hóa tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-      ogTitle: 'Lễ hội truyền thống — vinhlong360',
-      ogDescription: 'Lịch lễ hội truyền thống Vĩnh Long: Kỳ Yên, Ok Om Bok, Nghinh Ông, giỗ danh nhân và hơn thế.',
+      heroSubtitle: `Lễ hội đình miếu, văn hóa dân gian, giỗ danh nhân — truyền thống văn hóa ${_AREA_COUNT} vùng ${_PFULL.toLowerCase()} hợp nhất (trước ${_MERGED_DATE}).`,
+      seoTitle: `Lễ hội truyền thống — ${_BRAND}`,
+      seoDescription: `Lễ hội đình miếu, văn hóa dân gian, giỗ danh nhân — truyền thống văn hóa ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
+      ogTitle: `Lễ hội truyền thống — ${_BRAND}`,
+      ogDescription: `Lịch lễ hội truyền thống ${_PNAME}: lễ hội dân gian, văn hóa cộng đồng, giỗ danh nhân và hơn thế.`,
     }),
   },
   su_kien: {
     slug: 'su_kien', title: 'Sự kiện', icon: 'calendar', route: '/su-kien',
     fields: heroSeoFields({
       heroTitle: 'Sự kiện',
-      heroSubtitle: 'Sự kiện văn hóa, hội chợ, festival và hoạt động sắp diễn ra tại tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-      seoTitle: 'Sự kiện — vinhlong360',
-      seoDescription: 'Sự kiện văn hóa, hội chợ, festival và hoạt động sắp diễn ra tại tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-      ogTitle: 'Sự kiện — vinhlong360',
-      ogDescription: 'Lịch sự kiện Vĩnh Long: hội chợ, festival, marathon và hơn thế.',
+      heroSubtitle: `Sự kiện văn hóa, hội chợ, festival và hoạt động sắp diễn ra tại ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
+      seoTitle: `Sự kiện — ${_BRAND}`,
+      seoDescription: `Sự kiện văn hóa, hội chợ, festival và hoạt động sắp diễn ra tại ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
+      ogTitle: `Sự kiện — ${_BRAND}`,
+      ogDescription: `Lịch sự kiện ${_PNAME}: hội chợ, festival, hoạt động cộng đồng và hơn thế.`,
     }),
   },
   theo_mua: {
     slug: 'theo_mua', title: 'Theo mùa', icon: 'calendar', route: '/theo-mua',
     fields: [
       { field: 'hero_title', label: 'Tiêu đề hero (H1)', input_type: 'text', default: 'Tháng {month} — đi đâu, ăn gì?', description: 'Để trống = tự điền tháng hiện tại. Nhập text = cố định (mất số tháng động).' },
-      { field: 'hero_subtitle', label: 'Mô tả hero', input_type: 'textarea', default: 'Trải nghiệm, đặc sản & món ăn đang vào mùa ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).' },
-      { field: 'seo_title', label: 'SEO title', input_type: 'text', default: 'Theo mùa: đi đâu, ăn gì ở Vĩnh Long — vinhlong360', description: 'Để trống = tự điền tháng hiện tại.' },
-      { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: 'Trải nghiệm, đặc sản và món ăn đang vào mùa theo từng tháng tại tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).' },
-      { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: 'Bản đồ trải nghiệm theo mùa — vinhlong360' },
-      { field: 'og_description', label: 'OG description', input_type: 'textarea', default: 'Tháng này Vĩnh Long có gì? Khám phá đặc sản & trải nghiệm đúng mùa.' },
+      { field: 'hero_subtitle', label: 'Mô tả hero', input_type: 'textarea', default: `Trải nghiệm, đặc sản & món ăn đang vào mùa ở ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).` },
+      { field: 'seo_title', label: 'SEO title', input_type: 'text', default: `Theo mùa: đi đâu, ăn gì ở ${_PNAME} — ${_BRAND}`, description: 'Để trống = tự điền tháng hiện tại.' },
+      { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: `Trải nghiệm, đặc sản và món ăn đang vào mùa theo từng tháng tại ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).` },
+      { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: `Bản đồ trải nghiệm theo mùa — ${_BRAND}` },
+      { field: 'og_description', label: 'OG description', input_type: 'textarea', default: `Tháng này ${_PNAME} có gì? Khám phá đặc sản & trải nghiệm đúng mùa.` },
     ],
   },
   danh_ba: {
     slug: 'danh_ba', title: 'Danh bạ hành chính', icon: 'building', route: '/danh-ba',
     fields: heroSeoFields({
       heroTitle: 'Danh bạ hành chính',
-      heroSubtitle: 'Địa chỉ & liên hệ UBND, công an và cơ quan công vụ theo từng xã/phường của tỉnh Vĩnh Long (sau hợp nhất: Vĩnh Long · Bến Tre · Trà Vinh trước 7-2025).',
-      seoTitle: 'Danh bạ hành chính xã/phường — vinhlong360',
-      seoDescription: 'Địa chỉ, số điện thoại UBND, công an và cơ quan công vụ theo 124 xã/phường tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025).',
-      ogTitle: 'Danh bạ hành chính xã/phường — vinhlong360',
-      ogDescription: 'Địa chỉ, số điện thoại UBND, công an và cơ quan công vụ theo 124 xã/phường tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025).',
+      heroSubtitle: `Địa chỉ & liên hệ UBND, công an và cơ quan công vụ theo từng xã/phường của ${_PFULL.toLowerCase()} (sau hợp nhất: ${_MERGED_FROM_DOTS} trước ${_MERGED_DATE}).`,
+      seoTitle: `Danh bạ hành chính xã/phường — ${_BRAND}`,
+      seoDescription: `Địa chỉ, số điện thoại UBND, công an và cơ quan công vụ theo ${_WARD_COUNT} xã/phường ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}).`,
+      ogTitle: `Danh bạ hành chính xã/phường — ${_BRAND}`,
+      ogDescription: `Địa chỉ, số điện thoại UBND, công an và cơ quan công vụ theo ${_WARD_COUNT} xã/phường ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}).`,
     }),
   },
   tuyen_duong: {
@@ -140,31 +154,31 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     fields: heroSeoFields({
       heroTitle: 'Tuyến đường gợi ý',
       heroSubtitle: 'Các vòng khám phá tự lái / xe máy qua miệt vườn, làng nghề và văn hóa bản địa — chọn vòng, lên xe và đi.',
-      seoTitle: 'Tuyến đường gợi ý — Vòng khám phá Vĩnh Long — vinhlong360',
-      seoDescription: 'Các tuyến đường tự khám phá qua miệt vườn, làng nghề và văn hóa tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025). Vòng trái cây, vòng dừa, vòng chùa Khmer.',
-      ogTitle: 'Tuyến đường gợi ý — vinhlong360',
-      ogDescription: 'Vòng trái cây, vòng dừa, vòng chùa Khmer — tuyến tự khám phá Vĩnh Long.',
+      seoTitle: `Tuyến đường gợi ý — Vòng khám phá ${_PNAME} — ${_BRAND}`,
+      seoDescription: `Các tuyến đường tự khám phá qua miệt vườn, làng nghề và văn hóa ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
+      ogTitle: `Tuyến đường gợi ý — ${_BRAND}`,
+      ogDescription: `Tuyến tự khám phá miệt vườn, làng nghề và văn hóa ${_PNAME}.`,
     }),
   },
   cong_dong: {
     slug: 'cong_dong', title: 'Cộng đồng', icon: 'message', route: '/cong-dong',
     fields: [
-      { field: 'hero_title', label: 'Tiêu đề (ẩn, cho screen-reader & SEO)', input_type: 'text', default: 'Cộng đồng vinhlong360' },
-      { field: 'seo_title', label: 'SEO title', input_type: 'text', default: 'Cộng đồng du lịch Vĩnh Long — vinhlong360' },
-      { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: 'Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng yêu du lịch tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).' },
-      { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: 'Cộng đồng — vinhlong360' },
-      { field: 'og_description', label: 'OG description', input_type: 'textarea', default: 'Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng yêu du lịch Vĩnh Long.' },
+      { field: 'hero_title', label: 'Tiêu đề (ẩn, cho screen-reader & SEO)', input_type: 'text', default: `Cộng đồng ${_BRAND}` },
+      { field: 'seo_title', label: 'SEO title', input_type: 'text', default: `Cộng đồng du lịch ${_PNAME} — ${_BRAND}` },
+      { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng yêu du lịch ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).` },
+      { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: `Cộng đồng — ${_BRAND}` },
+      { field: 'og_description', label: 'OG description', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng yêu du lịch ${_PNAME}.` },
     ],
   },
   tim_kiem: {
     slug: 'tim_kiem', title: 'Tìm kiếm', icon: 'search', route: '/tim-kiem',
     fields: heroSeoFields({
       heroTitle: 'Tìm kiếm',
-      heroSubtitle: 'Tìm đặc sản, trải nghiệm, lưu trú, lễ hội — mọi thứ về tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-      seoTitle: 'Tìm kiếm — vinhlong360',
-      seoDescription: 'Tìm kiếm đặc sản, trải nghiệm, lưu trú tại Vĩnh Long.',
-      ogTitle: 'Tìm kiếm — vinhlong360',
-      ogDescription: 'Tìm kiếm đặc sản, trải nghiệm, lưu trú tại Vĩnh Long.',
+      heroSubtitle: `Tìm đặc sản, trải nghiệm, lưu trú, lễ hội — mọi thứ về ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
+      seoTitle: `Tìm kiếm — ${_BRAND}`,
+      seoDescription: `Tìm kiếm đặc sản, trải nghiệm, lưu trú tại ${_PNAME}.`,
+      ogTitle: `Tìm kiếm — ${_BRAND}`,
+      ogDescription: `Tìm kiếm đặc sản, trải nghiệm, lưu trú tại ${_PNAME}.`,
     }),
   },
   lich_van_nien: {
@@ -172,9 +186,9 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     fields: heroSeoFields({
       heroTitle: 'Lịch vạn niên',
       heroSubtitle: 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí. Toàn bộ con số trên trang được tính tại chỗ theo thuật toán thiên văn, không tra bảng chép sẵn.',
-      seoTitle: 'Lịch vạn niên — âm lịch, can chi, tiết khí | vinhlong360',
+      seoTitle: `Lịch vạn niên — âm lịch, can chi, tiết khí | ${_BRAND}`,
       seoDescription: 'Tra âm lịch, can chi ngày/tháng/năm và tiết khí theo múi giờ Việt Nam UTC+7. Đổi ngày dương sang âm và ngược lại. Không có mục ngày tốt — ngày xấu.',
-      ogTitle: 'Lịch vạn niên — vinhlong360',
+      ogTitle: `Lịch vạn niên — ${_BRAND}`,
       ogDescription: 'Âm lịch, can chi và tiết khí tính theo giờ Việt Nam. Đổi ngày hai chiều.',
     }),
   },
@@ -182,11 +196,11 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'lien_he', title: 'Liên hệ', icon: 'mail', route: '/lien-he',
     fields: heroSeoFields({
       heroTitle: 'Liên hệ',
-      heroSubtitle: 'vinhlong360.vn — Nền tảng du lịch & đặc sản tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025)',
-      seoTitle: 'Liên hệ — vinhlong360',
-      seoDescription: 'Liên hệ vinhlong360.vn: yêu cầu dữ liệu cá nhân, báo cáo vi phạm, khiếu nại bản quyền, đăng ký quản lý trang.',
-      ogTitle: 'Liên hệ — vinhlong360',
-      ogDescription: 'Liên hệ vinhlong360.vn: yêu cầu, báo cáo vi phạm, hợp tác quảng bá.',
+      heroSubtitle: `${_DOMAIN} — Nền tảng du lịch & đặc sản ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG})`,
+      seoTitle: `Liên hệ — ${_BRAND}`,
+      seoDescription: `Liên hệ ${_DOMAIN}: yêu cầu dữ liệu cá nhân, báo cáo vi phạm, khiếu nại bản quyền, đăng ký quản lý trang.`,
+      ogTitle: `Liên hệ — ${_BRAND}`,
+      ogDescription: `Liên hệ ${_DOMAIN}: yêu cầu, báo cáo vi phạm, hợp tác quảng bá.`,
     }),
   },
 }

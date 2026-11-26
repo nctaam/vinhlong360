@@ -662,11 +662,24 @@ def validate_url_safe(url: str) -> dict:
 #  OPEN REDIRECT PREVENTION
 # ══════════════════════════════════════════════════
 
-_DEFAULT_ALLOWED_HOSTS = frozenset({
-    "vinhlong360.com",
-    "www.vinhlong360.com",
-    "api.vinhlong360.com",
-})
+if __package__:
+    from .province_config import load_province_config
+else:
+    from province_config import load_province_config
+
+_PROVINCE = load_province_config()
+_DOMAIN = _PROVINCE.domain.lower()
+_LEGACY_DOMAINS = _PROVINCE.legacy_domains
+
+
+def _build_allowed_hosts() -> frozenset[str]:
+    hosts: list[str] = []
+    for dom in (_DOMAIN, *_LEGACY_DOMAINS):
+        hosts.extend([dom, f"www.{dom}", f"api.{dom}"])
+    return frozenset(hosts)
+
+
+_DEFAULT_ALLOWED_HOSTS = _build_allowed_hosts()
 
 
 def validate_redirect_url(url: str, allowed_hosts: frozenset[str] | None = None) -> dict:
@@ -1211,7 +1224,7 @@ def validate_content_type(
 # Giá trị Vĩnh Long hiện tại = mặc định. Bản clone (dongthap360.vn, cantho360.vn…)
 # chỉ cần đặt env COOKIE_DOMAIN, KHÔNG phải sửa code. Đặt COOKIE_DOMAIN= (rỗng)
 # để cookie thành host-only (không gắn thuộc tính Domain) — hợp cho dev/localhost.
-_DEFAULT_COOKIE_DOMAIN = ".vinhlong360.vn"
+_DEFAULT_COOKIE_DOMAIN = f".{_DOMAIN}"
 
 
 def get_cookie_domain() -> str:
@@ -1299,21 +1312,27 @@ def build_rate_limit_headers(
 #  CORS ORIGIN VALIDATION
 # ══════════════════════════════════════════════════
 
-_ALLOWED_ORIGINS = frozenset({
-    "https://vinhlong360.vn",
-    "https://www.vinhlong360.vn",
-    "https://vinhlong360.com",
-    "https://www.vinhlong360.com",
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "http://127.0.0.1:3000",
-})
+def _build_allowed_origins() -> tuple[frozenset[str], list]:
+    exact = {
+        _PROVINCE.site_url.rstrip("/"),
+        f"https://{_DOMAIN}",
+        f"https://www.{_DOMAIN}",
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+    }
+    patterns = [
+        re.compile(rf"^https://[\w-]+\.{re.escape(_DOMAIN)}$"),
+        re.compile(rf"^https://{re.escape(_PROVINCE.slug)}-[\w-]+\.vercel\.app$"),
+    ]
+    for legacy in _LEGACY_DOMAINS:
+        exact.add(f"https://{legacy}")
+        exact.add(f"https://www.{legacy}")
+        patterns.append(re.compile(rf"^https://[\w-]+\.{re.escape(legacy)}$"))
+    return frozenset(exact), patterns
 
-_ALLOWED_ORIGIN_PATTERNS = [
-    re.compile(r'^https://[\w-]+\.vinhlong360\.vn$'),
-    re.compile(r'^https://[\w-]+\.vinhlong360\.com$'),
-    re.compile(r'^https://vinhlong360-[\w-]+\.vercel\.app$'),
-]
+
+_ALLOWED_ORIGINS, _ALLOWED_ORIGIN_PATTERNS = _build_allowed_origins()
 
 
 def validate_cors_origin(origin: str, is_production: bool = False) -> dict:

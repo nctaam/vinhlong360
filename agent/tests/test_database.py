@@ -1316,21 +1316,30 @@ def test_search_entities_by_type(db):
 
 
 def test_search_entities_by_area(db):
-    db.upsert_entity(_entity(eid="a1", etype="dish", area="vinh-long"))
-    db.upsert_entity(_entity(eid="a2", etype="dish", area="ben-tre"))
-    results = db.search_entities(area="vinh-long")
+    from province_config import load_province_config
+    cfg = load_province_config()
+    canonical = cfg.canonical_area_slug
+    secondary = cfg.areas[-1].slug
+    db.upsert_entity(_entity(eid="a1", etype="dish", area=canonical))
+    db.upsert_entity(_entity(eid="a2", etype="dish", area=secondary))
+    results = db.search_entities(area=canonical)
     ids = {r["id"] for r in results}
     assert "a1" in ids
 
 
 def test_search_entities_current_vinh_long_includes_legacy_provenance_buckets(db):
-    db.upsert_entity(_entity(eid="current-vl", etype="dish", area="vinh-long"))
-    db.upsert_entity(_entity(eid="current-bt", etype="dish", area="ben-tre"))
-    db.upsert_entity(_entity(eid="current-tv", etype="dish", area="tra-vinh"))
+    from province_config import load_province_config
+    cfg = load_province_config()
+    slugs = list(cfg.area_slugs_tuple)
+    expected = set()
+    for idx, slug in enumerate(slugs):
+        eid = f"current-area-{idx}"
+        expected.add(eid)
+        db.upsert_entity(_entity(eid=eid, etype="dish", area=slug))
 
-    ids = {item["id"] for item in db.search_entities(area="vinh-long")}
+    ids = {item["id"] for item in db.search_entities(area=cfg.canonical_area_slug)}
 
-    assert {"current-vl", "current-bt", "current-tv"} <= ids
+    assert expected <= ids
 
 
 def test_search_entities_excludes_place(db):

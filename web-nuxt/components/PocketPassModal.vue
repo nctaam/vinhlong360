@@ -70,10 +70,10 @@
               </div>
 
               <h2 id="pocket-pass-title" class="pocket-pass-title">
-                {{ title || 'Thẻ Hành Trình Điền Dã Cửu Long' }}
+                {{ title || `Thẻ Hành Trình Điền Dã ${PROVINCE_CONFIG.identity.provinceName}` }}
               </h2>
               <p id="pocket-pass-desc" class="pocket-pass-subtitle">
-                Chứng thư lộ trình thực địa · Khảo cứu thổ nhưỡng tỉnh Vĩnh Long
+                Chứng thư lộ trình thực địa · {{ PROVINCE_CONFIG.identity.terroirBasin }}
               </p>
 
               <div class="pocket-pass-tide-strip">
@@ -112,10 +112,10 @@
             <!-- Bottom Section: Wax Seal & QR Code -->
             <div class="pocket-pass-attestation">
               <!-- Terracotta Wax Seal -->
-              <div class="pocket-pass-wax-seal" role="img" aria-label="Dấu niêm phong đất nung Mang Thít">
+              <div class="pocket-pass-wax-seal" role="img" :aria-label="`Dấu niêm phong thực địa ${PROVINCE_CONFIG.identity.provinceName}`">
                 <div class="wax-seal-ring">
                   <VernacularGlyph name="mangthit-kiln" :size="28" accent="clay" />
-                  <span class="wax-seal-text">ĐIỀN DÃ VĨNH LONG</span>
+                  <span class="wax-seal-text">ĐIỀN DÃ {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }}</span>
                 </div>
               </div>
 
@@ -152,7 +152,7 @@
                 <IconLine name="phone" class="emergency-box-icon" aria-hidden="true" />
                 <div class="emergency-box-title-group">
                   <h4 id="pocket-emergency-heading" class="emergency-box-title">
-                    Cứu hộ đường thủy 24/7: Phà An Bình · Hotline 0270 3822 188
+                    {{ primaryFieldSupportHeadline }}
                   </h4>
                   <p class="emergency-box-subtitle">
                     Đầu mối cứu hộ khẩn cấp trực tiếp (Chạm số để thực hiện cuộc gọi)
@@ -208,6 +208,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES, PROVINCE_STORAGE_PREFIX } from '~/utils/provinceConfig'
 
 export interface PocketPassStop {
   id?: string
@@ -224,38 +225,18 @@ export interface EmergencyContact {
   tel: string
 }
 
-const EMERGENCY_CONTACTS: EmergencyContact[] = [
-  {
-    name: 'Cứu hộ PCCC & CNCH đường sông',
-    role: 'Trực ban 24/7 toàn tỉnh',
-    phone: '114',
-    tel: '114',
-  },
-  {
-    name: 'Cấp cứu Y tế sông nước',
-    role: 'Bệnh viện Đa khoa Vĩnh Long',
-    phone: '115',
-    tel: '115',
-  },
-  {
-    name: 'Cứu hộ Giao thông Thủy Vĩnh Long',
-    role: 'Trực ban sông Cổ Chiên & Tiền Giang',
-    phone: '0270 3823 888',
-    tel: '02703823888',
-  },
-  {
-    name: 'Cứu nạn Công an Tỉnh Vĩnh Long',
-    role: 'An ninh & ứng cứu khẩn cấp',
-    phone: '0270 3822 114',
-    tel: '02703822114',
-  },
-  {
-    name: 'Điều hành Bến phà & Cứu hộ',
-    role: 'Phà An Bình · Hỗ trợ lữ khách 24/7',
-    phone: '0270 3833 456',
-    tel: '02703833456',
-  },
-]
+const EMERGENCY_CONTACTS: EmergencyContact[] = PROVINCE_EMERGENCY_HOTLINES.map(h => ({
+  name: h.name,
+  role: h.service_scope,
+  phone: h.phone,
+  tel: h.tel_uri.replace(/^tel:/, ''),
+}))
+
+const primarySupportContact = EMERGENCY_CONTACTS.find(c => c.phone.includes('3822 188')) || EMERGENCY_CONTACTS[0]
+const primaryFieldNoteTitle = PROVINCE_CONFIG.offlineFieldNotes?.notes?.[0]?.title
+const primaryFieldSupportHeadline = primaryFieldNoteTitle
+  ? `Cứu hộ 24/7: ${primaryFieldNoteTitle} · Hotline ${primarySupportContact?.phone || '114'}`
+  : `Cứu hộ 24/7: ${primarySupportContact?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Hotline ${primarySupportContact?.phone || '114'}`
 
 const containerRef = ref<HTMLElement | null>(null)
 const closeBtnRef = ref<HTMLButtonElement | null>(null)
@@ -286,28 +267,23 @@ const isOpen = computed(() => props.open || props.modelValue)
 
 const passCode = computed(() => {
   if (props.passId) return props.passId
-  return 'PASS-VL360-2026'
+  return `PASS-${PROVINCE_STORAGE_PREFIX.toUpperCase()}-2026`
 })
 
+const showcaseLead = PROVINCE_CONFIG.home.curatedShowcase.lead
 const DEFAULT_STOPS: PocketPassStop[] = [
   {
-    name: 'Bến tàu du lịch Vĩnh Long & Phà An Bình',
-    place_name: 'Phường 1 & Xã An Bình',
-    time: '07:30 · Nước lớn',
-    note: 'Xuôi dòng sông Cổ Chiên sang cù lao',
+    name: showcaseLead.title,
+    place_name: showcaseLead.location,
+    time: '07:30 · Khởi hành',
+    note: showcaseLead.desc,
   },
-  {
-    name: 'Quần thể Lò gạch gốm đỏ Mang Thít',
-    place_name: 'Kênh Thầy Cai, Huyện Mang Thít',
-    time: '10:00 · Nước ròng',
-    note: 'Chiêm ngưỡng vương quốc gốm đỏ',
-  },
-  {
-    name: 'Vườn sinh thái Cù lao Mây',
-    place_name: 'Xã Lục Sĩ Thành',
-    time: '14:30 · Nước êm',
-    note: 'Thưởng thức bánh tráng nem truyền thống',
-  },
+  ...PROVINCE_CONFIG.home.curatedShowcase.satellites.slice(0, 2).map((sat, idx) => ({
+    name: sat.title,
+    place_name: sat.area,
+    time: idx === 0 ? '10:00 · Điểm dừng' : '14:30 · Trải nghiệm',
+    note: sat.summary,
+  })),
 ]
 
 const resolvedStops = computed(() => {

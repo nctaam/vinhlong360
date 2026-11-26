@@ -30,21 +30,27 @@ from threading import Lock
 
 logger = logging.getLogger(__name__)
 
+try:
+    from .province_config import load_province_config
+except ImportError:
+    from province_config import load_province_config
+
+_PROVINCE = load_province_config()
 LOCAL_MEDIA_DIR = Path(__file__).resolve().parent.parent / "web" / "media"
 
 # ── Cloudflare R2 (preferred) ──────────────────────────────────────────────
-# Non-secret defaults baked in so prod only needs the two *_KEY values in .env.
-R2_ENDPOINT = os.getenv("R2_ENDPOINT", "https://b0dacfc035669a6b0b4fe331c760a6d7.r2.cloudflarestorage.com")
+# Endpoint must come from R2_ENDPOINT; bucket/public-base come from env or province config.
+R2_ENDPOINT = os.getenv("R2_ENDPOINT", "")
 R2_ACCESS_KEY_ID = os.getenv("R2_ACCESS_KEY_ID", "")
 R2_SECRET_ACCESS_KEY = os.getenv("R2_SECRET_ACCESS_KEY", "")
-R2_BUCKET = os.getenv("R2_BUCKET", "vinhlong360")
-R2_PUBLIC_BASE = os.getenv("R2_PUBLIC_BASE", "https://cdn.vinhlong360.vn").rstrip("/")
+R2_BUCKET = os.getenv("R2_BUCKET", _PROVINCE.r2_bucket)
+R2_PUBLIC_BASE = os.getenv("R2_PUBLIC_BASE", _PROVINCE.r2_public_base).rstrip("/")
 
 # ── Generic S3 (legacy / Bizfly) ───────────────────────────────────────────
 S3_ENDPOINT = os.getenv("S3_ENDPOINT", "")
 S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY", "")
 S3_SECRET_KEY = os.getenv("S3_SECRET_KEY", "")
-S3_BUCKET = os.getenv("S3_BUCKET", "vinhlong360-media")
+S3_BUCKET = os.getenv("S3_BUCKET", _PROVINCE.s3_bucket)
 S3_REGION = os.getenv("S3_REGION", "hn")
 S3_PUBLIC_BASE = os.getenv("S3_PUBLIC_BASE", "").rstrip("/")
 

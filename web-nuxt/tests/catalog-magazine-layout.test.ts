@@ -93,12 +93,12 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
       const amThucVue = readFileSync(amThucPath, 'utf8')
 
       // Verifies Mekong culinary identity
-      expect(amThucVue).toContain('Ẩm thực sông nước Cửu Long')
+      expect(amThucVue).toContain('Ẩm thực sông nước')
       expect(amThucVue).toMatch(/bún nước lèo|bánh xèo|cá linh|bông điên điển/i)
 
       // Verifies AEO Plaque guidance
       expect(amThucVue).toContain('CatalogAeoPlaque')
-      expect(amThucVue).toContain('Chỉ dẫn Ẩm thực Bản địa Vĩnh Long')
+      expect(amThucVue).toContain('Chỉ dẫn Ẩm thực Bản địa')
 
       // Verifies asymmetric layout and flow dividers
       expect(amThucVue).toContain('grid--asymmetric')

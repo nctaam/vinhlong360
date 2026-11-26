@@ -1,5 +1,6 @@
 import type { Map } from 'maplibre-gl'
 import { ensureMapLibreStylesheet, loadMapLibre, type MapLibreModule } from '../utils/maplibre-loader'
+import { PROVINCE_MAP_CENTER, PROVINCE_MAP_ZOOM } from '../utils/provinceConfig'
 
 const NDA_STYLE_BASE = 'https://maptiles.openmap.vn/styles'
 const NDA_DATA_URL = 'https://maptiles.openmap.vn/data/base.json'
@@ -117,8 +118,8 @@ export function useNDAMap() {
         container,
         // Chỉ sử dụng nền bản đồ vector OpenMap.vn (styles hoặc vector base.json).
         style: apiKey ? getStyleUrl(theme) : getFallbackStyle(theme) as any,
-        center: mapOptions.center ?? [106.0, 10.25],
-        zoom: mapOptions.zoom ?? 10,
+        center: mapOptions.center ?? ([...PROVINCE_MAP_CENTER] as [number, number]),
+        zoom: mapOptions.zoom ?? PROVINCE_MAP_ZOOM,
         attributionControl: false,
       })
     } catch (error) {

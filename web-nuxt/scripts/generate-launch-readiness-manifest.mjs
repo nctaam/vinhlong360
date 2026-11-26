@@ -382,8 +382,26 @@ function parseArtifactJson(source, label) {
   }
 }
 
-export function validateGeneratorRouteArtifact(source) {
-  return parseLaunchRouteManifestArtifact(parseArtifactJson(Buffer.from(source), 'route manifest'))
+function resolveExpectedOrigin(repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')) {
+  const cfgPath = process.env.PROVINCE_CONFIG_FILE
+    ? resolve(process.env.PROVINCE_CONFIG_FILE)
+    : resolve(repositoryRoot, 'config/province.config.json')
+  const cfg = JSON.parse(readFileSync(cfgPath, 'utf8'))
+  return String(cfg.identity.siteUrl).replace(/\/+$/, '')
+}
+
+function resolveRouteManifestPath(repositoryRoot) {
+  return process.env.LAUNCH_INDEXING_POLICY_FILE
+    ? resolve(process.env.LAUNCH_INDEXING_POLICY_FILE)
+    : resolve(repositoryRoot, 'config/launch-indexing-policy.json')
+}
+
+export function validateGeneratorRouteArtifact(source, expectedOrigin = resolveExpectedOrigin()) {
+  return parseLaunchRouteManifestArtifact(
+    parseArtifactJson(Buffer.from(source), 'route manifest'),
+    ROUTE_MANIFEST_REVISION,
+    expectedOrigin,
+  )
 }
 
 export function validateGeneratorAiDisclosure(source) {
@@ -453,11 +471,12 @@ export async function generateLaunchReadinessManifest(options = {}) {
     throw new Error('Nuxt output is missing; run nuxt build before readiness generation')
   }
 
+  const expectedOrigin = resolveExpectedOrigin(repositoryRoot)
   const routeManifest = readArtifactEvidence(
-    resolve(repositoryRoot, 'config/launch-indexing-policy.json'),
+    resolveRouteManifestPath(repositoryRoot),
     ROUTE_MANIFEST_REVISION,
     'route manifest',
-    validateGeneratorRouteArtifact,
+    source => validateGeneratorRouteArtifact(source, expectedOrigin),
   )
   const aiDisclosure = readArtifactEvidence(
     resolve(repositoryRoot, 'config/ai-disclosure.json'),

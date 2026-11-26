@@ -20,6 +20,10 @@ import {
   detectNetworkCondition,
   detectBatteryCondition,
 } from '../composables/useCognitiveTerroir'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
+
+const SEAWARD = PROVINCE_CONFIG.tide.riverAzimuthSeaward
+const LANDWARD = PROVINCE_CONFIG.tide.riverAzimuthLandward
 
 describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
   // ──────────────────────────────────────────────────────────────────────────
@@ -100,11 +104,11 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
 
         if (result.waterFlowState === 'nuoc_lon') {
           expect(result.dhdt).toBeGreaterThan(0.15)
-          expect(result.currentAzimuth).toBe(315.0)
+          expect(result.currentAzimuth).toBe(LANDWARD)
           expect(result.flowVelocityMs).toBeGreaterThanOrEqual(0.6)
         } else if (result.waterFlowState === 'nuoc_rong_can') {
           expect(result.dhdt).toBeLessThan(-0.15)
-          expect(result.currentAzimuth).toBe(135.0)
+          expect(result.currentAzimuth).toBe(SEAWARD)
           expect(result.flowVelocityMs).toBeGreaterThanOrEqual(0.8)
         } else {
           expect(result.waterFlowState).toBe('nuoc_dung')
@@ -164,13 +168,13 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
     it('tests Angle 0° (pure downstream along current vector): delivers ~40% effort reduction', () => {
       const ebbDate = findEbbTideDate()
       const tide = calculateAstronomicalTide(ebbDate)
-      expect(tide.currentAzimuth).toBe(135.0)
+      expect(tide.currentAzimuth).toBe(SEAWARD)
 
-      // Travel heading identical to current azimuth (135°)
-      const dest0 = createDestinationAtBearing(origin, 135.0)
+      // Travel heading identical to current azimuth (SEAWARD)
+      const dest0 = createDestinationAtBearing(origin, SEAWARD)
       const routing = calculateEcoRouting(origin, dest0, ebbDate)
 
-      expect(routing.travelAzimuth).toBeCloseTo(135.0, 0)
+      expect(routing.travelAzimuth).toBeCloseTo(SEAWARD, 0)
       expect(routing.direction).toBe('downstream_assist')
       expect(routing.alignmentCos).toBeCloseTo(1.0, 2)
 
@@ -183,11 +187,11 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
 
     it('tests Angle 45° (quarter downstream): delivers positive propulsion assist', () => {
       const ebbDate = findEbbTideDate()
-      // Current is 135°, angle 45° offset -> travel heading 180°
-      const dest45 = createDestinationAtBearing(origin, 180.0)
+      const heading45 = (SEAWARD + 45) % 360
+      const dest45 = createDestinationAtBearing(origin, heading45)
       const routing = calculateEcoRouting(origin, dest45, ebbDate)
 
-      expect(routing.travelAzimuth).toBeCloseTo(180.0, 0)
+      expect(routing.travelAzimuth).toBeCloseTo(heading45, 0)
       expect(routing.direction).toBe('downstream_assist')
       expect(routing.alignmentCos).toBeGreaterThanOrEqual(0.60) // cos(45°) ~ 0.707 >= 0.60
 
@@ -198,11 +202,11 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
 
     it('tests Angle 90° (perpendicular cross-current): yields exactly 0% savings and cross-current warning', () => {
       const ebbDate = findEbbTideDate()
-      // Current is 135°, angle 90° offset -> travel heading 225°
-      const dest90 = createDestinationAtBearing(origin, 225.0)
+      const heading90 = (SEAWARD + 90) % 360
+      const dest90 = createDestinationAtBearing(origin, heading90)
       const routing = calculateEcoRouting(origin, dest90, ebbDate)
 
-      expect(routing.travelAzimuth).toBeCloseTo(225.0, 0)
+      expect(routing.travelAzimuth).toBeCloseTo(heading90, 0)
       expect(routing.direction).toBe('cross_current')
       expect(routing.alignmentCos).toBeCloseTo(0.0, 1)
       expect(routing.effortSavingsPercentage).toBe(0)
@@ -211,11 +215,11 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
 
     it('tests Angle 135° (quarter upstream): yields upstream resistance with negative savings (penalty)', () => {
       const ebbDate = findEbbTideDate()
-      // Current is 135°, angle 135° offset -> travel heading 270° (Due West)
-      const dest135 = createDestinationAtBearing(origin, 270.0)
+      const heading135 = (SEAWARD + 135) % 360
+      const dest135 = createDestinationAtBearing(origin, heading135)
       const routing = calculateEcoRouting(origin, dest135, ebbDate)
 
-      expect(routing.travelAzimuth).toBeCloseTo(270.0, 0)
+      expect(routing.travelAzimuth).toBeCloseTo(heading135, 0)
       expect(routing.direction).toBe('upstream_resistance')
       expect(routing.alignmentCos).toBeLessThanOrEqual(-0.60) // cos(135°) ~ -0.707 <= -0.60
 
@@ -226,11 +230,11 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
 
     it('tests Angle 180° (direct upstream against current): strictly negative savings, ZERO false assist', () => {
       const ebbDate = findEbbTideDate()
-      // Current is 135°, angle 180° offset -> travel heading 315° (Northwest)
-      const dest180 = createDestinationAtBearing(origin, 315.0)
+      const heading180 = (SEAWARD + 180) % 360
+      const dest180 = createDestinationAtBearing(origin, heading180)
       const routing = calculateEcoRouting(origin, dest180, ebbDate)
 
-      expect(routing.travelAzimuth).toBeCloseTo(315.0, 0)
+      expect(routing.travelAzimuth).toBeCloseTo(heading180, 0)
       expect(routing.direction).toBe('upstream_resistance')
       expect(routing.alignmentCos).toBeCloseTo(-1.0, 1)
 
@@ -243,7 +247,7 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
 
     it('sweeps all 72 azimuth angles (5° step) confirming no upstream vector ever receives positive assist', () => {
       const ebbDate = findEbbTideDate()
-      const currentAzimuth = 135.0
+      const currentAzimuth = SEAWARD
 
       for (let brng = 0; brng < 360; brng += 5) {
         const dest = createDestinationAtBearing(origin, brng)
@@ -266,22 +270,22 @@ describe('Cognitive Terroir Engine — Adversarial Stress Test Harness', () => {
       }
     })
 
-    it('verifies flood tide (azimuth 315°) flips the favorable corridor correctly', () => {
+    it('verifies flood tide (landward azimuth) flips the favorable corridor correctly', () => {
       const floodDate = findFloodTideDate()
       const tide = calculateAstronomicalTide(floodDate)
-      expect(tide.currentAzimuth).toBe(315.0)
+      expect(tide.currentAzimuth).toBe(LANDWARD)
 
-      // Heading 315° is now downstream assist
-      const dest315 = createDestinationAtBearing(origin, 315.0)
-      const routing315 = calculateEcoRouting(origin, dest315, floodDate)
-      expect(routing315.direction).toBe('downstream_assist')
-      expect(routing315.effortSavingsPercentage).toBeGreaterThanOrEqual(35)
+      // Heading LANDWARD is now downstream assist
+      const destLandward = createDestinationAtBearing(origin, LANDWARD)
+      const routingLandward = calculateEcoRouting(origin, destLandward, floodDate)
+      expect(routingLandward.direction).toBe('downstream_assist')
+      expect(routingLandward.effortSavingsPercentage).toBeGreaterThanOrEqual(35)
 
-      // Heading 135° is now upstream resistance
-      const dest135 = createDestinationAtBearing(origin, 135.0)
-      const routing135 = calculateEcoRouting(origin, dest135, floodDate)
-      expect(routing135.direction).toBe('upstream_resistance')
-      expect(routing135.effortSavingsPercentage).toBeLessThan(0)
+      // Heading SEAWARD is now upstream resistance
+      const destSeaward = createDestinationAtBearing(origin, SEAWARD)
+      const routingSeaward = calculateEcoRouting(origin, destSeaward, floodDate)
+      expect(routingSeaward.direction).toBe('upstream_resistance')
+      expect(routingSeaward.effortSavingsPercentage).toBeLessThan(0)
     })
   })
 

@@ -14,10 +14,23 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "web" / "data.json"
-# Bao 3 tỉnh sáp nhập (Vĩnh Long+Bến Tre+Trà Vinh) + lề. Trước (8.0–11.5, 104.0–107.5)
-# quá lỏng → lọt 58 toạ-độ sai (lat>11/lon>107/lon~104 transposed). Siết DI-001/005.
-MEKONG_LAT_RANGE = (9.0, 11.0)
-MEKONG_LNG_RANGE = (105.0, 107.0)
+
+
+def _load_schema_bbox() -> tuple[tuple[float, float], tuple[float, float]]:
+    cfg_path = ROOT / "config" / "province.config.json"
+    if cfg_path.exists():
+        try:
+            bbox = json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("bounds", {}).get("schemaBbox", {})
+            lat = bbox.get("lat")
+            lng = bbox.get("lng")
+            if isinstance(lat, list) and len(lat) == 2 and isinstance(lng, list) and len(lng) == 2:
+                return (float(lat[0]), float(lat[1])), (float(lng[0]), float(lng[1]))
+        except (OSError, ValueError, TypeError):
+            pass
+    return (9.0, 10.6), (105.6, 107.1)
+
+
+MEKONG_LAT_RANGE, MEKONG_LNG_RANGE = _load_schema_bbox()
 MAX_NEAR_DISTANCE_KM = 50.0
 MAX_DIRECT_RELATIONSHIPS = 120
 # Quan hệ phân-cấp (chứa-đựng) — không tính vào ngưỡng fanout-120 (vốn để chặn

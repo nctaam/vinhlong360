@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 function readPage(relPath: string): string {
   return readFileSync(resolve(__dirname, '..', relPath), 'utf8')
@@ -36,17 +37,19 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
 
     it('defines authoritative terroir digests for all 3 historical regions', () => {
       const src = readPage('pages/khu-vuc/[area].vue')
+      expect(src).toContain('PROVINCE_CONFIG.seo?.areaAeoDigest')
+      const digests = JSON.stringify(PROVINCE_CONFIG.seo?.areaAeoDigest ?? {})
       // ben-tre
-      expect(src).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Bến Tre (Cũ)')
-      expect(src).toContain('Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn')
+      expect(digests).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Bến Tre (Cũ)')
+      expect(digests).toContain('Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn')
       // tra-vinh
-      expect(src).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Trà Vinh (Cũ)')
-      expect(src).toContain('Quần thể 140+ Chùa Khmer Cổ kính')
-      expect(src).toContain('Dừa sáp Cầu Kè & Biển Ba Động')
+      expect(digests).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Trà Vinh (Cũ)')
+      expect(digests).toContain('Quần thể 140+ Chùa Khmer Cổ kính')
+      expect(digests).toContain('Dừa sáp Cầu Kè & Biển Ba Động')
       // vinh-long
-      expect(src).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Vĩnh Long')
-      expect(src).toContain('Cù lao An Bình & Bình Hòa Phước')
-      expect(src).toContain('Di sản Đương đại Mang Thít')
+      expect(digests).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Vĩnh Long')
+      expect(digests).toContain('Cù lao An Bình & Bình Hòa Phước')
+      expect(digests).toContain('Di sản Đương đại Mang Thít')
     })
 
     it('includes speakable selectors in Schema.org LD+JSON graph', () => {

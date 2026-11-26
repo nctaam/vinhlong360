@@ -16,6 +16,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from . import metrics as _metrics
+try:
+    from province_config import load_province_config
+except ImportError:
+    from ..province_config import load_province_config
+
+_BRAND_NAME = load_province_config().brand_name
 
 MAX_ATTEMPTS = 5
 # Long enough to outlast a slow provider round trip, short enough that a
@@ -28,19 +34,19 @@ _SUPPRESSED = "suppressed_at_delivery"
 # improvise copy at a reporter.
 _TOPIC_COPY = {
     "correction.received": (
-        "vinhlong360: da nhan yeu cau dinh chinh {reference}. "
+        f"{_BRAND_NAME}: da nhan yeu cau dinh chinh {{reference}}. "
         "Tra cuu tien do bang ma nay tren trang tra cuu. Khong chia se ma voi ai."
     ),
     "correction.updated": (
-        "vinhlong360: yeu cau {reference} co cap nhat moi. "
+        f"{_BRAND_NAME}: yeu cau {{reference}} co cap nhat moi. "
         "Tra cuu tien do bang ma nay tren trang tra cuu. Khong chia se ma voi ai."
     ),
     "correction.escalated": (
-        "vinhlong360: yeu cau {reference} da duoc chuyen len muc uu tien cao hon. "
+        f"{_BRAND_NAME}: yeu cau {{reference}} da duoc chuyen len muc uu tien cao hon. "
         "Tra cuu tien do bang ma nay tren trang tra cuu. Khong chia se ma voi ai."
     ),
     "correction.closed": (
-        "vinhlong360: yeu cau {reference} da khep lai. "
+        f"{_BRAND_NAME}: yeu cau {{reference}} da khep lai. "
         "Tra cuu ket qua bang ma nay tren trang tra cuu. Khong chia se ma voi ai."
     ),
 }

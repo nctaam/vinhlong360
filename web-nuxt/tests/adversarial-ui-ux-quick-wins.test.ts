@@ -144,7 +144,7 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(detailVue).toContain('Đánh giá trung bình ${entity.attributes.rating} trên 5 sao')
     expect(congDong).toContain('role="alert" aria-live="assertive"')
     expect(offlinePanel).not.toMatch(/transition:\s*all\b/)
-    expect(offlinePanel).toContain("name: 'Cứu hộ giao thông thủy Vĩnh Long'")
+    expect(offlinePanel).toContain('PROVINCE_EMERGENCY_HOTLINES')
     expect(searchDrawer).not.toMatch(/transition:\s*all\b/)
     expect(defaultLayout).toContain("{ to: '/admin', label: 'Quản trị' }")
   })

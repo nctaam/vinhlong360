@@ -99,6 +99,121 @@ class ProvinceConfig:
             for area in self.areas
         }
 
+    @property
+    def identity_raw(self) -> dict[str, Any]:
+        return dict(self.raw.get("identity") or {})
+
+    @property
+    def deploy_raw(self) -> dict[str, Any]:
+        return dict(self.raw.get("deploy") or {})
+
+    @property
+    def iso_code(self) -> str:
+        return str(self.identity_raw.get("isoCode") or ("VN-49" if self.slug == "vinhlong360" else "VN"))
+
+    @property
+    def contact_phone(self) -> str:
+        return str(self.identity_raw.get("contactPhone") or "")
+
+    @property
+    def terroir_basin(self) -> str:
+        return str(self.identity_raw.get("terroirBasin") or self.province_full_name)
+
+    @property
+    def merged_date(self) -> str:
+        return str(self.identity_raw.get("mergedDate") or "7-2025")
+
+    @property
+    def legacy_domains(self) -> tuple[str, ...]:
+        raw = self.identity_raw.get("legacyDomains")
+        if isinstance(raw, list):
+            return tuple(str(d).strip().lower() for d in raw if isinstance(d, str) and d.strip())
+        return ()
+
+    @property
+    def db_filename(self) -> str:
+        return str(self.deploy_raw.get("dbFilename") or f"{self.slug}.db")
+
+    @property
+    def pg_app_role(self) -> str:
+        return str(self.deploy_raw.get("pgAppRole") or self.storage_prefix)
+
+    @property
+    def r2_bucket(self) -> str:
+        val = self.deploy_raw.get("r2Bucket")
+        return "" if val is None else str(val)
+
+    @property
+    def r2_public_base(self) -> str:
+        val = self.deploy_raw.get("r2PublicBase")
+        return "" if val is None else str(val).rstrip("/")
+
+    @property
+    def s3_bucket(self) -> str:
+        val = self.deploy_raw.get("s3Bucket")
+        return "" if val is None else str(val)
+
+    @property
+    def legacy_region_ids(self) -> frozenset[str]:
+        raw = (self.raw.get("areas") or {}).get("legacyRegionIds") or []
+        return frozenset(str(v) for v in raw if isinstance(v, str) and v)
+
+    @property
+    def legacy_region_labels(self) -> dict[str, str]:
+        areas_cfg = self.raw.get("areas") or {}
+        ids = areas_cfg.get("legacyRegionIds") or []
+        labels = areas_cfg.get("legacyRegionLabels") or []
+        return {
+            str(rid): str(lbl)
+            for rid, lbl in zip(ids, labels)
+            if isinstance(rid, str) and isinstance(lbl, str) and rid and lbl
+        }
+
+    @property
+    def area_slugs_tuple(self) -> tuple[str, ...]:
+        return tuple(area.slug for area in self.areas)
+
+    @property
+    def current_province_aliases(self) -> tuple[str, ...]:
+        raw = (self.raw.get("areas") or {}).get("currentProvinceAliases") or []
+        if isinstance(raw, list) and raw:
+            return tuple(str(v) for v in raw if isinstance(v, str) and v)
+        return self.area_slugs_tuple
+
+    @property
+    def spatial_box(self) -> str:
+        return str((self.raw.get("bounds") or {}).get("spatialBox") or "")
+
+    @property
+    def data_hashes(self) -> dict[str, str | None]:
+        raw = self.raw.get("dataHashes")
+        return dict(raw) if isinstance(raw, dict) else {}
+
+    @property
+    def ai_config(self) -> dict[str, Any]:
+        raw = self.raw.get("ai")
+        return dict(raw) if isinstance(raw, dict) else {}
+
+    @property
+    def seo_config(self) -> dict[str, Any]:
+        raw = self.raw.get("seo")
+        return dict(raw) if isinstance(raw, dict) else {}
+
+    @property
+    def map_config(self) -> dict[str, Any]:
+        raw = self.raw.get("map")
+        return dict(raw) if isinstance(raw, dict) else {}
+
+    @property
+    def offline_field_notes(self) -> dict[str, Any]:
+        raw = self.raw.get("offlineFieldNotes")
+        return dict(raw) if isinstance(raw, dict) else {}
+
+    @property
+    def emergency_hotlines(self) -> list[dict[str, Any]]:
+        raw = self.raw.get("emergencyHotlines")
+        return [dict(item) for item in raw if isinstance(item, dict)] if isinstance(raw, list) else []
+
 
 _CACHE: dict[Path, tuple[int, ProvinceConfig]] = {}
 

@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { createLaunchRawArtifactPlugin } from './build/launchRawArtifactPlugin'
 
-const provinceConfig = JSON.parse(
-  readFileSync(fileURLToPath(new URL('../config/province.config.json', import.meta.url)), 'utf8'),
-)
+const provinceConfigPath = process.env.PROVINCE_CONFIG_FILE
+  ? resolve(process.env.PROVINCE_CONFIG_FILE)
+  : fileURLToPath(new URL('../config/province.config.json', import.meta.url))
+const provinceConfig = JSON.parse(readFileSync(provinceConfigPath, 'utf8'))
 const provinceIdentity = provinceConfig.identity
 const provinceSiteUrl: string = provinceIdentity.siteUrl
 const provinceOgImage = provinceIdentity.ogImagePath.startsWith('http')
@@ -25,7 +27,7 @@ export default defineNuxtConfig({
   alias: {
     '#launch-config': fileURLToPath(new URL('../config', import.meta.url)),
     '#privacy-policy': fileURLToPath(new URL('../config/privacy-policy.json', import.meta.url)),
-    '#province-config': fileURLToPath(new URL('../config/province.config.json', import.meta.url)),
+    '#province-config': provinceConfigPath,
     // Nitro giữ nguyên specifier '.mjs' tương đối và resolve từ vị trí bundle,
     // nên import tương đối từ server/ đi lạc thư mục. Alias tuyệt đối tránh việc đó.
     '#launch-validators': fileURLToPath(new URL('./utils/launchArtifactValidators.mjs', import.meta.url)),
@@ -137,7 +139,7 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
       ],
       script: [
-        { innerHTML: "try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('vl360-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,t=p.theme==='parchment'?'parchment':'nocturne',m=t==='parchment'?'light':'dark',n=p.density==='compact'?'compact':'comfortable';localStorage.setItem('vl360-color-mode',m);d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name=\"color-scheme\"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('vl360_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('vl360_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('vl360_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }", tagPosition: 'head' },
+        { innerHTML: `try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,t=p.theme==='parchment'?'parchment':'nocturne',m=t==='parchment'?'light':'dark',n=p.density==='compact'?'compact':'comfortable';localStorage.setItem('${provinceStoragePrefix}-color-mode',m);d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name="color-scheme"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('${provinceStoragePrefix}_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('${provinceStoragePrefix}_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('${provinceStoragePrefix}_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }`, tagPosition: 'head' },
         // Add `js` to <html> BEFORE first paint so the JS-gated .reveal rule
         // (html.js .reveal { opacity:0 }) only ever hides content when JS is
         // present — no flash-of-hidden, and full visibility when JS is off/slow.

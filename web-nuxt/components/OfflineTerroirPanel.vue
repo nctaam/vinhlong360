@@ -81,13 +81,13 @@
 
           <div class="offline-nav-card">
             <p class="nav-coords-row">
-              <span>Tâm điểm Lò gạch Mang Thít:</span>
-              <strong class="coords-value">10.254° N, 105.972° E</strong>
+              <span>{{ fieldHubLabel }}:</span>
+              <strong class="coords-value">{{ fieldCoordsText }}</strong>
             </p>
             <ul class="offline-notes-list">
-              <li><strong>Phà An Bình:</strong> Hoạt động 24/7 nối trung tâm TP Vĩnh Long với 4 xã cù lao An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú.</li>
-              <li><strong>Phà Đình Khao:</strong> Trục huyết mạch QL57 vượt sông Cổ Chiên sang Bến Tre.</li>
-              <li><strong>Lưu ý luồng lạch:</strong> Khi nước ròng sát đáy cẩn trọng bãi bùn lạn ghe xuồng; chọn đi men luồng sâu kênh Thầy Cai.</li>
+              <li v-for="(note, idx) in fieldNotes" :key="idx">
+                <strong>{{ note.title }}:</strong> {{ note.detail }}
+              </li>
             </ul>
           </div>
         </section>
@@ -126,6 +126,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '~/utils/provinceConfig'
 
 const props = withDefaults(defineProps<{
   isOffline?: boolean
@@ -162,38 +163,18 @@ const networkText = computed(() => {
   return 'Bảng hỗ trợ khẩn cấp điền dã · Khả dụng ngoại tuyến 100% không phụ thuộc sóng di động.'
 })
 
-const EMERGENCY_CONTACTS = [
-  {
-    name: 'Cứu hộ giao thông thủy Vĩnh Long',
-    role: 'Trực ban 24/7 sông Cổ Chiên & bến Đình Khao',
-    phone: '0270 3822 188',
-    tel: '02703822188',
-  },
-  {
-    name: 'Bến phà An Bình',
-    role: 'Phà chở khách sang cù lao thường trực ngày đêm',
-    phone: '0270 3858 200',
-    tel: '02703858200',
-  },
-  {
-    name: 'Bệnh viện Đa khoa tỉnh Vĩnh Long',
-    role: 'Cấp cứu y tế & hỗ trợ sơ cứu vùng sông nước',
-    phone: '0270 3823 520',
-    tel: '02703823520',
-  },
-  {
-    name: 'Công an tỉnh Vĩnh Long (Trực ban)',
-    role: 'Bảo đảm an ninh trật tự & hỗ trợ du khách',
-    phone: '069 370 6112',
-    tel: '0693706112',
-  },
-  {
-    name: 'Tổng đài cứu nạn khẩn cấp (PCCC & CNCH)',
-    role: 'Cứu hộ cứu nạn khẩn cấp trên sông',
-    phone: '114',
-    tel: '114',
-  },
-]
+const fieldHubLabel = PROVINCE_CONFIG.offlineFieldNotes?.hubLabel || PROVINCE_CONFIG.weather.measurePoint.label
+const fieldCoordsText = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
+const fieldNotes = PROVINCE_CONFIG.offlineFieldNotes?.notes?.length
+  ? PROVINCE_CONFIG.offlineFieldNotes.notes
+  : [{ title: PROVINCE_CONFIG.identity.provinceName, detail: PROVINCE_CONFIG.identity.tagline }]
+
+const EMERGENCY_CONTACTS = PROVINCE_EMERGENCY_HOTLINES.map(h => ({
+  name: h.name,
+  role: h.service_scope,
+  phone: h.phone,
+  tel: h.tel_uri.replace(/^tel:/, ''),
+}))
 
 function dismissModal() {
   emit('update:open', false)

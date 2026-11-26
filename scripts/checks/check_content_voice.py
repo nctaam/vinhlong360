@@ -98,13 +98,20 @@ class VoiceCheck:
     def root(self) -> Path:
         return self._root or repo_root()
 
+    def _effective_patterns(self) -> tuple[list[str], list[re.Pattern], str]:
+        if self.name == "out_of_province" and self._root is not None:
+            raw_pats, msg = _load_out_of_province(self.root)
+            return raw_pats, [re.compile(p) for p in raw_pats], msg
+        return self._raw_patterns, self._patterns, self.msg
+
     def run(self, files: list[str] | None = None) -> dict:
+        raw_patterns, compiled_patterns, msg = self._effective_patterns()
         violations: list[dict] = []
         # 1) FE template — raw per-match (không đổi so với bản cũ)
         fe = RegexCheck(
-            name=self.name, level=self.level, rule=self.rule, patterns=self._raw_patterns,
+            name=self.name, level=self.level, rule=self.rule, patterns=raw_patterns,
             globs=["*.vue", "*.ts", "*.py"], roots=self.fe_roots,
-            exclude_paths=["web-nuxt/node_modules"], msg=self.msg,
+            exclude_paths=["web-nuxt/node_modules"], msg=msg,
             root=self._root, count_matches=True,
         )
         violations.extend(fe.run(files)["violations"])
@@ -119,10 +126,10 @@ class VoiceCheck:
                     data = None
                 if data:
                     for txt in _authored_texts(data):
-                        for p in self._patterns:
+                        for p in compiled_patterns:
                             for _ in p.finditer(txt):
                                 violations.append({"file": DATA_REL, "line": 0,
-                                                   "rule": self.rule, "msg": self.msg})
+                                                   "rule": self.rule, "msg": msg})
         return {"check": self.name, "level": self.level, "rule": self.rule,
                 "count": len(violations), "violations": violations}
 

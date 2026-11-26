@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { telHref } from '../utils/safe'
+import { PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const root = resolve(process.cwd())
 const doc = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
@@ -56,12 +57,13 @@ describe('R2: Monocle Local Directory & Gazetteer Almanac Craft (Moc 134)', () =
     it('F2-5: presents 24/7 Tourism Emergency Rescue Hotline with priority layout', () => {
       const src = doc('pages/danh-ba.vue')
       expect(src).toContain('data-dir-emergency')
-      expect(src).toMatch(/CSGT &amp; Cứu nạn|CSGT & Cứu nạn/i)
-      expect(src).toContain('0270 3822 305')
-      expect(src).toContain('115')
-      expect(src).toContain('113')
-      expect(src).toContain('Phà An Bình')
-      expect(src).toContain('0270 3822 188')
+      expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
+      expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThanOrEqual(3)
+      expect(PROVINCE_EMERGENCY_HOTLINES.some(h => h.priority)).toBe(true)
+      for (const h of PROVINCE_EMERGENCY_HOTLINES) {
+        expect(h.phone).toMatch(/[\d()\s+]{3,}/)
+        expect(h.tel_uri).toMatch(/^tel:/)
+      }
     })
   })
 
@@ -129,10 +131,9 @@ describe('R2: Monocle Local Directory & Gazetteer Almanac Craft (Moc 134)', () =
     it('W2-1: river emergency rescue scenario: stranded traveler accesses priority emergency hotline', () => {
       const src = doc('pages/danh-ba.vue')
       expect(src).toContain('Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7')
-      expect(src).toMatch(/CSGT &amp; Cứu nạn|CSGT & Cứu nạn/i)
-      expect(src).toContain('Phà An Bình')
-      expect(src).toContain('0270 3822 188')
+      expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
       expect(src).toContain('dir-emergency-call--priority')
+      expect(PROVINCE_EMERGENCY_HOTLINES.some(h => h.priority && h.tel_uri.startsWith('tel:'))).toBe(true)
     })
 
     it('W2-2: cultural artisan gazetteer lookup: researcher locates Mang Thít pottery kilns with verified credentials', () => {

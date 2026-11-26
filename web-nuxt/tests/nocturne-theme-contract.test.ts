@@ -26,10 +26,10 @@ describe('Adaptive Nocturne theme contract', () => {
     expect(nuxtConfig).toContain("preference: 'dark'")
     expect(nuxtConfig).toContain("fallback: 'dark'")
     expect(nuxtConfig).not.toContain("preference: 'system'")
-    expect(nuxtConfig).toContain("localStorage.getItem('vl360-accessibility-profile')")
-    expect(nuxtConfig).toContain("localStorage.setItem('vl360-color-mode',m)")
+    expect(nuxtConfig).toContain("localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')")
+    expect(nuxtConfig).toContain("localStorage.setItem('${provinceStoragePrefix}-color-mode',m)")
     expect(nuxtConfig).toContain("d.classList.add(m)")
-    expect(nuxtConfig.indexOf("localStorage.getItem('vl360-accessibility-profile')")).toBeLessThan(
+    expect(nuxtConfig.indexOf("localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')")).toBeLessThan(
       nuxtConfig.indexOf("document.documentElement.classList.add('js')"),
     )
 

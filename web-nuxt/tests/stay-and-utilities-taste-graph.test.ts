@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildStayCatalogSchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Moc 145: Stay Catalog Schema Graph and Utilities Ergonomics', () => {
   it('generates a rich unified schema graph for Stay Catalog (pages/luu-tru.vue)', () => {
@@ -35,7 +36,7 @@ describe('Moc 145: Stay Catalog Schema Graph and Utilities Ergonomics', () => {
     expect(collectionPage?.url).toBe('https://vinhlong360.vn/luu-tru')
     expect(collectionPage?.numberOfItems).toBe(42)
     expect(collectionPage?.speakable).toBeDefined()
-    expect(collectionPage?.spatialCoverage?.geo?.box).toBe('10.0 105.8 10.4 106.2')
+    expect(collectionPage?.spatialCoverage?.geo?.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
 
     const itemList = nodes.find(n => n['@type'] === 'ItemList')
     expect(itemList).toBeDefined()

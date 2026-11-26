@@ -16,6 +16,7 @@ import {
   createRootSitemapHandler,
 } from '../server/utils/launch/rootSeoBodies'
 import { launchRouteManifest } from '../server/utils/launch/launchRouteManifest'
+import { PROVINCE_CONFIG, PROVINCE_SITE_URL } from '../utils/provinceConfig'
 import type {
   InternalRawFetcher,
   RootSitemapDocument,
@@ -111,7 +112,7 @@ function rootEvent(path: string, decision?: Readonly<LaunchSafetyDecision>) {
         originalUrl: path,
         headers: {
           accept: '*/*',
-          host: 'vinhlong360.vn',
+          host: PROVINCE_CONFIG.identity.domain,
           'x-forwarded-proto': 'https',
         },
       },
@@ -380,8 +381,9 @@ describe('Nuxt-owned root SEO endpoints', () => {
     })
     expect(expectedBody).toContain('User-agent: *\nAllow: /')
     expect(expectedBody).toContain('Crawl-delay: 2')
-    expect(expectedBody).toContain('Host: https://vinhlong360.vn')
-    expect((expectedBody.match(/^Sitemap: https:\/\/vinhlong360\.vn\/sitemap-index\.xml$/gmu) ?? []))
+    expect(expectedBody).toContain(`Host: ${PROVINCE_SITE_URL}`)
+    const escapedOrigin = PROVINCE_SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    expect((expectedBody.match(new RegExp(`^Sitemap: ${escapedOrigin}/sitemap-index\\.xml$`, 'gmu')) ?? []))
       .toHaveLength(discoverable ? 1 : 0)
 
     const groups = ['*', 'Googlebot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']

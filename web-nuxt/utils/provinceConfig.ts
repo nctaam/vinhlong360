@@ -35,6 +35,9 @@ export interface ProvinceIdentityConfig {
   readonly mergedFrom: readonly string[]
   readonly legacyProvinceNames: readonly string[]
   readonly terroirBasin: string
+  readonly isoCode?: string
+  readonly contactPhone?: string
+  readonly legacyDomains?: readonly string[]
   readonly knowsAbout: readonly string[]
 }
 
@@ -198,12 +201,66 @@ export interface ProvinceHomeConfig {
 export interface ProvinceDeployConfig {
   readonly appDir: string
   readonly dbFilename: string
+  readonly pgAppRole?: string
+  readonly r2Bucket?: string
+  readonly r2PublicBase?: string
+  readonly s3Bucket?: string
   readonly agentService: string
   readonly webService: string
   readonly botService: string
   readonly agentPort: number
   readonly webPort: number
   readonly defaultSshKey: string
+}
+
+export interface ProvinceMapPreset {
+  readonly id: string
+  readonly label: string
+  readonly center: readonly [number, number]
+  readonly zoom: number
+}
+
+export interface ProvinceMapConfig {
+  readonly center: readonly [number, number]
+  readonly zoom: number
+  readonly presets?: readonly ProvinceMapPreset[]
+}
+
+export interface ProvinceOfflineFieldNotesConfig {
+  readonly hubLabel: string
+  readonly coordsText: string
+  readonly notes: readonly { readonly title: string; readonly detail: string }[]
+}
+
+export interface ProvinceFaqEntry {
+  readonly q: string
+  readonly a: string
+}
+
+export interface ProvinceAreaEditorialConfig {
+  readonly title: string
+  readonly paragraphs: readonly string[]
+}
+
+export interface ProvinceAreaAeoDigestConfig {
+  readonly title: string
+  readonly kicker: string
+  readonly accent: 'clay' | 'leaf' | 'river'
+  readonly icon: string
+  readonly entries: readonly { readonly heading: string; readonly text: string }[]
+  readonly ctaTo: string
+  readonly ctaLabel: string
+}
+
+export interface ProvinceSeoConfig {
+  readonly faqs?: {
+    readonly tourism?: readonly ProvinceFaqEntry[]
+    readonly product?: readonly ProvinceFaqEntry[]
+    readonly stay?: readonly ProvinceFaqEntry[]
+    readonly event?: readonly ProvinceFaqEntry[]
+  }
+  readonly areaEditorial?: Readonly<Record<string, ProvinceAreaEditorialConfig>>
+  readonly areaAeoDigest?: Readonly<Record<string, ProvinceAreaAeoDigestConfig>>
 }
 
 export interface ProvinceConfig {
@@ -217,6 +274,10 @@ export interface ProvinceConfig {
   readonly contentGuards: ProvinceContentGuardsConfig
   readonly home: ProvinceHomeConfig
   readonly deploy: ProvinceDeployConfig
+  readonly dataHashes?: Readonly<{ dataJsonSha256?: string | null; dbSha256?: string | null }>
+  readonly map?: ProvinceMapConfig
+  readonly offlineFieldNotes?: ProvinceOfflineFieldNotesConfig
+  readonly seo?: ProvinceSeoConfig
 }
 
 export interface AreaMetaEntry {
@@ -354,3 +415,30 @@ export const PROVINCE_AREA_META: Record<string, AreaMetaEntry> = buildProvinceAr
 export const PROVINCE_CURRENT_AREA_META: Record<string, AreaMetaEntry> = {
   [PROVINCE_CANONICAL_AREA_SLUG]: PROVINCE_AREA_META[PROVINCE_CANONICAL_AREA_SLUG]!,
 }
+
+const AREA_TONES = ['primary', 'secondary', 'tertiary'] as const
+const AREA_RGB_VALUES = ['var(--clay-rgb)', 'var(--leaf-rgb)', 'var(--river-rgb)'] as const
+
+export function getProvinceAreaTone(
+  slug: string,
+  cfg: ProvinceConfig = PROVINCE_CONFIG,
+): 'primary' | 'secondary' | 'tertiary' {
+  const idx = cfg.areas.items.findIndex(item => item.slug === slug)
+  return AREA_TONES[idx >= 0 ? idx % AREA_TONES.length : 0]!
+}
+
+export function getProvinceAreaRgb(
+  slug: string,
+  cfg: ProvinceConfig = PROVINCE_CONFIG,
+): string {
+  const idx = cfg.areas.items.findIndex(item => item.slug === slug)
+  return AREA_RGB_VALUES[idx >= 0 ? idx % AREA_RGB_VALUES.length : 0]!
+}
+
+export const PROVINCE_EMERGENCY_HOTLINES = PROVINCE_CONFIG.emergencyHotlines
+export const PROVINCE_MAP_CENTER: readonly [number, number] =
+  PROVINCE_CONFIG.map?.center ?? [
+    PROVINCE_CONFIG.weather.measurePoint.coordinates[1],
+    PROVINCE_CONFIG.weather.measurePoint.coordinates[0],
+  ]
+export const PROVINCE_MAP_ZOOM: number = PROVINCE_CONFIG.map?.zoom ?? 10

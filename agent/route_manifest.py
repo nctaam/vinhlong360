@@ -15,6 +15,7 @@ if __package__:
         _freeze_json,
         load_artifact,
     )
+    from .province_config import load_province_config
 else:
     from launch_artifacts import (
         ImmutableJSONObject,
@@ -22,11 +23,16 @@ else:
         _freeze_json,
         load_artifact,
     )
+    from province_config import load_province_config
+
+
+def _active_canonical_origin() -> str:
+    return load_province_config().site_url.rstrip("/")
 
 
 ARTIFACT_NAME = "launch-indexing-policy.json"
 EXPECTED_REVISION = "launch-indexing-policy-v1"
-CANONICAL_ORIGIN = "https://vinhlong360.vn"
+CANONICAL_ORIGIN = _active_canonical_origin()
 UNKNOWN_POLICY = "noindex-follow-public"
 NORMALIZATION = MappingProxyType(
     {
@@ -257,10 +263,12 @@ def _validate_route_manifest_shape(
     value: object,
     *,
     expected_revision: str = EXPECTED_REVISION,
+    expected_origin: str | None = None,
 ) -> Mapping[str, Any]:
     manifest = _record(value, "root")
     _exact_keys(manifest, TOP_LEVEL_KEYS, "root")
-    _validate_fixed_fields(manifest, expected_revision)
+    origin = expected_origin if expected_origin is not None else _active_canonical_origin()
+    _validate_fixed_fields(manifest, expected_revision, origin)
     exact_routes = _validate_exact_routes(manifest)
     sensitive_prefixes = _validate_sensitive_prefixes(manifest)
     ingress_exceptions = _validate_ingress_exceptions(manifest)
@@ -271,14 +279,18 @@ def _validate_route_manifest_shape(
     return manifest
 
 
-def _validate_fixed_fields(manifest: Mapping[str, Any], expected_revision: str) -> None:
+def _validate_fixed_fields(
+    manifest: Mapping[str, Any],
+    expected_revision: str,
+    expected_origin: str = CANONICAL_ORIGIN,
+) -> None:
     if (
         type(manifest["schema_version"]) is not int
         or manifest["schema_version"] != 1
         or type(manifest["revision"]) is not str
         or manifest["revision"] != expected_revision
         or type(manifest["canonical_origin"]) is not str
-        or manifest["canonical_origin"] != CANONICAL_ORIGIN
+        or manifest["canonical_origin"] != expected_origin
         or type(manifest["unknown_policy"]) is not str
         or manifest["unknown_policy"] != UNKNOWN_POLICY
     ):
@@ -414,12 +426,17 @@ def validate_route_manifest_data(
     value: object,
     *,
     expected_revision: str = EXPECTED_REVISION,
+    expected_origin: str | None = None,
 ) -> ImmutableJSONObject:
-    _validate_route_manifest_shape(value, expected_revision=expected_revision)
+    _validate_route_manifest_shape(
+        value, expected_revision=expected_revision, expected_origin=expected_origin
+    )
     snapshot = _freeze_json(value)
     if not isinstance(snapshot, Mapping):
         raise AssertionError("validated route manifest did not freeze to a mapping")
-    _validate_route_manifest_shape(snapshot, expected_revision=expected_revision)
+    _validate_route_manifest_shape(
+        snapshot, expected_revision=expected_revision, expected_origin=expected_origin
+    )
     return snapshot
 
 
@@ -427,13 +444,14 @@ def load_route_manifest(
     *,
     release_root: str | Path | None = None,
     fixture_path: str | Path | None = None,
+    expected_origin: str | None = None,
 ) -> LoadedRouteManifest:
     artifact = load_artifact(
         ARTIFACT_NAME,
         release_root=release_root,
         fixture_path=fixture_path,
     )
-    data = validate_route_manifest_data(artifact.data)
+    data = validate_route_manifest_data(artifact.data, expected_origin=expected_origin)
     return LoadedRouteManifest(artifact=artifact, revision=data["revision"], data=data)
 
 

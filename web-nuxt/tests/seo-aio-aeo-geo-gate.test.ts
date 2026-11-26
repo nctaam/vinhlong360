@@ -31,6 +31,7 @@ import {
   safeJsonLd,
   SITE_URL,
 } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
 
 const root = resolve(process.cwd())
 const doc = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
@@ -41,13 +42,13 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(buildFaqPageSchema([])).toBeNull()
 
       const faqs = [
-        { q: 'Vĩnh Long có gì chơi?', a: 'Du lịch miệt vườn, di sản gốm Mang Thít và cù lao An Bình.' },
-        { q: 'Đi mùa nào đẹp?', a: 'Mùa trái cây chín từ tháng 5 đến tháng 8.' },
+        { q: `${PROVINCE_CONFIG.identity.provinceName} có gì chơi?`, a: `Du lịch văn hóa, làng nghề và điểm đến tại ${PROVINCE_CONFIG.identity.provinceName}.` },
+        { q: 'Đi mùa nào đẹp?', a: 'Mùa trái cây chín và mùa nước nổi theo chu kỳ địa phương.' },
       ]
-      const schema = buildFaqPageSchema(faqs, 'https://vinhlong360.vn/test#faq')
+      const schema = buildFaqPageSchema(faqs, `${SITE_URL}/test#faq`)
       expect(schema).toEqual({
         '@type': 'FAQPage',
-        '@id': 'https://vinhlong360.vn/test#faq',
+        '@id': `${SITE_URL}/test#faq`,
         mainEntity: [
           {
             '@type': 'Question',
@@ -91,11 +92,12 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(org['@id']).toBe(`${SITE_URL}/#organization`)
       expect(org.areaServed).toEqual({
         '@type': 'AdministrativeArea',
-        name: 'Tỉnh Vĩnh Long',
+        name: PROVINCE_CONFIG.identity.provinceFullName,
         '@id': `${SITE_URL}/#province`,
       })
-      expect(org.knowsAbout).toContain('Du lịch Vĩnh Long')
-      expect(org.knowsAbout).toContain('Làng nghề gốm Mang Thít')
+      for (const topic of PROVINCE_CONFIG.identity.knowsAbout.slice(0, 2)) {
+        expect(org.knowsAbout).toContain(topic)
+      }
     })
 
     it('buildUnifiedSchemaGraph strips nullish entries and wraps in @graph', () => {
@@ -155,13 +157,14 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(seoHelpers).toContain("'@type': 'SearchAction'")
       expect(seoHelpers).toContain("'@id': `${SITE_URL}/#catalog-hubs`")
 
+      const eventTitle = `Lễ hội sông nước ${PROVINCE_CONFIG.identity.provinceName}`
       const homeGraph = buildHomeSchemaGraph({
         upcomingEvents: [
           {
             id: 'ev-1',
-            name: 'Lễ hội sông nước Vĩnh Long',
+            name: eventTitle,
             attributes: { date_start: '2026-10-01', date_end: '2026-10-03' },
-            place_name: 'Bến phà An Bình',
+            place_name: PROVINCE_CONFIG.areas.items[0]?.hub || PROVINCE_CONFIG.identity.provinceName,
           },
         ],
       })
@@ -181,7 +184,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       const eventsList = homeGraph['@graph'].find((n: any) => n['@id'] === `${SITE_URL}/#upcoming-events`)
       expect(eventsList).toBeDefined()
       expect(eventsList.itemListElement[0].item['@type']).toBe('Event')
-      expect(eventsList.itemListElement[0].item.name).toBe('Lễ hội sông nước Vĩnh Long')
+      expect(eventsList.itemListElement[0].item.name).toBe(eventTitle)
     })
 
     it('pages/index.vue integrates buildHomeSchemaGraph and maintains Clean Code SFC < 1.100 lines', () => {
@@ -272,7 +275,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(area).toContain('buildSpeakableSpecification')
       expect(area).toContain('buildFaqPageSchema')
       expect(area).toContain("'@type': 'AdministrativeArea'")
-      expect(area).toContain("name: 'Tỉnh Vĩnh Long'")
+      expect(area).toContain('PROVINCE_CONFIG.identity.provinceFullName')
       expect(area).toContain("safeJsonLd({")
     })
   })
@@ -413,7 +416,9 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
 
       const govService = graph['@graph'].find((n: any) => n['@type'] === 'GovernmentService')
       expect(govService.availableChannel?.servicePhone?.['@type']).toBe('ContactPoint')
-      expect(govService.availableChannel?.servicePhone?.telephone).toBe('+84-270-3822182')
+      expect(govService.availableChannel?.servicePhone?.telephone).toBe(
+        PROVINCE_CONFIG.identity.contactPhone || PROVINCE_EMERGENCY_HOTLINES[0]?.phone || '',
+      )
     })
   })
 
@@ -447,7 +452,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(articleNode.headline).toBe('Khai mạc lễ hội gốm Mang Thít 2026')
       expect(articleNode.author?.['@type']).toBe('Person')
       expect(articleNode.author?.name).toBe('Nguyễn Văn A')
-      expect(articleNode.publisher?.['@id']).toBe('https://vinhlong360.vn/#organization')
+      expect(articleNode.publisher?.['@id']).toBe(`${SITE_URL}/#organization`)
       expect(articleNode.articleSection).toBe('Văn hóa')
       expect(articleNode.keywords).toBe('Gốm, Lễ hội')
     })
@@ -459,9 +464,10 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(about).toContain('buildAboutPageSchemaGraph')
       expect(about).toContain('safeJsonLd(aboutJsonLd)')
 
+      const brand = PROVINCE_CONFIG.identity.brandName
       const graph = buildAboutPageSchemaGraph({
-        title: 'Giới thiệu về vinhlong360',
-        description: 'Sứ mệnh và tầm nhìn vinhlong360.',
+        title: `Giới thiệu về ${brand}`,
+        description: `Sứ mệnh và tầm nhìn ${brand}.`,
       })
       expect(graph['@context']).toBe('https://schema.org')
       const types = graph['@graph'].map((n: any) => n['@type'])
@@ -470,7 +476,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(types).toContain('AboutPage')
 
       const aboutNode = graph['@graph'].find((n: any) => n['@type'] === 'AboutPage')
-      expect(aboutNode.name).toContain('Giới thiệu về vinhlong360')
+      expect(aboutNode.name).toContain(`Giới thiệu về ${brand}`)
       expect(aboutNode.speakable?.['@type']).toBe('SpeakableSpecification')
       expect(aboutNode.mainEntity?.['@id']).toBe(`${SITE_URL}/#organization`)
     })
@@ -482,9 +488,11 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(contact).toContain('buildContactPageSchemaGraph')
       expect(contact).toContain('safeJsonLd(contactJsonLd.value)')
 
+      const expectedHotline = PROVINCE_CONFIG.identity.contactPhone || PROVINCE_CONFIG.emergencyHotlines[0]?.phone || '113'
+      const expectedEmail = PROVINCE_CONFIG.identity.contactEmail
       const graph = buildContactPageSchemaGraph({
-        hotline: '+84-270-3822182',
-        email: 'lienhe@vinhlong360.vn',
+        hotline: expectedHotline,
+        email: expectedEmail,
       })
       expect(graph['@context']).toBe('https://schema.org')
       const types = graph['@graph'].map((n: any) => n['@type'])
@@ -494,8 +502,8 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(types).toContain('ContactPoint')
 
       const contactPoint = graph['@graph'].find((n: any) => n['@type'] === 'ContactPoint')
-      expect(contactPoint.telephone).toBe('+84-270-3822182')
-      expect(contactPoint.email).toBe('lienhe@vinhlong360.vn')
+      expect(contactPoint.telephone).toBe(expectedHotline)
+      expect(contactPoint.email).toBe(expectedEmail)
     })
   })
 
@@ -679,8 +687,8 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
 
       const graph = buildInterestCategorySchemaGraph({
         interestKey: 'am-thuc',
-        title: 'Ẩm thực — Khám phá Vĩnh Long',
-        description: 'Khám phá món ngon đặc sản Vĩnh Long.',
+        title: `Ẩm thực — Khám phá ${PROVINCE_CONFIG.identity.provinceName}`,
+        description: `Khám phá món ngon đặc sản ${PROVINCE_CONFIG.identity.provinceName}.`,
         totalCount: 42,
         items: [
           { id: 101, name: 'Khoai lang Bình Tân' },

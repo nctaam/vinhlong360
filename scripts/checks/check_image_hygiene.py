@@ -35,6 +35,22 @@ DATA_REL = "web/data.json"
 IMG_BASE = Path("web-nuxt/public/img/entities")
 
 
+def _load_old_provinces_re(root: Path | None) -> re.Pattern[str]:
+    if root is None:
+        return RE_OLD_PROVINCES
+    cfg_path = root / "config" / "province.config.json"
+    if not cfg_path.exists():
+        return RE_OLD_PROVINCES
+    try:
+        names = json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("identity", {}).get("legacyProvinceNames")
+        if isinstance(names, list) and all(isinstance(n, str) and n.strip() for n in names):
+            joined = "|".join(re.escape(n.strip()) for n in names)
+            return re.compile(rf"tỉnh ({joined})") if joined else re.compile(r"(?!x)x")
+    except (OSError, ValueError, TypeError):
+        pass
+    return RE_OLD_PROVINCES
+
+
 def _get_image_file_map(img_dir: Path) -> dict[str, int]:
     """Pre-scan image directory into a filename -> byte_size map."""
     if not img_dir.exists():
@@ -42,21 +58,21 @@ def _get_image_file_map(img_dir: Path) -> dict[str, int]:
     return {p.name: p.stat().st_size for p in img_dir.iterdir() if p.is_file()}
 
 
-def _check_caption_editorial(caption: str) -> list[str]:
+def _check_caption_editorial(caption: str, old_provinces_re: re.Pattern[str] = RE_OLD_PROVINCES) -> list[str]:
     """Check caption text against editorial rules."""
     errors = []
     if RE_OLD_ADMIN.search(caption):
         errors.append("chú thích chứa tên cấp huyện/thị cũ (R45.1)")
     if RE_FILLERS.search(caption):
         errors.append("chú thích chứa từ ngữ filler sáo rỗng (R45.1)")
-    if RE_OLD_PROVINCES.search(caption):
+    if old_provinces_re.search(caption):
         errors.append("chú thích dùng tỉnh cũ ngoài quy chuẩn (R45.1)")
     if RE_FORMULA_STARTS.search(caption):
         errors.append("chú thích mở đầu bằng mẫu câu sáo mòn (R45.1)")
     return errors
 
 
-def _check_alt_editorial(alt: str) -> list[str]:
+def _check_alt_editorial(alt: str, old_provinces_re: re.Pattern[str] = RE_OLD_PROVINCES) -> list[str]:
     """Check alt text against editorial rules and minimum length."""
     errors = []
     if len(alt.strip()) < 10:
@@ -65,7 +81,7 @@ def _check_alt_editorial(alt: str) -> list[str]:
         errors.append("mô tả tiếp cận ảnh chứa tên cấp huyện/thị cũ (R45.1)")
     if RE_FILLERS.search(alt):
         errors.append("mô tả tiếp cận ảnh chứa từ ngữ filler sáo rỗng (R45.1)")
-    if RE_OLD_PROVINCES.search(alt):
+    if old_provinces_re.search(alt):
         errors.append("mô tả tiếp cận ảnh dùng tỉnh cũ ngoài quy chuẩn (R45.1)")
     return errors
 
@@ -89,6 +105,7 @@ class ImageHygieneCheck:
         with open(data_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
+        old_provinces_re = _load_old_provinces_re(self.root)
         img_map = _get_image_file_map(self.root / IMG_BASE)
         violations = []
         for entity in data.get("entities", []):
@@ -107,13 +124,13 @@ class ImageHygieneCheck:
             attrs = entity.get("attributes") or {}
             caption = attrs.get("image_caption", "")
             if caption:
-                for err in _check_caption_editorial(caption):
+                for err in _check_caption_editorial(caption, old_provinces_re):
                     violations.append({"file": DATA_REL, "line": 0, "rule": self.rule,
                                        "msg": f"{eid}: {err}"})
 
             alt = attrs.get("image_alt", "")
             if alt:
-                for err in _check_alt_editorial(alt):
+                for err in _check_alt_editorial(alt, old_provinces_re):
                     violations.append({"file": DATA_REL, "line": 0, "rule": self.rule,
                                        "msg": f"{eid}: {err}"})
 

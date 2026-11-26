@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto'
 import SearchDrawer from '../components/SearchDrawer.vue'
 import PocketPassModal from '../components/PocketPassModal.vue'
 import OfflineTerroirPanel from '../components/OfflineTerroirPanel.vue'
+import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 const root = resolve(__dirname, '..')
 const readSource = (relPath: string) => readFileSync(resolve(root, relPath), 'utf8')
@@ -96,7 +97,7 @@ describe('Milestone M3: Adversarial Stress & Edge Case Harness (Challenger m3_2_
       })
 
       expect(wrapper.find('.pocket-pass-card').exists()).toBe(true)
-      expect(wrapper.text()).toContain('Thẻ Hành Trình Điền Dã Cửu Long') // fallback title
+      expect(wrapper.text()).toContain(`Thẻ Hành Trình Điền Dã ${PROVINCE_CONFIG.identity.provinceName}`) // fallback title
       expect(wrapper.findAll('.pocket-pass-waypoint').length).toBe(3)
     })
 
@@ -157,8 +158,8 @@ describe('Milestone M3: Adversarial Stress & Edge Case Harness (Challenger m3_2_
       for (const link of telLinks) {
         const href = link.attributes('href') || ''
         const telNumber = href.replace('tel:', '')
-        // All hotline numbers must be 3 to 11 digits
-        expect(telNumber).toMatch(/^\d{3,11}$/)
+        // All hotline numbers must be 3 to 13 chars (supports +84 country code)
+        expect(telNumber).toMatch(/^\+?\d{3,13}$/)
         // Must contain descriptive text
         expect(link.text().length).toBeGreaterThan(5)
       }

@@ -6,6 +6,9 @@ import { resolve } from 'node:path'
 import PlannerRiverTransitWarning from '../components/planner/PlannerRiverTransitWarning.vue'
 import PlannerMobilePassModal from '../components/planner/PlannerMobilePassModal.vue'
 import { buildItineraryDetailSchemaGraph, buildEntityDetailSchemaGraph } from '../composables/useSeoHelpers'
+import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '../utils/provinceConfig'
+
+const expectedSupportHotline = (PROVINCE_EMERGENCY_HOTLINES.find(h => h.phone.includes('3822 188')) || PROVINCE_EMERGENCY_HOTLINES[0])!.phone
 
 const wrappers: Array<{ unmount: () => void }> = []
 afterEach(() => {
@@ -57,7 +60,7 @@ describe('Milestone 138: Smart Itinerary Planning & Full SEO/GEO Knowledge Graph
 
       expect(wrapper.text()).toContain('Thẻ hành trình thực địa')
       expect(wrapper.text()).toContain('Khả dụng ngoại tuyến')
-      expect(wrapper.text()).toContain('0270 3822 188')
+      expect(wrapper.text()).toContain(expectedSupportHotline)
       expect(wrapper.text()).toContain('In hoặc Lưu PDF')
       expect(wrapper.text()).toContain('Chùa Ông Thất Phủ Miếu')
       expect(wrapper.text()).toContain('Văn Thánh Miếu')
@@ -101,8 +104,8 @@ describe('Milestone 138: Smart Itinerary Planning & Full SEO/GEO Knowledge Graph
       const trip = nodes.find(n => n['@type'] === 'TouristTrip')
       expect(trip).toBeDefined()
       expect(trip.spatialCoverage).toBeDefined()
-      expect(trip.spatialCoverage.name).toBe('Tỉnh Vĩnh Long')
-      expect(trip.spatialCoverage.geo.box).toBe('9.8 105.8 10.4 106.7')
+      expect(trip.spatialCoverage.name).toBe(PROVINCE_CONFIG.identity.provinceFullName)
+      expect(trip.spatialCoverage.geo.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
 
       const webpage = nodes.find(n => n['@type'] === 'WebPage')
       expect(webpage.speakable).toBeDefined()
