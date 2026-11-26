@@ -232,6 +232,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { isImeComposing } from '~/utils/ime'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const props = withDefaults(defineProps<{
   modelValue?: boolean
@@ -259,7 +260,7 @@ const inputRef = ref<HTMLInputElement | null>(null)
 const closeBtnRef = ref<HTMLButtonElement | null>(null)
 
 const REGIONS = [
-  { key: 'all' as const, label: 'Toàn tỉnh Vĩnh Long' },
+  { key: 'all' as const, label: `Toàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}` },
   { key: 'mang-thit' as const, label: 'Mang Thít (Đất nung)' },
   { key: 'cu-lao-an-binh' as const, label: 'Cù lao An Bình (Miệt vườn)' },
   { key: 'co-chien' as const, label: 'Sông Cổ Chiên (Sông nước)' },

@@ -4,7 +4,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" ref="modalEl">
       <div class="modal-head modal-head-editorial">
         <div class="modal-head-text">
-          <span class="modal-eyebrow">Vinhlong360 · Sổ tay hành trình</span>
+          <span class="modal-eyebrow">{{ PROVINCE_CONFIG.identity.brandDisplayName }} · Sổ tay hành trình</span>
           <h2 id="auth-modal-title">{{ modalTitle }}</h2>
         </div>
         <button type="button" class="modal-close" aria-label="Đóng" @click="close"><IconLine name="x" /></button>
@@ -272,7 +272,7 @@
         <!-- Step: Done -->
         <div v-else class="otp-step otp-done">
           <h3 tabindex="-1" class="step-label">{{ isNewAccount ? 'Đăng ký thành công!' : 'Đăng nhập thành công!' }}</h3>
-          <p>Chào mừng bạn đến với vinhlong360.</p>
+          <p>Chào mừng bạn đến với {{ PROVINCE_CONFIG.identity.brandName }}.</p>
           <button type="button" class="btn btn-primary btn-full" @click="close">Đóng</button>
         </div>
       </div>
@@ -282,6 +282,7 @@
 </template>
 
 <script setup lang="ts">
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 const props = defineProps<{ visible: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
 

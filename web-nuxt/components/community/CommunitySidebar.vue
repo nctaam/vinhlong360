@@ -2,8 +2,8 @@
   <aside class="threads-sidebar">
     <div class="sidebar-card sidebar-about reveal">
       <p class="sidebar-kicker">Đôi lời</p>
-      <h2 class="sediment-head">Cộng đồng vinhlong360</h2>
-      <p>Nơi chia sẻ trải nghiệm du lịch, đánh giá đặc sản và kết nối với cộng đồng yêu Vĩnh Long.</p>
+      <h2 class="sediment-head">Cộng đồng {{ PROVINCE_CONFIG.identity.brandName }}</h2>
+      <p>Nơi chia sẻ trải nghiệm du lịch, đánh giá đặc sản và kết nối với cộng đồng yêu {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
       <div class="sidebar-stats">
         <div class="sidebar-stat">
           <span class="stat-num">{{ feedStats.postCount }}</span>
@@ -78,6 +78,7 @@
 
 <script setup lang="ts">
 import { entityPath, userPath } from '~/utils/routePaths'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 defineProps<{
   feedStats: { postCount: string | number; reviewCount: string | number }

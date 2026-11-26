@@ -1,8 +1,8 @@
 <template>
-  <section class="almanac-masthead" aria-label="Cộng đồng vinhlong360">
+  <section class="almanac-masthead" :aria-label="`Cộng đồng ${PROVINCE_CONFIG.identity.brandName}`">
     <p class="almanac-eyebrow">
       <span v-if="hasFreshPost" class="almanac-pulse" aria-hidden="true"></span>
-      CỘNG ĐỒNG · SỔ TAY VĨNH LONG HÔM NAY · {{ todayLabel }}
+      CỘNG ĐỒNG · SỔ TAY {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }} HÔM NAY · {{ todayLabel }}
     </p>
     <h1 class="almanac-title">{{ title }}</h1>
     <p v-if="stats" class="almanac-stats">
@@ -10,13 +10,15 @@
       <span class="almanac-dot" aria-hidden="true">·</span>
       <CountUp :value="stats.reviews || 0" class="almanac-num" />&nbsp;ĐÁNH GIÁ THẬT
       <span class="almanac-dot" aria-hidden="true">·</span>
-      <CountUp :value="stats.members || 0" class="almanac-num" />&nbsp;NGƯỜI VĨNH LONG
+      <CountUp :value="stats.members || 0" class="almanac-num" />&nbsp;NGƯỜI {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }}
     </p>
     <div class="sediment-divider" aria-hidden="true"></div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
+
 defineProps<{
   hasFreshPost: boolean
   todayLabel: string

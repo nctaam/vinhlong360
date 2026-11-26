@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 // GĐ4.3: chỉ gọi LLM khi người dùng bấm "Gợi ý AI" — không auto-fire mỗi lần tìm kiếm.
 const props = defineProps<{
   query: string
@@ -86,7 +87,7 @@ async function load() {
   errored.value = false
   try {
     const { aiChat } = useAI()
-    const res = await aiChat(`Người dùng tìm kiếm: "${q}". Trả lời ngắn gọn 2-3 câu về kết quả liên quan đến du lịch/đặc sản Vĩnh Long. Nếu không liên quan, nói "Không tìm thấy kết quả phù hợp".`)
+    const res = await aiChat(`Người dùng tìm kiếm: "${q}". Trả lời ngắn gọn 2-3 câu về kết quả liên quan đến du lịch/đặc sản ${PROVINCE_CONFIG.identity.provinceName}. Nếu không liên quan, nói "Không tìm thấy kết quả phù hợp".`)
     aiReply.value = res.reply
     suggestions.value = res.suggestions
     writeCache(q, res.reply, res.suggestions)

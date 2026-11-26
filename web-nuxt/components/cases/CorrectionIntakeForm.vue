@@ -9,6 +9,7 @@
 // A phone number is optional and consent-gated: it is a reply address, not an
 // identity, and the checkbox says so in the reporter's language.
 import { computed, onUnmounted, reactive, ref, watch } from 'vue'
+import { PROVINCE_CONFIG } from '../../utils/provinceConfig'
 
 import type {
   CorrectionItemInput,
@@ -221,7 +222,7 @@ function submit() {
          the copy sends danger to the people who answer it, and claims nothing. -->
     <p class="intake-safety" data-role="urgent-routing">
       Nếu có tình huống nguy hiểm hoặc khẩn cấp, hãy gọi cơ quan chức năng
-      (113/114/115). Trang này chỉ tiếp nhận sửa thông tin hiển thị trên vinhlong360.
+      (113/114/115). Trang này chỉ tiếp nhận sửa thông tin hiển thị trên {{ PROVINCE_CONFIG.identity.brandName }}.
     </p>
 
     <p v-if="assistedHours" class="intake-assisted" data-role="assisted-hours">
@@ -350,7 +351,7 @@ function submit() {
       </div>
       <label v-if="optionalPhone.trim()" id="phone-consent" class="intake-consent">
         <input v-model="phoneConsent" type="checkbox" @change="emit('phone-consent-changed', phoneConsent)">
-        Tôi đồng ý cho vinhlong360 dùng số này để báo kết quả yêu cầu, và chỉ việc đó.
+        Tôi đồng ý cho {{ PROVINCE_CONFIG.identity.brandName }} dùng số này để báo kết quả yêu cầu, và chỉ việc đó.
       </label>
       <button
         v-if="optionalPhone.trim() && phoneConsent"
