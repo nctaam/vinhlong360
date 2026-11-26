@@ -128,7 +128,7 @@ const ITINERARIES: readonly CuratedItinerary[] = [
     terroir: 'Đất nung Mang Thít',
     durationLabel: '2 Ngày 1 Đêm',
     title: 'Về Miền Di Sản Gốm Đỏ Mang Thít & Đêm Đờn Ca Tài Tử Cù Lao',
-    theme: 'Chiêm ngưỡng kỳ quan Vương quốc Đỏ trăm năm tuổi, tự tay nặn gốm nung thủ công và lắng đọng cùng khúc ca tài tử bên sông.',
+    theme: 'Tham quan làng nghề gốm đỏ Mang Thít trăm năm tuổi, tự tay nặn gốm nung thủ công và nghe đờn ca tài tử bên sông.',
     stops: [
       { time: 'Ngày 1 (Sáng)', name: 'Quần thể Lò gạch gốm Mang Thít ven kênh Thầy Cai', desc: 'Check-in những "kim tự tháp đỏ", trải nghiệm nặn gốm xưởng Thầy Kay.' },
       { time: 'Ngày 1 (Trưa)', name: 'Thưởng thức Bánh xèo hến Cổ Chiên & Nhà Gốm Tư Buôi', desc: 'Ẩm thực độc bản hến bãi cồn và chiêm ngưỡng kiến trúc gốm đỏ 300m².' },

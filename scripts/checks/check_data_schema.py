@@ -215,9 +215,9 @@ class DataRichSourceCheck(_DataJsonCheck):
 
 
 CANONICAL_JSON_HASHES = {
-    "abfb90cabf7e887ad34cc5c2286e2eb5be86aecaff8c75d196ef13403d189392",
+    "73cf8b4918632c1a46e7ac7cc930bda68008fa370db0c2bf036caa1583d8a0c3",
 }
-CANONICAL_DB_HASH = "8d46bcdf258d57b616dc22501cd5b5db1d430088562cd520095718f4f49c561d"
+CANONICAL_DB_HASH = "c0a6fad145a88f3551bec001c5df2ea77b108bbd03da4a2dc9a6655b0b67dd4d"
 
 
 class DataStoreHashGuard:

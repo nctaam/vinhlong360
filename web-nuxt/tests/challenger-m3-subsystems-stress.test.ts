@@ -97,7 +97,7 @@ describe('Milestone M3: Adversarial Stress & Edge Case Harness (Challenger m3_2_
       })
 
       expect(wrapper.find('.pocket-pass-card').exists()).toBe(true)
-      expect(wrapper.text()).toContain(`Thẻ Hành Trình Điền Dã ${PROVINCE_CONFIG.identity.provinceName}`) // fallback title
+      expect(wrapper.text()).toContain(`Thẻ hành trình ${PROVINCE_CONFIG.identity.provinceName}`) // fallback title
       expect(wrapper.findAll('.pocket-pass-waypoint').length).toBe(3)
     })
 

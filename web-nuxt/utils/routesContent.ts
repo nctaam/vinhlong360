@@ -59,11 +59,11 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'tra-vinh',
     duration: '1–2 ngày',
     distance: '~60 km',
-    description: 'Tuyến văn hóa Khmer độc đáo — ghé thăm các chùa cổ hàng trăm năm, ao Bà Om huyền thoại và thưởng thức bún nước lèo chính gốc.',
+    description: 'Tuyến văn hóa Khmer đặc trưng — ghé thăm các chùa cổ hàng trăm năm, ao Bà Om và thưởng thức bún nước lèo chính gốc.',
     stops: [
       { name: 'Ao Bà Om', note: 'Di tích lịch sử, cây cổ thụ' },
       { name: 'Chùa Âng', note: 'Chùa Khmer cổ nhất khu vực Trà Vinh (cũ)' },
-      { name: 'Chùa Hang', note: 'Kiến trúc hang động độc đáo' },
+      { name: 'Chùa Hang', note: 'Cổng chùa xây theo hình hang động đặc trưng' },
       { name: 'Làng Khmer', note: 'Tìm hiểu đời sống văn hóa' },
       { name: 'Quán bún nước lèo', note: 'Món đặc trưng khu vực Trà Vinh (cũ)' },
       { name: 'Vườn dừa sáp Cầu Kè', note: 'Dừa sáp chỉ có ở đây' },

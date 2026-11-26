@@ -19,7 +19,7 @@ describe('Heritage, Culture Hubs & Lunar Terroir Calendar (Moc 128)', () => {
     it('defines authoritative AEO digests for all 5 core themes', () => {
       const src = readPage('pages/kham-pha/[interest].vue')
       // am-thuc
-      expect(src).toContain('Tinh hoa Ẩm thực Bản địa Vĩnh Long')
+      expect(src).toContain('Ẩm thực Địa phương Vĩnh Long')
       expect(src).toContain('Khoai lang tím mắm sống & Cá tai tượng')
       // lang-nghe
       expect(src).toContain('Di sản Làng nghề & Vương quốc Gốm Đỏ')

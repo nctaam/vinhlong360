@@ -34,7 +34,7 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
       expect(wrapper.find('.search-drawer-overlay').exists()).toBe(true)
       expect(wrapper.find('.search-drawer-sheet').exists()).toBe(true)
-      expect(wrapper.find('#search-drawer-title').text()).toContain('Tìm kiếm Điền dã')
+      expect(wrapper.find('#search-drawer-title').text()).toContain('Tìm kiếm nhanh')
     })
 
     it('provides multi-dimensional filtering for Tam Vùng, Seasons, and Astronomical Tides', () => {

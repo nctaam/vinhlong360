@@ -191,7 +191,7 @@
             <div class="cp-pcb-top">
               <span class="cp-pcb-icon" aria-hidden="true"><IconLine name="shield" /></span>
               <div>
-                <strong class="cp-pcb-title">Chứng thư minh bạch</strong>
+                <strong class="cp-pcb-title">Cam kết minh bạch</strong>
                 <span class="cp-pcb-sub">Nghị định 13/2023/NĐ-CP</span>
               </div>
             </div>
@@ -213,7 +213,7 @@
           </div>
           <div class="cp-side-actions">
             <NuxtLink to="/cai-dat#du-lieu" class="btn btn-secondary btn-sm cp-wide-btn">Xuất dữ liệu</NuxtLink>
-            <NuxtLink to="/cai-dat#rieng-tu" class="btn btn-ghost btn-sm cp-wide-btn">Chứng thư riêng tư</NuxtLink>
+            <NuxtLink to="/cai-dat#rieng-tu" class="btn btn-ghost btn-sm cp-wide-btn">Quyền riêng tư</NuxtLink>
           </div>
         </aside>
       </section>
@@ -271,7 +271,7 @@ const profileCompletion = computed(() => Math.round((completedProfileChecks.valu
 const securityChecks = computed(() => [
   { key: 'password', label: 'Mật khẩu', done: hasPassword.value },
   { key: 'sessions', label: 'Dữ liệu tài khoản tải ổn định', done: !fetchIssue.value },
-  { key: 'privacy', label: 'Chứng thư NĐ 13/2023/NĐ-CP (Zero-telemetry)', done: true },
+  { key: 'privacy', label: 'Tuân thủ NĐ 13/2023/NĐ-CP (Zero-telemetry)', done: true },
 ])
 const completedSecurityChecks = computed(() => securityChecks.value.filter(i => i.done).length)
 const securitySummary = computed(() => `${completedSecurityChecks.value}/${securityChecks.value.length} lớp ổn định`)

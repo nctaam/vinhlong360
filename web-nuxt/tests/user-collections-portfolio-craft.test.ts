@@ -41,7 +41,7 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
     it('F3-4: establishes Decree 13/2023/ND-CP Privacy Certificate Badge on pages/tai-khoan.vue', () => {
       const src = doc('pages/tai-khoan.vue')
       expect(src).toContain('cp-privacy-cert-badge')
-      expect(src).toContain('Chứng thư minh bạch')
+      expect(src).toContain('Cam kết minh bạch')
       expect(src).toContain('Nghị định 13/2023/NĐ-CP')
       expect(src).toContain('zero-telemetry')
       expect(src).toContain('kiểm soát lưu trữ cục bộ trên thiết bị')

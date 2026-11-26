@@ -267,7 +267,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Bưởi Năm Roi Hoàng Gia',
-        desc: 'Tép vàng óng, ráo nước không hạt, chua ngọt thanh mát trứ danh vùng chuyên canh sông Hậu.',
+        desc: 'Tép vàng óng, ráo nước không hạt, vị chua ngọt trồng tại vùng chuyên canh sông Hậu.',
         badge: 'Chỉ dẫn PGI',
         season: 'Rộ tháng 8 – Chạp (Tết)',
       },
@@ -404,7 +404,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         ? `Điểm nhấn văn hóa – sản vật tiêu biểu gắn liền với thổ nhưỡng địa bàn ${placeName.value}${former}.`
         : idx === 1
           ? `Di sản nghề truyền thống và ẩm thực bản địa đặc sắc của người dân ${placeName.value}.`
-          : `Không gian sinh thái, tín ngưỡng và trải nghiệm điền dã đặc trưng tại ${placeName.value}.`,
+          : `Không gian sinh thái, tín ngưỡng và trải nghiệm thực tế tại ${placeName.value}.`,
       badge: idx === 0 ? 'Bản địa' : idx === 1 ? 'Đặc sản' : 'Điểm nhấn',
     }))
   }
@@ -422,7 +422,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     },
     {
       title: 'Cá tai tượng chiên xù miệt vườn',
-      desc: 'Vảy cá giòn rụm cuốn bánh tráng rau rừng chấm nước mắm me sông nước trứ danh.',
+      desc: 'Vảy cá giòn rụm cuốn bánh tráng rau rừng chấm nước mắm me quen thuộc ở vùng sông nước.',
       badge: 'Ẩm thực',
     },
   ]

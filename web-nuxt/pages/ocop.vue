@@ -280,7 +280,7 @@ const ocopAeoEntries = [
   },
   {
     heading: 'Hạng 3 sao Địa phương — Hương vị Làng nghề Truyền thống',
-    text: 'Đặc sản tự nhiên và tinh hoa thủ công của các xã phường ven sông Tiền, Cổ Chiên và sông Hậu, giàu giá trị văn hóa nông nghiệp và đời sống cù lao châu thổ.',
+    text: 'Đặc sản tự nhiên và sản phẩm thủ công của các xã phường ven sông Tiền, Cổ Chiên và sông Hậu, giàu giá trị văn hóa nông nghiệp và đời sống cù lao châu thổ.',
   },
 ]
 

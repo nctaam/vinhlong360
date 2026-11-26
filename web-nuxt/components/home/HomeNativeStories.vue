@@ -24,7 +24,7 @@
         <div class="home-story-card__content">
           <blockquote class="home-story-card__quote">
             <p class="home-story-card__quote-text">“Phù sa Cổ Chiên nuôi lớn những rặng bần, rặng dừa và bồi đắp tâm hồn hào sảng của đất cù lao qua bao thế hệ.”</p>
-            <cite class="home-story-card__cite">Ký sự Điền dã · Ban biên tập VinhLong360</cite>
+            <cite class="home-story-card__cite">Ghi chép thực tế · Ban biên tập VinhLong360</cite>
           </blockquote>
           <h3>Nhịp chèo trên rạch An Bình</h3>
           <p>Xuôi dòng rạch nhỏ dưới bóng bần cổ thụ, nương theo nhịp con nước lớn ròng rẽ lối vào những vườn cây trái chín rộ.</p>
@@ -55,9 +55,9 @@
           <div class="home-story-callout__badge" aria-hidden="true">
             <IconLine name="bulb" aria-hidden="true" />
           </div>
-          <h4>Tàng thư khảo cứu điền dã</h4>
-          <p>Ghi chép thực địa về phong thổ, con nước, nếp sống bến bờ và truyền thống ẩm thực Vĩnh Long.</p>
-          <NuxtLink to="/du-lich" class="home-story-callout__action" aria-label="Xem tuyển tập tàng thư khảo cứu điền dã">
+          <h4>Kho thông tin địa phương</h4>
+          <p>Ghi chép thực tế về địa lý, con nước, nếp sống bến bờ và ẩm thực Vĩnh Long.</p>
+          <NuxtLink to="/du-lich" class="home-story-callout__action" aria-label="Xem tuyển tập ghi chép địa phương">
             Xem tuyển tập <IconLine name="arrow-right" aria-hidden="true" />
           </NuxtLink>
         </div>

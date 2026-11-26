@@ -56,7 +56,7 @@ const GLYPHS: Record<string, string> = {
   'water-lily': '<path d="M12 22s-6-4-6-10a6 6 0 0112 0c0 6-6 10-6 10zM12 12v6M9 9l3 3 3-3"/>',
   // 5. Xuồng Ba Lá Cửu Long
   'three-plank-sampan': '<path d="M2 15c4 3 16 3 20 0l-3 4H5l-3-4zM12 5v8M8 9l4-4 4 4"/>',
-  // 6. Nón Lá Điền Dã
+  // 6. Nón Lá Thực Địa
   'conical-hat': '<path d="M2 18L12 4l10 14H2zM12 4v14M6 14h12"/>',
   // 7. Khói Un Trấu Lò Gạch
   'rice-husk-smoke': '<path d="M8 21c-2-3-2-6 1-8s3-5 1-8M14 21c-2-3-2-6 1-8s3-5 1-8M11 16c-1-2-1-4 1-6"/>',
@@ -72,7 +72,7 @@ const GLYPHS: Record<string, string> = {
   'silt-current': '<path d="M3 7c3-2 6-2 9 0s6 2 9 0M3 12c3-2 6-2 9 0s6 2 9 0M3 17c3-2 6-2 9 0s6 2 9 0"/>',
   // 13. Gió Mùa Sông Nước
   'wind-monsoon': '<path d="M4 8h12a3 3 0 10-3-3M2 12h16a3 3 0 11-3 3M5 16h8a2 2 0 10-2-2"/>',
-  // 14. Kính Lão Điền Dã
+  // 14. Kính Lão Chữ Lớn
   'elder-glasses': '<circle cx="7" cy="13" r="4"/><circle cx="17" cy="13" r="4"/><path d="M11 13h2M7 9V6M17 9V6"/>',
   // 15. Nắng Gắt Sông Nước
   'sun-glare': '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2"/>',
@@ -82,7 +82,7 @@ const GLYPHS: Record<string, string> = {
   'wax-seal': '<path d="M12 2l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z"/>',
   // 18. Búp Sen Xanh Cù Lao
   'green-lotus': '<path d="M12 3c-3 4-5 8-5 12 0 4 3 6 5 6s5-2 5-6c0-4-2-8-5-12zM7 15c-3-2-4-5-4-8 4 1 7 4 8 8M17 15c3-2 4-5 4-8-4 1-7 4-8 8"/>',
-  // 19. La Bàn Điền Dã
+  // 19. La Bàn Thực Địa
   'field-compass': '<circle cx="12" cy="12" r="9"/><polygon points="12 6 14 12 12 18 10 12"/><circle cx="12" cy="12" r="1"/>',
   // 20. Đề Xuất Lộ Trình Thuận Nước (Eco-Routing)
   'eoc-routing': '<path d="M3 12c3-3 6-3 9 0s6 3 9 0M16 8l5 4-5 4M3 6c2-1 4-1 6 0M3 18c2 1 4 1 6 0"/>',

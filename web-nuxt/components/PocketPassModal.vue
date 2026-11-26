@@ -70,10 +70,10 @@
               </div>
 
               <h2 id="pocket-pass-title" class="pocket-pass-title">
-                {{ title || `Thẻ Hành Trình Điền Dã ${PROVINCE_CONFIG.identity.provinceName}` }}
+                {{ title || `Thẻ hành trình ${PROVINCE_CONFIG.identity.provinceName}` }}
               </h2>
               <p id="pocket-pass-desc" class="pocket-pass-subtitle">
-                Chứng thư lộ trình thực địa · {{ PROVINCE_CONFIG.identity.terroirBasin }}
+                Thông tin lộ trình ngoại tuyến · {{ PROVINCE_CONFIG.identity.terroirBasin }}
               </p>
 
               <div class="pocket-pass-tide-strip">
@@ -115,7 +115,7 @@
               <div class="pocket-pass-wax-seal" role="img" :aria-label="`Dấu niêm phong thực địa ${PROVINCE_CONFIG.identity.provinceName}`">
                 <div class="wax-seal-ring">
                   <VernacularGlyph name="mangthit-kiln" :size="28" accent="clay" />
-                  <span class="wax-seal-text">ĐIỀN DÃ {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }}</span>
+                  <span class="wax-seal-text">LỘ TRÌNH {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }}</span>
                 </div>
               </div>
 

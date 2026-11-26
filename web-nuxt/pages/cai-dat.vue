@@ -279,7 +279,7 @@
     <div v-if="activeTab === 'rieng-tu'" id="panel-rieng-tu" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-rieng-tu">
       <div class="privacy-cert-header">
         <div class="privacy-cert-title-group">
-          <span class="privacy-cert-badge"><IconLine name="shield-check" aria-hidden="true" /> Chứng thư minh bạch</span>
+          <span class="privacy-cert-badge"><IconLine name="shield-check" aria-hidden="true" /> Cam kết minh bạch</span>
           <h2>Bảng điều khiển quyền riêng tư</h2>
         </div>
         <p class="sf-hint">Bảo chứng dữ liệu minh bạch, zero-telemetry tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>

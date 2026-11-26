@@ -323,7 +323,7 @@
     />
 
     <blockquote class="pull-quote">
-      Theo con trăng mà nhìn con nước Cửu Long — ngày sóc ngày vọng con nước rong tràn bờ bãi, ngày huyền con nước kém lắng đọng phù sa; nhịp trăng ngàn đời là nhịp thở của miệt vườn Vĩnh Long.
+      Theo con trăng mà nhìn con nước Cửu Long — ngày sóc ngày vọng con nước rong tràn bờ bãi, ngày huyền con nước kém chảy êm mang phù sa; nhịp trăng ngàn đời là nhịp thở của miệt vườn Vĩnh Long.
       <cite>— Ban biên tập vinhlong360 · Ký sự nông lịch sông nước</cite>
     </blockquote>
 

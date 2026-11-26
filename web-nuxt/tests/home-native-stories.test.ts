@@ -39,7 +39,7 @@ describe('HomeNativeStories — Empirical Stress Testing', () => {
     expect(primary.exists()).toBe(true)
     expect(primary.text()).toContain('Nhịp chèo trên rạch An Bình')
     expect(primary.text()).not.toContain('Hơi thở miền sông nước')
-    expect(primary.text()).toContain('Ký sự Điền dã · Ban biên tập VinhLong360')
+    expect(primary.text()).toContain('Ghi chép thực tế · Ban biên tập VinhLong360')
 
     const secondary = wrapper.find('.home-story-card--secondary')
     expect(secondary.exists()).toBe(true)
@@ -48,7 +48,7 @@ describe('HomeNativeStories — Empirical Stress Testing', () => {
 
     const callout = wrapper.find('.home-story-callout')
     expect(callout.exists()).toBe(true)
-    expect(callout.text()).toContain('Tàng thư khảo cứu điền dã')
+    expect(callout.text()).toContain('Kho thông tin địa phương')
     expect(callout.text()).not.toContain('chưa từng được kể')
   })
 

@@ -26,7 +26,7 @@
                 <span id="search-drawer-desc">Chỉ mục Điểm đến &amp; Khu vực</span>
               </div>
               <h2 id="search-drawer-title" class="search-drawer-heading">
-                Tìm kiếm Điền dã
+                Tìm kiếm nhanh
               </h2>
             </div>
 
@@ -139,7 +139,7 @@
             <div class="search-drawer-results-head">
               <span class="results-count-text">
                 {{ displayedSuggestions.length > 0
-                   ? `Gợi ý điền dã đối chiếu (${displayedSuggestions.length})`
+                   ? `Gợi ý địa điểm đối chiếu (${displayedSuggestions.length})`
                    : 'Không tìm thấy kết quả phù hợp (0)' }}
               </span>
               <button

@@ -40,6 +40,7 @@ _ORDERED_SUBS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b(?:viên ngọc quý|viên ngọc|ngọc quý)\b", re.I), "điểm nổi bật"),
     (re.compile(r"\btrứ danh\b", re.I), "quen thuộc"),
     (re.compile(r"\bnức tiếng\b", re.I), "được nhiều người biết đến"),
+    (re.compile(r"\bnức danh\b", re.I), "được nhiều người biết đến"),
     (re.compile(r"\bvang danh\b", re.I), "được biết đến rộng rãi"),
     (re.compile(r"\blàm say lòng\b", re.I), "thu hút"),
     (re.compile(r"\bmê hoặc\b", re.I), "thu hút"),
@@ -99,6 +100,14 @@ def _rewrite_plain_vietnamese(text: str) -> str:
     return out.strip()
 
 
+_SKIP_ATTR_KEY_RE = re.compile(
+    r"^(id|type|placeid|area|slug|legacyarea|status|verified|parentid|confidence|"
+    r"level|createdat|updatedat|verifiedat|created_at)$"
+    r"|source|url|coord|province|image|link|website|^legacy_",
+    re.I,
+)
+
+
 def _load_locked_summary_ids() -> set[str]:
     if not GT_PATH.exists():
         return set()
@@ -106,26 +115,65 @@ def _load_locked_summary_ids() -> set[str]:
     return {str(x["entityId"]) for x in data.get("truncatedSummaryFixes", []) if x.get("entityId")}
 
 
+def _rewrite_attr_value(val: Any) -> tuple[Any, bool]:
+    if isinstance(val, str):
+        updated = _rewrite_plain_vietnamese(val)
+        return updated, updated != val
+    if isinstance(val, list):
+        changed = False
+        out: list[Any] = []
+        for item in val:
+            nxt, item_changed = _rewrite_attr_value(item)
+            out.append(nxt)
+            changed = changed or item_changed
+        return out, changed
+    if isinstance(val, dict):
+        changed = False
+        out_dict: dict[str, Any] = {}
+        for k, v in val.items():
+            if _SKIP_ATTR_KEY_RE.search(k):
+                out_dict[k] = v
+                continue
+            nxt, item_changed = _rewrite_attr_value(v)
+            out_dict[k] = nxt
+            changed = changed or item_changed
+        return out_dict, changed
+    return val, False
+
+
+def _rewrite_single_entity(
+    conn: sqlite3.Connection,
+    row: sqlite3.Row,
+    locked: set[str],
+    stats: dict[str, int],
+    apply: bool,
+) -> None:
+    old_sum = row["summary"] or ""
+    old_desc = row["description"] or ""
+    new_sum = old_sum if row["id"] in locked else _rewrite_plain_vietnamese(old_sum)
+    new_desc = _rewrite_plain_vietnamese(old_desc)
+    attrs = json.loads(row["attributes"] or "{}")
+    new_attrs, attrs_changed = _rewrite_attr_value(attrs)
+    sum_changed = new_sum != old_sum
+    desc_changed = new_desc != old_desc
+    if sum_changed:
+        stats["summary_updated"] += 1
+    if desc_changed:
+        stats["description_updated"] += 1
+    if attrs_changed:
+        stats["attributes_updated"] += 1
+    if apply and (sum_changed or desc_changed or attrs_changed):
+        conn.execute(
+            "UPDATE entities SET summary = ?, description = ?, attributes = ? WHERE id = ?",
+            (new_sum, new_desc, json.dumps(new_attrs, ensure_ascii=False), row["id"]),
+        )
+
+
 def _rewrite_entities(conn: sqlite3.Connection, apply: bool) -> dict[str, int]:
     locked = _load_locked_summary_ids()
-    stats = {"summary_updated": 0, "description_updated": 0}
-    rows = conn.execute("SELECT id, summary, description FROM entities").fetchall()
-    for row in rows:
-        old_sum = row["summary"] or ""
-        old_desc = row["description"] or ""
-        new_sum = old_sum if row["id"] in locked else _rewrite_plain_vietnamese(old_sum)
-        new_desc = _rewrite_plain_vietnamese(old_desc)
-        sum_changed = new_sum != old_sum
-        desc_changed = new_desc != old_desc
-        if sum_changed:
-            stats["summary_updated"] += 1
-        if desc_changed:
-            stats["description_updated"] += 1
-        if apply and (sum_changed or desc_changed):
-            conn.execute(
-                "UPDATE entities SET summary = ?, description = ? WHERE id = ?",
-                (new_sum, new_desc, row["id"]),
-            )
+    stats = {"summary_updated": 0, "description_updated": 0, "attributes_updated": 0}
+    for row in conn.execute("SELECT id, summary, description, attributes FROM entities").fetchall():
+        _rewrite_single_entity(conn, row, locked, stats, apply)
     return stats
 
 

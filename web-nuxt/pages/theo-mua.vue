@@ -169,7 +169,7 @@
       <div class="sediment-head"><h2>Khí hậu Vĩnh Long và du lịch theo mùa</h2></div>
       <p>Vùng đồng bằng sông Cửu Long có khí hậu nhiệt đới gió mùa với hai mùa rõ rệt. <strong>Mùa khô</strong> (tháng 12–4) trời nắng ấm, ít mưa, nhiệt độ 25–32°C — đây là thời điểm thuận tiện nhất để đi lại, đạp xe xuyên vườn và tham quan xóm nghề. <strong>Mùa mưa</strong> (tháng 5–11) có những cơn mưa rào buổi chiều nhưng sáng thường còn nắng đẹp, và đây lại là mùa trái cây rộ nhất.</p>
 
-      <div class="sediment-head"><h2>Mùa nước nổi — trải nghiệm độc đáo</h2></div>
+      <div class="sediment-head"><h2>Mùa nước nổi — trải nghiệm theo mùa</h2></div>
       <blockquote class="pull-quote">
         Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong tràn về mang theo phù sa màu mỡ — mùa nước nổi không phải thiên tai mà là nhịp thở tự nhiên nuôi dưỡng đất mẹ và con người châu thổ.
         <cite>— Ban biên tập vinhlong360 · Ký sự thổ nhưỡng</cite>

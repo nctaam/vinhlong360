@@ -628,7 +628,7 @@ const craftArtisans: GazetteerEntry[] = [
     locality: 'Phường 1, TP. Vĩnh Long',
     address: '6/1 Trưng Nữ Vương, Phường 1',
     phone: '0270 3822 950',
-    notes: 'Quán ăn gia đình lâu đời bên bờ sông Tiền, trứ danh với món cá cóc kho nước dừa và canh chua cá đồng theo ngày.',
+    notes: 'Quán ăn gia đình lâu đời bên bờ sông Tiền, quen thuộc với món cá cóc kho nước dừa và canh chua cá đồng theo ngày.',
     tag: 'Ẩm thực gia đình 1946',
   },
   {
@@ -748,7 +748,7 @@ const craftArtisans: GazetteerEntry[] = [
     locality: 'Xã Hưng Nhượng, tỉnh Vĩnh Long',
     address: 'Ngã ba Sơn Đốc, Ấp 1, Xã Hưng Nhượng, vùng Giồng Trôm',
     phone: '0981 708 867',
-    notes: 'Làng nghề trên 100 năm tuổi làm bánh phồng nếp sáp, bánh phồng mì quết thủ công với nước cốt dừa béo thơm nức danh Nam Bộ.',
+    notes: 'Làng nghề trên 100 năm tuổi làm bánh phồng nếp sáp, bánh phồng mì quết thủ công với nước cốt dừa béo thơm.',
     tag: 'Bánh phồng Sơn Đốc',
   },
   {
@@ -758,7 +758,7 @@ const craftArtisans: GazetteerEntry[] = [
     locality: 'Xã Kim Hòa, tỉnh Vĩnh Long',
     address: 'Ấp Trà Cuôn, Xã Kim Hòa, vùng Cầu Ngang (Quốc lộ 53)',
     phone: '0913 826 002',
-    notes: 'Thương hiệu trên 40 năm của làng nghề Trà Cuôn, trứ danh với bánh tét ba màu, bánh tét bồ ngót nhân thịt mỡ trứng muối gói lá chuối truyền thống.',
+    notes: 'Thương hiệu trên 40 năm của làng nghề Trà Cuôn, quen thuộc với bánh tét ba màu, bánh tét bồ ngót nhân thịt mỡ trứng muối gói lá chuối truyền thống.',
     tag: 'Bánh tét Trà Cuôn',
   },
   {
@@ -788,7 +788,7 @@ const craftArtisans: GazetteerEntry[] = [
     locality: 'Xã An Khánh, tỉnh Vĩnh Long',
     address: '199 Ấp An Thới A, Xã An Khánh, vùng Châu Thành (Chân cầu Rạch Miễu)',
     phone: '0917 424 039',
-    notes: 'Khu du lịch sinh thái cù lao sông Tiền, bảo tồn Di tích Đạo Dừa với tháp Cửu Trùng Đài và sân rồng chín cột độc đáo.',
+    notes: 'Khu du lịch sinh thái cù lao sông Tiền, bảo tồn Di tích Đạo Dừa với tháp Cửu Trùng Đài và sân rồng chín cột.',
     tag: 'Điểm đến sinh thái',
   },
   {
@@ -851,7 +851,7 @@ const orchardOwners: GazetteerEntry[] = [
     locality: 'Xã Quới Thiện, tỉnh Vĩnh Long',
     address: 'Cù lao Cổ Chiên, Xã Quới Thiện',
     phone: '0270 3829 456',
-    notes: 'Đất phù sa cồn bãi tạo nên giống sầu riêng Ri6 cơm vàng hạt lép ngọt béo trứ danh ĐBSCL.',
+    notes: 'Đất phù sa cồn bãi tạo nên giống sầu riêng Ri6 cơm vàng hạt lép, vị ngọt béo, trồng phổ biến tại ĐBSCL.',
     tag: 'Sầu riêng Ri6',
   },
   {

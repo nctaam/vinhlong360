@@ -244,7 +244,7 @@ const INTENT_ANCHORS: readonly IntentAnchor[] = [
         title: 'Khoai lang Bình Tân & Cam sành Tam Bình',
         distance: 'Xứ rau màu phù sa',
         duration: 'Thức quà mua về',
-        highlight: 'Nông sản trứ danh củ bùi ngọt bở, múi cam mọng nước thanh mát',
+        highlight: 'Nông sản quen thuộc: khoai lang bùi ngọt, múi cam mọng nước thanh mát',
         to: '/ocop',
       },
     ],

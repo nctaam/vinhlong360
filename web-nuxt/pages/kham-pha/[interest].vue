@@ -373,7 +373,7 @@ interface AeoDigestPayload {
 const aeoContent = computed<AeoDigestPayload>(() => {
   if (interest === 'am-thuc') {
     return {
-      title: 'Tinh hoa Ẩm thực Bản địa Vĩnh Long',
+      title: 'Ẩm thực Địa phương Vĩnh Long',
       kicker: 'Góc nhìn bản địa · Hương vị miền sông nước',
       accent: 'amber',
       icon: 'cup',
@@ -409,7 +409,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
         },
         {
           heading: 'Làng nghề Tàu hũ ky Mỹ Hòa',
-          text: 'Di sản văn hóa phi vật thể quốc gia đỏ lửa ngày đêm với lớp váng đậu nành nguyên chất béo bùi vang danh phương Nam.',
+          text: 'Di sản văn hóa phi vật thể quốc gia đỏ lửa ngày đêm với lớp váng đậu nành nguyên chất béo bùi, được biết đến rộng rãi ở Nam Bộ.',
         },
         {
           heading: 'Bánh tráng Cù lao Mây & Chiếu Tân Duyệt',
@@ -430,7 +430,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
       entries: [
         {
           heading: 'Văn Thánh Miếu 1864',
-          text: 'Một trong ba Văn Thánh Miếu đầu tiên của phương Nam, nơi lưu giữ tinh hoa Nho học và truyền thống hiếu học.',
+          text: 'Một trong ba Văn Thánh Miếu đầu tiên của phương Nam, gắn liền với truyền thống Nho học và hiếu học.',
         },
         {
           heading: 'Khu lưu niệm Danh nhân Vĩnh Long',
@@ -438,7 +438,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
         },
         {
           heading: 'Chùa cổ Tiên Châu & Chùa Khmer',
-          text: 'Sự giao thoa tín ngưỡng Phật giáo Bắc tông, Nam tông và kiến trúc Angkor Khmer độc đáo rực rỡ.',
+          text: 'Sự giao thoa tín ngưỡng Phật giáo Bắc tông, Nam tông và kiến trúc Angkor Khmer đặc trưng.',
         },
       ],
       ctaTo: '/ban-do',

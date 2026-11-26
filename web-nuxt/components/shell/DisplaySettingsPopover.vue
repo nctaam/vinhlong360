@@ -43,7 +43,7 @@
         </div>
 
         <div class="display-settings-list" role="group" aria-label="Danh sách tính năng trợ năng">
-          <!-- 1. Kính Lão Điền Dã -->
+          <!-- 1. Chữ lớn dễ đọc -->
           <div class="display-settings-item" :class="{ 'is-active': isElderMode }">
             <div class="display-settings-icon-box">
               <VernacularGlyph name="elder-glasses" :size="20" aria-hidden="true" />

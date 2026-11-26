@@ -14,7 +14,7 @@
         <div>
           <span class="itin-eyebrow"><IconLine :name="areaMeta.icon" /> {{ areaMeta.name }} · {{ itinerary.duration }}</span>
           <h1>{{ itineraryTitle }}</h1>
-          <p>{{ itinerary.stops?.length || 0 }} điểm dừng — hình dạng một ngày trọn vẹn, từ sương sớm mặt sông tới lúc nắng ngả màu mật ong.</p>
+          <p>{{ itinerary.stops?.length || 0 }} điểm dừng được sắp xếp theo khung giờ trong ngày để dễ theo dõi và di chuyển.</p>
           <div class="itin-water-badge-row">
             <MekongWaterBadge :interactive="false" show-description />
           </div>

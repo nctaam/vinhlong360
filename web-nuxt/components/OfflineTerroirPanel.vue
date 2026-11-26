@@ -160,7 +160,7 @@ const networkText = computed(() => {
   if (effectiveOffline.value) {
     return 'Mất kết nối Internet · Đang hiển thị bản đồ số & danh bạ cứu hộ từ bộ nhớ đệm an toàn.'
   }
-  return 'Bảng hỗ trợ khẩn cấp điền dã · Khả dụng ngoại tuyến 100% không phụ thuộc sóng di động.'
+  return 'Bảng hỗ trợ khẩn cấp thực địa · Khả dụng ngoại tuyến 100% không phụ thuộc sóng di động.'
 })
 
 const fieldHubLabel = PROVINCE_CONFIG.offlineFieldNotes?.hubLabel || PROVINCE_CONFIG.weather.measurePoint.label

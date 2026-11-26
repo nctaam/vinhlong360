@@ -207,7 +207,7 @@ import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 useReveal()
 
-const culinaryTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} — Tinh hoa món ngon bản địa`
+const culinaryTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} — Đặc sản và món ngon địa phương`
 const culinaryDesc = PROVINCE_CONFIG.home.culinaryTrail.subtitle
 
 useHead({
