@@ -18,12 +18,12 @@ def test_phase_b_ground_truth_in_memory_readiness_and_hash_preservation():
     assert report["ok"] is True, f"Readiness errors: {report['errors']}"
     assert report["schemaVersion"] == 3
     assert report["appliedDossiers"] == 18
-    assert report["appliedRuralCorrections"] == 69
-    assert report["appliedMistypedFixes"] == 8
-    assert report["appliedTruncatedSummaries"] == 15
+    assert report["appliedRuralCorrections"] == 45
+    assert report["appliedMistypedFixes"] == 4
+    assert report["appliedTruncatedSummaries"] == 10
     assert report["appliedPlaceSelfFixes"] == 37
     assert report["duplicateClustersCatalogued"] == 16
-    assert report["totalEntitiesValidated"] == 901
+    assert report["totalEntitiesValidated"] == 702
     assert report["dataJsonSha256Preserved"] is True
     assert before_hash == after_hash
 

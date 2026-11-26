@@ -576,12 +576,6 @@
       "basis": "Cù lao Dài (xã Quới Thiện & Thanh Bình cũ, Vũng Liêm)"
     },
     {
-      "entityId": "homestay-hai-cuong",
-      "currentPlaceId": "p-phuoc-hau",
-      "verifiedPlaceId": "xa-quoi-thien",
-      "basis": "Ấp Phước Lý Nhì, xã Quới Thiện, huyện Vũng Liêm"
-    },
-    {
       "entityId": "xoai-cat-num-vung-liem",
       "currentPlaceId": "p-phuoc-hau",
       "verifiedPlaceId": "xa-quoi-thien",
@@ -606,22 +600,10 @@
       "basis": "Trục di sản gốm đỏ xã Mỹ An – Nhơn Phú (nay là xã Nhơn Phú, Mang Thít)"
     },
     {
-      "entityId": "lo-gach-hung-loi",
-      "currentPlaceId": "p-phuoc-hau",
-      "verifiedPlaceId": "p-thanh-duc",
-      "basis": "Ấp Sơn Đông, xã Thanh Đức nhập vào phường Thanh Đức"
-    },
-    {
       "entityId": "khu-luu-niem-tran-dai-nghia",
       "currentPlaceId": "p-long-chau",
       "verifiedPlaceId": "p-tam-binh",
       "basis": "Ấp Phú Thịnh, xã Tường Lộc, huyện Tam Bình"
-    },
-    {
-      "entityId": "homestay-hoa-thanh",
-      "currentPlaceId": "p-phuoc-hau",
-      "verifiedPlaceId": "xa-hoa-hiep",
-      "basis": "Xã Hòa Thạnh nhập vào xã Hòa Hiệp (Tam Bình)"
     },
     {
       "entityId": "mekong-homestay-viet-nam",
@@ -690,28 +672,10 @@
       "basis": "Ẩm Thực Sân Vườn 1985 tại TP. Vĩnh Long -> Phường Long Châu"
     },
     {
-      "entityId": "nha-hang-hai-san-song-tien-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-long-chau",
-      "basis": "Nhà hàng Hải Sản Sông Tiền bên bờ sông Tiền, TP. Vĩnh Long -> Phường Long Châu"
-    },
-    {
-      "entityId": "nha-hang-phuong-nam-ven-song-long-ho-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-long-ho",
-      "basis": "Nhà hàng Phương Nam ven bờ sông Long Hồ -> Phường Long Hồ"
-    },
-    {
       "entityId": "mieu-ba-chua-xu-vinh-long-vinh-long",
       "currentPlaceId": "xa-nhon-phu",
       "verifiedPlaceId": "p-long-chau",
       "basis": "Miếu Bà Chúa Xứ Vĩnh Long tại trung tâm TP. Vĩnh Long -> Phường Long Châu"
-    },
-    {
-      "entityId": "mi-tau-dinh-phong-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-phuoc-hau",
-      "basis": "Mì Tàu Đỉnh Phong trên đường Mậu Thân, Phường 3, TP. Vĩnh Long -> Phường Phước Hậu"
     },
     {
       "entityId": "kem-dat-vinh-long-khu-cau-lau-vinh-long",
@@ -736,12 +700,6 @@
       "currentPlaceId": "xa-nhon-phu",
       "verifiedPlaceId": "p-thanh-duc",
       "basis": "Bến phà Đình Khao trên Quốc lộ 57 (Phường 5 / Thanh Đức) -> Phường Thanh Đức"
-    },
-    {
-      "entityId": "quan-com-chay-lac-vien-vinh-long",
-      "currentPlaceId": "xa-nhon-phu",
-      "verifiedPlaceId": "p-long-chau",
-      "basis": "Số 3 Phạm Hùng, Phường 2, TP. Vĩnh Long -> Phường Long Châu"
     },
     {
       "entityId": "song-hau-doan-cua-dinh-an-tra-vinh",
@@ -774,70 +732,16 @@
       "basis": "Chợ trung tâm TP. Trà Vinh trên đường Điện Biên Phủ / Nguyễn Thị Minh Khai -> Phường Trà Vinh"
     },
     {
-      "entityId": "nha-hang-song-que-tra-vinh-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-nguyet-hoa",
-      "basis": "Đường Nguyễn Đáng, TP. Trà Vinh -> Phường Nguyệt Hóa"
-    },
-    {
-      "entityId": "nha-hang-phu-sa-bo-song-tra-vinh-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Đường Lê Lợi ven sông Long Bình, Phường 1, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "quan-ca-song-hai-bo-khu-vuc-cau-tra-vinh-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Khu vực cầu Trà Vinh, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "nha-hang-thien-huong-tp-tra-vinh-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Đường Đinh Tiên Hoàng, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "hu-tieu-xi-quach-a-linh-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Đường Lê Lợi, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "quan-bun-nuoc-leo-duong-dong-khoi-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "94A Đồng Khởi, Phường 6, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
       "entityId": "ca-phe-ho-sen-tra-vinh",
       "currentPlaceId": "xa-nhi-long",
       "verifiedPlaceId": "p-tra-vinh",
       "basis": "Đường Lý Thường Kiệt, TP. Trà Vinh -> Phường Trà Vinh"
     },
     {
-      "entityId": "quan-chay-chua-phat-hoc-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Khu vực chùa Phật Học, đường Điện Biên Phủ, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "quan-chay-tinh-xa-ngoc-tra-vinh",
-      "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-tra-vinh",
-      "basis": "Khu vực Tịnh Xá Ngọc Quang, đường Phạm Thái Bường, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
       "entityId": "hoi-thi-ghe-ngo-mo-rong-tinh-tra-vinh-dua-ghe-ngo-truyen-thong-tra-vinh",
       "currentPlaceId": "xa-nhi-long",
       "verifiedPlaceId": "p-tra-vinh",
       "basis": "Sông Long Bình, TP. Trà Vinh -> Phường Trà Vinh"
-    },
-    {
-      "entityId": "lang-nghe-hoa-kieng-thanh-tan",
-      "currentPlaceId": "p-ben-tre",
-      "verifiedPlaceId": "xa-phuoc-my-trung",
-      "basis": "Xã Thanh Tân, huyện Mỏ Cày Bắc cũ sáp nhập vào Xã Phước Mỹ Trung"
     },
     {
       "entityId": "nuoc-mam-ruoi-long-vinh",
@@ -900,12 +804,6 @@
       "basis": "Vùng quýt đường ven sông Hậu ở Cầu Kè -> Xã Cầu Kè"
     },
     {
-      "entityId": "canh-dong-mon-an-quang-huu",
-      "currentPlaceId": "p-tra-vinh",
-      "verifiedPlaceId": "xa-luu-nghiep-anh",
-      "basis": "Xã An Quảng Hữu, huyện Trà Cú cũ sáp nhập vào Xã Lưu Nghiệp Anh"
-    },
-    {
       "entityId": "chom-chom-con-tan-quy",
       "currentPlaceId": "p-tra-vinh",
       "verifiedPlaceId": "xa-an-phu-tan",
@@ -924,36 +822,6 @@
       "basis": "Trung tâm Vũng Liêm -> Phường Vũng Liêm"
     },
     {
-      "entityId": "bun-rieu-cua-cho-mo-cay-ben-tre",
-      "currentPlaceId": "p-phu-khuong",
-      "verifiedPlaceId": "p-mo-cay",
-      "basis": "Khu vực chợ Mỏ Cày Nam -> Phường Mỏ Cày"
-    },
-    {
-      "entityId": "banh-canh-chu-bay-giong-trom-ben-tre",
-      "currentPlaceId": "p-phu-khuong",
-      "verifiedPlaceId": "xa-giong-trom",
-      "basis": "Gần chợ Giồng Trôm -> Xã Giồng Trôm"
-    },
-    {
-      "entityId": "bun-nuoc-leo-co-tu-mo-cay-ben-tre",
-      "currentPlaceId": "p-phu-khuong",
-      "verifiedPlaceId": "p-mo-cay",
-      "basis": "Thị trấn Mỏ Cày -> Phường Mỏ Cày"
-    },
-    {
-      "entityId": "hang-banh-uot-co-lan-cho-ba-tri-ben-tre",
-      "currentPlaceId": "p-phu-khuong",
-      "verifiedPlaceId": "p-ba-tri",
-      "basis": "Bên trong chợ Ba Tri -> Phường Ba Tri"
-    },
-    {
-      "entityId": "chua-long-thanh-ben-tre",
-      "currentPlaceId": "p-phu-khuong",
-      "verifiedPlaceId": "xa-giong-trom",
-      "basis": "Chùa Long Thạnh tại Giồng Trôm -> Xã Giồng Trôm"
-    },
-    {
       "entityId": "muoi-ba-tri",
       "currentPlaceId": "p-ben-tre",
       "verifiedPlaceId": "xa-bao-thanh",
@@ -964,18 +832,6 @@
       "currentPlaceId": "p-ben-tre",
       "verifiedPlaceId": "xa-giao-long",
       "basis": "An Khánh, Châu Thành cũ -> Xã Giao Long"
-    },
-    {
-      "entityId": "lau-3-con-tep",
-      "currentPlaceId": "p-ben-tre",
-      "verifiedPlaceId": "p-mo-cay",
-      "basis": "Thị trấn Mỏ Cày Nam -> Phường Mỏ Cày"
-    },
-    {
-      "entityId": "chua-soc-tro",
-      "currentPlaceId": "p-nguyet-hoa",
-      "verifiedPlaceId": "xa-luu-nghiep-anh",
-      "basis": "Ấp Sóc Trò, xã An Quảng Hữu, huyện Trà Cú cũ -> Xã Lưu Nghiệp Anh"
     }
   ],
   "mistypedEntities": [
@@ -994,20 +850,6 @@
       "reason": ""
     },
     {
-      "entityId": "quan-ca-phe-nha-gach-gom-duong-dai",
-      "name": "Quán cà phê Nhà Gạch Gốm Đương Đại",
-      "currentType": "experience",
-      "verifiedType": "cafe",
-      "reason": ""
-    },
-    {
-      "entityId": "mi-tau-dinh-phong-vinh-long",
-      "name": "Mì Tàu Đỉnh Phong",
-      "currentType": "attraction",
-      "verifiedType": "restaurant",
-      "reason": "Quán mì tàu Đỉnh Phong trên đường Mậu Thân, Phường Phước Hậu"
-    },
-    {
       "entityId": "hu-tieu-ba-phu",
       "name": "Hủ Tiếu Ba Phú",
       "currentType": "dish",
@@ -1020,20 +862,6 @@
       "currentType": "dish",
       "verifiedType": "restaurant",
       "reason": "Quán chuyên bò tơ Ba Tri trên đường Nguyễn Thị Định, Phường Phú Khương"
-    },
-    {
-      "entityId": "goi-cuon-tom-thit-ba-hai-chau-thanh-ben-tre",
-      "name": "Gỏi cuốn tôm thịt Bà Hai Châu Thành",
-      "currentType": "attraction",
-      "verifiedType": "restaurant",
-      "reason": "Quán gỏi cuốn tôm thịt Bà Hai tại Châu Thành"
-    },
-    {
-      "entityId": "bun-nuoc-leo-cho-ba-tri-ben-tre",
-      "name": "Bún nước lèo chợ Ba Tri",
-      "currentType": "attraction",
-      "verifiedType": "restaurant",
-      "reason": "Quán bún nước lèo hải sản trong lồng chợ Ba Tri"
     }
   ],
   "duplicateEntityClusters": [
@@ -1211,41 +1039,6 @@
       "currentSummary": "Xã Trà Côn, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn và xã Tân Mỹ, một phần TT Tam Bình thuộc huyện Trà Ôn + H.",
       "verifiedSummary": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ).",
       "verifiedDescription": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ)."
-    },
-    {
-      "entityId": "quan-che-ba-hai-cho-tra-vinh",
-      "name": "Quán chè bà Hai - chợ Trà Vinh",
-      "currentSummary": "Quán đặt tại Khu chợ trung tâm, đường Trần Phú, phường 3, TP.",
-      "verifiedSummary": "Quán chè truyền thống tại khu chợ trung tâm trên đường Trần Phú, Phường Trà Vinh — chuyên phục vụ chè đậu trắng nước cốt dừa và chè bà ba.",
-      "verifiedDescription": "Quán chè Bà Hai tại khu chợ trung tâm trên đường Trần Phú, Phường Trà Vinh, tỉnh Vĩnh Long (Phường 3, TP. Trà Vinh cũ), chuyên phục vụ chè đậu trắng nước cốt dừa và chè bà ba truyền thống."
-    },
-    {
-      "entityId": "ca-phe-bo-song-tra-vinh",
-      "name": "Cà phê Bờ Sông Trà Vinh",
-      "currentSummary": "Quán đặt tại Đường Lê Lợi, ven sông Long Bình, phường 1, TP.",
-      "verifiedSummary": "Quán cà phê võng mát mẻ trên đường Lê Lợi ven sông Long Bình, Phường Trà Vinh, tỉnh Vĩnh Long.",
-      "verifiedDescription": "Quán cà phê Bờ Sông trên đường Lê Lợi ven sông Long Bình, Phường Trà Vinh, tỉnh Vĩnh Long (Phường 1, TP. Trà Vinh cũ), phục vụ cà phê sữa đá và nước giải khát."
-    },
-    {
-      "entityId": "quan-chay-chua-phat-hoc-tra-vinh",
-      "name": "Quán chay chùa Phật Học Trà Vinh",
-      "currentSummary": "Quán đặt tại Khu vực chùa Phật Học, đường Điện Biên Phủ, TP.",
-      "verifiedSummary": "Quán ăn chay thanh đạm gần chùa Phật Học trên đường Điện Biên Phủ, Phường Trà Vinh — phục vụ cơm chay, bún chay và các món đậu hũ.",
-      "verifiedDescription": "Quán chay khu vực chùa Phật Học trên đường Điện Biên Phủ, Phường Trà Vinh, tỉnh Vĩnh Long (TP. Trà Vinh cũ), chuyên phục vụ cơm chay, bún chay và các món rau củ thanh đạm."
-    },
-    {
-      "entityId": "quan-com-chay-gan-chua-ang-angkor-rajaborei-tra-vinh",
-      "name": "Quán cơm chay gần chùa Âng (Angkor Rajaborei)",
-      "currentSummary": "Quán đặt tại Khu vực chùa Âng, đường Ngô Quyền, Phường 1, TP.",
-      "verifiedSummary": "Quán cơm chay bình dân gần khu vực Chùa Âng trên đường Ngô Quyền, Phường Nguyệt Hóa — phục vụ cơm chay, canh chua chay và đậu hũ kho sả ớt.",
-      "verifiedDescription": "Quán cơm chay gần khu di tích Chùa Âng (Angkor Rajaborei) trên đường Ngô Quyền, Phường Nguyệt Hóa, tỉnh Vĩnh Long, phục vụ cơm chay, canh chua chay và đậu hũ kho sả ớt."
-    },
-    {
-      "entityId": "quan-chay-tinh-xa-ngoc-tra-vinh",
-      "name": "Quán chay Tịnh Xá Ngọc Trà Vinh",
-      "currentSummary": "Quán đặt tại Khu vực Tịnh Xá Ngọc Quang, đường Phạm Thái Bường, TP.",
-      "verifiedSummary": "Quán ăn chay gần Tịnh xá Ngọc Quang trên đường Phạm Thái Bường, Phường Trà Vinh — chuyên bún chay, xôi chay, bánh bèo chay và nước thảo dược.",
-      "verifiedDescription": "Quán chay khu vực Tịnh xá Ngọc Quang trên đường Phạm Thái Bường, Phường Trà Vinh, tỉnh Vĩnh Long, phục vụ bún chay, xôi chay, bánh bèo chay và nước uống thảo dược."
     },
     {
       "entityId": "tinh-binh-chay-vinh-long",
