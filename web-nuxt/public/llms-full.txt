@@ -127,9 +127,9 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Phường Phú Tân, tỉnh Vĩnh Long, hình thành từ sáp nhập phường Phú Tân, xã Hữu Định và xã Phước Thạnh thuộc TP Bến Tre (trước 7-2025).
 
 #### [Tép khô Mỹ Long](https://vinhlong360.vn/dia-diem/tep-kho-my-long)
-- **Mã ID**: `tep-kho-my-long` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
+- **Mã ID**: `tep-kho-my-long` | **Phân loại**: `product` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.7847, 106.5059]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sáng sớm trên sân phơi xi măng ở thị trấn Mỹ Long, tép biển vừa cập bến được ướp muối rồi phơi nắng 2–3 ngày cho đến khi vỏ đỏ hồng, thịt khô giòn, vị ngọt đậm tự nhiên. Mỹ Long (Cầu Ngang, Trà Vinh) là một trong hai làng nghề chế biến hải sản lớn nhất tỉnh, được công nhận năm 2011, hơn 500 lao động sản xuất hàng nghìn tấn hàng khô mỗi năm.
+- **Tóm lược**: Sáng sớm trên sân phơi xi măng ở Xã Mỹ Long, tép biển vừa cập bến được ướp muối rồi phơi nắng 2–3 ngày cho đến khi vỏ đỏ hồng, thịt khô giòn, vị ngọt đậm tự nhiên. Mỹ Long là một trong hai làng nghề chế biến hải sản lớn nhất khu vực Trà Vinh cũ, được công nhận năm 2011 với hơn 500 lao động sản xuất hàng nghìn tấn hàng khô mỗi năm.
 
 #### [Bưởi da xanh](https://vinhlong360.vn/dia-diem/buoi-da-xanh)
 - **Mã ID**: `buoi-da-xanh` | **Phân loại**: `product` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2644, 106.2294]
@@ -489,7 +489,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà thờ Mặc Bắc Tiểu Cần](https://vinhlong360.vn/dia-diem/nha-tho-mac-bac-tieu-can)
 - **Mã ID**: `nha-tho-mac-bac-tieu-can` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-hoa | **Tọa độ**: [9.7734, 106.1321]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Thánh đường Gothic Pháp gần 140 năm tuổi (1886-1887) tại thị trấn Cầu Quan, Tiểu Cần — vật liệu chở từ Pháp, mái ngói vảy cá truyền thống Việt.
+- **Tóm lược**: Thánh đường Gothic Pháp gần 140 năm tuổi (1886–1887) tại khu vực Cầu Quan, Phường Tân Hoà — vật liệu chở từ Pháp, mái ngói vảy cá truyền thống Việt.
 
 #### [Xã An Ngãi Trung](https://vinhlong360.vn/dia-diem/xa-an-ngai-trung)
 - **Mã ID**: `xa-an-ngai-trung` | **Phân loại**: `place` | **Địa bàn**: xa-an-ngai-trung | **Tọa độ**: [10.0917, 106.5449]
@@ -912,9 +912,9 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Xã Thới Thuận thuộc huyện Bình Đại (cũ), tỉnh Vĩnh Long, ra đời khi xã Thừa Đức và xã Thới Thuận nhập lại.
 
 #### [Chùa Vạn Phước Bình Đại](https://vinhlong360.vn/dia-diem/chua-van-phuoc-binh-dai)
-- **Mã ID**: `chua-van-phuoc-binh-dai` | **Phân loại**: `attraction` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.2694, 106.4456]
+- **Mã ID**: `chua-van-phuoc-binh-dai` | **Phân loại**: `attraction` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Quần thể Phật giáo tại ấp Bình Chiến, thị trấn Bình Đại — khởi dựng từ am lá năm 2000 bởi Đại đức Thích Phước Chí. Tượng Phật Di Lặc cao 13 m giữa công viên rộng.
+- **Tóm lược**: Quần thể Phật giáo tại ấp Bình Chiến, Phường Bình Đại — khởi dựng từ am lá năm 2000 bởi Đại đức Thích Phước Chí, nổi bật với tượng Phật Di Lặc cao 13 m giữa công viên rộng.
 
 #### [Xã Trà Côn](https://vinhlong360.vn/dia-diem/xa-tra-con)
 - **Mã ID**: `xa-tra-con` | **Phân loại**: `place` | **Địa bàn**: xa-tra-con | **Tọa độ**: [10.0159, 106.0063]
@@ -1204,7 +1204,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Somo Farm Cửu Long - lưu trú sinh thái](https://vinhlong360.vn/dia-diem/somo-farm-cuu-long)
 - **Mã ID**: `somo-farm-cuu-long` | **Phân loại**: `accommodation` | **Địa bàn**: xa-cai-nhum | **Tọa độ**: [10.1980, 106.1182]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn Somo Farm Cửu Long - lưu trú sinh thái, tại Thị trấn Cái Nhum, 4 sao, Vĩnh Long.
+- **Tóm lược**: Khu lưu trú sinh thái tiêu chuẩn 4 sao tại Xã Cái Nhum, tỉnh Vĩnh Long, kết hợp không gian nghỉ dưỡng miệt vườn và ẩm thực đồng quê.
 
 #### [Bến xe Miền Tây](https://vinhlong360.vn/dia-diem/ben-xe-mien-tay-hcm)
 - **Mã ID**: `ben-xe-mien-tay-hcm` | **Phân loại**: `facility` | **Địa bàn**: gateway-hcm | **Tọa độ**: [10.7407, 106.6186]
@@ -1357,7 +1357,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Cồn nổi lớn nhất sông Hàm Luông — 647 ha trải dài 8,3 km thuộc xã Hưng Phong, Giồng Trôm — nơi vườn dừa ông Đỗ Thành Thưởng giữ hơn 20 giống dừa khác nhau.
 
 #### [Cồn Tiên](https://vinhlong360.vn/dia-diem/con-tien)
-- **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.3659, 106.3542]
+- **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.3659, 106.3542]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Bảy hecta cát nổi giữa sông Hàm Luông chỉ lộ khi nước ròng — cồn Tiên thuộc xã Tiên Long, huyện Châu Thành (trước 7-2025), mỗi Tết Đoan Ngọ đón hàng vạn người tắm trưa theo tục xưa.
 
@@ -1859,7 +1859,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cua biển Bến Tre](https://vinhlong360.vn/dia-diem/cua-bien-ben-tre)
 - **Mã ID**: `cua-bien-ben-tre` | **Phân loại**: `product` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [10.2597, 106.3976]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cua biển xứ dừa nuôi quảng canh ven 3 huyện biển Bình Đại, Ba Tri, Thạnh Phú — được cấp chỉ dẫn địa lý năm 2021. Thịt chắc, vị ngọt tự nhiên, không tanh.
+- **Tóm lược**: Cua biển xứ dừa nuôi quảng canh ven vùng biển Bình Đại, Ba Tri, Thạnh Phú — được cấp chỉ dẫn địa lý năm 2021, thịt chắc, vị ngọt tự nhiên.
 
 #### [Nhãn xuồng cơm vàng](https://vinhlong360.vn/dia-diem/nhan-xuong-com-vang)
 - **Mã ID**: `nhan-xuong-com-vang` | **Phân loại**: `product` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2238, 106.1914]
@@ -1892,7 +1892,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, huyện Càng Long (trước 7-2025) — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng ươm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
 
 #### [Tôm khô Vinh Kim](https://vinhlong360.vn/dia-diem/tom-kho-vinh-kim)
-- **Mã ID**: `tom-kho-vinh-kim` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
+- **Mã ID**: `tom-kho-vinh-kim` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Gần mười ký tép bạc đất tươi luộc sơ rồi phơi sân xi măng hai ba ngày, còn một ký khô đỏ hồng tự nhiên — tôm khô Vinh Kim quý vì tỉ lệ ấy. Nhãn hiệu được Cục Sở hữu trí tuệ bảo hộ, nhưng chỉ vài hộ ở xã Vinh Kim (Cầu Ngang, Trà Vinh) còn giữ nghề.
 
@@ -2012,7 +2012,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Tương truyền có từ năm 642, chùa Ông Mẹt — Bodhisálaràja — là cổ tự lâu đời nhất Trà Vinh, nằm trên đường Lê Lợi giữa lòng thành phố.
 
 #### [Chùa Lò Gạch](https://vinhlong360.vn/dia-diem/chua-lo-gach)
-- **Mã ID**: `chua-lo-gach` | **Phân loại**: `history` | **Địa bàn**: p-tieu-can | **Tọa độ**: [9.8403, 106.1729]
+- **Mã ID**: `chua-lo-gach` | **Phân loại**: `history` | **Địa bàn**: xa-song-loc | **Tọa độ**: [9.8871, 106.2743]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Lá vàng khắc hình voi từ thế kỷ 8–9 nằm dưới nền ngôi chùa — năm 2008 thợ đào móng ở chùa Lò Gạch (Padumavansa Kompong Thmo) tình cờ chạm vào di vật hậu Óc Eo tại xã Lương Hòa, Châu Thành, Trà Vinh. Bờ lũy gạch 20 × 14 m quanh di tích là công trình phòng thủ lớn nhất từng tìm thấy ở Tây Nam Bộ, được công nhận Di tích Khảo cổ cấp Quốc gia năm 2017.
 
@@ -2034,10 +2034,10 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Bình Hòa](https://vinhlong360.vn/dia-diem/dinh-binh-hoa)
 - **Mã ID**: `dinh-binh-hoa` | **Phân loại**: `history` | **Địa bàn**: xa-giong-trom | **Tọa độ**: [10.1661, 106.4997]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Dựng từ 1812, đình Bình Hòa ở thị trấn Giồng Trôm ban đầu có 300 cột gỗ quý, mái ngói âm dương tám lớp — qua hai lần xây lại, nay còn 208 cột, nhưng bộ hoành phi chạm khắc từng được mang sang Paris trưng bày trước 1945.
+- **Tóm lược**: Dựng từ năm 1812, đình Bình Hòa ở Xã Giồng Trôm ban đầu có 300 cột gỗ quý, mái ngói âm dương tám lớp — qua hai lần trùng tu nay còn 208 cột, nổi tiếng với bộ hoành phi chạm khắc từng trưng bày tại Paris trước 1945.
 
 #### [Miếu Bà Chúa Xứ Bến Tre](https://vinhlong360.vn/dia-diem/mieu-ba-chua-xu-ben-tre)
-- **Mã ID**: `mieu-ba-chua-xu-ben-tre` | **Phân loại**: `history` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2694, 106.4456]
+- **Mã ID**: `mieu-ba-chua-xu-ben-tre` | **Phân loại**: `history` | **Địa bàn**: xa-thanh-thoi | **Tọa độ**: [10.0528, 106.3146]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Hai bà Chánh Hiền và Cả Mười khai phá cồn Cát, đắp nền dựng ngôi miếu nhỏ thờ Bà Chúa Xứ — gần trăm năm sau, miếu vẫn đứng giữa ấp Thành Long, xã Thành Thới A, huyện Mỏ Cày Nam (trước 7-2025).
 
@@ -2122,7 +2122,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Năm 1934, chùa Long Phước trên đường Lê Lợi được chọn đặt Hội Lưỡng Xuyên Phật Học — nơi khai sinh phong trào chấn hưng Phật giáo Nam Bộ.
 
 #### [Chùa Khải Tường](https://vinhlong360.vn/dia-diem/chua-khai-tuong)
-- **Mã ID**: `chua-khai-tuong` | **Phân loại**: `history` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
+- **Mã ID**: `chua-khai-tuong` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0998, 106.6266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Chùa Phật giáo tại xã Phú Lễ, huyện Ba Tri (trước 7-2025) — khuôn viên rộng với hồ sen, cổng tam quan và chánh điện. Không liên quan đến Quốc Ân Khải Tường Tự ở Sài Gòn (nơi sinh vua Minh Mạng).
 
@@ -2134,7 +2134,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Hưng Huệ](https://vinhlong360.vn/dia-diem/chua-hung-hue)
 - **Mã ID**: `chua-hung-hue` | **Phân loại**: `history` | **Địa bàn**: p-tan-quoi | **Tọa độ**: [10.2502, 105.9291]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chùa Phật giáo gần 200 tuổi tại ấp Tân Thuận, xã Tân Quới, huyện Bình Tân — trụ sở Ban Trị sự Phật giáo huyện Bình Tân. Chánh điện kiến trúc mái ngói âm dương, thượng hạ lầu.
+- **Tóm lược**: Chùa Phật giáo gần 200 tuổi tại ấp Tân Thuận, Phường Tân Quới (khu vực Bình Tân cũ) — chánh điện kiến trúc mái ngói âm dương, thượng hạ lầu trang nghiêm.
 
 #### [Chùa Ông](https://vinhlong360.vn/dia-diem/chua-ong)
 - **Mã ID**: `chua-ong` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.1768, 105.7571]
@@ -2267,7 +2267,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Vườn trái cây phục vụ tham quan, hái và thưởng thức trái cây miệt vườn ở cù lao An Bình, tỉnh Vĩnh Long.
 
 #### [Măng cụt Bình Hòa Phước](https://vinhlong360.vn/dia-diem/mang-cut-binh-hoa-phuoc)
-- **Mã ID**: `mang-cut-binh-hoa-phuoc` | **Phân loại**: `product` | **Địa bàn**: p-long-ho | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `mang-cut-binh-hoa-phuoc` | **Phân loại**: `product` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2808, 105.9977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Măng cụt vườn cù lao An Bình, xã Bình Hòa Phước, Long Hồ — vỏ tím sẫm mỏng, múi trắng ngọt thanh, mùa chín tháng 6-8 dương lịch.
 
@@ -2302,7 +2302,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Đứng vững từ đầu thế kỷ XIX như một cột mốc lịch sử sống động của vùng đất Vĩnh Long — nơi sắc phong năm 1852 còn được trân trọng gìn giữ đến ngày nay. Từ năm 1927, mái đình từng che chở những người yêu nước đầu tiên gieo mầm cách mạng trên mảnh đất này. Cột gỗ quý, kèo chạm trổ tinh xảo và bức tường vôi trắng phủ bóng thời gian tạo nên không gian vừa cổ kính vừa đầy sức gợi.
 
 #### [Riverside Park Eco Resort](https://vinhlong360.vn/dia-diem/riverside-park-eco-resort)
-- **Mã ID**: `riverside-park-eco-resort` | **Phân loại**: `accommodation` | **Địa bàn**: p-long-ho | **Tọa độ**: [10.1834, 105.9985]
+- **Mã ID**: `riverside-park-eco-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2808, 105.9977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Resort sinh thái ven sông tại xã Bình Hòa Phước, sở hữu hồ bơi ngoài trời hiện đại giữa khuôn viên vườn cây ăn trái và cảnh quan sông rạch hiền hòa.
 
@@ -2334,7 +2334,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nghêu Bến Tre](https://vinhlong360.vn/dia-diem/ngheu-ben-tre)
 - **Mã ID**: `ngheu-ben-tre` | **Phân loại**: `product` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9576, 106.5266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bãi nghêu 9.600 ha trải dọc ba huyện ven biển Bình Đại, Ba Tri, Thạnh Phú — nghêu Bến Tre (Meretrix lyrata) đạt chứng nhận bền vững MSC quốc tế, sản lượng 8.000–27.000 tấn/năm. Hơn 10 hợp tác xã với gần 20.000 thành viên quản lý bãi nghêu, xuất khẩu 2.000–3.000 tấn thịt đông lạnh mỗi năm.
+- **Tóm lược**: Bãi nghêu 9.600 ha trải dọc vùng ven biển Bình Đại, Ba Tri, Thạnh Phú — nghêu (Meretrix lyrata) đạt chứng nhận bền vững MSC quốc tế, sản lượng 8.000–27.000 tấn/năm do hơn 10 hợp tác xã với gần 20.000 thành viên quản lý.
 
 #### [Rượu dừa Bến Tre](https://vinhlong360.vn/dia-diem/ruou-dua-ben-tre)
 - **Mã ID**: `ruou-dua-ben-tre` | **Phân loại**: `product` | **Địa bàn**: p-mo-cay | **Tọa độ**: [10.1245, 106.3315]
@@ -2464,7 +2464,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đền Thất Phủ Võ Miếu](https://vinhlong360.vn/dia-diem/den-that-phu-vo-mieu)
 - **Mã ID**: `den-that-phu-vo-mieu` | **Phân loại**: `history` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trên đường Trần Hưng Đạo, thị trấn Ba Tri, ngôi miếu Việt-Hoa rộng hơn 2.600 m² thờ Quan Thánh Đế Quân, Tài Bạch Tinh Quân và Thiên Hậu Nguyên Quân — do cộng đồng người Hoa từ bảy phủ Ninh Ba, Phước Châu, Chương Châu, Tuyền Châu, Quảng Châu, Triều Châu, Quỳnh Châu lập nên.
+- **Tóm lược**: Trên đường Trần Hưng Đạo, Phường Ba Tri, ngôi miếu Việt–Hoa rộng hơn 2.600 m² thờ Quan Thánh Đế Quân, Tài Bạch Tinh Quân và Thiên Hậu Nguyên Quân do cộng đồng người Hoa từ bảy phủ lập nên.
 
 #### [Nhà thờ Giáo xứ Cái Nhum](https://vinhlong360.vn/dia-diem/nha-tho-giao-xu-cai-nhum)
 - **Mã ID**: `nha-tho-giao-xu-cai-nhum` | **Phân loại**: `history` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2469, 106.1691]

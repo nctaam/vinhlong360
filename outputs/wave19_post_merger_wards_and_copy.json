@@ -1,0 +1,47 @@
+{
+  "wave": 19,
+  "description": "Wave 19: Fix 9 post-merger 2025 ward placeIds, complete/normalize 19 addresses, and normalize 9 unannotated legacy administrative summaries.",
+  "place_id_reassignments": {
+    "tep-kho-my-long": "xa-my-long",
+    "chua-van-phuoc-binh-dai": "p-binh-dai",
+    "con-tien": "xa-tan-phu",
+    "tom-kho-vinh-kim": "xa-vinh-kim",
+    "chua-lo-gach": "xa-song-loc",
+    "mieu-ba-chua-xu-ben-tre": "xa-thanh-thoi",
+    "chua-khai-tuong": "xa-tan-xuan",
+    "mang-cut-binh-hoa-phuoc": "xa-an-binh",
+    "riverside-park-eco-resort": "xa-an-binh"
+  },
+  "address_cleanups": {
+    "du-lich-vuon-chu-7-gat": "Ấp Phú Xuân, Xã An Bình, tỉnh Vĩnh Long",
+    "vung-di-san-duong-dai-mang-thit-vuong-quoc-lo-gach": "Khu vực Xã Nhơn Phú và các xã ven kênh Thầy Cai, tỉnh Vĩnh Long",
+    "cocohut-homestay": "Ấp Hòa Trung, Phường Phú Túc, tỉnh Vĩnh Long",
+    "suonsia-homestay": "22/2 ấp Bà My, Xã Cầu Kè, tỉnh Vĩnh Long",
+    "mekong-garden-homestay": "Ấp Đon, Xã Nhị Long, tỉnh Vĩnh Long",
+    "homestay-ut-trinh-con-tam-hiep": "Tổ 9, ấp 1, Xã Phú Thuận, tỉnh Vĩnh Long",
+    "coconut-homestay": "66 ấp Tân Phước, Xã Tân Phú, tỉnh Vĩnh Long",
+    "chua-gia-kiet": "Xã Trà Côn, tỉnh Vĩnh Long",
+    "riverside-park-eco-resort": "Số 283 ấp Bình Hòa II, Xã An Bình, tỉnh Vĩnh Long",
+    "nam-thanh-homestay": "Số 172/9 ấp Bình Lương, Xã An Bình, tỉnh Vĩnh Long",
+    "le-ngan-homestay": "Ấp Lê Văn Quới, Phường Tập Ngãi, tỉnh Vĩnh Long",
+    "tep-kho-my-long": "Xã Mỹ Long, tỉnh Vĩnh Long",
+    "chua-van-phuoc-binh-dai": "Ấp Bình Chiến, Phường Bình Đại, tỉnh Vĩnh Long",
+    "con-tien": "Cồn Tiên, Xã Tân Phú, tỉnh Vĩnh Long",
+    "tom-kho-vinh-kim": "Xã Vinh Kim, tỉnh Vĩnh Long",
+    "chua-lo-gach": "Ấp Ba Se A, Xã Song Lộc, tỉnh Vĩnh Long",
+    "mieu-ba-chua-xu-ben-tre": "Ấp Thành Long, Xã Thành Thới, tỉnh Vĩnh Long",
+    "chua-khai-tuong": "Khu vực Phú Lễ, Xã Tân Xuân, tỉnh Vĩnh Long",
+    "mang-cut-binh-hoa-phuoc": "Xã An Bình, tỉnh Vĩnh Long"
+  },
+  "summary_fixes": {
+    "tep-kho-my-long": "Sáng sớm trên sân phơi xi măng ở Xã Mỹ Long, tép biển vừa cập bến được ướp muối rồi phơi nắng 2–3 ngày cho đến khi vỏ đỏ hồng, thịt khô giòn, vị ngọt đậm tự nhiên. Mỹ Long là một trong hai làng nghề chế biến hải sản lớn nhất khu vực Trà Vinh cũ, được công nhận năm 2011 với hơn 500 lao động sản xuất hàng nghìn tấn hàng khô mỗi năm.",
+    "nha-tho-mac-bac-tieu-can": "Thánh đường Gothic Pháp gần 140 năm tuổi (1886–1887) tại khu vực Cầu Quan, Phường Tân Hoà — vật liệu chở từ Pháp, mái ngói vảy cá truyền thống Việt.",
+    "chua-van-phuoc-binh-dai": "Quần thể Phật giáo tại ấp Bình Chiến, Phường Bình Đại — khởi dựng từ am lá năm 2000 bởi Đại đức Thích Phước Chí, nổi bật với tượng Phật Di Lặc cao 13 m giữa công viên rộng.",
+    "somo-farm-cuu-long": "Khu lưu trú sinh thái tiêu chuẩn 4 sao tại Xã Cái Nhum, tỉnh Vĩnh Long, kết hợp không gian nghỉ dưỡng miệt vườn và ẩm thực đồng quê.",
+    "cua-bien-ben-tre": "Cua biển xứ dừa nuôi quảng canh ven vùng biển Bình Đại, Ba Tri, Thạnh Phú — được cấp chỉ dẫn địa lý năm 2021, thịt chắc, vị ngọt tự nhiên.",
+    "dinh-binh-hoa": "Dựng từ năm 1812, đình Bình Hòa ở Xã Giồng Trôm ban đầu có 300 cột gỗ quý, mái ngói âm dương tám lớp — qua hai lần trùng tu nay còn 208 cột, nổi tiếng với bộ hoành phi chạm khắc từng trưng bày tại Paris trước 1945.",
+    "chua-hung-hue": "Chùa Phật giáo gần 200 tuổi tại ấp Tân Thuận, Phường Tân Quới (khu vực Bình Tân cũ) — chánh điện kiến trúc mái ngói âm dương, thượng hạ lầu trang nghiêm.",
+    "ngheu-ben-tre": "Bãi nghêu 9.600 ha trải dọc vùng ven biển Bình Đại, Ba Tri, Thạnh Phú — nghêu (Meretrix lyrata) đạt chứng nhận bền vững MSC quốc tế, sản lượng 8.000–27.000 tấn/năm do hơn 10 hợp tác xã với gần 20.000 thành viên quản lý.",
+    "den-that-phu-vo-mieu": "Trên đường Trần Hưng Đạo, Phường Ba Tri, ngôi miếu Việt–Hoa rộng hơn 2.600 m² thờ Quan Thánh Đế Quân, Tài Bạch Tinh Quân và Thiên Hậu Nguyên Quân do cộng đồng người Hoa từ bảy phủ lập nên."
+  }
+}
