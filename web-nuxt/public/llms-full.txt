@@ -332,7 +332,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Phường Phú Túc thuộc huyện Châu Thành (trước 7-2025) (BT), tỉnh Vĩnh Long, ra đời khi TT Châu Thành, xã Tân Thạch, xã Tường Đa và xã Phú Túc nhập lại.
 
 #### [Làng nghề thạch dừa Hưng Phong](https://vinhlong360.vn/dia-diem/lang-nghe-thach-dua-hung-phong)
-- **Mã ID**: `lang-nghe-thach-dua-hung-phong` | **Phân loại**: `craft_village` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2496, 106.3736]
+- **Mã ID**: `lang-nghe-thach-dua-hung-phong` | **Phân loại**: `craft_village` | **Địa bàn**: xa-phuoc-long | **Tọa độ**: [10.2496, 106.3736]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Làng nghề sản xuất thạch dừa thô tại xã Hưng Phong (Cồn Ốc), huyện Giồng Trôm (trước 7-2025). Khu vực có gần 500 ha dừa, hơn 60 cơ sở sản xuất với trên 600 lao động.
 
@@ -434,7 +434,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Tân Quới](https://vinhlong360.vn/dia-diem/p-tan-quoi)
 - **Mã ID**: `p-tan-quoi` | **Phân loại**: `place` | **Địa bàn**: p-tan-quoi | **Tọa độ**: [10.0885, 105.7860]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tân Quới, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành Lợi và TT Tân Quới thuộc huyện Bình Tân.
+- **Tóm lược**: Phường Tân Quới, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành Lợi và thị trấn Tân Quới thuộc huyện Bình Tân (trước 7-2025).
 
 #### [Phường Tân Thủy](https://vinhlong360.vn/dia-diem/p-tan-thuy)
 - **Mã ID**: `p-tan-thuy` | **Phân loại**: `place` | **Địa bàn**: p-tan-thuy | **Tọa độ**: [10.0032, 106.6185]
@@ -739,7 +739,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Mỹ Thuận](https://vinhlong360.vn/dia-diem/xa-my-thuan)
 - **Mã ID**: `xa-my-thuan` | **Phân loại**: `place` | **Địa bàn**: xa-my-thuan | **Tọa độ**: [10.1700, 105.7800]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Mỹ Thuận, tỉnh Vĩnh Long, hợp nhất từ xã Thành Trung, xã Nguyễn Văn Thảnh và xã Mỹ Thuận thuộc huyện Bình Tân.
+- **Tóm lược**: Xã Mỹ Thuận, tỉnh Vĩnh Long, hợp nhất từ xã Thành Trung, xã Nguyễn Văn Thảnh và xã Mỹ Thuận thuộc huyện Bình Tân (trước 7-2025).
 
 #### [Xã Ngãi Tứ](https://vinhlong360.vn/dia-diem/xa-ngai-tu)
 - **Mã ID**: `xa-ngai-tu` | **Phân loại**: `place` | **Địa bàn**: xa-ngai-tu | **Tọa độ**: [10.0107, 105.9313]
@@ -859,7 +859,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Tân Lược](https://vinhlong360.vn/dia-diem/xa-tan-luoc)
 - **Mã ID**: `xa-tan-luoc` | **Phân loại**: `place` | **Địa bàn**: xa-tan-luoc | **Tọa độ**: [10.1608, 105.7360]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Lược thuộc huyện Bình Tân, tỉnh Vĩnh Long, ra đời khi xã Tân Thành, xã Tân An Thạnh và xã Tân Lược nhập lại.
+- **Tóm lược**: Xã Tân Lược, tỉnh Vĩnh Long, ra đời khi xã Tân Thành, xã Tân An Thạnh và xã Tân Lược thuộc huyện Bình Tân (trước 7-2025) nhập lại.
 
 #### [Xã Tân Phú](https://vinhlong360.vn/dia-diem/xa-tan-phu)
 - **Mã ID**: `xa-tan-phu` | **Phân loại**: `place` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.3102, 106.3320]
@@ -972,7 +972,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Từ ba giờ chiều, dọc đường Lý Tự Trọng cạnh chợ Trà Vinh, hàng trăm gian hàng bày ra bún nước lèo, bánh xèo, chè bưởi và đủ loại bánh dân gian Khmer — chợ kéo dài đến mười giờ đêm.
 
 #### [Nhà thờ Chánh tòa Trà Vinh (Nhà thờ Mẹ Vô Nhiễm)](https://vinhlong360.vn/dia-diem/nha-tho-chanh-toa-tra-vinh-tra-vinh)
-- **Mã ID**: `nha-tho-chanh-toa-tra-vinh-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
+- **Mã ID**: `nha-tho-chanh-toa-tra-vinh-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9403, 106.3415]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Hai tháp chuông Gothic cao 30 m đứng sừng sững trên đường Lê Lợi từ năm 1885 — nhà thờ Mẹ Vô Nhiễm là công trình Công giáo thuộc địa Pháp lớn nhất còn lại giữa thành phố Trà Vinh (trước 7-2025), thuộc Giáo phận Vĩnh Long.
 
@@ -1127,7 +1127,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Mỗi rằm tháng mười âm lịch, mặt nước Ao Bà Om lấp lánh hàng trăm đèn hoa đăng — người Khmer khắp Trà Vinh kéo về đây cúng trăng lễ Ok Om Bok và đua ghe ngo giữa tiếng trống vang rền. Hơn năm trăm cây sao dầu cổ thụ rễ nổi bao quanh mặt ao rộng hơn bốn hecta, được công nhận danh thắng quốc gia từ năm 1994.
 
 #### [Đình Tân Hòa](https://vinhlong360.vn/dia-diem/dinh-tan-hoa)
-- **Mã ID**: `dinh-tan-hoa` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-hanh | **Tọa độ**: [10.2693, 105.9077]
+- **Mã ID**: `dinh-tan-hoa` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2693, 105.9077]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Đình Tân Hòa dựng từ giữa thế kỷ 18 — một trong những ngôi đình cổ nhất Vĩnh Long, thờ Thành Hoàng Đại Vương theo tín ngưỡng hơn hai thế kỷ.
 
@@ -1237,7 +1237,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Bảy phân khu trải quanh Ao Bà Om — mặt hồ vuông 500 m nhân 300 m dưới tán sao cổ thụ — gộp chùa Âng gần nghìn tuổi, bảo tàng Khmer và làng bích họa 78 bức thành quần thể văn hóa lớn nhất Trà Vinh.
 
 #### [Làng nghề đan giỏ cọng dừa Hưng Phong](https://vinhlong360.vn/dia-diem/lang-nghe-dan-gio-cong-dua-hung-phong)
-- **Mã ID**: `lang-nghe-dan-gio-cong-dua-hung-phong` | **Phân loại**: `craft_village` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2415, 106.3759]
+- **Mã ID**: `lang-nghe-dan-gio-cong-dua-hung-phong` | **Phân loại**: `craft_village` | **Địa bàn**: xa-phuoc-long | **Tọa độ**: [10.2415, 106.3759]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: 1 kg cọng dừa ra 10-12 chiếc giỏ — hơn 500 hộ trên Cồn Ốc (Hưng Phong, Giồng Trôm) giữ nghề đan giỏ từ năm 1992.
 
@@ -1262,7 +1262,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Từ 3–4 giờ sáng, khi con nước lớn dâng, hàng trăm ghe thuyền tụ về ngã ba sông Hậu và sông Mang Thít — chợ nổi Trà Ôn họp theo con nước chứ không theo giờ cố định, trải dài hơn 300 m dọc sông. Đông nhất lúc 5–6 giờ sáng khi ghe vườn từ nhiều tỉnh mang trái cây, nông sản lên bán sỉ giữa sông.
 
 #### [Cù lao An Bình](https://vinhlong360.vn/dia-diem/cu-lao-an-binh)
-- **Mã ID**: `cu-lao-an-binh` | **Phân loại**: `nature` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2539, 105.9722]
+- **Mã ID**: `cu-lao-an-binh` | **Phân loại**: `nature` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2937, 105.9821]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Qua phà mười lăm phút từ bến sông Tiền giữa lòng thành phố Vĩnh Long (trước 7-2025) là tới cù lao rộng hơn 60 km² — bốn xã An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú kẹp giữa sông Tiền và sông Cổ Chiên, nơi dịch vụ homestay miệt vườn hình thành hơn ba mươi năm.
 
@@ -1352,7 +1352,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Dải phù sa dài khoảng 20 km giữa sông Cổ Chiên, trải qua hai xã Thanh Bình và Quới Thiện của Vũng Liêm — nơi xoài cát núm thơm lừng theo mùa và hến sông vị ngọt riêng không lẫn.
 
 #### [Cồn Ốc](https://vinhlong360.vn/dia-diem/con-oc)
-- **Mã ID**: `con-oc` | **Phân loại**: `nature` | **Địa bàn**: xa-giong-trom | **Tọa độ**: [10.1412, 106.3885]
+- **Mã ID**: `con-oc` | **Phân loại**: `nature` | **Địa bàn**: xa-phuoc-long | **Tọa độ**: [10.1412, 106.3885]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Cồn nổi lớn nhất sông Hàm Luông — 647 ha trải dài 8,3 km thuộc xã Hưng Phong, Giồng Trôm — nơi vườn dừa ông Đỗ Thành Thưởng giữ hơn 20 giống dừa khác nhau.
 
@@ -1607,7 +1607,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Vườn kiểng thú của nghệ nhân Nguyễn Văn Công (Năm Công) tại Cái Mơn, Chợ Lách — hơn 40 năm tạo hình hàng trăm tác phẩm từ cây kiểng, từng trưng bày tại Gardens by the Bay Singapore.
 
 #### [Chùa Phnô Om Pung (Chùa Long Trường)](https://vinhlong360.vn/dia-diem/chua-phno-om-pung-chua-long-truong)
-- **Mã ID**: `chua-phno-om-pung-chua-long-truong` | **Phân loại**: `attraction` | **Địa bàn**: xa-tra-cu | **Tọa độ**: [9.6997, 106.2732]
+- **Mã ID**: `chua-phno-om-pung-chua-long-truong` | **Phân loại**: `attraction` | **Địa bàn**: xa-long-hiep | **Tọa độ**: [9.6997, 106.2732]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Chùa Khmer Sirivansaràma tại ấp Long Trường, xã Tân Hiệp, Trà Cú — rộng gần 2 ha, xây năm 1928. Di tích lịch sử cấp tỉnh (2016), gắn liền truyền thống cách mạng.
 
@@ -1682,7 +1682,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, huyện Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
 
 #### [Chùa Phật Ngọc Xá Lợi](https://vinhlong360.vn/dia-diem/chua-phat-ngoc-xa-loi)
-- **Mã ID**: `chua-phat-ngoc-xa-loi` | **Phân loại**: `attraction` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `chua-phat-ngoc-xa-loi` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
 - **Tóm lược**: Kiến trúc hoành tráng pha trộn phong cách Á–Âu, chánh điện trang nghiêm với tượng Phật vàng cao 24m. Khách hành hương từ khắp ĐBSCL đến viếng quanh năm.
 
@@ -2312,7 +2312,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Quán chuyên bò tơ Ba Tri trên đường Nguyễn Thị Định, phường Phú Khương — bò chăn nuôi tự nhiên, thịt mềm ngọt ít mỡ, chế biến bò nướng tảng, lẩu, gỏi và bò nhúng mắm ruốc.
 
 #### [Làng nghề cốm dẹp Ba So](https://vinhlong360.vn/dia-diem/lang-nghe-com-dep-ba-so)
-- **Mã ID**: `lang-nghe-com-dep-ba-so` | **Phân loại**: `craft_village` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
+- **Mã ID**: `lang-nghe-com-dep-ba-so` | **Phân loại**: `craft_village` | **Địa bàn**: xa-nhi-truong | **Tọa độ**: [9.7976, 106.4548]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Rằm tháng 10 âm lịch, tiếng chày giã nếp rộn ràng khắp ấp Ba So, xã Nhị Trường, Cầu Ngang — hơn 50 hộ Khmer rang nếp non trong nồi đất rồi giã nhanh trong hai phút cho hạt dẹp mỏng, thoảng mùi khói và hương lúa mới. Cốm dẹp là lễ vật cúng thần Mặt Trăng trong lễ Ok Om Bok, nghề truyền hơn trăm năm từ cha sang con.
 

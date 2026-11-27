@@ -1,0 +1,224 @@
+{
+  "wave": 18,
+  "description": "Wave 18: Upgrade all 11 remaining weak-only entities + 3 verifiable zero-URL entities, fix 7 post-merger 2025 placeIds, clean 21 double-ward/reassigned addresses, annotate 3 Bình Tân ward summaries, and upgrade 2 clustered GIS pins.",
+  "weak_domains_strip": [
+    "vinhlong360.vn",
+    "dulichbinhminh.com",
+    "traveloka.com",
+    "thamhiemmekong.com",
+    "luhanhvietnam.com.vn"
+  ],
+  "source_upgrades": [
+    {
+      "id": "tran-dai-nghia",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/phong-su-ky-su/202609/ky-niem-113-nam-ngay-sinh-giao-su-vien-si-tran-dai-nghia-nha-khoa-hoc-lon-nhan-cach-lon-cf03b6c/",
+          "title": "Kỷ niệm 113 năm ngày sinh GS.VS Trần Đại Nghĩa — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://nhandan.vn/dia-chi-do-giao-duc-truyen-thong-the-he-tre-vinh-long-post988211.html",
+          "title": "Địa chỉ đỏ giáo dục truyền thống thế hệ trẻ Vĩnh Long — Báo Nhân Dân"
+        },
+        {
+          "url": "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_%C4%90%E1%BA%A1i_Ngh%C4%A9a",
+          "title": "Trần Đại Nghĩa — Wikipedia"
+        }
+      ]
+    },
+    {
+      "id": "canh-dong-dien-gio-ngoai-khoi-ba-dong",
+      "add_sources": [
+        {
+          "url": "https://laodong.vn/short-video/ngam-binh-minh-giua-nhung-canh-quat-gio-o-bien-ba-dong-hut-du-khach-dip-29-1759716.ldo",
+          "title": "Ngắm bình minh giữa những cánh quạt gió ở Biển Ba Động — Báo Lao Động"
+        }
+      ]
+    },
+    {
+      "id": "con-ho",
+      "add_sources": [
+        {
+          "url": "https://travinh.baovinhlong.vn/xa-hoi/trai-nghiem-con-ho-du-lich-tu-than-34848.html",
+          "title": "Trải nghiệm Cồn Hô: Du lịch tự thân — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://danviet.vn/tinh-vinh-long-moi-dia-phan-tra-vinh-cu-co-mot-lang-song-cham-vung-que-dang-song-dep-nhu-phim-the-nay-day-d1389675.html",
+          "title": "Làng sống chậm Cồn Hô trên dòng Cổ Chiên — Báo Dân Việt"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202608/phat-trien-du-lich-cong-dong-o-xa-nhi-long-dcd01bf/",
+          "title": "Phát triển du lịch cộng đồng ở xã Nhị Long — Báo và PT-TH Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "khu-du-lich-lang-be",
+      "add_sources": [
+        {
+          "url": "https://vov.gov.vn/xu-dua-ben-tre-phat-trien-du-lich-thanh-nganh-kinh-te-mui-nhon-dtnew-177451",
+          "title": "Xứ dừa phát triển du lịch sinh thái sông nước — VOV"
+        },
+        {
+          "url": "https://bazaarvietnam.vn/dia-diem-du-lich-ben-tre/",
+          "title": "Điểm đến du lịch sinh thái Làng Bè — Harper's Bazaar Vietnam"
+        }
+      ]
+    },
+    {
+      "id": "bien-thua-duc",
+      "add_sources": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/59096",
+          "title": "Phát triển bền vững cộng đồng ven biển dựa trên du lịch sinh thái — Cục Du lịch Quốc gia Việt Nam"
+        }
+      ]
+    },
+    {
+      "id": "dua-luoi-truong-long-hoa",
+      "add_sources": [
+        {
+          "url": "https://travinh.baovinhlong.vn/nong-nghiep/thi-xa-duyen-hai-day-manh-chuyen-giao-khoa-hoc-va-cong-nghe-trong-san-xuat-nong-nghiep-41342.html",
+          "title": "Chuyển giao khoa học công nghệ trong sản xuất nông nghiệp Duyên Hải — Báo Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "nuoc-mam-ruoi-long-vinh",
+      "add_sources": [
+        {
+          "url": "https://travinh.baovinhlong.vn/kinh-te/nuoc-mam-ruoi-long-vinh-5655.html",
+          "title": "Nước mắm rươi Long Vĩnh — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://thuysanvietnam.com.vn/tra-vinh-6-san-pham-thuy-san-dang-ky-tham-gia-ocop/",
+          "title": "Sản phẩm thủy sản đăng ký tham gia OCOP — Tạp chí Thủy sản Việt Nam"
+        }
+      ]
+    },
+    {
+      "id": "banh-dua-giong-luong",
+      "add_sources": [
+        {
+          "url": "https://bnews.vn/nguoi-giu-nghe-banh-dua-tram-tuoi-o-dat-vinh-long/445816.html",
+          "title": "Người giữ nghề bánh dừa trăm tuổi — Bnews (TTXVN)"
+        },
+        {
+          "url": "https://thanhnien.vn/gan-nua-the-ky-giu-nghe-lam-banh-dua-giong-luong-o-mien-tay-1851013625.htm",
+          "title": "Gần nửa thế kỷ giữ nghề làm bánh dừa Giồng Luông — Báo Thanh Niên"
+        }
+      ]
+    },
+    {
+      "id": "cua-com-duyen-hai",
+      "add_sources": [
+        {
+          "url": "https://thuysanvietnam.com.vn/tra-vinh-trien-vong-nuoi-cua-lot-trong-hop-nhua/",
+          "title": "Triển vọng nuôi cua lột, cua cốm vùng ven biển Duyên Hải — Tạp chí Thủy sản Việt Nam"
+        },
+        {
+          "url": "https://thanhnien.vn/ky-su-co-khi-nuoi-cua-bien-trong-hop-nhua-185240419092405393.htm",
+          "title": "Mô hình nuôi cua biển cốm trong hộp nhựa tại Duyên Hải — Báo Thanh Niên"
+        }
+      ]
+    },
+    {
+      "id": "homestay-tu-pha-con-chim",
+      "add_sources": [
+        {
+          "url": "https://tuoitre.vn/nld/con-chim-di-thuong-ve-nho-1962502222105238.htm",
+          "title": "Cồn Chim đi thương, về nhớ — Báo Người Lao Động / Tuổi Trẻ"
+        },
+        {
+          "url": "https://thanhnien.vn/check-in-mien-tay-he-ve-dan-da-thuan-tu-nhien-noi-con-chim-cuoi-dong-co-chien-185968071.htm",
+          "title": "Dân dã thuận tự nhiên nơi Cồn Chim cuối dòng Cổ Chiên — Báo Thanh Niên"
+        }
+      ]
+    },
+    {
+      "id": "homestay-bep-nam-bo-xua-con-chim",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202507/du-lich-xanh-huong-phat-trien-ben-vung-66305c3/",
+          "title": "Du lịch xanh cộng đồng Cồn Chim — Báo và PT-TH Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "maison-du-pays-de-ben-tre",
+      "add_sources": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/44839",
+          "title": "Phát triển hạ tầng du lịch cộng đồng vùng Giồng Trôm — Cục Du lịch Quốc gia Việt Nam"
+        }
+      ]
+    },
+    {
+      "id": "ba-linh-homestay",
+      "add_sources": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/50941",
+          "title": "Giải thưởng Du lịch ASEAN: Khẳng định chất lượng du lịch cộng đồng — Cục Du lịch Quốc gia Việt Nam"
+        }
+      ]
+    },
+    {
+      "id": "mekong-riverside-homestay",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/phong-su-ky-su/202011/mot-ngay-o-mekong-riverside-homestay-3032657/",
+          "title": "Một ngày ở Mekong Riverside Homestay — Báo Vĩnh Long"
+        }
+      ]
+    }
+  ],
+  "place_id_reassignments": {
+    "dinh-tan-hoa": "p-tan-ngai",
+    "chua-phat-ngoc-xa-loi": "p-tan-ngai",
+    "chua-phno-om-pung-chua-long-truong": "xa-long-hiep",
+    "lang-nghe-com-dep-ba-so": "xa-nhi-truong",
+    "lang-nghe-thach-dua-hung-phong": "xa-phuoc-long",
+    "lang-nghe-dan-gio-cong-dua-hung-phong": "xa-phuoc-long",
+    "con-oc": "xa-phuoc-long"
+  },
+  "address_cleanups": {
+    "maison-du-pays-de-ben-tre": "Ấp Thạnh Phú Đông, Xã Tân Hào, tỉnh Vĩnh Long",
+    "bao-tang-vinh-long": "Số 1 Phan Bội Châu, Phường Long Châu, tỉnh Vĩnh Long",
+    "nha-gom-tu-buoi": "Đường tỉnh 902, Xã Nhơn Phú, tỉnh Vĩnh Long",
+    "dinh-tan-hoa": "Ấp Tân Hưng, Phường Tân Ngãi, tỉnh Vĩnh Long",
+    "van-thanh-mieu": "Đường Trần Phú, Phường Phước Hậu, tỉnh Vĩnh Long",
+    "chua-tuyen-linh": "Ven rạch Tân Hương, ấp Tân Quới Đông B, Xã An Định, tỉnh Vĩnh Long",
+    "cho-cai-von": "Khu vực Cái Vồn, Phường Bình Minh, tỉnh Vĩnh Long",
+    "chua-phat-ngoc-xa-loi": "Đường Võ Văn Kiệt, Khóm Vĩnh Hòa, Phường Tân Ngãi, tỉnh Vĩnh Long",
+    "xa-lach-xoong-thuan-an": "Khu vực Thuận An, Phường Bình Minh, tỉnh Vĩnh Long",
+    "dinh-phu-le": "Ấp Phú Khương, Xã Tân Xuân, tỉnh Vĩnh Long",
+    "dinh-cai-von": "Khóm 1, Phường Bình Minh, tỉnh Vĩnh Long",
+    "chua-bo-de": "Khóm 1, Phường Bình Minh, tỉnh Vĩnh Long",
+    "khu-di-tich-cach-mang-cai-ngang": "Ấp 4, Xã Hậu Lộc, tỉnh Vĩnh Long",
+    "mieu-cong-than": "Đường Nguyễn Chí Thanh, Phường Long Châu, tỉnh Vĩnh Long",
+    "homestay-ut-trinh": "Khu vực Cù lao An Bình, Xã An Bình, tỉnh Vĩnh Long",
+    "chua-o-mich-ratanadiparamkoskeo": "Ấp Ô Mịch, Phường Hùng Hoà, tỉnh Vĩnh Long",
+    "chua-phno-om-pung-chua-long-truong": "Ấp Long Trường, Xã Long Hiệp, tỉnh Vĩnh Long",
+    "lang-nghe-com-dep-ba-so": "Ấp Ba So, Xã Nhị Trường, tỉnh Vĩnh Long",
+    "lang-nghe-thach-dua-hung-phong": "Cồn Ốc, Xã Phước Long, tỉnh Vĩnh Long",
+    "lang-nghe-dan-gio-cong-dua-hung-phong": "Cồn Ốc, Xã Phước Long, tỉnh Vĩnh Long",
+    "con-oc": "Cồn Ốc, Xã Phước Long, tỉnh Vĩnh Long"
+  },
+  "place_summary_fixes": {
+    "p-tan-quoi": "Phường Tân Quới, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành Lợi và thị trấn Tân Quới thuộc huyện Bình Tân (trước 7-2025).",
+    "xa-my-thuan": "Xã Mỹ Thuận, tỉnh Vĩnh Long, hợp nhất từ xã Thành Trung, xã Nguyễn Văn Thảnh và xã Mỹ Thuận thuộc huyện Bình Tân (trước 7-2025).",
+    "xa-tan-luoc": "Xã Tân Lược, tỉnh Vĩnh Long, ra đời khi xã Tân Thành, xã Tân An Thạnh và xã Tân Lược thuộc huyện Bình Tân (trước 7-2025) nhập lại."
+  },
+  "gis_upgrades": {
+    "nha-tho-chanh-toa-tra-vinh-tra-vinh": {
+      "lat": 9.9403,
+      "lng": 106.34151,
+      "source": "overpass_osm"
+    },
+    "cu-lao-an-binh": {
+      "lat": 10.29375,
+      "lng": 105.982139,
+      "source": "vi_wikipedia"
+    }
+  }
+}
