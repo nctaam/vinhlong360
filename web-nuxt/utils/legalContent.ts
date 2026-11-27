@@ -6,59 +6,17 @@
 // admin clearing the override reverts to this (legally-reviewed) default.
 
 import privacyPolicy from '#privacy-policy'
+import { mergeLegalDoc } from '../lib/legalMerge'
+import type {
+  CookieInventoryItem,
+  LegalChange,
+  LegalDoc,
+  LegalMetadata,
+  LegalSection,
+} from '../lib/legalMerge'
 
-export interface LegalSection {
-  heading: string
-  body: string
-}
-export interface CookieInventoryItem {
-  name: string
-  runtimeRole: 'issued' | 'accepted-legacy'
-  owner: string
-  purpose: string
-  expiry: string
-  sameSite: 'Strict' | 'Lax' | 'None'
-  secure: boolean | 'production-only'
-  httpOnly: boolean
-  consentControl: string
-  retention: string
-  deletion: {
-    path: string
-    sameSite: 'Strict' | 'Lax' | 'None'
-    secure: boolean | 'production-only'
-    httpOnly: boolean
-    mechanism?: string
-  }
-  deprecation?: string
-  expiryDecision?: string
-}
-export interface LegalChange {
-  version: string
-  date: string
-  summary: string
-}
-export interface LegalMetadata {
-  policyVersion: string
-  updatedDate: string
-  owner: string
-  contact: string
-  cookieInventory: CookieInventoryItem[]
-  changeHistory: LegalChange[]
-}
-export interface LegalDoc {
-  title: string
-  updated_date: string
-  seo_title: string
-  seo_description: string
-  intro: string
-  sections: LegalSection[]
-  policyVersion: string
-  updatedDate: string
-  owner: string
-  contact: string
-  cookieInventory: CookieInventoryItem[]
-  changeHistory: LegalChange[]
-}
+export { mergeLegalDoc }
+export type { CookieInventoryItem, LegalChange, LegalDoc, LegalMetadata, LegalSection }
 
 export const decisionRequired = {
   sla_24h_48h: 'Quy trình 24/48 giờ là mục tiêu đang chờ DPO/luật sư phê duyệt, không phải cam kết dịch vụ.',
@@ -229,104 +187,6 @@ export const ABOUT_PAGE: LegalDoc = {
       body: 'Bạn là cơ sở muốn được giới thiệu, cập nhật thông tin, hay đề xuất hợp tác quảng bá? Chúng tôi rất mong nhận được phản hồi.\n\nLiên hệ qua trang [Liên hệ](/lien-he) hoặc gửi đề xuất hợp tác để chúng tôi cùng quảng bá vùng đất này tốt hơn.',
     },
   ],
-}
-
-const ZERO_WIDTH_RE = /[\u200B-\u200D\uFEFF]/g
-const FORMAT_CHAR_RE = /\p{Cf}/gu
-const CONTROL_CHAR_RE = /[\u0000-\u001F\u007F]/g
-const WHITESPACE_RE = /\s+/g
-const COMBINING_MARKS_RE = /\p{M}/gu
-const VIETNAMESE_D_RE = /[đĐ]/g
-const NON_ALNUM_COMPACT_RE = /[^\p{L}\p{N}/]+/gu
-const UNAPPROVED_CLAIM_NORMALIZED_RE = /(?:cam\s*kết|đảm\s*bảo|bảo\s*đảm|đã\s*xác\s*minh|được\s*chứng\s*nhận|tuân\s*thủ\s*hoàn\s*toàn|guarantee(?:d)?|within\s*\d+\s*(?:hours?|days?)|(?:trong\s*vòng|không\s*quá|chậm\s*nhất)\s*\d+\s*(?:giờ|ngày)|\b\d+\s*\/\s*\d+\s*(?:giờ|ngày)?)/iu
-const UNAPPROVED_CLAIM_COMPACT_RE = /(?:camket|dambao|baodam|daxacminh|duocchungnhan|tuanthuhoantoan|guarantee\w*|within\d+(?:hours?|days?)|trongvong\d+(?:gio|ngay)|khongqua\d+(?:gio|ngay)|chamnhat\d+(?:gio|ngay)|\d+\/\d+(?:gio|ngay)?)/i
-
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false
-  const prototype = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
-}
-
-function editableText(value: unknown, fallback: string): string {
-  return typeof value === 'string' && value.trim() ? value : fallback
-}
-
-// Claims in legal copy require a reviewed source change; a CMS editor must
-// not be able to turn an unapproved target, deadline or guarantee into a
-// public promise by replacing the intro or an entire section set.
-function normalizeClaimText(value: string): string {
-  return value
-    .normalize('NFKC')
-    .replace(ZERO_WIDTH_RE, '')
-    .replace(FORMAT_CHAR_RE, '')
-    .replace(CONTROL_CHAR_RE, ' ')
-    .replace(WHITESPACE_RE, ' ')
-    .trim()
-}
-
-function containsUnapprovedClaim(value: unknown): boolean {
-  if (typeof value !== 'string') return false
-  const normalized = normalizeClaimText(value)
-  const folded = normalized.normalize('NFD').replace(COMBINING_MARKS_RE, '').replace(VIETNAMESE_D_RE, 'd')
-  const compact = folded.toLocaleLowerCase('vi-VN').replace(NON_ALNUM_COMPACT_RE, '')
-  return UNAPPROVED_CLAIM_NORMALIZED_RE.test(normalized)
-    || UNAPPROVED_CLAIM_COMPACT_RE.test(compact)
-}
-
-function reviewedText(value: unknown, fallback: string): string {
-  return containsUnapprovedClaim(value) ? fallback : editableText(value, fallback)
-}
-
-/** Merge an admin override (possibly empty/partial) over a default doc. */
-export function mergeLegalDoc(override: unknown, def: LegalDoc): LegalDoc {
-  const o = isPlainRecord(override) ? override : {}
-  const own = (key: string) => Object.hasOwn(o, key) ? o[key] : undefined
-  const overrideIntro = reviewedText(own('intro'), def.intro)
-  const candidateSections = own('sections')
-  const sectionAddsUnapprovedClaim = (section: { heading: string, body: string }, index: number) => {
-    if (containsUnapprovedClaim(section.heading)) return true
-    const canonicalSection = def.sections[index]
-    if (!canonicalSection) return true
-    const canonicalBody = canonicalSection.body
-    if (section.body === canonicalBody) return false
-    // Canonical sections may contain already-reviewed deadlines/disclaimers.
-    // When an editor appends copy, inspect only the added material so those
-    // existing claims do not make every otherwise-safe body edit unusable.
-    if (section.body.includes(canonicalBody)) {
-      return containsUnapprovedClaim(section.body.replace(canonicalBody, ''))
-    }
-    return containsUnapprovedClaim(section.body)
-  }
-  const editableSections = Array.isArray(candidateSections) && candidateSections.length > 0
-    && candidateSections.length === def.sections.length
-    && candidateSections.every((section) => isPlainRecord(section)
-      && Object.keys(section).every((key) => key === 'heading' || key === 'body')
-      && typeof section.heading === 'string' && section.heading.trim().length > 0
-      && typeof section.body === 'string' && section.body.trim().length > 0)
-    && candidateSections.every((section, index) => {
-      const canonicalSection = def.sections[index]
-      return canonicalSection !== undefined && section.heading === canonicalSection.heading
-    })
-    && !candidateSections.some((section, index) => sectionAddsUnapprovedClaim(section, index))
-    ? candidateSections.map(section => ({ heading: section.heading, body: section.body }))
-    : def.sections
-  return {
-    title: reviewedText(own('title'), def.title),
-    // Release-owned legal metadata cannot be changed through CMS copy edits.
-    updated_date: def.updatedDate,
-    seo_title: reviewedText(own('seo_title'), def.seo_title),
-    seo_description: reviewedText(own('seo_description'), def.seo_description),
-    intro: overrideIntro,
-    sections: editableSections,
-    // Public legal metadata is governed by the release, never by a free-form
-    // CMS override. Updating it requires a reviewed/versioned source change.
-    policyVersion: def.policyVersion,
-    updatedDate: def.updatedDate,
-    owner: def.owner,
-    contact: def.contact,
-    cookieInventory: def.cookieInventory,
-    changeHistory: def.changeHistory,
-  }
 }
 
 // Stable camelCase metadata views keep legal consumers independent from the

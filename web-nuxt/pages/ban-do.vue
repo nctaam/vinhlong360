@@ -25,6 +25,13 @@
     </p>
 
     <ClientOnly>
+      <div v-if="routeStopsIds.length" class="search-state-notice" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-2)" role="region" aria-label="Đang xem tuyến lịch trình">
+        <span><strong>{{ routePlanTitle }}</strong> ({{ mapResults.length }} điểm theo thứ tự)</span>
+        <span style="display:flex;gap:var(--space-2)">
+          <NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="arrow-left" aria-hidden="true" /> Quay lại lịch trình</NuxtLink>
+          <button type="button" class="btn btn-sm btn-ghost" @click="clearRouteStops">Xem toàn bộ bản đồ</button>
+        </span>
+      </div>
       <div class="controls map-filters reveal">
         <FilterChips
           :filters="typeFilterOptions"
@@ -271,6 +278,22 @@ function filterTypes(value: unknown) {
 const activeTypeArray = computed(() => filterTypes(searchView.state.value.filters.type))
 const activeTypeQuery = computed(() => activeTypeArray.value.includes('all') ? '' : activeTypeArray.value.join(','))
 const savedMode = computed(() => String(route.query.source || '').toLowerCase() === 'saved')
+const routeStopsIds = computed(() => {
+  const raw = Array.isArray(route.query.stops) ? route.query.stops[0] : route.query.stops
+  return typeof raw === 'string' && raw.trim()
+    ? raw.split(',').map(s => s.trim()).filter(Boolean)
+    : []
+})
+const routePlanTitle = computed(() => {
+  const raw = Array.isArray(route.query.title) ? route.query.title[0] : route.query.title
+  return typeof raw === 'string' && raw.trim() ? raw.trim() : 'Lộ trình từ trình lập lịch'
+})
+function clearRouteStops() {
+  const query = { ...route.query }
+  delete query.stops
+  delete query.title
+  router.push({ path: '/ban-do', query })
+}
 const mapSearchQuery = computed(() => searchView.state.value.query.trim().toLocaleLowerCase('vi-VN'))
 const areaQuery = computed(() => searchView.state.value.area?.id || '')
 const savedPinIds = computed(() => new Set(
@@ -339,7 +362,14 @@ const mapPins = computed(() => Array.isArray(data.value)
   ? data.value
   : fetchError.value ? lastSuccessfulMapPins.value : [])
 const committedBounds = computed(() => searchView.committedViewport.value ? viewportTileBounds(searchView.committedViewport.value) : undefined)
-const filteredPins = computed(() => mapPins.value.filter((pin) => {
+const filteredPins = computed(() => {
+  if (routeStopsIds.value.length) {
+    const order = new Map(routeStopsIds.value.map((id, i) => [id, i]))
+    return mapPins.value
+      .filter(pin => order.has(String(pin.id)))
+      .sort((a, b) => (order.get(String(a.id)) ?? 0) - (order.get(String(b.id)) ?? 0))
+  }
+  return mapPins.value.filter((pin) => {
   const matchesQuery = !mapSearchQuery.value || [pin.name, pin.type, pin.place_name, pin.place_area, pin.area]
     .some(part => String(part || '').toLocaleLowerCase('vi-VN').includes(mapSearchQuery.value))
   const bounds = committedBounds.value
@@ -363,7 +393,7 @@ const filteredPins = computed(() => mapPins.value.filter((pin) => {
       return true
     })())
   )
-}))
+}) })
 
 const mapResults = computed<MapListResult[]>(() => filteredPins.value.slice(0, 120).map((pin) => {
   const coordinates = normalizeCoords(pin.coordinates || { lat: pin.lat, lng: pin.lng })
@@ -549,60 +579,12 @@ useHead({
   }
 }
 .map-quick-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.map-quick-preset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 44px;
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  white-space: nowrap;
-  color: var(--muted);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill, 999px);
-  cursor: pointer;
-  transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.map-quick-preset-btn:hover { background: var(--bg-warm); border-color: var(--border); color: var(--ink); transform: translateY(-1px); }
-.map-quick-preset-btn:active { transform: scale(0.98); }
-.map-quick-preset-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.map-quick-preset-btn.is-active {
-  background: color-mix(in srgb, var(--color-brand) 12%, var(--card));
-  border-color: var(--color-brand);
-  color: var(--color-brand);
-  font-weight: var(--weight-semibold);
-}
-.map-contrast-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 44px;
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-xs);
-  white-space: nowrap;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill, 999px);
-  cursor: pointer;
-  transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.map-contrast-toggle:hover { background: var(--bg-warm); color: var(--ink); }
-.map-contrast-toggle:active { transform: scale(0.98); }
-.map-contrast-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.map-contrast-toggle.is-high {
-  background: var(--color-brand);
-  border-color: var(--color-brand);
-  color: var(--color-on-action, var(--white));
-  font-weight: var(--weight-semibold);
-}
+.map-quick-preset-btn,
+.map-contrast-toggle,
 .map-fullbleed-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: 44px;
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-xs);
   white-space: nowrap;
@@ -613,13 +595,32 @@ useHead({
   cursor: pointer;
   transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.map-quick-preset-btn { min-height: 44px; font-weight: var(--weight-medium); }
+.map-contrast-toggle { min-height: 44px; background: transparent; }
+.map-fullbleed-toggle { min-height: 44px; }
+.map-quick-preset-btn:hover,
+.map-contrast-toggle:hover,
 .map-fullbleed-toggle:hover { background: var(--bg-warm); color: var(--ink); }
+.map-quick-preset-btn:hover { border-color: var(--border); transform: translateY(-1px); }
+.map-quick-preset-btn:active,
+.map-contrast-toggle:active,
 .map-fullbleed-toggle:active { transform: scale(0.98); }
-.map-fullbleed-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.map-quick-preset-btn:focus-visible,
+.map-contrast-toggle:focus-visible,
+.map-fullbleed-toggle:focus-visible,
+.map-zoom-btn:focus-visible,
+.map-terroir-gps-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.map-quick-preset-btn.is-active,
 .map-fullbleed-toggle.is-active {
-  background: color-mix(in srgb, var(--color-brand) 15%, var(--card));
+  background: color-mix(in srgb, var(--color-brand) 14%, var(--card));
   border-color: var(--color-brand);
   color: var(--color-brand);
+  font-weight: var(--weight-semibold);
+}
+.map-contrast-toggle.is-high {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-action, var(--white));
   font-weight: var(--weight-semibold);
 }
 .map-field-actions {
@@ -628,34 +629,10 @@ useHead({
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.map-zoom-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 46px;
-  min-height: 46px;
-  padding: var(--space-2);
-  font-size: var(--text-base);
-  color: var(--color-text);
-  background: var(--card);
-  border: 1.5px solid var(--border-liquid-glass, var(--line));
-  border-radius: var(--radius-pill, 999px);
-  box-shadow: 0 2px 8px rgba(var(--black-rgb), 0.08);
-  cursor: pointer;
-  transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.map-zoom-btn:hover { background: var(--bg-warm); border-color: var(--color-brand); color: var(--color-brand); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.12); }
-.map-zoom-btn:active { transform: scale(0.94); }
-.map-zoom-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-
+.map-zoom-btn,
 .map-terroir-gps-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  min-height: 46px;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-xs);
-  font-family: var(--font-mono);
   color: var(--color-text);
   background: var(--card);
   border: 1.5px solid var(--border-liquid-glass, var(--line));
@@ -664,9 +641,12 @@ useHead({
   cursor: pointer;
   transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.map-zoom-btn { justify-content: center; min-width: 46px; min-height: 46px; padding: var(--space-2); font-size: var(--text-base); }
+.map-terroir-gps-btn { gap: var(--space-1); min-height: 46px; padding: var(--space-2) var(--space-3); font-size: var(--text-xs); font-family: var(--font-mono); }
+.map-zoom-btn:hover,
 .map-terroir-gps-btn:hover { background: var(--bg-warm); border-color: var(--color-brand); color: var(--color-brand); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.12); }
+.map-zoom-btn:active { transform: scale(0.94); }
 .map-terroir-gps-btn:active { transform: scale(0.95); }
-.map-terroir-gps-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 [data-outdoor-contrast="high"] .map-filters {
   border: 2px solid var(--color-brand);
@@ -675,20 +655,20 @@ useHead({
 }
 [data-outdoor-contrast="high"] .map-quick-preset-btn,
 [data-outdoor-contrast="high"] .map-zoom-btn,
-[data-outdoor-contrast="high"] .map-terroir-gps-btn {
-  border: 2px solid var(--color-brand);
-  font-weight: var(--weight-bold);
-  color: var(--color-text);
-}
+[data-outdoor-contrast="high"] .map-terroir-gps-btn,
 [data-outdoor-contrast="high"] .map-contrast-toggle,
 [data-outdoor-contrast="high"] .map-fullbleed-toggle {
   border: 2px solid var(--color-brand);
   font-weight: var(--weight-bold);
 }
+[data-outdoor-contrast="high"] .map-quick-preset-btn,
+[data-outdoor-contrast="high"] .map-zoom-btn,
+[data-outdoor-contrast="high"] .map-terroir-gps-btn,
 [data-outdoor-contrast="high"] .result-meta {
-  font-weight: var(--weight-bold);
   color: var(--color-text);
 }
+[data-outdoor-contrast="high"] .map-filter-summary,
+[data-outdoor-contrast="high"] .result-meta { font-weight: var(--weight-bold); }
 [data-outdoor-contrast="high"] :deep(.maplibregl-canvas),
 [data-outdoor-contrast="high"] .maplibregl-canvas {
   filter: var(--contrast-glare-map-filter, contrast(1.6) saturate(1.2) brightness(0.95));

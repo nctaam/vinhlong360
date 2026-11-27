@@ -6,13 +6,15 @@ import { describe, expect, it } from 'vitest'
 const root = resolve(process.cwd())
 const doc = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
 
-describe('Wave 15 Smart Planner UI, Home Upgrades & Cmd+K Contract', () => {
+describe('Wave 15-16 Smart Planner UI, Home Upgrades & Map Sync Contract', () => {
   const newFiles = [
     'components/planner/PlannerSmartStudio.vue',
     'components/planner/PlannerSmartStopCard.vue',
     'components/planner/PlannerLiveTripBar.vue',
     'components/planner/PlannerSmartInsights.vue',
     'components/planner/PlannerStopPickerModal.vue',
+    'components/planner/PlannerSchematicMap.vue',
+    'components/planner/PlannerMobilePassModal.vue',
     'components/home/HomeQuickStatsStrip.vue',
   ]
 
@@ -29,14 +31,30 @@ describe('Wave 15 Smart Planner UI, Home Upgrades & Cmd+K Contract', () => {
     }
   })
 
-  it('unifies /lich-trinh with Builder and Curated Samples tabs plus customize action on ItineraryCard', () => {
+  it('unifies /lich-trinh with Builder Card, Schematic Map, Offline Pass, QR share, and Curated tabs', () => {
     const lichTrinh = doc('pages/lich-trinh/index.vue')
+    const studio = doc('components/planner/PlannerSmartStudio.vue')
+    const stopCard = doc('components/planner/PlannerSmartStopCard.vue')
     const itinCard = doc('components/ItineraryCard.vue')
+    const banDo = doc('pages/ban-do.vue')
+
     expect(lichTrinh).toContain('<PlannerSmartStudio')
     expect(lichTrinh).toContain('Tự lập lịch trình')
     expect(lichTrinh).toContain('Lộ trình mẫu')
     expect(lichTrinh).toContain('handleCustomizeItinerary')
     expect(itinCard).toContain('Đưa lên tùy chỉnh')
+
+    expect(studio).toContain('builder-shell')
+    expect(studio).toContain('<PlannerSchematicMap')
+    expect(studio).toContain('<PlannerMobilePassModal')
+    expect(studio).toContain('Xem khi mất mạng')
+    expect(studio).toContain('Chia sẻ mã QR')
+    expect(studio).toContain('Thêm nhanh')
+    expect(studio).toContain('Thu gọn giờ')
+    expect(studio).toContain('decoding="async"')
+    expect(stopCard).toContain('decoding="async"')
+    expect(stopCard).toContain('drag-grip-btn')
+    expect(banDo).toContain('routeStopsIds')
   })
 
   it('adds HomeQuickStatsStrip, showcase category tabs, and Cmd+K search shortcut cleanly', () => {

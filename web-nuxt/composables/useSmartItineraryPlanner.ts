@@ -7,13 +7,18 @@ import { PROVINCE_STORAGE_PREFIX } from '~/utils/provinceConfig'
 import {
   applyRainBackup,
   buildPackingChecklist,
+  compactScheduleForEvening,
   computeCostBreakdown,
+  computeDaySummaries,
   computeFeasibility,
+  computeTimeBreakdown,
   DEFAULT_SMART_OPTIONS,
   extractCoords,
   findSwapAlternatives,
   generateSmartPlan,
+  haversineKm,
   parsePriceEstimate,
+  pickQuickNextStop,
   rebaseStopsToNow,
   recalculateSchedule,
   resolveHub,
@@ -70,6 +75,7 @@ export function useSmartItineraryPlanner() {
   const pickerInsertIdx = ref<number | undefined>(undefined)
   const rainApplied = ref(false)
   const shareStatus = ref('')
+  const pendingDraft = ref<{ title: string; preset: string; options: SmartPlannerOptions; stops: SmartStop[] } | null>(null)
 
   const liveMode = reactive<SmartLiveTripState>({
     active: false,
@@ -86,31 +92,17 @@ export function useSmartItineraryPlanner() {
     ]
   }
 
-  function persistDraft() {
-    if (typeof window === 'undefined') return
-    try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({
-        title: planTitle.value,
-        preset: activePreset.value,
-        options: { ...options },
-        stops: stops.value,
-      }))
-    } catch { /* ignore quota */ }
+  function readStore<T>(key: string): T | null {
+    if (typeof window === 'undefined') return null
+    try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : null } catch { return null }
   }
-
-  function persistLive() {
+  function writeStore(key: string, val: unknown) {
     if (typeof window === 'undefined') return
-    try {
-      localStorage.setItem(LIVE_KEY, JSON.stringify({ ...liveMode }))
-    } catch { /* ignore */ }
+    try { localStorage.setItem(key, JSON.stringify(val)) } catch { /* ignore */ }
   }
-
-  function persistSavedPlans() {
-    if (typeof window === 'undefined') return
-    try {
-      localStorage.setItem(SAVED_KEY, JSON.stringify(savedPlans.value))
-    } catch { /* ignore */ }
-  }
+  const persistDraft = () => writeStore(DRAFT_KEY, { title: planTitle.value, preset: activePreset.value, options: { ...options }, stops: stops.value })
+  const persistLive = () => writeStore(LIVE_KEY, { ...liveMode })
+  const persistSavedPlans = () => writeStore(SAVED_KEY, savedPlans.value)
 
   async function ensureEntitiesLoaded() {
     if (entities.value.length || loadingEntities.value) return
@@ -265,6 +257,58 @@ export function useSmartItineraryPlanner() {
     }
   }
 
+  function reorderStop(fromIdx: number, toIdx: number) {
+    if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= stops.value.length || toIdx >= stops.value.length) return
+    const next = [...stops.value]
+    const [moved] = next.splice(fromIdx, 1)
+    if (!moved) return
+    next.splice(toIdx, 0, moved)
+    commitStops(next, { clearSwap: true })
+  }
+
+  function compactEveningSchedule() {
+    commitStops(compactScheduleForEvening(stops.value, { ...options }), { recalc: false })
+    showToast('Đã thu gọn thời lượng để kịp giờ nghỉ tối', 'success')
+  }
+
+  async function quickAddStop() {
+    await ensureEntitiesLoaded()
+    const picked = pickQuickNextStop(stops.value, entities.value, { ...options })
+    if (!picked) {
+      showToast('Chưa tìm thấy điểm phù hợp gần cuối tuyến', 'info')
+      return
+    }
+    addStopAt(picked)
+  }
+
+  function findNearestStopFromCoords(lat: number, lng: number): { id: string; name: string; km: number } | null {
+    let best: { id: string; name: string; km: number } | null = null
+    for (const s of stops.value) {
+      if (!s.coords) continue
+      const km = Math.round(haversineKm([lat, lng], s.coords) * 10) / 10
+      if (!best || km < best.km) best = { id: s.id, name: s.name, km }
+    }
+    return best
+  }
+
+  function restoreDraft() {
+    const d = pendingDraft.value
+    if (!d) return
+    pushUndo()
+    planTitle.value = d.title || planTitle.value
+    activePreset.value = d.preset || 'full-day-24h'
+    Object.assign(options, DEFAULT_SMART_OPTIONS, d.options || {})
+    stops.value = d.stops
+    pendingDraft.value = null
+    persistDraft()
+    showToast('Đã khôi phục bản nháp trước đó', 'success')
+  }
+
+  function dismissDraft() {
+    pendingDraft.value = null
+    persistDraft()
+  }
+
   function moveStop(idx: number, dir: -1 | 1) {
     const target = idx + dir
     if (target < 0 || target >= stops.value.length) return
@@ -391,25 +435,14 @@ export function useSmartItineraryPlanner() {
     showToast(liveMode.active ? 'Đã bật chế độ đi thực tế' : 'Đã tạm dừng chế độ đi thực tế', 'info')
   }
 
-  function toggleCheckedIn(stopId: string) {
-    liveMode.skipped = liveMode.skipped.filter(id => id !== stopId)
-    if (liveMode.checkedIn.includes(stopId)) {
-      liveMode.checkedIn = liveMode.checkedIn.filter(id => id !== stopId)
-    } else {
-      liveMode.checkedIn = [...liveMode.checkedIn, stopId]
-    }
+  function toggleLiveStatus(kind: 'checkedIn' | 'skipped', stopId: string) {
+    const other = kind === 'checkedIn' ? 'skipped' : 'checkedIn'
+    liveMode[other] = liveMode[other].filter(id => id !== stopId)
+    liveMode[kind] = liveMode[kind].includes(stopId) ? liveMode[kind].filter(id => id !== stopId) : [...liveMode[kind], stopId]
     persistLive()
   }
-
-  function toggleSkipped(stopId: string) {
-    liveMode.checkedIn = liveMode.checkedIn.filter(id => id !== stopId)
-    if (liveMode.skipped.includes(stopId)) {
-      liveMode.skipped = liveMode.skipped.filter(id => id !== stopId)
-    } else {
-      liveMode.skipped = [...liveMode.skipped, stopId]
-    }
-    persistLive()
-  }
+  const toggleCheckedIn = (stopId: string) => toggleLiveStatus('checkedIn', stopId)
+  const toggleSkipped = (stopId: string) => toggleLiveStatus('skipped', stopId)
 
   function setActualExpense(stopId: string, amount: number) {
     liveMode.expenses = { ...liveMode.expenses, [stopId]: Math.max(0, Number(amount) || 0) }
@@ -418,14 +451,7 @@ export function useSmartItineraryPlanner() {
 
   function saveCurrentPlan(asCopyB = false) {
     const title = asCopyB ? `${planTitle.value} (Phương án B)` : planTitle.value
-    const record: SmartSavedPlanRecord = {
-      id: `sp-${Date.now()}`,
-      title,
-      savedAt: new Date().toISOString(),
-      options: { ...options },
-      stops: stops.value.map(s => ({ ...s })),
-    }
-    savedPlans.value = [record, ...savedPlans.value].slice(0, 12)
+    savedPlans.value = [{ id: `sp-${Date.now()}`, title, savedAt: new Date().toISOString(), options: { ...options }, stops: stops.value.map(s => ({ ...s })) }, ...savedPlans.value].slice(0, 12)
     persistSavedPlans()
     showToast(asCopyB ? 'Đã tạo bản sao Phương án B' : 'Đã lưu lịch trình vào máy', 'success')
   }
@@ -447,22 +473,14 @@ export function useSmartItineraryPlanner() {
     persistSavedPlans()
   }
 
-  async function copyZaloText() {
-    const url = typeof window !== 'undefined' ? window.location.href : ''
-    const txt = formatZaloShareText(planTitle.value, stops.value, costBreakdown.value, { ...options }, url)
+  async function copyClip(text: string, msg: string) {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      await navigator.clipboard.writeText(txt)
-      showToast('Đã chép lịch trình gọn để dán vào Zalo / Messenger', 'success')
+      await navigator.clipboard.writeText(text)
+      showToast(msg, 'success')
     }
   }
-
-  async function copyShareLink() {
-    syncQueryUrl()
-    if (typeof window !== 'undefined' && typeof navigator !== 'undefined' && navigator.clipboard) {
-      await navigator.clipboard.writeText(window.location.href)
-      showToast('Đã sao chép đường dẫn lịch trình', 'success')
-    }
-  }
+  const copyZaloText = () => copyClip(formatZaloShareText(planTitle.value, stops.value, costBreakdown.value, { ...options }, typeof window !== 'undefined' ? window.location.href : ''), 'Đã chép lịch trình gọn để dán vào Zalo / Messenger')
+  const copyShareLink = () => { syncQueryUrl(); return typeof window !== 'undefined' ? copyClip(window.location.href, 'Đã sao chép đường dẫn lịch trình') : Promise.resolve() }
 
   function exportIcs() {
     downloadSmartPlanIcs(planTitle.value, stops.value, options.travelDate)
@@ -509,6 +527,8 @@ export function useSmartItineraryPlanner() {
   const planStopsForMap = computed(() => toPlanStops(stops.value))
   const feasibility = computed(() => computeFeasibility(stops.value, { ...options }))
   const costBreakdown = computed(() => computeCostBreakdown(stops.value, { ...options }))
+  const daySummaries = computed(() => computeDaySummaries(stops.value))
+  const timeBreakdown = computed(() => computeTimeBreakdown(stops.value))
   const packingChecklist = computed(() => buildPackingChecklist(stops.value, { ...options }))
   const lodgingOptions = computed(() => entities.value.filter(e => e.type === 'accommodation'))
   const tideInfo = computed(() => {
@@ -516,55 +536,23 @@ export function useSmartItineraryPlanner() {
     return calculateAstronomicalTide(Number.isNaN(d.getTime()) ? new Date() : d)
   })
 
-  const advancedActiveCount = computed(() => {
-    let n = 0
-    if (options.budget !== DEFAULT_SMART_OPTIONS.budget) n += 1
-    if (options.pace !== DEFAULT_SMART_OPTIONS.pace) n += 1
-    if (options.startTime !== DEFAULT_SMART_OPTIONS.startTime) n += 1
-    if (options.endTime !== DEFAULT_SMART_OPTIONS.endTime) n += 1
-    if (options.guests !== DEFAULT_SMART_OPTIONS.guests) n += 1
-    if (options.vehicle !== DEFAULT_SMART_OPTIONS.vehicle) n += 1
-    if (options.lodgingId) n += 1
-    if (options.roundTrip) n += 1
-    if (options.vegetarianOnly) n += 1
-    if (options.familyFriendly) n += 1
-    return n
-  })
+  const ADV_KEYS = ['budget', 'pace', 'startTime', 'endTime', 'guests', 'vehicle', 'lodgingId', 'roundTrip', 'vegetarianOnly', 'familyFriendly'] as const
+  const advancedActiveCount = computed(() => ADV_KEYS.filter(k => options[k] !== DEFAULT_SMART_OPTIONS[k]).length)
 
   onMounted(async () => {
-    if (!options.travelDate) {
-      options.travelDate = new Date().toISOString().slice(0, 10)
-    }
-    try {
-      const savedRaw = localStorage.getItem(SAVED_KEY)
-      if (savedRaw) savedPlans.value = JSON.parse(savedRaw)
-      const liveRaw = localStorage.getItem(LIVE_KEY)
-      if (liveRaw) Object.assign(liveMode, JSON.parse(liveRaw))
-    } catch { /* ignore */ }
+    if (!options.travelDate) options.travelDate = new Date().toISOString().slice(0, 10)
+    savedPlans.value = readStore<SmartSavedPlanRecord[]>(SAVED_KEY) || []
+    const liveRaw = readStore<Partial<SmartLiveTripState>>(LIVE_KEY)
+    if (liveRaw) Object.assign(liveMode, liveRaw)
 
     const queryPatch = parsePlanFromQuery(route.query)
     await ensureEntitiesLoaded()
+    if (Object.keys(queryPatch).length) { Object.assign(options, queryPatch); await generate(false); return }
 
-    if (Object.keys(queryPatch).length) {
-      Object.assign(options, queryPatch)
-      await generate(false)
-      return
+    const draft = readStore<{ title?: string; preset?: string; options?: Partial<SmartPlannerOptions>; stops?: SmartStop[] }>(DRAFT_KEY)
+    if (Array.isArray(draft?.stops) && draft.stops.length) {
+      pendingDraft.value = { title: String(draft.title || planTitle.value), preset: String(draft.preset || 'full-day-24h'), options: { ...DEFAULT_SMART_OPTIONS, ...(draft.options || {}) }, stops: draft.stops }
     }
-
-    try {
-      const draftRaw = localStorage.getItem(DRAFT_KEY)
-      if (draftRaw) {
-        const draft = JSON.parse(draftRaw)
-        if (Array.isArray(draft?.stops) && draft.stops.length) {
-          planTitle.value = String(draft.title || planTitle.value)
-          activePreset.value = String(draft.preset || 'full-day-24h')
-          Object.assign(options, DEFAULT_SMART_OPTIONS, draft.options || {})
-          stops.value = draft.stops
-          return
-        }
-      }
-    } catch { /* ignore */ }
-
     await generate(false)
   })
 
@@ -592,14 +580,23 @@ export function useSmartItineraryPlanner() {
     planStopsForMap,
     feasibility,
     costBreakdown,
+    daySummaries,
+    timeBreakdown,
     packingChecklist,
     lodgingOptions,
     tideInfo,
     advancedActiveCount,
+    pendingDraft,
     ensureEntitiesLoaded,
     selectPreset,
     generate,
     importCuratedItinerary,
+    reorderStop,
+    compactEveningSchedule,
+    quickAddStop,
+    findNearestStopFromCoords,
+    restoreDraft,
+    dismissDraft,
     moveStop,
     removeStop,
     updateStopDuration,

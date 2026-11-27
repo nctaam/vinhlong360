@@ -103,11 +103,16 @@
 
 <script setup lang="ts">
 import { mdLite } from '~/utils/mdLite'
-import { ABOUT_PAGE, mergeAboutDoc } from '~/utils/legalContent'
+import type { LegalDoc } from '~/lib/legalMerge'
+import { EMPTY_LEGAL_DOC, mergeAboutDoc } from '~/lib/legalMerge'
 
 useReveal()
 const { get } = useSiteSettings()
-const doc = computed(() => mergeAboutDoc(get('page.about', {}), ABOUT_PAGE))
+const { data: legalData } = useFetch<{ about?: LegalDoc }>(
+  '/data/legal-content.json',
+  { key: 'legal-content', default: () => ({}) },
+)
+const doc = computed(() => mergeAboutDoc(get('page.about', {}), legalData.value?.about ?? EMPTY_LEGAL_DOC))
 const introHtml = computed(() => cleanBody(doc.value.intro))
 
 function cleanBody(body?: string) {

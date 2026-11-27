@@ -37,35 +37,48 @@
       </div>
     </section>
 
-    <!-- Mode Tabs: Smart Builder vs Curated Itineraries -->
-    <div ref="studioSection" class="pace-chips" style="margin: var(--space-5) 0 var(--space-4)" role="tablist" aria-label="Chế độ xem lịch trình">
-      <button
-        type="button"
-        role="tab"
-        :aria-selected="activeModeTab === 'builder'"
-        class="pace-chip"
-        :class="{ active: activeModeTab === 'builder' }"
-        @click="activeModeTab = 'builder'"
-      >
-        <IconLine name="wand" aria-hidden="true" />
-        <span>Tự lập lịch trình</span>
-      </button>
-      <button
-        type="button"
-        role="tab"
-        :aria-selected="activeModeTab === 'samples'"
-        class="pace-chip"
-        :class="{ active: activeModeTab === 'samples' }"
-        @click="activeModeTab = 'samples'"
-      >
-        <IconLine name="calendar" aria-hidden="true" />
-        <span>Lộ trình mẫu ({{ itineraries?.length || 0 }})</span>
-      </button>
+    <!-- Mode Tabs + Quick Saved Plans Trigger -->
+    <div ref="studioSection" class="itin-mode-row">
+      <div class="pace-chips" role="tablist" aria-label="Chế độ xem lịch trình">
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeModeTab === 'builder'"
+          class="pace-chip"
+          :class="{ active: activeModeTab === 'builder' }"
+          @click="activeModeTab = 'builder'"
+        >
+          <IconLine name="wand" aria-hidden="true" />
+          <span>Tự lập lịch trình</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeModeTab === 'samples'"
+          class="pace-chip"
+          :class="{ active: activeModeTab === 'samples' }"
+          @click="activeModeTab = 'samples'"
+        >
+          <IconLine name="calendar" aria-hidden="true" />
+          <span>Lộ trình mẫu ({{ itineraries?.length || 0 }})</span>
+        </button>
+      </div>
+      <ClientOnly>
+        <button
+          v-if="savedSmartCount > 0 && activeModeTab === 'builder'"
+          type="button"
+          class="pace-chip"
+          @click="smartStudioRef?.toggleSavedMenu?.()"
+        >
+          <IconLine name="bookmark" aria-hidden="true" />
+          <span>Lịch đã lưu ({{ savedSmartCount }})</span>
+        </button>
+      </ClientOnly>
     </div>
 
     <section v-show="activeModeTab === 'builder'" class="block" aria-label="Trình lập lịch trình tự động">
       <ClientOnly>
-        <PlannerSmartStudio ref="smartStudioRef" />
+        <PlannerSmartStudio ref="smartStudioRef" @saved-count="savedSmartCount = $event" />
         <template #fallback>
           <div class="card" style="padding: var(--space-6); text-align: center; color: var(--muted)">Đang khởi tạo trình lập lịch trình thông minh…</div>
         </template>
@@ -252,7 +265,8 @@ const route = useRoute()
 const initialSamples = route.query.tab === 'mau' || Boolean(route.query.vung || route.query.nhip)
 const activeModeTab = ref<'builder' | 'samples'>(initialSamples ? 'samples' : 'builder')
 const studioSection = ref<HTMLElement | null>(null)
-const smartStudioRef = ref<{ importCuratedItinerary?: (it: Record<string, any>) => Promise<void> } | null>(null)
+const savedSmartCount = ref(0)
+const smartStudioRef = ref<{ importCuratedItinerary?: (it: Record<string, any>) => Promise<void>; toggleSavedMenu?: () => void } | null>(null)
 
 async function handleCustomizeItinerary(itinerary: Record<string, any>) {
   activeModeTab.value = 'builder'
@@ -423,6 +437,7 @@ useHead(() => ({
   text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted);
   margin: 0 0 var(--space-2);
 }
+.itin-mode-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin: var(--space-5) 0 var(--space-4); }
 .day-arc-title { font-family: var(--font-editorial); }
 .day-arc { position: relative; margin-top: var(--space-6); height: 56px; }
 .day-arc-track {
@@ -527,16 +542,10 @@ useHead(() => ({
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .saved-row .card:hover { transform: none; }
-  .saved-row .card:active { transform: none; }
-  .js-item:hover { transform: none; }
-  .js-item:active { transform: none; }
-  .saved-cta .btn:active { transform: none; }
-  .block-cta .btn:active { transform: none; }
-  .catalog-hero .stat-item:hover { transform: none; }
+  .saved-row .card:hover, .saved-row .card:active, .js-item:hover, .js-item:active,
+  .saved-cta .btn:active, .block-cta .btn:active, .catalog-hero .stat-item:hover,
+  .pace-chip:hover, .pace-chip:active { transform: none; }
   .day-arc-track { animation: none; transform: none; }
-  .pace-chip:hover { transform: none; }
-  .pace-chip:active { transform: none; }
 }
 
 @media (max-width: 640px) {

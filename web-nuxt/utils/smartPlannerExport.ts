@@ -144,8 +144,9 @@ export function downloadSmartPlanIcs(title: string, stops: SmartStop[], travelDa
   return downloadItineraryIcs(input)
 }
 
-export function buildGoogleMapsRouteUrl(stops: SmartStop[]): string {
-  const pts = stops.filter(s => Array.isArray(s.coords) && s.coords.length === 2).map(s => `${s.coords![0]},${s.coords![1]}`)
+export function buildGoogleMapsRouteUrl(stops: SmartStop[], dayFilter = 0): string {
+  const scoped = dayFilter > 0 ? stops.filter(s => s.day === dayFilter) : stops
+  const pts = scoped.filter(s => Array.isArray(s.coords) && s.coords.length === 2).map(s => `${s.coords![0]},${s.coords![1]}`)
   if (!pts.length) return 'https://www.google.com/maps/search/?api=1&query=Vinh+Long'
   if (pts.length === 1) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pts[0]!)}`
   const origin = pts[0]!
@@ -153,4 +154,20 @@ export function buildGoogleMapsRouteUrl(stops: SmartStop[]): string {
   const waypoints = pts.slice(1, -1).join('|')
   const base = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}`
   return waypoints ? `${base}&waypoints=${encodeURIComponent(waypoints)}` : base
+}
+
+export function buildInternalMapUrl(stops: SmartStop[], title: string): string {
+  const ids = stops.slice(0, 15).map(s => encodeURIComponent(s.id)).join(',')
+  if (!ids) return '/ban-do'
+  return `/ban-do?stops=${ids}&title=${encodeURIComponent(title || 'Lịch trình Vĩnh Long')}`
+}
+
+export function formatOfflineAddressesText(title: string, stops: SmartStop[]): string {
+  const lines = [`[NGOẠI TUYẾN] ${title || 'Lịch trình Vĩnh Long'}`]
+  stops.forEach((s, i) => {
+    const addr = s.address || s.place_name || s.area || 'Vĩnh Long'
+    const gps = s.coords ? ` | GPS: ${s.coords[0].toFixed(5)}, ${s.coords[1].toFixed(5)}` : ''
+    lines.push(`${i + 1}. [${s.time}] ${s.name} — ${addr}${gps}`)
+  })
+  return lines.join('\n')
 }

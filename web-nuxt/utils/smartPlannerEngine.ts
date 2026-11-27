@@ -76,8 +76,23 @@ export interface SmartFeasibility {
   score: number
   openHoursPct: number
   distanceKm: number
+  isLateFinish: boolean
   tideNote: string
   warnings: string[]
+}
+
+export interface SmartDaySummary {
+  day: number
+  count: number
+  km: number
+  cost: number
+}
+
+export interface SmartTimeBreakdown {
+  sightseeingMin: number
+  foodMin: number
+  transitMin: number
+  totalMin: number
 }
 
 export interface SmartCostBreakdown {
@@ -279,46 +294,19 @@ export function isIndoorFriendly(ent: Pick<SmartEntityLite, 'type' | 'name'>): b
   return ['bảo tàng', 'chùa', 'đình', 'miếu', 'nhà cổ', 'nhà thờ', 'chợ', 'thất phủ'].some(k => n.includes(k))
 }
 
-function isVegetarianFriendly(ent: SmartEntityLite): boolean {
-  if (!['dish', 'restaurant'].includes(ent.type)) return true
-  const hay = `${ent.name} ${ent.summary || ''}`.toLowerCase()
-  if (hay.includes('chay') || hay.includes('đậu') || hay.includes('bánh') || hay.includes('chè')) return true
-  const nonVeg = ['cá ', 'lẩu cá', 'thịt', 'gà', 'vịt', 'tôm', 'cua', 'ốc', 'chuột', 'mắm', 'hủ tiếu', 'bò']
-  return !nonVeg.some(k => hay.includes(k))
-}
-
-function defaultDurationForType(type: string): number {
-  if (['dish', 'restaurant'].includes(type)) return 60
-  if (type === 'history') return 75
-  if (type === 'accommodation') return 60
-  return 90
-}
-
-function durationDaysCount(duration: SmartDuration): number {
-  if (duration === 'two_days') return 2
-  if (duration === 'three_days') return 3
-  return 1
-}
-
-function targetStopCount(options: SmartPlannerOptions): number {
-  const base = options.duration === 'half' ? 3 : options.duration === 'day' ? 5 : options.duration === 'two_days' ? 7 : 10
-  const delta = options.pace === 'relaxed' ? -1 : options.pace === 'packed' ? 1 : 0
-  return Math.max(2, base + delta)
-}
+const DUR_LABELS: Record<SmartDuration, number> = { half: 3, day: 5, two_days: 7, three_days: 10 }
+const DURATION_BY_TYPE: Record<string, number> = { dish: 60, restaurant: 60, accommodation: 60, history: 75 }
+const isVegetarianFriendly = (ent: SmartEntityLite) => !['dish', 'restaurant'].includes(ent.type) || /chay|đậu|bánh|chè/.test(`${ent.name} ${ent.summary || ''}`.toLowerCase()) || !/cá |thịt|gà|vịt|tôm|cua|ốc|chuột|mắm|hủ tiếu|bò/.test(`${ent.name} ${ent.summary || ''}`.toLowerCase())
+const defaultDurationForType = (type: string) => DURATION_BY_TYPE[type] ?? 90
+const durationDaysCount = (d: SmartDuration) => (d === 'two_days' ? 2 : d === 'three_days' ? 3 : 1)
+const targetStopCount = (o: SmartPlannerOptions) => Math.max(2, (DUR_LABELS[o.duration] ?? 5) + (o.pace === 'relaxed' ? -1 : o.pace === 'packed' ? 1 : 0))
 
 function themeScore(ent: SmartEntityLite, theme: SmartTheme): number {
-  if (theme === 'heritage') {
-    if (['history', 'craft_village'].includes(ent.type)) return 30
-    if (ent.type === 'attraction') return 18
-  } else if (theme === 'cuisine') {
-    if (['dish', 'restaurant'].includes(ent.type)) return 32
-    if (ent.type === 'product') return 18
-  } else if (theme === 'island') {
-    const hay = `${ent.name} ${ent.place_name || ''} ${ent.summary || ''}`.toLowerCase()
-    if (hay.includes('cù lao') || hay.includes('cồn') || ent.type === 'nature' || ent.type === 'experience') return 32
-    if (ent.type === 'craft_village') return 18
-  }
-  return ['attraction', 'history', 'nature', 'craft_village', 'dish'].includes(ent.type) ? 14 : 6
+  const t = ent.type
+  if (theme === 'heritage') return ['history', 'craft_village'].includes(t) ? 30 : t === 'attraction' ? 18 : 6
+  if (theme === 'cuisine') return ['dish', 'restaurant'].includes(t) ? 32 : t === 'product' ? 18 : 6
+  if (theme === 'island') return /cù lao|cồn/.test(`${ent.name} ${ent.place_name || ''} ${ent.summary || ''}`.toLowerCase()) || t === 'nature' || t === 'experience' ? 32 : t === 'craft_village' ? 18 : 6
+  return ['attraction', 'history', 'nature', 'craft_village', 'dish'].includes(t) ? 14 : 6
 }
 
 function toSmartStop(
@@ -536,6 +524,15 @@ export function computeFeasibility(stops: SmartStop[], options: SmartPlannerOpti
   if (hasRiver && tide.tidePhase === 'rong') {
     warnings.push('Kỳ nước rong triều dâng: lưu ý giờ phà bến đò khi qua cù lao.')
   }
+  let isLateFinish = false
+  for (const s of stops) {
+    if (s.startMinutes + s.durationMinutes > 22 * 60) {
+      isLateFinish = true
+    }
+  }
+  if (isLateFinish) {
+    warnings.push('Lịch trình kéo dài quá 22:00, dễ trễ giờ nghỉ hoặc đóng cửa.')
+  }
   if (options.endTime !== 'flexible') {
     const endLimit = parseClockMinutes(options.endTime, 19 * 60)
     const day1Last = stops.filter(s => s.day === 1).at(-1)
@@ -550,9 +547,77 @@ export function computeFeasibility(stops: SmartStop[], options: SmartPlannerOpti
     score,
     openHoursPct,
     distanceKm,
+    isLateFinish,
     tideNote: `${tide.tidePhaseLabel} (${tide.waterFlowLabel}) — ${tide.folkWisdom}`,
     warnings,
   }
+}
+
+export function compactScheduleForEvening(stops: SmartStop[], options: SmartPlannerOptions): SmartStop[] {
+  if (!stops.length) return []
+  const compactOpts: SmartPlannerOptions = parseClockMinutes(options.startTime, 450) > 8 * 60
+    ? { ...options, startTime: '07:30' }
+    : options
+  const shortened = stops.map(s => ({
+    ...s,
+    durationMinutes: Math.max(45, Math.min(60, s.durationMinutes - 15)),
+  }))
+  return recalculateSchedule(shortened, compactOpts)
+}
+
+export function computeDaySummaries(stops: SmartStop[]): SmartDaySummary[] {
+  const byDay = new Map<number, SmartDaySummary>()
+  for (const s of stops) {
+    const day = s.day || 1
+    const cur = byDay.get(day) || { day, count: 0, km: 0, cost: 0 }
+    cur.count += 1
+    cur.km = Math.round((cur.km + (s.travelFromPrevKm || 0)) * 10) / 10
+    cur.cost += s.estimatedCost || 0
+    byDay.set(day, cur)
+  }
+  return [...byDay.values()].sort((a, b) => a.day - b.day)
+}
+
+export function computeTimeBreakdown(stops: SmartStop[]): SmartTimeBreakdown {
+  let sightseeingMin = 0
+  let foodMin = 0
+  let transitMin = 0
+  for (const s of stops) {
+    if (s.type === 'dish' || s.type === 'restaurant') foodMin += s.durationMinutes || 0
+    else if (s.type !== 'accommodation') sightseeingMin += s.durationMinutes || 0
+    transitMin += s.travelFromPrevMin || 0
+  }
+  return {
+    sightseeingMin,
+    foodMin,
+    transitMin,
+    totalMin: sightseeingMin + foodMin + transitMin,
+  }
+}
+
+export function pickQuickNextStop(
+  stops: SmartStop[],
+  entities: SmartEntityLite[],
+  options: SmartPlannerOptions,
+): SmartEntityLite | null {
+  const used = new Set(stops.map(s => s.id))
+  const anchor = stops.at(-1)?.coords || resolveHub(options.hubId).coords
+  const candidates = entities.filter(e =>
+    e.type !== 'place'
+    && e.type !== 'facility'
+    && e.type !== 'person'
+    && e.type !== 'accommodation'
+    && !used.has(e.id)
+    && extractCoords(e) !== null
+    && (!options.vegetarianOnly || isVegetarianFriendly(e)),
+  )
+  if (!candidates.length) return null
+  return candidates.sort((a, b) => {
+    const ca = extractCoords(a)!
+    const cb = extractCoords(b)!
+    return (haversineKm(anchor, ca) - themeScore(a, options.theme) * 0.15)
+      - (haversineKm(anchor, cb) - themeScore(b, options.theme) * 0.15)
+  })[0] || null
 }
 
 export function computeCostBreakdown(stops: SmartStop[], options: SmartPlannerOptions): SmartCostBreakdown {

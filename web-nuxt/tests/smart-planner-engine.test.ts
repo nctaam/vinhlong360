@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest'
 import {
   applyRainBackup,
   buildPackingChecklist,
+  compactScheduleForEvening,
   computeCostBreakdown,
+  computeDaySummaries,
   computeFeasibility,
+  computeTimeBreakdown,
   DEFAULT_SMART_OPTIONS,
   findSwapAlternatives,
   generateSmartPlan,
   getSmartStartHubs,
+  pickQuickNextStop,
   recalculateSchedule,
   shiftStopTimes,
   SMART_PLANNER_PRESETS,
@@ -15,12 +19,15 @@ import {
 } from '../utils/smartPlannerEngine'
 import {
   buildGoogleMapsRouteUrl,
+  buildInternalMapUrl,
   exportPlanJson,
+  formatOfflineAddressesText,
   formatZaloShareText,
   parseImportedPlanJson,
   parsePlanFromQuery,
   serializePlanToQuery,
 } from '../utils/smartPlannerExport'
+import { renderQrSvg } from '../server/utils/qrSvg'
 
 const SAMPLE_ENTITIES: SmartEntityLite[] = [
   { id: 'van-thanh-mieu', name: 'Văn Thánh Miếu Vĩnh Long', type: 'history', place_area: 'Vĩnh Long', place_name: 'Phường Phước Hậu', coords: [10.246, 105.974], attributes: { hours: '07:00-17:00', admission: 'Miễn phí' } },
@@ -102,5 +109,34 @@ describe('smartPlannerEngine & smartPlannerExport', () => {
     const zalo = formatZaloShareText('Chuyến đi thử nghiệm', plan, cost, opts, 'https://vinhlong360.vn/lich-trinh')
     expect(zalo).toContain('[LỊCH TRÌNH] Chuyến đi thử nghiệm')
     expect(buildGoogleMapsRouteUrl(plan)).toContain('https://www.google.com/maps/dir/')
+    expect(buildGoogleMapsRouteUrl(plan, 1)).toContain('https://www.google.com/maps/')
+    expect(buildInternalMapUrl(plan, 'Chuyến đi')).toContain('/ban-do?stops=')
+    expect(formatOfflineAddressesText('Chuyến đi', plan)).toContain('[NGOẠI TUYẾN]')
+  })
+
+  it('computes day summaries, time breakdown, compacts late evening schedules, quick-adds, and renders deterministic QR SVG', () => {
+    const lateOpts = { ...DEFAULT_SMART_OPTIONS, duration: 'day' as const, startTime: '16:30' }
+    const latePlan = generateSmartPlan(SAMPLE_ENTITIES, lateOpts)
+    expect(computeFeasibility(latePlan, lateOpts).isLateFinish).toBe(true)
+
+    const compacted = compactScheduleForEvening(latePlan, lateOpts)
+    expect(compacted.length).toBe(latePlan.length)
+    expect(compacted.every(s => s.durationMinutes >= 45)).toBe(true)
+
+    const summaries = computeDaySummaries(latePlan)
+    expect(summaries.length).toBe(1)
+    expect(summaries[0]!.count).toBe(latePlan.length)
+
+    const tb = computeTimeBreakdown(latePlan)
+    expect(tb.totalMin).toBeGreaterThan(0)
+    expect(pickQuickNextStop(latePlan, SAMPLE_ENTITIES, lateOpts)).not.toBeNull()
+
+    const svg1 = renderQrSvg('https://vinhlong360.vn/lich-trinh?duration=day')
+    const svg2 = renderQrSvg('https://vinhlong360.vn/lich-trinh?duration=day')
+    expect(svg1).toBe(svg2)
+    expect(svg1).toContain('<svg ')
+    expect(svg1).toContain('viewBox="0 0 ')
+    expect(() => renderQrSvg('')).toThrow()
+    expect(() => renderQrSvg('x'.repeat(360))).toThrow()
   })
 })

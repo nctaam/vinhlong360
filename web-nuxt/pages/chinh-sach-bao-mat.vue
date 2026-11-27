@@ -75,11 +75,16 @@
 
 <script setup lang="ts">
 import { mdLite } from '~/utils/mdLite'
-import { LEGAL_PRIVACY, mergeLegalDoc } from '~/utils/legalContent'
+import type { LegalDoc } from '~/lib/legalMerge'
+import { EMPTY_LEGAL_DOC, mergeLegalDoc } from '~/lib/legalMerge'
 
 useReveal()
 const { get } = useSiteSettings()
-const doc = computed(() => mergeLegalDoc(get('legal.privacy', {}), LEGAL_PRIVACY))
+const { data: legalData } = useFetch<{ privacy?: LegalDoc }>(
+  '/data/legal-content.json',
+  { key: 'legal-content', default: () => ({}) },
+)
+const doc = computed(() => mergeLegalDoc(get('legal.privacy', {}), legalData.value?.privacy ?? EMPTY_LEGAL_DOC))
 const introHtml = computed(() => mdLite(doc.value.intro))
 
 // Headings may carry their own "N. " prefix; the .about-section-num badge

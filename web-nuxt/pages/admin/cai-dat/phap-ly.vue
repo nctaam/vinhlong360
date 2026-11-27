@@ -36,7 +36,6 @@
 </template>
 
 <script setup lang="ts">
-import { LEGAL_PRIVACY, LEGAL_TERMS } from '~/utils/legalContent'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
 useHead({ title: 'Pháp lý — Admin' })
 const { authHeaders } = useAuth()
@@ -70,8 +69,11 @@ async function reload() {
     const p = rows.find((s: any) => s.key === 'legal.privacy')?.value
     const t = rows.find((s: any) => s.key === 'legal.terms')?.value
     // Pre-fill the form with current content (default when no override yet).
-    privacyVal.value = nonEmpty(p) ? p : structuredClone(LEGAL_PRIVACY)
-    termsVal.value = nonEmpty(t) ? t : structuredClone(LEGAL_TERMS)
+    const defaults = nonEmpty(p) && nonEmpty(t)
+      ? null
+      : await $fetch<Record<string, any>>('/data/legal-content.json').catch(() => null)
+    privacyVal.value = nonEmpty(p) ? p : structuredClone(defaults?.privacy || {})
+    termsVal.value = nonEmpty(t) ? t : structuredClone(defaults?.terms || {})
   } catch { showToast('Không thể tải cài đặt', 'error') }
   loading.value = false
 }
