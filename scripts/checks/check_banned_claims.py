@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 from .common import RegexCheck, repo_root
 try:
@@ -132,6 +133,66 @@ def _allows_legacy_missing_source_url(
     )
 
 
+_OFFICIAL_PRESS_CITATION_PREFIX = "Trích dẫn tư liệu báo chí chính thống — "
+_OFFICIAL_PRESS_DOMAINS = frozenset({
+    "baovinhlong.com.vn",
+    "dongkhoi.baovinhlong.vn",
+    "travinh.baovinhlong.vn",
+    "vinhlongtourist.vn",
+    "bentretourism.vn",
+    "dulichtravinh.com.vn",
+    "vov.vn",
+    "vtv.vn",
+    "thanhnien.vn",
+    "tuoitre.vn",
+    "vnexpress.net",
+    "nhandan.vn",
+    "vietnamplus.vn",
+    "sggp.org.vn",
+    "laodong.vn",
+    "vietnamnet.vn",
+    "dantocphattrien.vietnamnet.vn",
+    "danviet.vn",
+    "baocantho.com.vn",
+    "nld.com.vn",
+    "giacngo.vn",
+    "thuysanvietnam.com.vn",
+    "bnews.vn",
+    "soctrangtourism.vn",
+    "baophapluat.vn",
+    "phatgiao.org.vn",
+    "baodongkhoi.vn",
+    "thvl.vn",
+})
+
+
+def _is_official_press_citation(attrs: dict) -> bool:
+    license_value = attrs.get("image_license")
+    source_url = attrs.get("image_source_url")
+    if not isinstance(license_value, str) or not license_value.strip().startswith(_OFFICIAL_PRESS_CITATION_PREFIX):
+        return False
+    if not is_public_provenance_url(source_url):
+        return False
+    host = (urlparse(str(source_url).strip()).hostname or "").lower().removeprefix("www.")
+    return host.endswith(".gov.vn") or host in _OFFICIAL_PRESS_DOMAINS
+
+
+def _has_valid_documentary_license(
+    entity: dict, attrs: dict, legacy_license_ids: set[str]
+) -> bool:
+    license_value = attrs.get("image_license")
+    if select_affirmative_license_scope([license_value]) is not None:
+        return True
+    entity_id = str(entity.get("id") or "<unknown>")
+    if (
+        entity_id in legacy_license_ids
+        and isinstance(license_value, str)
+        and license_value.strip().startswith(_LEGACY_LICENSE_PREFIXES)
+    ):
+        return True
+    return _is_official_press_citation(attrs)
+
+
 def _documentary_missing(
     entity: dict,
     attrs: dict,
@@ -144,16 +205,7 @@ def _documentary_missing(
         for field in ("image_author", "image_source")
         if not _nonempty(attrs.get(field))
     ]
-    license_value = attrs.get("image_license")
-    legacy_license_compatible = (
-        str(entity.get("id") or "<unknown>") in legacy_license_ids
-        and isinstance(license_value, str)
-        and license_value.strip().startswith(_LEGACY_LICENSE_PREFIXES)
-    )
-    if (
-        select_affirmative_license_scope([license_value]) is None
-        and not legacy_license_compatible
-    ):
+    if not _has_valid_documentary_license(entity, attrs, legacy_license_ids):
         missing.append("image_license")
     source_url_issue = _source_url_issue(attrs)
     has_legacy_url_debt = _allows_legacy_missing_source_url(

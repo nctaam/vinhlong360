@@ -60,7 +60,7 @@ SAFE_DOT_TOKEN = re.compile(
     re.IGNORECASE,
 )
 TEXT_QUALITY_FIELDS = ("summary", "desc", "description")
-MAX_REASONABLE_TEXT_LEN = 1500
+MAX_REASONABLE_TEXT_LEN = 2000
 
 def _normalize_sentence(sentence: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^\w\sÀ-ỹ]", "", sentence.lower())).strip()

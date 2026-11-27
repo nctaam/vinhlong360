@@ -190,3 +190,26 @@ def test_revoked_batch_21_id_cannot_use_legacy_license_compatibility(tmp_path):
     )
     result = _run_r10_6(tmp_path, _entity("banh-trang-my-long"))
     assert "image_license" in result["violations"][0]["msg"]
+
+
+def test_official_press_citation_passes_for_allowlisted_and_gov_domains(tmp_path):
+    for eid, url, outlet in (
+        ("new-press-id", "https://baovinhlong.com.vn/thoi-su/202609/bai-viet-123.html", "Báo Vĩnh Long"),
+        ("new-gov-id", "https://vietnamtourism.gov.vn/post/50729", "Cục Du lịch Quốc gia Việt Nam"),
+    ):
+        entity = _entity(eid)
+        entity["attributes"]["image_source"] = outlet
+        entity["attributes"]["image_source_url"] = url
+        entity["attributes"]["image_license"] = f"Trích dẫn tư liệu báo chí chính thống — {outlet}"
+        result = _run_r10_6(tmp_path, entity)
+        assert result["count"] == 0
+
+
+def test_official_press_citation_rejects_untrusted_domain(tmp_path):
+    entity = _entity("untrusted-domain-id")
+    entity["attributes"]["image_source"] = "Blog cá nhân"
+    entity["attributes"]["image_source_url"] = "https://travelblog.example.com/bai-viet.html"
+    entity["attributes"]["image_license"] = "Trích dẫn tư liệu báo chí chính thống — Blog cá nhân"
+    result = _run_r10_6(tmp_path, entity)
+    assert result["count"] == 1
+    assert "image_license" in result["violations"][0]["msg"]

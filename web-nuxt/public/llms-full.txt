@@ -693,7 +693,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Xã Long Hữu](https://vinhlong360.vn/dia-diem/xa-long-huu)
 - **Mã ID**: `xa-long-huu` | **Phân loại**: `place` | **Địa bàn**: xa-long-huu | **Tọa độ**: [9.7039, 106.5329]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Hai xã cũ của thị xã Duyên Hải (trước 7-2025) trước sắp xếp — Long Hữu và Hiệp Thạnh — nhập làm một thành xã Long Hữu, nay thuộc tỉnh Vĩnh Long.
 
 #### [Xã Long Thành](https://vinhlong360.vn/dia-diem/xa-long-thanh)
@@ -703,7 +703,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Xã Long Vĩnh](https://vinhlong360.vn/dia-diem/xa-long-vinh)
 - **Mã ID**: `xa-long-vinh` | **Phân loại**: `place` | **Địa bàn**: xa-long-vinh | **Tọa độ**: [9.5801, 106.3598]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Thuộc khu vực Trà Vinh của tỉnh Vĩnh Long, xã Long Vĩnh giữ nguyên địa giới sau đợt sắp xếp, không nhập thêm đơn vị nào.
 
 #### [Xã Lục Sĩ Thành](https://vinhlong360.vn/dia-diem/xa-luc-si-thanh)
@@ -788,7 +788,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Xã Phú Thuận](https://vinhlong360.vn/dia-diem/xa-phu-thuan)
 - **Mã ID**: `xa-phu-thuan` | **Phân loại**: `place` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.2797, 106.4853]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Xã Phú Thuận thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Định, xã Tam Hiệp và xã Phú Thuận của huyện Bình Đại (trước 7-2025).
 
 #### [Xã Phước Long](https://vinhlong360.vn/dia-diem/xa-phuoc-long)
@@ -938,7 +938,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Xã Vinh Kim](https://vinhlong360.vn/dia-diem/xa-vinh-kim)
 - **Mã ID**: `xa-vinh-kim` | **Phân loại**: `place` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Từ vùng Cầu Ngang cũ, xã Vinh Kim ngày nay thuộc tỉnh Vĩnh Long, hình thành khi xã Vinh Kim cũ nhập chung với xã Kim Hòa.
 
 #### [Xã Vĩnh Thành](https://vinhlong360.vn/dia-diem/xa-vinh-thanh)
@@ -1328,7 +1328,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Hồ Trúc Giang](https://vinhlong360.vn/dia-diem/ho-truc-giang)
 - **Mã ID**: `ho-truc-giang` | **Phân loại**: `nature` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2386, 106.3782]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Có từ khoảng đầu thập niên 1930 ngay trung tâm thành phố Bến Tre (trước 7-2025), Hồ Trúc Giang rộng gần 2 ha là chỗ hẹn quen của dân xứ dừa — ai cũng gọi Bờ Hồ. Đường dạo trải đá quanh bờ rợp bóng cổ thụ, giữa hồ có nhà thủy tạ, chiều tà ghế đá ven nước luôn kín người hóng mát.
 
 #### [Cồn Phú Đa](https://vinhlong360.vn/dia-diem/con-phu-da)
@@ -1628,7 +1628,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Khu du lịch sinh thái Sala](https://vinhlong360.vn/dia-diem/khu-du-lich-sinh-thai-sala)
 - **Mã ID**: `khu-du-lich-sinh-thai-sala` | **Phân loại**: `nature` | **Địa bàn**: p-tam-binh | **Tọa độ**: [10.0500, 105.9300]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Khu du lịch sinh thái rộng 20 ha tại xã Mỹ Thạnh Trung, tổng đầu tư hơn 40 tỷ đồng, cách phường Long Châu khoảng 25 km, nổi bật với hai phân khu Sala Farm và Sala Amazing.
 
 #### [Tôm khô Bình Đại](https://vinhlong360.vn/dia-diem/tom-kho-binh-dai)
@@ -1678,12 +1678,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Bánh tét Trà Cuôn](https://vinhlong360.vn/dia-diem/banh-tet-tra-cuon)
 - **Mã ID**: `banh-tet-tra-cuon` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, huyện Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
 
 #### [Chùa Phật Ngọc Xá Lợi](https://vinhlong360.vn/dia-diem/chua-phat-ngoc-xa-loi)
 - **Mã ID**: `chua-phat-ngoc-xa-loi` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2542, 105.9628]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Kiến trúc hoành tráng pha trộn phong cách Á–Âu, chánh điện trang nghiêm với tượng Phật vàng cao 24m. Khách hành hương từ khắp ĐBSCL đến viếng quanh năm.
 
 #### [Chùa Âng](https://vinhlong360.vn/dia-diem/chua-ang)
@@ -1938,7 +1938,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Cá tai tượng chiên xù](https://vinhlong360.vn/dia-diem/ca-tai-tuong-chien-xu)
 - **Mã ID**: `ca-tai-tuong-chien-xu` | **Phân loại**: `dish` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Món cá quen thuộc trên mâm cỗ miệt vườn cù lao Vĩnh Long, giá 150.000–250.000 đ/con cỡ 800g. Cá tai tượng nuôi trong ao, thịt trắng mịn, chiên giòn vàng rụm.
 
 #### [Một ngày làm nông dân Vĩnh Long](https://vinhlong360.vn/dia-diem/mot-ngay-lam-nong-dan)
@@ -1948,7 +1948,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Bánh xèo Vĩnh Long](https://vinhlong360.vn/dia-diem/banh-xeo-mien-tay)
 - **Mã ID**: `banh-xeo-mien-tay` | **Phân loại**: `dish` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2764, 105.9933]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Bánh xèo đổ bằng bột gạo pha nước cốt dừa, vàng nghệ, giòn rụm — nhân tôm, thịt, giá, hẹ, đặc biệt có củ hủ dừa. Cuốn rau sống chấm nước mắm chua ngọt.
 
 #### [Câu cá miệt vườn](https://vinhlong360.vn/dia-diem/cau-ca-miet-vuon)
@@ -2528,7 +2528,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Đuông Dừa](https://vinhlong360.vn/dia-diem/duong-dua)
 - **Mã ID**: `duong-dua` | **Phân loại**: `dish` | **Địa bàn**: p-phu-tan | **Tọa độ**: [10.2433, 106.3753]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Ấu trùng của bọ dừa (bọ cánh dương) sống trong phần mềm của thân cây dừa già — đặc sản Bến Tre kén người thưởng thức, thịt trắng ngần và béo ngậy.
 
 #### [Đền thờ Lãnh binh Nguyễn Ngọc Thăng](https://vinhlong360.vn/dia-diem/den-tho-lanh-binh-nguyen-ngoc-thang)
@@ -2553,7 +2553,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Cua cốm (cua cơ bắp) Duyên Hải](https://vinhlong360.vn/dia-diem/cua-com-duyen-hai)
 - **Mã ID**: `cua-com-duyen-hai` | **Phân loại**: `dish` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [10.0260, 106.2930]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Đặc sản nuôi trồng của Duyên Hải, là cua biển được thu hoạch đúng giai đoạn vừa lột vỏ.
 
 #### [Lễ hội Nguyên Tiêu](https://vinhlong360.vn/dia-diem/le-hoi-nguyen-tieu)
@@ -2708,12 +2708,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Khu bảo tồn thiên nhiên Thạnh Phú](https://vinhlong360.vn/dia-diem/khu-bao-ton-thien-nhien-thanh-phu)
 - **Mã ID**: `khu-bao-ton-thien-nhien-thanh-phu` | **Phân loại**: `nature` | **Địa bàn**: xa-thanh-phong | **Tọa độ**: [9.8553, 106.6141]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Vùng đất ngập nước ven biển rộng hơn 2.500 ha thuộc các xã Thạnh Phong và Thạnh Hải, lưu giữ 6 kiểu rừng ngập mặn giữa hai cửa sông Cổ Chiên và Hàm Luông.
 
 #### [Cù lao Tân Quy](https://vinhlong360.vn/dia-diem/cu-lao-tan-quy)
 - **Mã ID**: `cu-lao-tan-quy` | **Phân loại**: `nature` | **Địa bàn**: xa-an-phu-tan | **Tọa độ**: [9.9077, 105.9728]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Dải cù lao cây trái trù phú giữa dòng sông Hậu thuộc xã An Phú Tân, nổi danh với vườn chôm chôm, măng cụt và du lịch sinh thái sông nước.
 
 #### [Phước Minh Cung (Chùa Ông Trà Vinh)](https://vinhlong360.vn/dia-diem/phuoc-minh-cung-chua-ong-tra-vinh)
@@ -2723,7 +2723,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Khu du lịch sinh thái Huỳnh Kha](https://vinhlong360.vn/dia-diem/khu-du-lich-sinh-thai-huynh-kha)
 - **Mã ID**: `khu-du-lich-sinh-thai-huynh-kha` | **Phân loại**: `attraction` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9482, 106.3498]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
+- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Tổ hợp sinh thái ẩm thực và nghỉ dưỡng miệt vườn tại phường Long Đức với không gian hồ nước, hàng cây xanh, trò chơi dân gian và khu ẩm thực đồng quê.
 
 #### [Làng hoa kiểng Long Đức](https://vinhlong360.vn/dia-diem/lang-hoa-kieng-long-duc)
