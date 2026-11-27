@@ -1,0 +1,771 @@
+{
+  "wave": 17,
+  "description": "Wave 17: Enrich 11 weak/zero-source entities, clarify Mang Thit boundaries, merge 2 true duplicate pairs with 301 redirects, and add 11 verified heritage/craft/nature/attraction entities.",
+  "weak_domains_strip": [
+    "vinhlong360.vn",
+    "mytour.vn",
+    "dulichbinhminh.com"
+  ],
+  "source_upgrades": [
+    {
+      "id": "lang-ong-nam-hai-binh-thang",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202607/xa-binh-dai-to-chuc-le-hoi-nghinh-ong-nam-hai-nam-2026-f122041/",
+          "title": "Xã Bình Đại tổ chức Lễ hội Nghinh Ông Nam Hải năm 2026 — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/le-hoi-nghinh-ong-binh-thang-ngay-hoi-cua-ngu-dan-07082020-a76504.html",
+          "title": "Lễ hội Nghinh Ông Bình Thắng - Ngày hội của ngư dân — Báo Đồng Khởi"
+        }
+      ]
+    },
+    {
+      "id": "lang-nghe-bo-choi-my-an",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202610/nang-tam-thuong-hieu-san-pham-choi-my-an-b434f35/",
+          "title": "Nâng tầm thương hiệu sản phẩm chổi Mỹ An — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://langngheviet.com.vn/ben-tre-lang-nghe-bo-choi-cong-dua-my-an-ngay-cang-phat-trien-14047.html",
+          "title": "Làng nghề bó chổi cọng dừa Mỹ An ngày càng phát triển — Làng Nghề Việt"
+        }
+      ]
+    },
+    {
+      "id": "lang-nghe-thach-dua-hung-phong",
+      "add_sources": [
+        {
+          "url": "https://dantocphattrien.vietnamnet.vn/nghe-lam-thach-dua-o-hung-phong-16795.html",
+          "title": "Nghề làm thạch dừa ở Hưng Phong — Dân tộc và Phát triển (VietNamNet)"
+        },
+        {
+          "url": "https://tuoitre.vn/dulichtphcm/song-cham-o-con-oc-10768638.htm",
+          "title": "Sống chậm ở Cồn Ốc — Tuổi Trẻ"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/ve-tham-xa-dao-hung-phong-03052021-a85710.html",
+          "title": "Về thăm xã đảo Hưng Phong — Báo Đồng Khởi"
+        }
+      ]
+    },
+    {
+      "id": "den-tho-chu-tich-ho-chi-minh-long-duc",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202604/lanh-dao-tinh-dang-huong-tai-den-tho-bac-ho-va-nghia-trang-liet-si-tinh-1f40ae1/",
+          "title": "Lãnh đạo tỉnh dâng hương tại Đền thờ Bác Hồ — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://congan.vinhlong.gov.vn/tin-hoat-dong-cua-nganh/phong-ky-thuat-hinh-su-to-chuc-ve-nguon-sinh-hoat-chinh-tri-8294.html",
+          "title": "Sinh hoạt chính trị về nguồn tại Đền thờ Bác Hồ Long Đức — Công an tỉnh Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "chua-o-mich-ratanadiparamkoskeo",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202608/chua-o-mich-tu-can-cu-cach-mang-den-trung-tam-van-hoa-khmer-3c5336b/",
+          "title": "Chùa Ô Mịch từ căn cứ cách mạng đến trung tâm văn hóa Khmer — Báo và PT-TH Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "cho-tra-vinh-cho-trung-tam-tra-vinh",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202602/cho-tra-vinh-khoi-dong-mua-tet-a5543c7/",
+          "title": "Chợ Trà Vinh khởi động mùa Tết — Báo và PT-TH Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "rung-duoc-long-khanh",
+      "add_sources": [
+        {
+          "url": "https://tepbac.com/tin-tuc/full/kham-pha-rung-ngap-man-duyen-hai-tra-vinh-5488.html",
+          "title": "Khám phá rừng ngập mặn Duyên Hải — Tép Bạc"
+        },
+        {
+          "url": "https://theleader.vn/bau-vat-cua-du-lich-tra-vinh-d20687.html",
+          "title": "Báu vật của du lịch sinh thái ven biển Duyên Hải — TheLEADER"
+        }
+      ]
+    },
+    {
+      "id": "chua-phat-ngoc-xa-loi",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202609/thuong-truc-tinh-uy-du-dai-le-vu-lan-bao-hieu-tai-chua-phat-ngoc-xa-loi-07e28c2/",
+          "title": "Đại lễ Vu Lan Báo hiếu tại Chùa Phật Ngọc Xá Lợi — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://giacngo.vn/vinh-long-dai-hoi-dai-bieu-phat-giao-tinh-lan-thu-i-du-kien-se-dien-ra-vao-ngay-22-23-5-2026-post79457.html",
+          "title": "Phật giáo tỉnh Vĩnh Long tổ chức đại hội tại Chùa Phật Ngọc Xá Lợi — Giác Ngộ Online"
+        }
+      ]
+    },
+    {
+      "id": "chua-phuoc-hau-ngai-tu",
+      "add_sources": [
+        {
+          "url": "https://dantocphattrien.vietnamnet.vn/ngoi-chua-duy-nhat-o-viet-nam-co-vuon-kinh-phap-cu-26794.html",
+          "title": "Ngôi chùa có Vườn kinh Pháp cú bằng đá tại Ngãi Tứ — Dân tộc và Phát triển (VietNamNet)"
+        },
+        {
+          "url": "https://phatgiao.org.vn/kham-pha-ngoi-co-tu-ben-dong-song-hau-voi-vuon-kinh-da-doc-dao-d105602.html",
+          "title": "Ngôi cổ tự bên dòng sông Hậu với Vườn kinh đá Pháp cú — Phật Giáo Online"
+        }
+      ]
+    },
+    {
+      "id": "khu-du-lich-sinh-thai-hoang-hao",
+      "add_sources": [
+        {
+          "url": "https://www.sggp.org.vn/vinh-long-khai-truong-lang-du-lich-sinh-thai-hoang-hao-post527811.html",
+          "title": "Vĩnh Long khai trương Làng du lịch sinh thái Hoàng Hảo — Sài Gòn Giải Phóng"
+        }
+      ]
+    },
+    {
+      "id": "lang-dan-luc-binh-ngai-tu",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/201407/tam-binh-thoat-ngheo-nho-nghe-dan-luc-binh-2559613/",
+          "title": "Thoát nghèo nhờ nghề đan lục bình tại Tam Bình — Báo Vĩnh Long"
+        }
+      ]
+    }
+  ],
+  "mang_thit_clarifications": [
+    {
+      "id": "vung-di-san-duong-dai-mang-thit-vuong-quoc-lo-gach",
+      "summary": "Đề án Vùng Di sản Đương đại Mang Thít quy mô 3.060 ha dọc kênh Thầy Cai và sông Cổ Chiên, bảo tồn quần thể hàng trăm lò gạch gốm truyền thống thành không gian di sản văn hóa - du lịch.",
+      "description": "Khác với một xưởng sản xuất đơn lẻ, Vùng Di sản Đương đại Mang Thít (Đề án Di sản Đương đại Mang Thít quy mô 3.060 ha qua bốn xã thuộc vùng Mang Thít) là quần thể quy hoạch bảo tồn di sản công nghiệp - kiến trúc lò gạch mái vòm trăm năm dọc kênh Thầy Cai và sông Cổ Chiên. Không gian này kết nối các cụm lò cổ thành trục du lịch đường thủy, bảo tàng sống và nghệ thuật đương đại của tỉnh Vĩnh Long.",
+      "add_sources": [
+        {
+          "url": "https://vinhlong.gov.vn/svhttdl/xem-chi-tiet-tin-tuc/id/247501",
+          "title": "Thông tin Đề án Di sản Đương đại Mang Thít — Sở VH-TT&DL Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202411/nang-tam-di-san-gach-gom-mang-thit-73735c7/",
+          "title": "Nâng tầm di sản gạch gốm Mang Thít — Báo Vĩnh Long"
+        }
+      ]
+    },
+    {
+      "id": "lang-nghe-gom-do-mang-thit",
+      "summary": "Làng nghề thủ công nung đất sét phù sa bằng vỏ trấu tại Nhơn Phú, Vĩnh Long, tạo nên dòng sản phẩm gốm đỏ không tráng men đặc trưng vùng sông Cổ Chiên.",
+      "description": "Tập trung vào kỹ thuật chế tác thủ công bên trong vùng gạch gốm Cổ Chiên - Thầy Cai, Làng nghề gốm đỏ Mang Thít lưu giữ bí quyết lọc đất sét phù sa mịn, tạo hình bàn xoay và nung bằng vỏ trấu trong lò tròn cao 9-12m để tạo sắc đỏ gạch và vết loang khói tự nhiên. Sản phẩm gồm chậu kiểng, lu khạp, phù điêu kiến trúc và gốm mỹ nghệ xuất khẩu.",
+      "add_sources": [
+        {
+          "url": "https://baovinhlong.com.vn/phong-su-ky-su/202604/phat-trien-san-pham-du-lich-dac-thu-tu-lang-nghe-gach-gom-7f54c8b/",
+          "title": "Phát triển sản phẩm du lịch đặc thù từ làng nghề gạch gốm — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202411/nang-tam-di-san-gach-gom-mang-thit-73735c7/",
+          "title": "Nâng tầm di sản gạch gốm Mang Thít — Báo Vĩnh Long"
+        }
+      ]
+    }
+  ],
+  "duplicate_merges": [
+    {
+      "duplicate_id": "chua-phno-don-chua-giong-lon",
+      "canonical_id": "chua-co-nodol",
+      "alternate_name": "Chùa Phnô Đôn (Chùa Giồng Lớn)"
+    },
+    {
+      "duplicate_id": "nghe-det-luc-binh-vinh-long",
+      "canonical_id": "lang-nghe-thu-cong-my-nghe-luc-binh-my-an-vinh-long",
+      "alternate_name": "Nghề dệt lục bình Vĩnh Long"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "lang-nghe-banh-trang-my-long",
+      "type": "craft_village",
+      "name": "Làng nghề bánh tráng Mỹ Lồng",
+      "summary": "Di sản văn hóa phi vật thể quốc gia hơn 100 năm tuổi tại vùng Mỹ Thạnh - Lương Phú, nổi tiếng với bánh tráng sữa dừa béo thơm phơi trên vỉ tre từ tờ mờ sáng.",
+      "description": "Hình thành hơn một thế kỷ tại khu vực Mỹ Thạnh (xã Lương Phú, tỉnh Vĩnh Long), Làng nghề bánh tráng Mỹ Lồng được Bộ Văn hóa, Thể thao và Du lịch ghi danh Di sản văn hóa phi vật thể quốc gia năm 2018. Thợ làm bánh nổi lửa từ 3 giờ sáng để tráng bột gạo pha nước cốt dừa, phơi nắng trên vỉ tre và đóng gói các dòng bánh tráng dừa truyền thống, bánh tráng mè và bánh tráng sữa gửi đi khắp cả nước.",
+      "placeId": "xa-luong-phu",
+      "area": "ben-tre",
+      "legacyArea": null,
+      "confidence": 0.92,
+      "verified": 1,
+      "address": "Ấp Mỹ Thạnh, xã Lương Phú, tỉnh Vĩnh Long",
+      "hours": "04:00–16:00 hàng ngày (nhộn nhịp nhất vào buổi sáng sớm)",
+      "price_range": "Tham quan miễn phí; bánh tráng bán từ 35.000–70.000 đồng/chục",
+      "sub_category": "traditional-craft",
+      "best_time": "Sáng sớm từ 5:00–9:00 và dịp cận Tết Âm lịch",
+      "highlight": "Di sản văn hóa phi vật thể quốc gia về nghề tráng bánh phồng nước cốt dừa hơn 100 năm tuổi",
+      "coordinates": [10.22089, 106.43378],
+      "images": ["/img/entities/lang-nghe-banh-trang-my-long.webp"],
+      "season": {
+        "peak": [1, 2, 3, 11, 12],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Lò bánh hoạt động quanh năm nhưng đông vui nhất vào mùa khô và hai tháng giáp Tết để phục vụ đơn hàng cả nước."
+      },
+      "source": [
+        {
+          "url": "https://tuoitre.vn/lang-nghe-banh-trang-my-long-banh-phong-son-doc-tat-bat-ngay-giap-tet-20221231081101918.htm",
+          "title": "Làng nghề bánh tráng Mỹ Lồng, bánh phồng Sơn Đốc tất bật ngày giáp Tết — Tuổi Trẻ"
+        },
+        {
+          "url": "https://www.sggp.org.vn/lang-nghe-banh-trang-my-long-tat-bat-vao-mua-tet-post837431.html",
+          "title": "Làng nghề bánh tráng Mỹ Lồng tất bật vào mùa Tết — Sài Gòn Giải Phóng"
+        }
+      ],
+      "attributes": {
+        "address": "Ấp Mỹ Thạnh, xã Lương Phú, tỉnh Vĩnh Long",
+        "specialty": "Bánh tráng Mỹ Lồng",
+        "sub_category": "traditional-craft",
+        "schema_type": "LocalBusiness",
+        "aeo_schema_type": "LocalBusiness",
+        "coords_approximate": false,
+        "hours": "04:00–16:00 hàng ngày",
+        "admission": "Tham quan miễn phí",
+        "best_time": "05:00–09:00 sáng, cao điểm tháng 11–2 Âm lịch",
+        "highlight": "Di sản văn hóa phi vật thể quốc gia nghề tráng bánh dừa thủ công trên 100 năm tuổi",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Vỉ tre phơi bánh tráng nước cốt dừa trắng mịn dưới nắng sớm tại Làng nghề bánh tráng Mỹ Lồng.",
+        "image_alt": "Hàng vỉ tre phơi bánh tráng dừa truyền thống ngoài sân nắng ở Làng nghề bánh tráng Mỹ Lồng"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-luong-phu", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "lang-nghe-dong-ghe-xuong-an-dinh",
+      "type": "craft_village",
+      "name": "Làng nghề đóng ghe xuồng An Định",
+      "summary": "Xóm nghề mộc thủy lâu đời ven sông Cái Quao ở xã An Định, chuyên đóng xuồng ba lá, ghe tam bản gỗ sao và thuyền du lịch phục vụ vùng sông nước.",
+      "description": "Trải dọc các nhánh rạch và bến sông An Định (tỉnh Vĩnh Long), Làng nghề đóng ghe xuồng An Định quy tụ nhiều trại mộc thủy truyền đời chuyên chế tác xuồng ba lá, ghe câu và thuyền chở hàng bằng gỗ sao, gỗ dầu. Thợ đóng xuồng vẫn giữ kỹ thuật uốn ván thủ công bằng lửa và xảm trét dầu rái trộn chai giúp thân ghe kín nước, bền bỉ qua nhiều mùa lũ.",
+      "placeId": "xa-an-dinh",
+      "area": "ben-tre",
+      "legacyArea": null,
+      "confidence": 0.9,
+      "verified": 1,
+      "address": "Ven sông Cái Quao, xã An Định, tỉnh Vĩnh Long",
+      "hours": "07:00–17:00 hàng ngày",
+      "price_range": "Tham quan miễn phí tại các trại đóng xuồng",
+      "sub_category": "traditional-craft",
+      "best_time": "Mùa khô từ tháng 11 đến tháng 4",
+      "highlight": "Kỹ thuật uốn ván bằng lửa và trét dầu rái thủ công đóng xuồng ba lá, ghe tam bản truyền thống",
+      "coordinates": [10.0641, 106.39043],
+      "images": ["/img/entities/lang-nghe-dong-ghe-xuong-an-dinh.webp"],
+      "season": {
+        "peak": [10, 11, 12, 1, 2, 3, 4],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Các trại ghe hoạt động quanh năm, nhộn nhịp nhất từ mùa khô cuối năm đến cận mùa mưa khi ngư dân và nhà vườn đặt đóng xuồng mới."
+      },
+      "source": [
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/tro-lai-lang-nghe-dong-ghe-xuong-an-dinh-21112014-a32630.html",
+          "title": "Trở lại làng nghề đóng ghe, xuồng An Định — Báo Đồng Khởi"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/nghe-dong-ghe-xuong-o-an-dinh-14122011-a18696.html",
+          "title": "Nghề đóng ghe xuồng ở An Định — Báo Đồng Khởi"
+        }
+      ],
+      "attributes": {
+        "address": "Ven sông Cái Quao, xã An Định, tỉnh Vĩnh Long",
+        "specialty": "Đóng ghe xuồng gỗ",
+        "sub_category": "traditional-craft",
+        "schema_type": "LocalBusiness",
+        "aeo_schema_type": "LocalBusiness",
+        "coords_approximate": true,
+        "hours": "07:00–17:00 hàng ngày",
+        "admission": "Tham quan miễn phí",
+        "best_time": "Tháng 11–4",
+        "highlight": "Làng nghề đóng xuồng ba lá, ghe tam bản gỗ sao lâu đời bên rạch Cái Quao",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Thân xuồng gỗ xếp thành dãy trong trại mộc thủy tại Làng nghề đóng ghe xuồng An Định.",
+        "image_alt": "Những chiếc xuồng ba lá gỗ mới đóng hoàn thiện trong xưởng mộc ở xã An Định"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-an-dinh", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "con-thanh-long-mo-cay",
+      "type": "nature",
+      "name": "Cồn Thành Long",
+      "summary": "Cù lao phù sa xanh mướt giữa dòng Cổ Chiên thuộc xã Thành Thới, nổi bật với vườn dừa xiêm, nhãn xuồng cơm vàng và mô hình du lịch cộng đồng nông thôn mới.",
+      "description": "Nổi lên giữa sông Cổ Chiên thuộc địa bàn xã Thành Thới (tỉnh Vĩnh Long), Cồn Thành Long có diện tích tự nhiên hơn 100 ha được bao bọc bởi rừng dừa và vườn cây ăn trái quanh năm trĩu quả. Du khách sang đò đến cồn có thể đạp xe theo đường đan rợp bóng dừa, tham quan vườn nhãn xuồng, vú sữa và thưởng thức ẩm thực đồng quê bên bờ sông.",
+      "placeId": "xa-thanh-thoi",
+      "area": "ben-tre",
+      "legacyArea": null,
+      "confidence": 0.9,
+      "verified": 1,
+      "address": "Ấp Thành Long, xã Thành Thới, tỉnh Vĩnh Long",
+      "hours": "07:00–17:30 hàng ngày",
+      "price_range": "Tham quan miễn phí; vé tham quan vườn và trải nghiệm xuồng chèo từ 30.000–100.000 đồng",
+      "sub_category": "island",
+      "best_time": "Tháng 11–5 khi thời tiết khô ráo và mùa trái cây rộ",
+      "highlight": "Cù lao sinh thái xanh ven sông Cổ Chiên với đường làng rợp bóng dừa và vườn trái cây đặc sản",
+      "coordinates": [10.03552, 106.31657],
+      "images": ["/img/entities/con-thanh-long-mo-cay.webp"],
+      "season": {
+        "peak": [1, 2, 3, 4, 5, 11, 12],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Mùa khô từ tháng 11 đến tháng 4 thuận tiện đi đò, đạp xe tham quan vườn cây ăn trái và trải nghiệm sông nước."
+      },
+      "source": [
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/tiem-nang-du-lich-con-thanh-long-25072018-a51587.html",
+          "title": "Tiềm năng du lịch Cồn Thành Long — Báo Đồng Khởi"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/thanh-long-ap-nong-thon-moi-dau-tien-cua-tinh-22012021-a82390.html",
+          "title": "Thành Long ấp nông thôn mới kiểu mẫu ven sông Cổ Chiên — Báo Đồng Khởi"
+        }
+      ],
+      "attributes": {
+        "address": "Ấp Thành Long, xã Thành Thới, tỉnh Vĩnh Long",
+        "admission": "Tham quan miễn phí",
+        "sub_category": "island",
+        "schema_type": "NaturalFeature",
+        "aeo_schema_type": "TouristAttraction",
+        "coords_approximate": false,
+        "hours": "07:00–17:30 hàng ngày",
+        "best_time": "Tháng 11–4",
+        "highlight": "Cồn sinh thái vườn dừa và cây ăn trái kiểu mẫu giữa dòng Cổ Chiên",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Rặng dừa nước và vườn cây ăn trái xanh tốt bao quanh bờ phù sa Cồn Thành Long.",
+        "image_alt": "Khung cảnh sông nước xanh mát với hàng dừa và xuồng nhỏ ven Cồn Thành Long"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-thanh-thoi", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "khu-bao-ton-thien-nhien-thanh-phu",
+      "type": "nature",
+      "name": "Khu bảo tồn thiên nhiên Thạnh Phú",
+      "summary": "Vùng đất ngập nước ven biển rộng hơn 2.500 ha thuộc các xã Thạnh Phong và Thạnh Hải, lưu giữ 6 kiểu rừng ngập mặn giữa hai cửa sông Cổ Chiên và Hàm Luông.",
+      "description": "Trải dài giữa hai cửa sông Hàm Luông và Cổ Chiên trên địa bàn xã Thạnh Phong và xã Thạnh Hải (tỉnh Vĩnh Long), Khu bảo tồn thiên nhiên Thạnh Phú bảo vệ hệ sinh thái đất ngập nước ven biển với rừng đước, mắm, bần chua, cồn cát giồng biển và hàng trăm loài chim nước, lưỡng cư đặc hữu. Du khách đi theo tuyến kiểm lâm được tìm hiểu diễn thế tự nhiên vùng bãi bồi ven Biển Đông.",
+      "placeId": "xa-thanh-phong",
+      "area": "ben-tre",
+      "legacyArea": null,
+      "confidence": 0.92,
+      "verified": 1,
+      "address": "Ấp Thạnh Thới Đông, xã Thạnh Phong, tỉnh Vĩnh Long",
+      "hours": "07:00–17:00 (liên hệ Ban quản lý rừng phòng hộ trước khi vào tuyến lõi)",
+      "price_range": "Tham quan theo hướng dẫn của Ban quản lý khu bảo tồn",
+      "sub_category": "mangrove-forest",
+      "best_time": "Mùa khô từ tháng 12 đến tháng 4 để quan sát chim nước và đi rừng thuận lợi",
+      "highlight": "6 kiểu thảm thực vật rừng ngập mặn và cồn cát ven biển nguyên sinh giữa hai cửa sông lớn",
+      "coordinates": [9.85534, 106.6141],
+      "images": ["/img/entities/khu-bao-ton-thien-nhien-thanh-phu.webp"],
+      "season": {
+        "peak": [1, 2, 3, 4, 12],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Mùa khô từ tháng 12 đến tháng 4 có gió biển dịu nhẹ, đường bờ khô ráo thuận tiện quan sát hệ sinh thái rừng ngập mặn và chim di cư."
+      },
+      "source": [
+        {
+          "url": "https://thanhnien.vn/kham-pha-khu-bao-ton-thien-nhien-thanh-phu-6-kieu-rung-giua-2-cua-song-185260808090918501.htm",
+          "title": "Khám phá Khu bảo tồn thiên nhiên Thạnh Phú: 6 kiểu rừng giữa 2 cửa sông — Thanh Niên"
+        }
+      ],
+      "attributes": {
+        "address": "Ấp Thạnh Thới Đông, xã Thạnh Phong, tỉnh Vĩnh Long",
+        "admission": "Liên hệ Ban quản lý khu bảo tồn",
+        "sub_category": "mangrove-forest",
+        "schema_type": "NaturalFeature",
+        "aeo_schema_type": "TouristAttraction",
+        "coords_approximate": true,
+        "hours": "07:00–17:00 hàng ngày",
+        "best_time": "Tháng 12–4",
+        "highlight": "Hệ sinh thái đất ngập nước ven biển với 6 kiểu rừng nguyên sinh giữa hai cửa sông lớn",
+        "image_type": "ai-generated",
+        "is_verified_photo": false,
+        "image_caption": "Minh họa hệ sinh thái rừng đước, rừng mắm vươn rễ trên bãi bồi ven biển tại Khu bảo tồn thiên nhiên Thạnh Phú.",
+        "image_alt": "Minh họa cầu gỗ và rặng cây đước ngập mặn xanh rậm tại Khu bảo tồn thiên nhiên Thạnh Phú"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-thanh-phong", "type": "located_in"},
+        {"to_id": "canh-dong-dien-gio-thanh-phu", "type": "near"}
+      ]
+    },
+    {
+      "id": "cu-lao-tan-quy",
+      "type": "nature",
+      "name": "Cù lao Tân Quy",
+      "summary": "Dải cù lao cây trái trù phú giữa dòng sông Hậu thuộc xã An Phú Tân, nổi danh với vườn chôm chôm, măng cụt và du lịch sinh thái sông nước.",
+      "description": "Trải dài giữa hạ lưu sông Hậu thuộc xã An Phú Tân (tỉnh Vĩnh Long), Cù lao Tân Quy rộng khoảng 670 ha nhờ phù sa ngọt quanh năm bồi đắp nên hình thành những vườn chôm chôm, măng cụt, sầu riêng sum suê bậc nhất khu vực. Lễ hội trái cây ngon và các hộ du lịch cộng đồng trên cù lao thu hút đông đảo du khách vào mùa hạ và mùa nước nổi.",
+      "placeId": "xa-an-phu-tan",
+      "area": "tra-vinh",
+      "legacyArea": null,
+      "confidence": 0.93,
+      "verified": 1,
+      "address": "Ấp Tân Quy, xã An Phú Tân, tỉnh Vĩnh Long",
+      "hours": "07:00–17:30 hàng ngày",
+      "price_range": "Miễn phí qua đò công cộng hoặc 50.000–120.000 đồng gói tham quan vườn trái cây",
+      "sub_category": "island",
+      "best_time": "Tháng 5–8 mùa chôm chôm, măng cụt chín rộ (cao điểm Tết Đoan Ngọ mùng 5/5 Âm lịch)",
+      "highlight": "Vương quốc cây ăn trái ngọt giữa sông Hậu gắn với mùa chôm chôm và măng cụt Tân Quy",
+      "coordinates": [9.90773, 105.97279],
+      "images": ["/img/entities/cu-lao-tan-quy.webp"],
+      "season": {
+        "peak": [5, 6, 7, 8],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Đẹp và nhộn nhịp nhất từ tháng 5 đến tháng 8 khi các vườn chôm chôm, măng cụt, sầu riêng trên cù lao đồng loạt vào vụ thu hoạch."
+      },
+      "source": [
+        {
+          "url": "https://vov.gov.vn/cu-lao-xanh-tan-quy-vao-xuan-dtnew-145115",
+          "title": "Cù lao xanh Tân Quy vào xuân — Đài Tiếng nói Việt Nam (VOV)"
+        },
+        {
+          "url": "https://vietnamtourism.gov.vn/post/50729",
+          "title": "Du lịch sinh thái vườn cây ăn trái Cù lao Tân Quy — Cục Du lịch Quốc gia Việt Nam"
+        }
+      ],
+      "attributes": {
+        "address": "Ấp Tân Quy, xã An Phú Tân, tỉnh Vĩnh Long",
+        "admission": "Tham quan miễn phí (phí vào vườn tính riêng)",
+        "sub_category": "island",
+        "schema_type": "NaturalFeature",
+        "aeo_schema_type": "TouristAttraction",
+        "coords_approximate": false,
+        "hours": "07:00–17:30 hàng ngày",
+        "best_time": "Tháng 5–8 (mùa trái cây chín)",
+        "highlight": "Cù lao cây ăn trái rộng gần 670 ha giữa sông Hậu nổi tiếng chôm chôm và măng cụt",
+        "image_type": "ai-generated",
+        "is_verified_photo": false,
+        "image_caption": "Minh họa cảnh sông nước xanh mát với thuyền xuồng và vườn cây ăn trái trĩu quả trên Cù lao Tân Quy.",
+        "image_alt": "Minh họa cù lao xanh rậm vườn cây ăn trái ven sông Hậu tại Cù lao Tân Quy"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-an-phu-tan", "type": "located_in"},
+        {"to_id": "chom-chom-con-tan-quy", "type": "related_to"}
+      ]
+    },
+    {
+      "id": "phuoc-minh-cung-chua-ong-tra-vinh",
+      "type": "history",
+      "name": "Phước Minh Cung (Chùa Ông Trà Vinh)",
+      "summary": "Di tích kiến trúc nghệ thuật cấp tỉnh năm 1995 tại trung tâm Trà Vinh, thờ Quan Thánh Đế Quân với hệ thống bao lam chạm khắc gỗ và gốm trang trí tinh xảo của người Hoa.",
+      "description": "Xây dựng từ đầu thế kỷ XX tại số 44 Điện Biên Phủ, phường Trà Vinh (tỉnh Vĩnh Long), Phước Minh Cung — thường gọi Chùa Ông — là công trình tín ngưỡng tiêu biểu của cộng đồng người Hoa Triều Châu và Phúc Kiến. Mái ngói âm dương gắn lưỡng long tranh châu bằng gốm men màu, kết hợp hàng cột gỗ chạm khắc bát tiên, đại tự chữ Hán và lễ hội Nguyên Tiêu rước Ông rộn ràng hàng năm.",
+      "placeId": "p-tra-vinh",
+      "area": "tra-vinh",
+      "legacyArea": null,
+      "confidence": 0.93,
+      "verified": 1,
+      "address": "44 Điện Biên Phủ, phường Trà Vinh, tỉnh Vĩnh Long",
+      "hours": "06:30–17:30 hàng ngày",
+      "price_range": "Tham quan tự do miễn phí",
+      "sub_category": "temple",
+      "best_time": "Quanh năm; đặc biệt dịp Rằm tháng Giêng (Lễ hội Nguyên Tiêu)",
+      "highlight": "Kiến trúc gỗ chạm trổ sơn son thếp vàng và trang trí gốm men cổ của cộng đồng người Hoa vùng Trà Vinh",
+      "coordinates": [9.9344, 106.34132],
+      "images": ["/img/entities/phuoc-minh-cung-chua-ong-tra-vinh.webp"],
+      "season": {
+        "peak": [1, 2],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Có thể chiêm bái quanh năm; nhộn nhịp nhất dịp Tết Nguyên đán và Lễ hội Nguyên Tiêu vào Rằm tháng Giêng Âm lịch."
+      },
+      "source": [
+        {
+          "url": "https://baocantho.com.vn/phuoc-minh-cung-bao-tang-kien-truc-nghe-thuat-co-cua-nguoi-hoa-tra-vinh-a20577.html",
+          "title": "Phước Minh Cung - Bảo tàng kiến trúc nghệ thuật cổ của người Hoa Trà Vinh — Báo Cần Thơ"
+        }
+      ],
+      "attributes": {
+        "address": "44 Điện Biên Phủ, phường Trà Vinh, tỉnh Vĩnh Long",
+        "admission": "Miễn phí",
+        "sub_category": "temple",
+        "architectural_style": "Kiến trúc đền miếu người Hoa",
+        "heritage_rank": "Di tích kiến trúc nghệ thuật cấp tỉnh",
+        "schema_type": "LandmarksOrHistoricalBuildings",
+        "aeo_schema_type": "LandmarksOrHistoricalBuildings",
+        "coords_approximate": false,
+        "hours": "06:30–17:30 hàng ngày",
+        "best_time": "Quanh năm và Rằm tháng Giêng",
+        "highlight": "Hệ thống chạm khắc gỗ sơn son thếp vàng và tiểu cảnh gốm men trang trí mái ngói âm dương",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Mặt tiền tam quan mái ngói âm dương cùng hệ thống bao lam chạm khắc tại Phước Minh Cung.",
+        "image_alt": "Kiến trúc cổ Phước Minh Cung với mái ngói cong và trang trí rồng phụng tại Trà Vinh"
+      },
+      "extra_relationships": [
+        {"to_id": "p-tra-vinh", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "khu-du-lich-sinh-thai-huynh-kha",
+      "type": "attraction",
+      "name": "Khu du lịch sinh thái Huỳnh Kha",
+      "summary": "Tổ hợp sinh thái ẩm thực và nghỉ dưỡng miệt vườn tại phường Long Đức với không gian hồ nước, hàng cây xanh, trò chơi dân gian và khu ẩm thực đồng quê.",
+      "description": "Phát triển trên khuôn viên xanh rộng rãi tại phường Long Đức (tỉnh Vĩnh Long), Khu du lịch sinh thái Huỳnh Kha kết hợp không gian sân vườn Nam Bộ, cầu gỗ bắc qua hồ cá, khu trò chơi dân gian, hồ bơi và nhà hàng phục vụ đặc sản địa phương. Địa điểm phù hợp cho gia đình và đoàn khách kết hợp tham quan cụm di tích Đền thờ Bác Hồ - Chùa Hang - Làng hoa Long Đức.",
+      "placeId": "p-long-duc",
+      "area": "tra-vinh",
+      "legacyArea": null,
+      "confidence": 0.88,
+      "verified": 1,
+      "address": "Đường Chu Văn An, phường Long Đức, tỉnh Vĩnh Long",
+      "hours": "07:00–21:00 hàng ngày",
+      "price_range": "50.000–250.000 đồng (tùy dịch vụ vé cổng và ẩm thực)",
+      "sub_category": "ecotourism",
+      "best_time": "Cuối tuần và mùa khô từ tháng 11 đến tháng 4",
+      "highlight": "Tổ hợp sinh thái sân vườn, hồ nước và ẩm thực đặc sản ngay cửa ngõ phường Long Đức",
+      "coordinates": [9.9482, 106.3498],
+      "images": ["/img/entities/khu-du-lich-sinh-thai-huynh-kha.webp"],
+      "season": {
+        "peak": [1, 2, 3, 4, 11, 12],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Mở cửa đón khách quanh năm; cuối tuần và các dịp lễ Tết thu hút đông gia đình đến vui chơi và dùng bữa."
+      },
+      "source": [
+        {
+          "url": "https://travinh.baovinhlong.vn/xa-hoi/bai-2-du-lich-tra-vinh-tiem-nang-va-dinh-huong-phat-trien-30984.html",
+          "title": "Du lịch Trà Vinh: Tiềm năng và định hướng phát triển — Báo Vĩnh Long"
+        }
+      ],
+      "attributes": {
+        "address": "Đường Chu Văn An, phường Long Đức, tỉnh Vĩnh Long",
+        "admission": "Có phí vào cổng và dịch vụ",
+        "sub_category": "ecotourism",
+        "schema_type": "TouristAttraction",
+        "aeo_schema_type": "TouristAttraction",
+        "coords_approximate": true,
+        "hours": "07:00–21:00 hàng ngày",
+        "best_time": "Quanh năm, đẹp nhất buổi chiều mát và cuối tuần",
+        "highlight": "Không gian sinh thái hồ nước, chòi lá miệt vườn và khu ẩm thực dân dã gần trung tâm Trà Vinh",
+        "image_type": "ai-generated",
+        "is_verified_photo": false,
+        "image_caption": "Minh họa chòi lá, lối dạo ven hồ và không gian cây xanh tại Khu du lịch sinh thái Huỳnh Kha.",
+        "image_alt": "Minh họa khu sinh thái hồ sen, chòi nghỉ và cầu gỗ giữa vườn cây xanh Huỳnh Kha"
+      },
+      "extra_relationships": [
+        {"to_id": "p-long-duc", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "lang-hoa-kieng-long-duc",
+      "type": "craft_village",
+      "name": "Làng hoa kiểng Long Đức",
+      "summary": "Vùng chuyên canh hoa kiểng hình thành từ thập niên 1960 với hơn 130 hộ sản xuất trên 20 ha tại phường Long Đức, cung ứng hàng trăm nghìn chậu hoa mỗi dịp Tết.",
+      "description": "Hình thành từ những năm 1960 và được công nhận làng nghề từ năm 2011, Làng hoa kiểng Long Đức (phường Long Đức, tỉnh Vĩnh Long) tập trung hơn 130 hộ trồng cúc mâm xôi, vạn thọ, hoa giấy, mai vàng và bonsai trên tổng diện tích hơn 20 ha. Mỗi độ tháng Chạp, toàn khu làng nghề rực sắc vàng cam, tấp nập thương lái và du khách đến tham quan, chụp ảnh vụ hoa Tết.",
+      "placeId": "p-long-duc",
+      "area": "tra-vinh",
+      "legacyArea": null,
+      "confidence": 0.92,
+      "verified": 1,
+      "address": "Phường Long Đức, tỉnh Vĩnh Long",
+      "hours": "06:30–17:30 hàng ngày",
+      "price_range": "Tham quan miễn phí tại các nhà vườn",
+      "sub_category": "ornamental-flowers",
+      "best_time": "Tháng 12 đến giáp Tết Nguyên đán (cao điểm 15–28 tháng Chạp)",
+      "highlight": "Hàng trăm nghìn chậu cúc mâm xôi, vạn thọ và mai kiểng khoe sắc rực rỡ dịp cận Tết",
+      "coordinates": [9.97655, 106.3467],
+      "images": ["/img/entities/lang-hoa-kieng-long-duc.webp"],
+      "season": {
+        "peak": [1, 2, 12],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Các nhà vườn chăm sóc cây kiểng quanh năm; rực rỡ nhất từ cuối tháng 12 đến cận Tết Nguyên đán khi cúc mâm xôi và vạn thọ nở rộ."
+      },
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202602/hoa-kieng-long-duc-nhon-nhip-giao-thuong-ea742fe/",
+          "title": "Hoa kiểng Long Đức nhộn nhịp giao thương — Báo và PT-TH Vĩnh Long"
+        },
+        {
+          "url": "https://baovephapluat.vn/van-hoa-xa-hoi/doi-song-xa-hoi/ron-rang-lang-hoa-kieng-long-duc-thi-nhau-dua-no-vao-xuan-152955.html",
+          "title": "Rộn ràng làng hoa kiểng Long Đức thi nhau đua nở vào xuân — Bảo vệ Pháp luật"
+        }
+      ],
+      "attributes": {
+        "address": "Phường Long Đức, tỉnh Vĩnh Long",
+        "specialty": "Hoa kiểng Tết",
+        "sub_category": "ornamental-flowers",
+        "schema_type": "LocalBusiness",
+        "aeo_schema_type": "LocalBusiness",
+        "coords_approximate": true,
+        "hours": "06:30–17:30 hàng ngày",
+        "admission": "Tham quan miễn phí",
+        "best_time": "Tháng Chạp Âm lịch",
+        "highlight": "Làng hoa lớn nhất khu vực Long Đức với hơn 130 hộ trồng cúc, vạn thọ và hoa kiểng",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Những luống cúc vàng và vạn thọ vào độ nở rộ tại Làng hoa kiểng Long Đức.",
+        "image_alt": "Vườn hoa cúc và vạn thọ vàng rực thẳng tắp chuẩn bị vụ Tết ở Làng hoa Long Đức"
+      },
+      "extra_relationships": [
+        {"to_id": "p-long-duc", "type": "located_in"},
+        {"to_id": "dinh-long-duc", "type": "near"}
+      ]
+    },
+    {
+      "id": "lang-nghe-dan-lat-duc-my",
+      "type": "craft_village",
+      "name": "Làng nghề đan lát Đức Mỹ",
+      "summary": "Làng nghề đan thủ công từ cây lát (cói) và lục bình dọc bờ kênh Đức Mỹ - sông Cổ Chiên, cung cấp chiếu lát, thảm và sản phẩm thủ công mỹ nghệ xuất khẩu.",
+      "description": "Men theo con rạch Đức Mỹ ra dòng Cổ Chiên thuộc xã Nhị Long (tỉnh Vĩnh Long), Làng nghề đan lát Đức Mỹ nổi danh với vùng trồng lát bạt ngàn và các hộ se sợi, dệt chiếu, đan giỏ xuất khẩu. Sản phẩm từ sợi lát phơi nắng và lục bình khô giữ màu mộc tự nhiên, vừa phục vụ đời sống dân gian vừa xuất sang thị trường Đông Á và châu Âu.",
+      "placeId": "xa-nhi-long",
+      "area": "tra-vinh",
+      "legacyArea": null,
+      "confidence": 0.9,
+      "verified": 1,
+      "address": "Ấp Đức Mỹ, xã Nhị Long, tỉnh Vĩnh Long",
+      "hours": "07:00–17:00 hàng ngày",
+      "price_range": "Tham quan miễn phí",
+      "sub_category": "weaving",
+      "best_time": "Sáng nắng từ tháng 11 đến tháng 4 để xem công đoạn phơi lát và dệt chiếu",
+      "highlight": "Nghề se sợi, dệt chiếu lát và đan hàng thủ công xuất khẩu ven bờ Cổ Chiên",
+      "coordinates": [9.9742, 106.2185],
+      "images": ["/img/entities/lang-nghe-dan-lat-duc-my.webp"],
+      "season": {
+        "peak": [1, 2, 3, 4, 11, 12],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Nghề đan lát hoạt động quanh năm; mùa nắng từ tháng 11 đến tháng 4 thuận lợi phơi lát nhuộm màu và đạp xe dọc đường làng."
+      },
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/201803/vuong-quoc-lac-ben-dong-co-chien-2884103/index.htm",
+          "title": "Vương quốc lác bên dòng Cổ Chiên — Báo Vĩnh Long"
+        }
+      ],
+      "attributes": {
+        "address": "Ấp Đức Mỹ, xã Nhị Long, tỉnh Vĩnh Long",
+        "specialty": "Chiếu lát và đan lục bình",
+        "sub_category": "weaving",
+        "schema_type": "LocalBusiness",
+        "aeo_schema_type": "LocalBusiness",
+        "coords_approximate": true,
+        "hours": "07:00–17:00 hàng ngày",
+        "admission": "Tham quan miễn phí",
+        "best_time": "Tháng 11–4",
+        "highlight": "Vùng trồng lát và đan chiếu, giỏ lục bình mỹ nghệ lâu đời bên sông Cổ Chiên",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Nghệ nhân phơi và đan sản phẩm thủ công từ sợi lát tự nhiên tại Làng nghề đan lát Đức Mỹ.",
+        "image_alt": "Bó lát phơi nắng và sản phẩm đan lát thủ công mỹ nghệ ở Làng nghề Đức Mỹ"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-nhi-long", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "chua-ky-son-loan-my",
+      "type": "history",
+      "name": "Chùa Kỳ Sơn (Loan Mỹ)",
+      "summary": "Ngôi cổ tự Phật giáo Nam tông Khmer dựng từ năm 1812 bên dòng kênh Xã Hạc ở xã Ngãi Tứ, được công nhận di tích kiến trúc nghệ thuật cấp tỉnh năm 2007.",
+      "description": "Dựng từ đầu thế kỷ XIX (năm 1812) tại ấp Sóc Rừng bên dòng kênh Xã Hạc thuộc xã Ngãi Tứ (tỉnh Vĩnh Long), Chùa Kỳ Sơn lưu giữ quần thể chánh điện mái chồng diêm gắn tượng thần Krud, Sala sinh hoạt cộng đồng và bảo tháp cổ giữa tán cây sao cổ thụ. Vào các dịp Chôl Chnăm Thmây, Ok Om Bok và Sene Đôlta, nơi đây tổ chức đua ghe ngo mini cùng nhiều sinh hoạt văn hóa truyền thống của đồng bào Khmer.",
+      "placeId": "xa-ngai-tu",
+      "area": "vinh-long",
+      "legacyArea": null,
+      "confidence": 0.91,
+      "verified": 1,
+      "address": "Ấp Sóc Rừng, xã Ngãi Tứ, tỉnh Vĩnh Long",
+      "hours": "06:30–18:00 hàng ngày",
+      "price_range": "Tham quan tự do miễn phí",
+      "sub_category": "pagoda",
+      "best_time": "Quanh năm; rộn ràng nhất dịp Chôl Chnăm Thmây (tháng 4) và Ok Om Bok (tháng 10–11)",
+      "highlight": "Cổ tự Khmer hơn 200 năm tuổi với kiến trúc chánh điện truyền thống và lễ hội đua ghe ngo mini",
+      "coordinates": [10.02504, 105.95592],
+      "images": ["/img/entities/chua-ky-son-loan-my.webp"],
+      "season": {
+        "peak": [4, 10, 11],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Chùa mở cửa quanh năm; sôi động nhất vào mùa lễ Chôl Chnăm Thmây tháng 4 và lễ hội Ok Om Bok tháng 10–11."
+      },
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/201904/tham-chua-ky-son-mua-chol-chnam-thmay-2941404/",
+          "title": "Thăm Chùa Kỳ Sơn mùa Chôl Chnăm Thmây — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://congan.vinhlong.gov.vn/tin-hoat-dong-cua-nganh/phong-canh-sat-pccc-va-cnch-cong-an-tinh-tang-binh-chua-chay-tai-chua-ky-son-8303.html",
+          "title": "Hoạt động cộng đồng tại Di tích Chùa Kỳ Sơn (Loan Mỹ) — Công an tỉnh Vĩnh Long"
+        }
+      ],
+      "attributes": {
+        "address": "Ấp Sóc Rừng, xã Ngãi Tứ, tỉnh Vĩnh Long",
+        "admission": "Miễn phí",
+        "sub_category": "pagoda",
+        "architectural_style": "Chùa Khmer (Phật giáo Nam tông)",
+        "heritage_rank": "Di tích cấp tỉnh (2007)",
+        "schema_type": "LandmarksOrHistoricalBuildings",
+        "aeo_schema_type": "LandmarksOrHistoricalBuildings",
+        "coords_approximate": true,
+        "hours": "06:30–18:00 hàng ngày",
+        "best_time": "Tháng 4 và tháng 10–11",
+        "highlight": "Cổ tự Khmer dựng từ năm 1812 lưu giữ truyền thống văn hóa phum sóc vùng Ngãi Tứ",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Mái tam cấp rực sắc vàng và hoa văn Khmer cổ điển tại chánh điện Chùa Kỳ Sơn.",
+        "image_alt": "Chánh điện Chùa Kỳ Sơn mái cong chạm khắc hoa văn Khmer truyền thống tại Vĩnh Long"
+      },
+      "extra_relationships": [
+        {"to_id": "xa-ngai-tu", "type": "located_in"}
+      ]
+    },
+    {
+      "id": "chua-khmer-phu-ly",
+      "type": "history",
+      "name": "Chùa Khmer Phù Ly",
+      "summary": "Ngôi chùa Phật giáo Nam tông Khmer hàng trăm năm tuổi tại phường Đông Thành, nổi bật với nghệ thuật tạo hình cổng tam quan ba tháp, rắn thần Naga và phù điêu Krud.",
+      "description": "Gắn liền với đời sống văn hóa tâm linh của cộng đồng Khmer vùng Đông Thành (tỉnh Vĩnh Long), Chùa Khmer Phù Ly (Phù Ly 1) gây ấn tượng qua hệ thống phù điêu thần chim Krud nâng mái, rắn bảy đầu Naga dọc lan can và bộ tượng Reahu khắc họa tinh xảo trên cổng tam quan. Ngôi chùa đồng thời là trung tâm giáo dục tiếng Khmer và tổ chức an cư kiết hạ, lễ dâng y Kathina hàng năm.",
+      "placeId": "p-dong-thanh",
+      "area": "vinh-long",
+      "legacyArea": null,
+      "confidence": 0.92,
+      "verified": 1,
+      "address": "Khóm Phù Ly, phường Đông Thành, tỉnh Vĩnh Long",
+      "hours": "06:30–18:00 hàng ngày",
+      "price_range": "Tham quan tự do miễn phí",
+      "sub_category": "pagoda",
+      "best_time": "Quanh năm; đặc biệt mùa lễ Chôl Chnăm Thmây (tháng 4) và dâng y Kathina (tháng 10–11)",
+      "highlight": "Nghệ thuật tạo hình rắn Naga, thần Krud và cổng tam quan ba tháp cổ kính của người Khmer Đông Thành",
+      "coordinates": [10.0452, 105.85017],
+      "images": ["/img/entities/chua-khmer-phu-ly.webp"],
+      "season": {
+        "peak": [4, 10, 11],
+        "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "text": "Đón khách tham quan quanh năm; tập trung các lễ hội truyền thống lớn vào tháng 4 và tháng 10–11 hàng năm."
+      },
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202110/nghe-thuat-tao-hinh-doc-dao-chua-phu-ly-1-3083298/",
+          "title": "Nghệ thuật tạo hình độc đáo Chùa Phù Ly 1 — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://svhttdl.vinhlong.gov.vn/xem-chi-tiet-tin-tuc/id/237241",
+          "title": "Biểu tượng kiến trúc Chùa Phật giáo Khmer Vĩnh Long — Sở VH-TT&DL Vĩnh Long"
+        },
+        {
+          "url": "https://giacngo.vn/vinh-long-chu-tang-phat-giao-nam-tong-khmer-tac-phap-an-cu-theo-truyen-thong-post67923.html",
+          "title": "Chư Tăng Phật giáo Nam tông Khmer tác pháp an cư theo truyền thống — Giác Ngộ Online"
+        }
+      ],
+      "attributes": {
+        "address": "Khóm Phù Ly, phường Đông Thành, tỉnh Vĩnh Long",
+        "admission": "Miễn phí",
+        "sub_category": "pagoda",
+        "architectural_style": "Chùa Khmer (Phật giáo Nam tông)",
+        "schema_type": "LandmarksOrHistoricalBuildings",
+        "aeo_schema_type": "LandmarksOrHistoricalBuildings",
+        "coords_approximate": false,
+        "hours": "06:30–18:00 hàng ngày",
+        "best_time": "Quanh năm và các mùa lễ hội Khmer",
+        "highlight": "Cổng tam quan ba tháp chạm tượng Reahu và tượng rắn thần Naga dọc lối vào chùa",
+        "image_type": "archive",
+        "is_verified_photo": false,
+        "image_caption": "Cổng tam quan ba tháp và tượng rắn thần Naga vàng rực dẫn lối vào Chùa Khmer Phù Ly.",
+        "image_alt": "Cổng tam quan ba tháp và lan can rắn thần Naga sắc vàng tại Chùa Khmer Phù Ly"
+      },
+      "extra_relationships": [
+        {"to_id": "p-dong-thanh", "type": "located_in"}
+      ]
+    }
+  ]
+}
