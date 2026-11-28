@@ -1,0 +1,469 @@
+{
+  "wave": "wave22",
+  "purpose": "Deep multi-source grounding, 9 verified official press photographs (800x533 .webp), and 1300-1750 char ##-structured research essays for 20 Tier-1 flagship entities",
+  "entities": {
+    "van-thanh-mieu": {
+      "description": "## Công trình Nho học duy nhất còn tồn tại ở Nam Kỳ\n\nKinh lược sứ Phan Thanh Giản và Đốc học Nguyễn Thông khởi xướng dựng Văn Thánh Miếu Vĩnh Long từ mùa đông Giáp Tý (1864) đến mùa thu Bính Dần (1866) trên khu đất 10.322 m² bên sông Long Hồ, phường Phước Hậu, tỉnh Vĩnh Long. Sau Hòa ước Nhâm Tuất 1862, khi sĩ phu ba tỉnh miền Đông \"tỵ địa\" về Vĩnh Long giữ gìn truyền thống hiếu học, triều đình Huế cho lập văn miếu này. Trong ba Văn Thánh Miếu Nam Bộ gồm Biên Hòa (1715), Gia Định (1824) và Vĩnh Long (1866), đây là công trình dựng muộn nhất nhưng còn giữ nguyên gốc đến ngày nay.\n\n## Kiến trúc cổ lầu và hệ thống văn bia lịch sử\n\nCổng tam quan cùng hai cổng phụ tạo tác kiểu cổ lầu ba tầng mái lợp ngói đại tiểu, đỉnh nóc gắn tượng lưỡng long chầu nhật bằng gốm xanh. Dọc trục thần đạo vào Điện Đại Thành là hai hàng sao cổ thụ trồng năm 1944 cùng ba văn bia đá giá trị: bia thứ nhất khắc bài văn của cụ Phan Thanh Giản và được ông Trương Ngọc Lang lập năm 1872; bia thứ hai lập năm 1917 ghi cuộc vận động trùng tu của ông Tống Hữu Định.\n\n## Di sản văn hóa phi vật thể quốc gia\n\nDi tích được xếp hạng cấp quốc gia ngày 25/3/1991. Ngày 21/2/2024, Bộ Văn hóa, Thể thao và Du lịch ghi danh \"Lễ hội Văn Thánh Miếu thành phố Vĩnh Long\" vào Danh mục di sản văn hóa phi vật thể quốc gia, với hai kỳ lễ Xuân Đinh (tháng 2 âm lịch) và Thu Đinh (tháng 8 âm lịch) cùng lễ vía cụ Phan Thanh Giản tại Tụy Văn Lâu.",
+      "source": [
+        {
+          "url": "https://nhandan.vn/van-thanh-mieu-vinh-long-noi-tap-hop-giao-duc-long-yeu-nuoc-post901653.html",
+          "title": "Văn Thánh miếu Vĩnh Long – Nơi tập hợp giáo dục lòng yêu nước — Báo Nhân Dân"
+        },
+        {
+          "url": "https://vov.gov.vn/van-thanh-mieu-vinh-long-quoc-tu-giam-cua-vung-dat-phuong-nam-dtnew-481925",
+          "title": "Văn Thánh Miếu Vĩnh Long - Quốc Tử Giám của vùng đất phương Nam — Đài Tiếng nói Việt Nam"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202603/le-xuan-dinh-net-dep-van-hoa-tai-di-tich-van-thanh-mieu-2023470/",
+          "title": "Lễ Xuân Đinh - nét đẹp văn hóa tại di tích Văn Thánh miếu — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?id=news_10942&t=van-thanh-mieu-di-tich-lich-su-van-hoa-cap-quoc-gia",
+          "title": "Văn Thánh Miếu - Di tích lịch sử, văn hóa cấp Quốc gia — Cổng Thông tin Du lịch Vĩnh Long"
+        }
+      ]
+    },
+    "cu-lao-an-binh": {
+      "description": "## Vùng cù lao phù sa giữa sông Tiền và sông Cổ Chiên\n\nNgăn cách với trung tâm Vĩnh Long qua mặt sông Cổ Chiên rộng khoảng 300 m, cù lao An Bình (xưa còn gọi là cù lao Minh) hình thành từ sự hợp nhất vùng sinh thái bốn xã cũ là An Bình, Hòa Ninh, Đồng Phú và Bình Hòa Phước, nay thuộc xã An Bình, tỉnh Vĩnh Long. Phù sa sông Tiền quanh năm bồi đắp cho mạng lưới hơn 60 con rạch đan xen chằng chịt, tạo điều kiện phát triển gần 4.000 ha vườn cây ăn trái chuyên canh các giống nhãn, chôm chôm và sầu riêng với sản lượng gần 50.000 tấn mỗi năm.\n\n## Vùng nguyên liệu OCOP và nghề truyền thống ven sông\n\nKinh tế nông nghiệp tại An Bình phát triển theo hướng an toàn và chỉ dẫn địa lý, nổi bật với 81,3 ha sản xuất đạt chuẩn hữu cơ, VietGAP hoặc GlobalGAP và 87,19 ha đã được cấp mã số vùng trồng trên cây nhãn và chôm chôm. Địa phương ghi nhận ba sản phẩm OCOP từ 3 đến 5 sao gồm chôm chôm Bình Hòa Phước, nhãn Ido Hòa Ninh và sầu riêng sấy thăng hoa. Bên cạnh nghề làm vườn, cư dân ven sông còn gìn giữ làng nghề mai vàng Phước Định hình thành hơn 70 năm qua cùng các cơ sở thủ công truyền thống.\n\n## Tiên phong du lịch cộng đồng miệt vườn Nam Bộ\n\nTừ khoảng năm 1990, người dân cù lao An Bình đã đi đầu tại Đồng bằng sông Cửu Long trong mô hình lưu trú tại nhà dân (homestay), tiêu biểu như hệ thống Út Trinh, Út Bình hay khu du lịch Vinh Sang. Du khách qua phà mất khoảng 30 phút đường sông từ bờ Vĩnh Long để đạp xe qua những cây cầu nhỏ, tham quan vườn trái cây, nghe đờn ca tài tử và dùng bữa trưa dân dã với cá tai tượng chiên xù cùng rau vườn bản địa.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/du-lich/202602/song-nuoc-miet-vuon-an-binh-giu-chan-du-khach-c180357/",
+          "title": "Sông nước miệt vườn An Bình giữ chân du khách — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202511/trai-nghiem-miet-vuon-song-nuoc-o-cu-lao-an-binh-34a03cf/",
+          "title": "Trải nghiệm miệt vườn sông nước ở cù lao An Bình — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://tuoitre.vn/tu-chiec-ao-ba-ba-den-thuong-hieu-du-lich-giu-hon-miet-vuon-lan-toa-du-lich-cong-dong-20250913110021381.htm",
+          "title": "Từ chiếc áo bà ba đến thương hiệu du lịch: Giữ hồn miệt vườn, lan tỏa du lịch cộng đồng — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/vinh-long-tim-mo-hinh-du-lich-cong-dong-ben-vung-tai-cac-xa-cu-lao-100261103115317433.htm",
+          "title": "Vĩnh Long: Tìm mô hình du lịch cộng đồng bền vững tại các xã cù lao — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/en/detailnews/?t=kham-pha-cu-lao-an-binh-diem-du-lich-song-nuoc-dam-chat-tay-nam-bo-tai-vinh-long&id=news_12094",
+          "title": "Khám phá Cù lao An Bình — Cổng Thông tin Du lịch Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Tuổi Trẻ",
+        "image_source_url": "https://tuoitre.vn/tu-chiec-ao-ba-ba-den-thuong-hieu-du-lich-giu-hon-miet-vuon-lan-toa-du-lich-cong-dong-20250913110021381.htm",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Tuổi Trẻ",
+        "image_author": "Tư liệu Báo Tuổi Trẻ",
+        "image_caption": "Người làm du lịch cộng đồng trong trang phục áo bà ba hái chôm chôm chín tại vườn cây ăn trái cù lao An Bình, xã An Bình, tỉnh Vĩnh Long."
+      }
+    },
+    "lo-gach-mang-thit": {
+      "description": "## Hơn hai thế kỷ sản xuất gạch gốm bên dòng Cổ Chiên\n\nNghề sản xuất gạch ngói và gốm đỏ dọc kênh Thầy Cai, sông Cổ Chiên tại vùng Mang Thít (nay thuộc địa bàn xã Nhơn Phú và các xã lân cận, tỉnh Vĩnh Long) đã trải qua hơn 200 năm hình thành và phát triển. Vào thời kỳ hưng thịnh giữa thế kỷ XX đến những năm 1990, đây từng là trung tâm sản xuất gạch ngói lớn bậc nhất Đồng bằng sông Cửu Long với hàng ngàn miệng lò hoạt động dọc tuyến đường thủy dài hơn 30 km. Năm 2010, thống kê ghi nhận địa phương có 1.057 cơ sở gạch ngói vận hành 2.064 lò tròn truyền thống cùng 40 doanh nghiệp gốm đỏ với 421 lò nung, tạo sinh kế cho khoảng 12.000 lao động thời cao điểm.\n\n## Kiến trúc lò nung hình nón cụt và tri thức nghề đất lửa\n\nMỗi ngôi lò xây bằng gạch trần có dáng hình nón cụt rỗng ruột vươn cao, nhìn từ xa tựa những tòa tháp đất nung đứng san sát bên bến ghe chở đất sét và trấu. Kỹ nghệ nung gạch truyền thống phản ánh sự giao thoa văn hóa lao động của ba dân tộc Kinh, Khmer và Hoa, đòi hỏi người thợ cả am tường từng công đoạn từ tuyển chọn đất sét, tạo hình, phơi mộc, xếp gạch vào bầu lò đến canh lửa trấu suốt gần một tháng cho một mẻ gạch đỏ au.\n\n## Đề án Di sản đương đại Mang Thít\n\nTrước áp lực chuyển đổi công nghệ và yêu cầu bảo vệ môi trường, số cơ sở hoạt động giảm dần nhưng hệ thống lò gạch cổ vẫn giữ giá trị cảnh quan đặc biệt. UBND tỉnh Vĩnh Long đã ban hành Quyết định số 3502/QĐ-UBND phê duyệt Đề án Di sản đương đại Mang Thít với vùng di sản khoảng 3.060 ha tại các xã Mỹ An, Mỹ Phước, Nhơn Phú, Hòa Tịnh cùng khoảng 5.000 ha vùng đệm, định hướng bảo tồn hơn 700 lò gạch gắn với phát triển du lịch di sản xanh.",
+      "source": [
+        {
+          "url": "https://vinhlong.gov.vn/svhttdl/xem-chi-tiet-tin-tuc/id/247501",
+          "title": "Bảo tồn và phát triển Vương quốc lò gạch gắn với phát triển du lịch — Sở VH-TT&DL tỉnh Vĩnh Long"
+        },
+        {
+          "url": "https://vietnamnet.vn/lo-gach-mang-thit-vinh-long-cong-trinh-kien-truc-co-mot-khong-hai-o-viet-nam-2249228.html",
+          "title": "Lò gạch Mang Thít (Vĩnh Long) - công trình kiến trúc ở Việt Nam — Báo VietNamNet"
+        },
+        {
+          "url": "https://tuoitre.vn/vuong-quoc-gach-gom-hon-100-nam-tuoi-se-duoc-giu-lai-phat-trien-du-lich-20201106174607036.htm",
+          "title": "Vương quốc gạch gốm hơn 100 năm tuổi sẽ được giữ lại phát triển du lịch — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://www.sggp.org.vn/vinh-long-quy-hoach-hon-700-lo-gach-gom-thanh-khu-du-lich-trong-diem-post769043.html",
+          "title": "Vĩnh Long: Quy hoạch hơn 700 lò gạch, gốm thành khu du lịch trọng điểm — Báo Sài Gòn Giải Phóng"
+        }
+      ]
+    },
+    "khu-luu-niem-thu-tuong-vo-van-kiet": {
+      "description": "## Không gian tri ân nhà lãnh đạo thời kỳ Đổi mới\n\nKhu lưu niệm cố Thủ tướng Võ Văn Kiệt (bí danh Sáu Dân, tên thật Phan Văn Hòa, 1922–2008) được xây dựng từ năm 2010 và khánh thành năm 2012 trên khuôn viên rộng khoảng 1,7 ha tại số 102 đường Nam Kỳ Khởi Nghĩa, phường Vũng Liêm, tỉnh Vĩnh Long. Công trình ra đời nhằm tri ân những cống hiến của người con quê hương Vũng Liêm đối với sự nghiệp đấu tranh giải phóng dân tộc và công cuộc đổi mới đất nước, tiêu biểu qua dấu ấn chỉ đạo các công trình lớn như đường dây 500 kV Bắc – Nam hay công trình thoát lũ Tứ giác Long Xuyên.\n\n## Kiến trúc không gian mở và hiện vật trưng bày\n\nQuần thể di tích được thiết kế hài hòa giữa nét trang nghiêm và cảnh quan sinh hoạt văn hóa cộng đồng với khu thờ tự trên trục chính, nhà làm việc, nhà trưng bày tư liệu và khuôn viên sân vườn xanh mát \"Vườn ông Sáu Dân\". Trong nhà trưng bày, du khách có thể quan sát chân dung cố Thủ tướng Võ Văn Kiệt được ghép từ 15.000 bức ảnh tư liệu lịch sử cùng nhiều hiện vật, hình ảnh tái hiện chặng đường hoạt động cách mạng qua hai cuộc kháng chiến và giai đoạn điều hành đất nước.\n\n## Bằng xếp hạng Di tích quốc gia và địa chỉ giáo dục truyền thống\n\nĐúng dịp kỷ niệm 100 năm ngày sinh cố Thủ tướng Võ Văn Kiệt (23/11/1922 – 23/11/2022), ngày 17/11/2022, Bộ Văn hóa, Thể thao và Du lịch chính thức xếp hạng Khu lưu niệm đồng chí Võ Văn Kiệt cùng Đình Bình Phụng là Di tích lịch sử cấp quốc gia. Địa điểm này hiện mở cửa phục vụ nhân dân và các đoàn tham quan về nguồn tìm hiểu lịch sử cách mạng Nam Bộ vào các ngày thứ Ba đến Chủ Nhật hằng tuần.",
+      "source": [
+        {
+          "url": "https://nhandan.vn/vinh-long-khu-luu-niem-thu-tuong-vo-van-kiet-duoc-xep-hang-di-tich-quoc-gia-post725283.html",
+          "title": "Vĩnh Long: Khu lưu niệm Thủ tướng Võ Văn Kiệt được xếp hạng di tích quốc gia — Báo Nhân Dân"
+        },
+        {
+          "url": "https://tuoitre.vn/khu-luu-niem-thu-tuong-vo-van-kiet-duoc-xep-hang-di-tich-quoc-gia-20221117141604815.htm",
+          "title": "Khu lưu niệm Thủ tướng Võ Văn Kiệt được xếp hạng di tích quốc gia — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://vnexpress.net/khu-luu-niem-co-thu-tuong-vo-van-kiet-la-di-tich-quoc-gia-4537357.html",
+          "title": "Khu lưu niệm cố Thủ tướng Võ Văn Kiệt là di tích quốc gia — Báo VnExpress"
+        },
+        {
+          "url": "https://vnexpress.net/noi-luu-giu-ky-vat-cua-co-thu-tuong-vo-van-kiet-4538881.html",
+          "title": "Nơi lưu giữ kỷ vật của cố Thủ tướng Võ Văn Kiệt — Báo VnExpress"
+        }
+      ]
+    },
+    "chua-tien-chau-tien-chau-tu": {
+      "description": "## Ngôi cổ tự trên Bãi Tiên gắn với Gia Định thành thông chí\n\nVượt sông Cổ Chiên từ phường Long Châu sang cù lao An Bình khoảng vài phút phà, du khách đi tiếp chừng 100 m vào ấp Bình Lương, xã An Bình, tỉnh Vĩnh Long sẽ bắt gặp Chùa Tiên Châu (còn gọi là Di Đà Tự hay Tô Châu Tự). Trong sách Gia Định thành thông chí, Trịnh Hoài Đức chép cù lao xưa tên là Bích Trân (tức Bãi Tiên), hai bên có sông bao bọc hai thôn An Thành và Bình Lương với cây cối xanh rợp bên dòng nước phẳng lặng. Hòa thượng Đức Hội đã lập chùa từ giữa thế kỷ XVIII trên nền am cổ, trải qua nhiều đợt trùng tu lớn vào cuối thế kỷ XIX và sau năm 1968.\n\n## Kiến trúc chữ Tam kết cấu tứ trụ gỗ quý\n\nKhuôn viên chùa rộng 7.500 m², phía trước có cổng tam quan được xây dựng khang trang năm 2009 cùng hệ thống tường rào dài 75 m, bên trong sân rợp bóng các cây bồ đề nhiều người ôm và vườn mai, lan cảnh. Ngôi chùa chính được kiến tạo kiểu cổ lầu lợp ngói âm dương, bố cục hình chữ Tam gồm bốn khu nối liền nhau là Tiền đường, Chánh điện, Trung đường và Hậu tổ. Các gian phát triển theo kết cấu tứ trụ với bộ giàn trò gỗ quý liên kết bằng hệ kèo dầm, kèo quyết vững chãi.\n\n## Nghệ thuật bài trí nội điện và Di tích cấp quốc gia\n\nGiữa không gian tứ trụ tại Chánh điện là khánh thờ tôn trí tượng Phật A Di Đà kích thước lớn bằng đất sét nung, đấu lưng với tượng Phật Di Lặc và hệ thống bao lam chạm trổ tứ linh, tứ quý công phu. Hai bên và khu Trung đường bài trí tượng Quan Thế Âm Bồ Tát, Thập Điện Minh Vương, Sư tổ Bồ Đề Đạt Ma cùng các bức tranh khuyến thiện, câu đối mang ý nghĩa giáo huấn của Phật giáo Bắc tông Nam Bộ, làm nên giá trị của ngôi Di tích lịch sử văn hóa cấp quốc gia.",
+      "source": [
+        {
+          "url": "https://thanhnien.vn/chua-tien-chau-nhuom-mau-co-tich-185260118223712187.htm",
+          "title": "Chùa Tiên Châu nhuốm màu cổ tích — Báo Thanh Niên"
+        },
+        {
+          "url": "https://giacngo.vn/tien-chau-co-tu-va-truyen-thuyet-bai-tien-post11224.html",
+          "title": "Tiên Châu cổ tự và truyền thuyết Bãi Tiên — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://giacngo.vn/chua-tien-chau-khanh-thanh-cong-tam-quan-va-phat-qua-cho-nguoi-ngheo-post5557.html",
+          "title": "Chùa Tiên Châu khánh thành cổng tam quan và phát quà cho người nghèo — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://vinhlong.gov.vn/du-khach-old/di-tich-lich-su/chua-tien-chau",
+          "title": "Di tích Lịch sử Chùa Tiên Châu — Cổng Thông tin Điện tử tỉnh Vĩnh Long"
+        }
+      ]
+    },
+    "buoi-nam-roi-binh-minh": {
+      "description": "## Nguồn gốc giống bưởi đặc sản vùng phù sa sông Hậu\n\nDọc theo triền sông Hậu và sông Trà Ôn thuộc khu vực cù lao Mỹ Hòa, phường Bình Minh, tỉnh Vĩnh Long, giống bưởi Năm Roi đã bén rễ và phát triển thành đặc sản chủ lực từ cuối thế kỷ XX. Tương truyền giống quý do ông Trần Văn Bưởi tìm thấy trên dòng sông, sau đó được chăm giữ cẩn trọng với lời dặn ai hái trộm sẽ bị đánh năm roi nên thành tên gọi quen thuộc. Riêng vùng Mỹ Hòa cũ có diện tích tự nhiên hơn 2.345 ha thì hơn 1.161 ha đất nông nghiệp dành trọn cho cây bưởi Năm Roi, góp phần mở rộng toàn vùng Bình Minh lên khoảng 1.900 ha.\n\n## Đặc điểm hình thái và vùng trồng đạt chuẩn quốc tế\n\nNhờ phù sa nước ngọt bồi tụ quanh năm, trái bưởi Năm Roi Bình Minh đạt trọng lượng trung bình 1,2–1,4 kg với dáng quả lê cân đối, đầu hơi thon có núm rõ, vỏ xanh chuyển vàng mỏng khi chín. Múi bưởi màu vàng nhạt, mọng nước, gần như không hạt và giữ vị ngọt dịu pha chua nhẹ rất khác biệt. Đến nay, vùng chuyên canh đã phát triển khoảng 50 ha đạt chuẩn GlobalGAP và 200 ha đạt chuẩn VietGAP, cung ứng gần 40.000 tấn mỗi năm phục vụ tiêu dùng nội địa và xuất khẩu sang châu Âu, Mỹ, Trung Đông.\n\n## Chỉ dẫn địa lý quốc gia và trải nghiệm nhà vườn\n\nThương hiệu Bưởi Năm Roi Bình Minh đã được cấp Chỉ dẫn địa lý quốc gia ngày 2/7/2008 và tiếp tục phát triển thành sản phẩm đạt chứng nhận OCOP địa phương. Dọc các tuyến bờ bao bê tông vào ấp Mỹ Thới hay khu vực nhà lồng chợ Mỹ Hòa, du khách có thể ghé thăm các khu vườn sum suê trái quanh năm và chọn mua bưởi tươi với mức giá phổ biến từ 35.000 đến 60.000 đồng/kg.",
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/iv/detailnews/?t=buoi-nam-roi-mot-trong-nhung-dac-san-tieu-bieu-cua-vinh-long&id=news_10888",
+          "title": "Bưởi Năm Roi - một trong những đặc sản tiêu biểu của Vĩnh Long — Cổng Thông tin Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/san-pham-ocop-vinh-long/ocop-vinh-long-buoi-nam-roi-binh-minh/",
+          "title": "OCOP Vĩnh Long: Bưởi Năm Roi Bình Minh — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://tuoitre.vn/ke-chuyen-cay-trai-mien-tay-ky-5-nuc-tieng-buoi-nam-roi-2019121222105656.htm",
+          "title": "Kể chuyện cây trái miền Tây - Kỳ 5: Bưởi Năm Roi — Báo Tuổi Trẻ"
+        }
+      ]
+    },
+    "pham-hung": {
+      "description": "## Tuổi trẻ kiên trung của người con vùng đất Long Hồ\n\nCố Chủ tịch Hội đồng Bộ trưởng Phạm Hùng (tên khai sinh Phạm Văn Thiện, thường gọi thân mật là Bác Hai Hùng hay chú Bảy Hồng) sinh ngày 11/6/1912 trong một gia đình nông dân tại ấp Long Thiềng, làng Long Hồ xưa (nay thuộc xã Long Phước, vùng Long Hồ, tỉnh Vĩnh Long). Khi theo học tại Trường Trung học Mỹ Tho năm 1927, ông sớm giác ngộ lý tưởng cứu nước và đến năm 1928, ở tuổi 16, tích cực tham gia các tổ chức thanh niên học sinh như \"Nam Kỳ học sinh liên hiệp hội\" trước khi dấn thân vào phong trào cách mạng vô sản.\n\n## Chặng đường hoạt động cách mạng và phong cách bình dị\n\nTrong suốt cuộc đời hoạt động cách mạng (1912–1988), đồng chí Phạm Hùng đã trải qua 15 năm bị giam cầm tại nhà tù Côn Đảo và đảm nhiệm nhiều trọng trách quan trọng của Đảng và Nhà nước, giữ cương vị Chủ tịch Hội đồng Bộ trưởng nước Cộng hòa xã hội chủ nghĩa Việt Nam. Trong ký ức người dân Long Hồ và thân nhân địa phương, mỗi lần trở về quê, ông giữ nếp sống mộc mạc, đi bộ từ cầu Ông Me xuống ruộng thăm hỏi đời sống sản xuất của bà con nông dân, không phô trương lễ nghi rườm rà.\n\n## Khu tưởng niệm Di tích lịch sử cấp quốc gia\n\nKhu lưu niệm cố Chủ tịch Hội đồng Bộ trưởng Phạm Hùng tại quê hương Long Phước đã được xếp hạng Di tích lịch sử, văn hóa cấp quốc gia ngày 10/6/2012. Nhân kỷ niệm 110 năm ngày sinh của ông (6/2022), tỉnh Vĩnh Long tổ chức nhiều hội thảo chuyên đề giáo dục truyền thống cho thế hệ trẻ và khởi công nâng cấp Trường THPT Phạm Hùng cùng các tuyến đường kết nối địa phương, biến khu lưu niệm thành không gian về nguồn tiêu biểu của vùng đất Vĩnh Long.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/chinh-tri/202206/pham-hung-nguoi-con-uu-tu-cua-que-huong-vinh-long-3120018/",
+          "title": "Phạm Hùng - người con ưu tú của quê hương Vĩnh Long — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://tuoitre.vn/bac-hai-hung-trong-long-dan-20220610232416945.htm",
+          "title": "Bác Hai Hùng trong lòng dân — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/khu-luu-niem-co-chu-tich-pham-hung-la-di-tich-lich-su-496215.htm",
+          "title": "Khu lưu niệm cố chủ tịch Phạm Hùng là di tích lịch sử — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://nhandan.vn/cong-nhan-khu-tuong-niem-co-chu-tich-hdbt-pham-hung-la-di-tich-quoc-gia-post583626.html",
+          "title": "Công nhận Khu tưởng niệm cố Chủ tịch HĐBT Phạm Hùng là di tích quốc gia — Báo Nhân Dân"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Tuổi Trẻ",
+        "image_source_url": "https://tuoitre.vn/bac-hai-hung-trong-long-dan-20220610232416945.htm",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Tuổi Trẻ",
+        "image_author": "C. Hạnh — Báo Tuổi Trẻ",
+        "image_caption": "Tượng bán thân và gian thờ trang nghiêm cố Chủ tịch Hội đồng Bộ trưởng Phạm Hùng tại Khu tưởng niệm ở vùng Long Hồ, tỉnh Vĩnh Long."
+      }
+    },
+    "nha-co-cai-cuong": {
+      "description": "## Dấu ấn kiến trúc Đông – Tây trên đất cù lao An Bình\n\nẨn sau những rặng nhãn và chôm chôm tại ấp Bình Hòa 1, xã An Bình, tỉnh Vĩnh Long (trước sáp nhập thuộc xã Bình Hòa Phước, huyện Long Hồ) là ngôi nhà cổ Cai Cường được bảo tồn qua nhiều thế hệ. Công trình tọa lạc giữa vùng vườn sinh thái phì nhiêu của cù lao An Bình giữa sông Tiền và sông Cổ Chiên, dễ dàng tiếp cận từ trung tâm Vĩnh Long bằng phà và các tuyến đường liên ấp rợp bóng cây.\n\n## Mặt tiền Tây phương hài hòa cùng nội thất truyền thống Nam Bộ\n\nNhìn từ sân trước, Nhà cổ Cai Cường nổi bật với phần mặt tiền mang phong cách kiến trúc Pháp gồm hệ cột tròn có đầu cột trang trí đắp nổi, ba vòm cửa hiên uốn cong duyên dáng, lan can lục bình đối xứng dẫn lên cầu thang trung tâm và mái ngói đỏ điểm hoa văn gạch trang trí. Trái ngược với ngoại thất chịu ảnh hưởng kiến trúc phương Tây đầu thế kỷ XX, không gian bên trong lại lưu giữ nếp nhà gỗ truyền thống Nam Bộ với bộ trường kỷ trăm năm tuổi, bao lam chạm trổ công phu và gian thờ gia tiên ấm cúng.\n\n## Điểm hẹn văn hóa miệt vườn và đờn ca tài tử\n\nNgày nay, Nhà cổ Cai Cường đón khách tham quan hằng ngày từ 7:00 đến 17:00, thường được kết hợp trong lộ trình khám phá một ngày cùng Chùa Ông và Chùa Tiên Châu. Đến đây vào buổi sáng sớm hoặc chiều mát, du khách vừa được tìm hiểu câu chuyện gia tộc xưa vừa ngồi quanh chiếu hoa thưởng thức trà vườn, trái cây theo mùa và nghe ban nhạc đờn ca tài tử biểu diễn các làn điệu kìm, cò, tranh, vọng cổ phục vụ khách phương xa.",
+      "source": [
+        {
+          "url": "https://vnexpress.net/mot-ngay-dao-choi-o-vinh-long-4200442.html",
+          "title": "Một ngày dạo chơi ở Vĩnh Long — Báo VnExpress"
+        },
+        {
+          "url": "https://www.sggp.org.vn/menh-mang-don-ca-tai-tu-bai-2-nghe-si-miet-vuon-post18899.html",
+          "title": "Mênh mang đờn ca tài tử - Bài 2: Nghệ sĩ miệt vườn — Báo Sài Gòn Giải Phóng"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo VnExpress",
+        "image_source_url": "https://vnexpress.net/mot-ngay-dao-choi-o-vinh-long-4200442.html",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo VnExpress",
+        "image_author": "Tư liệu Báo VnExpress",
+        "image_caption": "Mặt tiền kiến trúc Pháp kết hợp mái ngói truyền thống và cầu thang đôi phía trước Nhà cổ Cai Cường tại xã An Bình, tỉnh Vĩnh Long."
+      }
+    },
+    "khu-di-tich-dong-khoi": {
+      "description": "## Cái nôi phong trào Đồng Khởi tháng Giêng năm 1960\n\nTháng 5/1959, Hội nghị Trung ương Đảng lần thứ 15 đã vạch ra đường lối đấu tranh giải phóng miền Nam; đến đầu tháng 12/1959, đồng chí Nguyễn Thị Định tổ chức triển khai nghị quyết tại Cù lao Minh và chọn ba xã Định Thủy, Phước Hiệp, Bình Khánh làm điểm phát động. Tại xã Định Thủy (nay thuộc xã Đồng Khởi, tỉnh Vĩnh Long; vùng Bến Tre cũ), vào trưa ngày 12/1/1960 chi bộ địa phương họp bàn kế hoạch khởi nghĩa, để rồi sáng ngày 17/1/1960 tiếng trống mõ, súng ngựa trời và Đội quân Tóc dài đồng loạt nổi dậy, mở đầu cao trào Đồng Khởi lan khắp miền Nam.\n\n## Quần thể di tích lịch sử cấp quốc gia đặc biệt\n\nKhu di tích Quốc gia đặc biệt Đồng Khởi trải rộng với nhiều điểm lịch sử quan trọng tập trung ở Định Thủy (7 điểm) cùng các điểm tại Phước Hiệp, Bình Khánh và thị trấn Mỏ Cày cũ. Trung tâm quần thể là Nhà truyền thống Đồng Khởi rộng hơn 5.000 m² lưu giữ nhiều hiện vật kháng chiến như mõ dừa, chông cau, súng tự tạo, cùng Bia chiến thắng khắc tám chữ vàng \"Anh dũng Đồng Khởi, thắng Mỹ diệt ngụy\" và Di tích Đình Rắn (Đình Định Nhơn).\n\n## Quy hoạch bảo tồn 95 ha và công tác giáo dục về nguồn\n\nNhằm bảo vệ và phát huy lâu dài giá trị lịch sử giai đoạn 1959–1960, quy hoạch tổng thể vùng nghiên cứu rộng khoảng 9.000 ha đã được phê duyệt, trong đó khu vực lập quy hoạch di tích trực tiếp khoảng 95 ha gồm 44 ha bảo tồn hiện trạng, 10 ha phục dựng Đồn Vàm Nước Trong – Khu trù mật Thành Thới – làng du kích và 41 ha mở rộng không gian vườn ven sông Hàm Luông.",
+      "source": [
+        {
+          "url": "https://dsvh.gov.vn/di-tich-lich-su-dong-khoi-ben-tre-3002",
+          "title": "Di tích lịch sử Đồng Khởi Bến Tre — Cục Di sản Văn hóa"
+        },
+        {
+          "url": "https://vietnamnet.vn/tu-bo-phat-huy-gia-tri-di-tich-quoc-gia-dac-biet-dong-khoi-ben-tre-2128595.html",
+          "title": "Tu bổ, phát huy giá trị di tích quốc gia đặc biệt Đồng Khởi Bến Tre — Báo VietNamNet"
+        },
+        {
+          "url": "https://www.sggp.org.vn/tang-nha-nhan-ai-cho-ho-ngheo-o-xa-dong-khoi-tinh-vinh-long-post861965.html",
+          "title": "Hoạt động an sinh tại xã Đồng Khởi, tỉnh Vĩnh Long — Báo Sài Gòn Giải Phóng"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo VietNamNet",
+        "image_source_url": "https://vietnamnet.vn/tu-bo-phat-huy-gia-tri-di-tich-quoc-gia-dac-biet-dong-khoi-ben-tre-2128595.html",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo VietNamNet",
+        "image_author": "Tư liệu Báo VietNamNet",
+        "image_caption": "Nhà Truyền thống tại Khu di tích Quốc gia đặc biệt Đồng Khởi ở xã Đồng Khởi, tỉnh Vĩnh Long với biểu tượng ngọn đuốc cách mạng trên mái."
+      }
+    },
+    "bao-tang-ben-tre": {
+      "description": "## Dinh Tỉnh trưởng cổ kính giữa phường An Hội\n\nSố 146 đường Hùng Vương, phường An Hội, tỉnh Vĩnh Long là địa chỉ của Bảo tàng Bến Tre, được thành lập ngày 26/10/1981. Tòa nhà chính hai tầng nguyên là dinh thự quan Tỉnh trưởng xây dựng từ đầu thế kỷ XX mang phong cách kiến trúc thuộc địa Pháp với hàng lang cuốn vòm thanh thoát, nền cao thoáng và khuôn viên rợp bóng cây cổ thụ. Trong lịch sử cận đại, ngôi nhà này từng ghi dấu các sự kiện khốc liệt trong cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968.\n\n## Quyết định giữ lại di sản kiến trúc đô thị và 14.000 hiện vật\n\nHơn 14.000 tư liệu, hiện vật quý giá về lịch sử tự nhiên, văn hóa truyền thống vùng đất dừa và hai cuộc kháng chiến cứu nước hiện được lưu giữ, bảo quản tại đây, trong đó hơn 5.000 đơn vị thường xuyên được đưa ra trưng bày theo chuyên đề. Đầu thập niên 2010, trước ý kiến tâm huyết của giới chuyên môn và người dân địa phương khi từng có dự án cải tạo khuôn viên làm trung tâm hội nghị, lãnh đạo tỉnh đã quyết định giữ nguyên trạng tòa dinh thự làm bảo tàng và lập hồ sơ bảo vệ giá trị lịch sử công trình.\n\n## Không gian tìm hiểu lịch sử – văn hóa cho công chúng\n\nBảo tàng mở cửa phục vụ khách tham quan từ 7:30–11:30 và 13:30–16:30 các ngày thứ Hai đến thứ Sáu hằng tuần. Bên cạnh hệ thống phòng trưng bày cố định về thời tiền sử, quá trình khai phá vùng Bến Tre xưa và phong trào Đồng Khởi, bảo tàng còn phối hợp tổ chức các triển lãm lưu động về danh nhân Nguyễn Đình Chiểu và các di sản văn hóa vùng sông Tiền.",
+      "source": [
+        {
+          "url": "https://tuoitre.vn/khong-di-doi-bao-tang-ben-tre-522307.htm",
+          "title": "Không di dời Bảo tàng Bến Tre — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/tam-dung-viec-di-doi-hien-vat-o-bao-tang-ben-tre-518041.htm",
+          "title": "Tạm dừng việc di dời hiện vật ở Bảo tàng Bến Tre — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/ben-tre-giu-dinh-tinh-truong-lam-bao-tang-466431.htm",
+          "title": "Bến Tre: giữ dinh tỉnh trưởng làm bảo tàng — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://www.sggp.org.vn/trien-lam-anh-nguyen-dinh-chieu-cuoc-doi-va-su-nghiep-post641891.html",
+          "title": "Triển lãm ảnh Nguyễn Đình Chiểu - Cuộc đời và sự nghiệp — Báo Sài Gòn Giải Phóng"
+        }
+      ]
+    },
+    "con-phung-con-ong-dao-dua": {
+      "description": "## Cù lao nổi giữa sông Tiền mang dấu ấn Đạo Dừa\n\nGiữa dòng sông Tiền, cách trung tâm đô thị Bến Tre cũ khoảng 12 km đường bộ hoặc 25 km đường sông, Cồn Phụng (còn gọi là Cồn Tân Vinh hay Cồn Đạo Dừa) nay thuộc phường Phú Túc, tỉnh Vĩnh Long với tổng diện tích tự nhiên chừng 50 ha. Khu di tích Đạo Dừa chiếm khoảng 1.500 m² trên cồn, do ông Nguyễn Thành Nam (1909–1990) – người sáng lập giáo phái Đạo Dừa – khởi dựng từ thập niên 1950–1960 với chủ trương hòa đồng tôn giáo và đề cao hòa bình.\n\n## Quần thể Sân Chín Rồng, Cửu Trùng Đài và thủ công mỹ nghệ dừa\n\nKhu di tích hiện vẫn bảo tồn nhiều hạng mục kiến trúc mang phong cách tạo hình khác biệt: Sân Chín Rồng với chín trụ cột đắp nổi hình rồng, tháp Hòa Bình (Cửu Trùng Đài) nơi ông Nguyễn Thành Nam từng thuyết giảng, những mảng trang trí long phụng gắn bằng mảnh sứ bát đĩa vỡ cùng chiếc lư hương cỡ lớn và không gian Bảo tàng Dừa dựng từ gỗ và thân cây dừa già. Toàn bộ khu dân cư chung quanh sống chủ yếu bằng nghề làm vườn cây ăn trái và chế tác sản phẩm lưu niệm, vật dụng gia đình từ thân, gáo và vỏ dừa.\n\n## Điểm dừng chân trên tuyến du lịch sông Tiền\n\nCồn Phụng mở cửa đón khách hằng ngày từ 7:30 đến 18:00 với các dịch vụ đi xuồng máy dọc sông Tiền, tham quan cơ sở nấu kẹo dừa, đi xe ngựa qua vườn cây, uống trà mật ong quất dưới mái nhà lá dừa và nghe đờn ca tài tử. Các dịp Tết cổ truyền, điểm du lịch này thường đón khoảng 3.000 lượt khách mỗi ngày từ khu vực Đồng bằng sông Cửu Long và TP.HCM.",
+      "source": [
+        {
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/1655",
+          "title": "Cồn Phụng (Cồn Đạo Dừa) — Cục Du lịch Quốc gia Việt Nam"
+        },
+        {
+          "url": "https://tuoitre.vn/du-khach-thich-thu-voi-meo-luc-si-tai-ben-tre-20230110164743311.htm",
+          "title": "Mèo lực sĩ trưng bày tại khu du lịch Cồn Phụng — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/mung-3-khach-du-xuan-do-ve-mien-tay-1050436.htm",
+          "title": "Mùng 3 khách du xuân đổ về miền Tây — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://www.sggp.org.vn/ben-tre-5-diem-du-lich-tieu-bieu-dbscl-2022-post644057.html",
+          "title": "5 điểm du lịch tiêu biểu ĐBSCL 2022 — Báo Sài Gòn Giải Phóng"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Tuổi Trẻ",
+        "image_source_url": "https://tuoitre.vn/du-khach-thich-thu-voi-meo-luc-si-tai-ben-tre-20230110164743311.htm",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Tuổi Trẻ",
+        "image_author": "Mậu Trường — Báo Tuổi Trẻ",
+        "image_caption": "Cổng chào biểu tượng trái dừa khổng lồ và tượng linh vật năm Quý Mão tại khu du lịch Cồn Phụng, phường Phú Túc, tỉnh Vĩnh Long."
+      }
+    },
+    "con-phu-da": {
+      "description": "## Cù lao xanh giữa dòng Cổ Chiên và hơn 2.200 cư dân\n\nGiữa hạ lưu sông Cổ Chiên (thuộc địa bàn xã Phú Phụng, tỉnh Vĩnh Long; trước sáp nhập là xã Vĩnh Bình, huyện Chợ Lách), Cồn Phú Đa là cù lao phù sa có hơn 2.200 cư dân sinh sống gắn bó với nghề làm vườn cây ăn trái và khai thác thủy sản tự nhiên. Không gian trên cồn rợp bóng vườn chôm chôm, sầu riêng, bưởi, hoa kiểng theo truyền thống của xứ cây giống Chợ Lách xưa.\n\n## Nghề cào ốc gạo theo con nước tháng Năm âm lịch\n\nCồn Phú Đa từ lâu được biết đến như 1 trong 2 vùng tập trung nguồn ốc gạo tự nhiên dồi dào bậc nhất tại vùng sông nước Nam Bộ (cùng với cồn Tân Phong), cho sản lượng thu hoạch vào mùa rộ đạt hàng trăm tấn. Theo chu kỳ con nước, ốc gạo bắt đầu xuất hiện nhiều từ tháng Ba và béo giòn rộ nhất vào dịp Tết Đoan Ngọ (tháng Năm âm lịch). Cư dân địa phương chế biến ốc thành nhiều món mang hương vị xứ dừa như ốc gạo luộc lể bằng gai bưởi chấm mắm gừng, ốc gạo um nước dừa, trộn gỏi hoặc bánh xèo nhân ốc gạo và củ hủ dừa.\n\n## Nỗ lực kè bờ bảo vệ hệ sinh thái cù lao\n\nBên cạnh giá trị sinh thái miệt vườn, Cồn Phú Đa từng hứng chịu nhiều đợt sạt lở bờ sông nghiêm trọng vào các năm 2017, 2018 và 2021 làm hư hại hàng trăm mét đê bao và nhiều hecta vườn cây. Chính quyền địa phương và ngành nông nghiệp đã đầu tư xây dựng tuyến kè bảo vệ trên tổng chu vi khoảng 8 km quanh cồn để giữ ổn định đất đai, tạo điều kiện đón khách tham quan sinh thái vườn từ 7:00 đến 18:00 hằng ngày.",
+      "source": [
+        {
+          "url": "https://tuoitre.vn/mua-oc-gao-319324.htm",
+          "title": "Mùa ốc gạo ở Cồn Phú Đa — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/can-200-ti-dong-chong-sat-lo-bao-ve-hon-2-200-nguoi-dan-tren-con-phu-da-20220609091252956.htm",
+          "title": "Chống sạt lở, bảo vệ hơn 2.200 người dân trên cồn Phú Đa — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/4-can-nha-troi-xuong-song-co-chien-giua-dem-20171114150751979.htm",
+          "title": "Di dời bảo vệ dân cư vùng sạt lở Cồn Phú Đa — Báo Tuổi Trẻ"
+        }
+      ]
+    },
+    "chua-tuyen-linh": {
+      "description": "## Ngôi cổ tự khai sơn năm 1861 bên rạch Tân Hương\n\nKhai sơn từ năm Tân Dậu (1861) dưới triều vua Tự Đức thứ 14, Chùa Tuyên Linh tọa lạc trên khuôn viên rộng khoảng 9.000 m² rợp bóng cây xanh bên rạch Tân Hương, ấp Tân Quới Đông B, xã An Định, tỉnh Vĩnh Long (trước sáp nhập thuộc xã Minh Đức, huyện Mỏ Cày Nam, Bến Tre). Tiền thân của chùa là ngôi miếu nhỏ dựng bằng tre lá do anh em ông Nguyễn Duy Đảnh và Nguyễn Duy Trới cùng dân làng lập nên với tên ban đầu là Tiên Linh bản tự, sau rước Hòa thượng Khánh Phong về làm vị trụ trì đầu tiên.\n\n## Dấu ấn Tổ sư Lê Khánh Hòa và Cụ Phó bảng Nguyễn Sinh Sắc\n\nNăm 1907, Hòa thượng Lê Khánh Hòa (1877–1947, pháp danh Thích Như Trí) về trụ trì chùa, mở mang giảng dạy Phật học và đào tạo tăng tài, sau trở thành người đặt nền móng sáng lập Nam Kỳ Phật học hội cùng Lưỡng Xuyên Phật học hội trong phong trào chấn hưng Phật giáo đầu thế kỷ XX. Giai đoạn 1927–1929, Cụ Phó bảng Nguyễn Sinh Sắc (thân sinh Chủ tịch Hồ Chí Minh) từng lưu trú tại đây để dạy học, bốc thuốc trị bệnh cho bà con và đàm đạo chí hướng cứu nước với Tổ sư Khánh Hòa.\n\n## Di tích Quốc gia và hoạt động từ thiện cộng đồng\n\nChùa Tuyên Linh được Bộ Văn hóa Thông tin xếp hạng Di tích lịch sử – văn hóa cấp quốc gia ngày 20/7/1994. Cho đến nay, ngôi tổ đình vừa gìn giữ không gian thờ tự trang nghiêm mở cửa từ 7:00 đến 17:30 hằng ngày, vừa tổ chức nhiều hoạt động an sinh như chương trình quà Tết và khởi công xây dựng cầu dân sinh bê tông dài 60 m kết nối đôi bờ rạch Tân Hương phục vụ nhân dân địa phương.",
+      "source": [
+        {
+          "url": "https://baocantho.com.vn/chua-tuyen-linh-o-ben-tre-a174135.html",
+          "title": "Chùa Tuyên Linh ở Bến Tre — Báo Cần Thơ"
+        },
+        {
+          "url": "https://tapchinghiencuuphathoc.vn/chua-tuyen-linh-nguyen-sinh-sac.html",
+          "title": "Chùa Tuyên Linh - Nơi lưu dấu Phó Bảng Nguyễn Sinh Sắc — Tạp chí Nghiên cứu Phật học"
+        },
+        {
+          "url": "https://giacngo.vn/vinh-long-khoi-cong-xay-dung-cong-trinh-cau-dan-sinh-chua-tuyen-linh-tai-xa-an-dinh-post81396.html",
+          "title": "Vĩnh Long: Khởi công xây dựng cầu dân sinh Chùa Tuyên Linh tại xã An Định — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://giacngo.vn/vinh-long-tuong-niem-to-su-le-khanh-hoa-va-trao-quyet-dinh-ban-quan-tri-chua-tuyen-linh-post80487.html",
+          "title": "Vĩnh Long: Tưởng niệm Tổ sư Lê Khánh Hòa tại chùa Tuyên Linh — Báo Giác Ngộ"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Cần Thơ",
+        "image_source_url": "https://baocantho.com.vn/chua-tuyen-linh-o-ben-tre-a174135.html",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Cần Thơ",
+        "image_author": "Tư liệu Báo Cần Thơ",
+        "image_caption": "Cổng tam quan, mái chánh điện và bảo tháp Di tích lịch sử quốc gia Chùa Tuyên Linh soi bóng bên rạch Tân Hương, xã An Định, tỉnh Vĩnh Long."
+      }
+    },
+    "lang-nghe-san-xuat-chi-xo-dua-an-thanh": {
+      "description": "## Làng nghề biến vỏ dừa phế phẩm thành hàng xuất khẩu\n\nXuất hiện tại ấp Vĩnh Khánh, xã An Thạnh, tỉnh Vĩnh Long (vùng Mỏ Cày Nam thuộc Bến Tre cũ) từ sau năm 1990 gắn với những người thợ tiên phong như ông Sáu Nhu, nghề tước chỉ xơ dừa đã nhanh chóng lan tỏa dọc hai bên bờ sông Thom và Vàm Thom. Hơn 50 cơ sở, doanh nghiệp tại An Thạnh cùng hàng trăm vựa thu mua dừa khô lân cận đã tạo nên cụm chế biến nhộn nhịp, giúp hàng ngàn lao động địa phương có thu nhập ổn định ngay từ vỏ dừa khô từng bị bỏ đi.\n\n## Chuỗi sản xuất liên hoàn từ bóc xơ đến phơi sấy\n\nGhe chở vỏ dừa khô cập bến sông trực tiếp cung cấp nguyên liệu cho các máy đánh đập tách sợi xơ và lọc mụn dừa. Vào những ngày nắng ráo, khoảng sân rộng trước các cơ sở trải kín những luống chỉ xơ dừa vàng óng phơi từ sáng đến chiều để đạt độ khô tiêu chuẩn, sau đó ép kiện xuất khẩu làm nệm ghế, thảm xơ dừa chống xói mòn hoặc dây bện. Hoạt động sản xuất tại đây vận hành từ 7:00 đến 17:00 từ thứ Hai đến thứ Bảy hằng tuần.\n\n## Chuyển mình xử lý phụ phẩm mụn dừa theo hướng kinh tế tuần hoàn\n\nTrước tình trạng hơn 1.000 tấn mụn dừa thải ra mỗi ngày từng gây ô nhiễm nguồn nước sông Thom và Vàm Thom, chính quyền, Sở Khoa học và Công nghệ cùng doanh nghiệp địa phương đã đầu tư dây chuyền thu gom, tách chát và ép kiện mụn dừa thành giá thể nông nghiệp. Sản phẩm phụ này đã được xuất khẩu sang thị trường châu Âu, Đài Loan, Thụy Điển và Hà Lan, góp phần bảo vệ dòng sông và nâng cao giá trị chuỗi ngành dừa.",
+      "source": [
+        {
+          "url": "https://tuoitre.vn/doc-dao-cho-dua-noi-ben-tre-ky-cuoi-thanh-ti-phu-tu-vo-dua-vat-bo-20230102050549681.htm",
+          "title": "Nghề chỉ xơ dừa bên sông Thom — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://www.sggp.org.vn/da-co-giai-phap-xu-ly-o-nhiem-tu-mun-dua-post280313.html",
+          "title": "Giải pháp xử lý phụ phẩm mụn dừa tại làng nghề An Thạnh — Báo Sài Gòn Giải Phóng"
+        },
+        {
+          "url": "https://www.sggp.org.vn/ben-tre-hang-tram-co-so-san-xuat-chi-xo-dua-keu-troi-post152932.html",
+          "title": "Sản xuất chỉ xơ dừa xuất khẩu tại xã An Thạnh — Báo Sài Gòn Giải Phóng"
+        },
+        {
+          "url": "https://www.sggp.org.vn/o-nhiem-dai-dang-tren-vam-thom-post174152.html",
+          "title": "Hiện trạng dòng Vàm Thom vùng làng nghề xơ dừa — Báo Sài Gòn Giải Phóng"
+        }
+      ]
+    },
+    "ao-ba-om": {
+      "description": "## Thắng cảnh Ao Vuông rộng hơn 300 ha giữa lòng rừng cổ thụ\n\nNằm dọc Quốc lộ 53 tại phường Long Đức (và vùng giáp ranh phường Nguyệt Hóa), tỉnh Vĩnh Long, thắng cảnh Ao Bà Om được cộng đồng người Khmer gọi bằng tên gốc \"Srah Ba Om\" (nghĩa là ao Bà Om) và thường gọi dân dã là Ao Vuông. Toàn bộ khu danh thắng cấp quốc gia có diện tích hơn 300 ha, hợp thành bởi ba phần chính gồm mặt hồ nước ngọt hình chữ nhật ở trung tâm rộng khoảng 15 ha, sâu chừng 2 m, cùng dải gò cát cao bao quanh và rừng cây sao, cây dầu hàng trăm năm tuổi rậm rạp.\n\n## Bộ rễ cổ thụ kỳ thú và bầu không khí mát lành quanh năm\n\nBao bọc lấy mặt nước phẳng lặng là hàng trăm gốc sao, dầu cổ thụ mọc trên nền đất cát giồng trải qua bao mùa mưa nắng, để lộ những chùm rễ lớn trồi lên khỏi mặt đất tạo nên nhiều hình khối uốn lượn tự nhiên. Nhờ tầng tán cây che phủ dày đặc kết hợp mặt hồ điều hòa nhiệt độ, không gian Ao Bà Om luôn duy trì khí hậu mát dịu tách biệt với nhịp sống đô thị bên ngoài, tạo nên vẻ đẹp tĩnh lặng suốt từ 6:00 sáng đến tối.\n\n## Không gian sinh hoạt lễ hội và sức lan tỏa văn hóa Khmer\n\nAo Bà Om nằm liền kề Chùa Âng và Bảo tàng Văn hóa Dân tộc Khmer, hợp thành cụm di sản tiêu biểu của cộng đồng Khmer Nam Bộ. Đây là tâm điểm diễn ra các lễ hội cổ truyền như Chôl Chnăm Thmây hay Đêm lễ hội Ok Om Bok hằng năm. Gần đây, hình ảnh thắng cảnh xuất hiện trong các sản phẩm âm nhạc đại chúng như MV của ca sĩ Phương Mỹ Chi càng thu hút đông đảo du khách trẻ tìm về thuê trang phục truyền thống Khmer và trải nghiệm di sản địa phương.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/phong-su-anh/202602/thang-canh-ao-ba-om-thu-hut-khach-du-xuan-3db0b58/",
+          "title": "Thắng cảnh Ao Bà Om thu hút khách du xuân — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://tuoitre.vn/gioi-tre-do-ve-ao-ba-om-thue-trang-phuc-khmer-chup-anh-sau-khi-ca-si-phuong-my-chi-gay-sot-100260902125335016.htm",
+          "title": "Giới trẻ đổ về Ao Bà Om thuê trang phục Khmer chụp ảnh — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tuoitre.vn/chi-voi-mot-mv-nhieu-diem-den-thanh-noi-check-in-cuc-hot-100260903151241266.htm",
+          "title": "Ao Bà Om thu hút du khách qua sản phẩm văn hóa đại chúng — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://thanhnien.vn/khach-du-lich-do-xuong-mien-tay-kham-pha-van-hoa-khmer-nam-bo-185260819110438049.htm",
+          "title": "Khách du lịch khám phá văn hóa Khmer Nam Bộ tại Ao Bà Om — Báo Thanh Niên"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo và Phát thanh - Truyền hình Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/phong-su-anh/202602/thang-canh-ao-ba-om-thu-hut-khach-du-xuan-3db0b58/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo và Phát thanh - Truyền hình Vĩnh Long",
+        "image_author": "Tư liệu Báo và Phát thanh - Truyền hình Vĩnh Long",
+        "image_caption": "Toàn cảnh mặt nước chữ nhật phẳng lặng, hoa sen nở và vành đai rừng cây sao dầu cổ thụ bao quanh thắng cảnh Ao Bà Om, phường Long Đức, tỉnh Vĩnh Long."
+      }
+    },
+    "chua-ang": {
+      "description": "## Ngôi cổ tự Khmer có niên đại gần thiên niên kỷ từ năm 990\n\nĐối diện cụm danh thắng Ao Bà Om tại phường Long Đức, tỉnh Vĩnh Long là Chùa Âng (tên Khmer là Wat Angkorajaborey), một trong những ngôi chùa Phật giáo Nam tông Khmer có niên đại sớm tại Nam Bộ. Theo tư liệu của Ban Trị sự bổn tự, chùa khởi dựng từ năm 990 với quy mô ban đầu còn đơn sơ, từng được trùng tu bằng tre lá vào năm 1695 (hoặc năm 1965 theo một số hồ sơ địa phương ghi nhận các đợt tu sửa lớn) và xây dựng lại khang trang bằng gỗ quý, tường gạch, mái ngói vào năm 1842.\n\n## Ngôi chánh điện uy nghi và giao thoa mỹ thuật đa văn hóa\n\nKhuôn viên chùa rộng khoảng 4 ha rợp bóng cây sao, dầu cổ thụ, được bao quanh bởi con hào sâu rộng như hào thành cổ cùng cổng tam quan và ngôi bảo tháp năm ngọn phía trước chánh điện. Ngôi chánh điện dựng trên nền đá xanh cao 1,4 m lát gạch tàu cổ; bộ khung gỗ nâng đỡ ba cấp mái ngói dốc vút trang trí hình rồng uốn lượn, tượng tiên nữ Kâyno và các mảng phù điêu chằn Yeak. Nội điện nổi bật với 12 trụ cột gỗ quý sơn son thếp vàng vẽ hình rồng cùng tranh tường kể tích Phật Thích Ca.\n\n## Trung tâm sinh hoạt tôn giáo và bảo tồn chữ viết Khmer\n\nBên cạnh giá trị của một Di tích lịch sử – văn hóa cấp quốc gia, Chùa Âng còn giữ vai trò trung tâm tu học Phật học cho hàng trăm tăng sinh và nơi cử hành các đại lễ cổ truyền của đồng bào Khmer như Lễ Nhập hạ, Lễ Dâng y Kathina, Chôl Chnăm Thmây và Sene Dolta. Chùa mở cửa đón phật tử và khách tham quan chiêm bái hằng ngày từ 6:00 đến 18:30.",
+      "source": [
+        {
+          "url": "https://vietnamnet.vn/ngoi-chua-khmer-gan-1-000-nam-tuoi-o-tra-vinh-2208295.html",
+          "title": "Ngôi chùa Khmer gần 1.000 năm tuổi tại Chùa Âng — Báo VietNamNet"
+        },
+        {
+          "url": "https://giacngo.vn/tra-vinh-khanh-thanh-tam-quan-bao-thap-tai-chua-ang-post68546.html",
+          "title": "Khánh thành tam quan, bảo tháp tại chùa Âng — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://giacngo.vn/vinh-long-le-nhap-ha-truyen-thong-cua-phat-giao-nam-tong-khmer-tai-chua-ang-post76517.html",
+          "title": "Lễ nhập hạ truyền thống của Phật giáo Nam tông Khmer tại chùa Âng — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://giacngo.vn/tra-vinh-le-dang-y-kathina-tai-chua-ang-post69228.html",
+          "title": "Lễ dâng y Kathina tại chùa Âng — Báo Giác Ngộ"
+        }
+      ]
+    },
+    "chua-hang-kompong-chray": {
+      "description": "## Cổng vòm tựa hang đá và lịch sử bến cây đa cổ tự\n\nMen theo Quốc lộ 54 hơn 5 km về hướng nam từ trung tâm Trà Vinh cũ thuộc phường Trà Vinh ngày nay, du khách tới xã Châu Thành, tỉnh Vĩnh Long sẽ bắt gặp Chùa Hang (tên Khmer là Wat Kompong Chrây, mang nghĩa \"bến cây đa\"). Theo thư tịch lưu giữ, chùa thuộc hệ phái Phật giáo Nam tông Khmer, được khởi lập từ thế kỷ XVII–XVIII (có tư liệu ghi mốc năm 1637, nguồn khác ghi cuối thế kỷ XVIII). Điểm nhận diện đặc trưng nhất nằm ở cổng phụ xây dựng kiên cố dài 12 m, rộng 12 m với một lối chính và hai lối phụ tựa như vòm hang đá dẫn khoảng 100 m vào khu chánh điện.\n\n## Rừng cây sao dầu cổ thụ và sân chim hàng chục ngàn cá thể\n\nXung quanh ngôi chánh điện chạm trổ hoa văn tinh xảo là khuôn viên xanh mát với hàng trăm cây sao, cây dầu cao vút hàng trăm năm tuổi. Chính những tán cổ thụ rậm rạp tách biệt nơi đây đã trở thành ngôi nhà bình yên cho hàng chục ngàn cá thể chim, cò, vạc về cư trú và sinh sản, đặc biệt rộn rã nhất vào mùa cò trắng đẻ trứng từ tháng 4 đến tháng 6 hằng năm.\n\n## Xưởng điêu khắc gỗ mỹ nghệ trong khuôn viên chùa\n\nTận dụng nguồn gốc rễ các cây sao, dầu lâu năm đổ ngã trong khuôn viên, các vị sư tại Chùa Hang đã phát triển gian xưởng chạm khắc gỗ mỹ nghệ bên hông chánh điện. Từ những khối gỗ mộc mạc qua đôi tay rèn giũa của các nhà sư nghệ nhân, nhiều tác phẩm tượng chim thú, thần thoại Khmer và phù điêu tinh tế ra đời, giúp du khách tham quan chùa từ 7:00 đến 17:00 có dịp tìm hiểu đồng thời đời sống tu học lẫn nghề mộc thủ công truyền thống.",
+      "source": [
+        {
+          "url": "https://tuoitre.vn/tham-chua-hang-516400.htm",
+          "title": "Thăm chùa Hang — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/phong-su-anh/202606/chum-anh-ngam-dan-co-trang-tao-hinh-song-dong-o-chua-hang-24a6cff/",
+          "title": "Ngắm đàn cò trắng tạo hình sống động ở chùa Hang — Báo và Phát thanh - Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://plo.vn/chua-kompong-chray-ve-dep-kien-truc-khmer-va-net-tinh-lang-giua-long-tra-vinh-post830377.html",
+          "title": "Chùa Kompong Chrây: Vẻ đẹp kiến trúc Khmer và nét tĩnh lặng — Báo Pháp Luật TP.HCM"
+        },
+        {
+          "url": "https://tuoitre.vn/plo/chua-kompong-chray-ve-dep-kien-truc-khmer-va-net-tinh-lang-giua-long-tra-vinh-109830377.htm",
+          "title": "Chùa Kompong Chrây: Vẻ đẹp kiến trúc Khmer và nét tĩnh lặng — Chuyên trang PLO trên Tuổi Trẻ"
+        }
+      ]
+    },
+    "con-chim": {
+      "description": "## Mô hình du lịch cộng đồng thuận thiên cuối dòng Cổ Chiên\n\nẨn giữa hạ lưu sông Cổ Chiên thuộc xã Hòa Minh, tỉnh Vĩnh Long (vùng Châu Thành, Trà Vinh cũ), ốc đảo xanh Cồn Chim chính thức vận hành mô hình du lịch cộng đồng thuận thiên từ năm 2019. Toàn bộ cư dân trên cồn giữ lối canh tác luân phiên hòa hợp với con nước: sáu tháng mùa nước ngọt trồng lúa sạch kết hợp nuôi tôm càng xanh theo nguyên tắc \"con tôm ôm cây lúa\", sáu tháng mùa nước lợ chuyển sang nuôi cua biển mà không sử dụng hóa chất.\n\n## Không gian miệt vườn nói không với rác thải nhựa dùng một lần\n\nDọc các con đường rợp bóng dừa và rặng hoa dẫn vào từng nếp nhà dân làm du lịch như vườn rau cô Ba Giàu, bếp bánh lá cô Ba Sữa hay bữa cơm quê nhà cô Huyền, người Cồn Chim thực hiện nghiêm cam kết không sử dụng đồ nhựa dùng một lần. Du khách đến tham quan được mời nước mát lá dứa, uống nước dừa bằng dụng cụ gáo dừa, đội nón đan từ lá dừa, chơi các trò dân gian và tự tay nặn bánh xèo, bánh lá dân gian đậm hương vị cốt dừa.\n\n## Giải thưởng Du lịch Cộng đồng ASEAN 2025 và Điểm đến nông thôn 2026\n\nNhờ sự chung sức gìn giữ cảnh quan tự nhiên và bản sắc ứng xử chân phương của bà con, ngày 20/1/2025 tại Malaysia, Cồn Chim vinh dự đón nhận Giải thưởng Du lịch Cộng đồng ASEAN (CBT ASEAN 2025). Tiếp nối dấu ấn này, năm 2026 điểm du lịch Cồn Chim tiếp tục được vinh danh trong nhóm 5 điểm đến du lịch nông thôn Việt Nam tốt nhất, khẳng định sức sống của du lịch xanh thích ứng biến đổi khí hậu.",
+      "source": [
+        {
+          "url": "https://www.sggp.org.vn/tra-vinh-du-lich-cong-dong-con-chim-duoc-nhan-giai-thuong-du-lich-asean-2025-post780369.html",
+          "title": "Du lịch cộng đồng Cồn Chim nhận giải thưởng Du lịch ASEAN 2025 — Báo Sài Gòn Giải Phóng"
+        },
+        {
+          "url": "https://tuoitre.vn/5-diem-den-du-lich-nong-thon-viet-nam-tot-nhat-2026-100261127163615188.htm",
+          "title": "5 điểm đến du lịch nông thôn Việt Nam tốt nhất 2026 — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://thanhnien.vn/check-in-mien-tay-he-ve-dan-da-thuan-tu-nhien-noi-con-chim-cuoi-dong-co-chien-185968071.htm",
+          "title": "Dân dã thuận tự nhiên nơi Cồn Chim cuối dòng Cổ Chiên — Báo Thanh Niên"
+        },
+        {
+          "url": "https://www.sggp.org.vn/khoi-sac-du-lich-cong-dong-post541939.html",
+          "title": "Khởi sắc du lịch cộng đồng tại Cồn Chim — Báo Sài Gòn Giải Phóng"
+        }
+      ]
+    },
+    "dua-sap-cau-ke": {
+      "description": "## Giống dừa đặc sản kén đất và lịch sử hơn trăm năm ở Cầu Kè\n\nGắn liền với vùng phù sa nước ngọt ven sông Hậu tại xã Cầu Kè (trước đây tập trung ở các xã Hòa Tân, Thạnh Phú và huyện Cầu Kè cũ), dừa sáp được ghi nhận du nhập trồng từ đầu thế kỷ XX qua dấu ấn Hòa thượng Thạch Sô mang giống từ Campuchia về và bắt đầu được nhân rộng mạnh từ khoảng năm 1960. Do đặc tính kén thổ nhưỡng và tỷ lệ đậu quả sáp ngẫu nhiên chỉ đạt khoảng 2–4 trái trên một buồng 12 trái (tỉ lệ 20–40%), loại cây trồng này trở thành sản vật quý hiếm mang giá trị kinh tế cao gấp 2–3 lần dừa thường.\n\n## Cấu trúc cơm dừa dày đặc và giá trị chế biến sâu OCOP 5 sao\n\nKhác với dừa xiêm thông thường, trái dừa sáp khi bổ ra để lộ lớp cơm dày xốp hút gần hết phần nước, chỉ chừa lại chút nước sệt sánh như keo với hàm lượng chất béo thực vật, protein và vị thơm ngậy đặc trưng. Từ chỗ chủ yếu dầm đường đá phục vụ khách mùa lễ Vu Lan Thắng hội với giá khoảng 60.000–120.000 đồng/trái ngày thường (lên 150.000–190.000 đồng/trái dịp lễ Tết), các doanh nghiệp chế biến sâu như Vicosap đã phát triển dừa sáp sợi, kẹo dừa sáp và sản phẩm sấy thăng hoa, đạt 4 chứng nhận OCOP 5 sao cấp quốc gia giai đoạn 2023–2025.\n\n## Chỉ dẫn địa lý quốc gia và Lễ hội 100 năm cây dừa sáp\n\nBên cạnh việc được bảo hộ Chỉ dẫn địa lý quốc gia, năm 2024 địa phương đã tổ chức Festival 100 năm cây dừa sáp nhằm tôn vinh nguồn gen bản địa và quảng bá sản vật vùng sông Hậu đến khách tham quan quanh năm từ 7:30 đến 21:00 tại các vườn và hợp tác xã Cầu Kè.",
+      "source": [
+        {
+          "url": "https://nhandan.vn/special/Dua-sap-Cau-Ke/index.html",
+          "title": "Dừa sáp Cầu Kè kể chuyện trăm năm — Báo Nhân Dân"
+        },
+        {
+          "url": "https://nongnghiepmoitruong.vn/tra-vinh-co-them-3-san-pham-dat-ocop-5-sao-d760027.html",
+          "title": "Dừa sáp Cầu Kè Vicosap có thêm 3 sản phẩm đạt OCOP 5 sao — Báo Nông nghiệp và Môi trường"
+        },
+        {
+          "url": "https://tuoitre.vn/nhieu-nong-dan-tra-vinh-kham-kha-nho-trong-dua-sap-966180.html",
+          "title": "Nhiều nông dân khấm khá nhờ trồng dừa sáp Cầu Kè — Báo Tuổi Trẻ"
+        },
+        {
+          "url": "https://tapchicongthuong.vn/magazine/khai-thac-gia-tri-dua-sap-cau-ke-111035.htm",
+          "title": "Khai thác giá trị dừa sáp Cầu Kè — Tạp chí Công Thương"
+        },
+        {
+          "url": "https://www.tvu.edu.vn/lam-giau-tu-trai-dua-sap-o-tra-vinh/",
+          "title": "Làm giàu từ trái dừa sáp ở Cầu Kè — Đại học Trà Vinh"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Tuổi Trẻ",
+        "image_source_url": "https://tuoitre.vn/nhieu-nong-dan-tra-vinh-kham-kha-nho-trong-dua-sap-966180.htm",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Tuổi Trẻ",
+        "image_author": "Tư liệu Báo Tuổi Trẻ",
+        "image_caption": "Quầy giới thiệu trái dừa sáp tươi và cây giống đặc sản Cầu Kè bên tuyến đường thuộc xã Cầu Kè, tỉnh Vĩnh Long."
+      }
+    },
+    "nha-co-cau-ke": {
+      "description": "## Biệt thự kiến trúc Pháp – Việt hoàn thành năm 1924\n\nCách trung tâm phường Trà Vinh khoảng 30 km về phía tây, Nhà cổ Cầu Kè (còn gọi là Nhà cổ Huỳnh Kỳ) nằm tại xã Cầu Kè, tỉnh Vĩnh Long (trước sáp nhập thuộc khóm 2, thị trấn Cầu Kè, huyện Cầu Kè). Công trình của gia đình Đốc phủ sứ Huỳnh Kỳ được khởi công xây dựng năm 1920 trên khuôn viên rộng 2.887,6 m² theo thiết kế có sự tham gia của kiến trúc sư Pháp và chính thức hoàn thiện vào năm 1924, đánh dấu giai đoạn chuyển tiếp mỹ thuật từ nhà ở truyền thống sang biệt thự cận đại tại Nam Bộ đầu thế kỷ XX.\n\n## Hòa quyện phù điêu phương Đông và bố cục biệt thự phương Tây\n\nNgoại thất ngôi nhà mang đường nét cổ kính kiểu Pháp với mái ngói, hàng hiên cột vòm, các tượng phù điêu trên mái, đầu cột và vách tường phủ gạch men nhiều hoa văn trang trí. Trong khi đó, kết cấu sinh hoạt và vật dụng bên trong lại đậm nét Á Đông thuần Việt kết hợp đường nét chạm trổ giao thoa văn hóa Khmer tại các khung cửa, vòm trần và gian thờ. Dù chịu ảnh hưởng nặng nề của thời gian và hai cuộc chiến tranh, ngôi nhà vẫn giữ được hình dáng kiến trúc ban đầu cùng hơn 30 hiện vật nội thất cổ.\n\n## Di tích kiến trúc nghệ thuật trăm năm tuổi\n\nNgày 12/9/2011, chính quyền địa phương trước sáp nhập 7/2025 ban hành Quyết định số 1454/QĐ-UBND xếp hạng Nhà cổ Huỳnh Kỳ là Di tích kiến trúc nghệ thuật cấp tỉnh. Đến năm 2018, di tích được giao cho đơn vị du lịch đầu tư tu bổ tôn tạo và tổ chức lễ kỷ niệm 100 năm vào tháng 8/2024, đón khách tham quan hằng ngày trong hai khung giờ 7:30–11:30 và 13:30–17:00.",
+      "source": [
+        {
+          "url": "https://nhandan.vn/ky-niem-100-nam-di-tich-kien-truc-nghe-thuat-nha-co-huynh-ky-o-tra-vinh-post826563.html",
+          "title": "Kỷ niệm 100 năm di tích kiến trúc nghệ thuật nhà cổ Huỳnh Kỳ — Báo Nhân Dân"
+        },
+        {
+          "url": "https://vinhlong.gov.vn/du-khach-old/di-tich-lich-su/nha-co-cau-ke",
+          "title": "Nhà cổ Huỳnh Kỳ (Nhà cổ Cầu Kè) — Cổng Thông tin Điện tử tỉnh Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Nhân Dân",
+        "image_source_url": "https://nhandan.vn/ky-niem-100-nam-di-tich-kien-truc-nghe-thuat-nha-co-huynh-ky-o-tra-vinh-post826563.html",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Nhân Dân",
+        "image_author": "Tư liệu Báo Nhân Dân",
+        "image_caption": "Mặt tiền kiến trúc Pháp – Á Đông trăm năm tuổi của Di tích kiến trúc nghệ thuật Nhà cổ Huỳnh Kỳ tại xã Cầu Kè, tỉnh Vĩnh Long."
+      }
+    }
+  }
+}
