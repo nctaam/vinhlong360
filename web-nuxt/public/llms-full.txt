@@ -1383,7 +1383,8 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Nhà thờ Chánh Tòa Vĩnh Long](https://vinhlong360.vn/dia-diem/nha-tho-chanh-toa-vinh-long)
 - **Mã ID**: `nha-tho-chanh-toa-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2530, 105.9640]
-- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
+- **Ảnh có nguồn**: Philiplam990 · Wikimedia Commons
+- **Nguồn truy vết**: https://commons.wikimedia.org/wiki/File:NhathochinhtoaVinhLong.jpg
 - **Tóm lược**: Vươn cao giữa trung tâm thành phố như điểm tựa tâm linh của cả vùng — công trình Công giáo uy nghi với tháp chuông vút lên nền trời xanh, mái vòm cong thanh thoát và khuôn viên rộng rãi tạo nên không gian tĩnh lặng hiếm có giữa lòng đô thị. Ánh sáng len qua cửa sổ kính màu tạo ra vũ điệu sắc màu tĩnh lặng bên trong thánh đường.
 
 #### [Khu du lịch Lan Vương](https://vinhlong360.vn/dia-diem/khu-du-lich-lan-vuong)
