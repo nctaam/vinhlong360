@@ -7,7 +7,7 @@
 - 124 đơn vị hành chính trực thuộc gồm phường và xã theo danh mục hiện hành.
 - Cấp huyện đã bãi bỏ; mọi tên gọi địa bàn cũ chỉ mang giá trị lịch sử và chỉ dẫn vùng văn hóa địa phương.
 
-## 2. Danh Mục 547 Thực Thể Và Trạng Thái Hình Ảnh
+## 2. Danh Mục 541 Thực Thể Và Trạng Thái Hình Ảnh
 
 Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng chứng truy vết đã có trong dữ liệu ứng viên; không suy diễn nguồn, tác giả hay giấy phép còn thiếu.
 
@@ -950,16 +950,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `xa-vinh-xuan` | **Phân loại**: `place` | **Địa bàn**: xa-vinh-xuan | **Tọa độ**: [9.9659, 106.0312]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Xã Vĩnh Xuân thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hựu Thành, xã Thuận Thới và xã Vĩnh Xuân của huyện Trà Ôn (trước 7-2025).
-
-#### [Trà Vinh Palace Hotel](https://vinhlong360.vn/dia-diem/tra-vinh-palace-hotel)
-- **Mã ID**: `tra-vinh-palace-hotel` | **Phân loại**: `accommodation` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
-- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khách sạn 3 sao lớn nhất TP Trà Vinh (trước 7-2025), phòng rộng trang bị đầy đủ.
-
-#### [Lẩu Tài Có](https://vinhlong360.vn/dia-diem/lau-tai-co)
-- **Mã ID**: `lau-tai-co` | **Phân loại**: `restaurant` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2533, 105.9738]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
-- **Tóm lược**: Kêu một nồi lẩu cho cả bàn là kiểu ăn chủ đạo ở Lẩu Tài Có, số 66 Hưng Đạo Vương, phường 1, Vĩnh Long.
 
 #### [Nhà cổ Cai Cường](https://vinhlong360.vn/dia-diem/nha-co-cai-cuong)
 - **Mã ID**: `nha-co-cai-cuong` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2807, 106.0103]
@@ -2181,11 +2171,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Không gian homestay nhà vườn đạt chứng nhận chuẩn mực ASEAN trên cù lao An Bình, kết hợp hài hòa giữa nhà rường gỗ cổ kính và dịch vụ trải nghiệm văn hóa địa phương.
 
-#### [Homestay Cô Chín](https://vinhlong360.vn/dia-diem/homestay-co-chin-an-binh)
-- **Mã ID**: `homestay-co-chin-an-binh` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2596, 105.9922]
-- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Homestay gia đình ấm cúng nằm sâu giữa cù lao An Bình, nổi danh với gian bếp củi đượm tình quê và vườn chôm chôm chín đỏ rực mùa hè.
-
 #### [Mekong Lodge Resort](https://vinhlong360.vn/dia-diem/mekong-lodge-resort)
 - **Mã ID**: `mekong-lodge-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2733, 105.9870]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
@@ -2356,11 +2341,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Chiếc tàu neo ở bến công viên Sông Tiền, gần cầu Cái Cá, chính là nhà hàng Sài Gòn Vĩnh Long — nơi dọn bữa ngay trên mặt sông.
 
-#### [Vin Hotel Vĩnh Long](https://vinhlong360.vn/dia-diem/vin-hotel-vinh-long)
-- **Mã ID**: `vin-hotel-vinh-long` | **Phân loại**: `accommodation` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2563, 105.9689]
-- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đây là khách sạn khá quen thuộc ở khu trung tâm thành phố, được nhiều du khách chọn nhờ vị trí thuận tiện gần chợ và bến sông.
-
 #### [Đền thờ Chủ tịch Hồ Chí Minh (Long Đức)](https://vinhlong360.vn/dia-diem/den-tho-chu-tich-ho-chi-minh-long-duc)
 - **Mã ID**: `den-tho-chu-tich-ho-chi-minh-long-duc` | **Phân loại**: `history` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9722, 106.3533]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
@@ -2390,11 +2370,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `dinh-vang-quoi` | **Phân loại**: `history` | **Địa bàn**: xa-loc-thuan | **Tọa độ**: [10.1424, 106.3425]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Năm 1852, Tiền hiền Võ Văn Thi cùng Hậu hiền Phạm Văn Vang cưỡi ngựa từ Bến Tre ra kinh đô Huế dâng sớ — bốn ngày sau vua Tự Đức triệu kiến và sắc phong thần cho đình Vang Quới ở huyện Bình Đại (trước 7-2025).
-
-#### [Năm Thành Homestay](https://vinhlong360.vn/dia-diem/nam-thanh-homestay)
-- **Mã ID**: `nam-thanh-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2649, 105.9666]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
-- **Tóm lược**: Vườn trái cây vây quanh chỗ ngủ ở cù lao An Bình — Năm Thành Homestay, số 172/9 ấp Bình Lương, Vĩnh Long, giá 300.000–600.000 đồng/đêm.
 
 #### [Hoàn Mỹ Homestay](https://vinhlong360.vn/dia-diem/hoan-my-homestay)
 - **Mã ID**: `hoan-my-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9513, 106.3346]
@@ -2510,11 +2485,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `p-dong-thanh` | **Phân loại**: `place` | **Địa bàn**: p-dong-thanh | **Tọa độ**: [10.0363, 105.8510]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
 - **Tóm lược**: Phường Đông Thành, tỉnh Vĩnh Long, hợp nhất từ phường Đông Thuận, xã Đông Bình, xã Đông Thạnh và xã Đông Thành thuộc thị xã Bình Minh (trước 7-2025).
-
-#### [Tịnh Bình Chay](https://vinhlong360.vn/dia-diem/tinh-binh-chay-vinh-long)
-- **Mã ID**: `tinh-binh-chay-vinh-long` | **Phân loại**: `restaurant` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2539, 105.9722]
-- **Hình ảnh**: Minh họa AI — không phải ảnh chụp tại chỗ.
-- **Tóm lược**: Quán chay Phật giáo Tịnh Bình tại số 110A Trần Đại Nghĩa, Phường Phước Hậu — chuyên bì cuốn chay, gỏi cuốn chay và lẩu chay thanh đạm.
 
 #### [Sông Cổ Chiên](https://vinhlong360.vn/dia-diem/song-co-chien-vinh-long)
 - **Mã ID**: `song-co-chien-vinh-long` | **Phân loại**: `nature` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]

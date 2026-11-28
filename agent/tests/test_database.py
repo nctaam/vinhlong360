@@ -2175,10 +2175,10 @@ def test_public_only_excludes_published_exclusions_and_applies_type_overrides(is
         "verified": True,
     })
     db_inst.upsert_entity({
-        "id": "tinh-binh-chay-vinh-long",
+        "id": "bo-to-ba-tri---cac-mon-bo",
         "type": "dish",
-        "name": "Tịnh Bình Chay",
-        "summary": "Quán chay được hiệu đính sang restaurant.",
+        "name": "Bò Tơ Ba Tri - Các Món Bò",
+        "summary": "Quán bò tơ được hiệu đính sang restaurant.",
         "status": "verified",
         "verified": True,
     })
@@ -2196,14 +2196,14 @@ def test_public_only_excludes_published_exclusions_and_applies_type_overrides(is
     assert db_inst.count_entities_filtered(entity_type="dish", public_only=True) == 1
 
     rest_rows = db_inst.list_entities(entity_type="restaurant", public_only=True)
-    assert [e["id"] for e in rest_rows] == ["tinh-binh-chay-vinh-long"]
+    assert [e["id"] for e in rest_rows] == ["bo-to-ba-tri---cac-mon-bo"]
     assert rest_rows[0]["type"] == "restaurant"
     assert db_inst.count_entities_filtered(entity_type="restaurant", public_only=True) == 1
 
     search_rest = db_inst.search_entities(entity_type="restaurant", public_only=True)
-    assert [e["id"] for e in search_rest] == ["tinh-binh-chay-vinh-long"]
+    assert [e["id"] for e in search_rest] == ["bo-to-ba-tri---cac-mon-bo"]
     assert search_rest[0]["type"] == "restaurant"
 
     admin_rows = db_inst.list_entities(entity_type="dish", public_only=False)
-    assert {e["id"] for e in admin_rows} == {"prov-1", "tinh-binh-chay-vinh-long", "banh-xeo-test"}
+    assert {e["id"] for e in admin_rows} == {"prov-1", "bo-to-ba-tri---cac-mon-bo", "banh-xeo-test"}
     assert all(e["type"] == "dish" for e in admin_rows)

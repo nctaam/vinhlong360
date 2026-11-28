@@ -39,7 +39,7 @@
     "type": "accommodation",
     "label": "Lưu trú",
     "emoji": "🏨",
-    "count": 31
+    "count": 27
   },
   {
     "type": "person",
@@ -63,7 +63,7 @@
     "type": "restaurant",
     "label": "Nhà hàng",
     "emoji": "🍽️",
-    "count": 9
+    "count": 7
   },
   {
     "type": "facility",

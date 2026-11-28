@@ -109,7 +109,7 @@ def test_count_public_entity_types_excludes_removed_and_applies_type_fixes():
     rows = [
         {"id": "prov-1", "type": "dish"},
         {"id": "xa-cai-ngang", "type": "place"},
-        {"id": "tinh-binh-chay-vinh-long", "type": "dish"},
+        {"id": "bo-to-ba-tri---cac-mon-bo", "type": "dish"},
         {"id": "banh-tet-tra-cuon", "type": "dish"},
     ]
     counted = {entry["type"]: entry["count"] for entry in entities_api._count_public_entity_types(rows)}

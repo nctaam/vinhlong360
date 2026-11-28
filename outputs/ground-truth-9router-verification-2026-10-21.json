@@ -167,34 +167,6 @@
       }
     },
     {
-      "entityId": "tinh-binh-chay-vinh-long",
-      "name": "Quán chay Tịnh Bình",
-      "issueType": "mistyped_as_dish_instead_of_restaurant_and_truncated_summary",
-      "currentInDataJson": {
-        "type": "dish",
-        "placeId": "p-phuoc-hau",
-        "summary": "Quán chay Phật giáo Tịnh Bình tại 110A Trần Đại Nghĩa, phường 4 TP."
-      },
-      "verifiedGroundTruth": {
-        "recommendedType": "restaurant",
-        "placeId": "p-phuoc-hau",
-        "address": "Số 110A Trần Đại Nghĩa, Khóm 3, Phường 4 (nay là Phường Phước Hậu), tỉnh Vĩnh Long",
-        "phone": "0879 453 999",
-        "hours": "08:30–21:30",
-        "price_range": "40.000–250.000 đ/món (bì cuốn/gỏi cuốn 8.000 đ)",
-        "realImages": [
-          "https://mia.vn/media/uploads/blog-du-lich/bo-tui-top-quan-cafe-vinh-long-noi-tieng-danh-cho-tin-do-du-lich-1662808031.jpg"
-        ],
-        "sources": [
-          {
-            "domain": "mia.vn",
-            "url": "https://mia.vn/cam-nang-du-lich/quan-chay-tinh-binh-vinh-long",
-            "title": "Quán chay Tịnh Bình Vĩnh Long — MIA.vn"
-          }
-        ]
-      }
-    },
-    {
       "entityId": "cua-com-duyen-hai",
       "name": "Cua cốm Duyên Hải",
       "issueType": "wrong_commune_placeId_inland_instead_of_coastal",
@@ -770,13 +742,6 @@
   ],
   "mistypedEntities": [
     {
-      "entityId": "tinh-binh-chay-vinh-long",
-      "name": "Tịnh Bình Chay",
-      "currentType": "dish",
-      "verifiedType": "restaurant",
-      "reason": ""
-    },
-    {
       "entityId": "bo-to-ba-tri---cac-mon-bo",
       "name": "Bò Tơ Ba Tri - Các Món Bò",
       "currentType": "dish",
@@ -959,13 +924,6 @@
       "currentSummary": "Xã Trà Côn, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn và xã Tân Mỹ, một phần TT Tam Bình thuộc huyện Trà Ôn + H.",
       "verifiedSummary": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ).",
       "verifiedDescription": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ)."
-    },
-    {
-      "entityId": "tinh-binh-chay-vinh-long",
-      "name": "Tịnh Bình Chay",
-      "currentSummary": "Quán chay Phật giáo Tịnh Bình tại 110A Trần Đại Nghĩa, phường 4 TP.",
-      "verifiedSummary": "Quán chay Phật giáo Tịnh Bình tại số 110A Trần Đại Nghĩa, Phường Phước Hậu — chuyên bì cuốn chay, gỏi cuốn chay và lẩu chay thanh đạm.",
-      "verifiedDescription": "Quán chay Phật giáo Tịnh Bình tại số 110A đường Trần Đại Nghĩa, Khóm 3, Phường Phước Hậu, tỉnh Vĩnh Long (Phường 4, TP. Vĩnh Long cũ), chuyên phục vụ bì cuốn chay, gỏi cuốn chay và lẩu chay từ 08:30 đến 21:30."
     }
   ],
   "placeSelfIdFixes": [

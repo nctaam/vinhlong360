@@ -1,0 +1,53 @@
+{
+  "wave": "wave21",
+  "purpose": "Prune 6 unverified commercial entities lacking >=2 official press sources to reach zero ai-generated images and full documentary provenance hygiene",
+  "removed_entities": [
+    {
+      "id": "lau-tai-co",
+      "name": "Lẩu Tài Có",
+      "type": "restaurant",
+      "reason": "0 verified press source URLs; ai-generated illustration"
+    },
+    {
+      "id": "tinh-binh-chay-vinh-long",
+      "name": "Tịnh Bình Chay",
+      "type": "restaurant",
+      "reason": "0 verified press source URLs; ai-generated illustration"
+    },
+    {
+      "id": "nam-thanh-homestay",
+      "name": "Năm Thành Homestay",
+      "type": "accommodation",
+      "reason": "Commercial listing lacking >=2 press sources; ai-generated illustration"
+    },
+    {
+      "id": "homestay-co-chin-an-binh",
+      "name": "Homestay Cô Chín",
+      "type": "accommodation",
+      "reason": "0 verified press source URLs"
+    },
+    {
+      "id": "vin-hotel-vinh-long",
+      "name": "Vin Hotel Vĩnh Long",
+      "type": "accommodation",
+      "reason": "0 verified press source URLs"
+    },
+    {
+      "id": "tra-vinh-palace-hotel",
+      "name": "Trà Vinh Palace Hotel",
+      "type": "accommodation",
+      "reason": "0 verified press source URLs"
+    }
+  ],
+  "itinerary_remaps": {
+    "homestay-co-chin-an-binh": {
+      "target_id": "ba-linh-homestay",
+      "time": "12:30 - 15:30",
+      "note": "Nghỉ trưa và gửi hành lý tại Ba Linh Homestay miệt vườn Cù lao An Bình"
+    }
+  },
+  "stale_redirects_removed": [
+    "khach-san-vin-vinh-long",
+    "quan-lau-tai-co"
+  ]
+}

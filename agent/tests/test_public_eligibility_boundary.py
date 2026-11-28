@@ -403,14 +403,14 @@ def test_ground_truth_overlay_and_similar_reasons():
     assert fixed_dossier["attributes"]["address"].startswith("Số 70 đường Trần Phú")
 
     place_type_row = _entity(
-        "tinh-binh-chay-vinh-long",
+        "bo-to-ba-tri---cac-mon-bo",
         type="dish",
-        placeId="p-long-chau",
-        summary="Quán chay tại Phường 4 cũ.",
+        placeId="p-phu-khuong",
+        summary="Quán bò tơ tại Phường Phú Khương.",
     )
     fixed_pt = entity_read._apply_ground_truth_overlay(place_type_row)
     assert fixed_pt["type"] == "restaurant"
-    assert fixed_pt["placeId"] == "p-phuoc-hau"
+    assert fixed_pt["placeId"] == "p-phu-khuong"
 
     meta_row = _entity(
         "ct-quan---mon-nuong-coffee",

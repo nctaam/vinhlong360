@@ -37,7 +37,7 @@ const SAMPLE_ENTITIES: SmartEntityLite[] = [
   { id: 'khu-du-lich-vinh-sang', name: 'Khu du lịch Vinh Sang', type: 'attraction', place_area: 'Vĩnh Long', place_name: 'Xã An Bình', coords: [10.281, 105.999], attributes: { admission: '80.000đ' } },
   { id: 'lo-gach-mang-thit', name: 'Lò gạch Mang Thít', type: 'attraction', place_area: 'Vĩnh Long', place_name: 'Xã Nhơn Phú', coords: [10.175, 106.077] },
   { id: 'ca-tai-tuong-chien-xu', name: 'Cá tai tượng chiên xù', type: 'dish', place_area: 'Vĩnh Long', place_name: 'Phường Long Châu', coords: [10.254, 105.972], attributes: { price_range: '150.000-220.000đ' } },
-  { id: 'tinh-binh-chay-vinh-long', name: 'Tịnh Bình Chay', type: 'restaurant', place_area: 'Vĩnh Long', place_name: 'Phường Phước Hậu', coords: [10.242, 105.982], attributes: { price_range: '40.000-120.000đ' } },
+  { id: 'nha-hang-phuong-thuy', name: 'Nhà hàng Phương Thủy', type: 'restaurant', place_area: 'Vĩnh Long', place_name: 'Phường Long Châu', coords: [10.258, 105.971], attributes: { price_range: '80.000-250.000đ' } },
   { id: 'bun-mam-vinh-long', name: 'Bún mắm Vĩnh Long', type: 'dish', place_area: 'Vĩnh Long', place_name: 'Phường Long Châu', coords: [10.251, 105.969], attributes: { price_range: '45.000đ' } },
   { id: 'homestay-ut-trinh', name: 'Homestay Út Trinh', type: 'accommodation', place_area: 'Vĩnh Long', place_name: 'Xã An Bình', coords: [10.275, 105.991], attributes: { price_range: '650.000đ' } },
 ]
