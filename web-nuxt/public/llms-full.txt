@@ -1615,7 +1615,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bún mắm Vĩnh Long](https://vinhlong360.vn/dia-diem/bun-mam-vinh-long)
 - **Mã ID**: `bun-mam-vinh-long` | **Phân loại**: `dish` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2408, 105.9606]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Món bún mắm đồng bằng sông Cửu Long đậm đà tại Vĩnh Long, nấu từ mắm cá linh và cá sặc đồng hòa quyện nước dừa tươi ăn kèm tôm càng sông Cổ Chiên.
+- **Tóm lược**: Món bún mắm đồng bằng sông Cửu Long đậm đà tại Vĩnh Long, nấu từ mắm cá linh và cá sặc đồng cùng nước dừa tươi ăn kèm tôm càng sông Cổ Chiên.
 
 #### [Khu du lịch sinh thái Sala](https://vinhlong360.vn/dia-diem/khu-du-lich-sinh-thai-sala)
 - **Mã ID**: `khu-du-lich-sinh-thai-sala` | **Phân loại**: `nature` | **Địa bàn**: p-tam-binh | **Tọa độ**: [10.0500, 105.9300]
@@ -1910,7 +1910,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bánh lá dứa Vĩnh Long](https://vinhlong360.vn/dia-diem/banh-la-dua-vinh-long)
 - **Mã ID**: `banh-la-dua-vinh-long` | **Phân loại**: `product` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Món bánh dân dã miệt vườn Vĩnh Long gói trong lá dừa nước non, nếp dẻo hòa quyện đậu đen, nhân chuối xiêm hoặc đậu xanh béo bùi nước cốt dừa.
+- **Tóm lược**: Món bánh dân dã miệt vườn Vĩnh Long gói trong lá dừa nước non, nếp dẻo bọc đậu đen, nhân chuối xiêm hoặc đậu xanh béo bùi nước cốt dừa.
 
 #### [Bánh tráng nem Cù Lao Mây](https://vinhlong360.vn/dia-diem/banh-trang-nem-cu-lao-may)
 - **Mã ID**: `banh-trang-nem-cu-lao-may` | **Phân loại**: `product` | **Địa bàn**: xa-luc-si-thanh | **Tọa độ**: [9.9879, 106.0068]
@@ -2060,7 +2060,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khu di tích Cách mạng Cái Ngang](https://vinhlong360.vn/dia-diem/khu-di-tich-cach-mang-cai-ngang)
 - **Mã ID**: `khu-di-tich-cach-mang-cai-ngang` | **Phân loại**: `history` | **Địa bàn**: xa-hau-loc | **Tọa độ**: [10.0597, 105.9710]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sâu trong cánh rừng tràm Cái Ngang, 5 ha di tích lưu giữ ký ức về những năm tháng Tỉnh ủy Vĩnh Long bám trụ kiên cường giữa vòng vây quân thù.
+- **Tóm lược**: Sâu trong cánh rừng tràm Cái Ngang, 5 ha di tích ghi dấu những năm tháng Tỉnh ủy Vĩnh Long bám trụ kiên cường giữa vòng vây quân thù.
 
 #### [Đình Bình Phước](https://vinhlong360.vn/dia-diem/dinh-binh-phuoc)
 - **Mã ID**: `dinh-binh-phuoc` | **Phân loại**: `history` | **Địa bàn**: xa-binh-phuoc | **Tọa độ**: [10.1939, 106.0395]
@@ -2105,7 +2105,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Thánh tịnh Ngọc Sơn Quang](https://vinhlong360.vn/dia-diem/thanh-tinh-ngoc-son-quang)
 - **Mã ID**: `thanh-tinh-ngoc-son-quang` | **Phân loại**: `history` | **Địa bàn**: xa-tan-long-hoi | **Tọa độ**: [10.1394, 106.0716]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Được xây dựng năm 1936, Thánh tịnh Ngọc Sơn Quang thuộc số ít thánh địa Cao Đài hiếm hoi mang đậm nét kiến trúc Nam Bộ thuần túy, chưa bị pha trộn bởi phong trào hiện đại hóa sau này.
+- **Tóm lược**: Được xây dựng năm 1936, Thánh tịnh Ngọc Sơn Quang thuộc số ít thánh địa Cao Đài còn giữ kiến trúc Nam Bộ thuần túy, chưa bị pha trộn bởi phong trào hiện đại hóa sau này.
 
 #### [Chùa Lưỡng Xuyên](https://vinhlong360.vn/dia-diem/chua-luong-xuyen)
 - **Mã ID**: `chua-luong-xuyen` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9434, 106.3414]
@@ -2816,7 +2816,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Weekend getaway 2 ngày](https://vinhlong360.vn/lich-trinh/cuoi-tuan-2-ngay)
 - **Mã lộ trình**: `cuoi-tuan-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Kỳ nghỉ cuối tuần 2 ngày nạp năng lượng miệt vườn: vượt cầu Mỹ Thuận về xứ Vĩnh, thưởng thức nem nướng, chèo xuồng ngắm hoàng hôn sông Cổ Chiên, nghỉ đêm resort sinh thái và quây quần bên nồi lẩu mắm đậm đà phong vị phù sa.
+- **Mô tả hành trình**: Kỳ nghỉ cuối tuần 2 ngày thư thái tại miệt vườn: vượt cầu Mỹ Thuận về xứ Vĩnh, thưởng thức nem nướng, chèo xuồng ngắm hoàng hôn sông Cổ Chiên, nghỉ đêm resort sinh thái và quây quần bên nồi lẩu mắm đậm đà phong vị phù sa.
 - **Các điểm dừng tiêu biểu**: Chùa Phật Ngọc Xá Lợi → Cù lao An Bình → 
 
 ### [Tuyến 1 ngày: Xứ Dừa - Cồn Phụng](https://vinhlong360.vn/lich-trinh/tour-p01)

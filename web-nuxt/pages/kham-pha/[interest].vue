@@ -384,7 +384,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
         },
         {
           heading: 'Lẩu mắm cá linh bông điên điển',
-          text: 'Món ngon mùa nước nổi từ tháng 8 đến tháng 10 âm lịch, vị béo ngọt của cá đồng hòa quyện hương điên điển tươi non.',
+          text: 'Món ngon mùa nước nổi từ tháng 8 đến tháng 10 âm lịch, vị béo ngọt của cá đồng nấu cùng bông điên điển tươi non.',
         },
         {
           heading: 'Chuối nếp nướng & Bánh tét 3 màu',

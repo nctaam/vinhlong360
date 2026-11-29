@@ -276,7 +276,7 @@ const ocopAeoEntries = [
   },
   {
     heading: 'Hạng 4 sao Cấp Tỉnh — Nông sản Chế biến Tiên tiến',
-    text: 'Sản phẩm chủ lực mang đậm bản sắc Vĩnh Long, quy trình đóng gói và an toàn vệ sinh thực phẩm đáp ứng nghiêm ngặt tiêu chuẩn HACCP/ISO.',
+    text: 'Sản phẩm chủ lực đặc trưng của Vĩnh Long, quy trình đóng gói và an toàn vệ sinh thực phẩm đáp ứng nghiêm ngặt tiêu chuẩn HACCP/ISO.',
   },
   {
     heading: 'Hạng 3 sao Địa phương — Hương vị Làng nghề Truyền thống',

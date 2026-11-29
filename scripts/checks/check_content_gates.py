@@ -67,7 +67,7 @@ class _DataGate:
 
 
 class FormulaCheck(_DataGate):
-    name, level, rule = "content_formula", "soft-ratchet", "R50.3"
+    name, level, rule = "content_formula", "hard", "R50.3"
 
     def _data_hits(self, texts) -> int:
         n = 0
@@ -83,7 +83,7 @@ class FormulaCheck(_DataGate):
 
 
 class SuperlativeCheck(_DataGate):
-    name, level, rule = "content_superlative", "soft-ratchet", "R50.7"
+    name, level, rule = "content_superlative", "hard", "R50.7"
 
     def _data_hits(self, texts) -> int:
         n = 0

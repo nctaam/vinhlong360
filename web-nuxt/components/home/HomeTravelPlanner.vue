@@ -130,7 +130,7 @@ const ITINERARIES: readonly CuratedItinerary[] = [
     title: 'Về Miền Di Sản Gốm Đỏ Mang Thít & Đêm Đờn Ca Tài Tử Cù Lao',
     theme: 'Tham quan làng nghề gốm đỏ Mang Thít trăm năm tuổi, tự tay nặn gốm nung thủ công và nghe đờn ca tài tử bên sông.',
     stops: [
-      { time: 'Ngày 1 (Sáng)', name: 'Quần thể Lò gạch gốm Mang Thít ven kênh Thầy Cai', desc: 'Check-in những "kim tự tháp đỏ", trải nghiệm nặn gốm xưởng Thầy Kay.' },
+      { time: 'Ngày 1 (Sáng)', name: 'Quần thể Lò gạch gốm Mang Thít ven kênh Thầy Cai', desc: 'Chụp ảnh bên các lò nung gốm đỏ ven kênh, tập nặn gốm tại xưởng Thầy Kay.' },
       { time: 'Ngày 1 (Trưa)', name: 'Thưởng thức Bánh xèo hến Cổ Chiên & Nhà Gốm Tư Buôi', desc: 'Ẩm thực độc bản hến bãi cồn và chiêm ngưỡng kiến trúc gốm đỏ 300m².' },
       { time: 'Ngày 1 (Tối)', name: 'Nghỉ đêm Homestay Út Trinh / Ba Linh & Nghe Đờn ca tài tử', desc: 'Mâm cơm gia đình bến sông, hòa tấu đàn kìm réo rắt đêm trăng thanh.' },
       { time: 'Ngày 2', name: 'Đạp xe đường làng An Bình & Mua sắm đặc sản OCOP', desc: 'Thăm làng kẹo chuối, mua khoai lang Bình Tân và bưởi năm roi làm quà.' },

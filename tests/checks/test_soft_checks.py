@@ -127,3 +127,60 @@ def test_bare_except_still_scans_file_with_utf8_bom(tmp_path):
     r = BareExceptCheck(root=tmp_path).run()
 
     assert r["count"] == 1
+
+
+def test_r50_anti_slop_rules_are_hard_and_nonskippable(tmp_path):
+    from checks import run_hard
+    from checks.check_content_gates import FormulaCheck, SuperlativeCheck
+
+    r50_2 = next(c for c in voice_checks(root=tmp_path) if c.rule == "R50.2")
+    r50_3 = FormulaCheck(root=tmp_path)
+    r50_7 = SuperlativeCheck(root=tmp_path)
+    assert r50_2.level == "hard"
+    assert r50_3.level == "hard"
+    assert r50_7.level == "hard"
+
+    _mk(
+        tmp_path,
+        "web/data.json",
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "x",
+                        "summary": "Nơi đây có view chill để check-in, hòa quyện hương vị.",
+                        "description": "Tọa lạc ở đâu đó, nơi này nổi tiếng.",
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ),
+    )
+    code, msgs = run_hard.run(
+        None,
+        checks=[r50_2, r50_3, r50_7],
+        root=tmp_path,
+        baseline={"R50.2": 99, "R50.3": 99, "R50.7": 99},
+        skips={"R50.2", "R50.3", "R50.7"},
+    )
+    assert code == 1
+    assert any("HARD R50.2" in m for m in msgs)
+    assert any("HARD R50.3" in m for m in msgs)
+    assert any("HARD R50.7" in m for m in msgs)
+
+
+def test_r50_2_data_slang_isolation_from_fe_code(tmp_path):
+    _mk(
+        tmp_path,
+        "web-nuxt/components/EntityReviews.vue",
+        "<template><div class='lvn-check input' @check-in=\"toggle()\" @click=\"$emit('check-in')\">view review trend</div></template>\n",
+    )
+    _mk(
+        tmp_path,
+        "web/data.json",
+        json.dumps({"entities": [{"id": "x", "summary": "Quán view sông nhận nhiều review và bắt trend."}]}, ensure_ascii=False),
+    )
+    r50_2 = next(c for c in voice_checks(root=tmp_path) if c.rule == "R50.2")
+    res = r50_2.run()
+    assert res["count"] == 3
+    assert all(v["file"] == "web/data.json" for v in res["violations"])

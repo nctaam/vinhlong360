@@ -43,6 +43,39 @@ FILLERS = [
     r"khó quên",
     r"điền dã",
     r"chứng thư",
+    r"(?i)(?<!@)\bcheck[- ]in\b(?!['\"])",
+    r"(?i)\bchill\b",
+    r"(?i)\bhealing\b",
+    r"(?i)\bmust[- ]?try\b",
+    r"(?i)sống ảo",
+    r"(?i)độc nhất vô nhị",
+    r"(?i)có một không hai",
+    r"(?i)vươn tầm",
+    r"(?i)hành trình khám phá",
+    r"(?i)nét đẹp văn hóa",
+    r"(?i)vẻ đẹp bình dị",
+    r"(?i)mang đậm bản sắc",
+    r"(?i)đừng quên ghé",
+    r"(?i)nhất định phải",
+    r"(?i)không nên bỏ qua",
+    r"(?i)lưu giữ ký ức",
+    r"(?i)nạp năng lượng",
+    r"(?i)bức tranh sống động",
+    r"(?i)tinh hoa ẩm thực",
+    r"(?i)góp phần không nhỏ",
+    r"(?i)hứa hẹn mang đến",
+    r"(?i)làm say đắm",
+    r"(?i)cảm nhận trọn vẹn",
+    r"(?i)một lần đặt chân",
+    r"(?i)chữa lành",
+    r"(?i)hòa quyện",
+    r"(?i)đậm nét",
+]
+
+DATA_SLANG = [
+    r"(?i)\bview\b",
+    r"(?i)\breview\b",
+    r"(?i)\btrend\b",
 ]
 _DEFAULT_OUT_OF_PROVINCE = [r"Cái Bè", r"Lai Vung", r"Định Yên"]
 _DEFAULT_OUT_OF_PROVINCE_MSG = "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"
@@ -100,14 +133,34 @@ def _authored_texts(data: dict):
         yield from _walk_authored(it)
 
 
+def _scan_data_texts(path: Path, patterns: list[re.Pattern], rule: str, msg: str) -> list[dict]:
+    """Scan authored fields in data.json for voice/slang patterns."""
+    if not path.exists():
+        return []
+    try:
+        data = load_json_cached(path)
+    except (OSError, ValueError):
+        return []
+    if not data:
+        return []
+    return [
+        {"file": DATA_REL, "line": 0, "rule": rule, "msg": msg}
+        for txt in _authored_texts(data)
+        for p in patterns
+        for _ in p.finditer(txt)
+    ]
+
+
 class VoiceCheck:
-    """R50.2/R10.9 — FE raw per-match + data.json theo trường biên-tập (bỏ source)."""
+    """R50.2 (HARD) / R10.9 (SOFT-RATCHET) — FE raw per-match + data.json theo trường biên-tập."""
 
     def __init__(self, name: str, level: str, rule: str, patterns: list[str],
-                 fe_roots: list[str], msg: str, root: Path | None = None):
+                 fe_roots: list[str], msg: str, root: Path | None = None,
+                 data_only_patterns: list[str] | None = None):
         self.name, self.level, self.rule = name, level, rule
         self._patterns = [re.compile(p) for p in patterns]
         self._raw_patterns = patterns
+        self._data_patterns = [re.compile(p) for p in (data_only_patterns or [])]
         self.fe_roots = fe_roots
         self.msg = msg
         self._root = root
@@ -136,18 +189,8 @@ class VoiceCheck:
         # 2) data.json — chỉ trường biên-tập (bỏ source/metadata)
         want_data = files is None or DATA_REL in [_norm(f) for f in files]
         if want_data:
-            path = self.root / DATA_REL
-            if path.exists():
-                try:
-                    data = load_json_cached(path)
-                except (OSError, ValueError):
-                    data = None
-                if data:
-                    for txt in _authored_texts(data):
-                        for p in compiled_patterns:
-                            for _ in p.finditer(txt):
-                                violations.append({"file": DATA_REL, "line": 0,
-                                                   "rule": self.rule, "msg": msg})
+            data_patterns = [*compiled_patterns, *self._data_patterns]
+            violations.extend(_scan_data_texts(self.root / DATA_REL, data_patterns, self.rule, msg))
         return {"check": self.name, "level": self.level, "rule": self.rule,
                 "count": len(violations), "violations": violations}
 
@@ -156,9 +199,10 @@ def build_checks(root: Path | None = None) -> list:
     out_patterns, out_msg = _load_out_of_province(root)
     return [
         VoiceCheck(
-            name="content_fillers", level="soft-ratchet", rule="R50.2", patterns=FILLERS,
+            name="content_fillers", level="hard", rule="R50.2", patterns=FILLERS,
+            data_only_patterns=DATA_SLANG,
             fe_roots=["web-nuxt/pages", "web-nuxt/components", "web-nuxt/utils", "web-nuxt/composables", "agent/seo.py"],
-            msg="filler giọng generic — thay bằng đặc-thù bản địa (R50.2, playbook)", root=root,
+            msg="filler giọng generic / sáo ngữ / slang — thay bằng đặc-thù bản địa (R50.2, playbook)", root=root,
         ),
         VoiceCheck(
             name="out_of_province", level="soft-ratchet", rule="R10.9", patterns=out_patterns,

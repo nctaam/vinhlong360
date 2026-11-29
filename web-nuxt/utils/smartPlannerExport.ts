@@ -27,7 +27,7 @@ export function formatZaloShareText(
   shareUrl: string,
 ): string {
   const lines: string[] = [
-    `[LỊCH TRÌNH] ${title || 'Hành trình khám phá Vĩnh Long'}`,
+    `[LỊCH TRÌNH] ${title || 'Lịch trình tham quan Vĩnh Long'}`,
     `Số khách: ${options.guests} · Phương tiện: ${options.vehicle} · Ngân sách ước tính: ${formatVnd(cost.perGuest)}/khách (${formatVnd(cost.totalGroup)} cả đoàn)`,
     '',
   ]

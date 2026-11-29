@@ -84,7 +84,7 @@
           </div>
         </div>
         <p class="home-companion-card__desc">
-          Check-in vòm lò gạch trăm năm bên dòng Kênh Thầy Cai, thăm Nhà Gốm Tư Buôi độc bản và lưu ý gìn giữ di sản.
+          Chụp ảnh bên vòm lò gạch trăm năm bên dòng Kênh Thầy Cai, thăm Nhà Gốm Tư Buôi độc bản và lưu ý gìn giữ di sản.
         </p>
         <div class="home-companion-card__meta">
           <div class="home-companion-meta-row">
