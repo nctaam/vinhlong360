@@ -1013,7 +1013,8 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Trần Đại Nghĩa](https://vinhlong360.vn/dia-diem/tran-dai-nghia)
 - **Mã ID**: `tran-dai-nghia` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2419, 105.9824]
-- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
+- **Ảnh có nguồn**: Bùi Thụy Đào Nguyên · Wikimedia Commons
+- **Nguồn truy vết**: https://commons.wikimedia.org/wiki/File:T%C6%B0%E1%BB%A3ng_Tr%E1%BA%A7n_%C4%90%E1%BA%A1i_Ngh%C4%A9a.jpg
 - **Tóm lược**: GS. Trần Đại Nghĩa (1913–1997), quê Vĩnh Long, nhà khoa học kỹ thuật quân sự lỗi lạc.
 
 #### [Phạm Hùng](https://vinhlong360.vn/dia-diem/pham-hung)
@@ -1023,7 +1024,8 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Nguyễn Đình Chiểu](https://vinhlong360.vn/dia-diem/nguyen-dinh-chieu)
 - **Mã ID**: `nguyen-dinh-chieu` | **Phân loại**: `person` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2357, 106.4014]
-- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
+- **Ảnh có nguồn**: Khuyết danh · Wikimedia Commons
+- **Nguồn truy vết**: https://commons.wikimedia.org/wiki/File:Ch%C3%A2n_dung_Nguy%E1%BB%85n_%C4%90%C3%ACnh_Chi%E1%BB%83u.jpg
 - **Tóm lược**: Sinh năm 1822 tại Gia Định, bị mù năm 26 tuổi — vẫn sáng tác Truyện Lục Vân Tiên (2.082 câu lục bát, ~1854) và dạy học, chữa bệnh cho dân. Sau khi Pháp chiếm Gia Định (1859), ông về Ba Tri sống đến khi mất (3/7/1888). UNESCO công nhận Danh nhân văn hóa thế giới năm 2022.
 
 #### [Nguyễn Thị Định](https://vinhlong360.vn/dia-diem/nguyen-thi-dinh)
