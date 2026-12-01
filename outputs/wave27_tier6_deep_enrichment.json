@@ -1,0 +1,663 @@
+{
+  "wave": 27,
+  "purpose": "Wave 27 Tier-6 deep enrichment of 30 balanced iconic non-place entities (12 persons completing 21/21, 13 events completing 15/15, 5 histories: 3 Ben Tre + 2 Tra Vinh) with >= 2 live HTTP-200 deep URLs, R50 plain-Vietnamese anti-slop, R10.10 cleanup, 15 visually verified R10.6 documentary WebP replacements, and caption/disambiguation fixes.",
+  "entities": {
+    "thach-oai": {
+      "summary": "Hòa thượng Thạch Oai giữ cương vị Phó Chủ tịch Thường trực Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long, Sư cả chùa Kompong (chùa Ông Mẹt) tại phường Trà Vinh.",
+      "description": "Hòa thượng Thạch Oai đảm nhiệm vai trò Sư cả trụ trì chùa Kompong (thường gọi chùa Ông Mẹt, tên chữ Pali là Bodhisàlaraja) tại số 50/1 đường Lê Lợi, phường Trà Vinh, tỉnh Vĩnh Long. Ông đồng thời giữ chức Phó Chủ tịch Thường trực Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long, tham gia điều hành các hoạt động Phật sự của hệ phái Phật giáo Nam tông Khmer trong tỉnh.\n\n## Gắn bó với ngôi chùa Khmer cổ tại phường Trà Vinh\nTheo tư liệu Đài Tiếng nói Việt Nam (VOV5) và lời giới thiệu của Hòa thượng Thạch Oai, chùa Ông Mẹt tương truyền hình thành từ năm 642 với tên gọi ban đầu Wat Kompong (nghĩa là Chùa Bến, gắn với bến ghe thuyền ven rạch xưa). Ngôi tự viện hiện lưu giữ tương đối đầy đủ bố cục kiến trúc chùa Khmer cổ gồm cổng tám cột chạm hình chim thần Keyno, chánh điện 32 cột gỗ quý chia bốn hàng, nhà hội sala, cột cờ, tăng xá và tháp thờ, được Bộ Văn hóa, Thể thao và Du lịch xếp hạng di tích cấp quốc gia ngày 3/3/2009.\n\n## Vai trò cầu nối trong cộng đồng sư sãi và phật tử\nTrên cương vị Phó Chủ tịch Thường trực Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long, Hòa thượng Thạch Oai phối hợp cùng chính quyền và Mặt trận Tổ quốc các cấp trong công tác vận động chư tăng, phật tử thực hiện chính sách dân tộc, tôn giáo và phát triển đời sống văn hóa phum sóc. Dịp lễ Sêne Đôlta tháng 10/2026, lãnh đạo Tỉnh ủy Vĩnh Long đã trực tiếp đến thăm, chúc mừng Hòa thượng cùng Ban Quản trị chùa Kompong.\n\n## Tham quan di tích chùa Ông Mẹt\nKhuôn viên chùa Kompong tại phường Trà Vinh mở cửa hàng ngày để người dân và khách hành hương chiêm bái, tìm hiểu di sản kiến trúc Phật giáo Nam tông Khmer.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202610/lanh-dao-ban-noi-chinh-tinh-uy-tham-tang-qua-cac-chua-phat-giao-nam-tong-khmer-va-gia-dinh-chinh-sach-nhan-dip-le-sene-dolta-b8579b0/",
+          "title": "Trưởng Ban Nội chính Tỉnh ủy Lê Thanh Vân thăm, tặng quà các chùa và gia đình chính sách nhân dịp Lễ Sêne Đôlta - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/chua-ong-met-di-tich-cap-quoc-gia-o-tinh-tra-vinh-2004638.vov5",
+          "title": "Chùa Ông Mẹt - Di tích cấp quốc gia ở tỉnh Trà Vinh | VOV5.VN"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202610/pho-bi-thu-tinh-uy-lam-minh-dang-tham-chuc-mung-nhan-dip-sene-dolta-nam-2026-ae96e6f/",
+          "title": "Phó Bí thư Tỉnh ủy Lâm Minh Đằng thăm, chúc mừng nhân dịp Sêne Đôlta năm 2026 - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/xa-hoi/202610/pho-bi-thu-tinh-uy-lam-minh-dang-tham-chuc-mung-nhan-dip-sene-dolta-nam-2026-ae96e6f/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Hòa thượng Thạch Oai tiếp đoàn công tác Tỉnh ủy Vĩnh Long đến thăm chùa Kompong dịp Sêne Đôlta năm 2026"
+      }
+    },
+    "thach-sok-xane": {
+      "summary": "Hòa thượng Thạch Sok Xane (sinh năm 1949) giữ chức Phó Chủ tịch Hội đồng Trị sự GHPGVN, Trưởng Ban Trị sự GHPGVN tỉnh Vĩnh Long nhiệm kỳ 2026–2031 và Sư cả chùa Âng.",
+      "description": "Hòa thượng Thạch Sok Xane (sinh khoảng năm 1949; lễ mừng khánh tuế 71 tuổi tổ chức tại chùa Âng tháng 7/2020) đảm nhiệm cương vị Phó Chủ tịch Hội đồng Trị sự Giáo hội Phật giáo Việt Nam, Trưởng Ban Trị sự Giáo hội Phật giáo Việt Nam tỉnh Vĩnh Long nhiệm kỳ 2026–2031, Chủ tịch Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long nhiệm kỳ 2025–2030 và Sư cả chùa Âng tại phường Nguyệt Hóa, tỉnh Vĩnh Long.\n\n## Điều hành Phật sự sau hợp nhất tỉnh Vĩnh Long\nTháng 11/2025, Đại hội đại biểu Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long lần thứ I (nhiệm kỳ 2025–2030) suy cử Hòa thượng Thạch Sok Xane giữ chức Chủ tịch Hội, tiếp nối truyền thống Hội Sư sãi yêu nước thành lập từ năm 1965. Đến tháng 5/2026, Đại hội đại biểu Phật giáo tỉnh Vĩnh Long lần thứ I (nhiệm kỳ 2026–2031) tiếp tục suy cử ông làm Trưởng Ban Trị sự GHPGVN tỉnh, phụ trách điều hành chung hoạt động tăng sự sau hợp nhất.\n\n## Bảo tồn văn hóa Khmer và bồi dưỡng chư tăng\nGiai đoạn 2023–2025, dưới sự chủ trì của Hòa thượng cùng Ban Thường trực Hội, nhiều lớp tập huấn về Luật Tín ngưỡng, tôn giáo và quản lý tự viện được tổ chức cho trụ trì, ban quản trị chùa và chư tăng trong hệ thống 156 chùa Phật giáo Nam tông Khmer toàn tỉnh. Tại chùa Âng, ngôi tự viện di tích cấp quốc gia gần danh thắng Ao Bà Om, ông gắn kết chặt chẽ sinh hoạt tôn giáo với việc gìn giữ chữ viết Pali – Khmer.\n\n## Địa điểm gắn liền sự nghiệp hành đạo\nChùa Âng (Angkorajaborey) tại phường Nguyệt Hóa mở cửa hàng ngày để tăng ni, phật tử và khách thập phương đến lễ Phật, tham quan không gian kiến trúc Khmer cổ.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202605/hoa-thuong-thach-sok-xane-tiep-tuc-duoc-suy-cu-lam-truong-ban-tri-su-ghpg-viet-nam-tinh-vinh-long-nhiem-ky-2026-2031-a5a1a22/",
+          "title": "Hòa thượng Thạch Sok Xane tiếp tục được suy cử làm Trưởng ban Trị sự GHPG Việt Nam tỉnh Vĩnh Long nhiệm kỳ 2026 - 2031 - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202511/khai-mac-dai-hoi-dai-bieu-hoi-doan-ket-su-sai-yeu-nuoc-tinh-vinh-long-lan-thu-i-nhiem-ky-2025-2030-9651671/",
+          "title": "Hòa thượng Thạch Sok Xane tiếp tục được suy cử làm Chủ tịch Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long, nhiệm kỳ 2025 - 2030 - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://giacngo.vn/hoa-thuong-thach-sok-xane-cai-gi-ban-dau-thanh-lap-cung-se-gap-nhung-thach-thuc-kho-khan-post77374.html",
+          "title": "Hòa thượng Thạch Sok Xane: “Cái gì ban đầu thành lập cũng sẽ gặp những thách thức khó khăn”| Giác Ngộ Online"
+        },
+        {
+          "url": "https://phatsuonline.vn/tra-vinh-mung-khanh-tue-ht-thach-sok-xane-pho-chu-tich-hdts-ghpgvn",
+          "title": "Trà Vinh: Mừng khánh tuế HT. Thạch Sok Xane - Phó chủ tịch HĐTS GHPGVN - Phật Sự Online"
+        }
+      ],
+      "image_caption": "Hòa thượng Thạch Sok Xane (bên trái) đón nhận khánh vàng mừng khánh tuế tại chùa Âng năm 2020"
+    },
+    "ba-du": {
+      "summary": "Nghệ sĩ Nhân dân Ba Du (Phan Văn Hai, 1904–1980), quê Vĩnh Long, sáng lập gánh Đồng Bào Nam và Nam Đồng Ban, được truy tặng danh hiệu NSND đợt 1 năm 1984.",
+      "description": "Nghệ sĩ Nhân dân Ba Du tên thật Phan Văn Hai, sinh năm 1904 tại Vĩnh Long trong một gia đình có học vấn và am hiểu âm nhạc tài tử, mất năm 1980. Ông nằm trong thế hệ nghệ sĩ đặt nền móng cho sân khấu cải lương Nam Bộ từ thập niên 1920, được xem là một trong năm gương mặt nòng cốt của Đoàn Cải lương Nam Bộ trên đất Bắc sau năm 1954 và được truy tặng danh hiệu Nghệ sĩ Nhân dân đợt 1 năm 1984.\n\n## Từ gánh Đồng Bào Nam đến vai diễn Ngốc Tử\nThuở còn đi học, Ba Du học nhạc lý và ca nhạc tài tử rồi cùng bạn bè lập ban hát Đồng Bào Nam, về sau phát triển thành gánh Nam Đồng Ban quy tụ nhiều tên tuổi như Năm Phỉ, Hai Giỏi, Hai Binh, Mười Mùi, trước khi đổi thành Tái Đồng Ban với sự tham gia của Năm Châu, Phùng Há. Năm 1936, ông ra miền Bắc biểu diễn cùng đoàn Nam Thinh và Quảng Lạc Ban, tạo dấu ấn sâu với vai Ngốc Tử trong vở Ngốc Tử Đăng Khoa tại Hà Nội cùng nhiều tỉnh phía Bắc.\n\n## Phục vụ kháng chiến và đào tạo thế hệ kế cận\nTrong kháng chiến chống Pháp, Ba Du công tác tại Phòng Chính trị Bộ Tư lệnh Khu 8 ở vùng Đồng Tháp Mười, tham gia xây dựng đoàn nghệ thuật Cửu Long phục vụ chiến khu. Sau Hiệp định Genève năm 1954, ông tập kết ra Bắc, cùng Nghệ sĩ Nhân dân Tám Danh gây dựng Đoàn Cải lương Nam Bộ và từ khoảng năm 1958 giữ chức Phó Hiệu trưởng Trường Nghệ thuật Ca kịch dân tộc.\n\n## Dấu ấn truyền thống gia tộc nghệ thuật\nGia tộc của NSND Ba Du có nhiều thế hệ theo đuổi âm nhạc và sân khấu, tiếp nối con đường nghệ thuật chuyên nghiệp trong nước và quốc tế.",
+      "source": [
+        {
+          "url": "https://www.sggp.org.vn/tram-nam-san-khau-cai-luong-ngu-ho-tuong-cua-cai-luong-nam-bo-post503154.html",
+          "title": "Trăm năm sân khấu cải lương: “Ngũ hổ tướng” của cải lương Nam bộ | BÁO SÀI GÒN GIẢI PHÓNG"
+        },
+        {
+          "url": "https://tuoitre.vn/nld/van-nghe/chau-co-nsnd-ba-du-tot-nghiep-loai-gioi-dai-hoc-am-nhac-tai-ao-20190821082458238.htm",
+          "title": "Cháu cố NSND Ba Du tốt nghiệp loại giỏi đại học âm nhạc tại Áo - Báo Người Lao Động"
+        },
+        {
+          "url": "https://vi.wikipedia.org/wiki/Ba_Du",
+          "title": "Ba Du – Wikipedia tiếng Việt"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202211/mot-thoi-vang-son-cua-cai-luong-nam-bo-3144473/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Sân khấu cải lương cổ trang Nam Bộ gợi nhớ thời kỳ hoạt động của lớp nghệ sĩ tiền phong như NSND Ba Du"
+      }
+    },
+    "nghe-nhan-chau-xuong": {
+      "summary": "Cụ Châu Xường (người Hoa gốc Quảng Đông) cùng hai con trai Châu Khoạnh và Châu Sầm lập lò nấu đậu nành tại Mỹ Hòa từ năm 1912, khai sinh làng nghề tàu hủ ky phường Cái Vồn.",
+      "description": "Cụ Châu Xường, người Hoa gốc Quảng Đông, cùng vợ và hai con trai là Châu Khoạnh (1894–1974) và Châu Sầm (1900–1973) đến lập nghiệp bên bờ sông Cái Vồn thuộc xã Mỹ Hòa (nay thuộc phường Cái Vồn, tỉnh Vĩnh Long) từ năm 1912. Từ nghề nấu sữa đậu nành thủ công ban đầu của gia đình, kỹ thuật vớt váng đậu nành lan rộng ra cộng đồng cư dân địa phương suốt hơn một thế kỷ.\n\n## Kỹ nghệ lò đậu nành bên kênh Từ Tải\nDựa vào nguồn nước sông Hậu và nguyên liệu đậu nành địa phương, gia đình cụ Châu Xường dựng lò đun bằng củi trấu và chảo gang, dùng thanh tre vớt từng lớp váng đậu mỏng phơi khô trên giàn cao ngay phía trên bếp lò. Ban đầu nghề truyền trong nội tộc họ Châu, sau truyền dạy cho nhiều hộ người Việt và người Hoa quanh bờ kênh Từ Tải, tạo thành sản phẩm tàu hủ ky miếng, cọng khô, cọng non và loại ướp muối tiêu thụ khắp Đồng bằng sông Cửu Long.\n\n## Từ nhãn hiệu tập thể đến di sản cấp quốc gia\nHiện nay, con cháu họ Châu cùng khoảng 40 hộ trong Tổ hợp tác sản xuất tàu hủ ky Mỹ Hòa vẫn duy trì lò nấu thủ công quanh năm, tăng sản lượng vào các ngày rằm lớn và dịp Tết. Làng nghề được Cục Sở hữu trí tuệ cấp nhãn hiệu tập thể năm 2013 và được Bộ Văn hóa, Thể thao và Du lịch đưa vào Danh mục Di sản văn hóa phi vật thể quốc gia vào năm 2022 (công bố tháng 4/2023).\n\n## Không gian nghề thủ công phường Cái Vồn\nKhu vực làng nghề tàu hủ ky dọc kênh Từ Tải thuộc phường Cái Vồn hoạt động sản xuất nhộn nhịp từ sáng sớm đến khoảng 17:00 hàng ngày.",
+      "source": [
+        {
+          "url": "https://www.sggp.org.vn/tram-nam-gin-giu-nghe-tau-hu-ky-my-hoa-post825812.html",
+          "title": "Trăm năm gìn giữ nghề tàu hũ ky Mỹ Hòa | BÁO SÀI GÒN GIẢI PHÓNG"
+        },
+        {
+          "url": "https://baocantho.com.vn/tram-nam-lang-nghe-tau-hu-ky-my-hoa-a158386.html",
+          "title": "Trăm năm làng nghề tàu hũ ky Mỹ Hòa - Báo Cần Thơ Online"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?t=chuyen-lang-nghe-tau-hu-ky-my-hoa-&id=news_11195",
+          "title": "Chuyện làng nghề tàu hủ ky Mỹ Hòa"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202301/lang-nghe-tau-hu-ky-nang-len-tam-di-san-3154538/",
+          "title": "Làng nghề tàu hủ ky nâng lên tầm di sản - Vĩnh Long Online"
+        }
+      ],
+      "image_caption": "Nghệ nhân làng nghề tàu hủ ky Mỹ Hòa vớt váng đậu nành phơi trên sào tre tại xưởng thủ công"
+    },
+    "nghe-nhan-nguyen-thi-thoi": {
+      "summary": "Bà Nguyễn Thị Thới là nghệ nhân nhiều năm gắn bó với bếp lò nấu sữa đậu nành thủ công tại làng nghề di sản tàu hủ ky Mỹ Hòa, phường Cái Vồn, tỉnh Vĩnh Long.",
+      "description": "Bà Nguyễn Thị Thới thuộc lớp thợ thủ công cao niên gắn bó nhiều thập niên với nghề làm tàu hủ ky truyền thống bên nhánh sông Cái Vồn và kênh Từ Tải, nay thuộc phường Cái Vồn, tỉnh Vĩnh Long. Trong các phóng sự về làng nghề trăm tuổi Mỹ Hòa đăng tải trên Báo Vĩnh Long tháng 9/2025, bà đại diện cho kinh nghiệm canh lửa lò trấu thủ công truyền qua nhiều đời thợ.\n\n## Bí quyết chụm lửa và canh độ sôi sữa đậu\nChia sẻ với Báo Vĩnh Long, bà Nguyễn Thị Thới cho biết công đoạn kỳ công nhất nằm ở khâu điều chỉnh ngọn lửa dưới dãy chảo gang. Ban đầu thợ chụm lửa thật lớn cho nồi sữa đậu nành sôi kỹ, sau đó múc nước đậu nguội chế thêm vào chảo để hạ nhiệt rồi mới chuyển sang chụm lửa liu riu giữ hơi nóng ổn định cho váng đậu kết màng đều.\n\n## Vớt màng váng và hong khô ngay trên bếp lò\nKhi lớp váng trên mặt chảo đạt độ dai vừa đủ, người thợ dùng thanh tre nhẹ tay vớt lên vắt qua giàn sào bố trí ngay phía trên dãy bếp lò để tận dụng luồng hơi ấm hong khô tự nhiên. Quy trình thủ công giúp từng mẻ tàu hủ ky miếng lớn, cọng khô và cọng non giữ màu vàng nhạt tự nhiên và mùi thơm đậu nành đặc trưng của làng nghề di sản phi vật thể quốc gia.\n\n## Khung giờ hoạt động tại làng nghề Mỹ Hòa\nCác lò tàu hủ ky gia truyền tại phường Cái Vồn thường nổi lửa từ sáng sớm và mở đón khách tìm hiểu quy trình sản xuất trong khung giờ 08:00–17:00 các ngày trong tuần.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/vinh-long-dat-nuoc-con-nguoi/202509/ve-cai-von-thuong-thuc-dac-san-ben-song-hau-6fe03cd/",
+          "title": "Về Cái Vồn thưởng thức đặc sản bên sông Hậu - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://danviet.vn/phuong-cai-von-o-tinh-vinh-long-an-ngon-canh-dep-nhu-phim-tau-hu-ky-an-kieu-gi-ma-9-nguoi-den-10-nguoi-an-d1404253.html",
+          "title": "Phường Cái Vồn ở tỉnh Vĩnh Long, ăn ngon, cảnh đẹp như phim, tàu hủ ky ăn kiểu gì mà 9 người đến 10 người ăn?"
+        },
+        {
+          "url": "https://www.sggp.org.vn/tram-nam-gin-giu-nghe-tau-hu-ky-my-hoa-post825812.html",
+          "title": "Trăm năm gìn giữ nghề tàu hũ ky Mỹ Hòa | BÁO SÀI GÒN GIẢI PHÓNG"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/vinh-long-dat-nuoc-con-nguoi/202509/ve-cai-von-thuong-thuc-dac-san-ben-song-hau-6fe03cd/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Người thợ làng nghề tàu hủ ky Mỹ Hòa vớt lớp váng đậu nành vừa kết màng trên dãy chảo gang đun trấu"
+      }
+    },
+    "thanh-huong": {
+      "summary": "Nghệ sĩ Ưu tú Thanh Hương (Nguyễn Thị Thanh Hương, 1923–1985), quê làng Phong Thới (Vũng Liêm), em ruột NSƯT Thanh Loan, từng giảng dạy tại Trường Nghệ thuật Sân khấu II.",
+      "description": "Nghệ sĩ Ưu tú Thanh Hương tên thật Nguyễn Thị Thanh Hương, sinh ngày 15/1/1923 tại làng Phong Thới, vùng Vũng Liêm, tỉnh Vĩnh Long, mất năm 1985. Bà xuất thân trong một gia đình nông dân nghèo, là em gái ruột của Nghệ sĩ Ưu tú Thanh Loan (1917–1982), cùng trưởng thành từ quê hương Phong Thới có câu ca dân gian: “Qua An Nhơn nhớ làng Phong Thới / Nghe tiếng hát Thanh Hương, nhớ Thanh Loan mát giọng”.\n\n## Bước vào sân khấu cải lương và tham gia kháng chiến\nTiếp bước chị gái Thanh Loan, Thanh Hương bắt đầu gắn bó với sân khấu cải lương vào giữa thập niên 1940. Khác với nhiều nghệ sĩ hoạt động lâu năm ở các đại ban thương mại Sài Gòn trước 1975, bà sớm thoát ly đi theo con đường cách mạng nên ít xuất hiện trên báo chí đô thị đương thời (Báo và Phát thanh, Truyền hình Vĩnh Long cũng lưu ý tránh nhầm lẫn bà với một nghệ sĩ trùng tên khác tại Sài Gòn).\n\n## Công tác biểu diễn và đào tạo sau năm 1975\nTrong giai đoạn kháng chiến, Thanh Hương tham gia Đoàn Cải lương Nam Bộ tập kết ra Bắc biểu diễn phục vụ bộ đội và nhân dân, đồng thời ghi dấu qua hình tượng vai nam Trần Quốc Toản trên sân khấu. Sau ngày đất nước thống nhất năm 1975, bà trở về Thành phố Hồ Chí Minh công tác giảng dạy tại Trường Nghệ thuật Sân khấu II cho đến cuối đời và được truy tặng danh hiệu Nghệ sĩ Ưu tú đợt 2 năm 1988.\n\n## Tư liệu lịch sử sân khấu tại Vĩnh Long\nCuộc đời hoạt động nghệ thuật của bà hiện được lưu giữ trong chuyên đề sân khấu cải lương Vĩnh Long và tên đường kỷ niệm tại địa phương.",
+      "source": [
+        {
+          "url": "https://thvl.vn/nghe-si-uu-tu-thanh-huong-1923-1985.html",
+          "title": "Nghệ sĩ ưu tú Thanh Hương (1923 - 1985) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/san-khau-cai-luong-o-vinh-long-3.html",
+          "title": "Sân khấu cải lương ở Vĩnh Long (3) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202202/duong-phong-thoi-3102900/",
+          "title": "Đường Phong Thới - Vĩnh Long Online"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202603/hoi-ngo-tai-tu-cai-luong-2b4486a/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Chương trình Hội ngộ tài tử - cải lương tại Vĩnh Long tiếp nối truyền thống các nghệ sĩ quê hương như NSƯT Thanh Hương"
+      }
+    },
+    "thanh-loan": {
+      "summary": "Nghệ sĩ Ưu tú Thanh Loan (Nguyễn Thị Ba, 1917–1982), quê làng Phong Thới (Vũng Liêm), ghi dấu qua nhiều vai chính tại đoàn Nam Tình, Phước Chung, Vân Hảo trước khi thoát ly năm 1961.",
+      "description": "Nghệ sĩ Ưu tú Thanh Loan tên thật Nguyễn Thị Ba, sinh ngày 12/1/1917 tại làng Phong Thới, vùng Vũng Liêm, tỉnh Vĩnh Long, mất năm 1982, là chị ruột của Nghệ sĩ Ưu tú Thanh Hương. Sinh trưởng trong gia đình nông dân nghèo, bà phải làm lụng phụ giúp cha mẹ từ nhỏ và đến năm 23 tuổi mới được nhận vào đoàn Tân Hí Ban học nghề từ các vai nữ tỳ.\n\n## Khổ luyện thành danh trên sân khấu đại ban thập niên 1950\nTư liệu của Đài Phát thanh và Truyền hình Vĩnh Long dẫn lời ông Sáu Lăng kể rằng thời mới học nghề làm tỳ nữ, Thanh Loan từng bị bầu gánh đánh vì múa sai nhịp dẫn tới khiếm thính một bên tai suốt đời. Dù vậy, bà vẫn kiên trì rèn giọng ca và khả năng diễn xuất, để rồi bước sang thập niên 1950 liên tiếp đảm nhận vai chính tại các đoàn lớn như vai chị bếp trong vở Nỗi lòng chị bếp (đoàn Nam Tình năm 1953), vai Dương Quý Phi trong Trường hận Dương Quý Phi (đoàn Phước Chung năm 1954) và nhiều vở tuồng tại đoàn Vân Hảo của nghệ sĩ Phùng Há từ năm 1957.\n\n## Thoát ly tham gia kháng chiến từ năm 1961\nSớm giác ngộ cách mạng khi còn biểu diễn tại Sài Gòn, năm 1961 Thanh Loan nhận lệnh rút ra vùng giải phóng rồi ra miền Bắc học tập, nghiên cứu, dàn dựng tiết mục cùng Đoàn Cải lương Nam Bộ trước khi trở lại phục vụ chiến trường miền Nam. Sau năm 1975, bà tiếp tục tham gia sinh hoạt sân khấu tại Thành phố Hồ Chí Minh và được phong danh hiệu Nghệ sĩ Ưu tú.\n\n## Di sản nghệ thuật quê hương Phong Thới\nTên tuổi hai chị em NSƯT Thanh Loan và NSƯT Thanh Hương được ghi nhận trang trọng trong lịch sử sân khấu cải lương tỉnh Vĩnh Long.",
+      "source": [
+        {
+          "url": "https://thvl.vn/nghe-si-uu-tu-thanh-loan-1917-1982.html",
+          "title": "Nghệ sĩ ưu tú Thanh Loan (1917 - 1982) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/san-khau-cai-luong-o-vinh-long-3.html",
+          "title": "Sân khấu cải lương ở Vĩnh Long (3) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202202/duong-phong-thoi-3102900/",
+          "title": "Đường Phong Thới - Vĩnh Long Online"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202204/hoa-chung-tinh-yeu-don-ca-tai-tu-3110854/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Không gian biểu diễn đờn ca tài tử - cải lương tưởng nhớ lớp nghệ sĩ tiên phong của Vĩnh Long"
+      }
+    },
+    "tong-huu-dinh": {
+      "summary": "Ông Tống Hữu Định (1869–1932), bút hiệu Tịnh Trai, thường gọi Thầy Phó Mười Hai, khởi xướng thử nghiệm Ca ra bộ giai đoạn 1916–1918 góp phần hình thành sân khấu cải lương.",
+      "description": "Ông Tống Hữu Định, bút hiệu Tịnh Trai, sinh năm 1869 tại làng Long Châu, tỉnh Vĩnh Long và mất năm 1932. Ông xuất thân trong gia đình danh gia dòng dõi Quốc công Tống Phước Hiệp triều Nguyễn, cha là Tống Hữu Diên làm Hương Cả hai thôn Tân Long, anh là Tống Hữu Trung giữ chức Chánh tổng rồi thăng Tri huyện hàm. Được rước thầy dạy giỏi cả chữ Nho lẫn chữ Pháp, ông từng giữ chức Phó Tổng Bình Long và đứng thứ mười hai trong gia đình nên dân gian quen gọi là Thầy Phó Mười Hai.\n\n## Mạnh thường quân cổ nhạc Long Hồ và sáng kiến Ca ra bộ\nGiai đoạn 1915–1920, Tống Hữu Định thường xuyên tổ chức các buổi đờn ca tài tử và sinh hoạt văn nghệ tại tư gia để nâng đỡ nghệ nhân cổ nhạc Long Hồ. Khoảng đầu năm 1916, ông thử nghiệm đưa người hát đứng lên vừa ca vừa diễn tả điệu bộ theo nội dung lời ca, tạo hình thức Ca ra bộ làm cầu nối từ đờn ca tài tử sang nghệ thuật sân khấu cải lương.\n\n## Đêm diễn Tứ Đại Oán năm 1918 và việc trùng tu Văn Thánh Miếu\nNgày 15/11/1918, tại tư gia ở Vũng Liêm, buổi trình diễn Ca ra bộ tiêu biểu diễn ra qua trích đoạn Tứ Đại Oán kể chuyện Bùi Kiệm – Nguyệt Nga với cô Ba Định vai Nguyệt Nga, thầy Du vai Bùi Ông và thầy Diệp Minh Ký vai Bùi Kiệm. Hình thức này lan sang Mỹ Tho để ông bầu Châu Văn Tú (Năm Tú) đưa lên rạp hát, trước khi gánh Tân Thịnh dùng danh xưng cải lương vào năm 1920. Ngoài sân khấu, Tống Hữu Định còn góp công quyên góp trùng tu Văn Thánh Miếu Vĩnh Long đầu thế kỷ XX.\n\n## Tưởng niệm tiền nhân sân khấu Nam Bộ\nGiới văn nghệ sĩ và người làm nghề sân khấu tại Vĩnh Long tôn vinh Tống Hữu Định là một trong những bậc tiền hiền khai mở nghệ thuật cải lương.",
+      "source": [
+        {
+          "url": "https://thvl.vn/tong-huu-dinh-1869-1932.html",
+          "title": "Tống Hữu Định (1869 - 1932) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://bestplus.vn/tin-tuc/to-nghe-nha-sang-nghiep/bach-nien-to-nghe-cau-chuyen-so-14-tong-huu-dinh-ong-to-cai-luong",
+          "title": "Bách niên Tổ nghề - Câu chuyện số 14: Tống Hữu Định- Ông tổ cải lương - Best Plus"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202510/van-nghe-si-tri-an-coi-nguon-khoi-day-khat-vong-sang-tao-aaa009b/",
+          "title": "Văn nghệ sĩ tri ân cội nguồn, khơi dậy khát vọng sáng tạo - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202206/lan-toa-giu-gin-nghe-thuat-don-ca-tai-tu-3121517/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Không gian đờn ca tài tử Vĩnh Long tiếp nối dòng cổ nhạc Long Hồ từng được ông Tống Hữu Định nâng đỡ"
+      }
+    },
+    "tran-quang-quon": {
+      "summary": "Nhạc sư Trần Quang Quờn (1875–1946), quê làng Thiềng Đức (Vĩnh Long), thường gọi Kinh lịch Quờn, là thủ lĩnh nhóm đờn ca tài tử miền Tây đầu thế kỷ XX.",
+      "description": "Nhạc sư Trần Quang Quờn sinh năm 1875 tại làng Thiềng Đức (nay thuộc địa bàn trung tâm tỉnh Vĩnh Long), mất năm 1946. Cha là ông Trần Doãn Cung giữ chức Hương sư làng Thiềng Đức, mẹ là bà Nguyễn Thị Đồng quê Bình Hòa Phước. Do chuyên dịch văn bản Hán – Việt tại tòa án Bà Rịa rồi tòa án Vĩnh Long thời thuộc Pháp (chức Lettré), dân gian quen gọi ông là Kinh lịch Quờn hoặc Ký Quờn.\n\n## Nền tảng Nho học và ngón đàn cổ nhạc mực thước\nThuở thiếu thời, Trần Quang Quờn học tại trường tỉnh Vĩnh Long rồi trường Taberd ở Sài Gòn trước khi sớm ra làm việc vì cha mất sớm. Dù thành thạo Hán văn, Quốc ngữ và Pháp văn, ông giữ lối sống thanh đạm theo nếp nhà Nho, theo học hai danh sư Phạm Đăng Đàng và Thủ bổn Thiềng. Ông sử dụng thành thạo đàn kìm, đàn tranh và đặc biệt được giới mộ điệu đánh giá cao ở ngón đàn tỳ bà.\n\n## Thủ lĩnh nhóm đờn ca tài tử miền Tây\nĐầu thế kỷ XX, Trần Quang Quờn giữ vai trò thủ lĩnh nhóm đờn ca tài tử miền Tây (gồm vùng Vĩnh Long, Sa Đéc, Mỹ Tho), song hành cùng nhóm miền Đông của nhạc sư Nguyễn Quang Đại (Ba Đợi). Ông là tác giả lời ca bài Bá Lý Hề theo điệu Văn Thiên Tường và Tứ đại oán vẫn còn được sử dụng trên sân khấu cải lương về sau; nhóm của ông cũng hệ thống hóa bộ Thập thủ liên hườn gồm mười bản nhạc liên hoàn và thành lập Hội nghiên cứu và sáng chế thời nhạc tại Vĩnh Long vào năm 1915.\n\n## Di sản cổ nhạc tại phường Long Châu\nTư liệu về Kinh lịch Quờn được bảo tồn trong hồ sơ di sản đờn ca tài tử của tỉnh Vĩnh Long và Viện Âm nhạc.",
+      "source": [
+        {
+          "url": "https://thvl.vn/tran-quang-quon-1875-1946.html",
+          "title": "Trần Quang Quờn (1875 - 1946) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://vienamnhac.vn/di-san/don-ca-tai-tu/bai-viet/qua-trinh-hinh-thanh-va-phat-trien-bo-mon-nghe-thuat-%C4%91on-ca-tai-tu",
+          "title": "Vietnamese Institute of Musicology Website - Quá trình hình thành và phát triển bộ môn nghệ thuật Đờn ca tài tử"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202510/van-nghe-si-tri-an-coi-nguon-khoi-day-khat-vong-sang-tao-aaa009b/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Ban nhạc cổ truyền trình tấu đờn kìm, đàn tranh, đàn cò tiếp nối truyền thống đờn ca tài tử của nhạc sư Trần Quang Quờn"
+      }
+    },
+    "truong-duy-toan": {
+      "summary": "Cụ Trương Duy Toản (1885–1957), quê vùng Tam Bình, Vĩnh Long, là nhà văn, nhà báo, chiến sĩ Đông Du và soạn giả tuồng Kim Vân Kiều (1918) cho gánh Năm Tú.",
+      "description": "Cụ Trương Duy Toản (1885–19/4/1957), tự Mạnh Tự (một số tư liệu chép Mạnh Trạch), bút hiệu Đổng Hổ, sinh năm Ất Dậu 1885 tại vùng Tam Bình, tỉnh Vĩnh Long (theo khảo cứu địa danh mới thuộc xã Tân An Hội, vùng Mang Thít cũ). Xuất thân từ gia đình Hán học, ông sớm thông thạo chữ Hán, chữ Quốc ngữ và tiếng Pháp trước khi ra làm Kinh lịch tại văn phòng Tòa Khâm sứ Nam Vang năm 1905.\n\n## Hoạt động trong phong trào Minh Tân và Đông Du\nNăm 1907 đổi về Sài Gòn, Trương Duy Toản tham gia Hội Minh Tân do Trần Chánh Chiếu khởi xướng. Ngày 30/4/1908, ông đăng bài ca theo điệu Tứ đại cảnh trên báo Lục Tỉnh Tân Văn số 24 hưởng ứng cuộc Minh Tân và phản đối thực dân Pháp truất phế vua Thành Thái, rồi sang Nhật Bản hoạt động trong phong trào Đông Du làm thư ký cho Phan Bội Châu và Kỳ Ngoại hầu Cường Để. Khi du học sinh Việt Nam bị trục xuất khỏi Nhật năm 1908, ông cùng Cường Để sang châu Âu, Trung Quốc, Singapore rồi bị bắt giam tại Pháp khoảng năm 1913–1914.\n\n## Khai mở tiểu thuyết Quốc ngữ và kịch bản cải lương đầu thế kỷ XX\nTrên lĩnh vực văn chương báo chí, ông viết tiểu thuyết chữ Quốc ngữ Phan Yên ngoại sử tiết phụ gian truân (1910) và làm Tổng biên tập báo Trung Lập (1924–1933). Năm 1918, được ông bầu Châu Văn Tú mời làm soạn giả kiêm đạo diễn gánh Năm Tú, ông biên soạn vở Kim Vân Kiều (1918) tạo thành công lớn buổi đầu sân khấu cải lương, nối tiếp bằng Trang Châu mộng hồ điệp (1923), Lục Vân Tiên và Hạnh Nguyên cống Hồ.\n\n## Dấu ấn tại quê hương Vĩnh Long\nSự nghiệp của cụ Trương Duy Toản được ghi danh tên đường tại phường Long Châu, tỉnh Vĩnh Long.",
+      "source": [
+        {
+          "url": "https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_Duy_To%E1%BA%A3n",
+          "title": "Trương Duy Toản – Wikipedia tiếng Việt"
+        },
+        {
+          "url": "https://baocantho.com.vn/nhung-dong-gop-cua-cu-truong-duy-toan-voi-van-hoa-nghe-thuat-nam-bo-a21179.html",
+          "title": "Những đóng góp của cụ Trương Duy Toản với văn hóa nghệ thuật Nam bộ - Báo Cần Thơ Online"
+        },
+        {
+          "url": "https://vanchuongphuongnam.vn/truong-duy-toan-ngoi-but-kha-kinh.html",
+          "title": "Trương Duy Toản - Ngòi bút khả kính - Văn Chương Phương Nam"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202611/mach-nguon-cai-luong-trong-nhip-song-moi-29a4fb7/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Nghệ sĩ Đoàn Nghệ thuật Cải lương Vĩnh Long biểu diễn tiếp nối mạch nguồn tuồng tích từ thời soạn giả Trương Duy Toản"
+      }
+    },
+    "truong-xuan": {
+      "summary": "Nghệ sĩ Ưu tú Trường Xuân (Hồ Trường Xuân, 1929–1998), quê vùng Trà Ôn, Vĩnh Long, thành danh qua các vai kép độc sắc sảo với biệt danh kép đầu trọc trên sân khấu cải lương.",
+      "description": "Nghệ sĩ Ưu tú Trường Xuân tên thật Hồ Trường Xuân, sinh ngày 1/2/1929 tại vùng Trà Ôn (xưa thuộc tỉnh Cần Thơ, nay thuộc tỉnh Vĩnh Long) và qua đời ngày 12/1/1998. Sau bậc tiểu học thời Pháp thuộc, ông rời gia đình theo gánh Tiến Hóa vào năm 1943, khởi đầu từ công việc nhắc tuồng và chép tuồng để thuộc bài bản, nắm nhịp điệu và quan sát lối diễn trước khi chính thức bước ra sàn diễn.\n\n## Tạo dựng phong cách kép độc từ biệt danh kép đầu trọc\nTừ các gánh Chấn Hưng, Tân Hí Ban rồi Tân Xuân, Trường Xuân chuyển dần từ vai kép con, kép ba sang chuyên trị kép độc. Dấu mốc sớm là vai Lý Du Hòa trong vở Chiếc lá vàng của soạn giả Mộng Vân, trước khi ông trở thành diễn viên chủ lực của đoàn Tiếng Chuông từ năm 1949. Ông tạo nét nhận diện riêng bằng mái đầu cạo trọc cùng ánh mắt sắc, lối nhả chữ chắc nhịp và khả năng đối đáp linh hoạt, khiến khán giả nhớ lâu dù thủ vai phản diện.\n\n## Gắn bó với các đại ban và hợp tác xã sân khấu sau năm 1975\nGiai đoạn 1959–1975, nghệ sĩ Trường Xuân hoạt động tại nhiều đoàn cải lương lớn như Kim Chưởng, Thái Dương và Kim Chung, ghi dấu qua các vở Oan hồn trên tháp đá, Thuyền ra cửa biển, Hai chiều ly biệt và vai Nghêu trong Nghêu, Sò, Ốc, Hến. Sau năm 1975, ông sinh hoạt tại Hợp tác xã Cải lương Sài Gòn 1, được phong danh hiệu Nghệ sĩ Ưu tú và gắn bó với sân khấu cho đến cuối đời.\n\n## Tưởng nhớ nghệ sĩ sân khấu tại Vĩnh Long\nTên tuổi nghệ sĩ Trường Xuân được lưu giữ cùng truyền thống nghệ thuật cải lương vùng Trà Ôn – Vĩnh Long.",
+      "source": [
+        {
+          "url": "https://tuoitre.vn/nld/van-nghe/nsut-hung-minh-kep-doc-nhieu-dat-dien-nhung-sao-nguoi-tre-so-20200325083336749.htm",
+          "title": "NSƯT Hùng Minh: Kép độc nhiều đất diễn nhưng sao người trẻ sợ? - Báo Người Lao Động"
+        },
+        {
+          "url": "https://thegioicailuong.com/truong-xuan/",
+          "title": "Trường Xuân - Thế Giới Cải Lương - Kênh thông tin tổng hợp về âm nhạc cổ truyền Việt Nam"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/tin-tuc-giai-tri/202603/giu-gin-nghe-thuat-san-khau-cai-luong-eda6279/",
+          "title": "Giữ gìn nghệ thuật sân khấu cải lương — Báo Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/tin-tuc-giai-tri/202603/giu-gin-nghe-thuat-san-khau-cai-luong-eda6279/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Biểu diễn nghệ thuật sân khấu cải lương tại tỉnh Vĩnh Long, tiếp nối đóng góp của lớp kép tiền bối như NSƯT Trường Xuân"
+      }
+    },
+    "vo-van-kiet": {
+      "summary": "Thủ tướng Võ Văn Kiệt (1922–2008), quê Vũng Liêm, tỉnh Vĩnh Long, nhà lãnh đạo gắn liền với công cuộc Đổi mới, đường dây 500 kV Bắc – Nam và công trình thoát lũ Tứ giác Long Xuyên.",
+      "description": "Đồng chí Võ Văn Kiệt (tên khai sinh Phan Văn Hòa, thường gọi Sáu Dân, 1922–2008), quê ở xã Trung Hiệp (vùng Vũng Liêm, tỉnh Vĩnh Long), giữ chức Thủ tướng Chính phủ giai đoạn 1991–1997. Trong bài viết kỷ niệm đăng trên Báo Vĩnh Long, nguyên Bí thư Tỉnh ủy Trịnh Văn Lâu khái quát ông là người xuất thân nông dân nhưng có tư duy đổi mới, luôn dám mở đường vượt qua những khúc quanh lịch sử của đất nước.\n\n## Dấu ấn điều hành kinh tế và các công trình hạ tầng lớn\nGiai đoạn đất nước bước vào thời kỳ Đổi mới, Thủ tướng Võ Văn Kiệt trực tiếp chỉ đạo nhiều quyết sách đột phá về kinh tế thị trường, mở rộng giao thương và xây dựng hạ tầng chiến lược quốc gia. Nổi bật trong số đó là công trình đường dây tải điện siêu cao áp 500 kV Bắc – Nam thống nhất lưới điện cả nước và hệ thống công trình thủy lợi thoát lũ ra biển Tây phục vụ khai thác Tứ giác Long Xuyên cùng Đồng Tháp Mười.\n\n## Khu lưu niệm Thủ tướng Võ Văn Kiệt tại Vũng Liêm\nTại quê hương số 102 đường Nam Kỳ Khởi Nghĩa, xã Trung Thành (vùng Vũng Liêm, tỉnh Vĩnh Long), Khu lưu niệm Thủ tướng Chính phủ Võ Văn Kiệt được xây dựng thành không gian trưng bày hiện vật, tư liệu cuộc đời hoạt động cách mạng và đón các đoàn đại biểu, học sinh về nguồn. Đầu năm 2022, hướng tới kỷ niệm 100 năm Ngày sinh của ông, tỉnh Vĩnh Long phê duyệt dự án bảo dưỡng, sửa chữa tổng thể các hạng mục nhà trưng bày, tượng đài ngôi sao và sân bãi với kinh phí trên 7,1 tỷ đồng.\n\n## Tham quan Khu lưu niệm tại Vũng Liêm\nKhu lưu niệm mở cửa đón khách trong nước và quốc tế đến dâng hương, tìm hiểu tư liệu lịch sử kết nối cùng Bia tưởng niệm Nam Kỳ Khởi Nghĩa lân cận.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202206/chu-tich-nuoc-nguyen-xuan-phuc-vieng-khu-luu-niem-thu-tuong-vo-van-kiet-3120459/",
+          "title": "Chủ tịch nước Nguyễn Xuân Phúc viếng Khu lưu niệm Thủ tướng Võ Văn Kiệt - Vĩnh Long Online"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/chinh-tri/201211/doc-tam-vo-van-kiet-2557504/",
+          "title": "Dốc tâm Võ Văn Kiệt - Vĩnh Long Online"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202201/dau-tu-sua-chua-khu-luu-niem-thu-tuong-vo-van-kiet-3100225/",
+          "title": "Đầu tư, sửa chữa Khu lưu niệm Thủ tướng Võ Văn Kiệt - Vĩnh Long Online"
+        }
+      ]
+    },
+    "le-gio-nguyen-dinh-chieu": {
+      "summary": "Lễ hội tưởng niệm Danh nhân văn hóa Nguyễn Đình Chiểu tổ chức hằng năm từ ngày 01 đến 03/07 dương lịch tại Khu di tích Quốc gia đặc biệt ở xã Ba Tri, tỉnh Vĩnh Long.",
+      "description": "Lễ hội truyền thống và lễ dâng hương tưởng niệm Danh nhân văn hóa Nguyễn Đình Chiểu (cụ Đồ Chiểu, 1/7/1822–3/7/1888) diễn ra hằng năm từ ngày 01 đến ngày 03 tháng 7 dương lịch tại Khu di tích Quốc gia đặc biệt Mộ và Khu lưu niệm Nguyễn Đình Chiểu thuộc xã Ba Tri (trước 07/2025 thuộc xã An Đức, vùng Ba Tri, khu vực Bến Tre cũ, nay thuộc tỉnh Vĩnh Long). Sự kiện gắn với quãng đời cuối cụ Đồ Chiểu về vùng Ba Tri dạy học, bốc thuốc chữa bệnh và sáng tác văn thơ yêu nước sau Hòa ước Nhâm Tuất 1862.\n\n## Ý nghĩa tôn vinh Danh nhân văn hóa được UNESCO ghi danh\nNgày 23/11/2021 tại Paris (Pháp), Tổ chức Giáo dục, Khoa học và Văn hóa Liên Hiệp Quốc (UNESCO) thông qua nghị quyết vinh danh Nguyễn Đình Chiểu là nhà thơ, nhà văn hóa lớn nhân dịp kỷ niệm 200 năm Ngày sinh của ông năm 2022. Hằng năm vào sáng 01/07 (như lễ dâng hương kỷ niệm 204 năm Ngày sinh ngày 1/7/2026), lãnh đạo tỉnh, đại diện các ngành, thân nhân gia đình cụ và người dân địa phương thực hiện nghi thức dâng hương, đọc văn bia ôn lại nhân cách và tư tưởng nhân nghĩa vì nước vì dân.\n\n## Hoạt động văn hóa dân gian trong ba ngày lễ hội\nSong song nghi lễ trang trọng tại khu lăng mộ là chuỗi hoạt động cộng đồng như trưng bày tư liệu hiện vật về cuộc đời cụ Đồ Chiểu (dịp 200 năm trưng bày hơn 300 hiện vật), hội thi kể thơ Lục Vân Tiên, viết thư pháp, thi cờ tướng và hoạt động khám chữa bệnh, bốc thuốc Nam miễn phí cho người dân.\n\n## Thời gian tổ chức thường niên\nCác nghi thức tưởng niệm và hội văn hóa diễn ra tập trung từ 01/07 đến 03/07 dương lịch hằng năm tại Khu di tích Nguyễn Đình Chiểu.",
+      "source": [
+        {
+          "url": "https://nhandan.vn/le-ky-niem-200-nam-ngay-sinh-danh-nhan-nguyen-dinh-chieu-post703404.html",
+          "title": "Lễ kỷ niệm 200 năm Ngày sinh Danh nhân Nguyễn Đình Chiểu"
+        },
+        {
+          "url": "https://tuoitre.vn/nld/van-nghe/le-hoi-tuong-nho-danh-nhan-nguyen-dinh-chieu-20220628205224433.htm",
+          "title": "Lễ hội tưởng nhớ danh nhân Nguyễn Đình Chiểu - Báo Người Lao Động"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202607/dang-huong-tuong-niem-danh-nhan-van-hoa-nguyen-dinh-chieu-2771698/",
+          "title": "Dâng hương tưởng niệm Danh nhân văn hóa Nguyễn Đình Chiểu - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://www.vietnamplus.vn/200-nam-ngay-sinh-danh-nhan-nguyen-dinh-chieu-dao-sang-mai-giua-doi-post801286.vnp",
+          "title": "200 năm ngày sinh danh nhân Nguyễn Đình Chiểu: Đạo sáng mãi giữa đời"
+        }
+      ]
+    },
+    "le-hoi-cung-bien-my-long": {
+      "summary": "Lễ hội Cúng biển Mỹ Long (Nghinh Ông) tổ chức hằng năm từ ngày 10–12 tháng 5 âm lịch tại Miếu Bà Chúa Xứ và cửa biển Cung Hầu, xã Mỹ Long, tỉnh Vĩnh Long.",
+      "description": "Lễ hội Cúng biển Mỹ Long (thường gọi Lễ hội Nghinh Ông Mỹ Long) là sinh hoạt tín ngưỡng biển truyền thống có lịch sử hình thành hơn 100 năm của cộng đồng ngư dân vùng cửa sông Cổ Chiên – cửa biển Cung Hầu tại xã Mỹ Long, tỉnh Vĩnh Long. Năm 2013, Bộ Văn hóa, Thể thao và Du lịch đưa Lễ hội Cúng biển Mỹ Long vào Danh mục Di sản văn hóa phi vật thể quốc gia.\n\n## Nghi thức nghinh Nam Hải và Lễ Tống tàu ra biển\nTrọng tâm phần lễ diễn ra theo đúng hồ sơ di sản tại khuôn viên Miếu Bà Chúa Xứ xã Mỹ Long và khu neo đậu tàu thuyền Vàm Lầu, kéo dài từ mùng 10 đến 12 tháng 5 âm lịch (năm 2026 chuỗi hoạt động diễn ra từ ngày 20 đến 26/6 dương lịch). Các nghi lễ chính gồm lễ viếng Bia Đồng Khởi, lễ tế tại Miếu Bà Chúa Xứ, nghi thức nghinh Nam Hải rước sắc trên biển, cúng Chiến sĩ và Thần Nông, cúng Chánh tế Bà Chúa Xứ, Nghinh Ngũ phương trên bộ và cúng binh. Vào trưa ngày 12 tháng 5 âm lịch, Ban Quản trị Hội Miếu tiến hành Lễ Tống tàu mang lễ vật truyền thống như heo trắng, gạo, muối, chén bát ra cửa biển Cung Hầu giữa tiếng chiêng trống cầu cho sóng yên gió lặng và mùa đánh bắt bình an.\n\n## Phần hội gắn kết cộng đồng ngư dân ven biển\nNgoài phần lễ cổ truyền, ban tổ chức duy trì chương trình nghệ thuật cải lương, đờn ca tài tử, hát bội, trưng bày sản phẩm OCOP và ẩm thực địa phương phục vụ miễn phí hàng ngàn lượt người dân và khách thập phương.\n\n## Địa điểm và khung thời gian tham dự\nCác hoạt động tập trung tại Miếu Bà Chúa Xứ và cửa biển xã Mỹ Long từ mùng 10 đến 12 tháng 5 âm lịch hằng năm.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202606/khai-mac-le-hoi-cung-bien-my-long-8ac44b3/",
+          "title": "Khai mạc Lễ hội Cúng biển Mỹ Long - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202606/le-tong-tau-ra-bien-va-be-mac-le-hoi-cung-bien-my-long-f4136f6/",
+          "title": "Lễ Tống tàu ra biển và bế mạc Lễ hội Cúng biển Mỹ Long - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202606/nhieu-hoat-dong-dac-sac-tai-le-hoi-cung-bien-my-long-19230b2/",
+          "title": "Nhiều hoạt động đặc sắc tại Lễ hội Cúng biển Mỹ Long - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/xa-hoi/202606/le-tong-tau-ra-bien-va-be-mac-le-hoi-cung-bien-my-long-f4136f6/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Đông đảo người dân theo dõi Lễ Tống tàu ra biển bế mạc Lễ hội Cúng biển Mỹ Long năm 2026 tại Miếu Bà Chúa Xứ"
+      }
+    },
+    "le-hoi-nguyen-tieu-o-tra-cu": {
+      "summary": "Lễ hội Nguyên tiêu ở Trà Cú (hơn 120 năm tuổi) là sinh hoạt tín ngưỡng chung của ba dân tộc Hoa – Kinh – Khmer tại xã Đại An và xã Trà Cú, được ghi danh Di sản văn hóa phi vật thể quốc gia.",
+      "description": "Lễ hội Nguyên tiêu ở Trà Cú là lễ hội cổ truyền có lịch sử hơn 120 năm hình thành và duy trì tại địa bàn xã Đại An và xã Trà Cú, tỉnh Vĩnh Long. Khởi nguồn từ tín ngưỡng truyền thống rằm tháng Giêng của cộng đồng người Hoa địa phương, trải qua quá trình cộng cư lâu dài, sự kiện từng bước trở thành ngày hội văn hóa chung của ba dân tộc Hoa, Kinh và Khmer trong vùng.\n\n## Được công nhận Di sản văn hóa phi vật thể quốc gia\nSáng 3/3/2026 (đúng ngày Rằm tháng Giêng năm Bính Ngọ), tại Phước Thắng Cung (xã Đại An), Sở Văn hóa, Thể thao và Du lịch tỉnh Vĩnh Long phối hợp cùng UBND xã Đại An tổ chức lễ công bố Quyết định của Bộ trưởng Bộ Văn hóa, Thể thao và Du lịch đưa “Lễ hội Nguyên tiêu ở Trà Cú” vào Danh mục Di sản văn hóa phi vật thể quốc gia. Ngay trong buổi chiều và tối cùng ngày, các nghi thức cổ truyền thu hút hàng chục ngàn lượt người dân hai xã Đại An, Trà Cú và khách thập phương tham gia.\n\n## Nghi thức tại các cơ sở tín ngưỡng Hoa – Kinh – Khmer\nLễ hội diễn ra đồng thời tại nhiều thiết chế tín ngưỡng trong vùng như Phước Thắng Cung, Bảo An miếu, Thánh thất Đại An và Tân Hưng Cung. Trong không gian lễ hội có nghi thức thỉnh lộc, rải gạo muối cầu xua điều xấu, rước kiệu và các màn múa lân sư rồng cầu cho mưa thuận gió hòa, mùa màng no đủ, gia đạo bình an.\n\n## Thời điểm tổ chức hằng năm\nLễ hội diễn ra tập trung quanh ngày Rằm tháng Giêng âm lịch (15/1 âm lịch) tại xã Đại An và xã Trà Cú, tỉnh Vĩnh Long.",
+      "source": [
+        {
+          "url": "https://dsvh.gov.vn/le-hoi-nguyen-tieu-o-tra-cu-tinh-vinh-long-duoc-dua-vao-danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-22344",
+          "title": "Lễ hội Nguyên tiêu ở Trà Cú, tỉnh Vĩnh Long được đưa vào danh mục Di sản văn hóa phi vật thể quốc gia"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202603/cong-bo-quyet-dinh-dua-le-hoi-nguyen-tieu-o-tra-cu-vao-danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-ba52ad3/",
+          "title": "Công bố quyết định đưa “Lễ hội Nguyên Tiêu ở Trà Cú” vào danh mục di sản văn hóa phi vật thể quốc gia - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/phong-su-anh/202603/di-san-van-hoa-phi-vat-the-quoc-gia-le-hoi-nguyen-tieu-b955ae0/",
+          "title": "Di sản văn hóa phi vật thể quốc gia- Lễ hội Nguyên Tiêu - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://www.sggp.org.vn/le-hoi-nguyen-tieu-o-tra-cu-duoc-dua-vao-danh-muc-di-san-van-hoa-phi-vat-the-quoc-gia-post840869.html",
+          "title": "Lễ hội Nguyên tiêu ở Trà Cú được đưa vào Danh mục Di sản văn hóa phi vật thể quốc gia | BÁO SÀI GÒN GIẢI PHÓNG"
+        }
+      ]
+    },
+    "sen-dolta": {
+      "summary": "Lễ Sêne Đôlta diễn ra từ ngày 29/8 đến mùng 1/9 âm lịch hằng năm, dịp lễ báo hiếu ông bà tổ tiên và cầu siêu tại chùa của đồng bào Khmer tỉnh Vĩnh Long.",
+      "description": "Lễ Sêne Đôlta là lễ báo hiếu ông bà tổ tiên truyền thống của đồng bào Khmer Nam Bộ, giữ vị trí một trong ba đại lễ lớn trong năm bên cạnh Tết Chôl Chnăm Thmây và Lễ hội Ok Om Bok. Theo số liệu Báo Vĩnh Long tháng 10/2026, trên địa bàn tỉnh hiện có gần 416.900 đồng bào Khmer (chiếm trên 10,4% dân số toàn tỉnh), sinh sống tập trung tại 30 xã, phường với hệ thống 156 ngôi chùa Phật giáo Nam tông Khmer.\n\n## Nghi thức cúng ông bà và cầu siêu tại chùa\nLễ Sêne Đôlta thường diễn ra từ ngày 29 tháng 8 đến mùng 1 tháng 9 âm lịch (hoặc kéo dài theo tập quán phum sóc). Trong những ngày này, các gia đình dọn dẹp bàn thờ tổ tiên, chuẩn bị những món lễ vật truyền thống như bánh tét nếp cẩm, bánh gừng, chè thốt nốt, cơm vắt cùng hoa quả để dâng cúng tại gia và mang đến chánh điện chùa thỉnh chư tăng tụng kinh cầu siêu (Bansukul) cho người đã khuất.\n\n## Tống tiễn tai ách và chăm lo cộng đồng phum sóc\nKhép lại phần lễ, người dân thực hiện nghi thức rước đón và tống tiễn ông bà trên những chiếc thuyền bè kết bằng bẹ chuối bày lễ vật tượng trưng, gửi gắm mong ước gia đạo bình yên và vụ mùa thuận lợi. Vào dịp Sêne Đôlta hằng năm (như tháng 10/2026 tại xã Châu Thành, phường Trà Vinh và phường Nguyệt Hóa), lãnh đạo tỉnh tổ chức nhiều đoàn thăm hỏi, tặng quà chư tăng, ban quản trị chùa và các gia đình chính sách vùng đồng bào Khmer.\n\n## Không gian sinh hoạt lễ hội\nCác nghi thức diễn ra trang nghiêm tại hệ thống chùa Phật giáo Nam tông Khmer và gia đình người dân từ 06:00 đến 19:30 trong dịp đại lễ.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202610/chu-tich-ubnd-tinh-tran-tri-quang-tham-chuc-mung-dong-bao-khmer-nhan-dip-sene-dolta-nam-2026-5df48fb/",
+          "title": "Chủ tịch UBND tỉnh Trần Trí Quang thăm, chúc mừng đồng bào Khmer nhân dịp Sêne Đôlta năm 2026 - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202610/pho-bi-thu-tinh-uy-lam-minh-dang-tham-chuc-mung-nhan-dip-sene-dolta-nam-2026-ae96e6f/",
+          "title": "Phó Bí thư Tỉnh ủy Lâm Minh Đằng thăm, chúc mừng nhân dịp Sêne Đôlta năm 2026 - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202610/quan-tam-cham-lo-doi-song-vung-dong-bao-khmer-2232990/",
+          "title": "Quan tâm, chăm lo đời sống vùng đồng bào Khmer - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ]
+    },
+    "festival-gach-gom-do-kinh-te-xanh-tinh-vinh-long-vinh-long": {
+      "summary": "Festival Gạch Gốm Đỏ – Kinh tế Xanh tỉnh Vĩnh Long lần I diễn ra từ 16–23/11/2024 tại vùng lò gạch trăm tuổi kênh Thầy Cai (xã Nhơn Phú) và đường Võ Văn Kiệt.",
+      "description": "Festival Gạch Gốm Đỏ – Kinh tế Xanh tỉnh Vĩnh Long lần I do UBND tỉnh Vĩnh Long tổ chức từ ngày 16 đến 23/11/2024 tại làng nghề gạch gốm truyền thống dọc kênh Thầy Cai (xã Nhơn Phú, vùng Mang Thít trước 07/2025) và tuyến đường Võ Văn Kiệt. Sự kiện khai mạc tối 16/11 với sự tham dự của Phó Thủ tướng Chính phủ Hồ Đức Phớc, lãnh đạo các bộ, ngành trung ương và đông đảo người dân.\n\n## Sân khấu sà lan trên sông và 700 gian hàng trưng bày\nBan tổ chức bố trí sân khấu nổi trên chiếc sà lan trọng tải 3.000 tấn neo ngay giữa không gian hàng trăm tháp lò gạch nung hình nón cụt bên kênh Thầy Cai. Toàn bộ không gian sự kiện kết nối quy mô khoảng 700–800 gian hàng hội chợ công thương, nông nghiệp và du lịch mở rộng ra trục đường Võ Văn Kiệt, trưng bày hơn 1.000 tác phẩm gốm đỏ cùng các mô hình trình diễn kỹ thuật nung gốm truyền thống bằng củi trấu.\n\n## Gắn kết Đề án Di sản đương đại Mang Thít và kinh tế xanh\nPhát biểu tại lễ khai mạc và tổng kết trên Báo Vĩnh Long, đại diện Chính phủ và tỉnh nhấn mạnh sự kiện vừa tôn vinh nghề gạch gốm trăm năm tuổi gắn với Đề án Di sản đương đại Mang Thít, vừa cam kết phát triển kinh tế tuần hoàn và du lịch di sản xanh. Dịp này, sự kiện ẩm thực trong khuôn khổ festival còn xác lập kỷ lục Việt Nam với 102 món chế biến từ tàu hủ ky của địa phương.\n\n## Dấu ấn quy hoạch điểm đến văn hóa\nTừ thành công của lần tổ chức năm 2024, tỉnh định hướng duy trì định kỳ hoạt động văn hóa – kinh tế này nhằm phát huy giá trị vùng gạch gốm kênh Thầy Cai.",
+      "source": [
+        {
+          "url": "https://dantoc.vietnamtourism.gov.vn/dac-sac-festival-gach-gom-do-kinh-te-xanh-tinh-vinh-long-lan-i-nam-2024/",
+          "title": "Đặc sắc Festival Gạch Gốm đỏ - Kinh tế xanh tỉnh Vĩnh Long lần I năm 2024 - Chuyên trang du lịch vùng đồng bào dân tộc thiểu số và miền núi"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/du-lich/202502/ky-vong-nang-tamdi-san-lang-nghegach-gom-do-0f23a4f/",
+          "title": "Kỳ vọng nâng tầm di sản làng nghề gạch gốm đỏ - Vĩnh Long Online"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/tin-moi/202411/tu-thanh-cong-festival-gach-gom-do-dau-tien-9310ba6/",
+          "title": "Từ thành công festival gạch gốm đỏ đầu tiên - Vĩnh Long Online"
+        }
+      ]
+    },
+    "hoi-thi-giong-ca-cai-luong-ut-tra-on": {
+      "summary": "Hội thi giọng ca cải lương Giải Út Trà Ôn do Đài Phát thanh – Truyền hình Vĩnh Long phối hợp địa phương tổ chức định kỳ nhằm tìm kiếm và bồi dưỡng giọng ca vọng cổ vùng ĐBSCL.",
+      "description": "Hội thi giọng ca cải lương Giải Út Trà Ôn mang tên Nghệ sĩ Nhân dân Út Trà Ôn (Nguyễn Thành Út, 1919–2001) — người con của ấp Đồng Hậu, vùng Trà Ôn, tỉnh Vĩnh Long từng được báo chí trước năm 1975 xưng tặng danh hiệu “Vua vọng cổ”. Chương trình do Đài Phát thanh và Truyền hình Vĩnh Long (nay là Báo và Phát thanh, Truyền hình Vĩnh Long) phối hợp cùng địa phương Trà Ôn tổ chức định kỳ.\n\n## Thể lệ thi diễn qua ba vòng chuyên môn nghiêm ngặt\nTheo tư liệu tường thuật mùa giải trên Báo Vĩnh Long, thí sinh đến từ nhiều tỉnh, thành Đồng bằng sông Cửu Long và Đông Nam Bộ phải trải qua vòng sơ tuyển, bán kết trước khi chọn 10 gương mặt bước vào hai đêm chung kết xếp hạng tại Trung tâm Văn hóa – Thể thao Trà Ôn (phát sóng trực tiếp vào khung giờ 19:00–22:30). Ở vòng chung kết, thí sinh dự thi ba phần bắt buộc gồm ca tân cổ giao duyên, bốc thăm trình bày trực tiếp một lớp bài bản vắn thuộc điệu Oán hoặc ngoại Oán (như Văn Thiên Tường, Trường Tương Tư – Phụng Hoàng cải lương) và ca diễn trích đoạn tuồng cổ.\n\n## Vườn ươm giọng ca cổ nhạc vùng đồng bằng sông Cửu Long\nTrải qua nhiều mùa tổ chức (tiêu biểu các đợt chung kết năm 2015 thu hút thí sinh từ Bến Tre, Bình Dương, Đồng Tháp, Tây Ninh, Hậu Giang và TP.HCM), giải thưởng trở thành sân chơi chuyên môn uy tín giúp nhiều giọng ca trẻ rèn luyện kỹ thuật nhịp phách, hơi vọng cổ chuẩn mực.\n\n## Dấu ấn văn hóa gắn với vùng đất Trà Ôn\nHội thi góp phần gìn giữ truyền thống đờn ca tài tử và nghệ thuật cải lương tại quê hương NSND Út Trà Ôn.",
+      "source": [
+        {
+          "url": "https://thvl.vn/thoi-su-thvl/tin-dia-phuong/ket-thuc-hoi-thi-giong-ca-cai-luong-giai-ut-tra-on-nam-2015/",
+          "title": "Kết thúc hội thi giọng ca cải lương giải Út Trà Ôn năm 2015 - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/hoi-thi-giong-ca-cai-luong-giai-ut-tra-on-2015-trailer.html",
+          "title": "Hội thi giọng ca cải lương giải Út Trà Ôn 2015 (Trailer) - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/201512/ngay-30-3112-vong-chung-ket-hoi-thi-giong-ca-cai-luong-giai-ut-tra-on-2647841/",
+          "title": "Vòng chung kết hội thi Giọng ca cải lương Giải Út Trà Ôn - Vĩnh Long Online"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/tin-moi/202411/suc-song-moi-cua-nghe-thuat-don-ca-tai-tu-4617fbe/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Nghệ sĩ trẻ song ca vọng cổ cùng ban nhạc cổ truyền trên sân khấu Vĩnh Long, tiếp nối mạch giải Út Trà Ôn"
+      }
+    },
+    "lang-ong-tien-quan-thong-che-dieu-bat-tuong-quan-nguyen-van-": {
+      "summary": "Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn diễn ra vào mùng 3–4 tháng Giêng âm lịch tại ấp Giồng Thanh Bạch, xã Thiện Mỹ, được công nhận Di sản phi vật thể quốc gia.",
+      "description": "Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn tổ chức hằng năm vào hai ngày mùng 3 và mùng 4 tháng Giêng âm lịch tại khu Lăng Ông thuộc ấp Giồng Thanh Bạch, xã Thiện Mỹ (vùng Trà Ôn trước 07/2025), tỉnh Vĩnh Long. Lễ hội đã được công nhận là Di sản văn hóa phi vật thể quốc gia, tưởng nhớ danh tướng người Khmer Nguyễn Văn Tồn (tên gốc Thạch Duồng, 1763–1820) có công khai khẩn vùng Trà Ôn – Mang Thít – Cầu Kè và tham gia đào kênh Vĩnh Tế.\n\n## Không gian hội tụ tín ngưỡng ba dân tộc Kinh – Hoa – Khmer\nMỗi dịp đầu xuân, hàng ngàn người dân Kinh, Hoa, Khmer từ vùng Trà Ôn, Cầu Kè, Trà Vinh, Sóc Trăng và Cần Thơ tề tựu về Lăng Ông từ 07:00 đến 17:00 để dâng hương, kính dâng lễ vật tri ân tiền nhân mở cõi. Trong phần lễ và phần hội, các đoàn nghệ thuật dân gian trình diễn song hành nhiều loại hình truyền thống đặc trưng của ba cộng đồng như hát bội của người Kinh, dàn nhạc ngũ âm và múa trống Sa-dăm của người Khmer cùng múa lân sư rồng Tùa Lầu Cấu của người Hoa.\n\n## Hội thao đầu xuân và sinh hoạt cộng đồng vùng Trà Ôn\nCùng với nghi thức tế lễ trang nghiêm do đoàn lãnh đạo tỉnh và Ban Quản trị Lăng Ông thực hiện, địa phương tổ chức các môn hội thao dân gian sôi nổi như kéo co, đẩy gậy, bóng chuyền và nhảy bao bố giữa các xã vùng Trà Ôn, thu hút đông đảo thanh thiếu niên và bà con dự xem.\n\n## Thời điểm hành hương và tham dự\nKhu di tích Lăng Ông tại ấp Giồng Thanh Bạch, xã Thiện Mỹ đón khách thập phương hành hương quanh năm và đông nhất vào hai ngày chính hội mùng 3–4 tháng Giêng âm lịch.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/multimedia/202502/dac-sac-le-hoi-lang-ong-tien-quan-thong-che-dieu-bat-1dc30aa/",
+          "title": "Đặc sắc lễ hội Lăng ông Tiền quân Thống chế Điều bát - Vĩnh Long Online"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/the-thao/201402/tra-on-be-mac-hoi-thao-le-hoi-lang-ong-thong-che-dieu-bat-2553028/",
+          "title": "Trà Ôn: Bế mạc Hội thao lễ hội Lăng Ông Thống chế Điều bát - Vĩnh Long Online"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/the-thao/201402/tra-on-khai-mac-giai-the-thao-le-hoi-lang-ong-thong-che-dieu-bat-2553029/",
+          "title": "Trà Ôn: Khai mạc giải thể thao lễ hội Lăng Ông Thống chế Điều bát - Vĩnh Long Online"
+        }
+      ]
+    },
+    "le-chol-chhnam-thmay": {
+      "summary": "Tết Chôl Chnăm Thmây diễn ra trong ba ngày 13–15/4 dương lịch tại hơn 140 chùa Phật giáo Nam tông Khmer trên địa bàn tỉnh Vĩnh Long, đón năm mới theo lịch cổ truyền.",
+      "description": "Lễ Chôl Chnăm Thmây (Tết cổ truyền đón năm mới của đồng bào Khmer Nam Bộ) diễn ra thường niên trong ba ngày từ 13 đến 15 tháng 4 dương lịch (hoặc bốn ngày vào năm nhuận) tại hệ thống hơn 140 ngôi chùa Phật giáo Nam tông Khmer ở tỉnh Vĩnh Long. Sự kiện đánh dấu thời điểm chuyển giao giữa mùa nắng và mùa mưa, mở đầu chu kỳ canh tác nông nghiệp mới của cư dân phum sóc.\n\n## Nghi thức truyền thống qua ba ngày Tết cổ truyền\nNgày thứ nhất (Maha Songkran), bà con trong trang phục truyền thống mang lễ vật, nhang đèn đến chùa dự lễ rước Đại lịch mới, chào đón vị thần năm mới Têvađa. Ngày thứ hai (Wanabat), phật tử dâng cơm sáng và trưa cho chư tăng rồi thực hiện nghi lễ đắp núi cát tích phước (Puôn Phnom Khsách) trong sân chùa. Ngày thứ ba (Lơng Săk), mọi người tham dự lễ tắm tượng Phật bằng nước ướp hoa thơm và tắm chúc thọ các vị sư cao niên nhằm cầu quốc thái dân an, gia đình khỏe mạnh.\n\n## Sinh hoạt văn hóa cộng đồng và thăm hỏi dịp Tết\nTrong khuôn viên các ngôi chùa như chùa Kompong (phường Trà Vinh), chùa Âng (phường Nguyệt Hóa) hay các chùa tại xã Hàm Giang, Đôn Châu, tiếng trống Sa-dăm, nhạc ngũ âm và các điệu múa Lâm Thôn tạo không khí vui tươi gắn kết bà con. Dịp Chôl Chnăm Thmây tháng 4/2026, lãnh đạo Tỉnh ủy, HĐND và UBND tỉnh Vĩnh Long đã tổ chức nhiều đoàn đến thăm, tặng quà chư tăng và gia đình chính sách đồng bào Khmer.\n\n## Thời điểm tham quan không gian lễ hội\nCác nghi thức tập trung từ 13 đến 15 tháng 4 dương lịch hằng năm tại các chùa Khmer trên toàn tỉnh.",
+      "source": [
+        {
+          "url": "https://vinhlong.gov.vn/du-khach-old/le-hoi-truyen-thong",
+          "title": "Lễ hội truyền thống"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202604/bi-thu-tinh-uy-tran-van-lau-tham-chuc-mung-chol-chnam-thmay-nam-2026-9e80572/",
+          "title": "Bí thư Tỉnh ủy- Trần Văn Lâu thăm, chúc mừng Chôl Chnăm Thmây năm 2026 - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202604/dong-chi-nguyen-van-tuan-chuc-mung-chol-chnam-thmay-tai-2-xa-ham-giang-va-don-chau-5a827d0/",
+          "title": "Đồng chí Nguyễn Văn Tuấn chúc mừng Chôl Chnăm Thmây tại 2 xã Hàm Giang và Đôn Châu - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ]
+    },
+    "le-gio-phan-thanh-gian-tai-van-thanh-mieu": {
+      "summary": "Lễ giỗ cụ Phan Thanh Giản tổ chức hằng năm vào mùng 4–5 tháng 7 âm lịch tại Tụy Văn Lâu trong Văn Thánh Miếu Vĩnh Long, kết hợp trao học bổng khuyến học cho học sinh vượt khó.",
+      "description": "Lễ giỗ cụ Phan Thanh Giản diễn ra trang nghiêm hằng năm vào hai ngày mùng 4 và mùng 5 tháng 7 âm lịch tại Di tích lịch sử – văn hóa cấp quốc gia Văn Thánh Miếu (đường Trần Phú, phường Phước Hậu, tỉnh Vĩnh Long). Năm 2025 đánh dấu lễ giỗ lần thứ 158 (ngày 27/8/2025) và năm 2026 đánh dấu lễ giỗ lần thứ 159 (ngày 17/8/2026), do Ban Quản lý di tích Văn Thánh Miếu phối hợp cùng dòng họ Phan và Hội Khuyến học tỉnh tổ chức.\n\n## Tưởng nhớ vị Tiến sĩ đầu tiên của đất Nam Kỳ\nPhan Thanh Giản (12/10/1796–1867) quê làng Bảo Thạnh (tổng Bảo Trị, phủ Hoằng Trị, tỉnh Vĩnh Long xưa), đỗ Cử nhân tại trường thi Gia Định năm 1825 và đỗ Đệ tam giáp đồng Tiến sĩ khoa Bính Tuất (1826) ở kinh đô Huế, trở thành vị Tiến sĩ đầu tiên của vùng Nam Kỳ. Giữ nhiều trọng trách triều Nguyễn và nổi tiếng thanh liêm, ông cùng Đốc học Nguyễn Thông chủ xướng xây dựng Văn Thánh Miếu Vĩnh Long giai đoạn 1864–1866 nhằm gìn giữ đạo học phương Nam trước khi tuẫn tiết năm 1867.\n\n## Trao học bổng khuyến học và giáo dục truyền thống\nTại ngôi Tụy Văn Lâu hoàn thành năm 1869 dùng làm nơi phụng thờ cụ Phan Thanh Giản, các đại biểu, nhân sĩ trí thức và đông đảo học sinh dâng hương tưởng niệm, ôn lại cuộc đời và trước tác của ông. Nhân dịp này, Hội đồng Họ Phan và Hội Khuyến học trao hàng chục suất học bổng (như 53 suất trị giá mỗi suất 2 triệu đồng năm 2025) động viên học sinh vượt khó học giỏi trên địa bàn tỉnh.\n\n## Khung giờ dâng hương và tham quan\nTrong hai ngày đại lễ mùng 4–5/7 âm lịch, Văn Thánh Miếu mở cửa từ 07:00 đến 17:00 để người dân và du khách vào dâng hương miễn phí.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202608/di-tich-van-thanh-mieu-to-chuc-le-gio-lan-thu-159-cu-phan-thanh-gian-de91e49/",
+          "title": "Di tích Văn Thánh miếu tổ chức lễ giỗ lần thứ 159 cụ Phan Thanh Giản - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202508/van-thanh-mieu-to-chuc-le-gio-lan-thu-158-cu-phan-thanh-gian-b9e2695/",
+          "title": "Văn Thánh Miếu tổ chức lễ giỗ lần thứ 158 cụ Phan Thanh Giản - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ]
+    },
+    "le-hoi-dom-long-neak-ta": {
+      "summary": "Lễ hội Đom Lơng Néak Tà (cúng Ông Tà) diễn ra khoảng tháng 3–5 âm lịch tại các miễu thờ khắp phum sóc Khmer tỉnh Vĩnh Long, được công nhận Di sản văn hóa phi vật thể quốc gia năm 2024.",
+      "description": "Lễ hội Đom Lơng Néak Tà (còn gọi Lễ hội Ông Tà) là sinh hoạt tín ngưỡng dân gian lâu đời của đồng bào Khmer nhằm bày tỏ lòng biết ơn vị thần bảo hộ phum sóc (Néak Tà) và cầu mưa thuận gió hòa lúc giao mùa nắng sang mưa. Ngày 21/2/2024, Bộ Văn hóa, Thể thao và Du lịch ký Quyết định công nhận Lễ hội Đom Lơng Néak Tà là Di sản văn hóa phi vật thể quốc gia (tổ chức lễ công bố vào tháng 4/2024).\n\n## Nghi thức dựng rạp và mâm cúng Bai Sây tại miễu cổ\nTheo Phó Giám đốc Sở Văn hóa, Thể thao và Du lịch Thạch Bồi và tư liệu Báo Vĩnh Long, lễ hội có nhiều điểm tương đồng với lễ Kỳ yên – Hạ điền ở đình người Việt nhưng mang dấu ấn nghi lễ riêng của phum sóc Khmer. Trước đây lễ kéo dài nhiều ngày, hiện nay đa phần tổ chức gói gọn trong hai ngày khoảng từ tháng 3 đến tháng 5 âm lịch tại các miễu Ông Tà dưới gốc cây cổ thụ. Trong lễ hội, người cao tuổi hướng dẫn chuẩn bị lễ vật truyền thống gồm hoa cau, trầu thuốc, chuối xiêm, mâm Bai Sây, còn thanh niên dựng rạp và dọn dẹp nơi thờ tự.\n\n## Hòa tấu nhạc ngũ âm và múa dân gian cầu mùa\nSau phần cầu an, xin keo và đọc kinh chúc phúc do các vị à cha chủ trì, tiếng nhạc ngũ âm, trống Sa-dăm cùng các điệu múa dân gian Chằn, Khỉ vang lên quanh sân miễu. Từ sau khi được ghi danh di sản cấp quốc gia năm 2024, chính quyền và cộng đồng tại các địa phương như xã Nhị Trường, phường Hòa Thuận càng chú trọng truyền dạy nghi thức cho lớp trẻ.\n\n## Khung giờ sinh hoạt lễ hội\nCác nghi thức tế lễ và biểu diễn dân gian tại các miễu Néak Tà diễn ra tập trung từ 07:30 đến 18:00 trong hai ngày chính hội.",
+      "source": [
+        {
+          "url": "https://bvhttdl.gov.vn/tra-vinh-cong-bo-disan-vanhoa-phi-vat-the-quocgia-le-hoi-dom-long-neak-ta-20240412151301904.htm",
+          "title": "Trà Vinh: Công bố Di sản văn hóa phi vật thể Quốc gia Lễ hội Đom Lơng Néak Tà"
+        },
+        {
+          "url": "https://www.vietnamplus.vn/tra-vinh-cong-bo-di-san-van-hoa-phi-vat-the-quoc-gia-le-hoi-dom-long-neak-ta-post939723.vnp",
+          "title": "Trà Vinh: Công bố Di sản Văn hóa Phi vật thể Quốc gia Lễ hội Đom Lơng Néak Tà"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202606/ron-rang-le-hoi-dom-long-neak-ta-1e20faf/",
+          "title": "Rộn ràng lễ hội Đom Lơng Néak Tà - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202606/ron-rang-le-hoi-dom-long-neak-ta-1e20faf/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Biểu diễn múa dân gian Khmer với hình tượng nhân vật Chằn trong Lễ hội Đom Lơng Néak Tà năm 2026"
+      }
+    },
+    "le-hoi-nguyen-tieu": {
+      "summary": "Lễ hội Nguyên Tiêu vào Rằm tháng Giêng tại khu vực phường Long Châu, tỉnh Vĩnh Long gắn liền với sinh hoạt tín ngưỡng cộng đồng người Hoa tại Thất Phủ Miếu (Vĩnh An Cung – Chùa Ông).",
+      "description": "Vào đêm Rằm tháng Giêng âm lịch hằng năm, cộng đồng người Hoa cùng người dân tại khu vực phường Long Châu, tỉnh Vĩnh Long tổ chức Lễ hội Nguyên Tiêu với tâm điểm sinh hoạt tín ngưỡng đặt tại di tích Thất Phủ Miếu (còn gọi Thất Phủ Hội Quán hay Vĩnh An Cung – Chùa Ông, số 24 đường Nguyễn Chí Thanh). Đây là không gian sinh hoạt cổ truyền tại trung tâm Vĩnh Long, phân biệt rõ với Lễ hội Nguyên tiêu ở Trà Cú tại xã Đại An.\n\n## Gắn kết với lịch sử di tích Thất Phủ Miếu Vĩnh Long\nTheo tư liệu Báo Cần Thơ và Đài Phát thanh – Truyền hình Vĩnh Long, Thất Phủ Miếu hình thành từ thời nhà Nguyễn do cộng đồng người Hoa bảy phủ (Ninh Ba, Phước Châu, Chương Châu, Truyền Châu, Quảng Châu, Triều Châu và Quỳnh Châu) cùng lập nên khi giao thương sông Tiền phát triển sầm uất. Đến năm 1872, bang Phúc Kiến tái thiết cơ sở thành Vĩnh An Cung và hoàn chỉnh quy mô khoảng 800 m² qua giai đoạn xây dựng 1892–1909 dưới sự chỉ huy của nhóm thợ công trình sư Hà Tạo.\n\n## Nghi thức cúng miễu Ông và sinh hoạt cộng đồng đầu năm\nTheo cổng thông tin du lịch tỉnh Vĩnh Long, nghi thức cúng miễu Ông trong cộng đồng Việt – Hoa tuân theo lễ nghi cổ truyền gồm lễ Thỉnh Tro, Tiền Yết, Chánh Cúng, Tiên Sư và Tiền Vãng kết hợp lễ vía Quan Công cùng lễ cầu an xá tội vào rằm tháng Giêng. Không gian miếu treo đèn lồng đỏ, múa lân sư rồng và đón khách thập phương đến dâng hương cầu bình an, làm ăn thuận lợi suốt năm mới.\n\n## Địa điểm sinh hoạt truyền thống\nDi tích Thất Phủ Miếu tại phường Long Châu mở cửa đón người dân đến chiêm bái hằng ngày và nhộn nhịp nhất trong dịp Rằm tháng Giêng.",
+      "source": [
+        {
+          "url": "https://vinhlong.gov.vn/du-khach-old/le-hoi-truyen-thong",
+          "title": "Lễ hội truyền thống"
+        },
+        {
+          "url": "https://baotangvinhlong.vn/bai-viet-nghien-cuu-67150/le-via-quan-cong-tai-di-tich-that-phu-mieu-587010",
+          "title": "LỄ VÍA QUAN CÔNG TẠI DI TÍCH THẤT PHỦ MIẾU"
+        },
+        {
+          "url": "https://baocantho.com.vn/that-phu-mieu-o-vinh-long-a171609.html",
+          "title": "Thất Phủ miếu ở Vĩnh Long - Báo Cần Thơ Online"
+        },
+        {
+          "url": "https://thvl.vn/that-phu-mieu-chua-ong.html",
+          "title": "Thất Phủ miếu (Chùa Ông) - Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Cần Thơ",
+        "image_source_url": "https://baocantho.com.vn/that-phu-mieu-o-vinh-long-a171609.html",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Cần Thơ",
+        "image_author": "Ảnh tư liệu Báo Cần Thơ",
+        "image_caption": "Mặt tiền Thất Phủ Miếu (Vĩnh An Cung) tại trung tâm Vĩnh Long, nơi diễn ra sinh hoạt Lễ hội Nguyên Tiêu hằng năm"
+      }
+    },
+    "le-hoi-van-thanh-mieu": {
+      "summary": "Lễ hội truyền thống Văn Thánh Miếu tại phường Phước Hậu, tỉnh Vĩnh Long được công nhận Di sản văn hóa phi vật thể quốc gia ngày 21/2/2024 với hai kỳ đại lễ Xuân Đinh và Thu Đinh.",
+      "description": "Lễ hội truyền thống Văn Thánh Miếu tổ chức định kỳ tại Di tích lịch sử – văn hóa cấp quốc gia Văn Thánh Miếu Vĩnh Long (đường Trần Phú, phường Phước Hậu, tỉnh Vĩnh Long). Ngày 21/2/2024, Bộ trưởng Bộ Văn hóa, Thể thao và Du lịch ký Quyết định ghi danh Lễ hội truyền thống – Lễ hội Văn Thánh Miếu vào Danh mục Di sản văn hóa phi vật thể quốc gia.\n\n## Kế thừa điển lễ Quốc Tử Giám phương Nam từ năm 1866\nVăn Thánh Miếu Vĩnh Long khởi công năm 1864 và hoàn thành năm 1866 theo chủ xướng của Kinh lược sứ Phan Thanh Giản và Đốc học Nguyễn Thông, từng được triều đình Huế cấp 20 miếu phu trông nom và ban hành điển lễ tế tự chính thống như trung tâm văn hóa khu vực Tây Nam Kỳ. Từ Hội Văn Thánh Miếu và Hội Chấn hưng Văn Thánh Miếu xưa đến ngành văn hóa hiện nay, hệ thống nghi lễ tại điện Đại Thành và Tụy Văn Lâu vẫn được bảo tồn tương đối nguyên vẹn.\n\n## Chu kỳ Xuân Đinh, Thu Đinh và các hoạt động văn hóa\nHằng năm, di tích tổ chức hai kỳ tế Khổng Tử và các bậc Tiên hiền gồm Lễ Xuân Đinh vào ngày Đinh đầu tháng 2 âm lịch (năm 2026 tổ chức ngày 24/3) và Lễ Thu Đinh vào ngày Đinh cuối tháng 8 âm lịch, xen kẽ lễ giỗ cụ Phan Thanh Giản (mùng 4–5/7 âm lịch) và lễ cúng vọng trung thần liệt tử (12–13/10 âm lịch). Trong phần hội, Sở Văn hóa, Thể thao và Du lịch tổ chức viết thư pháp, trình diễn đờn ca tài tử, hát bội, thể dục dưỡng sinh và sinh hoạt tìm hiểu lịch sử địa phương.\n\n## Thời gian mở cửa di tích\nKhuôn viên Văn Thánh Miếu tại phường Phước Hậu mở cửa đón khách tham quan hằng ngày.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202402/le-hoi-truyen-thong-le-hoi-van-thanh-mieu-duoc-cong-nhan-di-san-van-hoa-phi-vat-the-quoc-gia-3180733/",
+          "title": "Lễ hội truyền thống- Lễ hội Văn Thánh Miếu được công nhận Di sản văn hoá phi vật thể quốc gia - Vĩnh Long Online"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202603/le-xuan-dinh-net-dep-van-hoa-tai-di-tich-van-thanh-mieu-2023470/",
+          "title": "Lễ Xuân Đinh- nét đẹp văn hóa tại di tích Văn Thánh miếu - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202503/nhieu-hoat-dong-tai-le-hoi-xuan-dinh-di-tich-van-thanh-mieu-e1f30f4/",
+          "title": "Nhiều hoạt động tại lễ hội Xuân đinh di tích Văn Thánh Miếu - Vĩnh Long Online"
+        }
+      ]
+    },
+    "ngay-hoi-thanh-tra": {
+      "summary": "Ngày hội Thanh trà lần đầu tiên tổ chức tháng 4/2025 tại xã Đông Thành (vùng Bình Minh, Vĩnh Long) tôn vinh trái thanh trà chua – ngọt đặc sản và xác lập kỷ lục 135 món ăn chế biến từ thanh trà.",
+      "description": "Ngày hội Thanh trà tỉnh Vĩnh Long lần đầu tiên được Sở Văn hóa, Thể thao và Du lịch phối hợp cùng địa phương tổ chức vào dịp tháng 4/2025 tại xã Đông Thành (vùng Bình Minh, tỉnh Vĩnh Long), nằm trong chuỗi hoạt động hướng tới kỷ niệm 50 năm Ngày Giải phóng miền Nam, thống nhất đất nước (30/4/1975–30/4/2025). Sự kiện đặt mục tiêu tôn vinh người trồng cây ăn trái đặc sản ven sông Hậu và kết nối tiêu thụ nông sản địa phương.\n\n## Hội thi ẩm thực và kỷ lục Việt Nam 135 món từ thanh trà\nTâm điểm của ngày hội là hội thi ẩm thực có 20 đội tham gia, mỗi đội thực hiện 7 món ăn kết hợp nguyên liệu thanh trà (gồm 1 món dự thi chấm điểm và 6 món trưng bày) để cùng công diễn xác lập kỷ lục Việt Nam “135 món ẩm thực chế biến có nguyên liệu thanh trà”. Thực khách và ban giám khảo ghi nhận nhiều món biến tấu phong phú từ mứt thanh trà, gà hấp thanh trà, gỏi, lẩu cho tới đồ uống giải nhiệt và tráng miệng.\n\n## Giá trị nông sản từ giống thanh trà chua đến thanh trà ngọt Năm Cập\nBên cạnh giống thanh trà chua truyền thống, phóng sự Báo Vĩnh Long ghi nhận bước chuyển đáng chú ý từ giống thanh trà ngọt do nhà nông Năm Cập dày công tuyển chọn và nhân giống, giúp nâng giá trị kinh tế cho nhà vườn vùng Đông Thành – Bình Minh. Khuôn khổ ngày hội còn bố trí gian hàng trưng bày sản phẩm OCOP và trình diễn làm tàu hủ ky Mỹ Hòa.\n\n## Khung giờ tham quan gian hàng\nKhu vực lễ hội và gian hàng trái cây phục vụ khách tham quan, thưởng thức đặc sản trong khung giờ 07:30–18:30 trong các ngày diễn ra sự kiện.",
+      "source": [
+        {
+          "url": "https://thvl.vn/ngay-hoi-thanh-tra-ton-vinh-gioi-thieu-trai-cay-dac-san-quang-ba-du-lich-vinh-long.html",
+          "title": "Ngày hội thanh trà: Tôn vinh giới thiệu trái cây đặc sản, quảng bá du lịch Vĩnh Long - Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/tin-moi/202504/bat-mat-thom-ngon-mon-an-tu-thanh-tra-binh-minh-6a22db4/",
+          "title": "Bắt mắt, thơm ngon món ăn từ thanh trà Bình Minh - Báo điện tử Báo và Đài PTTH tỉnh Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202504/blog-thi-truong-ngau-hung-cung-trai-thanh-tra-6320b83/",
+          "title": "Ngẫu hứng cùng trái thanh trà - Báo điện tử Báo và Đài PTTH tỉnh Vĩnh Long"
+        }
+      ],
+      "image_caption": "Trái thanh trà chín vàng trưng bày tại Ngày hội Thanh trà vùng Bình Minh, tỉnh Vĩnh Long năm 2025"
+    },
+    "nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre": {
+      "summary": "Di tích lịch sử quốc gia Nhà ông Nguyễn Văn Cung và Ngã ba Cây Da Đôi tại ấp Tân Hòa, xã Tân Xuân (tỉnh Vĩnh Long) ghi dấu nơi thành lập Chi bộ Đảng đầu tiên khu vực Bến Tre cuối tháng 4/1930.",
+      "description": "Di tích quốc gia “Địa điểm nhà ông Nguyễn Văn Cung và Ngã ba Cây Da Đôi” nằm tại ấp Tân Hòa, xã Tân Xuân, tỉnh Vĩnh Long (trước 07/2025 thuộc vùng Ba Tri, khu vực Bến Tre cũ), được xếp hạng Di tích lịch sử cấp quốc gia năm 1997. Đây là địa chỉ đỏ lưu dấu sự ra đời của tổ chức Đảng Cộng sản đầu tiên ở khu vực Bến Tre vào mùa xuân năm 1930.\n\n## Thành lập chi bộ tháng 4/1930 và cuộc mít tinh ngày 1/5/1930\nTheo tư liệu Báo Nhân Dân và Báo Vĩnh Long tháng 2/2026, cuối tháng 4/1930 tại ngôi nhà của ông Nguyễn Văn Cung, 11 đảng viên vốn là hội viên Hội Việt Nam Cách mạng Thanh niên họp thành lập Chi bộ Đảng Cộng sản đầu tiên khu vực Bến Tre do đồng chí Trần Văn An làm Bí thư. Ngay sau đó, ngày 1/5/1930, chi bộ lãnh đạo tổ chức cuộc mít tinh kỷ niệm Ngày Quốc tế Lao động tại Ngã ba Cây Da Đôi lân cận, thu hút hơn 200 người tham gia tuần hành đấu tranh.\n\n## Tôn tạo không gian trưng bày và sinh hoạt về nguồn\nNăm 2006, ngôi nhà trưng bày tư liệu về chi bộ Đảng đầu tiên được xây dựng trong khuôn viên di tích. Đến năm 2020, địa phương tiếp tục đầu tư mở rộng nhà trưng bày mới, cải tạo nhà truyền thống và xây dựng sân lễ phục vụ các hoạt động dâng hương. Dịp kỷ niệm 96 năm Ngày thành lập Đảng tháng 2/2026, Ban Thường vụ Tỉnh ủy Vĩnh Long và Tỉnh Đoàn Vĩnh Long đều tổ chức các đoàn về nguồn, hội thi tìm hiểu lịch sử cho đoàn viên tại đây.\n\n## Điểm giáo dục truyền thống tại xã Tân Xuân\nKhu di tích mở cửa phục vụ các đoàn khách, trường học và người dân đến dâng hương, tìm hiểu tư liệu cách mạng vùng Tân Xuân.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/tin-moi/202602/tinh-doan-vinh-long-to-chuc-hanh-trinh-ve-dia-chi-do-tai-xa-tan-xuan-2b90509/",
+          "title": "Tỉnh Đoàn Vĩnh Long tổ chức “Hành trình về địa chỉ đỏ” tại xã Tân Xuân và An Trường - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://nhandan.vn/ben-tre-ky-niem-90-nam-ngay-thanh-lap-dang-cong-san-viet-nam-post448579.html",
+          "title": "Bến Tre kỷ niệm 90 năm ngày thành lập Đảng Cộng sản Việt Nam"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/tin-moi/202602/ban-thuong-vu-tinh-uy-to-chuc-hoat-dong-ve-nguon-vieng-noi-thanh-lap-chi-bo-dang-dau-tien-cua-tinh-vinh-long-62c0e02/",
+          "title": "Ban Thường vụ Tỉnh ủy tổ chức hoạt động về nguồn, viếng nơi thành lập Chi bộ Đảng đầu tiên của tỉnh Vĩnh Long - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/tin-moi/202602/tinh-doan-vinh-long-to-chuc-hanh-trinh-ve-dia-chi-do-tai-xa-tan-xuan-2b90509/",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long",
+        "image_author": "Ảnh tư liệu Báo Vĩnh Long",
+        "image_caption": "Đoàn viên thanh niên dâng hương tại Khu di tích Ngôi nhà ông Nguyễn Văn Cung và Ngã ba Cây Da Đôi, xã Tân Xuân"
+      }
+    },
+    "toa-thanh-cao-dai-ban-chinh-dao": {
+      "summary": "Tòa thánh Cao Đài Ban Chỉnh Đạo tại phường Bến Tre, tỉnh Vĩnh Long hình thành từ năm 1934 dưới sự lãnh đạo của Đức Giáo tông Nguyễn Ngọc Tương, là trung tâm của Hội thánh Cao Đài Ban Chỉnh Đạo.",
+      "description": "Tòa thánh Cao Đài Ban Chỉnh Đạo đặt tại phường Bến Tre, tỉnh Vĩnh Long, đóng vai trò trung tâm hành đạo của Hội thánh Cao Đài Ban Chỉnh Đạo. Theo tư liệu Ban Tôn giáo Chính phủ và báo VietNamNet, đây là một trong những tổ chức Hội thánh Cao Đài có số lượng chức sắc và tín đồ đông đảo hàng đầu cả nước, chỉ đứng sau hệ phái Cao Đài Tây Ninh.\n\n## Hình thành từ năm 1934 và lịch sử Hội thánh\nHội thánh Cao Đài Ban Chỉnh Đạo được thành lập vào ngày 14 tháng 10 năm Giáp Tuất (tức 20/11/1934) do hai vị chức sắc Cửu Trùng Đài là Quyền Thượng Đầu sư Nguyễn Ngọc Tương (sau được suy tôn Đức Giáo tông) và Quyền Ngọc Đầu sư Lê Bá Trang chủ xướng nhằm chỉnh đốn nội bộ theo đường hướng hành đạo thuần túy. Trải qua hơn chín thập niên phát triển, Hội thánh quy tụ cộng đồng tín đồ rộng khắp khu vực Đồng bằng sông Cửu Long và nhiều địa phương khác.\n\n## Kiến trúc hai tháp đặc trưng và hoạt động xã hội\nCông trình Tòa thánh nổi bật với khối mặt tiền hai tháp chuông – trống vươn cao đối xứng, cổng tam quan nhiều tầng mái cùng hệ thống họa tiết đắp nổi biểu tượng tôn giáo Cao Đài và không gian chánh điện sáng rộng. Bên cạnh việc giữ gìn nghi lễ tôn giáo, Ban Đại diện Hội thánh tại tỉnh Vĩnh Long thường xuyên phối hợp cùng chính quyền tham gia các phong trào an sinh xã hội, công tác từ thiện và xây dựng đô thị văn minh (như buổi tiếp kiến lãnh đạo UBND tỉnh Vĩnh Long tháng 9/2026).\n\n## Chiêm bái và tìm hiểu kiến trúc tôn giáo\nTín đồ và khách tham quan đến Tòa thánh tại phường Bến Tre cần giữ trang phục chỉnh tề và tuân thủ nội quy khu vực hành lễ.",
+      "source": [
+        {
+          "url": "https://btgcp.gov.vn/pages/detail/11/Cao-Dai-Ban-Chinh-dao-Ben-Tre-voi-su-menh-thieng-lieng-trong-nen-Dai-dao-Tam-ky-pho-do.html",
+          "title": "Cao Đài Ban Chỉnh đạo Bến Tre với sứ mệnh thiêng liêng trong nền Đại đạo Tam kỳ phổ độ"
+        },
+        {
+          "url": "https://vietnamnet.vn/hoi-thanh-cao-dai-ban-chinh-dao-tich-cuc-lam-tu-thien-no-luc-hoan-thanh-su-menh-thieng-lieng-co-chinh-dao-cua-duc-chi-ton-821119.html",
+          "title": "Hội thánh Cao đài Ban Chỉnh đạo tích cực làm từ thiện, nỗ lực hoàn thành sứ mệnh thiêng liêng cơ chỉnh đạo của Đức Chí Tôn"
+        },
+        {
+          "url": "https://vi.wikipedia.org/wiki/Ban_Ch%E1%BB%89nh_%C4%90%E1%BA%A1o",
+          "title": "Ban Chỉnh Đạo – Wikipedia tiếng Việt"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202609/pho-chu-tich-ubnd-tinh-nguyen-quynh-thien-tiep-ban-dai-dien-hoi-thanh-cao-dai-ban-chinh-dao-tinh-vinh-long-5421808/",
+          "title": "Phó Chủ tịch UBND tỉnh Nguyễn Quỳnh Thiện tiếp Ban Đại diện Hội thánh Cao đài Ban Chỉnh đạo tỉnh Vĩnh Long - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "photo": {
+        "image_source": "VietNamNet",
+        "image_source_url": "https://vietnamnet.vn/hoi-thanh-cao-dai-ban-chinh-dao-tich-cuc-lam-tu-thien-no-luc-hoan-thanh-su-menh-thieng-lieng-co-chinh-dao-cua-duc-chi-ton-821119.html",
+        "image_license": "Trích dẫn tư liệu báo chí chính thống — VietNamNet",
+        "image_author": "Ảnh tư liệu VietNamNet",
+        "image_caption": "Ngoại thất khối mặt tiền hai tháp của Tòa thánh Cao Đài Ban Chỉnh Đạo tại phường Bến Tre, tỉnh Vĩnh Long"
+      }
+    },
+    "dinh-an-hoi": {
+      "summary": "Đình An Hội tại phường An Hội, tỉnh Vĩnh Long được sắc phong năm Thiệu Trị ngũ niên (1846), thờ ba vị Thành hoàng Bổn cảnh và là nơi tổ chức lễ Giỗ Tổ Hùng Vương cùng sinh hoạt tín ngưỡng địa phương.",
+      "description": "Đình An Hội đặt tại phường An Hội, tỉnh Vĩnh Long (vùng trung tâm Bến Tre trước 07/2025), thuộc hệ thống đình làng cổ truyền của cư dân vùng cù lao sông Tiền. Ngôi đình được triều Nguyễn ban sắc phong vào năm Thiệu Trị thứ năm (1846), gắn liền với tên tuổi người khai lập là ông Huỳnh Văn Sắc cùng quá trình quy tụ dân cư ba làng An Đức, Mỹ Hóa và Phú Khương (hợp nhất thành làng An Hội vào năm 1882).\n\n## Kết cấu nhà gỗ xuyên trính và không gian thờ tự cổ\nTheo hồ sơ địa phương, khuôn viên đình rộng khoảng 1.150 m², phần kiến trúc chính khoảng 121 m² dựng theo bố cục hình chữ Nhất gồm võ ca, sân tương, trung điện, chánh điện và hậu đình. Hệ khung nhà xuyên trính ba gian hai chái kết nối hoàn toàn bằng mộng gỗ quý không dùng đinh sắt, lợp ngói âm dương bốn góc mái uốn cong như mũi thuyền cùng các mảng bao lam, hoành phi chạm khắc đề tài rồng phượng. Chính điện tôn thờ ba vị Thành hoàng Bổn cảnh đại diện cho ba làng gốc.\n\n## Sinh hoạt lễ hội truyền thống và Giỗ Tổ Hùng Vương\nNgày nay, Ban Khánh tiết Đình An Hội duy trì đều đặn các kỳ lễ cúng truyền thống, đón các đoàn lãnh đạo tỉnh đến dâng hương chúc Tết (như tối 29 Tết tháng 2/2026) và tổ chức trọng thể lễ Giỗ Tổ Hùng Vương mùng 10 tháng 3 âm lịch (ngày 26/4/2026) với sự tham gia của chính quyền phường An Hội, các trường học và người dân.\n\n## Giờ mở cửa tham quan\nĐình An Hội mở cửa đón người dân và khách tham quan từ 07:00 đến 17:00 hàng ngày.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202602/dong-chi-ho-thi-hoang-yen-uy-vien-ban-chap-hanh-trung-uong-dang-pho-bi-thu-thuong-truc-tinh-uy-tham-chuc-tet-tai-dinh-an-hoi-va-benh-vien-nguyen-dinh-chieu-ff92f36/",
+          "title": "Đồng chí Hồ Thị Hoàng Yến- Ủy viên Ban Chấp hành Trung ương Đảng, Phó Bí thư Thường trực Tỉnh ủy thăm, chúc Tết tại Đình An Hội và Bệnh viện Nguyễn Đình Chiểu - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202604/long-trong-to-chuc-gio-to-hung-vuong-b32102a/",
+          "title": "Long trọng tổ chức Giỗ Tổ Hùng Vương - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ],
+      "image_caption": "Kiến trúc gỗ truyền thống và không gian thờ tự tại Đình An Hội, phường An Hội, tỉnh Vĩnh Long"
+    },
+    "ben-tiep-nhan-vu-khi-con-tau": {
+      "summary": "Di tích lịch sử cấp quốc gia Bến tiếp nhận vũ khí Cồn Tàu (phường Trường Long Hòa, tỉnh Vĩnh Long) từng thực hiện 10 nhiệm vụ trên tuyến Đường Hồ Chí Minh trên biển giai đoạn 1963–1966.",
+      "description": "Bến tiếp nhận vũ khí Cồn Tàu thuộc ấp Cồn Tàu, phường Trường Long Hòa, tỉnh Vĩnh Long (hợp nhất từ Phường 2 và xã Trường Long Hòa của vùng Duyên Hải trước 07/2025). Công trình nằm gần vùng cửa biển gắn với tuyến Đường Hồ Chí Minh trên biển trong kháng chiến chống Mỹ, được Bộ Văn hóa công nhận Di tích lịch sử – văn hóa cấp quốc gia vào năm 2004.\n\n## Dấu ấn đoàn tàu Không số giai đoạn 1961–1966\nTheo tư liệu Báo Vĩnh Long tháng 8/2025 và tháng 7/2026, chiều ngày 3/8/1961, sáu cán bộ chiến sĩ địa phương gồm Lê Văn Lòng, Hồ Văn In, Trần Văn Mao, Nguyễn Văn Khương, Nguyễn Văn Chấp và Ngô Văn Tôi (với các bí danh Hai Đoàn, Ba Kết, Tư Đấu, Năm Tranh, Sáu Thắng, Bảy Lợi) xuất phát giong buồm ra khơi tìm đường liên lạc với hậu phương miền Bắc, góp phần mở tuyến vận tải chiến lược trên biển. Từ năm 1963 đến 1966, hệ thống bến tiếp nhận khu vực Trà Vinh đón 16 chuyến tàu chở 689 tấn vũ khí và hàng hóa chi viện chiến trường, trong đó riêng đầu cầu Cồn Tàu đảm nhiệm 10 chuyến.\n\n## Đề xuất hồ sơ Di tích quốc gia đặc biệt\nKhu tưởng niệm rộng khoảng 1,2 ha xây dựng năm 2010 gồm bia ghi danh, sân lễ và nhà trưng bày hiện vật. Thực hiện Chương trình hành động giai đoạn 2025–2030, tỉnh Vĩnh Long đã đề xuất bổ sung Bến Cồn Tàu cùng Bến Thạnh Phong vào bộ hồ sơ khoa học đề nghị xếp hạng Quần thể Di tích quốc gia đặc biệt Đường Hồ Chí Minh trên biển.\n\n## Thời gian mở cửa tham quan\nKhu di tích tại ấp Cồn Tàu mở cửa phục vụ khách tham quan từ 07:00 đến 17:30 hàng ngày.",
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202607/khang-dinh-gia-tri-hai-ben-lich-su-duong-ho-chi-minh-tren-bien-a9138ba/",
+          "title": "Khẳng định giá trị hai bến lịch sử Đường Hồ Chí Minh trên biển - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202508/phuong-truong-long-hoa-huong-den-do-thi-van-minh-a6906f0/",
+          "title": "Phường Trường Long Hòa hướng đến đô thị văn minh - Báo điện tử Báo và phát thanh, truyền hình Vĩnh Long"
+        }
+      ]
+    },
+    "phuoc-minh-cung-chua-ong-tra-vinh": {
+      "summary": "Phước Minh Cung (Chùa Ông Trà Vinh) tại số 44 Điện Biên Phủ, phường Trà Vinh là di tích kiến trúc nghệ thuật cấp quốc gia được công nhận ngày 16/11/2005, thờ Quan Thánh Đế Quân.",
+      "description": "Phước Minh Cung (thường gọi Chùa Ông Trà Vinh) nằm tại số 44 đường Điện Biên Phủ, phường Trà Vinh, tỉnh Vĩnh Long. Được Bộ Văn hóa – Thông tin xếp hạng Di tích kiến trúc nghệ thuật cấp quốc gia ngày 16/11/2005 (sau khi công nhận cấp tỉnh năm 1995), công trình là biểu tượng văn hóa tâm linh gắn bó lâu đời với cộng đồng người Hoa cùng người Kinh và Khmer địa phương.\n\n## Bia ký lịch sử và bố cục chữ Khẩu “nội công, ngoại quốc”\nTheo phóng sự Báo Cần Thơ và Báo Tuổi Trẻ, dù bảng tóm tắt tại chùa ghi mốc kiến trúc đầu thế kỷ XX, hai tấm bia ký chữ Hán bằng đá và bằng gỗ còn lưu trong chùa ghi nhận dấu tích xây dựng từ năm Bính Thìn 1556 cùng nhiều đợt trùng tu, gần nhất vào các năm 1991 và 2000. Mặt bằng công trình bố trí theo kiểu “nội công, ngoại quốc” gồm ba tòa nhà song song là Tiền điện, Trung điện, Chính điện tạo hình chữ Tam, nối với hai dãy Tả điện và Hữu điện hai bên thành khuôn viên khép kín hình chữ Khẩu.\n\n## Nghệ thuật chạm khắc gỗ và gốm men màu\nMái chùa lợp ngói âm dương tiểu đại nhiều tầng theo kiểu “trùng thềm điệp ốc”, viền diềm ngói tráng men xanh ngọc. Trên gờ mái và đầu hồi gắn trang trí lưỡng long tranh châu, tích truyện bằng gốm men màu; bên trong hệ thống cột gỗ quý chạm nổi bát tiên, bao lam và đại tự chữ Hán tinh xảo quanh gian thờ chính Quan Thánh Đế Quân (Quan Công).\n\n## Giờ mở cửa chiêm bái\nChùa Ông Trà Vinh mở cửa miễn phí từ 06:30 đến 17:30 hàng ngày, đón đông khách thập phương vào dịp Tết, Rằm tháng Giêng và ngày vía Quan Công.",
+      "source": [
+        {
+          "url": "https://baocantho.com.vn/phuoc-minh-cung-bao-tang-kien-truc-nghe-thuat-co-cua-nguoi-hoa-tra-vinh-a20577.html",
+          "title": "Phước Minh Cung - \"Bảo tàng\" kiến trúc nghệ thuật cổ của người Hoa Trà Vinh - Báo Cần Thơ Online"
+        },
+        {
+          "url": "https://tuoitre.vn/tham-chua-ong-dep-nhat-tra-vinh-536420.htm",
+          "title": "Thăm chùa Ông đẹp nhất Trà Vinh - Tuổi Trẻ Online"
+        },
+        {
+          "url": "https://danviet.vn/phuoc-minh-cung-o-tra-vinh-noi-nguoi-hoa-tho-vi-tuong-noi-tieng-nao-thoi-tam-quoc-o-trung-quoc-20230314120309355-d1080803.html",
+          "title": "Phước Minh Cung ở Trà Vinh, nơi người Hoa thờ một ông tướng nổi tiếng thời Tam quốc của Trung Quốc"
+        }
+      ]
+    }
+  }
+}

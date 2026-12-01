@@ -44,7 +44,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình An Hội](https://vinhlong360.vn/dia-diem/dinh-an-hoi)
 - **Mã ID**: `dinh-an-hoi` | **Phân loại**: `history` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2368, 106.3770]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sắc phong Thiệu Trị ngũ niên (1846), do Huỳnh Văn Sắc — quan chức triều Nguyễn — sáng lập. Khuôn viên 1.150m², xây dựng 121m², kiến trúc hình chữ Nhất, nhà xuyên trính 3 gian 2 chái, gỗ quý ghép mộng không dùng đinh, mái ngói âm dương bốn góc vươn cao như mũi thuyền. Bố cục: võ ca, sân tương, trung điện, chánh điện, hậu đình. Chạm khắc rồng phượng tinh xảo. Thờ 3 vị Thành hoàng Bổn cảnh từ 3 làng gốc (An Đức, Mỹ Hóa, Phú Khương — hợp nhất thành An Hội năm 1882).
+- **Tóm lược**: Đình An Hội tại phường An Hội, tỉnh Vĩnh Long được sắc phong năm Thiệu Trị ngũ niên (1846), thờ ba vị Thành hoàng Bổn cảnh và là nơi tổ chức lễ Giỗ Tổ Hùng Vương cùng sinh hoạt tín ngưỡng địa phương.
 
 #### [Làng Đan Lục Bình Ngãi Tứ](https://vinhlong360.vn/dia-diem/lang-dan-luc-binh-ngai-tu)
 - **Mã ID**: `lang-dan-luc-binh-ngai-tu` | **Phân loại**: `craft_village` | **Địa bàn**: xa-ngai-tu | **Tọa độ**: [10.0520, 106.0450]
@@ -94,7 +94,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bến tiếp nhận vũ khí Cồn Tàu](https://vinhlong360.vn/dia-diem/ben-tiep-nhan-vu-khi-con-tau)
 - **Mã ID**: `ben-tiep-nhan-vu-khi-con-tau` | **Phân loại**: `history` | **Địa bàn**: p-truong-long-hoa | **Tọa độ**: [9.6972, 106.5583]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Di tích lịch sử cấp quốc gia, là bến tiếp nhận vũ khí trên đường Hồ Chí Minh trên biển trong thời kỳ kháng chiến. Từ 1963–1966, bến Trà Vinh đón 16 chuyến với 689 tấn hàng, riêng Cồn Tàu thực hiện 10 nhiệm vụ. Được Bộ Văn hóa công nhận di tích lịch sử - văn hóa cấp quốc gia năm 2004. Khu tưởng niệm rộng 1,2 ha xây dựng năm 2010 có bia tưởng niệm và nhà trưng bày hiện vật.
+- **Tóm lược**: Di tích lịch sử cấp quốc gia Bến tiếp nhận vũ khí Cồn Tàu (phường Trường Long Hòa, tỉnh Vĩnh Long) từng thực hiện 10 nhiệm vụ trên tuyến Đường Hồ Chí Minh trên biển giai đoạn 1963–1966.
 
 #### [Lăng Ông Cồn Tàu](https://vinhlong360.vn/dia-diem/lang-ong-con-tau)
 - **Mã ID**: `lang-ong-con-tau` | **Phân loại**: `history` | **Địa bàn**: p-truong-long-hoa | **Tọa độ**: [9.7001, 106.5602]
@@ -274,7 +274,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Thạch Oai](https://vinhlong360.vn/dia-diem/thach-oai)
 - **Mã ID**: `thach-oai` | **Phân loại**: `person` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9513, 106.3346]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hòa thượng, trụ trì chùa Ông Mẹt (Bodhisàlaraja / Wat Kompong), Trà Vinh — ngôi chùa Khmer cổ nhất Trà Vinh (tương truyền năm 642). Phó Chủ tịch thường trực Hội đồng Sư sãi Yêu nước tỉnh.
+- **Tóm lược**: Hòa thượng Thạch Oai giữ cương vị Phó Chủ tịch Thường trực Hội Đoàn kết sư sãi yêu nước tỉnh Vĩnh Long, Sư cả chùa Kompong (chùa Ông Mẹt) tại phường Trà Vinh.
 
 #### [Xã Thạnh Phong](https://vinhlong360.vn/dia-diem/xa-thanh-phong)
 - **Mã ID**: `xa-thanh-phong` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-phong | **Tọa độ**: [9.9788, 106.6095]
@@ -339,12 +339,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ giỗ Nguyễn Đình Chiểu](https://vinhlong360.vn/dia-diem/le-gio-nguyen-dinh-chieu)
 - **Mã ID**: `le-gio-nguyen-dinh-chieu` | **Phân loại**: `event` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0377, 106.5902]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ giỗ nhà thơ yêu nước Nguyễn Đình Chiểu tổ chức hằng năm vào ngày 3 tháng 7 âm lịch tại khu lăng mộ xã An Đức, Ba Tri.
+- **Tóm lược**: Lễ hội tưởng niệm Danh nhân văn hóa Nguyễn Đình Chiểu tổ chức hằng năm từ ngày 01 đến 03/07 dương lịch tại Khu di tích Quốc gia đặc biệt ở xã Ba Tri, tỉnh Vĩnh Long.
 
 #### [Lễ hội Nguyên tiêu ở Trà Cú](https://vinhlong360.vn/dia-diem/le-hoi-nguyen-tieu-o-tra-cu)
 - **Mã ID**: `le-hoi-nguyen-tieu-o-tra-cu` | **Phân loại**: `event` | **Địa bàn**: xa-dai-an | **Tọa độ**: [9.6285, 106.2840]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ hội truyền thống hơn 120 năm tuổi, được công nhận Di sản văn hóa phi vật thể quốc gia ngày 3/3/2026.
+- **Tóm lược**: Lễ hội Nguyên tiêu ở Trà Cú (hơn 120 năm tuổi) là sinh hoạt tín ngưỡng chung của ba dân tộc Hoa – Kinh – Khmer tại xã Đại An và xã Trà Cú, được ghi danh Di sản văn hóa phi vật thể quốc gia.
 
 #### [Maison du Pays de Bến Tre](https://vinhlong360.vn/dia-diem/maison-du-pays-de-ben-tre)
 - **Mã ID**: `maison-du-pays-de-ben-tre` | **Phân loại**: `accommodation` | **Địa bàn**: xa-tan-hao | **Tọa độ**: [10.1041, 106.4451]
@@ -374,7 +374,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ hội Văn Thánh Miếu](https://vinhlong360.vn/dia-diem/le-hoi-van-thanh-mieu)
 - **Mã ID**: `le-hoi-van-thanh-mieu` | **Phân loại**: `event` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2429, 105.9846]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ hội truyền thống diễn ra tại Văn Thánh Miếu, tỉnh Vĩnh Long, nhằm tôn vinh Khổng Tử và truyền thống hiếu học.
+- **Tóm lược**: Lễ hội truyền thống Văn Thánh Miếu tại phường Phước Hậu, tỉnh Vĩnh Long được công nhận Di sản văn hóa phi vật thể quốc gia ngày 21/2/2024 với hai kỳ đại lễ Xuân Đinh và Thu Đinh.
 
 #### [Sò điệp Bình Đại](https://vinhlong360.vn/dia-diem/so-diep-binh-dai)
 - **Mã ID**: `so-diep-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
@@ -429,7 +429,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Võ Văn Kiệt](https://vinhlong360.vn/dia-diem/vo-van-kiet)
 - **Mã ID**: `vo-van-kiet` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đồng chí Võ Văn Kiệt (1922–2008), quê Vũng Liêm, Vĩnh Long — Thủ tướng Chính phủ Việt Nam (1991–1997).
+- **Tóm lược**: Thủ tướng Võ Văn Kiệt (1922–2008), quê Vũng Liêm, tỉnh Vĩnh Long, nhà lãnh đạo gắn liền với công cuộc Đổi mới, đường dây 500 kV Bắc – Nam và công trình thoát lũ Tứ giác Long Xuyên.
 
 #### [Phường Tân Quới](https://vinhlong360.vn/dia-diem/p-tan-quoi)
 - **Mã ID**: `p-tan-quoi` | **Phân loại**: `place` | **Địa bàn**: p-tan-quoi | **Tọa độ**: [10.0885, 105.7860]
@@ -634,7 +634,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Trương Duy Toản](https://vinhlong360.vn/dia-diem/truong-duy-toan)
 - **Mã ID**: `truong-duy-toan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sinh năm 1885 tại Tam Bình, Vĩnh Long — nhà văn, nhà báo, soạn giả cải lương, nhà cách mạng. Soạn vở Kim Vân Kiều (1918) cho gánh Năm Tú — vở thành công nhất buổi đầu cải lương. Cùng Mộc Quán Nguyễn Trọng Quyền đặt nền móng sân khấu cải lương.
+- **Tóm lược**: Cụ Trương Duy Toản (1885–1957), quê vùng Tam Bình, Vĩnh Long, là nhà văn, nhà báo, chiến sĩ Đông Du và soạn giả tuồng Kim Vân Kiều (1918) cho gánh Năm Tú.
 
 #### [Xã Hiếu Thành](https://vinhlong360.vn/dia-diem/xa-hieu-thanh)
 - **Mã ID**: `xa-hieu-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-hieu-thanh | **Tọa độ**: [9.9904, 106.1030]
@@ -1041,17 +1041,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Thạch Sok Xane](https://vinhlong360.vn/dia-diem/thach-sok-xane)
 - **Mã ID**: `thach-sok-xane` | **Phân loại**: `person` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9513, 106.3346]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hòa thượng, trụ trì chùa Âng (Angkorajaborey), TP Trà Vinh (trước 7-2025) — Trưởng Ban Trị sự GHPGVN khu vực Trà Vinh (trước 7-2025) (nhiệm kỳ VII, 2022-2027), Phó Chủ tịch Hội đồng Trị sự GHPGVN. Sinh khoảng năm 1949.
+- **Tóm lược**: Hòa thượng Thạch Sok Xane (sinh năm 1949) giữ chức Phó Chủ tịch Hội đồng Trị sự GHPGVN, Trưởng Ban Trị sự GHPGVN tỉnh Vĩnh Long nhiệm kỳ 2026–2031 và Sư cả chùa Âng.
 
 #### [Tống Hữu Định](https://vinhlong360.vn/dia-diem/tong-huu-dinh)
 - **Mã ID**: `tong-huu-dinh` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sinh năm 1869 tại làng Long Châu, Vĩnh Long — giữ chức Phó Tổng Bình Long, dân gọi "Thầy Phó Mười Hai". Sáng kiến "Ca ra bộ" (vừa ca vừa ra bộ) khoảng 1916-1918, bắc cầu từ đờn ca tài tử sang sân khấu cải lương. Được tôn vinh "Ông Tổ Cải Lương".
+- **Tóm lược**: Ông Tống Hữu Định (1869–1932), bút hiệu Tịnh Trai, thường gọi Thầy Phó Mười Hai, khởi xướng thử nghiệm Ca ra bộ giai đoạn 1916–1918 góp phần hình thành sân khấu cải lương.
 
 #### [Trần Quang Quờn](https://vinhlong360.vn/dia-diem/tran-quang-quon)
 - **Mã ID**: `tran-quang-quon` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sinh năm 1875 tại làng Thiềng Đức, TP Vĩnh Long (trước 7-2025) — "Kinh lịch Quờn", thủ lĩnh nhóm đờn ca tài tử miền Tây. Soạn lời ca "Bá Lý Hề" theo điệu Văn Thiên Tường và Tứ đại oán — hai bài bản chính còn hát trên sân khấu cải lương ngày nay.
+- **Tóm lược**: Nhạc sư Trần Quang Quờn (1875–1946), quê làng Thiềng Đức (Vĩnh Long), thường gọi Kinh lịch Quờn, là thủ lĩnh nhóm đờn ca tài tử miền Tây đầu thế kỷ XX.
 
 #### [Sông Long Bình](https://vinhlong360.vn/dia-diem/song-long-binh)
 - **Mã ID**: `song-long-binh` | **Phân loại**: `nature` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9513, 106.3346]
@@ -1091,7 +1091,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Ngày hội Thanh trà](https://vinhlong360.vn/dia-diem/ngay-hoi-thanh-tra)
 - **Mã ID**: `ngay-hoi-thanh-tra` | **Phân loại**: `event` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sự kiện quảng bá đặc sản thanh trà được tổ chức trước thềm Tuần lễ Văn hóa, thể thao và du lịch tỉnh Vĩnh Long.
+- **Tóm lược**: Ngày hội Thanh trà lần đầu tiên tổ chức tháng 4/2025 tại xã Đông Thành (vùng Bình Minh, Vĩnh Long) tôn vinh trái thanh trà chua – ngọt đặc sản và xác lập kỷ lục 135 món ăn chế biến từ thanh trà.
 
 #### [Dừa xiêm xanh](https://vinhlong360.vn/dia-diem/dua-xiem-xanh)
 - **Mã ID**: `dua-xiem-xanh` | **Phân loại**: `product` | **Địa bàn**: p-mo-cay | **Tọa độ**: [10.0711, 106.3585]
@@ -1246,7 +1246,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn](https://vinhlong360.vn/dia-diem/lang-ong-tien-quan-thong-che-dieu-bat-tuong-quan-nguyen-van-)
 - **Mã ID**: `lang-ong-tien-quan-thong-che-dieu-bat-tuong-quan-nguyen-van-` | **Phân loại**: `event` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ hội truyền thống hằng năm vào mùng 3–4 tháng Giêng âm lịch tại Lăng Ông, ấp Giồng Thanh Bạch, xã Thiện Mỹ, Trà Ôn, tỉnh Vĩnh Long.
+- **Tóm lược**: Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn diễn ra vào mùng 3–4 tháng Giêng âm lịch tại ấp Giồng Thanh Bạch, xã Thiện Mỹ, được công nhận Di sản phi vật thể quốc gia.
 
 #### [Đi chợ nổi Trà Ôn lúc rạng sáng](https://vinhlong360.vn/dia-diem/cho-noi-tra-on)
 - **Mã ID**: `cho-noi-tra-on` | **Phân loại**: `experience` | **Địa bàn**: xa-luc-si-thanh | **Tọa độ**: [10.0040, 105.9440]
@@ -1657,7 +1657,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ giỗ Phan Thanh Giản tại Văn Thánh Miếu](https://vinhlong360.vn/dia-diem/le-gio-phan-thanh-gian-tai-van-thanh-mieu)
 - **Mã ID**: `le-gio-phan-thanh-gian-tai-van-thanh-mieu` | **Phân loại**: `event` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lễ giỗ hàng năm tưởng nhớ danh thần Phan Thanh Giản - người chủ xướng xây dựng Văn Thánh Miếu Vĩnh Long, tổ chức vào mùng 4-5 tháng 7 âm lịch tại Văn Thánh Miếu, Phường 4, TP Vĩnh Long (trước 7-2025).
+- **Tóm lược**: Lễ giỗ cụ Phan Thanh Giản tổ chức hằng năm vào mùng 4–5 tháng 7 âm lịch tại Tụy Văn Lâu trong Văn Thánh Miếu Vĩnh Long, kết hợp trao học bổng khuyến học cho học sinh vượt khó.
 
 #### [Biển An Thủy](https://vinhlong360.vn/dia-diem/bien-an-thuy)
 - **Mã ID**: `bien-an-thuy` | **Phân loại**: `nature` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
@@ -1702,7 +1702,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Ba Du](https://vinhlong360.vn/dia-diem/ba-du)
 - **Mã ID**: `ba-du` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Phan Văn Hai, sinh năm 1904 tại Vĩnh Long. NSND truy tặng đợt 1 (1984) — nghệ sĩ cải lương lão thành. Vai Ngốc Tử trong "Ngốc Tử Đăng Khoa" được biết đến rộng rãi khắp Hà Nội và các tỉnh phía Bắc.
+- **Tóm lược**: Nghệ sĩ Nhân dân Ba Du (Phan Văn Hai, 1904–1980), quê Vĩnh Long, sáng lập gánh Đồng Bào Nam và Nam Đồng Ban, được truy tặng danh hiệu NSND đợt 1 năm 1984.
 
 #### [Út Trà Ôn](https://vinhlong360.vn/dia-diem/ut-tra-on)
 - **Mã ID**: `ut-tra-on` | **Phân loại**: `person` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
@@ -1722,17 +1722,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Thanh Loan](https://vinhlong360.vn/dia-diem/thanh-loan)
 - **Mã ID**: `thanh-loan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2527, 105.9410]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Nguyễn Thị Ba, sinh năm 1917 tại làng Phong Thới, Vũng Liêm, Vĩnh Long. NSƯT, chị gái của NSƯT Thanh Hương. Hai chị em cùng là nghệ sĩ cải lương tiêu biểu của Vĩnh Long.
+- **Tóm lược**: Nghệ sĩ Ưu tú Thanh Loan (Nguyễn Thị Ba, 1917–1982), quê làng Phong Thới (Vũng Liêm), ghi dấu qua nhiều vai chính tại đoàn Nam Tình, Phước Chung, Vân Hảo trước khi thoát ly năm 1961.
 
 #### [Thanh Hương](https://vinhlong360.vn/dia-diem/thanh-huong)
 - **Mã ID**: `thanh-huong` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Nguyễn Thị Thanh Hương, sinh năm 1923 tại làng Phong Thới, Vũng Liêm, Vĩnh Long. NSƯT đợt 2 (1988), em gái NSƯT Thanh Loan. Sau 1975, giảng dạy tại Trường Nghệ thuật Sân khấu II, TP.HCM.
+- **Tóm lược**: Nghệ sĩ Ưu tú Thanh Hương (Nguyễn Thị Thanh Hương, 1923–1985), quê làng Phong Thới (Vũng Liêm), em ruột NSƯT Thanh Loan, từng giảng dạy tại Trường Nghệ thuật Sân khấu II.
 
 #### [Trường Xuân](https://vinhlong360.vn/dia-diem/truong-xuan)
 - **Mã ID**: `truong-xuan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Hồ Trường Xuân, sinh năm 1929 tại vùng Trà Ôn (trước 7-2025) (xưa thuộc tỉnh Cần Thơ, nay thuộc Vĩnh Long). NSƯT, "kép đầu trọc" — biệt danh gắn với phong cách diễn xuất cá tính. Kép chính các đoàn Kim Chưởng, Thái Dương, Kim Chung (1959-1975).
+- **Tóm lược**: Nghệ sĩ Ưu tú Trường Xuân (Hồ Trường Xuân, 1929–1998), quê vùng Trà Ôn, Vĩnh Long, thành danh qua các vai kép độc sắc sảo với biệt danh kép đầu trọc trên sân khấu cải lương.
 
 #### [Nhà sàn ông Mười Đầy](https://vinhlong360.vn/dia-diem/nha-san-ong-muoi-day)
 - **Mã ID**: `nha-san-ong-muoi-day` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.1174, 105.7438]
@@ -1742,7 +1742,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Hội thi giọng ca cải lương Út Trà Ôn](https://vinhlong360.vn/dia-diem/hoi-thi-giong-ca-cai-luong-ut-tra-on)
 - **Mã ID**: `hoi-thi-giong-ca-cai-luong-ut-tra-on` | **Phân loại**: `event` | **Địa bàn**: p-tra-on | **Tọa độ**: [9.9879, 106.0068]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hội thi giọng ca cải lương mang tên NSND Út Trà Ôn — Đài THVL tổ chức định kỳ, tìm kiếm tài năng vọng cổ khắp Đồng bằng sông Cửu Long.
+- **Tóm lược**: Hội thi giọng ca cải lương Giải Út Trà Ôn do Đài Phát thanh – Truyền hình Vĩnh Long phối hợp địa phương tổ chức định kỳ nhằm tìm kiếm và bồi dưỡng giọng ca vọng cổ vùng ĐBSCL.
 
 #### [Lễ hội Cầu Ngư](https://vinhlong360.vn/dia-diem/le-hoi-cau-ngu)
 - **Mã ID**: `le-hoi-cau-ngu` | **Phân loại**: `event` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6427, 106.4324]
@@ -1752,7 +1752,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Sen Dolta](https://vinhlong360.vn/dia-diem/sen-dolta)
 - **Mã ID**: `sen-dolta` | **Phân loại**: `event` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Một trong ba lễ hội dân gian lớn trong năm của đồng bào Khmer Nam Bộ, bên cạnh Ok Om Bok và Chôl Chnăm Thmây.
+- **Tóm lược**: Lễ Sêne Đôlta diễn ra từ ngày 29/8 đến mùng 1/9 âm lịch hằng năm, dịp lễ báo hiếu ông bà tổ tiên và cầu siêu tại chùa của đồng bào Khmer tỉnh Vĩnh Long.
 
 #### [Chôm chôm cù lao An Bình](https://vinhlong360.vn/dia-diem/chom-chom-an-binh)
 - **Mã ID**: `chom-chom-an-binh` | **Phân loại**: `product` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2542, 105.9628]
@@ -1997,7 +1997,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tòa thánh Cao Đài Ban Chỉnh Đạo](https://vinhlong360.vn/dia-diem/toa-thanh-cao-dai-ban-chinh-dao)
 - **Mã ID**: `toa-thanh-cao-dai-ban-chinh-dao` | **Phân loại**: `history` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2773, 106.2562]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tòa thánh Cao Đài Ban Chỉnh Đạo ở Bến Tre là trung tâm tín ngưỡng của hệ phái Cao Đài Ban Chỉnh Đạo — một công trình kiến trúc tôn giáo với cổng tam quan nhiều màu và họa tiết thủ công trên từng cột trụ.
+- **Tóm lược**: Tòa thánh Cao Đài Ban Chỉnh Đạo tại phường Bến Tre, tỉnh Vĩnh Long hình thành từ năm 1934 dưới sự lãnh đạo của Đức Giáo tông Nguyễn Ngọc Tương, là trung tâm của Hội thánh Cao Đài Ban Chỉnh Đạo.
 
 #### [Chùa Ông Mẹt (Bodhisálaràja)](https://vinhlong360.vn/dia-diem/chua-ong-met-bodonisaraj)
 - **Mã ID**: `chua-ong-met-bodonisaraj` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9393, 106.3414]
@@ -2452,7 +2452,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà ông Nguyễn Văn Cung - địa điểm thành lập Chi bộ Đảng đầu tiên Bến Tre](https://vinhlong360.vn/dia-diem/nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre)
 - **Mã ID**: `nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0998, 106.6266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nơi thành lập chi bộ Đảng đầu tiên khu vực Bến Tre (trước 7-2025) (cuối tháng 4/1930) — tại nhà ông Nguyễn Văn Cung, ấp Tân Hòa, xã Tân Xuân, vùng Mỏ Cày Nam (trước 7-2025).
+- **Tóm lược**: Di tích lịch sử quốc gia Nhà ông Nguyễn Văn Cung và Ngã ba Cây Da Đôi tại ấp Tân Hòa, xã Tân Xuân (tỉnh Vĩnh Long) ghi dấu nơi thành lập Chi bộ Đảng đầu tiên khu vực Bến Tre cuối tháng 4/1930.
 
 #### [Chùa Ô Mịch (Ratanadipàràmkoskeo)](https://vinhlong360.vn/dia-diem/chua-o-mich-ratanadiparamkoskeo)
 - **Mã ID**: `chua-o-mich-ratanadiparamkoskeo` | **Phân loại**: `history` | **Địa bàn**: p-hung-hoa | **Tọa độ**: [9.9240, 106.0122]
@@ -2532,22 +2532,22 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lễ hội Nguyên Tiêu](https://vinhlong360.vn/dia-diem/le-hoi-nguyen-tieu)
 - **Mã ID**: `le-hoi-nguyen-tieu` | **Phân loại**: `event` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đêm Rằm tháng Giêng, các khu phố người Hoa ở Vĩnh Long bừng sáng trong Lễ hội Nguyên Tiêu — còn gọi là lễ Cúng Ông Bảo.
+- **Tóm lược**: Lễ hội Nguyên Tiêu vào Rằm tháng Giêng tại khu vực phường Long Châu, tỉnh Vĩnh Long gắn liền với sinh hoạt tín ngưỡng cộng đồng người Hoa tại Thất Phủ Miếu (Vĩnh An Cung – Chùa Ông).
 
 #### [Lễ hội cúng biển Mỹ Long](https://vinhlong360.vn/dia-diem/le-hoi-cung-bien-my-long)
 - **Mã ID**: `le-hoi-cung-bien-my-long` | **Phân loại**: `event` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.7523, 106.5284]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cứ đến ngày 11 và 12 tháng Năm âm lịch, vùng biển Mỹ Long lại rộn ràng với Lễ hội Nghinh Ông — lễ tế cửa biển Nam Hải lớn nhất Trà Vinh.
+- **Tóm lược**: Lễ hội Cúng biển Mỹ Long (Nghinh Ông) tổ chức hằng năm từ ngày 10–12 tháng 5 âm lịch tại Miếu Bà Chúa Xứ và cửa biển Cung Hầu, xã Mỹ Long, tỉnh Vĩnh Long.
 
 #### [Lễ Chôl Chhnam Thmây](https://vinhlong360.vn/dia-diem/le-chol-chhnam-thmay)
 - **Mã ID**: `le-chol-chhnam-thmay` | **Phân loại**: `event` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chôl Chhnam Thmây — Tết năm mới của người Khmer Nam Bộ — là ba ngày hội lớn nhất năm diễn ra từ 13 đến 15 tháng 4.
+- **Tóm lược**: Tết Chôl Chnăm Thmây diễn ra trong ba ngày 13–15/4 dương lịch tại hơn 140 chùa Phật giáo Nam tông Khmer trên địa bàn tỉnh Vĩnh Long, đón năm mới theo lịch cổ truyền.
 
 #### [Lễ hội Đom Lơng Néak Tà](https://vinhlong360.vn/dia-diem/le-hoi-dom-long-neak-ta)
 - **Mã ID**: `le-hoi-dom-long-neak-ta` | **Phân loại**: `event` | **Địa bàn**: p-vung-liem | **Tọa độ**: [10.0965, 106.1855]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khi đất trời giao mùa từ nắng sang mưa, người Khmer tổ chức Đom Lơng Néak Tà — lễ cúng Thần Đất cầu mưa và mùa màng bội thu.
+- **Tóm lược**: Lễ hội Đom Lơng Néak Tà (cúng Ông Tà) diễn ra khoảng tháng 3–5 âm lịch tại các miễu thờ khắp phum sóc Khmer tỉnh Vĩnh Long, được công nhận Di sản văn hóa phi vật thể quốc gia năm 2024.
 
 #### [Biển Ba Động](https://vinhlong360.vn/dia-diem/bien-ba-dong)
 - **Mã ID**: `bien-ba-dong` | **Phân loại**: `attraction` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6861, 106.5761]
@@ -2572,7 +2572,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Festival Gạch Gốm Đỏ – Kinh tế Xanh Vĩnh Long](https://vinhlong360.vn/dia-diem/festival-gach-gom-do-kinh-te-xanh-tinh-vinh-long-vinh-long)
 - **Mã ID**: `festival-gach-gom-do-kinh-te-xanh-tinh-vinh-long-vinh-long` | **Phân loại**: `event` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Giữa rừng lò gạch đỏ trăm tuổi dọc kinh Thầy Cai, Festival Gạch Gốm Đỏ – Kinh tế Xanh tỉnh Vĩnh Long lần I (16–23/11/2024) thắp sáng 'vương quốc' Mang Thít.
+- **Tóm lược**: Festival Gạch Gốm Đỏ – Kinh tế Xanh tỉnh Vĩnh Long lần I diễn ra từ 16–23/11/2024 tại vùng lò gạch trăm tuổi kênh Thầy Cai (xã Nhơn Phú) và đường Võ Văn Kiệt.
 
 #### [Làng nghề đan nón lá An Hiệp](https://vinhlong360.vn/dia-diem/lang-nghe-dan-non-la-an-hiep)
 - **Mã ID**: `lang-nghe-dan-non-la-an-hiep` | **Phân loại**: `craft_village` | **Địa bàn**: xa-an-hiep | **Tọa độ**: [10.0373, 106.5275]
@@ -2652,12 +2652,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nghệ nhân Châu Xường (Tiền hiền Tàu hủ ky Mỹ Hòa)](https://vinhlong360.vn/dia-diem/nghe-nhan-chau-xuong)
 - **Mã ID**: `nghe-nhan-chau-xuong` | **Phân loại**: `person` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0531, 105.8294]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tiền hiền khai sáng làng nghề Tàu hủ ky Mỹ Hòa được nhiều người biết đến, người có công mang kỹ nghệ nấu sữa đậu nành và vớt váng đậu thủ công từ Quảng Đông sang lập nghiệp năm 1912 rồi truyền dạy cho cư dân địa phương.
+- **Tóm lược**: Cụ Châu Xường (người Hoa gốc Quảng Đông) cùng hai con trai Châu Khoạnh và Châu Sầm lập lò nấu đậu nành tại Mỹ Hòa từ năm 1912, khai sinh làng nghề tàu hủ ky phường Cái Vồn.
 
 #### [Nghệ nhân Nguyễn Thị Thới](https://vinhlong360.vn/dia-diem/nghe-nhan-nguyen-thi-thoi)
 - **Mã ID**: `nghe-nhan-nguyen-thi-thoi` | **Phân loại**: `person` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0535, 105.8290]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nghệ nhân giữ lửa gia truyền tiêu biểu của làng nghề di sản phi vật thể quốc gia Tàu hủ ky Mỹ Hòa, người gìn giữ lò đun trấu truyền thống và kỹ thuật vớt váng đậu vàng ươm mỏng đều suốt hơn nửa thế kỷ.
+- **Tóm lược**: Bà Nguyễn Thị Thới là nghệ nhân nhiều năm gắn bó với bếp lò nấu sữa đậu nành thủ công tại làng nghề di sản tàu hủ ky Mỹ Hòa, phường Cái Vồn, tỉnh Vĩnh Long.
 
 #### [Làng nghề bánh tráng nem Cù lao Mây](https://vinhlong360.vn/dia-diem/lang-nghe-banh-trang-nem-cu-lao-may)
 - **Mã ID**: `lang-nghe-banh-trang-nem-cu-lao-may` | **Phân loại**: `craft_village` | **Địa bàn**: xa-luc-si-thanh | **Tọa độ**: [10.0267, 105.8752]
@@ -2692,7 +2692,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phước Minh Cung (Chùa Ông Trà Vinh)](https://vinhlong360.vn/dia-diem/phuoc-minh-cung-chua-ong-tra-vinh)
 - **Mã ID**: `phuoc-minh-cung-chua-ong-tra-vinh` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9344, 106.3413]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Di tích kiến trúc nghệ thuật cấp tỉnh năm 1995 tại trung tâm Trà Vinh, thờ Quan Thánh Đế Quân với hệ thống bao lam chạm khắc gỗ và gốm trang trí tinh xảo của người Hoa.
+- **Tóm lược**: Phước Minh Cung (Chùa Ông Trà Vinh) tại số 44 Điện Biên Phủ, phường Trà Vinh là di tích kiến trúc nghệ thuật cấp quốc gia được công nhận ngày 16/11/2005, thờ Quan Thánh Đế Quân.
 
 #### [Khu du lịch sinh thái Huỳnh Kha](https://vinhlong360.vn/dia-diem/khu-du-lich-sinh-thai-huynh-kha)
 - **Mã ID**: `khu-du-lich-sinh-thai-huynh-kha` | **Phân loại**: `attraction` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9482, 106.3498]
