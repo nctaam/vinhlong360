@@ -24,7 +24,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khu lưu niệm Nguyễn Đình Chiểu](https://vinhlong360.vn/dia-diem/khu-luu-niem-nguyen-dinh-chieu)
 - **Mã ID**: `khu-luu-niem-nguyen-dinh-chieu` | **Phân loại**: `attraction` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0381, 106.5862]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đền thờ, nhà bia và khu mộ Nguyễn Đình Chiểu quy tụ tại ấp Giồng Cụt, xã An Đức, huyện Ba Tri (trước 7-2025) — nơi an táng và thờ tự nhà thơ yêu nước, thầy giáo, thầy thuốc, tác giả "Lục Vân Tiên" và "Văn tế nghĩa sĩ Cần Giuộc".
+- **Tóm lược**: Đền thờ, nhà bia và khu mộ Nguyễn Đình Chiểu quy tụ tại ấp Giồng Cụt, xã An Đức, vùng Ba Tri (trước 7-2025) — nơi an táng và thờ tự nhà thơ yêu nước, thầy giáo, thầy thuốc, tác giả "Lục Vân Tiên" và "Văn tế nghĩa sĩ Cần Giuộc".
 
 #### [Làng nghề đan đát Phước Tuy](https://vinhlong360.vn/dia-diem/lang-nghe-dan-dat-phuoc-tuy)
 - **Mã ID**: `lang-nghe-dan-dat-phuoc-tuy` | **Phân loại**: `craft_village` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
@@ -54,7 +54,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chợ Bến Tre](https://vinhlong360.vn/dia-diem/cho-ben-tre)
 - **Mã ID**: `cho-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2350, 106.3760]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tại phường An Hội là trái tim thương mại của xứ Dừa — nơi mùi thơm kẹo dừa Thanh Long quyện với tiếng rao hàng và màu vàng óng của bánh tráng phơi sương. Quầy nào cũng chất đầy đặc sản: dừa sáp béo ngậy, mứt dừa giòn rụm, rượu dừa ngọt dịu. Len lỏi qua từng dãy hàng, bạn không chỉ mua đồ mà còn chạm vào nhịp sống thật của người Bến Tre — chân chất, ấm áp và mộc mà đáng yêu. Dành ít nhất một buổi sáng để ăn hủ tiếu tươi ngay trong chợ trước khi mua quà về nhà.
+- **Tóm lược**: Tại phường An Hội là trái tim thương mại của xứ Dừa — nơi mùi thơm kẹo dừa Thanh Long quyện với tiếng rao hàng và màu vàng óng của bánh tráng phơi sương. Quầy nào cũng chất đầy đặc sản: dừa sáp béo ngậy, mứt dừa giòn rụm, rượu dừa ngọt dịu. Đi qua từng dãy hàng, người ghé chợ vừa mua đặc sản vừa quan sát nhịp sinh hoạt thường ngày của người dân địa phương — chân chất, ấm áp và mộc mà đáng yêu. Dành ít nhất một buổi sáng để ăn hủ tiếu tươi ngay trong chợ trước khi mua quà về nhà.
 
 #### [Làng nghề dệt chiếu Cà Hom - Bến Bạ](https://vinhlong360.vn/dia-diem/lang-nghe-det-chieu-ca-hom-ben-ba)
 - **Mã ID**: `lang-nghe-det-chieu-ca-hom-ben-ba` | **Phân loại**: `craft_village` | **Địa bàn**: xa-tra-cu | **Tọa độ**: [9.6997, 106.2732]
@@ -164,12 +164,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cù lao Long Trị](https://vinhlong360.vn/dia-diem/cu-lao-long-tri)
 - **Mã ID**: `cu-lao-long-tri` | **Phân loại**: `nature` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9820, 106.3650]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cù lao nằm trên sông Hậu thuộc tỉnh Vĩnh Long, mang vẻ đẹp hoang sơ của dải cù lao giữa sông Cổ Chiên.
+- **Tóm lược**: Cù lao nằm trên sông Hậu thuộc tỉnh Vĩnh Long, giữ nét tự nhiên yên ả của dải cù lao giữa sông Cổ Chiên.
 
 #### [Làng Hoa Kiểng Cái Mơn – Chợ Lách](https://vinhlong360.vn/dia-diem/lang-hoa-kieng-cai-mon-cho-lach)
 - **Mã ID**: `lang-hoa-kieng-cai-mon-cho-lach` | **Phân loại**: `craft_village` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2081, 106.1749]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng Hoa Kiểng Cái Mơn thuộc xã Vĩnh Thành, huyện Chợ Lách (trước 7-2025), tỉnh Vĩnh Long — một trong hai vựa hoa kiểng lớn nhất Việt Nam (cùng với làng hoa Sa Đéc, Đồng Tháp), với gần 100 năm lịch sử hình thành từ nghề nhân giống cây trồng do các cha xứ người Pháp du nhập từ đảo Penang truyền lại cho giáo dân Công giáo địa phương.
+- **Tóm lược**: Làng Hoa Kiểng Cái Mơn thuộc xã Vĩnh Thành, vùng Chợ Lách (trước 7-2025), tỉnh Vĩnh Long — một trong hai vựa hoa kiểng lớn nhất Việt Nam (cùng với làng hoa Sa Đéc, Đồng Tháp), với gần 100 năm lịch sử hình thành từ nghề nhân giống cây trồng do các cha xứ người Pháp du nhập từ đảo Penang truyền lại cho giáo dân Công giáo địa phương.
 
 #### [Lăng Ông Nam Hải Bình Thắng](https://vinhlong360.vn/dia-diem/lang-ong-nam-hai-binh-thang)
 - **Mã ID**: `lang-ong-nam-hai-binh-thang` | **Phân loại**: `history` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
@@ -184,7 +184,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà cổ Cầu Kè (Nhà cổ Huỳnh Kỳ)](https://vinhlong360.vn/dia-diem/nha-co-cau-ke)
 - **Mã ID**: `nha-co-cau-ke` | **Phân loại**: `history` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ngôi nhà cổ khởi dựng năm 1924 tại Cầu Kè, giao thoa tinh tế giữa kiến trúc Pháp cổ điển và nếp nhà gỗ truyền thống Nam Bộ với nhiều chi tiết chạm trổ tinh xảo.
+- **Tóm lược**: Ngôi nhà cổ khởi dựng năm 1924 tại Cầu Kè, kết hợp hài hòa giữa kiến trúc Pháp cổ điển và nếp nhà gỗ truyền thống Nam Bộ với nhiều chi tiết chạm trổ tinh xảo.
 
 #### [Nhà Thờ Đức Mỹ Chợ Cua](https://vinhlong360.vn/dia-diem/nha-tho-duc-my-cho-cua)
 - **Mã ID**: `nha-tho-duc-my-cho-cua` | **Phân loại**: `attraction` | **Địa bàn**: xa-nhi-long | **Tọa độ**: [9.9713, 106.2198]
@@ -204,7 +204,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Ba Tri](https://vinhlong360.vn/dia-diem/p-ba-tri)
 - **Mã ID**: `p-ba-tri` | **Phân loại**: `place` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0729, 106.5977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Ba Tri thuộc huyện Ba Tri (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Ba Tri, xã Vĩnh Hòa, xã An Đức, xã Vĩnh An và xã An Bình Tây nhập lại.
+- **Tóm lược**: Phường Ba Tri thuộc địa bàn Ba Tri (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Ba Tri, xã Vĩnh Hòa, xã An Đức, xã Vĩnh An và xã An Bình Tây nhập lại.
 
 #### [Phường Bến Tre](https://vinhlong360.vn/dia-diem/p-ben-tre)
 - **Mã ID**: `p-ben-tre` | **Phân loại**: `place` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2361, 106.3764]
@@ -214,27 +214,27 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Bình Đại](https://vinhlong360.vn/dia-diem/p-binh-dai)
 - **Mã ID**: `p-binh-dai` | **Phân loại**: `place` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Bình Đại thuộc huyện Bình Đại (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Bình Đại, xã Bình Thới và xã Bình Thắng nhập lại.
+- **Tóm lược**: Phường Bình Đại thuộc địa bàn Bình Đại (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Bình Đại, xã Bình Thới và xã Bình Thắng nhập lại.
 
 #### [Phường Càng Long](https://vinhlong360.vn/dia-diem/p-cang-long)
 - **Mã ID**: `p-cang-long` | **Phân loại**: `place` | **Địa bàn**: p-cang-long | **Tọa độ**: [10.0113, 106.1685]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Càng Long, tỉnh Vĩnh Long, hình thành từ sáp nhập TT Càng Long, xã Mỹ Cẩm và xã Nhị Long Phú thuộc huyện Càng Long (trước 7-2025).
+- **Tóm lược**: Phường Càng Long, tỉnh Vĩnh Long, hình thành từ sáp nhập TT Càng Long, xã Mỹ Cẩm và xã Nhị Long Phú thuộc địa bàn Càng Long (trước 7-2025).
 
 #### [Phường Duyên Hải](https://vinhlong360.vn/dia-diem/p-duyen-hai)
 - **Mã ID**: `p-duyen-hai` | **Phân loại**: `place` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Duyên Hải thuộc thị xã Duyên Hải (trước 7-2025), tỉnh Vĩnh Long, ra đời khi Phường 1, xã Long Toàn và xã Dân Thành nhập lại.
+- **Tóm lược**: Phường Duyên Hải thuộc khu vực Duyên Hải (trước 7-2025), tỉnh Vĩnh Long, ra đời khi Phường 1, xã Long Toàn và xã Dân Thành nhập lại.
 
 #### [Phường Hòa Thuận](https://vinhlong360.vn/dia-diem/p-hoa-thuan)
 - **Mã ID**: `p-hoa-thuan` | **Phân loại**: `place` | **Địa bàn**: p-hoa-thuan | **Tọa độ**: [9.9464, 106.3680]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Hòa Thuận thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Trà Vinh cũ) và xã Hòa Thuận (huyện Châu Thành cũ).
+- **Tóm lược**: Phường Hòa Thuận thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Trà Vinh cũ) và xã Hòa Thuận (vùng Châu Thành cũ).
 
 #### [Phường Hùng Hoà](https://vinhlong360.vn/dia-diem/p-hung-hoa)
 - **Mã ID**: `p-hung-hoa` | **Phân loại**: `place` | **Địa bàn**: p-hung-hoa | **Tọa độ**: [9.7765, 106.2287]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Hùng Hoà, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Ngãi Hùng, xã Tân Hùng và xã Hùng Hòa thuộc huyện Tiểu Cần (trước 7-2025).
+- **Tóm lược**: Phường Hùng Hoà, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Ngãi Hùng, xã Tân Hùng và xã Hùng Hòa thuộc địa bàn Tiểu Cần (trước 7-2025).
 
 #### [Phường Long Đức](https://vinhlong360.vn/dia-diem/p-long-duc)
 - **Mã ID**: `p-long-duc` | **Phân loại**: `place` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9763, 106.3446]
@@ -244,12 +244,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Mỏ Cày](https://vinhlong360.vn/dia-diem/p-mo-cay)
 - **Mã ID**: `p-mo-cay` | **Phân loại**: `place` | **Địa bàn**: p-mo-cay | **Tọa độ**: [10.0711, 106.3585]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Mỏ Cày thuộc huyện Mỏ Cày Nam (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Mỏ Cày, xã An Thạnh, xã Tân Hội và xã Đa Phước Hội nhập lại.
+- **Tóm lược**: Phường Mỏ Cày thuộc địa bàn Mỏ Cày Nam (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Mỏ Cày, xã An Thạnh, xã Tân Hội và xã Đa Phước Hội nhập lại.
 
 #### [Phường Nguyệt Hóa](https://vinhlong360.vn/dia-diem/p-nguyet-hoa)
 - **Mã ID**: `p-nguyet-hoa` | **Phân loại**: `place` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9334, 106.3122]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Nguyệt Hóa thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 7, Phường 8 (TP. Trà Vinh cũ) và xã Nguyệt Hóa (huyện Châu Thành cũ).
+- **Tóm lược**: Phường Nguyệt Hóa thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 7, Phường 8 (TP. Trà Vinh cũ) và xã Nguyệt Hóa (vùng Châu Thành cũ).
 
 #### [Phường Trà Vinh](https://vinhlong360.vn/dia-diem/p-tra-vinh)
 - **Mã ID**: `p-tra-vinh` | **Phân loại**: `place` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9516, 106.3322]
@@ -259,12 +259,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Rừng đước Long Khánh](https://vinhlong360.vn/dia-diem/rung-duoc-long-khanh)
 - **Mã ID**: `rung-duoc-long-khanh` | **Phân loại**: `nature` | **Địa bàn**: xa-long-thanh | **Tọa độ**: [9.6380, 106.4920]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu sinh thái rừng ngập mặn rộng gần 700ha tại xã Long Khánh, huyện Duyên Hải (trước 7-2025) — một trong những khu rừng đước nguyên sinh đặc trưng của Nam Bộ.
+- **Tóm lược**: Khu sinh thái rừng ngập mặn rộng gần 700ha tại xã Long Khánh, vùng Duyên Hải (trước 7-2025) — một trong những khu rừng đước nguyên sinh đặc trưng của Nam Bộ.
 
 #### [Rừng ngập mặn Hiệp Thạnh - Gò Công Biển](https://vinhlong360.vn/dia-diem/rung-ngap-man-hiep-thanh-duyen-hai-tra-vinh)
 - **Mã ID**: `rung-ngap-man-hiep-thanh-duyen-hai-tra-vinh` | **Phân loại**: `nature` | **Địa bàn**: xa-long-huu | **Tọa độ**: [9.7039, 106.5329]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Rừng ngập mặn ven biển tại xã Hiệp Thạnh, huyện Duyên Hải (trước 7-2025) — một phần hệ sinh thái 6.100 ha rừng phòng hộ ven biển Trà Vinh với đước, mắm, bần, dừa nước.
+- **Tóm lược**: Rừng ngập mặn ven biển tại xã Hiệp Thạnh, vùng Duyên Hải (trước 7-2025) — một phần hệ sinh thái 6.100 ha rừng phòng hộ ven biển Trà Vinh với đước, mắm, bần, dừa nước.
 
 #### [Sông Hậu đoạn cửa Định An](https://vinhlong360.vn/dia-diem/song-hau-doan-cua-dinh-an-tra-vinh)
 - **Mã ID**: `song-hau-doan-cua-dinh-an-tra-vinh` | **Phân loại**: `nature` | **Địa bàn**: xa-dai-an | **Tọa độ**: [10.0260, 106.2930]
@@ -279,12 +279,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Thạnh Phong](https://vinhlong360.vn/dia-diem/xa-thanh-phong)
 - **Mã ID**: `xa-thanh-phong` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-phong | **Tọa độ**: [9.9788, 106.6095]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Thạnh Phong thuộc tỉnh Vĩnh Long, sáp nhập từ xã Giao Thạnh và xã Thạnh Phong của huyện Thạnh Phú (trước 7-2025).
+- **Tóm lược**: Xã Thạnh Phong thuộc tỉnh Vĩnh Long, sáp nhập từ xã Giao Thạnh và xã Thạnh Phong của vùng Thạnh Phú (trước 7-2025).
 
 #### [Bánh dừa Giồng Luông](https://vinhlong360.vn/dia-diem/banh-dua-giong-luong)
 - **Mã ID**: `banh-dua-giong-luong` | **Phân loại**: `dish` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0033, 106.4435]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản bánh dừa truyền thống trăm năm của xã Đại Điền, huyện Thạnh Phú (trước 7-2025), Bến Tre, gói nếp dẻo trộn cơm dừa nạo và đậu xanh trong lá dừa nước hình trụ.
+- **Tóm lược**: Đặc sản bánh dừa truyền thống trăm năm của xã Đại Điền, vùng Thạnh Phú (trước 7-2025), Bến Tre, gói nếp dẻo trộn cơm dừa nạo và đậu xanh trong lá dừa nước hình trụ.
 
 #### [Bảo tàng Bến Tre](https://vinhlong360.vn/dia-diem/bao-tang-ben-tre)
 - **Mã ID**: `bao-tang-ben-tre` | **Phân loại**: `attraction` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2360, 106.3870]
@@ -324,17 +324,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề bó chổi Mỹ An](https://vinhlong360.vn/dia-diem/lang-nghe-bo-choi-my-an)
 - **Mã ID**: `lang-nghe-bo-choi-my-an` | **Phân loại**: `craft_village` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9577, 106.5266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề truyền thống bó chổi từ lá dừa, lá cau và dừa nước tại xã Mỹ An, huyện Thạnh Phú (trước 7-2025).
+- **Tóm lược**: Làng nghề truyền thống bó chổi từ lá dừa, lá cau và dừa nước tại xã Mỹ An, vùng Thạnh Phú (trước 7-2025).
 
 #### [Phường Phú Túc](https://vinhlong360.vn/dia-diem/p-phu-tuc)
 - **Mã ID**: `p-phu-tuc` | **Phân loại**: `place` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.2947, 106.3019]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Phú Túc thuộc huyện Châu Thành (trước 7-2025) (BT), tỉnh Vĩnh Long, ra đời khi TT Châu Thành, xã Tân Thạch, xã Tường Đa và xã Phú Túc nhập lại.
+- **Tóm lược**: Phường Phú Túc thuộc địa bàn Châu Thành (trước 7-2025) (BT), tỉnh Vĩnh Long, ra đời khi TT Châu Thành, xã Tân Thạch, xã Tường Đa và xã Phú Túc nhập lại.
 
 #### [Làng nghề thạch dừa Hưng Phong](https://vinhlong360.vn/dia-diem/lang-nghe-thach-dua-hung-phong)
 - **Mã ID**: `lang-nghe-thach-dua-hung-phong` | **Phân loại**: `craft_village` | **Địa bàn**: xa-phuoc-long | **Tọa độ**: [10.2496, 106.3736]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề sản xuất thạch dừa thô tại xã Hưng Phong (Cồn Ốc), huyện Giồng Trôm (trước 7-2025). Khu vực có gần 500 ha dừa, hơn 60 cơ sở sản xuất với trên 600 lao động.
+- **Tóm lược**: Làng nghề sản xuất thạch dừa thô tại xã Hưng Phong (Cồn Ốc), vùng Giồng Trôm (trước 7-2025). Khu vực có gần 500 ha dừa, hơn 60 cơ sở sản xuất với trên 600 lao động.
 
 #### [Lễ giỗ Nguyễn Đình Chiểu](https://vinhlong360.vn/dia-diem/le-gio-nguyen-dinh-chieu)
 - **Mã ID**: `le-gio-nguyen-dinh-chieu` | **Phân loại**: `event` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0377, 106.5902]
@@ -369,7 +369,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Rooster Mekong Resort](https://vinhlong360.vn/dia-diem/rooster-mekong-resort)
 - **Mã ID**: `rooster-mekong-resort` | **Phân loại**: `accommodation` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2285, 106.1742]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Khu nghỉ dưỡng sinh thái miệt vườn rộng hơn 2 ha tại ấp An Hòa, Xã Chợ Lách — sở hữu bungalow ven sông, hồ bơi ngoài trời và tour trải nghiệm làng hoa Cái Mơn.
+- **Tóm lược**: Khu nghỉ dưỡng sinh thái miệt vườn rộng hơn 2 ha tại ấp An Hòa, Xã Chợ Lách — sở hữu bungalow ven sông, hồ bơi ngoài trời và tuyến tham quan làng hoa Cái Mơn.
 
 #### [Lễ hội Văn Thánh Miếu](https://vinhlong360.vn/dia-diem/le-hoi-van-thanh-mieu)
 - **Mã ID**: `le-hoi-van-thanh-mieu` | **Phân loại**: `event` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2429, 105.9846]
@@ -379,12 +379,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Sò điệp Bình Đại](https://vinhlong360.vn/dia-diem/so-diep-binh-dai)
 - **Mã ID**: `so-diep-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sò điệp là hải sản đặc trưng vùng biển huyện Bình Đại (trước 7-2025), vỏ cứng, thịt ngọt và giòn.
+- **Tóm lược**: Sò điệp là hải sản đặc trưng vùng biển vùng Bình Đại (trước 7-2025), vỏ cứng, thịt ngọt và giòn.
 
 #### [Phường Phước Hậu](https://vinhlong360.vn/dia-diem/p-phuoc-hau)
 - **Mã ID**: `p-phuoc-hau` | **Phân loại**: `place` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2224, 105.9634]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Phước Hậu thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 3, Phường 4 (TP. Vĩnh Long cũ) và xã Phước Hậu (huyện Long Hồ cũ).
+- **Tóm lược**: Phường Phước Hậu thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 3, Phường 4 (TP. Vĩnh Long cũ) và xã Phước Hậu (vùng Long Hồ cũ).
 
 #### [Cù lao Minh](https://vinhlong360.vn/dia-diem/cu-lao-minh)
 - **Mã ID**: `cu-lao-minh` | **Phân loại**: `nature` | **Địa bàn**: p-mo-cay | **Tọa độ**: [9.8913, 106.4860]
@@ -399,17 +399,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Tam Bình](https://vinhlong360.vn/dia-diem/p-tam-binh)
 - **Mã ID**: `p-tam-binh` | **Phân loại**: `place` | **Địa bàn**: p-tam-binh | **Tọa độ**: [10.0500, 105.9300]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tam Bình, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Mỹ Thạnh Trung, một phần TT Tam Bình thuộc huyện Tam Bình (trước 7-2025).
+- **Tóm lược**: Phường Tam Bình, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Mỹ Thạnh Trung, một phần TT Tam Bình thuộc địa bàn Tam Bình (trước 7-2025).
 
 #### [Phường Tân Hạnh](https://vinhlong360.vn/dia-diem/p-tan-hanh)
 - **Mã ID**: `p-tan-hanh` | **Phân loại**: `place` | **Địa bàn**: p-tan-hanh | **Tọa độ**: [10.2213, 105.9335]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tân Hạnh thuộc tỉnh Vĩnh Long, gộp từ Phường 8 (TP. Vĩnh Long cũ) và xã Tân Hạnh (huyện Long Hồ cũ).
+- **Tóm lược**: Phường Tân Hạnh thuộc tỉnh Vĩnh Long, gộp từ Phường 8 (TP. Vĩnh Long cũ) và xã Tân Hạnh (vùng Long Hồ cũ).
 
 #### [Phường Tân Hoà](https://vinhlong360.vn/dia-diem/p-tan-hoa)
 - **Mã ID**: `p-tan-hoa` | **Phân loại**: `place` | **Địa bàn**: p-tan-hoa | **Tọa độ**: [9.7737, 106.1441]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tân Hoà thuộc tỉnh Vĩnh Long, gộp từ xã Long Thới, xã Tân Hòa và TT Cầu Quan của huyện Tiểu Cần (trước 7-2025).
+- **Tóm lược**: Phường Tân Hoà thuộc tỉnh Vĩnh Long, gộp từ xã Long Thới, xã Tân Hòa và TT Cầu Quan của vùng Tiểu Cần (trước 7-2025).
 
 #### [Cua Bình Đại](https://vinhlong360.vn/dia-diem/cua-binh-dai)
 - **Mã ID**: `cua-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.2241, 106.7082]
@@ -434,57 +434,57 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Tân Quới](https://vinhlong360.vn/dia-diem/p-tan-quoi)
 - **Mã ID**: `p-tan-quoi` | **Phân loại**: `place` | **Địa bàn**: p-tan-quoi | **Tọa độ**: [10.0885, 105.7860]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tân Quới, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành Lợi và thị trấn Tân Quới thuộc huyện Bình Tân (trước 7-2025).
+- **Tóm lược**: Phường Tân Quới, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành Lợi và khu trung tâm Tân Quới thuộc địa bàn Bình Tân (trước 7-2025).
 
 #### [Phường Tân Thủy](https://vinhlong360.vn/dia-diem/p-tan-thuy)
 - **Mã ID**: `p-tan-thuy` | **Phân loại**: `place` | **Địa bàn**: p-tan-thuy | **Tọa độ**: [10.0032, 106.6185]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tân Thủy, tỉnh Vĩnh Long, hợp nhất từ TT Tiệm Tôm, xã An Hòa Tây và xã Tân Thủy thuộc huyện Ba Tri (trước 7-2025).
+- **Tóm lược**: Phường Tân Thủy, tỉnh Vĩnh Long, hợp nhất từ TT Tiệm Tôm, xã An Hòa Tây và xã Tân Thủy thuộc địa bàn Ba Tri (trước 7-2025).
 
 #### [Phường Tập Ngãi](https://vinhlong360.vn/dia-diem/p-tap-ngai)
 - **Mã ID**: `p-tap-ngai` | **Phân loại**: `place` | **Địa bàn**: p-tap-ngai | **Tọa độ**: [9.8416, 106.2184]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hai xã cũ Hiếu Tử và Tập Ngãi của huyện Tiểu Cần (trước 7-2025) trước đây nhập lại thành phường Tập Ngãi thuộc tỉnh Vĩnh Long, mã hành chính 29365.
+- **Tóm lược**: Hai xã cũ Hiếu Tử và Tập Ngãi của vùng Tiểu Cần (trước 7-2025) trước đây nhập lại thành phường Tập Ngãi thuộc tỉnh Vĩnh Long, mã hành chính 29365.
 
 #### [Phường Thanh Đức](https://vinhlong360.vn/dia-diem/p-thanh-duc)
 - **Mã ID**: `p-thanh-duc` | **Phân loại**: `place` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2438, 106.0044]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Thanh Đức thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Vĩnh Long cũ) và xã Thanh Đức (huyện Long Hồ cũ).
+- **Tóm lược**: Phường Thanh Đức thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Vĩnh Long cũ) và xã Thanh Đức (vùng Long Hồ cũ).
 
 #### [Phường Tiên Thủy](https://vinhlong360.vn/dia-diem/p-tien-thuy)
 - **Mã ID**: `p-tien-thuy` | **Phân loại**: `place` | **Địa bàn**: p-tien-thuy | **Tọa độ**: [10.2729, 106.2511]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tiên Thủy, tỉnh Vĩnh Long, hình thành từ sáp nhập TT Tiên Thủy, xã Thành Triệu và xã Quới Thành thuộc huyện Châu Thành (trước 7-2025) (BT).
+- **Tóm lược**: Phường Tiên Thủy, tỉnh Vĩnh Long, hình thành từ sáp nhập TT Tiên Thủy, xã Thành Triệu và xã Quới Thành thuộc địa bàn Châu Thành (trước 7-2025) (BT).
 
 #### [Phường Tiểu Cần](https://vinhlong360.vn/dia-diem/p-tieu-can)
 - **Mã ID**: `p-tieu-can` | **Phân loại**: `place` | **Địa bàn**: p-tieu-can | **Tọa độ**: [9.8403, 106.1729]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Tiểu Cần, tỉnh Vĩnh Long, hình thành từ sáp nhập TT Tiểu Cần, xã Phú Cần và xã Hiếu Trung thuộc huyện Tiểu Cần (trước 7-2025).
+- **Tóm lược**: Phường Tiểu Cần, tỉnh Vĩnh Long, hình thành từ sáp nhập TT Tiểu Cần, xã Phú Cần và xã Hiếu Trung thuộc địa bàn Tiểu Cần (trước 7-2025).
 
 #### [Phường Trà Ôn](https://vinhlong360.vn/dia-diem/p-tra-on)
 - **Mã ID**: `p-tra-on` | **Phân loại**: `place` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Trà Ôn thuộc huyện Trà Ôn (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Tích Thiện, một phần TT Trà Ôn nhập lại.
+- **Tóm lược**: Phường Trà Ôn thuộc địa bàn Trà Ôn (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Tích Thiện, một phần TT Trà Ôn nhập lại.
 
 #### [Phường Trường Long Hòa](https://vinhlong360.vn/dia-diem/p-truong-long-hoa)
 - **Mã ID**: `p-truong-long-hoa` | **Phân loại**: `place` | **Địa bàn**: p-truong-long-hoa | **Tọa độ**: [9.6427, 106.5489]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Trường Long Hòa, tỉnh Vĩnh Long, hợp nhất từ Phường 2 và xã Trường Long Hòa thuộc thị xã Duyên Hải (trước 7-2025).
+- **Tóm lược**: Phường Trường Long Hòa, tỉnh Vĩnh Long, hợp nhất từ Phường 2 và xã Trường Long Hòa thuộc khu vực Duyên Hải (trước 7-2025).
 
 #### [Xã An Bình](https://vinhlong360.vn/dia-diem/xa-an-binh)
 - **Mã ID**: `xa-an-binh` | **Phân loại**: `place` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2808, 105.9977]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Bình thuộc tỉnh Vĩnh Long, gộp từ xã Hòa Ninh, xã Bình Hòa Phước, xã Đồng Phú và xã An Bình của huyện Long Hồ (trước 7-2025).
+- **Tóm lược**: Xã An Bình thuộc tỉnh Vĩnh Long, gộp từ xã Hòa Ninh, xã Bình Hòa Phước, xã Đồng Phú và xã An Bình của vùng Long Hồ (trước 7-2025).
 
 #### [Xã An Định](https://vinhlong360.vn/dia-diem/xa-an-dinh)
 - **Mã ID**: `xa-an-dinh` | **Phân loại**: `place` | **Địa bàn**: xa-an-dinh | **Tọa độ**: [10.0642, 106.4060]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Định, tỉnh Vĩnh Long, hợp nhất từ xã Tân Trung, xã Minh Đức và xã An Định thuộc huyện Mỏ Cày Nam (trước 7-2025).
+- **Tóm lược**: Xã An Định, tỉnh Vĩnh Long, hợp nhất từ xã Tân Trung, xã Minh Đức và xã An Định thuộc địa bàn Mỏ Cày Nam (trước 7-2025).
 
 #### [Xã An Hiệp](https://vinhlong360.vn/dia-diem/xa-an-hiep)
 - **Mã ID**: `xa-an-hiep` | **Phân loại**: `place` | **Địa bàn**: xa-an-hiep | **Tọa độ**: [10.0373, 106.5275]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Hiệp, tỉnh Vĩnh Long, hợp nhất từ xã Tân Hưng, xã An Ngãi Tây và xã An Hiệp thuộc huyện Ba Tri (trước 7-2025).
+- **Tóm lược**: Xã An Hiệp, tỉnh Vĩnh Long, hợp nhất từ xã Tân Hưng, xã An Ngãi Tây và xã An Hiệp thuộc địa bàn Ba Tri (trước 7-2025).
 
 #### [Nhà thờ Mặc Bắc Tiểu Cần](https://vinhlong360.vn/dia-diem/nha-tho-mac-bac-tieu-can)
 - **Mã ID**: `nha-tho-mac-bac-tieu-can` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-hoa | **Tọa độ**: [9.7734, 106.1321]
@@ -494,57 +494,57 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã An Ngãi Trung](https://vinhlong360.vn/dia-diem/xa-an-ngai-trung)
 - **Mã ID**: `xa-an-ngai-trung` | **Phân loại**: `place` | **Địa bàn**: xa-an-ngai-trung | **Tọa độ**: [10.0917, 106.5449]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Ngãi Trung, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Mỹ Thạnh, xã An Phú Trung và xã An Ngãi Trung thuộc huyện Ba Tri (trước 7-2025).
+- **Tóm lược**: Xã An Ngãi Trung, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Mỹ Thạnh, xã An Phú Trung và xã An Ngãi Trung thuộc địa bàn Ba Tri (trước 7-2025).
 
 #### [Xã An Phú Tân](https://vinhlong360.vn/dia-diem/xa-an-phu-tan)
 - **Mã ID**: `xa-an-phu-tan` | **Phân loại**: `place` | **Địa bàn**: xa-an-phu-tan | **Tọa độ**: [9.8700, 106.0400]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Phú Tân thuộc huyện Cầu Kè, khu vực Trà Vinh (trước 7-2025), ra đời khi xã Hòa Tân và xã An Phú Tân nhập lại.
+- **Tóm lược**: Xã An Phú Tân thuộc địa bàn Cầu Kè, khu vực Trà Vinh (trước 7-2025), ra đời khi xã Hòa Tân và xã An Phú Tân nhập lại.
 
 #### [Xã An Qui](https://vinhlong360.vn/dia-diem/xa-an-qui)
 - **Mã ID**: `xa-an-qui` | **Phân loại**: `place` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8975, 106.5574]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Qui thuộc tỉnh Vĩnh Long, sáp nhập từ xã An Thuận, xã An Nhơn và xã An Qui của huyện Thạnh Phú (trước 7-2025).
+- **Tóm lược**: Xã An Qui thuộc tỉnh Vĩnh Long, sáp nhập từ xã An Thuận, xã An Nhơn và xã An Qui của vùng Thạnh Phú (trước 7-2025).
 
 #### [Xã An Trường](https://vinhlong360.vn/dia-diem/xa-an-truong)
 - **Mã ID**: `xa-an-truong` | **Phân loại**: `place` | **Địa bàn**: xa-an-truong | **Tọa độ**: [9.9576, 106.1714]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã An Trường, tỉnh Vĩnh Long, hợp nhất từ xã Tân Bình, xã An Trường A và xã An Trường thuộc huyện Càng Long (trước 7-2025).
+- **Tóm lược**: Xã An Trường, tỉnh Vĩnh Long, hợp nhất từ xã Tân Bình, xã An Trường A và xã An Trường thuộc địa bàn Càng Long (trước 7-2025).
 
 #### [Xã Bảo Thạnh](https://vinhlong360.vn/dia-diem/xa-bao-thanh)
 - **Mã ID**: `xa-bao-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0639, 106.6711]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hai xã Bảo Thuận và Bảo Thạnh của huyện Ba Tri cũ nhập lại thành xã Bảo Thạnh, nay thuộc tỉnh Vĩnh Long, mã hành chính 29125.
+- **Tóm lược**: Hai xã Bảo Thuận và Bảo Thạnh của vùng Ba Tri cũ nhập lại thành xã Bảo Thạnh, nay thuộc tỉnh Vĩnh Long, mã hành chính 29125.
 
 #### [Xã Bình Phú](https://vinhlong360.vn/dia-diem/xa-binh-phu)
 - **Mã ID**: `xa-binh-phu` | **Phân loại**: `place` | **Địa bàn**: xa-binh-phu | **Tọa độ**: [9.9582, 106.2589]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Bình Phú, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Bình Phú, xã Đại Phúc và xã Phương Thạnh thuộc huyện Càng Long (trước 7-2025).
+- **Tóm lược**: Xã Bình Phú, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Bình Phú, xã Đại Phúc và xã Phương Thạnh thuộc địa bàn Càng Long (trước 7-2025).
 
 #### [Xã Bình Phước](https://vinhlong360.vn/dia-diem/xa-binh-phuoc)
 - **Mã ID**: `xa-binh-phuoc` | **Phân loại**: `place` | **Địa bàn**: xa-binh-phuoc | **Tọa độ**: [10.1939, 106.0395]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Bình Phước, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Long Mỹ, xã Hòa Tịnh và xã Bình Phước thuộc huyện Mang Thít (trước 7-2025).
+- **Tóm lược**: Xã Bình Phước, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Long Mỹ, xã Hòa Tịnh và xã Bình Phước thuộc địa bàn Mang Thít (trước 7-2025).
 
 #### [Xã Cái Nhum](https://vinhlong360.vn/dia-diem/xa-cai-nhum)
 - **Mã ID**: `xa-cai-nhum` | **Phân loại**: `place` | **Địa bàn**: xa-cai-nhum | **Tọa độ**: [10.1980, 106.1182]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Cái Nhum, tỉnh Vĩnh Long, hợp nhất từ xã An Phước, xã Chánh An và TT Cái Nhum thuộc huyện Mang Thít (trước 7-2025).
+- **Tóm lược**: Xã Cái Nhum, tỉnh Vĩnh Long, hợp nhất từ xã An Phước, xã Chánh An và TT Cái Nhum thuộc địa bàn Mang Thít (trước 7-2025).
 
 #### [Xã Cầu Kè](https://vinhlong360.vn/dia-diem/xa-cau-ke)
 - **Mã ID**: `xa-cau-ke` | **Phân loại**: `place` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ba đơn vị cũ gồm thị trấn Cầu Kè, xã Hòa Ân và xã Châu Điền hợp thành xã Cầu Kè thuộc tỉnh Vĩnh Long hôm nay.
+- **Tóm lược**: Ba đơn vị cũ gồm khu trung tâm Cầu Kè, xã Hòa Ân và xã Châu Điền hợp thành xã Cầu Kè thuộc tỉnh Vĩnh Long hôm nay.
 
 #### [Xã Cầu Ngang](https://vinhlong360.vn/dia-diem/xa-cau-ngang)
 - **Mã ID**: `xa-cau-ngang` | **Phân loại**: `place` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Cầu Ngang thuộc tỉnh Vĩnh Long, sáp nhập từ TT Cầu Ngang, xã Mỹ Hòa và xã Thuận Hòa của huyện Cầu Ngang (trước 7-2025).
+- **Tóm lược**: Xã Cầu Ngang thuộc tỉnh Vĩnh Long, sáp nhập từ TT Cầu Ngang, xã Mỹ Hòa và xã Thuận Hòa của vùng Cầu Ngang (trước 7-2025).
 
 #### [Xã Châu Hòa](https://vinhlong360.vn/dia-diem/xa-chau-hoa)
 - **Mã ID**: `xa-chau-hoa` | **Phân loại**: `place` | **Địa bàn**: xa-chau-hoa | **Tọa độ**: [10.1922, 106.5356]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Châu Hòa, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Châu Bình, xã Lương Quới và xã Châu Hòa thuộc huyện Giồng Trôm (trước 7-2025).
+- **Tóm lược**: Xã Châu Hòa, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Châu Bình, xã Lương Quới và xã Châu Hòa thuộc địa bàn Giồng Trôm (trước 7-2025).
 
 #### [Cánh Đồng Điện Gió Thạnh Phú](https://vinhlong360.vn/dia-diem/canh-dong-dien-gio-thanh-phu)
 - **Mã ID**: `canh-dong-dien-gio-thanh-phu` | **Phân loại**: `nature` | **Địa bàn**: xa-thanh-hai | **Tọa độ**: [9.8450, 106.6350]
@@ -554,27 +554,27 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Châu Hưng](https://vinhlong360.vn/dia-diem/xa-chau-hung)
 - **Mã ID**: `xa-chau-hung` | **Phân loại**: `place` | **Địa bàn**: xa-chau-hung | **Tọa độ**: [10.2419, 106.4979]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Châu Hưng thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Hòa, xã Thới Lai và xã Châu Hưng của huyện Bình Đại (trước 7-2025).
+- **Tóm lược**: Xã Châu Hưng thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Hòa, xã Thới Lai và xã Châu Hưng của vùng Bình Đại (trước 7-2025).
 
 #### [Xã Châu Thành](https://vinhlong360.vn/dia-diem/xa-chau-thanh)
 - **Mã ID**: `xa-chau-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-chau-thanh | **Tọa độ**: [9.8432, 106.3356]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Châu Thành thuộc tỉnh Vĩnh Long, sáp nhập từ TT Châu Thành, xã Mỹ Chánh, xã Thanh Mỹ và xã Đa Lộc của huyện Châu Thành (trước 7-2025) (TV).
+- **Tóm lược**: Xã Châu Thành thuộc tỉnh Vĩnh Long, sáp nhập từ TT Châu Thành, xã Mỹ Chánh, xã Thanh Mỹ và xã Đa Lộc của vùng Châu Thành (trước 7-2025) (TV).
 
 #### [Xã Chợ Lách](https://vinhlong360.vn/dia-diem/xa-cho-lach)
 - **Mã ID**: `xa-cho-lach` | **Phân loại**: `place` | **Địa bàn**: xa-cho-lach | **Tọa độ**: [10.2238, 106.1914]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Chợ Lách thuộc huyện Chợ Lách, khu vực Bến Tre (trước 7-2025), ra đời khi TT Chợ Lách, xã Hòa Nghĩa và xã Long Thới nhập lại.
+- **Tóm lược**: Xã Chợ Lách thuộc địa bàn Chợ Lách, khu vực Bến Tre (trước 7-2025), ra đời khi TT Chợ Lách, xã Hòa Nghĩa và xã Long Thới nhập lại.
 
 #### [Xã Đại An](https://vinhlong360.vn/dia-diem/xa-dai-an)
 - **Mã ID**: `xa-dai-an` | **Phân loại**: `place` | **Địa bàn**: xa-dai-an | **Tọa độ**: [9.6285, 106.2840]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ba đơn vị thuộc huyện Trà Cú cũ — thị trấn Định An, xã Định An và xã Đại An — nay hợp thành xã Đại An, tỉnh Vĩnh Long. Mã hành chính: 29491.
+- **Tóm lược**: Ba đơn vị thuộc địa bàn Trà Cú cũ — khu trung tâm Định An, xã Định An và xã Đại An — nay hợp thành xã Đại An, tỉnh Vĩnh Long. Mã hành chính: 29491.
 
 #### [Xã Đại Điền](https://vinhlong360.vn/dia-diem/xa-dai-dien)
 - **Mã ID**: `xa-dai-dien` | **Phân loại**: `place` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0033, 106.4435]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Đại Điền thuộc tỉnh Vĩnh Long, sáp nhập từ xã Phú Khánh, xã Tân Phong, xã Thới Thạnh và xã Đại Điền của huyện Thạnh Phú (trước 7-2025).
+- **Tóm lược**: Xã Đại Điền thuộc tỉnh Vĩnh Long, sáp nhập từ xã Phú Khánh, xã Tân Phong, xã Thới Thạnh và xã Đại Điền của vùng Thạnh Phú (trước 7-2025).
 
 #### [Bún suông](https://vinhlong360.vn/dia-diem/bun-suong)
 - **Mã ID**: `bun-suong` | **Phân loại**: `dish` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [10.0468, 106.2947]
@@ -584,7 +584,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Đôn Châu](https://vinhlong360.vn/dia-diem/xa-don-chau)
 - **Mã ID**: `xa-don-chau` | **Phân loại**: `place` | **Địa bàn**: xa-don-chau | **Tọa độ**: [9.6585, 106.3666]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Đôn Châu, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Đôn Xuân và xã Đôn Châu thuộc huyện Duyên Hải (trước 7-2025).
+- **Tóm lược**: Xã Đôn Châu, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Đôn Xuân và xã Đôn Châu thuộc địa bàn Duyên Hải (trước 7-2025).
 
 #### [Quýt đường Cầu Kè](https://vinhlong360.vn/dia-diem/quyt-duong-cau-ke)
 - **Mã ID**: `quyt-duong-cau-ke` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
@@ -594,12 +594,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Đông Hải](https://vinhlong360.vn/dia-diem/xa-dong-hai)
 - **Mã ID**: `xa-dong-hai` | **Phân loại**: `place` | **Địa bàn**: xa-dong-hai | **Tọa độ**: [9.5646, 106.4500]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Giữ nguyên ranh giới qua đợt sắp xếp theo Nghị quyết 1687/NQ-UBTVQH15, xã Đông Hải nay thuộc tỉnh Vĩnh Long, khu vực Trà Vinh. Trước đó xã thuộc huyện Duyên Hải cũ.
+- **Tóm lược**: Giữ nguyên ranh giới qua đợt sắp xếp theo Nghị quyết 1687/NQ-UBTVQH15, xã Đông Hải nay thuộc tỉnh Vĩnh Long, khu vực Trà Vinh. Trước đó xã thuộc địa bàn Duyên Hải cũ.
 
 #### [Xã Đồng Khởi](https://vinhlong360.vn/dia-diem/xa-dong-khoi)
 - **Mã ID**: `xa-dong-khoi` | **Phân loại**: `place` | **Địa bàn**: xa-dong-khoi | **Tọa độ**: [10.1307, 106.3674]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Đồng Khởi, tỉnh Vĩnh Long, hợp nhất từ xã Định Thủy, xã Phước Hiệp và xã Bình Khánh thuộc huyện Mỏ Cày Nam (trước 7-2025).
+- **Tóm lược**: Xã Đồng Khởi, tỉnh Vĩnh Long, hợp nhất từ xã Định Thủy, xã Phước Hiệp và xã Bình Khánh thuộc địa bàn Mỏ Cày Nam (trước 7-2025).
 
 #### [Nguyễn Thị Út](https://vinhlong360.vn/dia-diem/nguyen-thi-ut)
 - **Mã ID**: `nguyen-thi-ut` | **Phân loại**: `person` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
@@ -609,27 +609,27 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Giao Long](https://vinhlong360.vn/dia-diem/xa-giao-long)
 - **Mã ID**: `xa-giao-long` | **Phân loại**: `place` | **Địa bàn**: xa-giao-long | **Tọa độ**: [10.3016, 106.4066]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Giao Long thuộc tỉnh Vĩnh Long, sáp nhập từ xã An Phước, xã Quới Sơn và xã Giao Long của huyện Châu Thành (trước 7-2025) (BT).
+- **Tóm lược**: Xã Giao Long thuộc tỉnh Vĩnh Long, sáp nhập từ xã An Phước, xã Quới Sơn và xã Giao Long của vùng Châu Thành (trước 7-2025) (BT).
 
 #### [Xã Giồng Trôm](https://vinhlong360.vn/dia-diem/xa-giong-trom)
 - **Mã ID**: `xa-giong-trom` | **Phân loại**: `place` | **Địa bàn**: xa-giong-trom | **Tọa độ**: [10.1467, 106.4614]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Giồng Trôm thuộc tỉnh Vĩnh Long, sáp nhập từ TT Giồng Trôm, xã Bình Hòa và xã Bình Thành của huyện Giồng Trôm (trước 7-2025).
+- **Tóm lược**: Xã Giồng Trôm thuộc tỉnh Vĩnh Long, sáp nhập từ TT Giồng Trôm, xã Bình Hòa và xã Bình Thành của vùng Giồng Trôm (trước 7-2025).
 
 #### [Xã Hàm Giang](https://vinhlong360.vn/dia-diem/xa-ham-giang)
 - **Mã ID**: `xa-ham-giang` | **Phân loại**: `place` | **Địa bàn**: xa-ham-giang | **Tọa độ**: [9.6578, 106.2652]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hàm Giang, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Hàm Tân, xã Kim Sơn và xã Hàm Giang thuộc huyện Trà Cú (trước 7-2025).
+- **Tóm lược**: Xã Hàm Giang, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Hàm Tân, xã Kim Sơn và xã Hàm Giang thuộc địa bàn Trà Cú (trước 7-2025).
 
 #### [Xã Hiệp Mỹ](https://vinhlong360.vn/dia-diem/xa-hiep-my)
 - **Mã ID**: `xa-hiep-my` | **Phân loại**: `place` | **Địa bàn**: xa-hiep-my | **Tọa độ**: [9.7406, 106.4536]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hiệp Mỹ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Sơn, xã Hiệp Mỹ Đông và xã Hiệp Mỹ Tây của huyện Cầu Ngang (trước 7-2025).
+- **Tóm lược**: Xã Hiệp Mỹ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Sơn, xã Hiệp Mỹ Đông và xã Hiệp Mỹ Tây của vùng Cầu Ngang (trước 7-2025).
 
 #### [Xã Hiếu Phụng](https://vinhlong360.vn/dia-diem/xa-hieu-phung)
 - **Mã ID**: `xa-hieu-phung` | **Phân loại**: `place` | **Địa bàn**: xa-hieu-phung | **Tọa độ**: [10.0593, 106.1112]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hiếu Phụng, tỉnh Vĩnh Long, hợp nhất từ xã Hiếu Thuận, xã Trung An và xã Hiếu Phụng thuộc huyện Vũng Liêm (trước 7-2025).
+- **Tóm lược**: Xã Hiếu Phụng, tỉnh Vĩnh Long, hợp nhất từ xã Hiếu Thuận, xã Trung An và xã Hiếu Phụng thuộc địa bàn Vũng Liêm (trước 7-2025).
 
 #### [Trương Duy Toản](https://vinhlong360.vn/dia-diem/truong-duy-toan)
 - **Mã ID**: `truong-duy-toan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
@@ -639,17 +639,17 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Hiếu Thành](https://vinhlong360.vn/dia-diem/xa-hieu-thanh)
 - **Mã ID**: `xa-hieu-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-hieu-thanh | **Tọa độ**: [9.9904, 106.1030]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hiếu Thành thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hiếu Nhơn, xã Hiếu Nghĩa và xã Hiếu Thành của huyện Vũng Liêm (trước 7-2025).
+- **Tóm lược**: Xã Hiếu Thành thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hiếu Nhơn, xã Hiếu Nghĩa và xã Hiếu Thành của vùng Vũng Liêm (trước 7-2025).
 
 #### [Xã Hòa Bình](https://vinhlong360.vn/dia-diem/xa-hoa-binh)
 - **Mã ID**: `xa-hoa-binh` | **Phân loại**: `place` | **Địa bàn**: xa-hoa-binh | **Tọa độ**: [9.9900, 106.0500]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hòa Bình, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Xuân Hiệp, xã Thới Hòa và xã Hòa Bình thuộc huyện Trà Ôn (trước 7-2025).
+- **Tóm lược**: Xã Hòa Bình, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Xuân Hiệp, xã Thới Hòa và xã Hòa Bình thuộc địa bàn Trà Ôn (trước 7-2025).
 
 #### [Xã Hòa Hiệp](https://vinhlong360.vn/dia-diem/xa-hoa-hiep)
 - **Mã ID**: `xa-hoa-hiep` | **Phân loại**: `place` | **Địa bàn**: xa-hoa-hiep | **Tọa độ**: [10.0700, 105.9500]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hòa Hiệp thuộc tỉnh Vĩnh Long, gộp từ xã Hòa Thạnh, xã Hòa Lộc và xã Hòa Hiệp của huyện Tam Bình (trước 7-2025).
+- **Tóm lược**: Xã Hòa Hiệp thuộc tỉnh Vĩnh Long, gộp từ xã Hòa Thạnh, xã Hòa Lộc và xã Hòa Hiệp của vùng Tam Bình (trước 7-2025).
 
 #### [Xã Hòa Minh](https://vinhlong360.vn/dia-diem/xa-hoa-minh)
 - **Mã ID**: `xa-hoa-minh` | **Phân loại**: `place` | **Địa bàn**: xa-hoa-minh | **Tọa độ**: [9.9167, 106.4274]
@@ -659,32 +659,32 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Hưng Khánh Trung](https://vinhlong360.vn/dia-diem/xa-hung-khanh-trung)
 - **Mã ID**: `xa-hung-khanh-trung` | **Phân loại**: `place` | **Địa bàn**: xa-hung-khanh-trung | **Tọa độ**: [10.1836, 106.2451]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hưng Khánh Trung thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Vĩnh Hòa, xã Hưng Khánh Trung B (huyện Chợ Lách cũ) và xã Hưng Khánh Trung A (huyện Mỏ Cày Bắc cũ).
+- **Tóm lược**: Xã Hưng Khánh Trung thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Vĩnh Hòa, xã Hưng Khánh Trung B (vùng Chợ Lách cũ) và xã Hưng Khánh Trung A (vùng Mỏ Cày Bắc cũ).
 
 #### [Xã Hưng Mỹ](https://vinhlong360.vn/dia-diem/xa-hung-my)
 - **Mã ID**: `xa-hung-my` | **Phân loại**: `place` | **Địa bàn**: xa-hung-my | **Tọa độ**: [9.9135, 106.3880]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hưng Mỹ thuộc tỉnh Vĩnh Long, gộp từ xã Hòa Lợi, xã Phước Hảo và xã Hưng Mỹ của huyện Châu Thành (trước 7-2025) (TV).
+- **Tóm lược**: Xã Hưng Mỹ thuộc tỉnh Vĩnh Long, gộp từ xã Hòa Lợi, xã Phước Hảo và xã Hưng Mỹ của vùng Châu Thành (trước 7-2025) (TV).
 
 #### [Xã Hưng Nhượng](https://vinhlong360.vn/dia-diem/xa-hung-nhuong)
 - **Mã ID**: `xa-hung-nhuong` | **Phân loại**: `place` | **Địa bàn**: xa-hung-nhuong | **Tọa độ**: [10.0882, 106.4842]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hưng Nhượng, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Thành, xã Hưng Lễ và xã Hưng Nhượng thuộc huyện Giồng Trôm (trước 7-2025).
+- **Tóm lược**: Xã Hưng Nhượng, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Thành, xã Hưng Lễ và xã Hưng Nhượng thuộc địa bàn Giồng Trôm (trước 7-2025).
 
 #### [Xã Hương Mỹ](https://vinhlong360.vn/dia-diem/xa-huong-my)
 - **Mã ID**: `xa-huong-my` | **Phân loại**: `place` | **Địa bàn**: xa-huong-my | **Tọa độ**: [10.0151, 106.3801]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hương Mỹ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngãi Đăng, xã Cẩm Sơn và xã Hương Mỹ của huyện Mỏ Cày Nam (trước 7-2025).
+- **Tóm lược**: Xã Hương Mỹ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngãi Đăng, xã Cẩm Sơn và xã Hương Mỹ của vùng Mỏ Cày Nam (trước 7-2025).
 
 #### [Xã Lộc Thuận](https://vinhlong360.vn/dia-diem/xa-loc-thuan)
 - **Mã ID**: `xa-loc-thuan` | **Phân loại**: `place` | **Địa bàn**: xa-loc-thuan | **Tọa độ**: [10.2356, 106.5743]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Lộc Thuận thuộc tỉnh Vĩnh Long, gộp từ xã Vang Quới Đông, xã Vang Quới Tây và xã Lộc Thuận của huyện Bình Đại (trước 7-2025).
+- **Tóm lược**: Xã Lộc Thuận thuộc tỉnh Vĩnh Long, gộp từ xã Vang Quới Đông, xã Vang Quới Tây và xã Lộc Thuận của vùng Bình Đại (trước 7-2025).
 
 #### [Xã Long Hiệp](https://vinhlong360.vn/dia-diem/xa-long-hiep)
 - **Mã ID**: `xa-long-hiep` | **Phân loại**: `place` | **Địa bàn**: xa-long-hiep | **Tọa độ**: [9.7168, 106.3566]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Long Hiệp, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Ngọc Biên, xã Tân Hiệp và xã Long Hiệp thuộc huyện Trà Cú (trước 7-2025).
+- **Tóm lược**: Xã Long Hiệp, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Ngọc Biên, xã Tân Hiệp và xã Long Hiệp thuộc địa bàn Trà Cú (trước 7-2025).
 
 #### [Xã Long Hòa](https://vinhlong360.vn/dia-diem/xa-long-hoa)
 - **Mã ID**: `xa-long-hoa` | **Phân loại**: `place` | **Địa bàn**: xa-long-hoa | **Tọa độ**: [9.7820, 106.4890]
@@ -694,12 +694,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Long Hữu](https://vinhlong360.vn/dia-diem/xa-long-huu)
 - **Mã ID**: `xa-long-huu` | **Phân loại**: `place` | **Địa bàn**: xa-long-huu | **Tọa độ**: [9.7039, 106.5329]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hai xã cũ của thị xã Duyên Hải (trước 7-2025) trước sắp xếp — Long Hữu và Hiệp Thạnh — nhập làm một thành xã Long Hữu, nay thuộc tỉnh Vĩnh Long.
+- **Tóm lược**: Hai xã cũ của khu vực Duyên Hải (trước 7-2025) trước sắp xếp — Long Hữu và Hiệp Thạnh — nhập làm một thành xã Long Hữu, nay thuộc tỉnh Vĩnh Long.
 
 #### [Xã Long Thành](https://vinhlong360.vn/dia-diem/xa-long-thanh)
 - **Mã ID**: `xa-long-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-long-thanh | **Tọa độ**: [9.5975, 106.4351]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Long Thành thuộc huyện Duyên Hải (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Long Thành và xã Long Khánh nhập lại.
+- **Tóm lược**: Xã Long Thành thuộc địa bàn Duyên Hải (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Long Thành và xã Long Khánh nhập lại.
 
 #### [Xã Long Vĩnh](https://vinhlong360.vn/dia-diem/xa-long-vinh)
 - **Mã ID**: `xa-long-vinh` | **Phân loại**: `place` | **Địa bàn**: xa-long-vinh | **Tọa độ**: [9.5801, 106.3598]
@@ -709,142 +709,142 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Lục Sĩ Thành](https://vinhlong360.vn/dia-diem/xa-luc-si-thanh)
 - **Mã ID**: `xa-luc-si-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-luc-si-thanh | **Tọa độ**: [10.0040, 105.9440]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Thuộc huyện Trà Ôn (trước 7-2025) trước sắp xếp, hai xã Phú Thành và Lục Sĩ Thành nay về chung một tên: xã Lục Sĩ Thành, tỉnh Vĩnh Long.
+- **Tóm lược**: Thuộc vùng Trà Ôn (trước 7-2025) trước sắp xếp, hai xã Phú Thành và Lục Sĩ Thành nay về chung một tên: xã Lục Sĩ Thành, tỉnh Vĩnh Long.
 
 #### [Xã Lương Hòa](https://vinhlong360.vn/dia-diem/xa-luong-hoa)
 - **Mã ID**: `xa-luong-hoa` | **Phân loại**: `place` | **Địa bàn**: xa-luong-hoa | **Tọa độ**: [10.2135, 106.4457]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Lương Hòa, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Lương Hòa và xã Phong Nẫm thuộc huyện Giồng Trôm (trước 7-2025).
+- **Tóm lược**: Xã Lương Hòa, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Lương Hòa và xã Phong Nẫm thuộc địa bàn Giồng Trôm (trước 7-2025).
 
 #### [Xã Lương Phú](https://vinhlong360.vn/dia-diem/xa-luong-phu)
 - **Mã ID**: `xa-luong-phu` | **Phân loại**: `place` | **Địa bàn**: xa-luong-phu | **Tọa độ**: [10.1966, 106.4175]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Lương Phú thuộc huyện Giồng Trôm (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Mỹ Thạnh, xã Thuận Điền và xã Lương Phú nhập lại.
+- **Tóm lược**: Xã Lương Phú thuộc địa bàn Giồng Trôm (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Mỹ Thạnh, xã Thuận Điền và xã Lương Phú nhập lại.
 
 #### [Xã Lưu Nghiệp Anh](https://vinhlong360.vn/dia-diem/xa-luu-nghiep-anh)
 - **Mã ID**: `xa-luu-nghiep-anh` | **Phân loại**: `place` | **Địa bàn**: xa-luu-nghiep-anh | **Tọa độ**: [9.7127, 106.1925]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Lưu Nghiệp Anh, tỉnh Vĩnh Long, hình thành từ sáp nhập xã An Quảng Hữu và xã Lưu Nghiệp Anh thuộc huyện Trà Cú (trước 7-2025).
+- **Tóm lược**: Xã Lưu Nghiệp Anh, tỉnh Vĩnh Long, hình thành từ sáp nhập xã An Quảng Hữu và xã Lưu Nghiệp Anh thuộc địa bàn Trà Cú (trước 7-2025).
 
 #### [Xã Mỹ Chánh Hòa](https://vinhlong360.vn/dia-diem/xa-my-chanh-hoa)
 - **Mã ID**: `xa-my-chanh-hoa` | **Phân loại**: `place` | **Địa bàn**: xa-my-chanh-hoa | **Tọa độ**: [10.1317, 106.5729]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Mỹ Chánh Hòa thuộc huyện Ba Tri (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Mỹ Hòa, xã Mỹ Chánh và xã Mỹ Nhơn nhập lại.
+- **Tóm lược**: Xã Mỹ Chánh Hòa thuộc địa bàn Ba Tri (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Mỹ Hòa, xã Mỹ Chánh và xã Mỹ Nhơn nhập lại.
 
 #### [Xã Mỹ Long](https://vinhlong360.vn/dia-diem/xa-my-long)
 - **Mã ID**: `xa-my-long` | **Phân loại**: `place` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.7847, 106.5059]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Mỹ Long thuộc tỉnh Vĩnh Long, sáp nhập từ TT Mỹ Long, xã Mỹ Long Bắc và xã Mỹ Long Nam của huyện Cầu Ngang (trước 7-2025).
+- **Tóm lược**: Xã Mỹ Long thuộc tỉnh Vĩnh Long, sáp nhập từ TT Mỹ Long, xã Mỹ Long Bắc và xã Mỹ Long Nam của vùng Cầu Ngang (trước 7-2025).
 
 #### [Xã Mỹ Thuận](https://vinhlong360.vn/dia-diem/xa-my-thuan)
 - **Mã ID**: `xa-my-thuan` | **Phân loại**: `place` | **Địa bàn**: xa-my-thuan | **Tọa độ**: [10.1700, 105.7800]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Mỹ Thuận, tỉnh Vĩnh Long, hợp nhất từ xã Thành Trung, xã Nguyễn Văn Thảnh và xã Mỹ Thuận thuộc huyện Bình Tân (trước 7-2025).
+- **Tóm lược**: Xã Mỹ Thuận, tỉnh Vĩnh Long, hợp nhất từ xã Thành Trung, xã Nguyễn Văn Thảnh và xã Mỹ Thuận thuộc địa bàn Bình Tân (trước 7-2025).
 
 #### [Xã Ngãi Tứ](https://vinhlong360.vn/dia-diem/xa-ngai-tu)
 - **Mã ID**: `xa-ngai-tu` | **Phân loại**: `place` | **Địa bàn**: xa-ngai-tu | **Tọa độ**: [10.0107, 105.9313]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Ngãi Tứ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Loan Mỹ, xã Bình Ninh, một phần xã Ngãi Tứ (huyện Tam Bình cũ) và một phần thị trấn Trà Ôn (huyện Trà Ôn cũ).
+- **Tóm lược**: Xã Ngãi Tứ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Loan Mỹ, xã Bình Ninh, một phần xã Ngãi Tứ (vùng Tam Bình cũ) và một phần khu trung tâm Trà Ôn (vùng Trà Ôn cũ).
 
 #### [Xã Ngũ Lạc](https://vinhlong360.vn/dia-diem/xa-ngu-lac)
 - **Mã ID**: `xa-ngu-lac` | **Phân loại**: `place` | **Địa bàn**: xa-ngu-lac | **Tọa độ**: [9.6781, 106.4297]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Ngũ Lạc thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngũ Lạc (huyện Duyên Hải cũ) và xã Thạnh Hòa Sơn (huyện Cầu Ngang cũ).
+- **Tóm lược**: Xã Ngũ Lạc thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngũ Lạc (vùng Duyên Hải cũ) và xã Thạnh Hòa Sơn (vùng Cầu Ngang cũ).
 
 #### [Xã Nhị Long](https://vinhlong360.vn/dia-diem/xa-nhi-long)
 - **Mã ID**: `xa-nhi-long` | **Phân loại**: `place` | **Địa bàn**: xa-nhi-long | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Nhị Long, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Đại Phước, xã Đức Mỹ và xã Nhị Long thuộc huyện Càng Long (trước 7-2025).
+- **Tóm lược**: Xã Nhị Long, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Đại Phước, xã Đức Mỹ và xã Nhị Long thuộc địa bàn Càng Long (trước 7-2025).
 
 #### [Xã Nhị Trường](https://vinhlong360.vn/dia-diem/xa-nhi-truong)
 - **Mã ID**: `xa-nhi-truong` | **Phân loại**: `place` | **Địa bàn**: xa-nhi-truong | **Tọa độ**: [9.7726, 106.3746]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Nhị Trường, tỉnh Vĩnh Long, hợp nhất từ xã Hiệp Hòa, xã Trường Thọ và xã Nhị Trường thuộc huyện Cầu Ngang (trước 7-2025).
+- **Tóm lược**: Xã Nhị Trường, tỉnh Vĩnh Long, hợp nhất từ xã Hiệp Hòa, xã Trường Thọ và xã Nhị Trường thuộc địa bàn Cầu Ngang (trước 7-2025).
 
 #### [Xã Nhơn Phú](https://vinhlong360.vn/dia-diem/xa-nhon-phu)
 - **Mã ID**: `xa-nhon-phu` | **Phân loại**: `place` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Ba xã Mỹ An, Mỹ Phước và Nhơn Phú của huyện Mang Thít cũ gộp thành xã Nhơn Phú thuộc tỉnh Vĩnh Long ngày nay.
+- **Tóm lược**: Ba xã Mỹ An, Mỹ Phước và Nhơn Phú của vùng Mang Thít cũ gộp thành xã Nhơn Phú thuộc tỉnh Vĩnh Long ngày nay.
 
 #### [Xã Nhuận Phú Tân](https://vinhlong360.vn/dia-diem/xa-nhuan-phu-tan)
 - **Mã ID**: `xa-nhuan-phu-tan` | **Phân loại**: `place` | **Địa bàn**: xa-nhuan-phu-tan | **Tọa độ**: [10.1200, 106.2600]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Nhuận Phú Tân thuộc tỉnh Vĩnh Long, sáp nhập từ xã Khánh Thạnh Tân, xã Tân Thành Tây và xã Nhuận Phú Tân của huyện Mỏ Cày Bắc (trước 7-2025).
+- **Tóm lược**: Xã Nhuận Phú Tân thuộc tỉnh Vĩnh Long, sáp nhập từ xã Khánh Thạnh Tân, xã Tân Thành Tây và xã Nhuận Phú Tân của vùng Mỏ Cày Bắc (trước 7-2025).
 
 #### [Xã Phong Thạnh](https://vinhlong360.vn/dia-diem/xa-phong-thanh)
 - **Mã ID**: `xa-phong-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-phong-thanh | **Tọa độ**: [9.8149, 106.0920]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Phong Thạnh thuộc tỉnh Vĩnh Long, gộp từ xã Ninh Thới, xã Phong Phú và xã Phong Thạnh của huyện Cầu Kè (trước 7-2025).
+- **Tóm lược**: Xã Phong Thạnh thuộc tỉnh Vĩnh Long, gộp từ xã Ninh Thới, xã Phong Phú và xã Phong Thạnh của vùng Cầu Kè (trước 7-2025).
 
 #### [Xã Phú Phụng](https://vinhlong360.vn/dia-diem/xa-phu-phung)
 - **Mã ID**: `xa-phu-phung` | **Phân loại**: `place` | **Địa bàn**: xa-phu-phung | **Tọa độ**: [10.2630, 106.0766]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Phú Phụng thuộc tỉnh Vĩnh Long, sáp nhập từ xã Sơn Định, xã Vĩnh Bình và xã Phú Phụng của huyện Chợ Lách (trước 7-2025).
+- **Tóm lược**: Xã Phú Phụng thuộc tỉnh Vĩnh Long, sáp nhập từ xã Sơn Định, xã Vĩnh Bình và xã Phú Phụng của vùng Chợ Lách (trước 7-2025).
 
 #### [Xã Phú Quới](https://vinhlong360.vn/dia-diem/xa-phu-quoi)
 - **Mã ID**: `xa-phu-quoi` | **Phân loại**: `place` | **Địa bàn**: xa-phu-quoi | **Tọa độ**: [10.1615, 105.9217]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Phú Quới, tỉnh Vĩnh Long, hợp nhất từ xã Lộc Hòa, xã Hòa Phú, xã Thạnh Quới và xã Phú Quới thuộc huyện Long Hồ (trước 7-2025).
+- **Tóm lược**: Xã Phú Quới, tỉnh Vĩnh Long, hợp nhất từ xã Lộc Hòa, xã Hòa Phú, xã Thạnh Quới và xã Phú Quới thuộc địa bàn Long Hồ (trước 7-2025).
 
 #### [Xã Phú Thuận](https://vinhlong360.vn/dia-diem/xa-phu-thuan)
 - **Mã ID**: `xa-phu-thuan` | **Phân loại**: `place` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.2797, 106.4853]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Phú Thuận thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Định, xã Tam Hiệp và xã Phú Thuận của huyện Bình Đại (trước 7-2025).
+- **Tóm lược**: Xã Phú Thuận thuộc tỉnh Vĩnh Long, sáp nhập từ xã Long Định, xã Tam Hiệp và xã Phú Thuận của vùng Bình Đại (trước 7-2025).
 
 #### [Xã Phước Long](https://vinhlong360.vn/dia-diem/xa-phuoc-long)
 - **Mã ID**: `xa-phuoc-long` | **Phân loại**: `place` | **Địa bàn**: xa-phuoc-long | **Tọa độ**: [10.1385, 106.4289]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Phước Long, tỉnh Vĩnh Long, hợp nhất từ xã Long Mỹ, xã Hưng Phong và xã Phước Long thuộc huyện Giồng Trôm (trước 7-2025).
+- **Tóm lược**: Xã Phước Long, tỉnh Vĩnh Long, hợp nhất từ xã Long Mỹ, xã Hưng Phong và xã Phước Long thuộc địa bàn Giồng Trôm (trước 7-2025).
 
 #### [Xã Phước Mỹ Trung](https://vinhlong360.vn/dia-diem/xa-phuoc-my-trung)
 - **Mã ID**: `xa-phuoc-my-trung` | **Phân loại**: `place` | **Địa bàn**: xa-phuoc-my-trung | **Tọa độ**: [10.1787, 106.2582]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Phước Mỹ Trung thuộc huyện Mỏ Cày Bắc (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Phước Mỹ Trung, xã Phú Mỹ, xã Thạnh Ngãi và xã Tân Phú Tây nhập lại.
+- **Tóm lược**: Xã Phước Mỹ Trung thuộc địa bàn Mỏ Cày Bắc (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Phước Mỹ Trung, xã Phú Mỹ, xã Thạnh Ngãi và xã Tân Phú Tây nhập lại.
 
 #### [Xã Quới An](https://vinhlong360.vn/dia-diem/xa-quoi-an)
 - **Mã ID**: `xa-quoi-an` | **Phân loại**: `place` | **Địa bàn**: xa-quoi-an | **Tọa độ**: [10.1369, 106.1640]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Quới An, tỉnh Vĩnh Long, hợp nhất từ xã Trung Thành Tây, xã Tân Quới Trung và xã Quới An thuộc huyện Vũng Liêm (trước 7-2025).
+- **Tóm lược**: Xã Quới An, tỉnh Vĩnh Long, hợp nhất từ xã Trung Thành Tây, xã Tân Quới Trung và xã Quới An thuộc địa bàn Vũng Liêm (trước 7-2025).
 
 #### [Xã Quới Điền](https://vinhlong360.vn/dia-diem/xa-quoi-dien)
 - **Mã ID**: `xa-quoi-dien` | **Phân loại**: `place` | **Địa bàn**: xa-quoi-dien | **Tọa độ**: [9.9120, 106.5210]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Quới Điền thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hòa Lợi, xã Mỹ Hưng và xã Quới Điền của huyện Thạnh Phú (trước 7-2025).
+- **Tóm lược**: Xã Quới Điền thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hòa Lợi, xã Mỹ Hưng và xã Quới Điền của vùng Thạnh Phú (trước 7-2025).
 
 #### [Xã Quới Thiện](https://vinhlong360.vn/dia-diem/xa-quoi-thien)
 - **Mã ID**: `xa-quoi-thien` | **Phân loại**: `place` | **Địa bàn**: xa-quoi-thien | **Tọa độ**: [10.1125, 106.2263]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phía huyện Vũng Liêm cũ, xã Quới Thiện của tỉnh Vĩnh Long ra đời từ việc nhập xã Thanh Bình với xã Quới Thiện sau sắp xếp 7-2025.
+- **Tóm lược**: Phía vùng Vũng Liêm cũ, xã Quới Thiện của tỉnh Vĩnh Long ra đời từ việc nhập xã Thanh Bình với xã Quới Thiện sau sắp xếp 7-2025.
 
 #### [Xã Song Lộc](https://vinhlong360.vn/dia-diem/xa-song-loc)
 - **Mã ID**: `xa-song-loc` | **Phân loại**: `place` | **Địa bàn**: xa-song-loc | **Tọa độ**: [9.8871, 106.2743]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Song Lộc, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Lương Hòa, xã Lương Hòa A và xã Song Lộc thuộc huyện Châu Thành (trước 7-2025) (TV).
+- **Tóm lược**: Xã Song Lộc, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Lương Hòa, xã Lương Hòa A và xã Song Lộc thuộc địa bàn Châu Thành (trước 7-2025) (TV).
 
 #### [Xã Song Phú](https://vinhlong360.vn/dia-diem/xa-song-phu)
 - **Mã ID**: `xa-song-phu` | **Phân loại**: `place` | **Địa bàn**: xa-song-phu | **Tọa độ**: [10.1026, 105.8912]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Song Phú, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Phú, xã Long Phú, xã Phú Thịnh và xã Song Phú thuộc huyện Tam Bình (trước 7-2025).
+- **Tóm lược**: Xã Song Phú, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Phú, xã Long Phú, xã Phú Thịnh và xã Song Phú thuộc địa bàn Tam Bình (trước 7-2025).
 
 #### [Xã Tam Ngãi](https://vinhlong360.vn/dia-diem/xa-tam-ngai)
 - **Mã ID**: `xa-tam-ngai` | **Phân loại**: `place` | **Địa bàn**: xa-tam-ngai | **Tọa độ**: [9.9181, 106.0461]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tam Ngãi thuộc tỉnh Vĩnh Long, sáp nhập từ xã Thông Hòa, xã Thạnh Phú và xã Tam Ngãi của huyện Cầu Kè (trước 7-2025).
+- **Tóm lược**: Xã Tam Ngãi thuộc tỉnh Vĩnh Long, sáp nhập từ xã Thông Hòa, xã Thạnh Phú và xã Tam Ngãi của vùng Cầu Kè (trước 7-2025).
 
 #### [Xã Tân An](https://vinhlong360.vn/dia-diem/xa-tan-an)
 - **Mã ID**: `xa-tan-an` | **Phân loại**: `place` | **Địa bàn**: xa-tan-an | **Tọa độ**: [9.9300, 106.1200]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Mang mã hành chính 29278, xã Tân An của tỉnh Vĩnh Long gom hai xã cũ Huyền Hội và Tân An thuộc huyện Càng Long (trước 7-2025), Trà Vinh trước 7-2025.
+- **Tóm lược**: Mang mã hành chính 29278, xã Tân An của tỉnh Vĩnh Long gom hai xã cũ Huyền Hội và Tân An thuộc địa bàn Càng Long (trước 7-2025), Trà Vinh trước 7-2025.
 
 #### [Xã Tân Hào](https://vinhlong360.vn/dia-diem/xa-tan-hao)
 - **Mã ID**: `xa-tan-hao` | **Phân loại**: `place` | **Địa bàn**: xa-tan-hao | **Tọa độ**: [10.1095, 106.4465]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Hào, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Lợi Thạnh, xã Thạnh Phú Đông và xã Tân Hào thuộc huyện Giồng Trôm (trước 7-2025).
+- **Tóm lược**: Xã Tân Hào, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Lợi Thạnh, xã Thạnh Phú Đông và xã Tân Hào thuộc địa bàn Giồng Trôm (trước 7-2025).
 
 #### [Xã Tân Long Hội](https://vinhlong360.vn/dia-diem/xa-tan-long-hoi)
 - **Mã ID**: `xa-tan-long-hoi` | **Phân loại**: `place` | **Địa bàn**: xa-tan-long-hoi | **Tọa độ**: [10.1394, 106.0716]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Long Hội thuộc tỉnh Vĩnh Long, sáp nhập từ xã Tân An Hội, xã Tân Long và xã Tân Long Hội của huyện Mang Thít (trước 7-2025).
+- **Tóm lược**: Xã Tân Long Hội thuộc tỉnh Vĩnh Long, sáp nhập từ xã Tân An Hội, xã Tân Long và xã Tân Long Hội của vùng Mang Thít (trước 7-2025).
 
 #### [Làng nghề chế tác mặt nạ Khmer Nguyệt Hóa](https://vinhlong360.vn/dia-diem/lang-nghe-che-tac-mat-na-khmer-nguyet-hoa)
 - **Mã ID**: `lang-nghe-che-tac-mat-na-khmer-nguyet-hoa` | **Phân loại**: `craft_village` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9334, 106.3122]
@@ -859,57 +859,57 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Tân Lược](https://vinhlong360.vn/dia-diem/xa-tan-luoc)
 - **Mã ID**: `xa-tan-luoc` | **Phân loại**: `place` | **Địa bàn**: xa-tan-luoc | **Tọa độ**: [10.1608, 105.7360]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Lược, tỉnh Vĩnh Long, ra đời khi xã Tân Thành, xã Tân An Thạnh và xã Tân Lược thuộc huyện Bình Tân (trước 7-2025) nhập lại.
+- **Tóm lược**: Xã Tân Lược, tỉnh Vĩnh Long, ra đời khi xã Tân Thành, xã Tân An Thạnh và xã Tân Lược thuộc địa bàn Bình Tân (trước 7-2025) nhập lại.
 
 #### [Xã Tân Phú](https://vinhlong360.vn/dia-diem/xa-tan-phu)
 - **Mã ID**: `xa-tan-phu` | **Phân loại**: `place` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.3102, 106.3320]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Phú thuộc tỉnh Vĩnh Long, gộp từ xã Tân Phú, xã Tiên Long và xã Phú Đức của huyện Châu Thành (trước 7-2025) (BT).
+- **Tóm lược**: Xã Tân Phú thuộc tỉnh Vĩnh Long, gộp từ xã Tân Phú, xã Tiên Long và xã Phú Đức của vùng Châu Thành (trước 7-2025) (BT).
 
 #### [Xã Tân Thành Bình](https://vinhlong360.vn/dia-diem/xa-tan-thanh-binh)
 - **Mã ID**: `xa-tan-thanh-binh` | **Phân loại**: `place` | **Địa bàn**: xa-tan-thanh-binh | **Tọa độ**: [10.1729, 106.3155]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Thành Bình, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành An, xã Hòa Lộc và xã Tân Thành Bình thuộc huyện Mỏ Cày Bắc (trước 7-2025).
+- **Tóm lược**: Xã Tân Thành Bình, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Tân Bình, xã Thành An, xã Hòa Lộc và xã Tân Thành Bình thuộc địa bàn Mỏ Cày Bắc (trước 7-2025).
 
 #### [Xã Tân Xuân](https://vinhlong360.vn/dia-diem/xa-tan-xuan)
 - **Mã ID**: `xa-tan-xuan` | **Phân loại**: `place` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0998, 106.6266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Tân Xuân, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Phú Lễ, xã Phước Ngãi và xã Tân Xuân thuộc huyện Ba Tri (trước 7-2025).
+- **Tóm lược**: Xã Tân Xuân, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Phú Lễ, xã Phước Ngãi và xã Tân Xuân thuộc địa bàn Ba Tri (trước 7-2025).
 
 #### [Xã Tập Sơn](https://vinhlong360.vn/dia-diem/xa-tap-son)
 - **Mã ID**: `xa-tap-son` | **Phân loại**: `place` | **Địa bàn**: xa-tap-son | **Tọa độ**: [9.7571, 106.2842]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Từ ba xã cũ Tân Sơn, Phước Hưng và Tập Sơn của huyện Trà Cú (trước 7-2025) trước đây, xã Tập Sơn mới ra đời, nay thuộc tỉnh Vĩnh Long.
+- **Tóm lược**: Từ ba xã cũ Tân Sơn, Phước Hưng và Tập Sơn của vùng Trà Cú (trước 7-2025) trước đây, xã Tập Sơn mới ra đời, nay thuộc tỉnh Vĩnh Long.
 
 #### [Xã Thạnh Hải](https://vinhlong360.vn/dia-diem/xa-thanh-hai)
 - **Mã ID**: `xa-thanh-hai` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-hai | **Tọa độ**: [9.8450, 106.6350]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Về tỉnh Vĩnh Long sau sắp xếp 7-2025, xã Thạnh Hải hình thành từ xã An Điền nhập với xã Thạnh Hải của huyện Thạnh Phú (trước 7-2025), Bến Tre cũ.
+- **Tóm lược**: Về tỉnh Vĩnh Long sau sắp xếp 7-2025, xã Thạnh Hải hình thành từ xã An Điền nhập với xã Thạnh Hải của vùng Thạnh Phú (trước 7-2025), Bến Tre cũ.
 
 #### [Xã Thạnh Phú](https://vinhlong360.vn/dia-diem/xa-thanh-phu)
 - **Mã ID**: `xa-thanh-phu` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9577, 106.5266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Thạnh Phú thuộc tỉnh Vĩnh Long, gộp từ TT Thạnh Phú, xã An Thạnh, xã Bình Thạnh và xã Mỹ An của huyện Thạnh Phú (trước 7-2025).
+- **Tóm lược**: Xã Thạnh Phú thuộc tỉnh Vĩnh Long, gộp từ TT Thạnh Phú, xã An Thạnh, xã Bình Thạnh và xã Mỹ An của vùng Thạnh Phú (trước 7-2025).
 
 #### [Xã Thạnh Phước](https://vinhlong360.vn/dia-diem/xa-thanh-phuoc)
 - **Mã ID**: `xa-thanh-phuoc` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-phuoc | **Tọa độ**: [10.1372, 106.6945]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Thạnh Phước thuộc huyện Bình Đại (cũ), tỉnh Vĩnh Long, ra đời khi xã Đại Hòa Lộc và xã Thạnh Phước nhập lại.
+- **Tóm lược**: Xã Thạnh Phước thuộc địa bàn Bình Đại (cũ), tỉnh Vĩnh Long, ra đời khi xã Đại Hòa Lộc và xã Thạnh Phước nhập lại.
 
 #### [Xã Thành Thới](https://vinhlong360.vn/dia-diem/xa-thanh-thoi)
 - **Mã ID**: `xa-thanh-thoi` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-thoi | **Tọa độ**: [10.0528, 106.3146]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Thành Thới thuộc huyện Mỏ Cày Nam (cũ), tỉnh Vĩnh Long, ra đời khi xã An Thới, xã Thành Thới A và xã Thành Thới B nhập lại.
+- **Tóm lược**: Xã Thành Thới thuộc địa bàn Mỏ Cày Nam (cũ), tỉnh Vĩnh Long, ra đời khi xã An Thới, xã Thành Thới A và xã Thành Thới B nhập lại.
 
 #### [Xã Thạnh Trị](https://vinhlong360.vn/dia-diem/xa-thanh-tri)
 - **Mã ID**: `xa-thanh-tri` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-tri | **Tọa độ**: [10.1938, 106.5972]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Thạnh Trị thuộc tỉnh Vĩnh Long, sáp nhập từ xã Định Trung, xã Phú Long và xã Thạnh Trị của huyện Bình Đại (trước 7-2025).
+- **Tóm lược**: Xã Thạnh Trị thuộc tỉnh Vĩnh Long, sáp nhập từ xã Định Trung, xã Phú Long và xã Thạnh Trị của vùng Bình Đại (trước 7-2025).
 
 #### [Xã Thới Thuận](https://vinhlong360.vn/dia-diem/xa-thoi-thuan)
 - **Mã ID**: `xa-thoi-thuan` | **Phân loại**: `place` | **Địa bàn**: xa-thoi-thuan | **Tọa độ**: [10.1071, 106.7601]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Thới Thuận thuộc huyện Bình Đại (cũ), tỉnh Vĩnh Long, ra đời khi xã Thừa Đức và xã Thới Thuận nhập lại.
+- **Tóm lược**: Xã Thới Thuận thuộc địa bàn Bình Đại (cũ), tỉnh Vĩnh Long, ra đời khi xã Thừa Đức và xã Thới Thuận nhập lại.
 
 #### [Chùa Vạn Phước Bình Đại](https://vinhlong360.vn/dia-diem/chua-van-phuoc-binh-dai)
 - **Mã ID**: `chua-van-phuoc-binh-dai` | **Phân loại**: `attraction` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
@@ -919,22 +919,22 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Trà Côn](https://vinhlong360.vn/dia-diem/xa-tra-con)
 - **Mã ID**: `xa-tra-con` | **Phân loại**: `place` | **Địa bàn**: xa-tra-con | **Tọa độ**: [10.0159, 106.0063]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ).
+- **Tóm lược**: Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (vùng Trà Ôn cũ) và một phần khu trung tâm Tam Bình (vùng Tam Bình cũ).
 
 #### [Xã Trà Cú](https://vinhlong360.vn/dia-diem/xa-tra-cu)
 - **Mã ID**: `xa-tra-cu` | **Phân loại**: `place` | **Địa bàn**: xa-tra-cu | **Tọa độ**: [9.6997, 106.2732]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trên địa bàn huyện Trà Cú cũ thuộc vùng Trà Vinh, thị trấn Trà Cú cùng hai xã Ngãi Xuyên và Thanh Sơn gộp thành xã Trà Cú, tỉnh Vĩnh Long.
+- **Tóm lược**: Trên địa bàn vùng Trà Cú cũ thuộc vùng Trà Vinh, khu trung tâm Trà Cú cùng hai xã Ngãi Xuyên và Thanh Sơn gộp thành xã Trà Cú, tỉnh Vĩnh Long.
 
 #### [Xã Trung Hiệp](https://vinhlong360.vn/dia-diem/xa-trung-hiep)
 - **Mã ID**: `xa-trung-hiep` | **Phân loại**: `place` | **Địa bàn**: xa-trung-hiep | **Tọa độ**: [10.1107, 106.1231]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Trung Hiệp thuộc tỉnh Vĩnh Long, sáp nhập từ xã Tân An Luông, xã Trung Chánh và xã Trung Hiệp của huyện Vũng Liêm (trước 7-2025).
+- **Tóm lược**: Xã Trung Hiệp thuộc tỉnh Vĩnh Long, sáp nhập từ xã Tân An Luông, xã Trung Chánh và xã Trung Hiệp của vùng Vũng Liêm (trước 7-2025).
 
 #### [Xã Trung Ngãi](https://vinhlong360.vn/dia-diem/xa-trung-ngai)
 - **Mã ID**: `xa-trung-ngai` | **Phân loại**: `place` | **Địa bàn**: xa-trung-ngai | **Tọa độ**: [10.0544, 106.2069]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Trung Ngãi thuộc tỉnh Vĩnh Long, gộp từ xã Trung Thành Đông, xã Trung Nghĩa và xã Trung Ngãi của huyện Vũng Liêm (trước 7-2025).
+- **Tóm lược**: Xã Trung Ngãi thuộc tỉnh Vĩnh Long, gộp từ xã Trung Thành Đông, xã Trung Nghĩa và xã Trung Ngãi của vùng Vũng Liêm (trước 7-2025).
 
 #### [Xã Vinh Kim](https://vinhlong360.vn/dia-diem/xa-vinh-kim)
 - **Mã ID**: `xa-vinh-kim` | **Phân loại**: `place` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
@@ -944,12 +944,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Vĩnh Thành](https://vinhlong360.vn/dia-diem/xa-vinh-thanh)
 - **Mã ID**: `xa-vinh-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2200, 106.1700]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Vĩnh Thành, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Phú Sơn, xã Tân Thiềng và xã Vĩnh Thành thuộc huyện Chợ Lách (trước 7-2025).
+- **Tóm lược**: Xã Vĩnh Thành, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Phú Sơn, xã Tân Thiềng và xã Vĩnh Thành thuộc địa bàn Chợ Lách (trước 7-2025).
 
 #### [Xã Vĩnh Xuân](https://vinhlong360.vn/dia-diem/xa-vinh-xuan)
 - **Mã ID**: `xa-vinh-xuan` | **Phân loại**: `place` | **Địa bàn**: xa-vinh-xuan | **Tọa độ**: [9.9659, 106.0312]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Vĩnh Xuân thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hựu Thành, xã Thuận Thới và xã Vĩnh Xuân của huyện Trà Ôn (trước 7-2025).
+- **Tóm lược**: Xã Vĩnh Xuân thuộc tỉnh Vĩnh Long, sáp nhập từ xã Hựu Thành, xã Thuận Thới và xã Vĩnh Xuân của vùng Trà Ôn (trước 7-2025).
 
 #### [Nhà cổ Cai Cường](https://vinhlong360.vn/dia-diem/nha-co-cai-cuong)
 - **Mã ID**: `nha-co-cai-cuong` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2807, 106.0103]
@@ -1191,7 +1191,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà Cổ Huỳnh Phủ Thạnh Phú](https://vinhlong360.vn/dia-diem/nha-co-huynh-phu-thanh-phu)
 - **Mã ID**: `nha-co-huynh-phu-thanh-phu` | **Phân loại**: `history` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0033, 106.4435]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Mười bốn năm xây dựng (1890–1904), Tri huyện Huỳnh Ngọc Khiêm dựng nên ngôi nhà cổ kiểu xuyên trính rộng hơn 500 m² giữa vườn cây Đại Điền, Thạnh Phú — Di tích Kiến trúc Nghệ thuật cấp quốc gia từ 2011.
+- **Tóm lược**: Mười bốn năm xây dựng (1890–1904), Hương Liêm Huỳnh Ngọc Khiêm (từng giữ chức tri vùng thời Nguyễn) dựng nên ngôi nhà cổ kiểu xuyên trính rộng hơn 500 m² giữa vườn cây Đại Điền, Thạnh Phú — Di tích Kiến trúc Nghệ thuật cấp quốc gia từ 2011.
 
 #### [Somo Farm Cửu Long - lưu trú sinh thái](https://vinhlong360.vn/dia-diem/somo-farm-cuu-long)
 - **Mã ID**: `somo-farm-cuu-long` | **Phân loại**: `accommodation` | **Địa bàn**: xa-cai-nhum | **Tọa độ**: [10.1980, 106.1182]
@@ -1241,7 +1241,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Vũng Liêm](https://vinhlong360.vn/dia-diem/p-vung-liem)
 - **Mã ID**: `p-vung-liem` | **Phân loại**: `place` | **Địa bàn**: p-vung-liem | **Tọa độ**: [10.0965, 106.1855]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Vũng Liêm thuộc tỉnh Vĩnh Long, gộp từ TT Vũng Liêm, xã Trung Hiếu và xã Trung Thành của huyện Vũng Liêm (trước 7-2025).
+- **Tóm lược**: Phường Vũng Liêm thuộc tỉnh Vĩnh Long, gộp từ TT Vũng Liêm, xã Trung Hiếu và xã Trung Thành của vùng Vũng Liêm (trước 7-2025).
 
 #### [Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn](https://vinhlong360.vn/dia-diem/lang-ong-tien-quan-thong-che-dieu-bat-tuong-quan-nguyen-van-)
 - **Mã ID**: `lang-ong-tien-quan-thong-che-dieu-bat-tuong-quan-nguyen-van-` | **Phân loại**: `event` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
@@ -1286,7 +1286,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khu di tích Đồng Khởi](https://vinhlong360.vn/dia-diem/khu-di-tich-dong-khoi)
 - **Mã ID**: `khu-di-tich-dong-khoi` | **Phân loại**: `history` | **Địa bàn**: xa-dong-khoi | **Tọa độ**: [10.1307, 106.3674]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đêm 17 tháng Giêng 1960, quân dân xã Định Thủy nổ phát súng mở màn phong trào Đồng Khởi khắp miền Nam — Nguyễn Thị Định trực tiếp chỉ huy từ căn cứ ba xã Định Thủy, Phước Hiệp, Bình Khánh ở huyện Mỏ Cày (trước 7-2025).
+- **Tóm lược**: Đêm 17 tháng Giêng 1960, quân dân xã Định Thủy nổ phát súng mở màn phong trào Đồng Khởi khắp miền Nam — Nguyễn Thị Định trực tiếp chỉ huy từ căn cứ ba xã Định Thủy, Phước Hiệp, Bình Khánh ở vùng Mỏ Cày (trước 7-2025).
 
 #### [Lò gạch Mang Thít](https://vinhlong360.vn/dia-diem/lo-gach-mang-thit)
 - **Mã ID**: `lo-gach-mang-thit` | **Phân loại**: `attraction` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2270, 106.0685]
@@ -1311,7 +1311,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Hậu Lộc](https://vinhlong360.vn/dia-diem/xa-hau-loc)
 - **Mã ID**: `xa-hau-loc` | **Phân loại**: `place` | **Địa bàn**: xa-hau-loc | **Tọa độ**: [10.0619, 105.9481]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Xã Hậu Lộc thuộc huyện Tam Bình (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Mỹ Lộc, xã Tân Lộc, xã Hậu Lộc và xã Phú Lộc nhập lại.
+- **Tóm lược**: Xã Hậu Lộc thuộc địa bàn Tam Bình (trước 7-2025), tỉnh Vĩnh Long, ra đời khi xã Mỹ Lộc, xã Tân Lộc, xã Hậu Lộc và xã Phú Lộc nhập lại.
 
 #### [Cô Diễm - Bánh Canh Vịt Bột Xắt](https://vinhlong360.vn/dia-diem/co-diem---banh-canh-vit-bot-xat)
 - **Mã ID**: `co-diem---banh-canh-vit-bot-xat` | **Phân loại**: `restaurant` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
@@ -1351,7 +1351,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Tiên](https://vinhlong360.vn/dia-diem/con-tien)
 - **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.3659, 106.3542]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bảy hecta cát nổi giữa sông Hàm Luông chỉ lộ khi nước ròng — cồn Tiên thuộc xã Tiên Long, huyện Châu Thành (trước 7-2025), mỗi Tết Đoan Ngọ đón hàng vạn người tắm trưa theo tục xưa.
+- **Tóm lược**: Bảy hecta cát nổi giữa sông Hàm Luông chỉ lộ khi nước ròng — cồn Tiên thuộc xã Tiên Long, vùng Châu Thành (trước 7-2025), mỗi Tết Đoan Ngọ đón hàng vạn người tắm trưa theo tục xưa.
 
 #### [Chùa Tuyên Linh](https://vinhlong360.vn/dia-diem/chua-tuyen-linh)
 - **Mã ID**: `chua-tuyen-linh` | **Phân loại**: `history` | **Địa bàn**: xa-an-dinh | **Tọa độ**: [10.0711, 106.3585]
@@ -1407,7 +1407,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Bình Phụng](https://vinhlong360.vn/dia-diem/dinh-binh-phung)
 - **Mã ID**: `dinh-binh-phung` | **Phân loại**: `history` | **Địa bàn**: xa-trung-hiep | **Tọa độ**: [10.0861, 106.1496]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Không chỉ là nơi thờ thần Thành Hoàng mà còn là chứng nhân của trang sử đau thương — nơi những người con đất Vĩnh Long âm thầm nuôi dưỡng ngọn lửa Khởi nghĩa Nam Kỳ 1940. Tạo lập năm 1920, công trình mang đậm phong cách đình làng Nam Bộ với mái ngói cong vút, cột gỗ thẳng tắp và sân đình rộng rãi từng là nơi tụ họp bàn chuyện non sông.
+- **Tóm lược**: Ngoài thờ thần Thành Hoàng, ngôi đình còn ghi dấu giai đoạn lịch sử gian khó — nơi những người con đất Vĩnh Long âm thầm nuôi dưỡng ngọn lửa Khởi nghĩa Nam Kỳ 1940. Tạo lập năm 1920, công trình mang đậm phong cách đình làng Nam Bộ với mái ngói cong vút, cột gỗ thẳng tắp và sân đình rộng rãi từng là nơi tụ họp bàn chuyện non sông.
 
 #### [Đình Long Hồ](https://vinhlong360.vn/dia-diem/dinh-long-ho)
 - **Mã ID**: `dinh-long-ho` | **Phân loại**: `history` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2050, 105.9850]
@@ -1427,7 +1427,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cá cháy Trà Ôn rim/kho](https://vinhlong360.vn/dia-diem/ca-chay-tra-on-rim-kho)
 - **Mã ID**: `ca-chay-tra-on-rim-kho` | **Phân loại**: `dish` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Món ăn ẩm thực truyền thống rục xương kỳ công của huyện Trà Ôn (trước 7-2025), kho rim cá cháy trong nồi đất với nước mía và nước dừa xiêm suốt 8 tiếng lửa than.
+- **Tóm lược**: Món ăn ẩm thực truyền thống rục xương kỳ công của vùng Trà Ôn (trước 7-2025), kho rim cá cháy trong nồi đất với nước mía và nước dừa xiêm suốt 8 tiếng lửa than.
 
 #### [Cá lăng hơ nhúng giấm](https://vinhlong360.vn/dia-diem/ca-lang-ho-nhung-giam)
 - **Mã ID**: `ca-lang-ho-nhung-giam` | **Phân loại**: `dish` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
@@ -1487,7 +1487,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tôm Hấp Nước Dừa](https://vinhlong360.vn/dia-diem/tom-hap-nuoc-dua)
 - **Mã ID**: `tom-hap-nuoc-dua` | **Phân loại**: `dish` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2272, 106.4072]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sự giao thoa sáng tạo giữa hải sản tươi và đặc trưng dừa xứ Bến Tre: tôm sú hoặc tôm thẻ tươi nguyên con hấp trong nước dừa xiêm thay nước thường, thêm sả và gừng.
+- **Tóm lược**: Sự kết hợp giữa hải sản tươi và nguyên liệu dừa đặc trưng xứ Bến Tre: tôm sú hoặc tôm thẻ tươi nguyên con hấp trong nước dừa xiêm thay nước thường, thêm sả và gừng.
 
 #### [Bánh canh Bến Có](https://vinhlong360.vn/dia-diem/banh-canh-ben-co)
 - **Mã ID**: `banh-canh-ben-co` | **Phân loại**: `dish` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9334, 106.3122]
@@ -1502,7 +1502,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bánh ú Đa Lộc](https://vinhlong360.vn/dia-diem/banh-u-da-loc)
 - **Mã ID**: `banh-u-da-loc` | **Phân loại**: `product` | **Địa bàn**: p-hoa-thuan | **Tọa độ**: [10.0260, 106.2930]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản bánh ú nước tro lá ngót lâu đời tại xã Đa Lộc, huyện Châu Thành (trước 7-2025), nếp ngọc trong veo nhân đậu xanh thanh ngọt gói lá chuối hình chóp nón.
+- **Tóm lược**: Đặc sản bánh ú nước tro lá ngót lâu đời tại xã Đa Lộc, vùng Châu Thành (trước 7-2025), nếp ngọc trong veo nhân đậu xanh thanh ngọt gói lá chuối hình chóp nón.
 
 #### [Làng nghề thủ công mỹ nghệ lục bình Mỹ An](https://vinhlong360.vn/dia-diem/lang-nghe-thu-cong-my-nghe-luc-binh-my-an-vinh-long)
 - **Mã ID**: `lang-nghe-thu-cong-my-nghe-luc-binh-my-an-vinh-long` | **Phân loại**: `craft_village` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
@@ -1637,7 +1637,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Khô cá kèo Duyên Hải](https://vinhlong360.vn/dia-diem/kho-ca-keo-duyen-hai)
 - **Mã ID**: `kho-ca-keo-duyen-hai` | **Phân loại**: `product` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6468, 106.5051]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Cá kèo đỏ vùng cửa biển Duyên Hải phơi khô tự nhiên — thịt nhiều, ngọt dịu, không tanh — OCOP 3 sao (đợt 1/2024) của thị xã Duyên Hải (trước 7-2025).
+- **Tóm lược**: Cá kèo đỏ vùng cửa biển Duyên Hải phơi khô tự nhiên — thịt nhiều, ngọt dịu, không tanh — OCOP 3 sao (đợt 1/2024) của khu vực Duyên Hải (trước 7-2025).
 
 #### [Ốc gạo Phú Đa](https://vinhlong360.vn/dia-diem/oc-gao-phu-da)
 - **Mã ID**: `oc-gao-phu-da` | **Phân loại**: `dish` | **Địa bàn**: xa-phu-phung | **Tọa độ**: [10.2597, 106.3976]
@@ -1652,7 +1652,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mứt me Cái Vồn](https://vinhlong360.vn/dia-diem/mut-me-cai-von)
 - **Mã ID**: `mut-me-cai-von` | **Phân loại**: `dish` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0654, 105.8073]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trái me chua chát qua tay hơn 60 hộ ở phường Cái Vồn biến thành từng miếng mứt ngọt dịu, dai mềm — đặc sản xóm nghề trăm tuổi của thị xã Bình Minh (trước 7-2025), cao điểm mỗi dịp Tết.
+- **Tóm lược**: Trái me chua chát qua tay hơn 60 hộ ở phường Cái Vồn biến thành từng miếng mứt ngọt dịu, dai mềm — đặc sản xóm nghề trăm tuổi của khu vực Bình Minh (trước 7-2025), cao điểm mỗi dịp Tết.
 
 #### [Lễ giỗ Phan Thanh Giản tại Văn Thánh Miếu](https://vinhlong360.vn/dia-diem/le-gio-phan-thanh-gian-tai-van-thanh-mieu)
 - **Mã ID**: `le-gio-phan-thanh-gian-tai-van-thanh-mieu` | **Phân loại**: `event` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
@@ -1667,12 +1667,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tàu hủ ky Mỹ Hòa](https://vinhlong360.vn/dia-diem/tau-hu-ky-my-hoa)
 - **Mã ID**: `tau-hu-ky-my-hoa` | **Phân loại**: `product` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0701, 105.8245]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm 1912, ông Châu Xưởng từ Quảng Đông sang lập nghề vớt váng đậu nành bên bờ sông Cái Vồn — nay phường Cái Vồn (thị xã Bình Minh (trước 7-2025)) có gần 30 hộ giữ nghề, sản xuất 2-3 tấn tàu hủ ky mỗi ngày, Di sản văn hóa phi vật thể quốc gia từ tháng 8/2022.
+- **Tóm lược**: Năm 1912, ông Châu Xưởng từ Quảng Đông sang lập nghề vớt váng đậu nành bên bờ sông Cái Vồn — nay phường Cái Vồn (khu vực Bình Minh (trước 7-2025)) có gần 30 hộ giữ nghề, sản xuất 2-3 tấn tàu hủ ky mỗi ngày, Di sản văn hóa phi vật thể quốc gia từ tháng 8/2022.
 
 #### [Bánh tét Trà Cuôn](https://vinhlong360.vn/dia-diem/banh-tet-tra-cuon)
 - **Mã ID**: `banh-tet-tra-cuon` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, huyện Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
+- **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, vùng Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
 
 #### [Chùa Phật Ngọc Xá Lợi](https://vinhlong360.vn/dia-diem/chua-phat-ngoc-xa-loi)
 - **Mã ID**: `chua-phat-ngoc-xa-loi` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2542, 105.9628]
@@ -1717,7 +1717,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Lệ Thủy](https://vinhlong360.vn/dia-diem/le-thuy)
 - **Mã ID**: `le-thuy` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Dương Thị Lệ Thủy, sinh ngày 20/5/1948 tại làng Đông Thạnh, huyện Bình Minh (trước 7-2025), Vĩnh Long. Giải Thanh Tâm năm 1964 khi mới 16 tuổi — người trẻ nhất nhận giải thưởng này. Cặp đôi Lệ Thủy-Minh Vương là biểu tượng cải lương.
+- **Tóm lược**: Tên thật Dương Thị Lệ Thủy, sinh ngày 20/5/1948 tại làng Đông Thạnh, vùng Bình Minh (trước 7-2025), Vĩnh Long. Giải Thanh Tâm năm 1964 khi mới 16 tuổi — người trẻ nhất nhận giải thưởng này. Cặp đôi Lệ Thủy-Minh Vương là biểu tượng cải lương.
 
 #### [Thanh Loan](https://vinhlong360.vn/dia-diem/thanh-loan)
 - **Mã ID**: `thanh-loan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2527, 105.9410]
@@ -1732,7 +1732,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Trường Xuân](https://vinhlong360.vn/dia-diem/truong-xuan)
 - **Mã ID**: `truong-xuan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Tên thật Hồ Trường Xuân, sinh năm 1929 tại huyện Trà Ôn (trước 7-2025) (xưa thuộc tỉnh Cần Thơ, nay thuộc Vĩnh Long). NSƯT, "kép đầu trọc" — biệt danh gắn với phong cách diễn xuất cá tính. Kép chính các đoàn Kim Chưởng, Thái Dương, Kim Chung (1959-1975).
+- **Tóm lược**: Tên thật Hồ Trường Xuân, sinh năm 1929 tại vùng Trà Ôn (trước 7-2025) (xưa thuộc tỉnh Cần Thơ, nay thuộc Vĩnh Long). NSƯT, "kép đầu trọc" — biệt danh gắn với phong cách diễn xuất cá tính. Kép chính các đoàn Kim Chưởng, Thái Dương, Kim Chung (1959-1975).
 
 #### [Nhà sàn ông Mười Đầy](https://vinhlong360.vn/dia-diem/nha-san-ong-muoi-day)
 - **Mã ID**: `nha-san-ong-muoi-day` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.1174, 105.7438]
@@ -1767,7 +1767,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nem Vũng Liêm](https://vinhlong360.vn/dia-diem/nem-vung-liem)
 - **Mã ID**: `nem-vung-liem` | **Phân loại**: `product` | **Địa bàn**: p-vung-liem | **Tọa độ**: [10.0577, 106.1592]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nem chua Vũng Liêm — thịt heo tươi ủ chua tự nhiên, vị chua ngọt cân bằng — đặc sản truyền thống huyện Vũng Liêm (trước 7-2025), Vĩnh Long.
+- **Tóm lược**: Nem chua Vũng Liêm — thịt heo tươi ủ chua tự nhiên, vị chua ngọt cân bằng — đặc sản truyền thống vùng Vũng Liêm (trước 7-2025), Vĩnh Long.
 
 #### [Tôm Duyên Hải](https://vinhlong360.vn/dia-diem/tom-duyen-hai)
 - **Mã ID**: `tom-duyen-hai` | **Phân loại**: `product` | **Địa bàn**: p-duyen-hai | **Tọa độ**: [9.6621, 106.5179]
@@ -1797,7 +1797,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tôm Sú Nướng Than Bình Đại](https://vinhlong360.vn/dia-diem/tom-su-nuong-than-binh-dai)
 - **Mã ID**: `tom-su-nuong-than-binh-dai` | **Phân loại**: `dish` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vùng nước lợ huyện Bình Đại (trước 7-2025) nơi sông gặp biển nuôi hơn bốn nghìn sáu trăm hecta tôm sú — con vỏ đỏ nâu bóng, thịt ngọt đậm, nướng than hoa chấm muối tiêu chanh ngay bến cá giá chỉ bằng một phần ba so với thành phố.
+- **Tóm lược**: Vùng nước lợ vùng Bình Đại (trước 7-2025) nơi sông gặp biển nuôi hơn bốn nghìn sáu trăm hecta tôm sú — con vỏ đỏ nâu bóng, thịt ngọt đậm, nướng than hoa chấm muối tiêu chanh ngay bến cá giá chỉ bằng một phần ba so với thành phố.
 
 #### [Hàu Sữa Thạnh Phú](https://vinhlong360.vn/dia-diem/hau-sua-thanh-phu)
 - **Mã ID**: `hau-sua-thanh-phu` | **Phân loại**: `dish` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9577, 106.5266]
@@ -1837,7 +1837,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhãn tiêu da bò](https://vinhlong360.vn/dia-diem/nhan-tieu-da-bo)
 - **Mã ID**: `nhan-tieu-da-bo` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vỏ sẫm màu da bò, cơm dày hạt nhỏ — nhãn tiêu da bò từng phủ kín vườn huyện Châu Thành (trước 7-2025), Bến Tre trước khi bệnh chổi rồng tàn phá.
+- **Tóm lược**: Vỏ sẫm màu da bò, cơm dày hạt nhỏ — nhãn tiêu da bò từng phủ kín vườn vùng Châu Thành (trước 7-2025), Bến Tre trước khi bệnh chổi rồng tàn phá.
 
 #### [Nhãn Ido An Bình](https://vinhlong360.vn/dia-diem/nhan-ido-an-binh)
 - **Mã ID**: `nhan-ido-an-binh` | **Phân loại**: `product` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2317, 105.9824]
@@ -1882,7 +1882,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quýt đường Long Trị](https://vinhlong360.vn/dia-diem/quyt-duong-long-tri)
 - **Mã ID**: `quyt-duong-long-tri` | **Phân loại**: `product` | **Địa bàn**: xa-binh-phu | **Tọa độ**: [9.9582, 106.2589]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, huyện Càng Long (trước 7-2025) — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng ươm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
+- **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, vùng Càng Long (trước 7-2025) — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng ươm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
 
 #### [Tôm khô Vinh Kim](https://vinhlong360.vn/dia-diem/tom-kho-vinh-kim)
 - **Mã ID**: `tom-kho-vinh-kim` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
@@ -1902,7 +1902,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đậu phộng Trà Vinh](https://vinhlong360.vn/dia-diem/dau-phong-tra-vinh)
 - **Mã ID**: `dau-phong-tra-vinh` | **Phân loại**: `product` | **Địa bàn**: xa-cau-ngang | **Tọa độ**: [9.7976, 106.4548]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Trên gần năm ngàn hecta đất giồng cát ven biển các huyện Cầu Ngang (trước 7-2025), Trà Cú và Duyên Hải, Trà Vinh mỗi năm thu hoạch hơn hai mươi ngàn tấn đậu phộng — hạt lớn, vỏ sáng, ít lép.
+- **Tóm lược**: Trên gần năm ngàn hecta đất giồng cát ven biển các vùng Cầu Ngang (trước 7-2025), Trà Cú và Duyên Hải, Trà Vinh mỗi năm thu hoạch hơn hai mươi ngàn tấn đậu phộng — hạt lớn, vỏ sáng, ít lép.
 
 #### [Xoài Cát Núm Vũng Liêm](https://vinhlong360.vn/dia-diem/xoai-cat-num-vung-liem)
 - **Mã ID**: `xoai-cat-num-vung-liem` | **Phân loại**: `product` | **Địa bàn**: xa-quoi-thien | **Tọa độ**: [10.1125, 106.2263]
@@ -1987,12 +1987,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Phú Lễ](https://vinhlong360.vn/dia-diem/dinh-phu-le)
 - **Mã ID**: `dinh-phu-le` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0663, 106.6115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Vua Minh Mạng cho phép lập đình năm 1826, vua Tự Đức sắc phong Thành hoàng Bổn cảnh năm 1852 — đình Phú Lễ ở huyện Ba Tri (trước 7-2025) Đây là một trong các ngôi đình gỗ sơn son thếp vàng còn nguyên vẹn nhất Bến Tre, di tích cấp quốc gia từ 1993.
+- **Tóm lược**: Vua Minh Mạng cho phép lập đình năm 1826, vua Tự Đức sắc phong Thành hoàng Bổn cảnh năm 1852 — đình Phú Lễ ở vùng Ba Tri (trước 7-2025) Đây là một trong các ngôi đình gỗ sơn son thếp vàng còn nguyên vẹn nhất Bến Tre, di tích cấp quốc gia từ 1993.
 
 #### [Khu di tích mộ và đền thờ Phan Thanh Giản](https://vinhlong360.vn/dia-diem/khu-di-tich-mo-va-den-tho-phan-thanh-gian)
 - **Mã ID**: `khu-di-tich-mo-va-den-tho-phan-thanh-gian` | **Phân loại**: `history` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0639, 106.6711]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phan Thanh Giản (1796–1867) — tiến sĩ khai khoa Nam Kỳ lục tỉnh — yên nghỉ tại quê nhà xã Bảo Thạnh, huyện Ba Tri (trước 7-2025), Bến Tre.
+- **Tóm lược**: Phan Thanh Giản (1796–1867) — tiến sĩ khai khoa Nam Kỳ lục tỉnh — yên nghỉ tại quê nhà xã Bảo Thạnh, vùng Ba Tri (trước 7-2025), Bến Tre.
 
 #### [Tòa thánh Cao Đài Ban Chỉnh Đạo](https://vinhlong360.vn/dia-diem/toa-thanh-cao-dai-ban-chinh-dao)
 - **Mã ID**: `toa-thanh-cao-dai-ban-chinh-dao` | **Phân loại**: `history` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2773, 106.2562]
@@ -2007,7 +2007,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Lò Gạch](https://vinhlong360.vn/dia-diem/chua-lo-gach)
 - **Mã ID**: `chua-lo-gach` | **Phân loại**: `history` | **Địa bàn**: xa-song-loc | **Tọa độ**: [9.8871, 106.2743]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Lá vàng khắc hình voi từ thế kỷ 8–9 nằm dưới nền ngôi chùa — năm 2008 thợ đào móng ở chùa Lò Gạch (Padumavansa Kompong Thmo) tình cờ chạm vào di vật hậu Óc Eo tại xã Lương Hòa, Châu Thành, Trà Vinh. Bờ lũy gạch 20 × 14 m quanh di tích là công trình phòng thủ lớn nhất từng tìm thấy ở Tây Nam Bộ, được công nhận Di tích Khảo cổ cấp Quốc gia năm 2017.
+- **Tóm lược**: Lá vàng khắc hình voi từ thế kỷ 8–9 nằm dưới nền ngôi chùa — năm 2008 thợ đào móng ở chùa Lò Gạch (Padumavansa Kompong Thmo) tình cờ phát hiện di vật hậu Óc Eo tại xã Lương Hòa, Châu Thành, Trà Vinh. Bờ lũy gạch 20 × 14 m quanh di tích là công trình phòng thủ lớn nhất từng tìm thấy ở Tây Nam Bộ, được công nhận Di tích Khảo cổ cấp Quốc gia năm 2017.
 
 #### [Đình Long Đức](https://vinhlong360.vn/dia-diem/dinh-long-duc)
 - **Mã ID**: `dinh-long-duc` | **Phân loại**: `history` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9344, 106.3408]
@@ -2032,7 +2032,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Miếu Bà Chúa Xứ Bến Tre](https://vinhlong360.vn/dia-diem/mieu-ba-chua-xu-ben-tre)
 - **Mã ID**: `mieu-ba-chua-xu-ben-tre` | **Phân loại**: `history` | **Địa bàn**: xa-thanh-thoi | **Tọa độ**: [10.0528, 106.3146]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hai bà Chánh Hiền và Cả Mười khai phá cồn Cát, đắp nền dựng ngôi miếu nhỏ thờ Bà Chúa Xứ — gần trăm năm sau, miếu vẫn đứng giữa ấp Thành Long, xã Thành Thới A, huyện Mỏ Cày Nam (trước 7-2025).
+- **Tóm lược**: Hai bà Chánh Hiền và Cả Mười khai phá cồn Cát, đắp nền dựng ngôi miếu nhỏ thờ Bà Chúa Xứ — gần trăm năm sau, miếu vẫn đứng giữa ấp Thành Long, xã Thành Thới A, vùng Mỏ Cày Nam (trước 7-2025).
 
 #### [Chùa Kompong Ksan](https://vinhlong360.vn/dia-diem/chua-kompong-ksan)
 - **Mã ID**: `chua-kompong-ksan` | **Phân loại**: `history` | **Địa bàn**: xa-tra-cu | **Tọa độ**: [9.6997, 106.2732]
@@ -2047,7 +2047,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Bồ Đề](https://vinhlong360.vn/dia-diem/chua-bo-de)
 - **Mã ID**: `chua-bo-de` | **Phân loại**: `history` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0382, 105.8148]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Mang trong mình hai lớp linh hồn — một là chốn tu hành Phật giáo bình yên từ giữa thế kỷ XIX với chánh điện trầm mặc và mùi nhang thơm quyện trong không khí, hai là căn cứ bí mật nuôi giấu cán bộ cách mạng qua hai cuộc kháng chiến trường kỳ. Những bức tường chùa từng che chắn cho người yêu nước, những gian nhà phụ từng là nơi cất giấu tài liệu mật.
+- **Tóm lược**: Mang trong mình hai vai trò song hành — vừa là chốn tu hành Phật giáo thanh tịnh từ giữa thế kỷ XIX với chánh điện trầm mặc và mùi nhang thơm quyện trong không khí, hai là căn cứ bí mật nuôi giấu cán bộ cách mạng qua hai cuộc kháng chiến trường kỳ. Những bức tường chùa từng che chắn cho người yêu nước, những gian nhà phụ từng là nơi cất giấu tài liệu mật.
 
 #### [Chùa Long Khánh](https://vinhlong360.vn/dia-diem/chua-long-khanh)
 - **Mã ID**: `chua-long-khanh` | **Phân loại**: `history` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
@@ -2057,7 +2057,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Toà Sen](https://vinhlong360.vn/dia-diem/chua-toa-sen)
 - **Mã ID**: `chua-toa-sen` | **Phân loại**: `history` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Hiện ra như một đóa sen khổng lồ vươn lên từ đồng bằng — bảo tàng kiến trúc Khmer sống động với mái cong nhiều tầng, hoa văn rực rỡ sắc vàng đỏ và những tượng thần canh cổng uy linh. Xây dựng từ năm 1800, ngôi chùa hơn 220 năm tuổi không chỉ là trung tâm tín ngưỡng của cộng đồng Khmer địa phương mà còn là cơ sở cách mạng quan trọng trong hai cuộc kháng chiến.
+- **Tóm lược**: Hiện ra như một đóa sen khổng lồ vươn lên từ đồng bằng — bảo tàng kiến trúc Khmer sống động với mái cong nhiều tầng, hoa văn rực rỡ sắc vàng đỏ và những tượng thần canh cổng uy linh. Xây dựng từ năm 1800, ngôi chùa hơn 220 năm tuổi vừa là trung tâm tín ngưỡng của cộng đồng Khmer địa phương vừa là cơ sở cách mạng quan trọng trong hai cuộc kháng chiến.
 
 #### [Khu di tích Cách mạng Cái Ngang](https://vinhlong360.vn/dia-diem/khu-di-tich-cach-mang-cai-ngang)
 - **Mã ID**: `khu-di-tich-cach-mang-cai-ngang` | **Phân loại**: `history` | **Địa bàn**: xa-hau-loc | **Tọa độ**: [10.0597, 105.9710]
@@ -2117,7 +2117,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Khải Tường](https://vinhlong360.vn/dia-diem/chua-khai-tuong)
 - **Mã ID**: `chua-khai-tuong` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0998, 106.6266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Chùa Phật giáo tại xã Phú Lễ, huyện Ba Tri (trước 7-2025) — khuôn viên rộng với hồ sen, cổng tam quan và chánh điện. Không liên quan đến Quốc Ân Khải Tường Tự ở Sài Gòn (nơi sinh vua Minh Mạng).
+- **Tóm lược**: Chùa Phật giáo tại xã Phú Lễ, vùng Ba Tri (trước 7-2025) — khuôn viên rộng với hồ sen, cổng tam quan và chánh điện. Không liên quan đến Quốc Ân Khải Tường Tự ở Sài Gòn (nơi sinh vua Minh Mạng).
 
 #### [Khu Tưởng niệm Nguyễn Thị Út (Út Tịch)](https://vinhlong360.vn/dia-diem/khu-tuong-niem-nguyen-thi-ut-ut-tich)
 - **Mã ID**: `khu-tuong-niem-nguyen-thi-ut-ut-tich` | **Phân loại**: `history` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8689, 106.0540]
@@ -2187,7 +2187,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Mekong Riverside Homestay](https://vinhlong360.vn/dia-diem/mekong-riverside-homestay)
 - **Mã ID**: `mekong-riverside-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Homestay ven bờ sông Hậu tại thị xã Bình Minh (trước 7-2025), sở hữu bến nước mộc mạc đón gió sông khoáng đạt và tầm nhìn rộng mở ngắm tàu thuyền tấp nập.
+- **Tóm lược**: Homestay ven bờ sông Hậu tại khu vực Bình Minh (trước 7-2025), sở hữu bến nước mộc mạc đón gió sông khoáng đạt và tầm nhìn rộng mở ngắm tàu thuyền tấp nập.
 
 #### [Diamond Stars Ben Tre Hotel](https://vinhlong360.vn/dia-diem/diamond-stars-ben-tre-hotel)
 - **Mã ID**: `diamond-stars-ben-tre-hotel` | **Phân loại**: `accommodation` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2346, 106.3755]
@@ -2317,7 +2317,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề chế biến hải sản khô Thạnh Phong](https://vinhlong360.vn/dia-diem/lang-nghe-che-bien-hai-san-kho-thanh-phong)
 - **Mã ID**: `lang-nghe-che-bien-hai-san-kho-thanh-phong` | **Phân loại**: `craft_village` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8506, 106.6308]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Làng nghề ven biển Thạnh Phong — chế biến cá khô, tôm khô bằng phương pháp ướp muối phơi nắng truyền thống — huyện Thạnh Phú (trước 7-2025), Bến Tre.
+- **Tóm lược**: Làng nghề ven biển Thạnh Phong — chế biến cá khô, tôm khô bằng phương pháp ướp muối phơi nắng truyền thống — vùng Thạnh Phú (trước 7-2025), Bến Tre.
 
 #### [Nghêu Bến Tre](https://vinhlong360.vn/dia-diem/ngheu-ben-tre)
 - **Mã ID**: `ngheu-ben-tre` | **Phân loại**: `product` | **Địa bàn**: xa-thanh-phu | **Tọa độ**: [9.9576, 106.5266]
@@ -2362,7 +2362,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Long Thạnh](https://vinhlong360.vn/dia-diem/dinh-long-thanh-w3)
 - **Mã ID**: `dinh-long-thanh-w3` | **Phân loại**: `history` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.1424, 106.3425]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Sáu sắc phong, mười hoành phi, bốn cuốn thư chạm lộng tinh xảo — đình Long Thạnh rộng 2.580 m² ở xã Long Định, huyện Bình Đại (trước 7-2025) là một trong hai ngôi đình được công nhận di tích kiến trúc nghệ thuật cấp quốc gia cùng xã.
+- **Tóm lược**: Sáu sắc phong, mười hoành phi, bốn cuốn thư chạm lộng tinh xảo — đình Long Thạnh rộng 2.580 m² ở xã Long Định, vùng Bình Đại (trước 7-2025) là một trong hai ngôi đình được công nhận di tích kiến trúc nghệ thuật cấp quốc gia cùng xã.
 
 #### [Đình Long Phụng](https://vinhlong360.vn/dia-diem/dinh-long-phung)
 - **Mã ID**: `dinh-long-phung` | **Phân loại**: `history` | **Địa bàn**: xa-phu-thuan | **Tọa độ**: [10.2782, 106.4776]
@@ -2372,7 +2372,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Đình Vang Quới](https://vinhlong360.vn/dia-diem/dinh-vang-quoi)
 - **Mã ID**: `dinh-vang-quoi` | **Phân loại**: `history` | **Địa bàn**: xa-loc-thuan | **Tọa độ**: [10.1424, 106.3425]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm 1852, Tiền hiền Võ Văn Thi cùng Hậu hiền Phạm Văn Vang cưỡi ngựa từ Bến Tre ra kinh đô Huế dâng sớ — bốn ngày sau vua Tự Đức triệu kiến và sắc phong thần cho đình Vang Quới ở huyện Bình Đại (trước 7-2025).
+- **Tóm lược**: Năm 1852, Tiền hiền Võ Văn Thi cùng Hậu hiền Phạm Văn Vang cưỡi ngựa từ Bến Tre ra kinh đô Huế dâng sớ — bốn ngày sau vua Tự Đức triệu kiến và sắc phong thần cho đình Vang Quới ở vùng Bình Đại (trước 7-2025).
 
 #### [Hoàn Mỹ Homestay](https://vinhlong360.vn/dia-diem/hoan-my-homestay)
 - **Mã ID**: `hoan-my-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9513, 106.3346]
@@ -2417,7 +2417,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Bột nưa Trà Cú](https://vinhlong360.vn/dia-diem/bot-nua-tra-cu)
 - **Mã ID**: `bot-nua-tra-cu` | **Phân loại**: `product` | **Địa bàn**: xa-luu-nghiep-anh | **Tọa độ**: [9.7127, 106.1925]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Củ nưa đào lên từ đất giồng cát ấp Vàm, xã An Quảng Hữu, qua xay, lọc, lắng và sấy bốn giờ thành thứ bột trắng mịn — đặc sản Khmer của huyện Trà Cú (trước 7-2025), đạt OCOP 3 sao.
+- **Tóm lược**: Củ nưa đào lên từ đất giồng cát ấp Vàm, xã An Quảng Hữu, qua xay, lọc, lắng và sấy bốn giờ thành thứ bột trắng mịn — đặc sản Khmer của vùng Trà Cú (trước 7-2025), đạt OCOP 3 sao.
 
 #### [Phường Long Châu](https://vinhlong360.vn/dia-diem/p-long-chau)
 - **Mã ID**: `p-long-chau` | **Phân loại**: `place` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2484, 105.9641]
@@ -2432,7 +2432,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Nhàn (Biển Ba Tri)](https://vinhlong360.vn/dia-diem/con-nhan-bien-ba-tri-ben-tre)
 - **Mã ID**: `con-nhan-bien-ba-tri-ben-tre` | **Phân loại**: `nature` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0451, 106.5926]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Bãi biển phù sa ven cửa sông tại xã Bảo Thuận, huyện Ba Tri (trước 7-2025) — cách TP Bến Tre (trước 7-2025) khoảng 50 km. Bãi cát rộng, ít công trình xây dựng, thích hợp cắm trại qua đêm.
+- **Tóm lược**: Bãi biển phù sa ven cửa sông tại xã Bảo Thuận, vùng Ba Tri (trước 7-2025) — cách TP Bến Tre (trước 7-2025) khoảng 50 km. Bãi cát rộng, ít công trình xây dựng, thích hợp cắm trại qua đêm.
 
 #### [Nhà thờ Cái Mơn](https://vinhlong360.vn/dia-diem/nha-tho-cai-mon)
 - **Mã ID**: `nha-tho-cai-mon` | **Phân loại**: `history` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2089, 106.2186]
@@ -2452,7 +2452,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Nhà ông Nguyễn Văn Cung - địa điểm thành lập Chi bộ Đảng đầu tiên Bến Tre](https://vinhlong360.vn/dia-diem/nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre)
 - **Mã ID**: `nha-ong-nguyen-van-cung-dia-diem-thanh-lap-chi-bo-dang-dau-tien-ben-tre` | **Phân loại**: `history` | **Địa bàn**: xa-tan-xuan | **Tọa độ**: [10.0998, 106.6266]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Nơi thành lập chi bộ Đảng đầu tiên khu vực Bến Tre (trước 7-2025) (cuối tháng 4/1930) — tại nhà ông Nguyễn Văn Cung, ấp Tân Hòa, xã Tân Xuân, huyện Mỏ Cày Nam (trước 7-2025).
+- **Tóm lược**: Nơi thành lập chi bộ Đảng đầu tiên khu vực Bến Tre (trước 7-2025) (cuối tháng 4/1930) — tại nhà ông Nguyễn Văn Cung, ấp Tân Hòa, xã Tân Xuân, vùng Mỏ Cày Nam (trước 7-2025).
 
 #### [Chùa Ô Mịch (Ratanadipàràmkoskeo)](https://vinhlong360.vn/dia-diem/chua-o-mich-ratanadiparamkoskeo)
 - **Mã ID**: `chua-o-mich-ratanadiparamkoskeo` | **Phân loại**: `history` | **Địa bàn**: p-hung-hoa | **Tọa độ**: [9.9240, 106.0122]
@@ -2462,32 +2462,32 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Long Hồ](https://vinhlong360.vn/dia-diem/p-long-ho)
 - **Mã ID**: `p-long-ho` | **Phân loại**: `place` | **Địa bàn**: p-long-ho | **Tọa độ**: [10.2300, 106.0000]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Long Hồ thuộc huyện Long Hồ (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Long Hồ (gồm xã Phú Đức cũ), xã Long An và xã Long Phước nhập lại.
+- **Tóm lược**: Phường Long Hồ thuộc địa bàn Long Hồ (trước 7-2025), tỉnh Vĩnh Long, ra đời khi TT Long Hồ (gồm xã Phú Đức cũ), xã Long An và xã Long Phước nhập lại.
 
 #### [Đình Đại Điền](https://vinhlong360.vn/dia-diem/dinh-dai-dien)
 - **Mã ID**: `dinh-dai-dien` | **Phân loại**: `history` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.2597, 106.4262]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm Tự Đức thứ năm (1852), triều đình sắc phong cho đình Đại Điền ở huyện Thạnh Phú (trước 7-2025) — gần hai thế kỷ sau, đình vẫn là nơi cúng kỳ yên, hạ điền, thượng điền của dân hai xã Đại Điền và Tân Phong.
+- **Tóm lược**: Năm Tự Đức thứ năm (1852), triều đình sắc phong cho đình Đại Điền ở vùng Thạnh Phú (trước 7-2025) — gần hai thế kỷ sau, đình vẫn là nơi cúng kỳ yên, hạ điền, thượng điền của dân hai xã Đại Điền và Tân Phong.
 
 #### [Đình An Qui](https://vinhlong360.vn/dia-diem/dinh-an-qui)
 - **Mã ID**: `dinh-an-qui` | **Phân loại**: `history` | **Địa bàn**: xa-an-qui | **Tọa độ**: [9.8975, 106.5574]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Năm 1840, các bô lão làng An Qui dựng ngôi đình thần tại vùng đất khai hoang ven biển huyện Thạnh Phú (trước 7-2025) — di tích lịch sử - văn hóa cấp tỉnh từ tháng 11/2019, xếp loại lịch sử cách mạng gắn với tín ngưỡng dân gian.
+- **Tóm lược**: Năm 1840, các bô lão làng An Qui dựng ngôi đình thần tại vùng đất khai hoang ven biển vùng Thạnh Phú (trước 7-2025) — di tích lịch sử - văn hóa cấp tỉnh từ tháng 11/2019, xếp loại lịch sử cách mạng gắn với tín ngưỡng dân gian.
 
 #### [Phường Bình Minh](https://vinhlong360.vn/dia-diem/p-binh-minh)
 - **Mã ID**: `p-binh-minh` | **Phân loại**: `place` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Bình Minh thuộc tỉnh Vĩnh Long, sáp nhập từ xã Thuận An, một phần phường Thành Phước, một phần phường Cái Vồn của thị xã Bình Minh (trước 7-2025).
+- **Tóm lược**: Phường Bình Minh thuộc tỉnh Vĩnh Long, sáp nhập từ xã Thuận An, một phần phường Thành Phước, một phần phường Cái Vồn của khu vực Bình Minh (trước 7-2025).
 
 #### [Phường Cái Vồn](https://vinhlong360.vn/dia-diem/p-cai-von)
 - **Mã ID**: `p-cai-von` | **Phân loại**: `place` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0701, 105.8245]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Cái Vồn thuộc tỉnh Vĩnh Long, sáp nhập từ xã Mỹ Hòa, phần còn lại phường Cái Vồn, phần còn lại phường Thành Phước của thị xã Bình Minh (trước 7-2025).
+- **Tóm lược**: Phường Cái Vồn thuộc tỉnh Vĩnh Long, sáp nhập từ xã Mỹ Hòa, phần còn lại phường Cái Vồn, phần còn lại phường Thành Phước của khu vực Bình Minh (trước 7-2025).
 
 #### [Phường Đông Thành](https://vinhlong360.vn/dia-diem/p-dong-thanh)
 - **Mã ID**: `p-dong-thanh` | **Phân loại**: `place` | **Địa bàn**: p-dong-thanh | **Tọa độ**: [10.0363, 105.8510]
 - **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc.
-- **Tóm lược**: Phường Đông Thành, tỉnh Vĩnh Long, hợp nhất từ phường Đông Thuận, xã Đông Bình, xã Đông Thạnh và xã Đông Thành thuộc thị xã Bình Minh (trước 7-2025).
+- **Tóm lược**: Phường Đông Thành, tỉnh Vĩnh Long, hợp nhất từ phường Đông Thuận, xã Đông Bình, xã Đông Thạnh và xã Đông Thành thuộc khu vực Bình Minh (trước 7-2025).
 
 #### [Sông Cổ Chiên](https://vinhlong360.vn/dia-diem/song-co-chien-vinh-long)
 - **Mã ID**: `song-co-chien-vinh-long` | **Phân loại**: `nature` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
@@ -2746,19 +2746,19 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mô tả hành trình**: Hành trình 3 ngày trọn vẹn 3 vùng đất: Ngày 1 miệt vườn cù lao An Bình chèo xuồng ăn cá tai tượng, Ngày 2 xứ dừa Bến Tre thăm Cồn Phụng và lò kẹo dừa Mỏ Cày, Ngày 3 văn hóa Khmer Trà Vinh viếng Chùa Hang, Ao Bà Om và thưởng thức bún nước lèo.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  → Làng nghề sản xuất chỉ xơ dừa An Thạnh →  →  → 
 
-### [Food tour Vĩnh Long 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-vinh-long-1-ngay)
+### [Hành trình ẩm thực Vĩnh Long 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-vinh-long-1-ngay)
 - **Mã lộ trình**: `food-tour-vinh-long-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 2
-- **Mô tả hành trình**: 1 ngày food tour thưởng thức trọn vẹn phong vị ẩm thực đất Vĩnh: mở màn với bún mắm cá linh đậm đà, ăn nhẹ cơm tấm sườn nướng, trưa cuốn nem nướng bánh hỏi, chiều thưởng thức bò tơ nướng ngói, dạo chợ đêm nhộn nhịp và tráng miệng chè bưởi ngọt ngào.
+- **Mô tả hành trình**: Một ngày thưởng thức phong vị ẩm thực đất Vĩnh: mở màn với bún mắm cá linh đậm đà, ăn nhẹ cơm tấm sườn nướng, trưa cuốn nem nướng bánh hỏi, chiều thưởng thức bò tơ nướng ngói, dạo chợ đêm nhộn nhịp và tráng miệng chè bưởi ngọt ngào.
 - **Các điểm dừng tiêu biểu**:  → 
 
-### [Food tour Bến Tre 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-ben-tre-1-ngay)
+### [Hành trình ẩm thực Bến Tre 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-ben-tre-1-ngay)
 - **Mã lộ trình**: `food-tour-ben-tre-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: 1 ngày food tour xứ dừa đặc trưng: ăn sáng bánh canh bột xắt vịt xiêm ngậy béo nước cốt dừa, trưa ăn bánh xèo tôm nhảy giòn tan, chiều tự tay làm kẹo dừa Mỏ Cày, uống nước dừa xiêm ngọt lịm và tối thưởng thức chè chuối nướng thơm lừng.
+- **Mô tả hành trình**: Một ngày thưởng thức ẩm thực xứ dừa đặc trưng: ăn sáng bánh canh bột xắt vịt xiêm ngậy béo nước cốt dừa, trưa ăn bánh xèo tôm nhảy giòn tan, chiều tự tay làm kẹo dừa Mỏ Cày, uống nước dừa xiêm ngọt lịm và tối thưởng thức chè chuối nướng thơm lừng.
 - **Các điểm dừng tiêu biểu**:  →  → Làng nghề sản xuất chỉ xơ dừa An Thạnh → 
 
 ### [Vĩnh Long + Bến Tre 2 ngày](https://vinhlong360.vn/lich-trinh/vinh-long-ben-tre-2-ngay)
 - **Mã lộ trình**: `vinh-long-ben-tre-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 7
-- **Mô tả hành trình**: Combo sông nước 2 ngày hoàn hảo: Ngày 1 chèo xuồng An Bình hái trái cây vườn nghe đờn ca tài tử Vĩnh Long, Ngày 2 vượt phà Đình Khao sang xứ dừa Bến Tre thăm Cồn Phụng ăn bánh xèo tôm nhảy và tự tay gói kẹo dừa Mỏ Cày.
+- **Mô tả hành trình**: Lịch trình sông nước 2 ngày nối tuyến: Ngày 1 chèo xuồng An Bình hái trái cây vườn nghe đờn ca tài tử Vĩnh Long, Ngày 2 vượt phà Đình Khao sang xứ dừa Bến Tre thăm Cồn Phụng ăn bánh xèo tôm nhảy và tự tay gói kẹo dừa Mỏ Cày.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  →  →  → 
 
 ### [3 ngày trọn vẹn ĐBSCL](https://vinhlong360.vn/lich-trinh/dbscl-3-ngay-day-du)
@@ -2776,7 +2776,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mô tả hành trình**: 2 ngày phiêu lưu sông nước miệt vườn: mặc áo bà ba tát mương bắt cá, nướng trui rơm vàng thơm nức, chèo xuồng vượt rạch, đạp xe quanh cù lao An Bình và thưởng thức tô cháo cá lóc rau đắng thanh mát giữa thiên nhiên phù sa.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  → 
 
-### [Tour làng nghề thủ công 1 ngày](https://vinhlong360.vn/lich-trinh/lang-nghe-thu-cong-1-ngay)
+### [Hành trình làng nghề thủ công 1 ngày](https://vinhlong360.vn/lich-trinh/lang-nghe-thu-cong-1-ngay)
 - **Mã lộ trình**: `lang-nghe-thu-cong-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 5
 - **Mô tả hành trình**: 1 ngày khám phá các làng nghề truyền thống của tỉnh Vĩnh Long: thăm lò gạch gốm đỏ nung Mang Thít, học nặn gốm đất sét trên bàn xoay, thưởng thức cá tai tượng chiên xù, tráng bánh tráng cù lao Mây và tìm hiểu làng nghề tàu hủ ky Mỹ Hòa trăm năm tuổi.
 - **Các điểm dừng tiêu biểu**: Lò gạch Mang Thít → Làng nghề gốm đỏ Mang Thít →  → Làng nghề bánh tráng nem Cù lao Mây → 
@@ -2801,7 +2801,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mô tả hành trình**: 3 ngày phượt ba lô tiết kiệm khám phá tam giác phù sa: đi phà vượt sông Cổ Chiên, đạp xe đường đan cù lao An Bình, ăn cơm tấm bình dân, nghỉ homestay miệt vườn, dạo phố Bến Tre và viếng Chùa Âng Trà Vinh dưới 1,5 triệu đồng.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  →  → Maison du Pays de Bến Tre →  → 
 
-### [Tour nhiếp ảnh 1 ngày](https://vinhlong360.vn/lich-trinh/nhiep-anh-1-ngay)
+### [Hành trình nhiếp ảnh 1 ngày](https://vinhlong360.vn/lich-trinh/nhiep-anh-1-ngay)
 - **Mã lộ trình**: `nhiep-anh-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 5
 - **Mô tả hành trình**: 1 ngày săn ảnh di sản và nhịp sống sông nước: đón bình minh rực rỡ trên chợ nổi Trà Ôn, bắt trọn góc máy cinematic vương quốc lò gạch nung Mang Thít, chụp cận cảnh bàn tay người thợ gốm đỏ và hoàng hôn soi bóng cầu Mỹ Thuận tĩnh lặng.
 - **Các điểm dừng tiêu biểu**:  → Lò gạch Mang Thít →  →  → Chùa Phật Ngọc Xá Lợi
@@ -2811,7 +2811,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mô tả hành trình**: 2 ngày wellness phục hồi sức khỏe: tập yoga đón bình minh trên sàn gỗ bờ sông Cổ Chiên, thưởng thức ẩm thực chay thực dưỡng, ngâm chân thảo dược sả gừng, chèo xuồng tịnh dưỡng và tắm mát giữa dòng phù sa trong lành.
 - **Các điểm dừng tiêu biểu**:  → Cù lao An Bình →  → 
 
-### [Tour đạp xe 1 ngày](https://vinhlong360.vn/lich-trinh/dap-xe-1-ngay)
+### [Hành trình đạp xe 1 ngày](https://vinhlong360.vn/lich-trinh/dap-xe-1-ngay)
 - **Mã lộ trình**: `dap-xe-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 3
 - **Mô tả hành trình**: Hành trình đạp xe 20–30km quanh cù lao An Bình: vượt sông Cổ Chiên bằng phà, đạp xe thong thả qua đường đan rợp bóng vườn cây, thưởng thức bánh xèo giòn rụm và uống nước dừa tươi ngọt lịm giữa không gian sông nước tĩnh lặng.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  → 
@@ -2851,14 +2851,14 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mô tả hành trình**: Tuyến du xuân mùa Tết cổ truyền: chiêm ngưỡng vương quốc hoa kiểng Cái Mơn - Chợ Lách khoe sắc rực rỡ, thắp hương cầu an đầu năm tại Lăng Ông Trà Ôn và tận hưởng làn gió xuân trong lành giữa miệt vườn cù lao An Bình.
 - **Các điểm dừng tiêu biểu**:  →  → 
 
-### [Food tour 3 vùng](https://vinhlong360.vn/lich-trinh/tour-p07)
+### [Hành trình ẩm thực 3 vùng](https://vinhlong360.vn/lich-trinh/tour-p07)
 - **Mã lộ trình**: `tour-p07` | **Thời lượng**: 1–2 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Food tour liên kết 3 vùng văn hóa ẩm thực: câu cá giải trí miệt vườn Vĩnh Long, thưởng thức món dừa sáp Cầu Kè Trà Vinh tiến vua và học làm các loại bánh dân gian truyền thống xứ dừa Bến Tre dẻo thơm.
+- **Mô tả hành trình**: Hành trình ẩm thực liên kết 3 tiểu vùng: câu cá giải trí miệt vườn Vĩnh Long, thưởng thức món dừa sáp Cầu Kè Trà Vinh tiến vua và học làm các loại bánh dân gian truyền thống xứ dừa Bến Tre dẻo thơm.
 - **Các điểm dừng tiêu biểu**:  →  → Cù lao An Bình
 
-### [Tour học đường di sản - nghề - Khmer](https://vinhlong360.vn/lich-trinh/tour-p08)
+### [Chuyến học tập thực tế di sản - nghề - Khmer](https://vinhlong360.vn/lich-trinh/tour-p08)
 - **Mã lộ trình**: `tour-p08` | **Thời lượng**: 1–2 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: Tour trải nghiệm học đường bổ ích: tìm hiểu truyền thống đạo học tại Văn Thánh Miếu, khám phá di sản vương quốc lò gốm đỏ sông Mang Thít, nghiên cứu hiện vật lịch sử Bảo tàng và tìm hiểu kiến trúc đình làng Bình Phụng cổ truyền.
+- **Mô tả hành trình**: Chuyến học tập ngoại khóa bổ ích: tìm hiểu truyền thống đạo học tại Văn Thánh Miếu, khám phá di sản vương quốc lò gốm đỏ sông Mang Thít, nghiên cứu hiện vật lịch sử Bảo tàng và tìm hiểu kiến trúc đình làng Bình Phụng cổ truyền.
 - **Các điểm dừng tiêu biểu**:  →  →  → 
 
 ### [Phototrip: Gốm đỏ - Ao Bà Om - Ba Động](https://vinhlong360.vn/lich-trinh/tour-p09)

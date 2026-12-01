@@ -66,3 +66,35 @@ def test_r50_2_passes_clean_plain_vietnamese(tmp_path: Path) -> None:
 
     res = _content_check(tmp_path).run(files=None)
     assert res["count"] == 0
+
+
+def test_r50_2_flags_new_slop_but_allows_homestay_ocop_and_subcategory(tmp_path: Path) -> None:
+    data_file = tmp_path / "web" / "data.json"
+    data_file.parent.mkdir(parents=True, exist_ok=True)
+    data_file.write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "bad-entity",
+                        "type": "experience",
+                        "name": "Điểm mẫu xấu",
+                        "summary": "Có workshop và giao thoa, không chỉ đẹp mà còn chạm vào ký ức.",
+                    },
+                    {
+                        "id": "good-entity",
+                        "type": "accommodation",
+                        "name": "Điểm mẫu sạch",
+                        "summary": "Homestay vườn dừa đạt chuẩn OCOP 3 sao từ 2024.",
+                        "attributes": {"sub_category": "craft-workshop"},
+                    },
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = _content_check(tmp_path).run(files=None)
+    assert res["count"] == 4

@@ -13,7 +13,7 @@ E-E-A-T · docs/toi-uu-chong-ai-va-google-spam-playbook.md (giọng đặc-thù-
 | R50.4 | Entity summary+description ≥200 ký tự (sàn); đích index-worthy = 130 TỪ (seo.py) | soft | check_thin_content |
 | R50.6 | Giọng đặc-thù-VL khi viết mới: tên riêng + số liệu + mùa vụ + chi tiết first-hand, nhịp câu đa dạng | checklist-ký* | checklist playbook |
 | R50.7 | Superlative-trơ cấm: "nổi tiếng/nhất vùng/đậm đà bản sắc" trong câu KHÔNG có số/năm/nguồn | soft-ratchet | check_content_gates |
-| R10.10 | Đơn-vị-HC-cũ (huyện/thị xã X) trong giọng biên tập — freeze-forward, sweep sau | soft-ratchet | check_content_gates |
+| R10.10 | Đơn-vị-HC-cũ (huyện/thị xã X) trong giọng biên tập — đã sweep sạch Wave 27A | hard | check_content_gates |
 
 (R50.5 = tên tỉnh §1.6 đã hợp nhất vào R10.7/check_tinh_cu — không dùng số riêng.)
 

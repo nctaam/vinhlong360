@@ -76,6 +76,16 @@ DATA_SLANG = [
     r"(?i)\bview\b",
     r"(?i)\breview\b",
     r"(?i)\btrend\b",
+    r"(?i)\bworkshop\b",
+    r"(?i)\bshowroom\b",
+    r"(?i)\bcombo\b",
+    r"(?i)\btour\b",
+    r"(?i)chạm vào",
+    r"(?i)chạm tay vào",
+    r"(?i)nhân chứng sống",
+    r"(?i)vẻ đẹp hoang sơ",
+    r"(?i)không chỉ .{3,55} mà còn",
+    r"(?i)giao thoa",
 ]
 _DEFAULT_OUT_OF_PROVINCE = [r"Cái Bè", r"Lai Vung", r"Định Yên"]
 _DEFAULT_OUT_OF_PROVINCE_MSG = "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"
@@ -106,7 +116,7 @@ DATA_REL = "web/data.json"
 # (anchor cho các cột id-like; substring cho nhóm nguồn/địa-lý-kỹ-thuật)
 SKIP_KEY = re.compile(
     r"^(id|type|placeid|area|slug|legacyarea|status|verified|parentid|confidence|"
-    r"level|createdat|updatedat|verifiedat|created_at)$"
+    r"level|createdat|updatedat|verifiedat|created_at|sub_category|schema_type)$"
     r"|source|url|coord|province|image|link|website",
     re.I,
 )

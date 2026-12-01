@@ -866,63 +866,63 @@
       "entityId": "p-hoa-thuan",
       "name": "Phường Hòa Thuận",
       "currentSummary": "Phường Hòa Thuận thuộc tỉnh Vĩnh Long, sáp nhập từ Phường 5 (TP Trà Vinh) và xã Hòa Thuận (H.",
-      "verifiedSummary": "Phường Hòa Thuận thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Trà Vinh cũ) và xã Hòa Thuận (huyện Châu Thành cũ).",
+      "verifiedSummary": "Phường Hòa Thuận thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Trà Vinh cũ) và xã Hòa Thuận (vùng Châu Thành cũ).",
       "verifiedDescription": "Phường Hòa Thuận thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Trà Vinh cũ) và xã Hòa Thuận (huyện Châu Thành, tỉnh Trà Vinh cũ)."
     },
     {
       "entityId": "p-nguyet-hoa",
       "name": "Phường Nguyệt Hóa",
       "currentSummary": "Phường Nguyệt Hóa, tỉnh Vĩnh Long, hợp nhất từ Phường 7, Phường 8 (TP Trà Vinh) và xã Nguyệt Hóa (H.",
-      "verifiedSummary": "Phường Nguyệt Hóa thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 7, Phường 8 (TP. Trà Vinh cũ) và xã Nguyệt Hóa (huyện Châu Thành cũ).",
+      "verifiedSummary": "Phường Nguyệt Hóa thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 7, Phường 8 (TP. Trà Vinh cũ) và xã Nguyệt Hóa (vùng Châu Thành cũ).",
       "verifiedDescription": "Phường Nguyệt Hóa thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 7, Phường 8 (TP. Trà Vinh cũ) và xã Nguyệt Hóa (huyện Châu Thành, tỉnh Trà Vinh cũ)."
     },
     {
       "entityId": "p-phuoc-hau",
       "name": "Phường Phước Hậu",
       "currentSummary": "Phường Phước Hậu, tỉnh Vĩnh Long, hợp nhất từ Phường 3, Phường 4 (TP Vĩnh Long) và xã Phước Hậu (H.",
-      "verifiedSummary": "Phường Phước Hậu thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 3, Phường 4 (TP. Vĩnh Long cũ) và xã Phước Hậu (huyện Long Hồ cũ).",
+      "verifiedSummary": "Phường Phước Hậu thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 3, Phường 4 (TP. Vĩnh Long cũ) và xã Phước Hậu (vùng Long Hồ cũ).",
       "verifiedDescription": "Phường Phước Hậu thuộc tỉnh Vĩnh Long, hợp nhất từ Phường 3, Phường 4 (TP. Vĩnh Long cũ) và xã Phước Hậu (huyện Long Hồ cũ)."
     },
     {
       "entityId": "p-tan-hanh",
       "name": "Phường Tân Hạnh",
       "currentSummary": "Phường Tân Hạnh thuộc tỉnh Vĩnh Long, gộp từ Phường 8 (TP Vĩnh Long) và xã Tân Hạnh (H.",
-      "verifiedSummary": "Phường Tân Hạnh thuộc tỉnh Vĩnh Long, gộp từ Phường 8 (TP. Vĩnh Long cũ) và xã Tân Hạnh (huyện Long Hồ cũ).",
+      "verifiedSummary": "Phường Tân Hạnh thuộc tỉnh Vĩnh Long, gộp từ Phường 8 (TP. Vĩnh Long cũ) và xã Tân Hạnh (vùng Long Hồ cũ).",
       "verifiedDescription": "Phường Tân Hạnh thuộc tỉnh Vĩnh Long, gộp từ Phường 8 (TP. Vĩnh Long cũ) và xã Tân Hạnh (huyện Long Hồ cũ)."
     },
     {
       "entityId": "p-thanh-duc",
       "name": "Phường Thanh Đức",
       "currentSummary": "Phường Thanh Đức thuộc TP Vĩnh Long + H, tỉnh Vĩnh Long, ra đời khi Phường 5 (TP Vĩnh Long) và xã Thanh Đức (H.",
-      "verifiedSummary": "Phường Thanh Đức thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Vĩnh Long cũ) và xã Thanh Đức (huyện Long Hồ cũ).",
+      "verifiedSummary": "Phường Thanh Đức thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Vĩnh Long cũ) và xã Thanh Đức (vùng Long Hồ cũ).",
       "verifiedDescription": "Phường Thanh Đức thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập Phường 5 (TP. Vĩnh Long cũ) và xã Thanh Đức (huyện Long Hồ cũ)."
     },
     {
       "entityId": "xa-hung-khanh-trung",
       "name": "Xã Hưng Khánh Trung",
       "currentSummary": "Xã Hưng Khánh Trung thuộc huyện Chợ Lách + H, tỉnh Bến Tre, ra đời khi xã Vĩnh Hòa, xã Hưng Khánh Trung B (H.",
-      "verifiedSummary": "Xã Hưng Khánh Trung thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Vĩnh Hòa, xã Hưng Khánh Trung B (huyện Chợ Lách cũ) và xã Hưng Khánh Trung A (huyện Mỏ Cày Bắc cũ).",
+      "verifiedSummary": "Xã Hưng Khánh Trung thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Vĩnh Hòa, xã Hưng Khánh Trung B (vùng Chợ Lách cũ) và xã Hưng Khánh Trung A (vùng Mỏ Cày Bắc cũ).",
       "verifiedDescription": "Xã Hưng Khánh Trung thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Vĩnh Hòa, xã Hưng Khánh Trung B (huyện Chợ Lách, tỉnh Bến Tre cũ) và xã Hưng Khánh Trung A (huyện Mỏ Cày Bắc, tỉnh Bến Tre cũ)."
     },
     {
       "entityId": "xa-ngai-tu",
       "name": "Xã Ngãi Tứ",
       "currentSummary": "Xã Ngãi Tứ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Loan Mỹ và xã Bình Ninh, một phần xã Ngãi Tứ, một phần TT Trà Ôn của huyện Tam Bình + H.",
-      "verifiedSummary": "Xã Ngãi Tứ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Loan Mỹ, xã Bình Ninh, một phần xã Ngãi Tứ (huyện Tam Bình cũ) và một phần thị trấn Trà Ôn (huyện Trà Ôn cũ).",
+      "verifiedSummary": "Xã Ngãi Tứ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Loan Mỹ, xã Bình Ninh, một phần xã Ngãi Tứ (vùng Tam Bình cũ) và một phần khu trung tâm Trà Ôn (vùng Trà Ôn cũ).",
       "verifiedDescription": "Xã Ngãi Tứ thuộc tỉnh Vĩnh Long, sáp nhập từ xã Loan Mỹ, xã Bình Ninh, một phần xã Ngãi Tứ (huyện Tam Bình cũ) và một phần thị trấn Trà Ôn (huyện Trà Ôn cũ)."
     },
     {
       "entityId": "xa-ngu-lac",
       "name": "Xã Ngũ Lạc",
       "currentSummary": "Xã Ngũ Lạc thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngũ Lạc (H. Duyên Hải) và xã Thạnh Hòa Sơn (H.",
-      "verifiedSummary": "Xã Ngũ Lạc thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngũ Lạc (huyện Duyên Hải cũ) và xã Thạnh Hòa Sơn (huyện Cầu Ngang cũ).",
+      "verifiedSummary": "Xã Ngũ Lạc thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngũ Lạc (vùng Duyên Hải cũ) và xã Thạnh Hòa Sơn (vùng Cầu Ngang cũ).",
       "verifiedDescription": "Xã Ngũ Lạc thuộc tỉnh Vĩnh Long, sáp nhập từ xã Ngũ Lạc (huyện Duyên Hải, tỉnh Trà Vinh cũ) và xã Thạnh Hòa Sơn (huyện Cầu Ngang, tỉnh Trà Vinh cũ)."
     },
     {
       "entityId": "xa-tra-con",
       "name": "Xã Trà Côn",
       "currentSummary": "Xã Trà Côn, tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn và xã Tân Mỹ, một phần TT Tam Bình thuộc huyện Trà Ôn + H.",
-      "verifiedSummary": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ).",
+      "verifiedSummary": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (vùng Trà Ôn cũ) và một phần khu trung tâm Tam Bình (vùng Tam Bình cũ).",
       "verifiedDescription": "Xã Trà Côn thuộc tỉnh Vĩnh Long, hình thành từ sáp nhập xã Nhơn Bình, xã Trà Côn, xã Tân Mỹ (huyện Trà Ôn cũ) và một phần thị trấn Tam Bình (huyện Tam Bình cũ)."
     }
   ],

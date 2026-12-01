@@ -95,13 +95,11 @@ class SuperlativeCheck(_DataGate):
 
 
 class OldAdminCheck(_DataGate):
-    name, level, rule = "old_admin_unit", "soft-ratchet", "R10.10"
+    name, level, rule = "old_admin_unit", "hard", "R10.10"
 
     def _data_hits(self, texts) -> int:
         return sum(len(OLD_ADMIN.findall(t)) for t in texts)
 
 
-# R10.10 (OldAdminCheck) CHƯA active: 1011 nợ legacy "huyện X" (đa số địa chỉ cũ)
-# quá lớn cho SP6 — chờ sweep riêng có ngữ-cảnh như tinh-cu (pending-check). Giữ
-# class + test để bật khi làm sweep, KHÔNG đưa vào CHECKS (tránh tụt scorecard data-dim).
-CHECKS = [FormulaCheck(), SuperlativeCheck()]
+# R10.10 (OldAdminCheck) đã sweep sạch về 0 (Wave 27A) và kích hoạt làm hard gate.
+CHECKS = [FormulaCheck(), SuperlativeCheck(), OldAdminCheck()]
