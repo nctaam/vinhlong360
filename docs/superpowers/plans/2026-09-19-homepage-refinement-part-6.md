@@ -81,7 +81,7 @@ Expected: FAIL.
      }
      ```
 
-2. Tại [HomeRiversideStays.vue](web-nuxt/components/home/HomeRiversideStays.vue):
+2. Tại `HomeRiversideStays.vue` (đã gỡ bỏ khi tinh gọn trang chủ):
    - Thêm vào `.home-stay-card__action .btn`:
      ```css
      .home-stay-card__action .btn .line-icon:last-child {

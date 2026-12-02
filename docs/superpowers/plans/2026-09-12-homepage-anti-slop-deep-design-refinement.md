@@ -144,7 +144,7 @@ graph TD
   - `HomeCategoryIndex.vue`: Viền thẻ danh mục hòa sắc gốm nung Mang Thít `color-mix(in srgb, var(--mangthit-500) 22%, transparent)`. Hiệu ứng hover lift nhẹ với spring easing `cubic-bezier(0.16, 1, 0.3, 1)`. Tinh chỉnh scrim gradient hòa sắc với thổ nhưỡng.
   - `HomeDecisionLedger.vue`: Vành đệm của 4 thumbnail đĩa tròn được viền hợp kim phù sa (`--harvest-500`), tạo cảm giác như những chiếc đĩa gốm mộc tráng men miệt vườn.
 - **Tệp tin sửa đổi:**
-  - [`web-nuxt/components/home/HomeCategoryIndex.vue`](../../../web-nuxt/components/home/HomeCategoryIndex.vue)
+  - `web-nuxt/components/home/HomeCategoryIndex.vue` (đã gỡ bỏ khi tinh gọn trang chủ)
   - [`web-nuxt/components/home/HomeDecisionLedger.vue`](../../../web-nuxt/components/home/HomeDecisionLedger.vue)
   - [`web-nuxt/assets/css/home-nocturne.css`](../../../web-nuxt/assets/css/home-nocturne.css)
 - **Kiểm định:** Chạy `npx vitest run web-nuxt/tests/home-decision-category.test.ts`.
@@ -158,7 +158,7 @@ graph TD
   - Cụm ngôi sao OCOP: Hiển thị 3, 4, 5 ngôi sao dập nổi sắc vàng lúa chín (`#D99B26`), nhãn trích dẫn: *"Chuẩn OCOP Quốc Gia (Bộ NN&PTNT)"*.
   - Tuyệt đối không sinh dữ liệu sản phẩm giả định (tuân thủ nguyên tắc E-lite).
 - **Tệp tin sửa đổi:**
-  - [`web-nuxt/components/home/HomeOcopLedger.vue`](../../../web-nuxt/components/home/HomeOcopLedger.vue)
+  - `web-nuxt/components/home/HomeOcopLedger.vue` (đã gỡ bỏ khi tinh gọn trang chủ)
   - [`web-nuxt/assets/css/home-nocturne.css`](../../../web-nuxt/assets/css/home-nocturne.css)
 - **Kiểm định:** Chạy `npx vitest run web-nuxt/tests/home-ocop-ledger.test.ts`.
 

@@ -16,7 +16,6 @@ const approvedBudgets = {
   'pages/dia-diem/[id].vue': { rawHex: 0, legacyPrimary: 0 },
   'components/home/HomeFeatureDossier.vue': { rawHex: 0, legacyPrimary: 0 },
   'components/home/HomeDecisionLedger.vue': { rawHex: 0, legacyPrimary: 0 },
-  'components/home/HomeCategoryIndex.vue': { rawHex: 0, legacyPrimary: 0 },
   'components/SourceMark.vue': { rawHex: 0, legacyPrimary: 0 },
   'components/FreshnessLine.vue': { rawHex: 0, legacyPrimary: 0 },
   'components/EntityTrustPanel.vue': { rawHex: 0, legacyPrimary: 0 },

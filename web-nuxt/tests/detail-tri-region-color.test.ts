@@ -702,14 +702,7 @@ describe('entity detail tri-region behavior', () => {
       }
     }
 
-    const highlightActions = wrapper.findAll('.highlights .hl-action')
-    expect(highlightActions.map(action => action.text())).toEqual(['Zalo', 'Gọi', 'Bản đồ'])
-    expect(highlightActions.map(action => action.get('[data-icon]').attributes('data-icon'))).toEqual(['message', 'phone', 'map'])
-    expect(highlightActions.map(action => action.attributes('data-color-role'))).toEqual([
-      'action-secondary',
-      'action-secondary',
-      'action-secondary',
-    ])
+    expect(wrapper.findAll('.highlights .hl-action')).toHaveLength(0)
 
     const primaryActions = wrapper.findAll('[data-action-dock-primary] [data-color-role="action-primary"]')
     expect(primaryActions).toHaveLength(1)

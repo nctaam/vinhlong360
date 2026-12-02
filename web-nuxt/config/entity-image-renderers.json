@@ -189,28 +189,6 @@
       "test_file": "tests/ugc-image-classification.test.ts"
     },
     {
-      "file": "pages/index.vue",
-      "surface": "home-for-you",
-      "access_path": "item.image",
-      "source_class": "ai-generated",
-      "descriptor_producer": "describeEntityImages",
-      "render_policy": "render",
-      "presentation": "short",
-      "accessibility": "aria-describedby-full-copy",
-      "test_file": "tests/entity-card-disclosure.test.ts"
-    },
-    {
-      "file": "pages/index.vue",
-      "surface": "home-for-you",
-      "access_path": "item.image",
-      "source_class": "placeholder",
-      "descriptor_producer": "describeEntityPlaceholder",
-      "render_policy": "render",
-      "presentation": "short",
-      "accessibility": "aria-describedby-full-copy",
-      "test_file": "tests/entity-card-disclosure.test.ts"
-    },
-    {
       "file": "pages/dia-diem/index.vue",
       "surface": "listing-entity-card-consumer",
       "access_path": "entity.images",

@@ -16,11 +16,6 @@ describe("Adversarial Empirical Challenger: Mobile Ergonomics & Micro-Typography
       expect(mediaChunk).toMatch(/display:\s*none/)
     })
 
-    it("HomeRiversideStays.vue protects grid columns against 320px blowout using min(100%, 260px)", () => {
-      const staysVue = readFileSync(resolve(root, "components/home/HomeRiversideStays.vue"), "utf8")
-      expect(staysVue).toContain("grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));")
-    })
-
     it("assets/css/base.css eliminates double-gutter padding trap between .page and .block on mobile", () => {
       const baseCss = readFileSync(resolve(root, "assets/css/base.css"), "utf8")
       expect(baseCss).toMatch(/@media\s*\(max-width:\s*640px\)\s*\{\s*\.page\s*>\s*\.block\s*\{\s*padding-inline:\s*0;\s*\}\s*\}/)
@@ -130,12 +125,6 @@ describe("Adversarial Empirical Challenger: Mobile Ergonomics & Micro-Typography
           expect(content).not.toMatch(/hyphens:\s*auto/i)
         }
       }
-    })
-
-    it("HomeRiversideStays.vue enables text-wrap: pretty for card title and description", () => {
-      const staysVue = readFileSync(resolve(root, "components/home/HomeRiversideStays.vue"), "utf8")
-      expect(staysVue).toMatch(/\.home-stay-card__title\s*\{[\s\S]*?text-wrap:\s*pretty;/)
-      expect(staysVue).toMatch(/\.home-stay-card__desc\s*\{[\s\S]*?text-wrap:\s*pretty;/)
     })
   })
 })

@@ -30,19 +30,6 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(aeoPlaque).toContain('content: counter(aeo-note, decimal-leading-zero);')
   })
 
-  it('elevates HomeCulinaryTrail into a balanced 4-column light print gallery without jagged staggered cards', () => {
-    const culinary = readWebFile('components/home/HomeCulinaryTrail.vue')
-    expect(culinary).toContain('grid-template-columns: repeat(4, minmax(0, 1fr));')
-    expect(culinary).not.toContain('transform: translateY(var(--space-6));')
-  })
-
-  it('elevates HomeRiversideStays into a 58/42 horizontal split lookbook without redundant folk-exp clutter', () => {
-    const stays = readWebFile('components/home/HomeRiversideStays.vue')
-    expect(stays).toContain('grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);')
-    expect(stays).toContain('.home-riverside-stays__companions')
-    expect(stays).not.toContain('folk-exp')
-  })
-
   it('extends .grid--asymmetric magazine split-spread rhythm to OCOP, seasonal, regional, and ward catalogs', () => {
     const ocop = readWebFile('pages/ocop.vue')
     const theoMua = readWebFile('pages/theo-mua.vue')
@@ -149,7 +136,6 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
   })
 
   it('completes Wave 8 cross-surface polish: zero card-in-card on .page-article, WardTerroirDigest, KnowBeforeYouGo, tao-lich-trinh, CaseReceiptCard, huong-dan, and Nocturne dark ledger parity', () => {
-    const homeIntent = readWebFile('components/home/HomeIntentAnchors.vue')
     const catalogCss = readWebFile('assets/css/catalog.css')
     const wardDigest = readWebFile('components/ward/WardTerroirDigest.vue')
     const kbyg = readWebFile('components/KnowBeforeYouGo.vue')
@@ -159,7 +145,6 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     const searchDrawer = readWebFile('components/SearchDrawer.vue')
     const terroirComposable = readWebFile('composables/useCognitiveTerroir.ts')
 
-    expect(homeIntent).not.toContain('home-persona-capsule cinema-glass-plate')
     expect(catalogCss).toContain('/* ── Page Article (Open Magazine Essay Column — Wave 8 Zero Card-in-Card) ── */')
     expect(wardDigest).toContain('border-inline-start: 1px solid var(--color-border);')
     expect(kbyg).toContain('/* Practical facts — Open Specification Ledger */')

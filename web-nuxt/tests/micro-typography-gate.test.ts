@@ -43,10 +43,9 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
       expect(content).toMatch(/\.bm-sla\s+span\s*\{[^}]*font-size:\s*var\(--text-2xs/)
     })
 
-    it('bảo đảm index.vue không chứa font-size: .6rem trong fy-disclosure', () => {
+    it('bảo đảm index.vue không chứa font-size: .6rem', () => {
       const content = readFile('pages/index.vue')
       expect(content).not.toMatch(/font-size:\s*\.6rem/)
-      expect(content).toMatch(/\[data-short-label\]\)\s*\{[^}]*font-size:\s*var\(--text-2xs/)
     })
 
     it('bảo đảm danh-ba.vue .fac-verified sử dụng var(--text-2xs)', () => {

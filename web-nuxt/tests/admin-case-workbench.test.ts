@@ -12,7 +12,6 @@ import { describe, expect, it, vi } from 'vitest'
 import AssistedCorrectionForm from '../components/admin/cases/AssistedCorrectionForm.vue'
 import CaseQueue from '../components/admin/cases/CaseQueue.vue'
 import CaseWorkbench from '../components/admin/cases/CaseWorkbench.vue'
-import ChangeSetDiff from '../components/admin/cases/ChangeSetDiff.vue'
 import EvidencePanel from '../components/admin/cases/EvidencePanel.vue'
 import {
   RevisionConflictError,
@@ -171,19 +170,6 @@ describe('the queue', () => {
 
     expect(queue.text()).toContain('Mức rủi ro R3')
     expect(queue.text()).toContain('Chưa ai nhận')
-  })
-})
-
-describe('the diff', () => {
-  it('names both sides in text and prefixes them like a patch', () => {
-    const diff = mount(ChangeSetDiff, {
-      props: { fieldPath: 'attributes.phone', before: '0270 111 2222', after: '0270 333 4444' },
-    })
-
-    expect(diff.get('[data-role="diff-before"]').text()).toContain('− 0270 111 2222')
-    expect(diff.get('[data-role="diff-after"]').text()).toContain('+ 0270 333 4444')
-    expect(diff.text()).toContain('Trước (−)')
-    expect(diff.text()).toContain('Sau (+)')
   })
 })
 

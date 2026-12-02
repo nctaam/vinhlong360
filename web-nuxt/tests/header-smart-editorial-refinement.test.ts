@@ -2,7 +2,6 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 import ThemeModeControl from '../components/shell/ThemeModeControl.vue'
-import PublicContextBar from '../components/shell/PublicContextBar.vue'
 import DefaultLayout from '../layouts/default.vue'
 
 const colorMode = vi.hoisted(() => ({ value: 'dark' as unknown, preference: 'dark' as unknown }))
@@ -155,18 +154,5 @@ describe('Header Smart Editorial Refinement - Task 3: Harmonious Utility Cluster
     expect(authArea.find('[data-theme-control]').exists()).toBe(true)
     expect(authArea.find('.display-settings-trigger').exists()).toBe(true)
     expect(authArea.find('.auth-btn').exists()).toBe(true)
-  })
-})
-
-describe('Header Smart Editorial Refinement - Task 4: Refined Editorial Folio', () => {
-  it('renders the public context bar as a refined editorial folio with accessible controls', async () => {
-    const wrapper = await mountSuspended(PublicContextBar)
-    wrappers.push(wrapper)
-
-    expect(wrapper.find('[data-public-context-line]').exists()).toBe(true)
-    expect(wrapper.find('.public-context-label').exists()).toBe(false)
-    expect(wrapper.find('.public-context-current').exists()).toBe(true)
-    expect(wrapper.find('select').exists()).toBe(true)
-    expect(wrapper.find('.public-context-control').exists()).toBe(true)
   })
 })

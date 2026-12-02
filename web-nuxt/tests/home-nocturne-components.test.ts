@@ -1,13 +1,9 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h } from 'vue'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import HomeCategoryIndex from '../components/home/HomeCategoryIndex.vue'
 import HomeDecisionLedger from '../components/home/HomeDecisionLedger.vue'
 import HomeFeatureDossier from '../components/home/HomeFeatureDossier.vue'
 import type { ImageDescriptor } from '../types/image'
-import { createHomeNocturnePresentation } from '../utils/homeNocturnePresentation'
 
 const NuxtImgStub = defineComponent({
   inheritAttrs: false,
@@ -30,7 +26,8 @@ const descriptor: ImageDescriptor = {
   disclosure_key: 'entity-ai',
   short_label: 'Ảnh minh họa',
   full_disclosure: 'Ảnh minh họa do AI dựng, không phải ảnh chụp tại hiện trường.',
-  credit: null,
+  credit: null,
+
   source_url: null,
 
   width: 960,
@@ -150,49 +147,4 @@ describe('homepage Nocturne presentation components', () => {
     expect(rows.map(row => row.get('.home-decision-ledger__link').attributes('data-material-accent'))).toEqual(['amber', 'amber'])
     expect(wrapper.text()).not.toMatch(/\b0[1-9]\b/)
   })
-
-  it('renders primary and utility routes exactly once', async () => {
-    const { categoryGroups } = createHomeNocturnePresentation({
-      currentMonth: 8,
-      upcomingEvents: [],
-      seasonal: [],
-      topDishes: [],
-      itineraries: [],
-      categoryCounts: { experiences: 5, areas: 3 },
-    })
-    const wrapper = await mountSuspended(HomeCategoryIndex, {
-      props: { groups: categoryGroups },
-      global: { stubs: { IconLine: true } },
-    })
-    wrappers.push(wrapper)
-
-    expect(wrapper.get('[data-home-category-primary]').text()).toContain('5 gợi ý')
-    expect(wrapper.get('[data-home-category-utility]').text()).not.toContain('gợi ý')
-    expect(wrapper.findAll('a').map(link => link.attributes('href'))).toEqual([
-      '/du-lich',
-      '/kham-pha/am-thuc',
-      '/ocop',
-      '/le-hoi',
-      '/luu-tru',
-      '/lich-trinh',
-      '/ban-do',
-    ])
-    expect(wrapper.findAll('a').map(link => link.attributes('data-material-accent'))).toEqual([
-      'leaf',
-      'amber',
-      'clay',
-      'amber',
-      'river',
-      'river',
-      'river',
-    ])
-  })
-
-  it('styles for-you personalization chips with liquid glass border, focus-visible, and touch ergonomics', () => {
-    const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(homeCss).toMatch(/\.fy-chip:focus-visible/)
-    expect(homeCss).toMatch(/\.fy-chip:active/)
-    expect(homeCss).toMatch(/\.fy-chip[\s\S]*?--border-liquid-glass/)
-  })
 })
-

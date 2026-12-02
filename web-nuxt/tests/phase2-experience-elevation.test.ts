@@ -4,7 +4,6 @@ import { resolve } from 'node:path'
 
 describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
   const root = resolve(__dirname, '..')
-  const localBriefingVue = readFileSync(resolve(root, 'components/home/HomeLocalBriefing.vue'), 'utf8')
   const featureDossierVue = readFileSync(resolve(root, 'components/home/HomeFeatureDossier.vue'), 'utf8')
   const indexVue = readFileSync(resolve(root, 'pages/index.vue'), 'utf8')
   const cardsCss = readFileSync(resolve(root, 'assets/css/cards.css'), 'utf8')
@@ -12,29 +11,6 @@ describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
   const homeNocturneCss = readFileSync(resolve(root, 'assets/css/home-nocturne.css'), 'utf8')
   const khamPhaVue = readFileSync(resolve(root, 'pages/kham-pha/[interest].vue'), 'utf8')
   const diaDiemVue = readFileSync(resolve(root, 'pages/dia-diem/index.vue'), 'utf8')
-
-  describe('DEF-UX-06: Dynamic Mekong Tide Cycle Handbook', () => {
-    it('integrates solarToLunar algorithm and dynamic tide phase computation in HomeLocalBriefing', () => {
-      expect(localBriefingVue).toContain("import { solarToLunar } from '~/composables/useLunar'")
-      expect(localBriefingVue).toMatch(/const\s+tidePhase\s*=\s*computed/)
-      expect(localBriefingVue).toContain('Kỳ Nước rong')
-      expect(localBriefingVue).toContain('Kỳ Nước kém')
-      expect(localBriefingVue).toContain('Kỳ Nước chuyển')
-    })
-
-    it('renders dynamic tide badge with data-tide-phase attribute and authentic folk rule', () => {
-      expect(localBriefingVue).toMatch(/:data-tide-phase="tidePhase\.phase"/)
-      expect(localBriefingVue).toMatch(/:data-lunar-day="tidePhase\.lunarDay"/)
-      expect(localBriefingVue).toContain('home-local-briefing__tide-badge')
-      expect(localBriefingVue).toMatch(/Nước rong rằm (&|&amp;) mùng một, nước kém mùng bảy (&|&amp;) hăm ba/)
-    })
-
-    it('styles tide badge with semantic tokens for all 3 phases', () => {
-      expect(localBriefingVue).toMatch(/\.home-local-briefing__tide-badge\[data-tide-phase="rong"\]/)
-      expect(localBriefingVue).toMatch(/\.home-local-briefing__tide-badge\[data-tide-phase="kem"\]/)
-      expect(localBriefingVue).toMatch(/\.home-local-briefing__tide-badge\[data-tide-phase="chuyen"\]/)
-    })
-  })
 
   describe('DEF-UX-03: Dynamic Field GPS Coordinates & Interactive Map Anchor', () => {
     it('equips HomeFeatureDossier with coordinates and mapTo props', () => {

@@ -8,7 +8,7 @@
     :data-atmosphere="atmosphereMode"
   >
     <!-- One editorial thesis: useful action first, one disclosed media dossier second. -->
-    <div class="sr-only" role="region" data-home-section="context" aria-label="Ngữ cảnh khám phá">Khu vực khám phá: Vĩnh Long</div>
+    <div class="sr-only" role="region" data-home-section="context" aria-label="Địa bàn tra cứu">Địa bàn tra cứu: Vĩnh Long</div>
     <section class="hero" aria-label="Giới thiệu" data-home-section="editorial-lead">
       <div class="hero-inner">
         <div class="hero-main hero-enter">
@@ -62,22 +62,10 @@
       </div>
     </section>
 
-    <HomeQuickStatsStrip v-if="!homeFailed" :itinerary-count="homeData?.itineraries?.length || 32" />
-
     <HomeCuratedShowcase v-if="!homeFailed" />
-
-    <HomeCulinaryTrail v-if="!homeFailed" />
-
-    <HomeRiversideStays v-if="!homeFailed" />
 
     <div class="home-quick-decisions" data-home-section="quick-decisions">
       <HomeDecisionLedger :entries="homePresentation.decisionEntries" />
-      <HomeCategoryIndex
-        v-if="!homePending"
-        :groups="homePresentation.categoryGroups"
-        class="sr-only"
-        inert
-      />
     </div>
 
     <CatalogAeoPlaque
@@ -109,8 +97,6 @@
     </section>
 
     <div class="home-signals" data-home-section="signals">
-      <HomeLocalBriefing class="sr-only" inert />
-
       <section v-if="upcomingEventList.length || seasonalList.length" class="block reveal" aria-label="Tín hiệu địa phương" data-material-accent="amber">
         <div class="section-head">
           <div class="sh-text">
@@ -248,7 +234,7 @@
         <div class="section-head">
           <div class="sh-text">
             <h2 aria-label="Từ cộng đồng">Từ <em class="editorial-italic-accent" aria-hidden="true">cộng đồng</em></h2>
-            <p class="sh-sub">Trải nghiệm thật, mẹo hay từ người đi trước</p>
+            <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
           </div>
           <NuxtLink class="see-all" to="/cong-dong">Đọc thêm chuyện người đi trước <IconLine name="arrow-right" class="inline-arrow" aria-hidden="true" /></NuxtLink>
         </div>
@@ -289,42 +275,12 @@
           <div class="section-head">
             <div class="sh-text">
               <h2>Từ <em class="ac-neutral">cộng đồng</em></h2>
-              <p class="sh-sub">Trải nghiệm thật, mẹo hay từ người đi trước</p>
+              <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
             </div>
           </div>
           <SkeletonGrid :count="2" />
         </section>
       </template>
-    </ClientOnly>
-
-    <!-- 6. Dành cho bạn — one merged, image-tolerant personalization strip (client-only) -->
-    <ClientOnly>
-      <!-- Chỉ hiện khi có tín hiệu cá nhân thật (đã xem/đã lưu) -->
-      <section v-if="hasPersonalSignal && forYou.length" class="block block-compact reveal" aria-label="Dành cho bạn" data-home-section="for-you">
-        <div class="section-head section-head-tight">
-          <div class="sh-text">
-            <h2 class="h2-tight">Dành cho <em class="ac-clay">bạn</em></h2>
-            <p class="sh-sub">Nội dung bạn vừa xem, đã lưu và gợi ý theo bạn.</p>
-          </div>
-        </div>
-        <!-- Tên khác section cha tránh trùng lặp landmark axe -->
-        <div class="scroll-row for-you-row" role="region" aria-label="Danh sách nội dung gợi ý" tabindex="0">
-          <NuxtLink v-for="item in forYou" :key="item.id" :to="item.to" class="fy-chip">
-            <span class="fy-media">
-              <span class="fy-thumb" :class="`cat-${getFavTypeMeta(item.type).cat}`">
-                <NuxtImg v-if="item.imageDescriptor.url && isRemoteUrl(item.imageDescriptor.url)" :src="item.imageDescriptor.url" :alt="item.imageDescriptor.alt" :aria-describedby="item.disclosureId" loading="lazy" decoding="async" width="64" height="64" sizes="64px" @error="onImgError" />
-                <img v-else-if="item.imageDescriptor.url" :src="item.imageDescriptor.url" :alt="item.imageDescriptor.alt" :aria-describedby="item.disclosureId" loading="lazy" decoding="async" width="64" height="64" @error="onImgError" />
-                <span v-else class="fy-icon" v-html="genIcon(getFavTypeMeta(item.type).cat)" />
-              </span>
-              <ImageDisclosure class="fy-disclosure" :id="item.disclosureId" :descriptor="item.imageDescriptor" presentation="short" />
-            </span>
-            <span class="fy-body">
-              <span class="fy-type">{{ getFavTypeMeta(item.type).label }}</span>
-              <span class="fy-name">{{ item.name }}</span>
-            </span>
-          </NuxtLink>
-        </div>
-      </section>
     </ClientOnly>
 
     <div class="home-river-divider" aria-hidden="true" />
@@ -337,23 +293,16 @@
 
 <script setup lang="ts">
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
-import { generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
 import { useJourneyActions } from '~/composables/useJourneyActions'
-import HomeCategoryIndex from '~/components/home/HomeCategoryIndex.vue'
 import HomeDecisionLedger from '~/components/home/HomeDecisionLedger.vue'
 import HomeFeatureDossier from '~/components/home/HomeFeatureDossier.vue'
-import HomeLocalBriefing from '~/components/home/HomeLocalBriefing.vue'
 import HomeCommunityFeed from '~/components/home/HomeCommunityFeed.vue'
 import HomeContinuation from '~/components/home/HomeContinuation.vue'
 import HomeCuratedShowcase from '~/components/home/HomeCuratedShowcase.vue'
-import HomeCulinaryTrail from '~/components/home/HomeCulinaryTrail.vue'
-import HomeQuickStatsStrip from '~/components/home/HomeQuickStatsStrip.vue'
-import HomeRiversideStays from '~/components/home/HomeRiversideStays.vue'
 import type { AtmosphereMode } from '~/components/home/HomeAtmosphereControl.vue'
 import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { describeEntityImages, describeEntityPlaceholder, isCanonicalLegacyEntityImageUrl } from '~/utils/imageDescriptors'
 import { createHomeNocturnePresentation } from '~/utils/homeNocturnePresentation'
-import type { HomePresentationEntity } from '~/utils/homeNocturnePresentation'
 
 const HERO_QUICK_LINKS = [
   { label: 'Du lịch & Di sản', to: '/du-lich' },
@@ -411,32 +360,6 @@ const { homepageDecisionActions } = useJourneyActions()
 const { favorites } = useFavorites()
 
 const { recentItems } = useRecentlyViewed()
-const { enabled: ff } = useFeature()
-const contextualRec = useContextualRecommendations({ context: 'home', limit: 8 })
-// Only call the strip "Dành cho bạn" (For You) when there's a real personal signal; otherwise
-// it's a popular fallback → relabel to "Gợi ý khám phá" so the heading doesn't over-promise.
-const hasPersonalSignal = computed(() => recentItems.value.length > 0 || favorites.value.length > 0)
-const forYou = computed(() => {
-  const seen = new Set<string>()
-  const out: { id: string; name: string; type: string; imageDescriptor: ImageDescriptor; disclosureId: string; to: string }[] = []
-  const push = (source: any, type: any, to: string, allowLegacyImages: boolean) => {
-    const id = source?.id
-    const name = source?.name
-    const key = String(id ?? '')
-    if (!key || !name || seen.has(key)) return
-    seen.add(key)
-    const descriptor = (allowLegacyImages ? describeEntityImages(source)[0] : null)
-      || (source?.image_descriptor ? describeEntityImages({ ...source, images: undefined, image: undefined })[0] : null)
-      || describeEntityPlaceholder(source)
-    const disclosureId = `for-you-${key.replace(/[^A-Za-z0-9_-]+/g, '-')}`
-    out.push({ id: key, name, type: type || 'place', imageDescriptor: descriptor, disclosureId, to })
-  }
-  recentItems.value.forEach((rv: any) => push(rv, rv.type, entityPath(rv.id), false))
-  favorites.value.forEach((fav: any) => push(fav, fav.type, savedItemPath(fav), false))
-  if (ff('ai_recommendations')) contextualRec.items.value.forEach((e: any) => push(e, e.type, entityPath(e.id), true))
-  return out.slice(0, 8)
-})
-const genIcon = generateCategoryIcon
 
 const { isLoggedIn } = useAuth()
 const { show: showToast } = useToast()
@@ -450,7 +373,6 @@ if (import.meta.client) {
     }
   })
 }
-const getFavTypeMeta = getTypeMeta
 
 const homeAsyncData = useAsyncData('homepage',
   () => apiFetch<any>('/api/homepage'))
@@ -484,11 +406,11 @@ const topDishes = computed(() => homeData.value?.top_dishes || [])
 // hasHomepageContent chỉ làm trang "có nội dung" mà không hiển thị gì.)
 const itineraries = computed(() => homeData.value?.itineraries || [])
 const upcomingEvents = computed(() => homeData.value?.upcoming_events || [])
-const seasonalTagline = computed(() => homeData.value?.seasonal_tagline || 'Khám phá Vĩnh Long theo cách của người bản địa')
+const seasonalTagline = computed(() => homeData.value?.seasonal_tagline || 'Đặc sản theo mùa và điểm đến Vĩnh Long')
 const heroSubtitle = computed(() => {
   const val = ss<string>('homepage.hero_subtitle', 'Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp')
   if (!val || val === 'Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp') {
-    return 'Hành trình di sản cù lao, làng gốm trăm năm và vị ngọt cây trái giữa đôi bờ Cổ Chiên.'
+    return 'Di sản cù lao, làng gốm trăm năm và sản vật cây trái giữa đôi bờ Cổ Chiên.'
   }
   return val
 })
@@ -794,13 +716,6 @@ useHead({
 @media (prefers-reduced-transparency: reduce) {
   .home .hero-search { backdrop-filter: none; background: rgba(var(--black-rgb),.35); }
 }
-
-/* ═══════════════════════════════════════════════════
-   DÀNH CHO BẠN & DISCLOSURE MICRO-TYPOGRAPHY
-   ═══════════════════════════════════════════════════ */
-.for-you-row { align-items: stretch; }
-.fy-disclosure { max-width: 60px; color: var(--muted); overflow-wrap: anywhere; }
-.fy-disclosure :is([data-short-label]) { font-size: var(--text-2xs); font-weight: var(--weight-semibold); line-height: 1.35; overflow-wrap: break-word; }
 
 </style>
 <style src="~/assets/css/home-nocturne.css"></style>

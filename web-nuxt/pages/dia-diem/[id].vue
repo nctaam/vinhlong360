@@ -290,20 +290,6 @@
             <LazyAIBestTime v-if="ff('ai_best_time')" :entity-id="id" :entity-name="entity.name" />
           </ClientOnly>
         </NuxtErrorBoundary>
-
-        <!-- Contextual next steps -->
-        <div class="next-steps">
-          <h2 class="ns-title sediment-head">{{ ss('labels.detail.next_steps_title', 'Bước tiếp theo') }}</h2>
-          <!-- Active planning CTA -->
-        <NuxtLink :to="planAddUrl" no-prefetch class="ns-action"><IconLine name="clipboard-list" aria-hidden="true" /> {{ ss('labels.detail.next_add_itinerary', 'Thêm vào lịch trình') }}</NuxtLink>
-          <!-- Kênh mua trực tiếp -->
-          <a v-if="buyContactUrl" :href="buyContactUrl" target="_blank" rel="nofollow noopener" class="ns-action" data-contact-action="website" :aria-label="`Hỏi mua ${entity.name}`" @click="trackContact('website')"><IconLine name="gift" aria-hidden="true" /> {{ ss('labels.detail.cta_buy_contact', 'Hỏi mua trực tiếp') }}</a>
-          <NuxtLink v-if="entity.type !== 'accommodation'" to="/luu-tru" class="ns-action"><IconLine name="home" aria-hidden="true" /> {{ ss('labels.detail.next_find_stay', 'Tìm chỗ ở gần đây') }}</NuxtLink>
-        <NuxtLink :to="mapUrl" no-prefetch class="ns-action"><IconLine name="map" aria-hidden="true" /> {{ ss('labels.detail.next_view_map', 'Xem trên bản đồ') }}</NuxtLink>
-          <NuxtLink to="/tuyen-duong" class="ns-action"><IconLine name="route" aria-hidden="true" /> {{ ss('labels.detail.next_route', 'Tuyến đường gợi ý') }}</NuxtLink>
-          <!-- declutter-3 T17 (B5e): claim-cta DỜI vào next-steps (di chuyển, không bỏ) -->
-          <NuxtLink :to="claimUrl" class="ns-action claim-cta"><IconLine name="tag" aria-hidden="true" /> {{ ss('labels.detail.cta_claim', 'Đây là cơ sở của tôi — đăng ký quản lý') }}</NuxtLink>
-        </div>
       </aside>
 
       <article class="detail-main" data-detail-region="narrative" aria-label="Thông tin chi tiết">
@@ -317,13 +303,6 @@
             compact
           />
           <span class="article-sourcemark-label sr-only">SourceMark: <strong>Ban biên tập vinhlong360</strong></span>
-        </div>
-
-        <!-- Highlights quét nhanh (Baymard: 78% site thiếu; chống info bị chôn dưới fold) -->
-        <div v-if="hasHighlights" class="highlights">
-          <a v-if="zaloLink" class="hl hl-action" data-color-role="action-secondary" data-contact-action="zalo" :href="zaloLink" target="_blank" rel="nofollow noopener" :aria-label="`Nhắn Zalo ${entity.name}`" @click="trackContact('zalo')"><IconLine name="message" aria-hidden="true" /> Zalo</a>
-          <a v-if="entity.attributes?.phone" class="hl hl-action" data-color-role="action-secondary" data-contact-action="phone" :href="telHref(entity.attributes.phone)" :aria-label="`Gọi ${entity.name}`" @click="trackContact('phone')"><IconLine name="phone" aria-hidden="true" /> Gọi</a>
-          <NuxtLink v-if="hasCoords" class="hl hl-action" data-color-role="action-secondary" data-contact-action="map" :to="mapUrl" :aria-label="`Xem ${entity.name} trên bản đồ`" @click="trackContact('map')"><IconLine name="map" aria-hidden="true" /> Bản đồ</NuxtLink>
         </div>
 
         <!-- Editorial Dossier: Dải tóm lược thực địa nhanh (chỉ hiện trường có dữ liệu thực) -->
@@ -926,21 +905,6 @@ const zaloLink = computed(() => {
   if (!z) return ''
   return String(z).startsWith('http') ? safeUrl(z) : `https://zalo.me/${String(z).replace(/\D/g, '')}`
 })
-// GĐ13.1 (MVP): chủ cơ sở "nhận listing" -> trang liên hệ kèm ngữ cảnh (luồng owner-edit đầy đủ = sau).
-const claimUrl = computed(() => `/lien-he?ref=claim&entity=${encodeURIComponent(entity.value?.name || id.value)}`)
-
-// D2 (2026-06-13): với sản phẩm OCOP, đưa website RIÊNG của chủ thể thành CTA "hỏi mua trực tiếp"
-// — dẫn khách về kênh bán/đặt riêng của họ. KHÔNG link sàn TMĐT, KHÔNG giỏ hàng/thanh toán on-site
-// (giữ showcase-only §1.4). Chỉ áp cho product để khỏi trùng link website ở phần "facts".
-const buyContactUrl = computed(() => {
-  if (entity.value?.type !== 'product') return ''
-  const w = entity.value?.attributes?.website
-  return w && String(w).startsWith('http') ? safeUrl(w) : ''
-})
-
-// Highlights (quét nhanh đầu trang)
-const priceText = computed(() => entity.value?.attributes?.price || entity.value?.attributes?.admission || entity.value?.attributes?.fee || '')
-const addressText = computed(() => entity.value?.attributes?.address || entity.value?.place_name || '')
 const hasCoords = computed(() => !!normalizeCoords(entity.value?.coordinates))
 // Link bản đồ FOCUS đúng điểm này (truyền id + toạ độ) — không ra bản đồ chung
 const mapUrl = computed(() => {
@@ -959,7 +923,6 @@ const detailPrimaryAction = computed(() => resolveDetailAction({
 function trackContact(action: ContactAction) {
   trackContactView(id.value, action)
 }
-const hasHighlights = computed(() => !!(entity.value?.attributes?.phone || zaloLink.value || entity.value?.attributes?.hours || priceText.value || addressText.value || hasCoords.value))
 const hasVisitFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.hours || a?.price || a?.fee || a?.admission || a?.suggested_duration || a?.transport || a?.vehicle_access || a?.parking) })
 const hasContactFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.phone || a?.address || (a?.coords_approximate && hasCoords.value) || a?.website) })
 const featureFactRows = computed(() => {

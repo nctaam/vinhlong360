@@ -81,14 +81,6 @@ describe('Multi-Province Clone Clean UI & Schema Portability Gate', () => {
     expect(foodSrc).toContain('PROVINCE_CONFIG.home.culinaryTrail')
     expect(foodSrc).not.toContain('TỈNH VĨNH LONG')
 
-    const culinaryGrid = readSrc('components/home/HomeCulinaryTrail.vue')
-    expect(culinaryGrid).toContain(':data-count="SIGNATURE_DISHES.length"')
-    expect(culinaryGrid).toContain('[data-count="2"]')
-
-    const staysGrid = readSrc('components/home/HomeRiversideStays.vue')
-    expect(staysGrid).toContain(':data-companion-count="companionStays.length"')
-    expect(staysGrid).toContain('[data-companion-count="1"]')
-
     const offlineSrc = readSrc('components/OfflineTerroirPanel.vue')
     expect(offlineSrc).toContain('PROVINCE_EMERGENCY_HOTLINES')
     expect(offlineSrc).not.toContain('0270 3858 200')

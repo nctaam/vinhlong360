@@ -78,11 +78,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
   const variablesCss = readFileSync(resolve(webNuxt, 'assets/css/variables.css'), 'utf8')
   const shellCss = readFileSync(resolve(webNuxt, 'assets/css/shell.css'), 'utf8')
   const curatedShowcaseVue = readFileSync(resolve(webNuxt, 'components/home/HomeCuratedShowcase.vue'), 'utf8')
-  const culinaryTrailVue = readFileSync(resolve(webNuxt, 'components/home/HomeCulinaryTrail.vue'), 'utf8')
-  const riversideStaysVue = readFileSync(resolve(webNuxt, 'components/home/HomeRiversideStays.vue'), 'utf8')
-  const travelPlannerVue = readFileSync(resolve(webNuxt, 'components/home/HomeTravelPlanner.vue'), 'utf8')
-  const travelCompanionVue = readFileSync(resolve(webNuxt, 'components/home/HomeTravelCompanion.vue'), 'utf8')
-  const intentAnchorsVue = readFileSync(resolve(webNuxt, 'components/home/HomeIntentAnchors.vue'), 'utf8')
 
   // ───────────────────────────────────────────────────────────────────────────
   // OBJECTIVE 1.1: Multi-Criteria Search Input Resilience
@@ -155,10 +150,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
   // OBJECTIVE 1.2: Touch Target Ergonomics (WCAG 2.2 AAA >= 44x44px, Dock >= 48px)
   // ───────────────────────────────────────────────────────────────────────────
   describe('Adversarial Test 2: Touch Target Ergonomics & Hitbox Validation', () => {
-    it('asserts Quick Anchors (HomeIntentAnchors) have min-height >= 48px', () => {
-      expect(intentAnchorsVue).toMatch(/\.home-intent-anchor\s*\{[\s\S]*?min-height:\s*48px;/)
-    })
-
     it('asserts Mobile Dock (PublicBottomNav) items have min-height >= 52px (>= 48px standard)', () => {
       expect(shellCss).toMatch(/\.public-bottom-nav-item\s*\{[\s\S]*?min-height:\s*52px;/)
     })
@@ -166,24 +157,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
     it('asserts hero filter pills and quick links meet min-height >= 44px', () => {
       expect(homeNocturneCss).toMatch(/\.home\s+\.hero-filter-pill\s*\{[\s\S]*?min-height:\s*var\(--touch-min,\s*44px\);/)
       expect(homeNocturneCss).toMatch(/\[data-home-pilot="nocturne-b1"\]\s+\.hero-quick-link\s*\{[\s\S]*?min-height:\s*var\(--touch-min\);/)
-    })
-
-    it('asserts Culinary Trail action buttons meet min-height >= 44px', () => {
-      expect(culinaryTrailVue).toMatch(/\.home-culinary-card__btn\s*\{[\s\S]*?min-height:\s*44px;/)
-    })
-
-    it('asserts Riverside Stays action buttons meet min-height >= 44px', () => {
-      expect(riversideStaysVue).toMatch(/\.home-stay-card__action\s+\.btn\s*\{[\s\S]*?min-height:\s*44px;/)
-    })
-
-    it('asserts Travel Planner tab buttons meet min-height >= 48px and action CTA >= 44px', () => {
-      expect(travelPlannerVue).toMatch(/\.home-planner-tab-btn\s*\{[\s\S]*?min-height:\s*48px;/)
-      expect(travelPlannerVue).toMatch(/\.home-planner-card__actions\s+\.btn\s*\{[\s\S]*?min-height:\s*44px;/)
-    })
-
-    it('asserts Travel Companion links meet min-height >= 44px and hotline buttons >= 48px', () => {
-      expect(travelCompanionVue).toMatch(/\.home-companion-card__link\s*\{[\s\S]*?min-height:\s*44px;/)
-      expect(travelCompanionVue).toMatch(/\.home-hotline-btn\s*\{[\s\S]*?min-height:\s*48px;/)
     })
 
     it('asserts HomeCuratedShowcase satellite link meets WCAG 2.2 AAA >= 44px requirement', () => {
@@ -201,7 +174,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
   describe('Adversarial Test 3: Responsive Layout & Viewport Resilience', () => {
     it('guarantees max-width constraints (var(--maxw)) on all core layout containers to prevent ultra-wide blowouts up to 2560px', () => {
       expect(homeNocturneCss).toContain('max-width: var(--maxw);')
-      expect(intentAnchorsVue).toContain('max-width: var(--maxw);')
     })
 
     it('enforces minmax(0, ...) grid tracks in curated showcase to prevent horizontal overflow blowout', () => {
@@ -268,23 +240,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
       const crGold = getContrast('#ffffff', '#704b06')
       expect(crRiver).toBeGreaterThanOrEqual(7.0) // 12.73:1
       expect(crGold).toBeGreaterThanOrEqual(7.0)  // 7.78:1
-    })
-  })
-
-  describe('Adversarial Test 6: HomeIntentAnchors Ergonomics & Micro-motion', () => {
-    it('enforces touch target >= 48px, focus-visible, and avatar hover micro-motion on HomeIntentAnchors', () => {
-      const anchorsContent = readFileSync(resolve(webNuxt, 'components/home/HomeIntentAnchors.vue'), 'utf8')
-      expect(anchorsContent).toMatch(/min-height:\s*48px/)
-      expect(anchorsContent).toMatch(/\.home-intent-anchor:focus-visible/)
-      expect(anchorsContent).toMatch(/\.home-intent-anchor:hover\s+\.home-intent-anchor__avatar\s*\{[\s\S]*?transform:\s*scale\(1\.06\)/)
-    })
-  })
-
-  describe('Adversarial Test 7: HomeTravelPlanner Stop Active Feedback & Marker Micro-motion', () => {
-    it('enforces active tactile scale and marker hover micro-motion on HomeTravelPlanner stops', () => {
-      const plannerContent = readFileSync(resolve(webNuxt, 'components/home/HomeTravelPlanner.vue'), 'utf8')
-      expect(plannerContent).toMatch(/\.home-planner-stop:active/)
-      expect(plannerContent).toMatch(/\.home-planner-stop:hover\s+\.home-planner-stop__marker\s*\{[\s\S]*?transform:\s*scale\(1\.08\)/)
     })
   })
 

@@ -20,7 +20,6 @@ function getVueFiles(dir: string): string[] {
 
 describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-  const ocopVue = readFileSync(resolve(__dirname, '../components/home/HomeOcopLedger.vue'), 'utf8')
 
   it('enforces tactile haptic depression (:active scale 0.98) on interactive cards and buttons', () => {
     expect(homeCss).toMatch(/transform:\s*scale\(\s*0\.98\s*\)/)
@@ -51,12 +50,6 @@ describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
     for (const pattern of bannedColors) {
       expect(homeCss).not.toMatch(pattern)
     }
-  })
-
-  it('OCOP ledger enforces national OCOP standards without fabricated product listings', () => {
-    expect(ocopVue).toContain('OCOP')
-    expect(ocopVue).toContain('quốc gia')
-    expect(ocopVue).toMatch(/3\s*sao|4\s*sao|5\s*sao/i)
   })
 
   it('eradicates decorative heritage stamp pill and sparkles from HomeFeatureDossier', () => {

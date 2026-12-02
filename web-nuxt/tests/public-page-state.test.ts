@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import ActionDock from '../components/public/ActionDock.vue'
 import PageState from '../components/public/PageState.vue'
-import WhyThisControl from '../components/public/WhyThisControl.vue'
 
 const wrappers: Array<{ unmount: () => void }> = []
 
@@ -144,24 +143,5 @@ describe('public page-state primitives', () => {
     expect(wrapper.findAll('[data-action-dock-primary] button')).toHaveLength(1)
     expect(wrapper.find('[data-primary="first"]').exists()).toBe(true)
     expect(wrapper.find('[data-primary="second"]').exists()).toBe(false)
-  })
-
-  it('discloses why a suggestion appears and allows a reset', async () => {
-    const onReset = vi.fn()
-    const wrapper = await mountSuspended(WhyThisControl, {
-      props: {
-        reason: 'Phù hợp với khu vực bạn đã chọn',
-        signals: ['Khu vực đã chọn', 'Chủ đề bạn quan tâm'],
-        onReset,
-      },
-    })
-    wrappers.push(wrapper)
-
-    await wrapper.get('[data-why-this-trigger]').trigger('click')
-    expect(wrapper.get('[data-why-this-control]').text()).toContain('Phù hợp với khu vực bạn đã chọn')
-    expect(wrapper.get('[data-why-this-signals]').text()).toContain('Khu vực đã chọn')
-    await wrapper.get('[data-why-this-reset]').trigger('click')
-    expect(onReset).toHaveBeenCalledOnce()
-    expect(wrapper.emitted('reset')).toHaveLength(1)
   })
 })

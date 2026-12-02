@@ -15,7 +15,8 @@ const ai = (url: string, alt = 'Điểm đến — ảnh minh họa'): ImageDesc
   disclosure_key: 'entity-ai',
   short_label: aiDisclosure.entity_ai.short_label,
   full_disclosure: aiDisclosure.entity_ai.full_disclosure,
-  credit: null,
+  credit: null,
+
   source_url: null,
 
   width: null,
@@ -30,7 +31,8 @@ const placeholder: ImageDescriptor = {
   disclosure_key: 'entity-placeholder',
   short_label: null,
   full_disclosure: aiDisclosure.placeholder.full_disclosure,
-  credit: null,
+  credit: null,
+
   source_url: null,
 
   width: null,
@@ -205,10 +207,6 @@ describe('Task36 image boundaries', () => {
     expect(source).not.toMatch(/heroFeature\.value\?\.images\?\.\[0\]/)
     expect(source).not.toMatch(/push\(e\.id, e\.name, e\.type, e\.images\?\.\[0\]/)
     expect(source).not.toMatch(/v-if="item\.image\s*&&/)
-    expect(source).toContain(':aria-describedby="item.disclosureId"')
-    expect(source).toContain(':id="item.disclosureId"')
-    expect(source).toMatch(/<\/span>\s*<ImageDisclosure class="fy-disclosure" :id="item\.disclosureId"/)
-    expect(source).toContain('.fy-disclosure')
     // A0 (77ab0e89) xoá HẲN chuỗi ảnh nền spotlight (spotMeta → SPOT_CAT_PHOTO →
     // spotDescriptor → spotPhoto → spotBgCss): mục spotlight nay chỉ còn chữ.
     // Khẳng định `toContain('SPOT_CAT_PHOTO')` cũ vì thế đang canh một thứ không

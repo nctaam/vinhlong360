@@ -40,8 +40,6 @@ const requiredBoundaries = [
   ['pages/index.vue', 'home-feature-dossier', 'ai-generated'],
   ['pages/index.vue', 'home-feature-dossier', 'placeholder'],
   ['pages/index.vue', 'home-community', 'user-uploaded'],
-  ['pages/index.vue', 'home-for-you', 'ai-generated'],
-  ['pages/index.vue', 'home-for-you', 'placeholder'],
   ['pages/dia-diem/index.vue', 'listing-entity-card-consumer', 'ai-generated'],
   ['pages/du-lich.vue', 'tourism-entity-card-consumer', 'ai-generated'],
   ['pages/kham-pha/[interest].vue', 'interest-entity-card-consumer', 'ai-generated'],

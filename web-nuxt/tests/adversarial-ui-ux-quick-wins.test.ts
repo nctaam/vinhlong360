@@ -12,7 +12,7 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(indexVue).not.toContain('hero-cinematic')
     expect(indexVue).toContain('<HomeDecisionLedger :entries="homePresentation.decisionEntries" />')
     expect(indexVue).not.toContain('<HomeIntentAnchors')
-    expect(indexVue).toContain('<HomeLocalBriefing class="sr-only" inert />')
+    expect(indexVue).not.toContain('<HomeLocalBriefing')
     expect(indexVue).not.toContain('import HomeAtmosphereControl from')
     expect(indexVue).not.toContain('COGNITIVE CONTEXTUAL BANNER (ASTRONOMICAL TIDE & SEASONS)')
   })
@@ -48,11 +48,9 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(baseCss).toContain('*:not(.sk-shimmer)::after')
   })
 
-  it('QW-61 & QW-62: HomeRiversideStays removes nested card-in-card wrapper and sua-thong-tin.vue focuses receiptPanelRef on submit', () => {
-    const riversideStays = readWebFile('components/home/HomeRiversideStays.vue')
+  it('QW-62: sua-thong-tin.vue focuses receiptPanelRef on submit', () => {
     const suaThongTin = readWebFile('pages/yeu-cau/sua-thong-tin.vue')
 
-    expect(riversideStays).toContain('border-top: 1px solid var(--color-border);')
     expect(suaThongTin).toContain('ref="receiptPanelRef"')
     expect(suaThongTin).toContain('tabindex="-1"')
     expect(suaThongTin).toContain('receiptPanelRef.value?.focus()')
@@ -78,7 +76,6 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     const shareBtn = readWebFile('components/ShareButton.vue')
     const routeMap = readWebFile('components/planner/PlannerRouteMap.vue')
     const displaySettings = readWebFile('components/shell/DisplaySettingsPopover.vue')
-    const riversideStays = readWebFile('components/home/HomeRiversideStays.vue')
     const communityFeed = readWebFile('components/home/HomeCommunityFeed.vue')
     const offlinePanel = readWebFile('components/OfflineTerroirPanel.vue')
 
@@ -89,10 +86,7 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(displaySettings).toContain('Phóng to cỡ chữ 125%')
     expect(displaySettings).toContain('Tiết kiệm dữ liệu')
     expect(displaySettings).not.toContain('Eco-Mode')
-    expect(riversideStays).toContain('staysCfg.title')
     expect(PROVINCE_CONFIG.home.riversideStays.title).toBe('Nhà vườn & Đêm ven sông')
-    expect(riversideStays).not.toContain('FOLK_EXPERIENCES')
-    expect(riversideStays).not.toContain('home-stay-card__eco-badge')
     expect(communityFeed).toContain('Nhật ký lữ khách phương Nam')
     expect(offlinePanel).toContain('Lịch con nước thủy triều (tính toán ngoại tuyến)')
   })

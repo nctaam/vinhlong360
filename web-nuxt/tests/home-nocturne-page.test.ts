@@ -173,7 +173,7 @@ describe('homepage Existing Screen Evolution B1', () => {
     const rootBackground = rgba(getComputedStyle(root.element).backgroundColor)
     const subtitleStyle = getComputedStyle(subtitle.element)
 
-    expect(subtitle.text()).toMatch(/Hành trình di sản cù lao|Tìm điểm đến/)
+    expect(subtitle.text()).toMatch(/Di sản cù lao|Tìm điểm đến/)
     expect(rootBackground).toEqual(canvas)
     expect(rgba(getComputedStyle(title.element).color)).toEqual(text)
     expect(rgba(getComputedStyle(kicker.element).color)).toEqual(brand)
@@ -373,13 +373,10 @@ describe('homepage Existing Screen Evolution B1', () => {
     expect(wrapper.get('[data-home-search]')).toBeTruthy()
     expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật nội dung')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
-    expect(wrapper.get('[data-home-category-index]').findAll('a').map(link => link.attributes('href'))).toEqual([
+    expect(wrapper.get('.hero-quick-index').findAll('a').map(link => link.attributes('href'))).toEqual([
       '/du-lich',
-      '/kham-pha/am-thuc',
-      '/ocop',
-      '/le-hoi',
+      '/am-thuc',
       '/luu-tru',
-      '/lich-trinh',
       '/ban-do',
     ])
   })

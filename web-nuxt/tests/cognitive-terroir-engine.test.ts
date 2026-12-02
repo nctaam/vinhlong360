@@ -10,7 +10,6 @@ import {
   detectBatteryCondition,
 } from '../composables/useCognitiveTerroir'
 import VernacularGlyph from '../components/VernacularGlyph.vue'
-import TufteSidenote from '../components/TufteSidenote.vue'
 import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 describe('Cognitive Terroir Engine & Epistemic Components (Milestone M2)', () => {
@@ -382,99 +381,6 @@ describe('Cognitive Terroir Engine & Epistemic Components (Milestone M2)', () =>
 
       expect(wrapper.attributes('width')).toBe('48')
       expect(wrapper.classes()).toContain('glyph--accent-clay')
-      wrapper.unmount()
-    })
-  })
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 6. Edward Tufte Scholarly Marginalia (TufteSidenote.vue)
-  // ──────────────────────────────────────────────────────────────────────────
-  describe('TufteSidenote.vue Component', () => {
-    it('renders desktop gutter marginalia with Lora italic styling and section mark', () => {
-      const wrapper = mount(TufteSidenote, {
-        props: {
-          number: 3,
-          content: 'Trích Địa chí Vĩnh Long, tư liệu gác sách Tụy Văn Lâu.',
-          sourceTitle: 'Địa chí Vĩnh Long 2020',
-          sourceUrl: 'https://vinhlong.gov.vn/diachi',
-          authorityTier: 'TIER_1_GOVERNMENT',
-        },
-        global: {
-          stubs: {
-            SourceMark: true,
-          },
-        },
-      })
-
-      // Gutter aside element
-      const aside = wrapper.find('aside.tufte-sidenote')
-      expect(aside.exists()).toBe(true)
-      expect(aside.text()).toContain('§3')
-      expect(aside.text()).toContain('Trích Địa chí Vĩnh Long')
-      expect(aside.text()).toContain('Thẩm quyền Nhà nước')
-      expect(aside.find('cite').text()).toContain('Địa chí Vĩnh Long 2020')
-
-      // Desktop link
-      const link = aside.find('a.tufte-sidenote__link')
-      expect(link.exists()).toBe(true)
-      expect(link.attributes('href')).toBe('https://vinhlong.gov.vn/diachi')
-
-      wrapper.unmount()
-    })
-
-    it('renders mobile trigger button with >= 44px touch target ergonomics', () => {
-      const wrapper = mount(TufteSidenote, {
-        props: {
-          number: 1,
-          content: 'Chú giải ngắn.',
-        },
-        global: {
-          stubs: {
-            SourceMark: true,
-          },
-        },
-      })
-
-      const trigger = wrapper.find('button.tufte-sidenote-trigger')
-      expect(trigger.exists()).toBe(true)
-      expect(trigger.attributes('aria-controls')).toBe('tufte-note-1')
-      expect(trigger.attributes('aria-expanded')).toBe('false')
-      expect(trigger.text()).toContain('§')
-      expect(trigger.text()).toContain('1')
-
-      wrapper.unmount()
-    })
-
-    it('toggles mobile bottom sheet dialog upon trigger click and closes on Escape', async () => {
-      const wrapper = mount(TufteSidenote, {
-        props: {
-          number: 2,
-          content: 'Nội dung chi tiết chú giải lề.',
-          sourceTitle: 'Sổ tay NotebookLM',
-        },
-        global: {
-          stubs: {
-            SourceMark: true,
-            Teleport: true,
-          },
-        },
-      })
-
-      const trigger = wrapper.find('button.tufte-sidenote-trigger')
-      await trigger.trigger('click')
-
-      expect(trigger.attributes('aria-expanded')).toBe('true')
-      const bottomSheet = wrapper.find('.tufte-bottom-sheet')
-      expect(bottomSheet.exists()).toBe(true)
-      expect(bottomSheet.attributes('role')).toBe('dialog')
-      expect(bottomSheet.attributes('aria-modal')).toBe('true')
-      expect(bottomSheet.text()).toContain('Nội dung chi tiết chú giải lề.')
-
-      // Close via close button
-      const closeBtn = wrapper.find('button.tufte-sheet-close')
-      await closeBtn.trigger('click')
-      expect(trigger.attributes('aria-expanded')).toBe('false')
-
       wrapper.unmount()
     })
   })

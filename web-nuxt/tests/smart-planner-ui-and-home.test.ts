@@ -15,7 +15,6 @@ describe('Wave 15-16 Smart Planner UI, Home Upgrades & Map Sync Contract', () =>
     'components/planner/PlannerStopPickerModal.vue',
     'components/planner/PlannerSchematicMap.vue',
     'components/planner/PlannerMobilePassModal.vue',
-    'components/home/HomeQuickStatsStrip.vue',
   ]
 
   it('prohibits unauthorized raw hex colors and banned sparkle patterns across new UI components', () => {
@@ -57,11 +56,9 @@ describe('Wave 15-16 Smart Planner UI, Home Upgrades & Map Sync Contract', () =>
     expect(banDo).toContain('routeStopsIds')
   })
 
-  it('adds HomeQuickStatsStrip, showcase category tabs, and Cmd+K search shortcut cleanly', () => {
-    const indexVue = doc('pages/index.vue')
+  it('adds showcase category tabs and Cmd+K search shortcut cleanly', () => {
     const showcase = doc('components/home/HomeCuratedShowcase.vue')
     const layoutVue = doc('layouts/default.vue')
-    expect(indexVue).toContain('<HomeQuickStatsStrip')
     expect(showcase).toContain('SHOWCASE_TABS')
     expect(showcase).toContain('selectShowcaseTab')
     expect(layoutVue).toContain('shortcut-hint="⌘K"')

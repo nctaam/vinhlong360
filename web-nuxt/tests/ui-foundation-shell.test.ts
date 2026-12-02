@@ -5,7 +5,6 @@ import { defineComponent, h, nextTick, ref } from 'vue'
 import CommandPalette from '../components/CommandPalette.vue'
 import IconLine from '../components/IconLine.vue'
 import PublicBottomNav from '../components/shell/PublicBottomNav.vue'
-import PublicContextBar from '../components/shell/PublicContextBar.vue'
 import AdminLayout from '../layouts/admin.vue'
 import DefaultLayout from '../layouts/default.vue'
 import { ADMIN_KINDS } from '../utils/adminKinds'
@@ -183,26 +182,6 @@ describe('UI foundation shell', () => {
     }
   })
 
-  it('exposes only current province scope choices', async () => {
-    const wrapper = await mountSuspended(PublicContextBar)
-    wrappers.push(wrapper)
-
-    const options = wrapper.findAll('option')
-    expect(options.map(option => option.attributes('value'))).toEqual(['all', PROVINCE_CANONICAL_AREA_SLUG])
-    for (const legacyId of PROVINCE_CONFIG.areas.legacyRegionIds) {
-      expect(wrapper.find(`[value="${legacyId}"]`).exists()).toBe(false)
-    }
-  })
-
-  it('separates the all-region option from its current-context summary', async () => {
-    const wrapper = await mountSuspended(PublicContextBar)
-    wrappers.push(wrapper)
-    await wrapper.get('select').setValue('all')
-
-    expect(wrapper.get('option[value="all"]').text()).toBe('Tất cả khu vực')
-    expect(wrapper.get('.public-context-current').text()).toBe(`Toàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}`)
-  })
-
   it('renders five mobile destinations and marks the current route', async () => {
     const wrapper = await mountSuspended(PublicBottomNav, { route: '/ban-do' })
     wrappers.push(wrapper)
@@ -212,20 +191,6 @@ describe('UI foundation shell', () => {
     expect(wrapper.findAll('[data-mobile-nav-item]')).toHaveLength(5)
     expect(links.map(link => link.attributes('href'))).toEqual(['/', '/du-lich', '/ban-do', '/cong-dong', '/tai-khoan'])
     expect(links.find(link => link.attributes('href') === '/ban-do')?.attributes('aria-current')).toBe('page')
-  })
-
-  it('keeps context changes on the current route and redacts location coordinates', async () => {
-    const wrapper = await mountSuspended(PublicContextBar, { route: '/ban-do' })
-    wrappers.push(wrapper)
-    const router = (wrapper.vm as unknown as { $router: { currentRoute: { value: { path: string } } } }).$router
-    expect(router.currentRoute.value.path).toBe('/ban-do')
-
-    await wrapper.get('select').setValue(PROVINCE_CANONICAL_AREA_SLUG)
-
-    expect(router.currentRoute.value.path).toBe('/ban-do')
-    expect(wrapper.get('[data-public-context-line]').attributes('data-location-mode')).toBe('unavailable')
-    expect(wrapper.get('.public-context-current').text()).toContain(`Vùng ${PROVINCE_CONFIG.identity.provinceName}`)
-    expect(wrapper.html()).not.toMatch(/\b(?:latitude|longitude|lat|lng|coordinates?)\b/i)
   })
 
   it('exposes a stable public shell anatomy for public pages', async () => {

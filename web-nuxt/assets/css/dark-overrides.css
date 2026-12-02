@@ -111,9 +111,6 @@
 .dark .dq-apply-result { background: rgba(var(--color-success-rgb), .1); border-color: var(--color-success); color: var(--color-success); }
 .dark .dq-skipped-list { background: rgba(var(--color-warning-rgb), .06); }
 
-/* ── HeroIllustration (moved from scoped :global(.dark) — see component comment) ── */
-.dark .hero-illustration .motif { color: var(--text-on-dark); opacity: .08; }
-
 /* ── SearchAutocomplete ── */
 .dark .ac-chip { background: var(--glass-subtle); border-color: var(--glass-border); }
 .dark .ac-chip:hover { background: var(--overlay-light); border-color: rgba(var(--white-rgb), .2); }

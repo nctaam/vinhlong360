@@ -9,11 +9,6 @@ const webNuxt = resolve(__dirname, '..')
 
 const files = {
   showcase: resolve(webNuxt, 'components/home/HomeCuratedShowcase.vue'),
-  culinary: resolve(webNuxt, 'components/home/HomeCulinaryTrail.vue'),
-  stays: resolve(webNuxt, 'components/home/HomeRiversideStays.vue'),
-  companion: resolve(webNuxt, 'components/home/HomeTravelCompanion.vue'),
-  planner: resolve(webNuxt, 'components/home/HomeTravelPlanner.vue'),
-  anchors: resolve(webNuxt, 'components/home/HomeIntentAnchors.vue'),
   index: resolve(webNuxt, 'pages/index.vue'),
   homeNocturneCss: resolve(webNuxt, 'assets/css/home-nocturne.css'),
   baseCss: resolve(webNuxt, 'assets/css/base.css'),
@@ -21,11 +16,6 @@ const files = {
 }
 
 const showcaseContent = readFileSync(files.showcase, 'utf8')
-const culinaryContent = readFileSync(files.culinary, 'utf8')
-const staysContent = readFileSync(files.stays, 'utf8')
-const companionContent = readFileSync(files.companion, 'utf8')
-const plannerContent = readFileSync(files.planner, 'utf8')
-const anchorsContent = readFileSync(files.anchors, 'utf8')
 const indexContent = readFileSync(files.index, 'utf8')
 const homeNocturneCss = readFileSync(files.homeNocturneCss, 'utf8')
 const baseCss = readFileSync(files.baseCss, 'utf8')
@@ -66,46 +56,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       expect(showcaseContent).toMatch(/\.home-curated-lead:active/)
       expect(showcaseContent).toMatch(/\.home-curated-satellite:focus-visible/)
       expect(showcaseContent).toMatch(/\.home-curated-satellite__link:active/)
-    })
-
-    it('enforces min-height >= 44px on HomeCulinaryTrail and HomeRiversideStays actions', () => {
-      const culinaryBtnMatch = culinaryContent.match(/\.home-culinary-card__btn\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(culinaryBtnMatch).not.toBeNull()
-      expect(parseInt(culinaryBtnMatch![1], 10)).toBeGreaterThanOrEqual(44)
-
-      const staysBtnMatch = staysContent.match(/\.home-stay-card__action\s+\.btn\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(staysBtnMatch).not.toBeNull()
-      expect(parseInt(staysBtnMatch![1], 10)).toBeGreaterThanOrEqual(44)
-    })
-
-    it('enforces min-height >= 44px (and >= 48px for hotlines) on HomeTravelCompanion', () => {
-      const compLinkMatch = companionContent.match(/\.home-companion-card__link\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(compLinkMatch).not.toBeNull()
-      expect(parseInt(compLinkMatch![1], 10)).toBeGreaterThanOrEqual(44)
-
-      const compHotlineMatch = companionContent.match(/\.home-hotline-btn\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(compHotlineMatch).not.toBeNull()
-      expect(parseInt(compHotlineMatch![1], 10)).toBeGreaterThanOrEqual(48)
-
-      const compQuickHotlineMatch = companionContent.match(/\.home-hotline-btn--quick\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(compQuickHotlineMatch).not.toBeNull()
-      expect(parseInt(compQuickHotlineMatch![1], 10)).toBeGreaterThanOrEqual(48)
-    })
-
-    it('enforces min-height >= 44px on HomeTravelPlanner tabs and actions', () => {
-      const tabMatch = plannerContent.match(/\.home-planner-tab-btn\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(tabMatch).not.toBeNull()
-      expect(parseInt(tabMatch![1], 10)).toBeGreaterThanOrEqual(44)
-
-      const actionMatch = plannerContent.match(/\.home-planner-card__actions\s+\.btn\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(actionMatch).not.toBeNull()
-      expect(parseInt(actionMatch![1], 10)).toBeGreaterThanOrEqual(44)
-    })
-
-    it('enforces min-height >= 44px on HomeIntentAnchors', () => {
-      const anchorMatch = anchorsContent.match(/\.home-intent-anchor\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(anchorMatch).not.toBeNull()
-      expect(parseInt(anchorMatch![1], 10)).toBeGreaterThanOrEqual(44)
     })
 
     it('enforces min-height >= 44px on pages/index.vue interactive filters and quick index links', () => {
@@ -157,49 +107,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       expect(showcaseContent).toMatch(/\.home-curated-satellite__summary\s*\{[\s\S]*?-webkit-box-orient:\s*vertical;/)
       expect(showcaseContent).toMatch(/\.home-curated-satellite__summary\s*\{[\s\S]*?display:\s*-webkit-box;/)
     })
-
-    it('verifies HomeCulinaryTrail cards maintain visual-first architecture with 0 text-wall descriptions', () => {
-      expect(culinaryContent).not.toContain('home-culinary-card__desc')
-    })
-
-    it('verifies HomeCulinaryTrail cards and actions have focus-visible rings and active states', () => {
-      expect(culinaryContent).toMatch(/\.home-culinary-card:focus-visible/)
-      expect(culinaryContent).toMatch(/\.home-culinary-card__btn:active/)
-      expect(culinaryContent).toMatch(/\.home-culinary-card__venue/)
-    })
-
-    it('verifies HomeRiversideStays curated homestay descriptions are <= 120 chars', () => {
-      const stayDescs = PROVINCE_CONFIG.home.riversideStays.stays.map(s => s.desc)
-      expect(stayDescs.length).toBe(3)
-      for (const d of stayDescs) {
-        expect(d.length).toBeLessThanOrEqual(120)
-      }
-
-      expect(staysContent).toMatch(/\.home-stay-card__desc\s*\{[\s\S]*?-webkit-line-clamp:\s*2;/)
-      expect(staysContent).toMatch(/\.home-stay-card__desc\s*\{[\s\S]*?-webkit-box-orient:\s*vertical;/)
-      expect(staysContent).toMatch(/\.home-stay-card__desc\s*\{[\s\S]*?display:\s*-webkit-box;/)
-    })
-
-    it('verifies HomeRiversideStays cards have focus-visible rings and active tactile feedback', () => {
-      expect(staysContent).toMatch(/\.home-stay-card:focus-visible/)
-      expect(staysContent).toMatch(/\.home-stay-card:active/)
-    })
-
-    it('verifies HomeTravelCompanion card descriptions are <= 120 chars', () => {
-      const cardDescs = [...companionContent.matchAll(/<p class="home-companion-card__desc">\s*([\s\S]*?)\s*<\/p>/g)].map(m => m[1].replace(/\s+/g, ' ').trim())
-      expect(cardDescs.length).toBe(4)
-      for (const cd of cardDescs) {
-        expect(cd.length).toBeLessThanOrEqual(120)
-      }
-    })
-
-    it('verifies HomeIntentAnchors hint strings are concise (<= 120 chars)', () => {
-      const hints = [...anchorsContent.matchAll(/hint:\s*['"]([^'"]+)['"]/g)].map(m => m[1])
-      expect(hints.length).toBe(5)
-      for (const h of hints) {
-        expect(h.length).toBeLessThanOrEqual(120)
-      }
-    })
   })
 
   // ─── STRESS TEST 4: Pure Tourism & Seasonal Intelligence (No Tidal or Transit Clutter) ───
@@ -208,36 +115,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       expect(indexContent).not.toContain('hero-cognitive-chip--tide')
       expect(indexContent).toContain('hero-season-note')
       expect(indexContent).toContain('seasonalFruitHighlight')
-    })
-
-    it('verifies HomeTravelCompanion.vue focuses 100% on tourism concierge and hotlines without ferry/transit clutter', () => {
-      expect(companionContent).not.toContain('Bến Phà Đình Khao')
-      expect(companionContent).not.toContain('Bến Phà An Bình')
-      expect(companionContent).toContain('Khám Phá Miệt Vườn Cù Lao An Bình')
-      expect(companionContent).toContain('Kinh Nghiệm Thăm Vương Quốc Gốm Đỏ')
-      expect(companionContent).toContain('Thưởng Thức Ẩm Thực & Mua Quà OCOP')
-      expect(companionContent).toContain('Đường Dây Nóng Hỗ Trợ Du Khách')
-    })
-  })
-
-  // ─── STRESS TEST 5: Dual Hotlines Verification ((0270) 3822 305 and 0270 3822 994) ───
-  describe('Stress Test 5: Dual Hotlines Verification ((0270) 3822 305 and 0270 3822 994)', () => {
-    it('verifies HomeTravelCompanion binds quick emergency hotlines from PROVINCE_EMERGENCY_HOTLINES', () => {
-      expect(companionContent).toContain('PROVINCE_EMERGENCY_HOTLINES')
-      expect(PROVINCE_CONFIG.emergencyHotlines.length).toBeGreaterThanOrEqual(2)
-      for (const h of PROVINCE_CONFIG.emergencyHotlines.slice(0, 2)) {
-        expect(h.tel_uri).toMatch(/^tel:/)
-        expect(h.phone.trim().length).toBeGreaterThanOrEqual(3)
-      }
-    })
-
-    it('verifies quick utility bar renders reactive emergency hotline buttons', () => {
-      expect(companionContent).toMatch(/class="home-companion-quick-hotlines"[\s\S]*?v-for="qh in QUICK_HOTLINES"/)
-    })
-
-    it('verifies HomeTravelCompanion quick hotline buttons have focus-visible and active states', () => {
-      expect(companionContent).toMatch(/\.home-hotline-btn--quick:active/)
-      expect(companionContent).toMatch(/\.home-hotline-btn--quick:focus-visible/)
     })
   })
 
@@ -259,11 +136,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
 
     const components = [
       { name: 'HomeCuratedShowcase', content: showcaseContent },
-      { name: 'HomeCulinaryTrail', content: culinaryContent },
-      { name: 'HomeRiversideStays', content: staysContent },
-      { name: 'HomeTravelCompanion', content: companionContent },
-      { name: 'HomeTravelPlanner', content: plannerContent },
-      { name: 'HomeIntentAnchors', content: anchorsContent },
       { name: 'pages/index.vue', content: indexContent },
     ]
 
@@ -317,11 +189,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       const hexPattern = /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g
       const components = [
         { name: 'HomeCuratedShowcase', content: showcaseContent },
-        { name: 'HomeCulinaryTrail', content: culinaryContent },
-        { name: 'HomeRiversideStays', content: staysContent },
-        { name: 'HomeTravelCompanion', content: companionContent },
-        { name: 'HomeTravelPlanner', content: plannerContent },
-        { name: 'HomeIntentAnchors', content: anchorsContent },
         { name: 'pages/index.vue', content: indexContent },
       ]
 

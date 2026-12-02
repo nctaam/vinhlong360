@@ -642,7 +642,6 @@ describe('UserCP regressions', () => {
   it('homepage hero uses intent-led copy and safer visual affordances', () => {
     const page = src('pages/index.vue')
     const decisions = src('components/home/HomeDecisionLedger.vue')
-    const categories = src('components/home/HomeCategoryIndex.vue')
     const presentation = src('utils/homeNocturnePresentation.ts')
     expect(page).toContain('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp')
     expect(page).toContain('Tìm điểm đến, món ngon, lịch trình…')
@@ -650,7 +649,7 @@ describe('UserCP regressions', () => {
     expect(page).toContain('createHomeNocturnePresentation')
     expect(page).toContain('HomeFeatureDossier')
     expect(page).toContain('HomeCuratedShowcase')
-    expect(page).toContain('HomeCategoryIndex')
+    expect(page).toContain('HomeDecisionLedger')
     expect(page).toContain('data-home-pilot="nocturne-b1"')
     expect(page).toContain('homeJourneyActions')
     expect(page).toContain('homepageDecisionActions')
@@ -658,7 +657,6 @@ describe('UserCP regressions', () => {
     expect(decisions).toContain('Hôm nay bạn muốn bắt đầu thế nào?')
     expect(page).toContain('plannerAddPath(heroFeature.id)')
     expect(presentation).toContain('`/theo-mua?mua=${encodeURIComponent(String(month))}`')
-    expect(categories).toContain('home-category-index__primary')
     expect(page).not.toContain('homeDecisionCards')
     // Khoá letter-spacing theo `em` (không phải `-1.4px` tuyệt đối) — đó là điều
     // cặp khẳng định này định bảo vệ. `line-height: .98` trước đây nằm CÙNG DÒNG
@@ -667,8 +665,6 @@ describe('UserCP regressions', () => {
     // sau). Ghim nguyên văn cả dòng là ghim luôn một khai báo chết.
     expect(page).toContain('letter-spacing: -.02em')
     expect(page).not.toContain('letter-spacing: -1.4px')
-    expect(page).toContain('Dành cho bạn')
-    expect(page).toContain('for-you-row')
   })
 
   it('default layout mounts client widgets after hydration', () => {
@@ -676,7 +672,6 @@ describe('UserCP regressions', () => {
     const baseCss = src('assets/css/base.css')
     const componentsCss = src('assets/css/components.css')
     const themeControl = src('components/shell/ThemeModeControl.vue')
-    const heroIllustration = src('components/HeroIllustration.vue')
     expect(layout).toContain('const clientReady = ref(false)')
     expect(layout).toContain('<template v-if="clientReady">')
     expect(layout).toContain('<LazyChatWidget />')
@@ -697,8 +692,6 @@ describe('UserCP regressions', () => {
     expect(baseCss).toContain('@media (max-width: 640px)')
     expect(baseCss).toContain('.topbar-search { display: none; }')
     expect(componentsCss).toContain('.topbar-search.search-ac { display: none !important; }')
-    expect(heroIllustration).toContain('overflow: hidden;')
-    expect(heroIllustration).toContain('contain: paint;')
   })
 
   it('Wave-1 story foundation primitives exist', () => {

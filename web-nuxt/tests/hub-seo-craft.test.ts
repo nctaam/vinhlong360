@@ -100,12 +100,6 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(tips).toContain('var(--radius-control)')
   })
 
-  it('Home local briefing uses IconLine vector for season link with hover micro-interaction', () => {
-    const briefing = doc('components/home/HomeLocalBriefing.vue')
-    expect(briefing).toContain('<IconLine name="arrow-right" class="hlb-arrow"')
-    expect(briefing).not.toContain('Lịch mùa vụ tháng {{ currentMonth }} →')
-  })
-
   it('Admin sortable controls use stroke-consistent vector chevrons instead of raw triangle glyphs', () => {
     const sortable = doc('components/admin/SortableList.vue')
     expect(sortable).toContain('<IconLine name="chevron-up"')
@@ -605,11 +599,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(errorPage).not.toContain('🌿')
   })
 
-  it('Shared itinerary hub and HomeProductLead feature clean vector arrows, Breadcrumb JSON-LD, and TouristTrip Schema.org', () => {
-    const productLead = doc('components/home/HomeProductLead.vue')
-    expect(productLead).toContain('<IconLine name="arrow-right" class="home-product-lead__arrow" aria-hidden="true" />')
-    expect(productLead).not.toContain('<span class="home-product-lead__arrow" aria-hidden="true">→</span>')
-
+  it('Shared itinerary hub features clean vector arrows, Breadcrumb JSON-LD, and TouristTrip Schema.org', () => {
     const sharedPlan = doc('pages/lich-trinh-chia-se/[id].vue')
     expect(sharedPlan).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
     expect(sharedPlan).toContain("ogUrl: () => canonicalUrl(`/lich-trinh-chia-se/${encodedPlanId}`)")
