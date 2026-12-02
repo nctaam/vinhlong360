@@ -79,7 +79,7 @@
     <section v-once class="page-article editorial-body reveal">
       <h2 class="sediment-head">Đặc sản vùng sông nước</h2>
       <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long — miệt vườn nằm trọn giữa hai nhánh sông Tiền, sông Hậu — góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh hiếm có, hay bánh tráng Mỹ Lồng giòn rụm nướng than.</p>
-      <blockquote class="pull-quote">Mỗi sản phẩm gắn liền với một vùng đất, một mùa vụ và một câu chuyện sản xuất riêng.</blockquote>
+      <blockquote class="pull-quote">Mỗi sản phẩm gắn liền với một vùng đất, một mùa vụ và quy trình làm nghề riêng.</blockquote>
       <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm) — đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
 
       <CatalogInterstitial

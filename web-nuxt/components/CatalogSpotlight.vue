@@ -20,7 +20,7 @@
         </div>
         <p v-if="pick.summary" class="cspot-sum">{{ pick.summary }}</p>
         <NuxtLink :to="entityPath(pick.id)" class="btn btn-primary cspot-cta">
-          Đọc câu chuyện <IconLine name="arrow-right" aria-hidden="true" />
+          Xem chi tiết <IconLine name="arrow-right" aria-hidden="true" />
         </NuxtLink>
       </div>
     </div>

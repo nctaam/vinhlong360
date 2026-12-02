@@ -17,7 +17,7 @@
         </span>
       </div>
       <h2 :id="headingId" class="ward-terroir-digest__title">
-        Đặc trưng thổ nhưỡng &amp; Lưu ý hành trình
+        Đặc điểm địa phương &amp; Lưu ý đi lại
       </h2>
       <p class="ward-terroir-digest__dek">
         Chỉ dẫn đặc sản OCOP chủ lực, nhịp điệu {{ PROVINCE_CONFIG.identity.terroirBasin }} &amp; liên lạc cứu hộ tại địa bàn.

@@ -4,7 +4,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" ref="modalEl">
       <div class="modal-head modal-head-editorial">
         <div class="modal-head-text">
-          <span class="modal-eyebrow">{{ PROVINCE_CONFIG.identity.brandDisplayName }} · Sổ tay hành trình</span>
+          <span class="modal-eyebrow">{{ PROVINCE_CONFIG.identity.brandDisplayName }} · Sổ tay lịch trình</span>
           <h2 id="auth-modal-title">{{ modalTitle }}</h2>
         </div>
         <button type="button" class="modal-close" aria-label="Đóng" @click="close"><IconLine name="x" /></button>

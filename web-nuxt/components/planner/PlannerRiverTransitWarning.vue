@@ -18,7 +18,7 @@
           <MekongWaterBadge :interactive="false" compact />
         </div>
         <p class="planner-river-transit__dek">
-          Hành trình của bạn có chặng qua sông Tiền / Cổ Chiên hoặc các cù lao miệt vườn.
+          Tuyến đi của bạn có chặng qua sông Tiền / Cổ Chiên hoặc các cù lao miệt vườn.
         </p>
       </div>
     </div>

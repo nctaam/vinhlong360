@@ -24,7 +24,7 @@
             ref="closeBtnRef"
             type="button"
             class="pocket-pass-close-btn"
-            aria-label="Đóng thẻ hành trình"
+            aria-label="Đóng thẻ lịch trình"
             @click="closeModal"
           >
             <IconLine name="x" aria-hidden="true" />
@@ -70,7 +70,7 @@
               </div>
 
               <h2 id="pocket-pass-title" class="pocket-pass-title">
-                {{ title || `Thẻ hành trình ${PROVINCE_CONFIG.identity.provinceName}` }}
+                {{ title || `Thẻ lịch trình ${PROVINCE_CONFIG.identity.provinceName}` }}
               </h2>
               <p id="pocket-pass-desc" class="pocket-pass-subtitle">
                 Thông tin lộ trình ngoại tuyến · {{ PROVINCE_CONFIG.identity.terroirBasin }}

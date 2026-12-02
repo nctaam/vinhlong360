@@ -4,7 +4,7 @@
       <span class="avatar thread-avatar guest">?</span>
     </div>
     <div class="guest-content">
-      <p>Có trải nghiệm muốn chia sẻ?</p>
+      <p>Có nhận xét thực tế muốn chia sẻ?</p>
       <button type="button" class="btn btn-outline btn-sm" @click="$emit('login')">Đăng nhập</button>
     </div>
   </div>

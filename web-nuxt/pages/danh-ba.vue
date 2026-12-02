@@ -32,7 +32,7 @@
         </div>
         <h2 id="dir-emergency-title" class="sediment-head">Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7</h2>
         <p class="dir-emergency-dek">
-          Đầu mối cứu hộ cứu nạn sông nước, cấp cứu y tế, an ninh trật tự và hỗ trợ thực địa luôn túc trực phục vụ du khách.
+          Đầu mối cứu hộ cứu nạn sông nước, cấp cứu y tế, an ninh trật tự và hỗ trợ thực địa luôn túc trực phục vụ người dân và khách tham quan.
         </p>
       </div>
 
@@ -107,7 +107,7 @@
     <section class="block gazetteer-nav-block reveal">
       <div class="section-head gazetteer-head">
         <p class="gazetteer-kicker">Niên giám Thực địa Vĩnh Long</p>
-        <h2 class="sediment-head">Tra cứu Danh mục Thổ nhưỡng</h2>
+        <h2 class="sediment-head">Tra cứu Danh bạ Địa phương</h2>
         <p class="gazetteer-dek">
           Hồ sơ liên lạc chính thức của các nghệ nhân làng nghề di sản, chủ vườn nông sản chỉ dẫn địa lý, đầu mối giao thông đường thủy và 124 cơ quan hành chính xã/phường.
         </p>
@@ -245,7 +245,7 @@
       <div class="gazetteer-panel-header">
         <h3 class="gazetteer-panel-title">Bến phà &amp; Bến tàu Vượt sông Cổ Chiên</h3>
         <p class="gazetteer-panel-dek">
-          Đầu mối bến bãi giao thông thủy nội địa, bến đò, phà An Bình vượt sông và ca nô du lịch khám phá sông Tiền.
+          Đầu mối bến bãi giao thông thủy nội địa, bến đò, phà An Bình vượt sông và bến tàu trên tuyến sông Tiền.
         </p>
       </div>
 

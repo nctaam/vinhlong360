@@ -62,7 +62,7 @@
     <!-- Region discovery — SIGNATURE MOMENT: province stamps -->
     <section class="block band reveal">
       <div class="sediment-head section-head">
-        <h2>Khám phá theo khu vực</h2>
+        <h2>Tra cứu theo khu vực</h2>
       </div>
       <div class="province-stamps">
         <button type="button"
@@ -103,13 +103,13 @@
     <!-- Interstitial -->
     <!-- Editorial (declutter-2 A2: interstitial inline vào mạch bài) -->
     <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Khám phá toàn bộ điểm đến Vĩnh Long</h2></div>
+      <div class="sediment-head"><h2>Danh mục toàn bộ điểm đến Vĩnh Long</h2></div>
       <div class="editorial-body drop-cap">
-        <p>Danh bạ địa điểm tổng hợp mọi điểm đến, trải nghiệm, sản phẩm, lưu trú và di tích trên toàn tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025). Mỗi mục đều có thông tin thực tế: địa chỉ, số điện thoại, giờ mở cửa, giá tham khảo và mùa vụ phù hợp.</p>
+        <p>Danh bạ địa điểm tổng hợp điểm tham quan, hoạt động địa phương, đặc sản, lưu trú và di tích trên toàn tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025). Mỗi mục đều có thông tin thực tế: địa chỉ, số điện thoại, giờ mở cửa, giá tham khảo và mùa vụ phù hợp.</p>
       </div>
 
       <CatalogInterstitial
-        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có hơn 1.400 điểm đến, đặc sản và dịch vụ — từ cù lao xanh mát đến làng nghề trăm năm, được ban biên tập tổng hợp và cập nhật liên tục."
+        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) hiện có 541 hồ sơ địa bàn, điểm đến, đặc sản và dịch vụ từ vùng cù lao đến các làng nghề truyền thống, được cập nhật thường xuyên."
         icon-name="chart"
         variant="warm"
         :links="[{ to: '/ban-do', label: 'Xem bản đồ' }, { to: '/du-lich', label: 'Du lịch sinh thái' }]"

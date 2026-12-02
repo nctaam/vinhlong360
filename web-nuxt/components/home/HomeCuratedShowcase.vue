@@ -77,7 +77,7 @@
 
             <div class="home-curated-lead__actions">
               <NuxtLink :to="activeLead.to" class="btn btn-primary" data-color-role="action-primary">
-                <span>Khám phá hồ sơ</span>
+                <span>Xem chi tiết</span>
                 <IconLine name="arrow-right" aria-hidden="true" />
               </NuxtLink>
               <NuxtLink :to="activeLead.mapTo" class="btn home-curated-lead__map-btn">

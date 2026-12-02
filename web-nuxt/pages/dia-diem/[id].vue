@@ -6,7 +6,7 @@
       class="detail-offline-state"
       :state="{ kind: 'offline', cached: entity }"
     >
-      <p>Hồ sơ địa điểm đã tải vẫn có thể đọc và dùng để tiếp tục hành trình.</p>
+      <p>Hồ sơ địa điểm đã tải vẫn có thể đọc và dùng để xem tiếp lịch trình.</p>
     </PageState>
     <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Breadcrumb">

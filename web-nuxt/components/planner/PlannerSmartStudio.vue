@@ -129,7 +129,7 @@
           @click="toggleLiveMode"
         >
           <IconLine name="zap" aria-hidden="true" />
-          <span>{{ liveMode.active ? 'Đang đi thực tế' : 'Bắt đầu hành trình' }}</span>
+          <span>{{ liveMode.active ? 'Đang đi thực tế' : 'Bắt đầu chuyến đi' }}</span>
         </button>
 
         <!-- Map dropdown -->

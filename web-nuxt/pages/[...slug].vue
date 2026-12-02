@@ -5,7 +5,7 @@
       <h1 class="nf-code">404</h1>
       <p class="nf-msg">Trang bạn tìm không tồn tại hoặc đã bị xóa.</p>
       <form class="nf-search" @submit.prevent="onSearch">
-        <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm đặc sản, trải nghiệm…" aria-label="Tìm kiếm" autocomplete="off" />
+        <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm điểm đến, đặc sản, làng nghề…" aria-label="Tìm kiếm" autocomplete="off" />
         <button type="submit">Tìm</button>
       </form>
       <div class="nf-actions">
@@ -13,8 +13,8 @@
         <button type="button" class="nf-btn nf-btn-outline" @click="$router.back()">Quay lại</button>
       </div>
 
-      <nav class="nf-suggestions" aria-label="Gợi ý khám phá">
-        <p class="nf-suggestions__title">Hoặc bắt đầu hành trình từ:</p>
+      <nav class="nf-suggestions" aria-label="Gợi ý chuyên mục">
+        <p class="nf-suggestions__title">Hoặc chọn nhanh theo chuyên mục:</p>
         <div class="nf-suggestions__list">
           <NuxtLink v-for="item in discoveryLinks" :key="item.to" :to="item.to" class="nf-pill">
             <IconLine :name="item.icon" class="nf-pill__icon" />

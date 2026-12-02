@@ -98,7 +98,7 @@
       icon="trophy"
       :entries="ocopAeoEntries"
       cta-to="/san-pham"
-      cta-label="Khám phá chợ đặc sản mùa vụ"
+      cta-label="Xem chợ đặc sản theo mùa"
     />
 
     <!-- declutter-2 A5: region-picks đã bỏ — lớp discovery thứ 4 trùng FilterChips

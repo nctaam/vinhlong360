@@ -11,7 +11,7 @@
       <header class="planner-pass-modal__head">
         <div class="planner-pass-modal__brand">
           <div class="planner-pass-modal__badge-row">
-            <span class="planner-pass-modal__pill">Thẻ hành trình thực địa</span>
+            <span class="planner-pass-modal__pill">Thẻ lịch trình thực địa</span>
             <span class="planner-pass-modal__offline-pill">
               <IconLine name="wifi" aria-hidden="true" />
               <span>Khả dụng ngoại tuyến</span>
@@ -22,7 +22,7 @@
         <button
           type="button"
           class="planner-pass-modal__close"
-          aria-label="Đóng thẻ hành trình"
+          aria-label="Đóng thẻ lịch trình"
           @click="close"
         >
           <IconLine name="x" aria-hidden="true" />

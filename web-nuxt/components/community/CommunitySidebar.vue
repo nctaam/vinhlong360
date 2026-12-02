@@ -3,7 +3,7 @@
     <div class="sidebar-card sidebar-about reveal">
       <p class="sidebar-kicker">Đôi lời</p>
       <h2 class="sediment-head">Cộng đồng {{ PROVINCE_CONFIG.identity.brandName }}</h2>
-      <p>Nơi chia sẻ trải nghiệm du lịch, đánh giá đặc sản và kết nối với cộng đồng yêu {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
+      <p>Nơi chia sẻ nhận xét chuyến đi, đánh giá đặc sản và trao đổi thông tin về {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
       <div class="sidebar-stats">
         <div class="sidebar-stat">
           <span class="stat-num">{{ feedStats.postCount }}</span>

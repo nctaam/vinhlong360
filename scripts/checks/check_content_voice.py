@@ -86,6 +86,15 @@ DATA_SLANG = [
     r"(?i)vẻ đẹp hoang sơ",
     r"(?i)không chỉ .{3,55} mà còn",
     r"(?i)giao thoa",
+    r"(?i)\btọa lạc\b",
+    r"(?i)(?<!điểm đến )\blý tưởng\b",
+    r"(?i)\bbậc nhất\b",
+    r"(?i)\bđặc sắc\b",
+    r"(?i)\bvẻ đẹp\b",
+    r"(?i)\bnơi lưu giữ\b",
+    r"(?i)\btạo nên\b",
+    r"(?i)\bcâu chuyện về\b",
+    r"(?i)không gian (?:yên bình|xanh mát|mở|lý tưởng)",
 ]
 _DEFAULT_OUT_OF_PROVINCE = [r"Cái Bè", r"Lai Vung", r"Định Yên"]
 _DEFAULT_OUT_OF_PROVINCE_MSG = "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"

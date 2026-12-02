@@ -58,7 +58,7 @@ describe('Milestone 138: Smart Itinerary Planning & Full SEO/GEO Knowledge Graph
       })
       wrappers.push(wrapper)
 
-      expect(wrapper.text()).toContain('Thẻ hành trình thực địa')
+      expect(wrapper.text()).toContain('Thẻ lịch trình thực địa')
       expect(wrapper.text()).toContain('Khả dụng ngoại tuyến')
       expect(wrapper.text()).toContain(expectedSupportHotline)
       expect(wrapper.text()).toContain('In hoặc Lưu PDF')

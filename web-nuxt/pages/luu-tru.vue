@@ -90,9 +90,9 @@
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Ở đâu khi đi Vĩnh Long?</h2></div>
       <div class="editorial-body drop-cap">
-        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) mang đến những trải nghiệm rất khác so với khách sạn thành phố. Đây là vùng đất của homestay nhà vườn — nơi bạn ngủ trong căn nhà gỗ giữa vườn trái cây, thức dậy với tiếng chim hót và hương hoa bưởi. Nhiều chỗ ở nằm trên cù lao, phải đi đò hoặc xuồng mới tới — chính sự cách biệt ấy tạo nên sự yên tĩnh đặc trưng.</p>
+        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nét sinh hoạt khác hẳn khách sạn thành phố. Đây là vùng homestay nhà vườn — khách nghỉ trong nhà gỗ giữa vườn trái cây, nghe tiếng chim buổi sáng bên rặng cây ăn trái. Nhiều cơ sở nằm trên cù lao, cần đi đò hoặc xuồng qua sông nên giữ được sự yên tĩnh riêng.</p>
         <!-- declutter-3 T11: booking-note aside → inline vào mạch editorial (bỏ khung callout) -->
-        <p><strong>Tết Nguyên đán, lễ 30/4–1/5 và hè (tháng 6–8) là mùa cao điểm — đặt trước 1–2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay bao trọn gói ăn ở lẫn tour vườn.</p>
+        <p><strong>Tết Nguyên đán, lễ 30/4–1/5 và hè (tháng 6–8) là mùa cao điểm — nên đặt trước 1–2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay nhận nấu ăn và dẫn tham quan vườn.</p>
       </div>
 
       <!-- declutter-2 A2: interstitial luu-tru SUPPRESS — fact trùng gần nguyên văn

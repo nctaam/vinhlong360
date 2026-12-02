@@ -14,9 +14,9 @@
       data-catalog-section="orientation"
     >
       <div class="atlas-hero-inner">
-        <p class="atlas-hero-eyebrow dateline-eyebrow">Chỉ mục khám phá · Tỉnh Vĩnh Long thống nhất (124 xã, phường)</p>
+        <p class="atlas-hero-eyebrow dateline-eyebrow">Danh mục địa điểm · Tỉnh Vĩnh Long thống nhất (124 xã, phường)</p>
         <h1 class="atlas-hero-title">
-          <span class="atlas-hero-line1">{{ pc('hero_title', 'Khám phá Vĩnh Long') }}</span>
+          <span class="atlas-hero-line1">{{ pc('hero_title', 'Du lịch Vĩnh Long') }}</span>
           <Transition name="mode-fade" mode="out-in">
             <span class="atlas-hero-line2" :key="activeModeKey">{{ activeMode.line }}</span>
           </Transition>
@@ -27,7 +27,7 @@
       </div>
       <ol class="catalog-route-trace" data-route-trace="catalog-context" aria-label="Dòng địa bàn hiện tại">
         <li data-route-node><span>Khu vực</span><strong>Vĩnh Long</strong></li>
-        <li data-route-node data-route-node-active><span>Cách khám phá</span><strong>{{ activeMode.label }}</strong></li>
+        <li data-route-node data-route-node-active><span>Cách tra cứu</span><strong>{{ activeMode.label }}</strong></li>
         <li data-route-node><span>Thời điểm</span><strong>Tháng {{ currentMonthNumber }}</strong></li>
       </ol>
     </section>
@@ -35,11 +35,11 @@
     <section class="catalog-filter-ledger block reveal" data-catalog-section="filters" aria-labelledby="catalog-filter-title">
       <header class="catalog-filter-ledger__header">
         <div>
-          <p>Quyết định khám phá</p>
-          <h2 id="catalog-filter-title">Chọn cách khám phá</h2>
+          <p>Lọc theo nhu cầu</p>
+          <h2 id="catalog-filter-title">Chọn cách tra cứu</h2>
         </div>
       </header>
-      <div class="mode-dial" role="group" aria-label="Chọn cách khám phá">
+      <div class="mode-dial" role="group" aria-label="Chọn cách tra cứu">
         <button
           v-for="m in heroModes"
           :key="m.key"
@@ -54,7 +54,7 @@
       </div>
       <div class="controls">
         <div class="search-row">
-          <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm điểm đến, trải nghiệm, món ngon…" aria-label="Tìm kiếm" />
+          <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm điểm đến, làng nghề, món ngon…" aria-label="Tìm kiếm" />
           <select v-model="sortBy" aria-label="Sắp xếp">
             <option value="relevant">Phù hợp nhất</option>
             <option value="popular">Phổ biến</option>

@@ -98,3 +98,29 @@ def test_r50_2_flags_new_slop_but_allows_homestay_ocop_and_subcategory(tmp_path:
 
     res = _content_check(tmp_path).run(files=None)
     assert res["count"] == 4
+
+
+def test_r50_2_flags_wave28_pr_slop_in_data(tmp_path: Path) -> None:
+    data_file = tmp_path / "web" / "data.json"
+    data_file.parent.mkdir(parents=True, exist_ok=True)
+    data_file.write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "slop-w28",
+                        "type": "attraction",
+                        "name": "Điểm mẫu",
+                        "summary": "Tọa lạc bên sông, điểm dừng chân lý tưởng bậc nhất với vẻ đẹp đặc sắc.",
+                        "description": "Nơi lưu giữ hiện vật tạo nên câu chuyện về một không gian yên bình.",
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = _content_check(tmp_path).run(files=None)
+    assert res["count"] == 9
