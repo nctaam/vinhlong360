@@ -174,12 +174,12 @@
         Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong tràn về mang theo phù sa màu mỡ — mùa nước nổi không phải thiên tai mà là nhịp thở tự nhiên nuôi dưỡng đất mẹ và con người châu thổ.
         <cite>— Ban biên tập vinhlong360 · Ký sự thổ nhưỡng</cite>
       </blockquote>
-      <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi mang đến những đặc sản mùa vụ không đâu có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
+      <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về những đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
       <p>Đi xuồng giữa đồng nước mênh mông, hái bông điên điển vàng rực hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — và chỉ ở xứ ngập nước này.</p>
 
       <!-- declutter-2 A2: interstitial inline vào mạch bài (đặt đúng ngữ cảnh mùa-nước-nổi) -->
       <CatalogInterstitial
-        fact="Mùa nước nổi (tháng 8–11) mang đến cá linh, bông điên điển, bông súng — những đặc sản chỉ có vài tháng mỗi năm."
+        fact="Mùa nước nổi (tháng 8–11) đem về cá linh, bông điên điển, bông súng — những đặc sản chỉ có vài tháng mỗi năm."
         icon-name="sprout"
         variant="accent"
         :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/kham-pha/am-thuc', label: 'Ẩm thực bản địa' }]"
@@ -249,7 +249,7 @@
       v-else-if="data"
       icon-name="calendar"
       :title="`Chưa có dữ liệu mùa tháng ${month}`"
-      message="Dữ liệu mùa đang được bổ sung cho tháng này. Những tháng khác có nội dung phong phú hơn nhé."
+      message="Dữ liệu mùa đang được bổ sung cho tháng này. Bạn có thể chọn các tháng khác có nhiều mục hơn."
       hint="Chọn một tháng khác ở trên, hoặc khám phá theo chủ đề bên dưới."
     >
       <template #actions>
@@ -334,7 +334,7 @@ function quarterOf(m: number) {
   if (m >= 1 && m <= 3) return { key: 'spring', tag: 'mùa xuân miệt vườn', note: 'Tiết trời mát mẻ, hợp đạp xe nhà vườn và chèo xuồng sông nước.' }
   if (m >= 4 && m <= 5) return { key: 'bloom', tag: 'đầu mùa nắng', note: 'Vườn cây rộn ràng vào vụ — thời điểm dạo chơi, ngắm cảnh dễ chịu.' }
   if (m >= 6 && m <= 8) return { key: 'summer', tag: 'cao điểm mùa hè', note: 'Nắng vàng rực rỡ, nhiều đặc sản vào chính vụ nhất trong năm.' }
-  if (m >= 9 && m <= 10) return { key: 'harvest', tag: 'mùa thu hoạch', note: 'Đồng quê trĩu quả, hợp trải nghiệm miệt vườn và thưởng thức tại chỗ.' }
+  if (m >= 9 && m <= 10) return { key: 'harvest', tag: 'mùa thu hoạch', note: 'Đồng quê trĩu quả, hợp tham quan miệt vườn và ăn trái cây tại chỗ.' }
   return { key: 'flood', tag: 'mùa nước nổi', note: 'Sông nước mênh mang — mùa của bông điên điển, cá linh non và những chuyến xuồng đồng.' }
 }
 const seasonQuarter = computed(() => quarterOf(month.value))

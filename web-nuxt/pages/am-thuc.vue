@@ -170,7 +170,7 @@
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Hồn cốt ẩm thực miệt vườn sông nước</h2></div>
       <div class="editorial-body drop-cap">
-        <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) là khúc biến tấu hài hòa giữa sản vật thiên nhiên hào sảng theo chu kỳ mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
+        <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) gắn liền với nguồn sản vật theo chu kỳ mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
       </div>
       <CatalogInterstitial
         :fact="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} quy tụ nhiều món ngon và đặc sản truyền thống bản địa được ban biên tập tổng hợp và cập nhật liên tục.`"

@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "45400c56d9a9bf021326e42c3629ca935c9bb0c483627b87b71be7ce0c42115d",
-    "dbSha256": "bfd524dfaea703f5c2465fd395c7d5024cb6caaf5abcb21315b6271141477e23"
+    "dataJsonSha256": "c49253739d40f3b3d6f8d747aee9cb689fc072be62f1a0601b442061c46c58eb",
+    "dbSha256": "d2144bf291b6f84daeb737f77ca4da6a671c6dae417d8f2f046a211f71549626"
   },
   "map": {
     "center": [
@@ -452,7 +452,7 @@
       "tourism": [
         {
           "q": "Đi du lịch Vĩnh Long mùa nào trong năm là đẹp nhất?",
-          "a": "Mùa trái cây chín rộ từ tháng 5 đến tháng 8 tại các vườn cù lao An Bình là thời điểm nhộn nhịp nhất. Ngoài ra, mùa phù sa từ tháng 9 đến tháng 11 mang đến trải nghiệm cảnh quan sông nước đặc sắc."
+          "a": "Mùa trái cây chín rộ từ tháng 5 đến tháng 8 tại các vườn cù lao An Bình là thời điểm nhộn nhịp nhất. Ngoài ra, mùa phù sa từ tháng 9 đến tháng 11 có cảnh quan sông nước và nguồn thủy sản riêng."
         },
         {
           "q": "Những điểm đến du lịch nổi bật nhất tại Vĩnh Long gồm những nơi nào?",
@@ -510,8 +510,8 @@
       "vinh-long": {
         "title": "Khu vực Vĩnh Long (trung tâm) — miệt vườn sông nước",
         "paragraphs": [
-          "Vĩnh Long nằm giữa sông Tiền và sông Hậu, nổi tiếng với các cù lao trái cây, vườn cây ăn trái xanh mướt quanh năm và hệ thống kênh rạch chằng chịt. Du khách đến đây thường trải nghiệm đi xuồng ba lá, thăm các làng nghề truyền thống như làm gạch gốm, dệt chiếu, và thưởng thức trái cây tại vườn.",
-          "Ngoài du lịch sinh thái, Vĩnh Long còn giữ được nhiều di tích lịch sử và công trình kiến trúc độc đáo: Văn Thánh Miếu, nhà cổ Cai Cường, chùa Tiên Châu. Ẩm thực địa phương phong phú với cá tai tượng chiên xù, bánh tráng Cù Lao Mây, và các loại mứt trái cây đặc sản."
+          "Vĩnh Long nằm giữa sông Tiền và sông Hậu, có nhiều cù lao trái cây, vườn cây ăn trái quanh năm và hệ thống kênh rạch chằng chịt. Du khách đến đây thường đi xuồng ba lá, thăm các làng nghề truyền thống như làm gạch gốm, dệt chiếu và ăn trái cây tại vườn.",
+          "Ngoài du lịch sinh thái, Vĩnh Long còn giữ được nhiều di tích lịch sử và công trình kiến trúc đáng chú ý: Văn Thánh Miếu, nhà cổ Cai Cường, chùa Tiên Châu. Ẩm thực địa phương đa dạng với cá tai tượng chiên xù, bánh tráng Cù Lao Mây và các loại mứt trái cây đặc sản."
         ]
       },
       "ben-tre": {
@@ -801,7 +801,7 @@
       "noon": {
         "text": "Giờ trưa",
         "activities": [
-          "Thưởng thức ẩm thực địa phương",
+          "Ăn món địa phương",
           "Nghỉ ngơi tại homestay",
           "Mua đặc sản OCOP"
         ]

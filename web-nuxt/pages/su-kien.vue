@@ -276,7 +276,7 @@
       <div class="sediment-head sediment-head-first"><h2>Sự kiện tại Vĩnh Long</h2></div>
       <p>Ngoài các lễ hội truyền thống, các vùng của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre và Trà Vinh trước 7-2025) ngày càng có nhiều sự kiện văn hoá, thể thao và du lịch hiện đại. Hội chợ nông sản, festival ẩm thực, giải chạy marathon, triển lãm nghệ thuật và các chương trình xúc tiến du lịch được tổ chức thường xuyên, đặc biệt vào dịp cuối tuần và các ngày lễ lớn.</p>
       <blockquote class="pull-quote">
-        Thưởng thức ẩm thực đường phố, xem trình diễn nghề truyền thống, mua sản phẩm OCOP trực tiếp từ nhà sản xuất, hoặc tham gia hoạt động cộng đồng cùng người dân bản địa — cùng một vùng đất, nhưng qua nhịp sống đương đại gần gũi.
+        Ăn món đường phố, xem trình diễn nghề truyền thống, mua sản phẩm OCOP trực tiếp từ nhà sản xuất, hoặc tham gia hoạt động cộng đồng cùng người dân bản địa — cùng một vùng đất, nhưng qua nhịp sống đương đại gần gũi.
         <cite>— Ban biên tập vinhlong360 · Ký sự sự kiện</cite>
       </blockquote>
     </section>

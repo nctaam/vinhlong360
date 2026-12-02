@@ -95,6 +95,22 @@ DATA_SLANG = [
     r"(?i)\btạo nên\b",
     r"(?i)\bcâu chuyện về\b",
     r"(?i)không gian (?:yên bình|xanh mát|mở|lý tưởng)",
+    # Wave 29 Tier-2 PR cliche lock
+    r"(?i)đậm đà bản sắc",
+    r"(?i)\bhấp dẫn\b",
+    r"(?i)\bđộc đáo\b",
+    r"(?i)\btinh tế\b",
+    r"(?i)\bhài hòa\b",
+    r"(?i)\bđiểm nhấn\b",
+    r"(?i)\bkết tinh\b",
+    r"(?i)\btinh hoa\b",
+    r"(?i)\bbức tranh\b",
+    r"\b(?:bình yên|Bình yên|thanh bình|Thanh bình)\b",
+    r"(?i)nổi tiếng với",
+    r"(?i)thu hút (?:đông đảo|nhiều|hàng)",
+    r"(?i)là một trong những",
+    r"(?i)lưu giữ (?:nhiều |những )?(?:giá trị|nét)",
+    r"(?i)\bthưởng thức\b",
 ]
 _DEFAULT_OUT_OF_PROVINCE = [r"Cái Bè", r"Lai Vung", r"Định Yên"]
 _DEFAULT_OUT_OF_PROVINCE_MSG = "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"

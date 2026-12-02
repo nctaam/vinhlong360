@@ -412,7 +412,7 @@ const mapNetworkState = ref<'ready' | 'offline'>('ready')
 const mapContinuityPath = computed(() => searchView.url.value.replace(/^\/tim-kiem/, '/ban-do'))
 const timKiemCrossLinks = computed(() => [
   { to: mapContinuityPath.value, label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
-  { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa thưởng thức', icon: 'calendar' },
+  { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa ăn ngon', icon: 'calendar' },
   { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp & chia sẻ', icon: 'message' },
   { to: '/danh-ba', label: 'Danh bạ', desc: 'Hành chính xã/phường', icon: 'bookmark' },
 ])

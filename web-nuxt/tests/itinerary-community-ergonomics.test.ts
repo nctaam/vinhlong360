@@ -29,7 +29,7 @@ describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
     it('integrates CatalogAeoPlaque for field trip guidance & terroir insights', () => {
       const src = readPage('pages/lich-trinh/[id].vue')
       expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Cẩm Nang Trải Nghiệm Thực Địa &amp; Điểm Nhấn Bản Địa')
+      expect(src).toContain('Cẩm Nang Trải Nghiệm Thực Địa &amp; Gợi Ý Bản Địa')
       expect(src).toContain('Tối ưu Di chuyển &amp; Nhịp Điệu Hành Trình')
       expect(src).toContain('Trải Nghiệm Đậm Chất Sông Nước Nam Bộ')
       expect(src).toContain('Mẹo Bỏ Túi Cho Chuyến Đi Trọn Vẹn')

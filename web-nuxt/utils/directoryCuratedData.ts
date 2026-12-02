@@ -217,7 +217,7 @@ export const craftArtisans: GazetteerEntry[] = [
     locality: 'Xã Ngãi Tứ, tỉnh Vĩnh Long',
     address: 'Ấp Đông Hậu, Xã Ngãi Tứ, vùng Tam Bình (Ven sông Hậu & QL54)',
     phone: '0984 232 821',
-    notes: 'Di tích Lịch sử Cách mạng cấp Quốc gia, nổi tiếng với Vườn kinh Pháp Cú khắc trên 213 phiến đá xếp hình 8 lá bồ đề Bát Chánh Đạo.',
+    notes: 'Di tích Lịch sử Cách mạng cấp Quốc gia, có Vườn kinh Pháp Cú khắc trên 213 phiến đá xếp hình 8 lá bồ đề Bát Chánh Đạo.',
     tag: 'Di tích Quốc gia',
   },
   {

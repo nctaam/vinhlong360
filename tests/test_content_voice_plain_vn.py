@@ -124,3 +124,61 @@ def test_r50_2_flags_wave28_pr_slop_in_data(tmp_path: Path) -> None:
 
     res = _content_check(tmp_path).run(files=None)
     assert res["count"] == 9
+
+
+def test_r50_2_flags_wave29_tier2_pr_slop_in_data(tmp_path: Path) -> None:
+    data_file = tmp_path / "web" / "data.json"
+    data_file.parent.mkdir(parents=True, exist_ok=True)
+    data_file.write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "slop-w29",
+                        "type": "dish",
+                        "name": "Món mẫu",
+                        "summary": "Món ăn đậm đà bản sắc, hấp dẫn, độc đáo, tinh tế, hài hòa và tinh hoa.",
+                        "description": (
+                            "Đây là một trong những điểm nhấn kết tinh thành bức tranh thanh bình, "
+                            "bình yên, nổi tiếng với cách chế biến lưu giữ nhiều nét xưa, thu hút đông đảo "
+                            "du khách đến thưởng thức."
+                        ),
+                    },
+                    {
+                        "id": "proper-noun-thanh-binh",
+                        "type": "history",
+                        "name": "Di tích xã Thanh Bình",
+                        "summary": "Di tích nằm ở ấp Thái Bình, xã Thanh Bình cũ nay thuộc Xã Quới Thiện.",
+                    },
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = _content_check(tmp_path).run(files=None)
+    assert res["count"] == 16
+
+    clean_only = tmp_path / "clean_only"
+    clean_only.mkdir(parents=True, exist_ok=True)
+    (clean_only / "web").mkdir(parents=True, exist_ok=True)
+    (clean_only / "web" / "data.json").write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "proper-noun-thanh-binh",
+                        "type": "history",
+                        "name": "Di tích xã Thanh Bình",
+                        "summary": "Di tích nằm ở ấp Thái Bình, xã Thanh Bình cũ nay thuộc Xã Quới Thiện.",
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    assert _content_check(clean_only).run(files=None)["count"] == 0

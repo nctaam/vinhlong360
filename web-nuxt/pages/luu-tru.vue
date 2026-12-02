@@ -202,7 +202,7 @@ const attractionMotif = generateCategoryIcon('attraction')
 const catalogAeoEntries = [
   {
     heading: 'Homestay nhà vườn Cù lao An Bình & Bình Hòa Phước',
-    text: 'Trải nghiệm sống cùng gia chủ miệt vườn, chèo xuồng rạch nhỏ dừa nước, hái trái cây ăn tại vườn và thưởng thức bữa cơm cá tai tượng chiên xù giòn rụm.',
+    text: 'Sinh hoạt cùng gia chủ miệt vườn, chèo xuồng rạch nhỏ dừa nước, hái trái cây ăn tại vườn và dùng bữa cơm cá tai tượng chiên xù.',
   },
   {
     heading: 'Resort sinh thái ven sông Tiền & sông Cổ Chiên',

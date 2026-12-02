@@ -238,7 +238,7 @@
         },
         {
           heading: 'Nhịp Điệu Trọn Ngày (Khám phá Sâu sắc)',
-          text: 'Trải nghiệm trọn vẹn cuộc sống bản địa: len lỏi rạch dừa nước, thưởng thức cá đồng và ngắm hoàng hôn sông Cổ Chiên.',
+          text: 'Theo sát nhịp sinh hoạt bản địa: đi xuồng rạch dừa nước, ăn cá đồng và ngắm chiều tà bên sông Cổ Chiên.',
         },
         {
           heading: 'Nhịp Điệu Nhiều Ngày (Hành trình Liên vùng)',

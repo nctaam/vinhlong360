@@ -316,7 +316,7 @@ const CURATED_SUGGESTIONS = [
     tide: 'rong',
     category: 'Hành trình Sông nước',
     title: 'Tuyến đò ngang sông Cổ Chiên & Bến phà Đình Khao',
-    snippet: 'Xuôi dòng nước lớn ngắm rặng bần xanh rì, thưởng thức canh chua cá linh bông điên điển mùa nước nổi.',
+    snippet: 'Xuôi dòng nước lớn ngắm rặng bần ven sông, ăn canh chua cá linh bông điên điển mùa nước nổi.',
     coords: '10.260° N, 106.012° E',
     to: '/tuyen-duong',
     tag: 'Thuận dòng nước',

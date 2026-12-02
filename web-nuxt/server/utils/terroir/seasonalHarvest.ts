@@ -40,7 +40,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
     key: 'harvest',
     tag: 'mùa thu hoạch',
     label: 'Mùa thu hoạch miệt vườn',
-    description: 'Đồng quê trĩu quả, hợp trải nghiệm miệt vườn và thưởng thức tại chỗ.',
+    description: 'Đồng quê trĩu quả, hợp tham quan miệt vườn và ăn trái cây tại chỗ.',
   }
 
   if (month >= 1 && month <= 3) {
@@ -69,7 +69,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       key: 'harvest',
       tag: 'mùa thu hoạch',
       label: 'Mùa thu hoạch miệt vườn',
-      description: 'Đồng quê trĩu quả, hợp trải nghiệm miệt vườn và thưởng thức tại chỗ.',
+      description: 'Đồng quê trĩu quả, hợp tham quan miệt vườn và ăn trái cây tại chỗ.',
     }
   } else {
     quarter = {

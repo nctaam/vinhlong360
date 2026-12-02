@@ -366,7 +366,7 @@ if (areaMeta) {
       },
       {
         q: `Đặc sản và sản phẩm OCOP nổi bật của ${areaMeta.name} gồm những gì?`,
-        a: `Tại ${areaMeta.name}, du khách có thể thưởng thức các loại trái cây đặc sản quen thuộc, nông thủy sản tươi ngon cùng các sản phẩm thủ công truyền thống của cư dân bản địa.`,
+        a: `Tại ${areaMeta.name}, du khách có thể ăn các loại trái cây đặc sản quen thuộc, nông thủy sản tươi ngon và tìm mua sản phẩm thủ công truyền thống của cư dân bản địa.`,
       },
     ]
     const faqNode = buildFaqPageSchema(faqItems, `${pageUrl}#faq`)

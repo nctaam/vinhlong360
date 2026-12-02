@@ -142,13 +142,13 @@ const TYPE_DEFAULTS: Record<string, { goldenHour: string; transit: string; durat
     tip: 'Chọn bàn ngoài hiên hoặc ven bờ sông vào buổi chiều mát để cảm nhận nhịp sống Vĩnh Long.',
   },
   dish: {
-    goldenHour: 'Thưởng thức ngon nhất khi món ăn vừa chế biến nóng tại quán bản địa',
+    goldenHour: 'Ăn ngon nhất khi món ăn vừa chế biến nóng tại quán bản địa',
     transit: 'Tìm tại các quán ăn gia truyền, chợ trung tâm hoặc khu ẩm thực địa phương',
     durationCost: '30 – 45 phút · Mức giá bình dân địa phương',
     tip: 'Ăn kèm rau vườn tươi theo mùa và nước chấm pha chế theo công thức riêng của đầu bếp.',
   },
   drink: {
-    goldenHour: 'Thưởng thức buổi trưa nắng hoặc chiều mát để giải nhiệt',
+    goldenHour: 'Uống buổi trưa nắng hoặc chiều mát để giải nhiệt',
     transit: 'Phổ biến tại các quán giải khát, chợ đêm và điểm dừng chân miệt vườn',
     durationCost: '15 – 30 phút · Mức giá bình dân',
     tip: 'Ngon hơn khi dùng nguyên liệu tươi trong ngày và ít đá để giữ trọn vị tự nhiên.',

@@ -24,10 +24,10 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: '1 ngày',
     distance: '~40 km',
-    description: 'Vòng lặp qua các vườn trái cây dọc cù lao An Bình và Bình Hòa Phước — thưởng thức trái cây tại vườn, ghé homestay miệt vườn và tận hưởng sông nước.',
+    description: 'Vòng lặp qua các vườn trái cây dọc cù lao An Bình và Bình Hòa Phước — ăn trái cây tại vườn, ghé homestay miệt vườn và đi xuồng sông nước.',
     stops: [
       { name: 'Bến phà An Bình', note: 'Xuất phát từ TP Vĩnh Long' },
-      { name: 'Vườn chôm chôm cù lao An Bình', note: 'Hái và thưởng thức tại vườn' },
+      { name: 'Vườn chôm chôm cù lao An Bình', note: 'Hái và ăn ngay tại vườn' },
       { name: 'Vườn nhãn Bình Hòa Phước', note: 'Mùa nhãn T5-T7' },
       { name: 'Homestay miệt vườn', note: 'Nghỉ trưa, ăn cơm vườn' },
       { name: 'Vườn bưởi Năm Roi', note: 'Đặc sản Vĩnh Long' },
@@ -42,7 +42,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'ben-tre',
     duration: '1 ngày',
     distance: '~35 km',
-    description: 'Khám phá xứ dừa từ gốc đến thành phẩm — thăm rẫy dừa, cơ sở kẹo dừa, xưởng mật hoa dừa và thưởng thức ẩm thực dừa.',
+    description: 'Tìm hiểu xứ dừa từ gốc đến thành phẩm — thăm rẫy dừa, cơ sở kẹo dừa, xưởng mật hoa dừa và ăn các món làm từ dừa.',
     stops: [
       { name: 'Cồn Phụng', note: 'Di tích + vườn dừa' },
       { name: 'Cơ sở kẹo dừa', note: 'Xem quy trình làm kẹo, mua sỉ' },
@@ -59,7 +59,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'tra-vinh',
     duration: '1–2 ngày',
     distance: '~60 km',
-    description: 'Tuyến văn hóa Khmer đặc trưng — ghé thăm các chùa cổ hàng trăm năm, ao Bà Om và thưởng thức bún nước lèo chính gốc.',
+    description: 'Tuyến văn hóa Khmer — ghé thăm các chùa cổ hàng trăm năm, ao Bà Om và ăn bún nước lèo chính gốc.',
     stops: [
       { name: 'Ao Bà Om', note: 'Di tích lịch sử, cây cổ thụ' },
       { name: 'Chùa Âng', note: 'Chùa Khmer cổ nhất khu vực Trà Vinh (cũ)' },
@@ -110,7 +110,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: '1 ngày',
     distance: '~30 km',
-    description: 'Trải nghiệm mùa nước nổi (T8-T11) — hái bông điên điển, bắt cá linh, thưởng thức lẩu cá linh bông điên điển giữa đồng nước.',
+    description: 'Đi mùa nước nổi (T8-T11) — hái bông điên điển, bắt cá linh, ăn lẩu cá linh bông điên điển giữa đồng nước.',
     stops: [
       { name: 'Cánh đồng mùa nước nổi', note: 'Hái bông điên điển, bông súng' },
       { name: 'Điểm bắt cá linh', note: 'Trải nghiệm đánh bắt cùng nông dân' },

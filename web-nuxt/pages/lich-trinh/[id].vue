@@ -97,7 +97,7 @@
 
     <!-- AEO Plaque: Field Trip Digest & Terroir Highlights -->
     <CatalogAeoPlaque
-      title="Cẩm Nang Trải Nghiệm Thực Địa &amp; Điểm Nhấn Bản Địa"
+      title="Cẩm Nang Trải Nghiệm Thực Địa &amp; Gợi Ý Bản Địa"
       kicker="Góc nhìn bản địa · Tối ưu thời gian &amp; Điểm dừng chân"
       accent="river"
       icon="compass"
@@ -108,7 +108,7 @@
         },
         {
           heading: 'Trải Nghiệm Đậm Chất Sông Nước Nam Bộ',
-          text: 'Kết hợp hài hòa giữa thưởng thức sản vật miệt vườn, tìm hiểu di sản văn hóa lịch sử và gặp gỡ con người hồn hậu chất phác.',
+          text: 'Kết hợp cân đối giữa nếm thử sản vật miệt vườn, tìm hiểu di sản văn hóa lịch sử và gặp gỡ người dân địa phương.',
         },
         {
           heading: 'Mẹo Bỏ Túi Cho Chuyến Đi Trọn Vẹn',

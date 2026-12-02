@@ -401,11 +401,11 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return anchors.slice(0, 3).map((title: string, idx: number) => ({
       title,
       desc: idx === 0
-        ? `Điểm nhấn văn hóa – sản vật tiêu biểu gắn liền với thổ nhưỡng địa bàn ${placeName.value}${former}.`
+        ? `Nét văn hóa – sản vật tiêu biểu gắn với thổ nhưỡng địa bàn ${placeName.value}${former}.`
         : idx === 1
           ? `Di sản nghề truyền thống và ẩm thực bản địa đặc sắc của người dân ${placeName.value}.`
           : `Không gian sinh thái, tín ngưỡng và trải nghiệm thực tế tại ${placeName.value}.`,
-      badge: idx === 0 ? 'Bản địa' : idx === 1 ? 'Đặc sản' : 'Điểm nhấn',
+      badge: idx === 0 ? 'Bản địa' : idx === 1 ? 'Đặc sản' : 'Tiêu biểu',
     }))
   }
 

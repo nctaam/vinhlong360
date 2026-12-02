@@ -98,7 +98,7 @@ const DEFAULT_CATALOG_CROSS_LINKS: Record<string, CatalogCrossLinkItem[]> = {
   ],
   '/tim-kiem': [
     { to: '/ban-do', label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
-    { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa thưởng thức', icon: 'calendar' },
+    { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa ăn ngon', icon: 'calendar' },
     { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp & chia sẻ', icon: 'message' },
     { to: '/danh-ba', label: 'Danh bạ', desc: 'Hành chính xã/phường', icon: 'bookmark' },
   ],

@@ -83,7 +83,7 @@
       <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm) — đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
 
       <CatalogInterstitial
-        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025: Vĩnh Long, Bến Tre, Trà Vinh) — là một trong những vựa trái cây lớn nhất đồng bằng, mỗi mùa mang một hương vị riêng."
+        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025: Vĩnh Long, Bến Tre, Trà Vinh) thuộc nhóm các vựa trái cây lớn nhất đồng bằng, mỗi mùa có một hương vị riêng."
         icon-name="fruit"
         variant="accent"
         :links="[{ to: '/theo-mua', label: 'Xem theo mùa' }, { to: '/ocop', label: 'Sản phẩm OCOP' }]"

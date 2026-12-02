@@ -314,7 +314,7 @@ export const guideSections: GuideSection[] = [
       {
         icon: 'tag', title: 'JSON-LD & SEO',
         desc: 'Mỗi trang chi tiết có dữ liệu cấu trúc JSON-LD (Schema.org) — khi chia sẻ link lên Zalo, Facebook, Google sẽ hiện ảnh, tên, mô tả đẹp và đầy đủ.',
-        didYouKnow: 'Trang chi tiết đạt chuẩn TouristAttraction/LocalBusiness của Google — giúp hiện thông tin phong phú trên kết quả tìm kiếm Google.',
+        didYouKnow: 'Trang chi tiết đạt chuẩn TouristAttraction/LocalBusiness của Google — giúp hiện thông tin đầy đủ trên kết quả tìm kiếm Google.',
       },
     ],
     faqs: [

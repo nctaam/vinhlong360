@@ -278,7 +278,7 @@
          so the strongest lines aren't buried in dense paragraph body text. -->
     <section v-once class="page-article reveal">
       <div class="sediment-head sediment-head-first"><h2>Văn hoá lễ hội Vĩnh Long</h2></div>
-      <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi giao thoa của ba nền văn hoá: Kinh, Khmer và Hoa. Mỗi cộng đồng mang đến một hệ thống lễ hội riêng biệt, tạo nên bức tranh văn hoá đa dạng hiếm có trong cả nước.</p>
+      <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi giao thoa của ba nền văn hoá: Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt với nhiều sắc thái văn hoá đa dạng.</p>
       <blockquote class="pull-quote">
         Từ đình miếu Kinh ven sông đến chùa Khmer tháp nhọn, từ hội quán Hoa rực rỡ đèn lồng đến giỗ kỵ danh nhân — lễ hội ở đây không chỉ là dịp vui mà là sợi dây kết nối cộng đồng qua nhiều thế hệ.
         <cite>— Ban biên tập vinhlong360 · Ký sự di sản văn hóa</cite>
@@ -362,7 +362,7 @@ const festivalAeoEntries = [
   },
   {
     heading: 'Lễ Tết Chôl Chnăm Thmây & Ok Om Bok người Khmer',
-    text: 'Tết năm mới ấm áp và lễ hội cúng trăng tạ ơn đất trời. Điểm nhấn là nghi thức tắm Phật, đút cốm dẹp truyền thống và không khí rộn rã tại các ngôi chùa Khmer Nam Bộ.',
+    text: 'Tết năm mới ấm áp và lễ hội cúng trăng tạ ơn đất trời. Phần lễ chính gồm nghi thức tắm Phật, đút cốm dẹp truyền thống và hội chùa tại các phum sóc Khmer Nam Bộ.',
   },
   {
     heading: 'Lễ Vía Bà & Thất Phủ Miếu người Hoa',
