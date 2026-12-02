@@ -29,9 +29,12 @@ const ROBOT_AGENTS = Object.freeze([
   '*',
   'Googlebot',
   'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
   'ClaudeBot',
   'PerplexityBot',
   'Google-Extended',
+  'Applebot-Extended',
 ] as const)
 const CANONICAL_SITEMAP = `${launchRouteManifest.canonical_origin}/sitemap-index.xml`
 const CLOSED_SITEMAP_BODIES: Readonly<Record<RootSitemapDocument, string>> = Object.freeze({

@@ -7,6 +7,7 @@ Tuân thủ chuẩn llmstxt.org và quy tắc địa giới hành chính 2 cấp
 import json
 import sys
 import argparse
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -72,6 +73,38 @@ def sourced_photo_evidence(attrs: dict) -> PhotoEvidence | None:
     )
 
 
+def _is_valid_attribution_text(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    stripped = value.strip()
+    if not stripped or stripped.lower() == "unknown":
+        return False
+    return "google images" not in stripped.lower()
+
+
+def attributed_documentary_photo(attrs: dict) -> tuple[str, str, str | None] | None:
+    """Return (credit, license, optional valid URL) for verified documentary/archive photos with explicit attribution."""
+    image_type = str(attrs.get("image_type") or "").strip().lower()
+    if image_type not in {"documentary", "archive", "journalistic", "official", "press"}:
+        return None
+    if attrs.get("is_verified_photo") is not True:
+        return None
+    author = attrs.get("image_author")
+    source = attrs.get("image_source")
+    license_text = attrs.get("image_license")
+    if not all(_is_valid_attribution_text(v) for v in (author, source, license_text)):
+        return None
+    raw_url = attrs.get("image_source_url")
+    source_url = (
+        raw_url.strip()
+        if isinstance(raw_url, str)
+        and raw_url.strip().startswith(("http://", "https://"))
+        and "google images" not in raw_url.lower()
+        else None
+    )
+    return (f"{author.strip()} · {source.strip()}", license_text.strip(), source_url)
+
+
 def media_lines(entity: dict) -> list[str]:
     attrs = entity.get("attributes") or {}
     image_type = attrs.get("image_type")
@@ -85,6 +118,13 @@ def media_lines(entity: dict) -> list[str]:
             f"- **Ảnh có nguồn**: {evidence.credit}",
             f"- **Nguồn truy vết**: {evidence.source_url}",
         ]
+    attributed = attributed_documentary_photo(attrs)
+    if attributed is not None:
+        credit, license_text, source_url = attributed
+        lines = [f"- **Ảnh tư liệu ghi nguồn**: {credit} ({license_text})"]
+        if source_url is not None:
+            lines.append(f"- **Nguồn truy vết**: {source_url}")
+        return lines
     return ["- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc."]
 
 
@@ -117,12 +157,39 @@ def _format_merged_names(cfg) -> str:
     return ", ".join(names[:-1]) + f" và {names[-1]}"
 
 
+def _llms_photo_stats(entities: list[dict]) -> tuple[int, int, int, str]:
+    count_attributed = 0
+    count_ai = 0
+    count_placeholder = 0
+    type_counts: Counter[str] = Counter()
+    for entity in entities:
+        attrs = entity.get("attributes") or {}
+        itype = attrs.get("image_type")
+        if itype == "ai-generated":
+            count_ai += 1
+        elif itype == "generated-placeholder":
+            count_placeholder += 1
+        if attributed_documentary_photo(attrs) is not None:
+            count_attributed += 1
+        type_counts[str(entity.get("type") or "unknown")] += 1
+    type_lines = "\n".join(f"- `{etype}`: {cnt} thực thể" for etype, cnt in type_counts.most_common())
+    return count_attributed, count_ai, count_placeholder, type_lines
+
+
+def _llms_aeo_quick_facts(cfg, merged_names: str) -> str:
+    return "\n".join([
+        f"- **Địa giới hành chính hiện hành của {cfg.province_name} ra sao?** Từ tháng {cfg.merged_date}, {merged_names} hợp nhất thành một tỉnh duy nhất mang tên {cfg.province_name}, áp dụng mô hình chính quyền 2 cấp với {cfg.ward_count} xã/phường và không còn cấp huyện.",
+        f"- **Tỉnh {cfg.province_name} gồm những vùng văn hóa nào?** Dữ liệu được phân theo {len(cfg.areas)} vùng văn hóa - thổ nhưỡng lịch sử gồm {merged_names} (vùng gốm - miệt vườn Cổ Chiên, vùng dừa ven biển và vùng văn hóa Khmer Nam Bộ).",
+        "- **Mùa vụ trái cây, lễ hội và sản phẩm OCOP tra cứu ở đâu?** Danh mục nông sản theo mùa tại `/theo-mua` (trái cây rộ tháng 5–8, mùa nước nổi tháng 9–11), lễ hội dân gian tại `/le-hoi` và danh bạ OCOP 3–5 sao tại `/ocop`.",
+        "- **AI Agent và công cụ tìm kiếm truy xuất dữ liệu bằng cách nào?** Qua tài liệu `llms.txt`, `llms-full.txt`, tệp chỉ mục `/data/entity-index.json` hoặc các endpoint REST `/api/v1/entities` và `/api/v1/search`.",
+    ])
+
+
 def build_llms_txt(entities, itineraries, verified_entities, wards, cfg=None):
     cfg = cfg or load_province_config()
     site_url = cfg.site_url.rstrip("/")
     count_verified = len(verified_entities)
-    count_ai = sum((e.get("attributes") or {}).get("image_type") == "ai-generated" for e in entities)
-    count_placeholder = sum((e.get("attributes") or {}).get("image_type") == "generated-placeholder" for e in entities)
+    count_attributed, count_ai, count_placeholder, type_lines = _llms_photo_stats(entities)
     merged_names = _format_merged_names(cfg)
     legacy_names = ", ".join(f'"{n}"' for n in cfg.legacy_province_names) or f'"{cfg.province_name}"'
     legacy_rule_line = (
@@ -133,6 +200,7 @@ def build_llms_txt(entities, itineraries, verified_entities, wards, cfg=None):
         f"{idx}. **{area.name} ({area.hub})**: {area.blurb}"
         for idx, area in enumerate(cfg.areas, 1)
     )
+    quick_facts = _llms_aeo_quick_facts(cfg, merged_names)
     province_lower = f"tỉnh {cfg.province_name}"
     return f"""# {cfg.domain}
 
@@ -152,14 +220,22 @@ Từ tháng {cfg.merged_date}, các địa bàn {merged_names} đã **HỢP NH�
 ## Thống Kê Nền Tảng
 
 - **Tổng số thực thể dữ liệu**: {len(entities)} điểm đến, di tích, ẩm thực, làng nghề, nhân vật, sản phẩm.
-- **Thực thể có bằng chứng ảnh tư liệu đầy đủ**: {count_verified} thực thể (chỉ tính bộ quyền và nguồn đã kiểm chứng).
+- **Thực thể có ảnh tư liệu ghi nguồn kiểm chứng**: {count_attributed} thực thể (trong đó {count_verified} thực thể có đầy đủ hồ sơ quyền và đường dẫn truy vết).
 - **Minh họa AI**: {count_ai} thực thể; **minh họa đồ họa**: {count_placeholder} thực thể.
 - **Lộ trình du lịch liên vùng gợi ý**: {len(itineraries)} tuyến chuyên đề (1–3 ngày).
 - **Đơn vị hành chính cấp cơ sở**: {len(wards)} xã/phường.
 
+## Phân Bổ Thực Thể Theo Phân Loại
+
+{type_lines}
+
 ## Các Vùng Văn Hóa - Thổ Nhưỡng ({len(cfg.areas)} vùng trước {cfg.merged_date})
 
 {area_lines}
+
+## Câu Hỏi Nhanh (AEO Quick Facts)
+
+{quick_facts}
 
 ## Các Chuyên Mục Chính
 
@@ -265,7 +341,7 @@ def build_llms_full_txt(entities, itineraries, verified_entities, wards, cfg=Non
         "- `Event`: Sự kiện văn hóa, lễ hội với `eventStatus`, `isAccessibleForFree`, `offers`.",
         "- `Product`: Nông sản, đặc sản OCOP kèm xếp hạng sao (`award`, `brand`).",
         "- `ImageObject`: Chỉ công bố các trường quyền và nguồn khi dữ liệu có bằng chứng đầy đủ; thiếu bằng chứng sẽ được ghi rõ là chưa xác minh.",
-        "- `SpeakableSpecification`: Hỗ trợ công cụ đọc màn hình và AI voice search qua CSS selectors `.lead`, `.highlights`, `h1`.",
+        "- `SpeakableSpecification`: Hỗ trợ công cụ đọc màn hình và AI voice search qua CSS selectors `h1`, `.lead`, `.detail-aeo-summary__highlight`, `.detail-aeo-summary__tip`, `.catalog-aeo-plaque__title`, `.catalog-aeo-plaque__dek`.",
         "",
     ])
     return "\n".join(lines)

@@ -137,6 +137,8 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'manifest', href: '/manifest.json' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'alternate', type: 'text/plain', title: 'LLMs Knowledge Summary', href: `${provinceSiteUrl}/llms.txt` },
+        { rel: 'alternate', type: 'text/plain', title: 'LLMs Full Knowledge Base', href: `${provinceSiteUrl}/llms-full.txt` },
       ],
       script: [
         { innerHTML: `try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,t=p.theme==='parchment'?'parchment':'nocturne',m=t==='parchment'?'light':'dark',n=p.density==='compact'?'compact':'comfortable';localStorage.setItem('${provinceStoragePrefix}-color-mode',m);d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name="color-scheme"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('${provinceStoragePrefix}_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('${provinceStoragePrefix}_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('${provinceStoragePrefix}_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }`, tagPosition: 'head' },

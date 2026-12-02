@@ -131,7 +131,7 @@ export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.touri
   : [
       {
         q: `Đi du lịch ${PROVINCE_NAME} mùa nào trong năm là đẹp nhất?`,
-        a: `Khí hậu sông nước tại ${PROVINCE_NAME} dễ chịu quanh năm; mùa khô và mùa nước nổi mỗi giai đoạn đều có sản vật, lễ hội và trải nghiệm miệt vườn đặc trưng.`,
+        a: `Khí hậu sông nước tại ${PROVINCE_NAME} dễ chịu quanh năm; mùa khô và mùa nước nổi mỗi giai đoạn đều có sản vật, lễ hội và sinh hoạt miệt vườn đặc trưng.`,
       },
       {
         q: `Những điểm đến du lịch nổi bật nhất tại ${PROVINCE_NAME} gồm những nơi nào?`,
@@ -139,7 +139,7 @@ export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.touri
       },
       {
         q: `Phương tiện di chuyển phổ biến và thuận tiện nhất khi du lịch ${PROVINCE_NAME} là gì?`,
-        a: `Xe máy và ô tô thuận tiện kết nối các trục đường liên vùng, kết hợp trải nghiệm đò sông hoặc xuồng chèo qua kênh rạch bản địa.`,
+        a: `Xe máy và ô tô thuận tiện kết nối các trục đường liên vùng, kết hợp đi đò sông hoặc xuồng chèo qua kênh rạch bản địa.`,
       },
     ])
 
@@ -237,6 +237,44 @@ export function buildWebSiteSchema(): Record<string, any> {
 
 export function buildOrganizationSchema(): Record<string, any> {
   return ORGANIZATION_SCHEMA_NODE
+}
+
+export function buildDatasetSchema(): Record<string, any> {
+  return {
+    '@type': 'Dataset',
+    '@id': `${SITE_URL}/#dataset`,
+    name: `Cơ sở dữ liệu du lịch, di sản, ẩm thực và sản phẩm OCOP ${PROVINCE_FULL_NAME}`,
+    description: `Tập dữ liệu cấu trúc mở về điểm đến, di tích, làng nghề, ẩm thực, sản phẩm OCOP, lộ trình và ${PROVINCE_CONFIG.identity.wardCount} xã/phường tại ${PROVINCE_FULL_NAME}.`,
+    url: `${SITE_URL}/`,
+    inLanguage: 'vi-VN',
+    isAccessibleForFree: true,
+    creator: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    spatialCoverage: {
+      '@type': 'AdministrativeArea',
+      name: PROVINCE_FULL_NAME,
+    },
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/plain',
+        contentUrl: `${SITE_URL}/llms.txt`,
+        name: `${BRAND_NAME} LLMs Knowledge Summary`,
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/plain',
+        contentUrl: `${SITE_URL}/llms-full.txt`,
+        name: `${BRAND_NAME} LLMs Full Knowledge Base`,
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: `${SITE_URL}/data/entity-index.json`,
+        name: `${BRAND_NAME} Entity Index JSON`,
+      },
+    ],
+  }
 }
 
 export function buildUnifiedSchemaGraph(nodes: Array<Record<string, any> | null | undefined>): Record<string, any> {
@@ -456,7 +494,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${entityUrl}#breadcrumb` },
     mainEntity: { '@id': `${entityUrl}#entity` },
-    speakable: buildSpeakableSpecification(['.lead', '.highlights', 'h1', '.desc-heading', '.detail-aeo-summary__highlight', '.detail-aeo-summary__tip']),
+    speakable: buildSpeakableSpecification(['h1', '.lead', '.desc-heading', '.detail-aeo-summary__highlight', '.detail-aeo-summary__tip']),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }
 
@@ -493,7 +531,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
-    speakable: buildSpeakableSpecification(['.hero-title', '.hero-dek', '.home-aeo-plaque__title', '.home-aeo-plaque__dek', '.section-title', 'h1']),
+    speakable: buildSpeakableSpecification(['h1', '.hero-lead', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
   }
 
   const websiteNode = {
@@ -524,7 +562,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
   const itemList = {
     '@type': 'ItemList',
     '@id': `${SITE_URL}/#catalog-hubs`,
-    name: `Danh mục Khám phá Du lịch & Đặc sản ${PROVINCE_NAME}`,
+    name: `Danh mục Du lịch & Đặc sản ${PROVINCE_NAME}`,
     numberOfItems: catalogHubs.length,
     itemListElement: catalogHubs.map((hub, index) => ({
       '@type': 'ListItem',
@@ -557,6 +595,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     websiteNode,
     buildOrganizationSchema(),
     webpageNode,
+    buildDatasetSchema(),
     itemList,
     faqNode,
   ]
@@ -810,13 +849,13 @@ export function buildItineraryDetailSchemaGraph(options: ItineraryDetailSchemaOp
   if (it.duration) {
     faqItems.push({
       q: `Lịch trình "${itTitle}" kéo dài bao lâu?`,
-      a: `Thời gian trải nghiệm dự kiến cho toàn bộ lịch trình là ${it.duration}.`,
+      a: `Thời lượng dự kiến cho toàn bộ lịch trình là ${it.duration}.`,
     })
   }
   if (it.stops?.length) {
     faqItems.push({
       q: `Lịch trình "${itTitle}" có bao nhiêu điểm dừng tham quan?`,
-      a: `Lịch trình gồm ${it.stops.length} điểm dừng chân trải nghiệm tiêu biểu tại ${PROVINCE_NAME}.`,
+      a: `Lịch trình gồm ${it.stops.length} điểm dừng tiêu biểu tại ${PROVINCE_NAME}.`,
     })
   }
   const faqNode = faqItems.length ? buildFaqPageSchema(faqItems, `${itUrl}#faq`) : null
@@ -1079,6 +1118,7 @@ export function buildAboutPageSchemaGraph(options: AboutPageSchemaOptions = {}):
     buildWebSiteSchema(),
     buildOrganizationSchema(),
     webpageNode,
+    buildDatasetSchema(),
   ]
 
   return buildUnifiedSchemaGraph(nodes)
@@ -1251,7 +1291,7 @@ export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<
     },
     {
       q: `Tham gia cộng đồng du lịch ${PROVINCE_NAME} mang lại những quyền lợi gì?`,
-      a: 'Thành viên đăng nhập có thể viết bài chia sẻ kinh nghiệm, đánh giá địa điểm, lưu trữ hành trình đám mây và tích lũy điểm danh tiếng để thăng hạng huy hiệu.',
+      a: 'Thành viên đăng nhập có thể viết bài chia sẻ kinh nghiệm, đánh giá địa điểm, lưu trữ lịch trình cá nhân và tích lũy điểm danh tiếng để thăng hạng huy hiệu.',
     },
   ]
 
@@ -1392,11 +1432,11 @@ export function buildMemberGuideSchemaGraph(options: MemberGuideSchemaOptions = 
     },
     {
       q: `Làm thế nào để nhận huy hiệu thành tích trên ${BRAND_NAME}?`,
-      a: 'Huy hiệu được trao tự động ngay khi thành viên hoàn thành điều kiện tương ứng, ví dụ: Đánh giá đầu tiên (1 đánh giá), Nhiếp ảnh cộng đồng (10 bài có ảnh), Người khám phá (10 địa điểm khác nhau), và Đa năng.',
+      a: 'Huy hiệu được trao tự động ngay khi thành viên hoàn thành điều kiện tương ứng, ví dụ: Đánh giá đầu tiên (1 đánh giá), Nhiếp ảnh cộng đồng (10 bài có ảnh), Tác giả năng nổ (10 địa điểm khác nhau), và Đa năng.',
     },
     {
       q: 'Đóng góp loại nào mang lại điểm danh tiếng cao nhất?',
-      a: 'Đánh giá địa điểm trải nghiệm thực tế mang lại điểm cao nhất (5 điểm/bài cho 10 bài đầu tiên), tiếp theo là chia sẻ ảnh thực tế (3 điểm/bài cho 10 bài đầu tiên).',
+      a: 'Đánh giá địa điểm thực tế mang lại điểm cao nhất (5 điểm/bài cho 10 bài đầu tiên), tiếp theo là chia sẻ ảnh thực tế (3 điểm/bài cho 10 bài đầu tiên).',
     },
   ]
 
@@ -1485,7 +1525,7 @@ export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptio
   const defaultFaqs = [
     {
       q: `Quy định đối với việc chia sẻ bài viết, đánh giá và ảnh trên cộng đồng ${BRAND_NAME}?`,
-      a: 'Nội dung chia sẻ phải là trải nghiệm thực tế, trung thực, tôn trọng văn hóa bản địa, không sao chép hình ảnh không thuộc quyền sở hữu, không phát tán thư rác hoặc thông tin sai lệch.',
+      a: 'Nội dung chia sẻ phải dựa trên ghi nhận thực tế, trung thực, tôn trọng văn hóa bản địa, không sao chép hình ảnh không thuộc quyền sở hữu, không phát tán thư rác hoặc thông tin sai lệch.',
     },
     {
       q: `Bản quyền đối với tư liệu và đồ thị dữ liệu trên ${BRAND_NAME} thuộc về ai?`,
@@ -1524,8 +1564,8 @@ export interface InterestCategorySchemaOptions {
 
 export function buildInterestCategorySchemaGraph(options: InterestCategorySchemaOptions): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl(`/kham-pha/${encodeURIComponent(options.interestKey)}`)
-  const title = options.title || `Khám phá ${PROVINCE_NAME}`
-  const desc = options.description || `Chuyên mục khám phá du lịch, ẩm thực và văn hóa ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const title = options.title || `Chuyên mục ${PROVINCE_NAME}`
+  const desc = options.description || `Danh mục du lịch, ẩm thực và văn hóa ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1558,11 +1598,11 @@ export function buildInterestCategorySchemaGraph(options: InterestCategorySchema
 
   const defaultFaqs = [
     {
-      q: `Chuyên mục ${title} trên ${BRAND_NAME} bao gồm những trải nghiệm gì?`,
-      a: `Chuyên mục tổng hợp các địa điểm, hoạt động văn hóa, ẩm thực đặc sản và trải nghiệm thực địa tiêu biểu nhất tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+      q: `Chuyên mục ${title} trên ${BRAND_NAME} gồm những nội dung gì?`,
+      a: `Chuyên mục tổng hợp các địa điểm, hoạt động văn hóa, ẩm thực và đặc sản tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     },
     {
-      q: 'Làm thế nào để lọc kết quả theo vùng hoặc loại hình trải nghiệm?',
+      q: 'Làm thế nào để lọc kết quả theo vùng hoặc loại hình?',
       a: `Du khách có thể sử dụng bộ lọc danh mục và bộ lọc ${AREA_COUNT} vùng địa lý (${AREA_NAMES_SUMMARY}) để thu hẹp kết quả tìm kiếm.`,
     },
     {
@@ -1654,12 +1694,12 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
       a: `Thời điểm trái cây trĩu cành và mùa vụ ngon nhất tại ${PROVINCE_NAME} thường tập trung từ tháng 5 đến tháng 8 tại các nhà vườn sinh thái ven sông.`,
     },
     {
-      q: `Đến ${PROVINCE_NAME} vào mùa nước nổi (tháng 9 đến tháng 11) có gì đặc sắc?`,
-      a: 'Mùa nước nổi đem lại nguồn thủy sản phong phú cùng trải nghiệm đồng quê sông nước phù sa đặc sắc qua các khu vực địa phương.',
+      q: `Đến ${PROVINCE_NAME} vào mùa nước nổi (tháng 9 đến tháng 11) có gì nổi bật?`,
+      a: 'Mùa nước nổi đem lại nguồn thủy sản phong phú cùng sinh hoạt đồng quê vùng sông nước phù sa qua các khu vực địa phương.',
     },
     {
       q: `Nhịp con nước và nông vụ ${PROVINCE_NAME} trong tháng ${m} ra sao?`,
-      a: options.quarterNote || 'Khám phá các sản vật và hành trình miệt vườn phong phú theo chu kỳ con nước đồng bằng.',
+      a: options.quarterNote || 'Thông tin mùa vụ nông sản và lộ trình miệt vườn theo chu kỳ con nước đồng bằng.',
     },
   ]
 
@@ -1768,7 +1808,7 @@ export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOption
   const defaultFaqs = [
     {
       q: `Văn hóa lễ hội ${PROVINCE_NAME} có những nét đặc trưng gì?`,
-      a: `${PROVINCE_NAME} lưu giữ hệ thống lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt cộng đồng đặc sắc gắn liền với ${AREA_NAMES_SUMMARY}.`,
+      a: `${PROVINCE_NAME} lưu giữ hệ thống lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt cộng đồng gắn liền với ${AREA_NAMES_SUMMARY}.`,
     },
     {
       q: `Du khách tham gia lễ hội ở ${PROVINCE_NAME} cần lưu ý những quy tắc gì?`,
@@ -2020,7 +2060,7 @@ export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOption
   const pageUrl = options.canonicalUrl || canonicalUrl('/tuyen-duong')
   const total = options.totalCount ?? (options.routes?.length || 0)
   const title = `Tuyến đường gợi ý ${PROVINCE_NAME} — Lộ trình du lịch miệt vườn & sông nước`
-  const desc = `Các cung đường du lịch tự khám phá bằng xe máy và ô tô kết nối các điểm di sản và sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = `Các tuyến đường du lịch tự túc bằng xe máy và ô tô kết nối các điểm di sản và sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -2032,8 +2072,8 @@ export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOption
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'TouristTrip',
-      name: `Hành trình du lịch khám phá ${PROVINCE_NAME}`,
-      description: `Tuyến đường gợi ý khám phá miệt vườn, làng nghề và sông nước tại ${PROVINCE_NAME}.`,
+      name: `Lộ trình du lịch ${PROVINCE_NAME}`,
+      description: `Tuyến đường gợi ý tham quan miệt vườn, làng nghề và sông nước tại ${PROVINCE_NAME}.`,
       spatialCoverage: {
         '@type': 'Place',
         name: PROVINCE_FULL_NAME,
@@ -2092,19 +2132,19 @@ export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOption
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
     name: `Danh sách các tuyến đường du lịch gợi ý tại ${PROVINCE_NAME}`,
-    description: 'Lộ trình khám phá tự túc qua các danh lam, làng nghề và cù lao.',
+    description: 'Lộ trình tự túc qua các danh lam, làng nghề và cù lao.',
     numberOfItems: total,
     itemListElement: itemListElements,
   }
 
   const defaultFaqs = [
     {
-      q: `Nên chọn phương tiện gì để đi các tuyến đường khám phá ${PROVINCE_NAME}?`,
+      q: `Nên chọn phương tiện gì để đi các tuyến đường du lịch tại ${PROVINCE_NAME}?`,
       a: `Xe máy phù hợp nhất cho các cung đường miệt vườn, đường làng và phà sông; ô tô thuận tiện cho các trục quốc lộ liên kết ${AREA_NAMES_SUMMARY}.`,
     },
     {
-      q: 'Thời điểm nào trong năm thích hợp nhất để trải nghiệm các cung đường này?',
-      a: `Từ tháng 5 đến tháng 8 là mùa trái cây chín rộ; từ tháng 9 đến tháng 11 là mùa phù sa với cảnh quan sông nước ${PROVINCE_NAME} đặc sắc.`,
+      q: 'Thời điểm nào trong năm thích hợp nhất để đi các tuyến đường này?',
+      a: `Từ tháng 5 đến tháng 8 là mùa trái cây chín rộ; từ tháng 9 đến tháng 11 là mùa phù sa tại ${PROVINCE_NAME}.`,
     },
     {
       q: 'Các cung đường gợi ý có dễ tìm trạm xăng và điểm dừng chân nghỉ ngơi không?',
@@ -2244,8 +2284,8 @@ export interface TourismCatalogSchemaOptions {
 export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/du-lich')
   const total = options.totalCount ?? (options.items?.length || 0)
-  const title = `Du lịch ${PROVINCE_NAME} — Chỉ mục khám phá ${AREA_COUNT} vùng sông nước`
-  const desc = `Trải nghiệm bản địa, điểm tham quan sinh thái, di sản văn hóa, làng nghề và ẩm thực miệt vườn ${PROVINCE_NAME}.`
+  const title = `Du lịch ${PROVINCE_NAME} — Chỉ mục điểm đến ${AREA_COUNT} vùng sông nước`
+  const desc = `Điểm tham quan sinh thái, di sản văn hóa, làng nghề và ẩm thực miệt vườn ${PROVINCE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -2298,8 +2338,8 @@ export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOpti
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: `Danh mục điểm đến và trải nghiệm du lịch ${PROVINCE_NAME}`,
-    description: `Trải nghiệm bản địa, điểm tham quan, lưu trú, làng nghề và ẩm thực ${PROVINCE_NAME}.`,
+    name: `Danh mục điểm đến du lịch ${PROVINCE_NAME}`,
+    description: `Điểm tham quan, lưu trú, làng nghề và ẩm thực ${PROVINCE_NAME}.`,
     numberOfItems: total,
     itemListElement: itemListElements,
   }

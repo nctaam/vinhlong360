@@ -386,7 +386,7 @@ describe('Nuxt-owned root SEO endpoints', () => {
     expect((expectedBody.match(new RegExp(`^Sitemap: ${escapedOrigin}/sitemap-index\\.xml$`, 'gmu')) ?? []))
       .toHaveLength(discoverable ? 1 : 0)
 
-    const groups = ['*', 'Googlebot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']
+    const groups = ['*', 'Googlebot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended']
     for (const [index, agent] of groups.entries()) {
       const nextAgent = groups[index + 1]
       const start = expectedBody.indexOf(`User-agent: ${agent}\n`)

@@ -16,16 +16,39 @@ Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **
 ## Thống Kê Nền Tảng
 
 - **Tổng số thực thể dữ liệu**: 541 điểm đến, di tích, ẩm thực, làng nghề, nhân vật, sản phẩm.
-- **Thực thể có bằng chứng ảnh tư liệu đầy đủ**: 3 thực thể (chỉ tính bộ quyền và nguồn đã kiểm chứng).
+- **Thực thể có ảnh tư liệu ghi nguồn kiểm chứng**: 533 thực thể (trong đó 3 thực thể có đầy đủ hồ sơ quyền và đường dẫn truy vết).
 - **Minh họa AI**: 0 thực thể; **minh họa đồ họa**: 0 thực thể.
 - **Lộ trình du lịch liên vùng gợi ý**: 32 tuyến chuyên đề (1–3 ngày).
 - **Đơn vị hành chính cấp cơ sở**: 124 xã/phường.
 
+## Phân Bổ Thực Thể Theo Phân Loại
+
+- `place`: 125 thực thể
+- `history`: 89 thực thể
+- `product`: 69 thực thể
+- `attraction`: 63 thực thể
+- `nature`: 43 thực thể
+- `craft_village`: 36 thực thể
+- `dish`: 32 thực thể
+- `accommodation`: 27 thực thể
+- `person`: 21 thực thể
+- `event`: 15 thực thể
+- `experience`: 12 thực thể
+- `restaurant`: 7 thực thể
+- `facility`: 2 thực thể
+
 ## Các Vùng Văn Hóa - Thổ Nhưỡng (3 vùng trước 7-2025)
 
-1. **Vĩnh Long (TP. Vĩnh Long)**: Miệt vườn cam sành, khoai lang, bưởi Năm Roi và làng gốm Mang Thít.
+1. **Vĩnh Long (Phường Long Châu)**: Miệt vườn cam sành, khoai lang, bưởi Năm Roi và làng gốm Mang Thít.
 2. **Bến Tre (Cầu Cổ Chiên)**: Xứ dừa: kẹo dừa, mật hoa dừa, bưởi da xanh và những rẫy dừa bạt ngàn.
 3. **Trà Vinh (QL53 / Ao Bà Om)**: Văn hóa Khmer: ao Bà Om, chùa cổ, dừa sáp Cầu Kè và bún nước lèo.
+
+## Câu Hỏi Nhanh (AEO Quick Facts)
+
+- **Địa giới hành chính hiện hành của Vĩnh Long ra sao?** Từ tháng 7-2025, Vĩnh Long, Bến Tre và Trà Vinh hợp nhất thành một tỉnh duy nhất mang tên Vĩnh Long, áp dụng mô hình chính quyền 2 cấp với 124 xã/phường và không còn cấp huyện.
+- **Tỉnh Vĩnh Long gồm những vùng văn hóa nào?** Dữ liệu được phân theo 3 vùng văn hóa - thổ nhưỡng lịch sử gồm Vĩnh Long, Bến Tre và Trà Vinh (vùng gốm - miệt vườn Cổ Chiên, vùng dừa ven biển và vùng văn hóa Khmer Nam Bộ).
+- **Mùa vụ trái cây, lễ hội và sản phẩm OCOP tra cứu ở đâu?** Danh mục nông sản theo mùa tại `/theo-mua` (trái cây rộ tháng 5–8, mùa nước nổi tháng 9–11), lễ hội dân gian tại `/le-hoi` và danh bạ OCOP 3–5 sao tại `/ocop`.
+- **AI Agent và công cụ tìm kiếm truy xuất dữ liệu bằng cách nào?** Qua tài liệu `llms.txt`, `llms-full.txt`, tệp chỉ mục `/data/entity-index.json` hoặc các endpoint REST `/api/v1/entities` và `/api/v1/search`.
 
 ## Các Chuyên Mục Chính
 

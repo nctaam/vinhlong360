@@ -178,8 +178,17 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
 
       const webpage = homeGraph['@graph'].find((n: any) => n['@type'] === 'WebPage')
       expect(webpage).toBeDefined()
-      expect(webpage.speakable.cssSelector).toContain('.home-aeo-plaque__dek')
-      expect(webpage.speakable.cssSelector).toContain('.home-aeo-plaque__title')
+      expect(webpage.speakable.cssSelector).toContain('.hero-lead')
+      expect(webpage.speakable.cssSelector).toContain('.catalog-aeo-plaque__title')
+      expect(webpage.speakable.cssSelector).toContain('.catalog-aeo-plaque__dek')
+
+      const dataset = homeGraph['@graph'].find((n: any) => n['@type'] === 'Dataset')
+      expect(dataset).toBeDefined()
+      expect(dataset.distribution.map((d: any) => d.contentUrl)).toEqual([
+        `${SITE_URL}/llms.txt`,
+        `${SITE_URL}/llms-full.txt`,
+        `${SITE_URL}/data/entity-index.json`,
+      ])
 
       const eventsList = homeGraph['@graph'].find((n: any) => n['@id'] === `${SITE_URL}/#upcoming-events`)
       expect(eventsList).toBeDefined()
@@ -715,6 +724,51 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
 
       const faq = graph['@graph'].find((n: any) => n['@type'] === 'FAQPage')
       expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3)
+    })
+  })
+
+  describe('Phase 3 GEO/AIO/AEO Machine-Readable & Speakable DOM Parity Gate', () => {
+    it('publishes Dataset schema with LLMs/JSON distributions on Home & About and declares alternate links in nuxt.config.ts', () => {
+      const nuxtConfig = doc('nuxt.config.ts')
+      expect(nuxtConfig).toContain("rel: 'alternate', type: 'text/plain', title: 'LLMs Knowledge Summary'")
+      expect(nuxtConfig).toContain('/llms.txt')
+      expect(nuxtConfig).toContain('/llms-full.txt')
+
+      const aboutGraph = buildAboutPageSchemaGraph()
+      const dataset = aboutGraph['@graph'].find((n: any) => n['@type'] === 'Dataset')
+      expect(dataset).toBeDefined()
+      expect(dataset.isAccessibleForFree).toBe(true)
+      expect(dataset.distribution.map((d: any) => d.contentUrl)).toContain(`${SITE_URL}/llms.txt`)
+      expect(dataset.distribution.map((d: any) => d.contentUrl)).toContain(`${SITE_URL}/llms-full.txt`)
+      expect(dataset.distribution.map((d: any) => d.contentUrl)).toContain(`${SITE_URL}/data/entity-index.json`)
+    })
+
+    it('keeps 100% DOM parity between Home & Detail SpeakableSpecification cssSelectors and rendered markup', () => {
+      const indexSrc = doc('pages/index.vue')
+      const plaqueSrc = doc('components/CatalogAeoPlaque.vue')
+      const detailSrc = doc('pages/dia-diem/[id].vue')
+      const summarySrc = doc('components/DetailAeoSummary.vue')
+
+      const homeGraph = buildHomeSchemaGraph({ upcomingEvents: [] })
+      const homeWebPage = homeGraph['@graph'].find((n: any) => n['@type'] === 'WebPage')
+      for (const sel of homeWebPage.speakable.cssSelector as string[]) {
+        if (sel.startsWith('.')) {
+          const cls = sel.slice(1)
+          expect(indexSrc.includes(cls) || plaqueSrc.includes(cls), `Missing home speakable class: ${sel}`).toBe(true)
+        }
+      }
+
+      const detailGraph = buildEntityDetailSchemaGraph({
+        entity: { id: 'e-1', type: 'attraction', name: 'Test Point', summary: 'Mô tả điểm đến' },
+      })
+      const detailWebPage = detailGraph!['@graph'].find((n: any) => n['@type'] === 'WebPage')
+      expect(detailWebPage.speakable.cssSelector).not.toContain('.highlights')
+      for (const sel of detailWebPage.speakable.cssSelector as string[]) {
+        if (sel.startsWith('.')) {
+          const cls = sel.slice(1)
+          expect(detailSrc.includes(cls) || summarySrc.includes(cls), `Missing detail speakable class: ${sel}`).toBe(true)
+        }
+      }
     })
   })
 })

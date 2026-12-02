@@ -71,6 +71,57 @@ def test_llms_output_does_not_invent_press_credits(tmp_path: Path) -> None:
     assert "Unknown" not in full
 
 
+def test_llms_reports_attributed_documentary_photos_counts_and_aeo_facts(tmp_path: Path) -> None:
+    candidate_json = tmp_path / "candidate-attr.json"
+    payload = {
+        "entities": [
+            {
+                "id": "doc-1",
+                "type": "attraction",
+                "name": "Di tích X",
+                "summary": "Di tích lịch sử cấp tỉnh.",
+                "attributes": {
+                    "image_type": "documentary",
+                    "is_verified_photo": True,
+                    "image_author": "Nguyễn Văn A",
+                    "image_source": "Báo Vĩnh Long",
+                    "image_license": "Bản quyền thuộc Báo Vĩnh Long",
+                },
+            },
+            {
+                "id": "bad-doc",
+                "type": "dish",
+                "name": "Món Y",
+                "summary": "Món ăn dân dã.",
+                "attributes": {
+                    "image_type": "documentary",
+                    "is_verified_photo": True,
+                    "image_author": "Unknown",
+                    "image_source": "Google Images",
+                    "image_license": "Unknown",
+                },
+            },
+        ],
+        "relationships": [],
+        "itineraries": [],
+    }
+    candidate_json.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    outputs = generate_llms(candidate_json, tmp_path / "out-attr")
+    llms_txt = outputs["llms"].read_text(encoding="utf-8")
+    llms_full = outputs["llms_full"].read_text(encoding="utf-8")
+
+    assert "1 thực thể (trong đó 0 thực thể có đầy đủ hồ sơ quyền" in llms_txt
+    assert "## Phân Bổ Thực Thể Theo Phân Loại" in llms_txt
+    assert "`attraction`: 1 thực thể" in llms_txt
+    assert "## Câu Hỏi Nhanh (AEO Quick Facts)" in llms_txt
+    assert "TP. Vĩnh Long" not in llms_txt
+
+    assert "Ảnh tư liệu ghi nguồn**: Nguyễn Văn A · Báo Vĩnh Long (Bản quyền thuộc Báo Vĩnh Long)" in llms_full
+    assert "Chưa có ảnh đã xác minh nguồn gốc" in llms_full
+    assert "Google Images" not in llms_full
+    assert "Unknown" not in llms_full
+
+
 def test_llms_cli_requires_explicit_paths_and_help_is_read_only(tmp_path: Path) -> None:
     script = Path(__file__).resolve().parents[1] / "scripts/generate_llms_txt.py"
     refused = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, encoding="utf-8")
