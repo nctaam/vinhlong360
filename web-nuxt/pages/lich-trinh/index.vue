@@ -242,7 +242,7 @@
         },
         {
           heading: 'Nhịp Điệu Nhiều Ngày (Hành trình Liên vùng)',
-          text: 'Cung đường liên thông 3 vùng địa hạt kết nối di sản lò gạch Mang Thít, làng hoa Cái Mơn và quần thể chùa Khmer cổ kính.',
+          text: 'Cung đường liên thông 3 vùng địa hạt kết nối di sản lò gạch Mang Thít, làng hoa Cái Mơn và quần thể chùa Khmer lâu đời.',
         },
       ]"
       cta-to="/tao-lich-trinh"

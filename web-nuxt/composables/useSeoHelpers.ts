@@ -1691,7 +1691,7 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
   const defaultFaqs = [
     {
       q: `Mùa trái cây rộ nhất tại ${PROVINCE_NAME} diễn ra vào những tháng nào?`,
-      a: `Thời điểm trái cây trĩu cành và mùa vụ ngon nhất tại ${PROVINCE_NAME} thường tập trung từ tháng 5 đến tháng 8 tại các nhà vườn sinh thái ven sông.`,
+      a: `Thời điểm trái cây chín rộ và mùa vụ ngon nhất tại ${PROVINCE_NAME} thường tập trung từ tháng 5 đến tháng 8 tại các nhà vườn sinh thái ven sông.`,
     },
     {
       q: `Đến ${PROVINCE_NAME} vào mùa nước nổi (tháng 9 đến tháng 11) có gì nổi bật?`,

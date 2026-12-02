@@ -317,7 +317,7 @@ const catalogAeoEntries = [
   },
   {
     heading: 'Vương quốc gốm đỏ Mang Thít — Long Hồ',
-    text: 'Quần thể hơn 1.000 lò gạch gốm đỏ rực rỡ dọc kênh Thầy Cai. Di sản công nghiệp bản địa trăm năm quy mô hiếm có vùng Đồng bằng sông Cửu Long.',
+    text: 'Quần thể hơn 1.000 lò gạch gốm đỏ nung dọc kênh Thầy Cai. Di sản công nghiệp bản địa trăm năm quy mô hiếm có vùng Đồng bằng sông Cửu Long.',
   },
   {
     heading: 'Vùng trái cây & sắc tộc Tam Bình — Trà Ôn',

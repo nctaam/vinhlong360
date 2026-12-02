@@ -280,7 +280,7 @@
       <div class="sediment-head sediment-head-first"><h2>Văn hoá lễ hội Vĩnh Long</h2></div>
       <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi giao thoa của ba nền văn hoá: Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt với nhiều sắc thái văn hoá đa dạng.</p>
       <blockquote class="pull-quote">
-        Từ đình miếu Kinh ven sông đến chùa Khmer tháp nhọn, từ hội quán Hoa rực rỡ đèn lồng đến giỗ kỵ danh nhân — lễ hội ở đây không chỉ là dịp vui mà là sợi dây kết nối cộng đồng qua nhiều thế hệ.
+        Từ đình miếu Kinh ven sông đến chùa Khmer tháp nhọn, từ hội quán Hoa treo đèn lồng đến giỗ kỵ danh nhân — lễ hội ở đây không chỉ là dịp vui mà là sợi dây kết nối cộng đồng qua nhiều thế hệ.
         <cite>— Ban biên tập vinhlong360 · Ký sự di sản văn hóa</cite>
       </blockquote>
 
@@ -358,7 +358,7 @@ function clearFilters() {
 const festivalAeoEntries = [
   {
     heading: 'Lễ hội Kỳ Yên & đình miếu người Kinh',
-    text: 'Cầu quốc thái dân an, phong điều vũ thuận. Diễn ra trang nghiêm tại các đình làng cổ kính với nghi thức rước sắc thần, lễ tế tiền hiền và nghệ thuật hát bội truyền thống.',
+    text: 'Cầu quốc thái dân an, phong điều vũ thuận. Diễn ra trang nghiêm tại các đình làng lâu năm với nghi thức rước sắc thần, lễ tế tiền hiền và nghệ thuật hát bội truyền thống.',
   },
   {
     heading: 'Lễ Tết Chôl Chnăm Thmây & Ok Om Bok người Khmer',

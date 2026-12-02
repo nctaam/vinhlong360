@@ -156,7 +156,7 @@ const ICONS: Record<string, string> = {
     `<line x1="5" y1="41" x2="43" y2="41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` +
     `<line x1="10" y1="39" x2="10" y2="43" stroke="currentColor" stroke-width="1.5"/>` +
     `<line x1="38" y1="39" x2="38" y2="43" stroke="currentColor" stroke-width="1.5"/>`,
-  // Craft: Lò gạch nung gốm đỏ Mang Thít hình vòm cổ kính
+  // Craft: Lò gạch nung gốm đỏ Mang Thít hình vòm lâu năm
   craft:
     `<path d="M16 42 L18 20 C18 14 22 10 24 10 C26 10 30 14 32 20 L34 42 Z" fill="rgba(255,255,255,.28)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>` +
     `<path d="M21 42 V32 C21 30 22.5 28 24 28 C25.5 28 27 30 27 32 V42 Z" fill="rgba(255,255,255,.45)"/>` +

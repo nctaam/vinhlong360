@@ -275,7 +275,7 @@ const catalogAeoEntries = [
   },
   {
     heading: 'Tháng 11 – 1: Sắc hoa chợ nổi & lễ hội đón xuân',
-    text: 'Làng hoa kiểng Chợ Lách rực rỡ tàu bè, dưa hấu Tết dọc bờ sông và các ngày hội văn hóa, hội chùa rộn rã đầu xuân.',
+    text: 'Làng hoa kiểng Chợ Lách tấp nập tàu bè, dưa hấu Tết dọc bờ sông và các ngày hội văn hóa, hội chùa rộn rã đầu xuân.',
   },
 ]
 
@@ -333,9 +333,9 @@ const seasonIcon = computed(() => SEASON_ICONS[month.value - 1] || 'calendar')
 function quarterOf(m: number) {
   if (m >= 1 && m <= 3) return { key: 'spring', tag: 'mùa xuân miệt vườn', note: 'Tiết trời mát mẻ, hợp đạp xe nhà vườn và chèo xuồng sông nước.' }
   if (m >= 4 && m <= 5) return { key: 'bloom', tag: 'đầu mùa nắng', note: 'Vườn cây rộn ràng vào vụ — thời điểm dạo chơi, ngắm cảnh dễ chịu.' }
-  if (m >= 6 && m <= 8) return { key: 'summer', tag: 'cao điểm mùa hè', note: 'Nắng vàng rực rỡ, nhiều đặc sản vào chính vụ nhất trong năm.' }
-  if (m >= 9 && m <= 10) return { key: 'harvest', tag: 'mùa thu hoạch', note: 'Đồng quê trĩu quả, hợp tham quan miệt vườn và ăn trái cây tại chỗ.' }
-  return { key: 'flood', tag: 'mùa nước nổi', note: 'Sông nước mênh mang — mùa của bông điên điển, cá linh non và những chuyến xuồng đồng.' }
+  if (m >= 6 && m <= 8) return { key: 'summer', tag: 'cao điểm mùa hè', note: 'Nắng vàng rõ, nhiều đặc sản vào chính vụ nhất trong năm.' }
+  if (m >= 9 && m <= 10) return { key: 'harvest', tag: 'mùa thu hoạch', note: 'Đồng quê vào mùa trái chín, hợp tham quan miệt vườn và ăn trái cây tại chỗ.' }
+  return { key: 'flood', tag: 'mùa nước nổi', note: 'Sông nước dâng cao — mùa của bông điên điển, cá linh non và những chuyến xuồng đồng.' }
 }
 const seasonQuarter = computed(() => quarterOf(month.value))
 

@@ -303,7 +303,7 @@ const CURATED_SUGGESTIONS = [
     tide: 'lon',
     category: 'Sinh thái Miệt vườn',
     title: 'Cù lao An Bình — Vườn chôm chôm & Bưởi Năm Roi',
-    snippet: 'Dải đất phù sa giữa hai nhánh sông Tiền và Cổ Chiên, vườn cây trái sum suê trĩu cành bốn mùa mát rượi.',
+    snippet: 'Dải đất phù sa giữa hai nhánh sông Tiền và Cổ Chiên, vườn cây trái xanh tốt sai quả quanh năm.',
     coords: '10.271° N, 105.989° E',
     to: '/dia-diem/cu-lao-an-binh',
     tag: 'OCOP 4 Sao',

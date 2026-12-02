@@ -380,7 +380,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
       entries: [
         {
           heading: 'Khoai lang tím mắm sống & Cá tai tượng',
-          text: 'Món ăn dân dã gắn liền với đồng đất Bình Tân và cá nuôi bè sông Cổ Chiên giòn rụm cuốn bánh tráng rau vườn.',
+          text: 'Món ăn dân dã gắn liền với đồng đất Bình Tân và cá nuôi bè sông Cổ Chiên giòn tan cuốn bánh tráng rau vườn.',
         },
         {
           heading: 'Lẩu mắm cá linh bông điên điển',
@@ -455,11 +455,11 @@ const aeoContent = computed<AeoDigestPayload>(() => {
       entries: [
         {
           heading: 'Cù lao An Bình sông Cổ Chiên',
-          text: 'Trải nghiệm dạo vườn chôm chôm, nhãn xuồng, hái trái tại chỗ và ngắm hoàng hôn rực rỡ trên sông Cổ Chiên.',
+          text: 'Dạo vườn chôm chôm, nhãn xuồng, hái trái tại chỗ và ngắm hoàng hôn trên sông Cổ Chiên.',
         },
         {
           heading: 'Rạch dừa nước & Chèo xuồng ba lá',
-          text: 'Len lỏi dưới rặng dừa nước mát rượi, hít thở bầu không khí trong lành nguyên sơ của miệt vườn châu thổ.',
+          text: 'Đi xuồng dưới rặng dừa nước mát mẻ, đón gió sông trong lành giữa miệt vườn châu thổ.',
         },
         {
           heading: 'Cồn Cò & Vườn chim tự nhiên',
@@ -479,7 +479,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
     entries: [
       {
         heading: 'Bưởi Năm Roi & Sầu riêng Ri6',
-        text: 'Trái cây bảo hộ chỉ dẫn địa lý PGI tép vàng óng và sầu riêng múi cơm khô vàng thơm béo ngậy miệt Cửu Long.',
+        text: 'Trái cây bảo hộ chỉ dẫn địa lý PGI tép vàng óng và sầu riêng múi cơm khô vàng thơm béo bùi miệt Cửu Long.',
       },
       {
         heading: 'Khoai lang tím Nhật & Cam sành Tam Bình',

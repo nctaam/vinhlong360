@@ -33,7 +33,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
       { name: 'Vườn bưởi Năm Roi', note: 'Đặc sản Vĩnh Long' },
       { name: 'Chợ Vĩnh Long', note: 'Mua đặc sản mang về' },
     ],
-    tips: 'Đi vào mùa chôm chôm (T5-T7) để tận hưởng trọn vẹn. Mang theo mũ, kem chống nắng.',
+    tips: 'Đi vào mùa chôm chôm (T5-T7) khi trái chín rộ. Mang theo mũ, kem chống nắng.',
   },
   {
     id: 'vong-dua-ben-tre',

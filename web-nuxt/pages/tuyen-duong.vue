@@ -164,11 +164,11 @@
       :entries="[
         {
           heading: 'Cung đường Cù lao An Bình &amp; Đò ngang sông Cổ Chiên',
-          text: 'Lộ trình len lỏi qua các liếp vườn cây trái trĩu cành, trải nghiệm qua phà An Bình ngắm toàn cảnh sông nước mênh mông.',
+          text: 'Lộ trình đi qua các liếp vườn cây trái sai quả, qua phà An Bình ngắm toàn cảnh sông nước rộng mở.',
         },
         {
           heading: 'Cung đường Di sản Gốm đỏ Mang Thít (ĐT 902)',
-          text: 'Chạy xe dọc kênh Thầy Cai chiêm ngưỡng hàng ngàn mái lò nung gạch đất nung rêu phong cổ kính độc bản phương Nam.',
+          text: 'Chạy xe dọc kênh Thầy Cai ngắm hàng ngàn mái lò nung gạch đất nung rêu phong lâu đời vùng Mang Thít.',
         },
         {
           heading: 'Hành trình Liên Vùng Ba Con Sông (Tiền – Cổ Chiên – Hậu)',

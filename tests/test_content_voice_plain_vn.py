@@ -182,3 +182,73 @@ def test_r50_2_flags_wave29_tier2_pr_slop_in_data(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert _content_check(clean_only).run(files=None)["count"] == 0
+
+
+def test_r50_2_flags_wave30_tier3_pr_slop_and_image_caption(tmp_path: Path) -> None:
+    data_file = tmp_path / "web" / "data.json"
+    data_file.parent.mkdir(parents=True, exist_ok=True)
+    data_file.write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "slop-w30",
+                        "type": "attraction",
+                        "name": "Điểm tham quan mẫu",
+                        "summary": (
+                            "Nhịp sống chậm rãi và hành trình trải nghiệm giúp tận hưởng trọn vẹn "
+                            "hồn cốt nơi chốn dừng chân này."
+                        ),
+                        "description": (
+                            "Công trình mang dấu ấn thời gian với kiến trúc uy nghi và không gian thanh tịnh, "
+                            "là tuyệt tác giữa vùng sông nước lung linh huyền ảo, quyến rũ say đắm lòng người "
+                            "và níu chân du khách quên lối về. Đây là điểm vươn mình hớp hồn, không thể bỏ qua "
+                            "cùng nhiều mỹ vị."
+                        ),
+                        "attributes": {
+                            "image_caption": "Bến nước thanh bình tại làng nghề trứ danh giữa không gian thanh tịnh.",
+                            "image_author": "Tuyệt tác Studio",
+                            "image_source": "Ảnh Mỹ Vị",
+                            "image_license": "Lung Linh CC-BY",
+                            "image_source_url": "https://example.org/vuon-minh-huyen-ao",
+                        },
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = _content_check(tmp_path).run(files=None)
+    assert res["count"] == 21
+
+    clean_caption = tmp_path / "clean_caption"
+    (clean_caption / "web").mkdir(parents=True, exist_ok=True)
+    (clean_caption / "web" / "data.json").write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "clean-w30",
+                        "type": "attraction",
+                        "name": "Bến đò An Bình",
+                        "summary": "Bến đò ngang nối cù lao An Bình với đất liền.",
+                        "description": "Khách đi phà qua sông Cổ Chiên mất khoảng mười phút.",
+                        "attributes": {
+                            "image_caption": "Bến phà An Bình buổi sáng đón khách qua cù lao.",
+                            "image_author": "Tuyệt tác Studio",
+                            "image_source": "Báo địa phương",
+                            "image_license": "Bản quyền tác giả",
+                            "image_source_url": "https://example.org/vuon-minh",
+                        },
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    assert _content_check(clean_caption).run(files=None)["count"] == 0

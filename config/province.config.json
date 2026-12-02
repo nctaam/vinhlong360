@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "621ad55653b84a2e6a166f27bfcba1c8d857b4c913fdbb821f26811bcb4f683b",
-    "dbSha256": "ed384a4b0ce7e54ec7a62ce87dcec2be36891a7682e4fe5900bfe3b0393b4e23"
+    "dataJsonSha256": "68026933fbfb10a493f5f75bba0a06b037468a2eab02e7f4cefe903c5b49c185",
+    "dbSha256": "a0c66e0355960cf9c3d6b63a27651eea09bec6257ea96643d32d49d2a4f05964"
   },
   "map": {
     "center": [
@@ -969,5 +969,7 @@
         "type": "event"
       }
     ]
-  }
+  },
+  "qa": [],
+  "provinceHighlights": []
 }

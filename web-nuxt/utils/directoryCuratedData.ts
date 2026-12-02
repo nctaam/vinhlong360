@@ -207,7 +207,7 @@ export const craftArtisans: GazetteerEntry[] = [
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
     address: 'Ấp Bình Lương, Xã An Bình, Cù lao An Bình',
     phone: '0270 3858 965',
-    notes: 'Ngôi cổ tự hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tinh xảo.',
+    notes: 'Ngôi cổ tự hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tỉ mỉ.',
     tag: 'Di tích Quốc gia',
   },
   {
@@ -235,7 +235,7 @@ export const craftArtisans: GazetteerEntry[] = [
     name: 'Chùa Kompongnikrodha (Chùa Hang Trà Vinh)',
     lead: 'Ban Quản trị Chùa Kompongnikrodha',
     locality: 'Thị trấn Châu Thành, tỉnh Vĩnh Long',
-    address: 'Khóm 4, Thị trấn Châu Thành, vùng Trà Vinh (Cổng vòm hình hang động cổ kính)',
+    address: 'Khóm 4, Xã Châu Thành, vùng Trà Vinh (Cổng vòm hình hang động lâu năm)',
     phone: '0294 3872 384',
     notes: 'Ngôi chùa Khmer cổ khởi lập năm 1637, quen thuộc với xưởng điêu khắc gỗ thủ công của các chư tăng và đàn chim di trú trong rừng cây sao dầu cổ thụ.',
     tag: 'Chùa Khmer cổ tự',
@@ -270,7 +270,7 @@ export const orchardOwners: GazetteerEntry[] = [
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
     address: 'Tổ 14, Ấp An Thuận, Xã An Bình, Cù lao An Bình',
     phone: '0270 6277 277',
-    notes: 'Khu sinh thái miệt vườn ven sông Tiền, vườn chôm chôm, dâu da, bưởi trĩu quả cùng các hoạt động tát mương bắt cá, chèo xuồng ba lá.',
+    notes: 'Khu sinh thái miệt vườn ven sông Tiền, vườn chôm chôm, dâu da, bưởi nhiều trái cùng các hoạt động tát mương bắt cá, chèo xuồng ba lá.',
     tag: 'Du lịch miệt vườn',
   },
   {
@@ -280,7 +280,7 @@ export const orchardOwners: GazetteerEntry[] = [
     locality: 'Xã Mỹ Hòa, tỉnh Vĩnh Long',
     address: 'Ven sông Hậu, Xã Mỹ Hòa',
     phone: '0270 3851 123',
-    notes: 'Vựa bưởi Năm Roi không hạt ruột vàng mọng nước trĩu cành phù sa bãi bồi ven sông Hậu.',
+    notes: 'Vựa bưởi Năm Roi không hạt ruột vàng mọng nước sai quả phù sa bãi bồi ven sông Hậu.',
     tag: 'Bưởi Năm Roi PGI',
   },
   {

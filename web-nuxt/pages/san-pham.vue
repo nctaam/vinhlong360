@@ -78,7 +78,7 @@
          mạch editorial làm callout (props tĩnh, an toàn dưới v-once). -->
     <section v-once class="page-article editorial-body reveal">
       <h2 class="sediment-head">Đặc sản vùng sông nước</h2>
-      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long — miệt vườn nằm trọn giữa hai nhánh sông Tiền, sông Hậu — góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh hiếm có, hay bánh tráng Mỹ Lồng giòn rụm nướng than.</p>
+      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long — miệt vườn nằm trọn giữa hai nhánh sông Tiền, sông Hậu — góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh hiếm có, hay bánh tráng Mỹ Lồng giòn xốp nướng than.</p>
       <blockquote class="pull-quote">Mỗi sản phẩm gắn liền với một vùng đất, một mùa vụ và quy trình làm nghề riêng.</blockquote>
       <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm) — đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
 
@@ -255,7 +255,7 @@ const ocopCount = computed(() => allEntities.value.filter((e: Entity) => isOcopC
 const catalogAeoEntries = [
   {
     heading: 'Bưởi Năm Roi Bình Minh & Sầu riêng Ri6 Quới Thiện',
-    text: 'Vùng đất cù lao màu mỡ phù sa sông Hậu kiến tạo nên hương vị bưởi vỏ mỏng không hạt ngọt thanh cùng múi sầu riêng vàng ươm cơm dày béo ngậy.',
+    text: 'Vùng đất cù lao màu mỡ phù sa sông Hậu tạo nên hương vị bưởi vỏ mỏng không hạt ngọt thanh cùng múi sầu riêng vàng ươm cơm dày béo bùi.',
   },
   {
     heading: 'Cam sành Tam Bình & Khoai lang tím Bình Tân',

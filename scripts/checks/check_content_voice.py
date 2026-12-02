@@ -111,6 +111,25 @@ DATA_SLANG = [
     r"(?i)là một trong những",
     r"(?i)lưu giữ (?:nhiều |những )?(?:giá trị|nét)",
     r"(?i)\bthưởng thức\b",
+    # Wave 30 Tier-3 PR cliche lock
+    r"(?i)nhịp sống chậm rãi",
+    r"(?i)(?:giữ|níu) chân du khách",
+    r"(?i)chốn dừng chân",
+    r"(?i)tận hưởng trọn vẹn",
+    r"(?i)dấu ấn thời gian",
+    r"(?i)kiến trúc uy nghi",
+    r"(?i)không gian thanh tịnh",
+    r"(?i)\btuyệt tác\b",
+    r"(?i)\bmỹ vị\b",
+    r"(?i)quên lối về",
+    r"(?i)\bhớp hồn\b",
+    r"(?i)say đắm lòng người",
+    r"(?i)không thể bỏ (?:qua|lỡ)",
+    r"(?i)\bvươn mình\b",
+    r"(?i)\bhồn cốt\b",
+    r"(?i)\blung linh\b",
+    r"(?i)\bhuyền ảo\b",
+    r"(?i)hành trình trải nghiệm",
 ]
 _DEFAULT_OUT_OF_PROVINCE = [r"Cái Bè", r"Lai Vung", r"Định Yên"]
 _DEFAULT_OUT_OF_PROVINCE_MSG = "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"
@@ -142,7 +161,7 @@ DATA_REL = "web/data.json"
 SKIP_KEY = re.compile(
     r"^(id|type|placeid|area|slug|legacyarea|status|verified|parentid|confidence|"
     r"level|createdat|updatedat|verifiedat|created_at|sub_category|schema_type)$"
-    r"|source|url|coord|province|image|link|website",
+    r"|source|url|coord|province|image(?!_caption\b)|link|website",
     re.I,
 )
 

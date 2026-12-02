@@ -251,7 +251,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Cam sành Trà Ôn đất phù sa',
-        desc: 'Cam sành trồng trên dải đất phù sa cổ ven sông Măng Thít, tép mọng nước đậm đà vị ngọt thanh.',
+        desc: 'Cam sành trồng trên dải đất phù sa cổ ven sông Măng Thít, tép mọng nước ngọt thanh.',
         badge: 'OCOP',
         season: 'Tháng 10 – Giêng âm lịch',
       },
@@ -273,7 +273,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Tàu hũ ky làng nghề Mỹ Hòa',
-        desc: 'Làng nghề hàng trăm năm lửa đỏ, làm từ hạt đậu nành nguyên chất thơm bùi giòn rụm.',
+        desc: 'Làng nghề hàng trăm năm lửa đỏ, làm từ hạt đậu nành nguyên chất thơm bùi giòn tan.',
         badge: 'Di sản Quốc gia',
       },
       {
@@ -315,7 +315,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Gốm đỏ Di sản Đương đại',
-        desc: 'Đất sét đỏ trầm tích nung lò truyền thống rực lửa trăm năm dọc dải kênh Thầy Cai cổ kính.',
+        desc: 'Đất sét đỏ trầm tích nung lò truyền thống rực lửa trăm năm dọc dải kênh Thầy Cai lâu đời.',
         badge: 'Di sản',
         season: 'Quanh năm bên dòng Thầy Cai',
       },
@@ -336,7 +336,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Khoai lang tím Nhật Bình Tân',
-        desc: 'Củ khoai ruột tím thẫm đậm đà tinh bột, xuất khẩu toàn cầu và được bảo hộ chỉ dẫn địa lý.',
+        desc: 'Củ khoai ruột tím thẫm giàu tinh bột, xuất khẩu nhiều thị trường và được bảo hộ chỉ dẫn địa lý.',
         badge: 'Chỉ dẫn PGI',
         season: 'Thu hoạch tháng 11 – 3',
       },
@@ -357,12 +357,12 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Cam sành Tam Bình ruột vàng',
-        desc: 'Trái to vỏ sần mọng nước, tép cam vàng óng đậm đà được ưa chuộng khắp các tỉnh phía Nam.',
+        desc: 'Trái to vỏ sần mọng nước, tép cam vàng óng ngọt dịu được ưa chuộng khắp các tỉnh phía Nam.',
         badge: 'OCOP 4 sao',
       },
       {
         title: 'Lúa thảo dược tím Ba Loan',
-        desc: 'Hạt gạo giàu vi lượng dinh dưỡng canh tác tự nhiên trên đồng đất phù sa trù phú.',
+        desc: 'Hạt gạo giàu vi lượng dinh dưỡng canh tác tự nhiên trên đồng đất phù sa màu mỡ.',
         badge: 'OCOP',
       },
       {
@@ -377,17 +377,17 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Xoài cát núm Trung Thành',
-        desc: 'Thịt chắc mịn thơm lừng, vị ngọt đậm quyến rũ đạt chứng nhận OCOP tiêu biểu của huyện.',
+        desc: 'Thịt chắc mịn, vị ngọt đậm đạt chứng nhận OCOP tiêu biểu địa phương.',
         badge: 'OCOP',
       },
       {
         title: 'Bánh tráng dừa nướng Trung Ngãi',
-        desc: 'Bánh tráng béo ngậy nước cốt dừa nướng trên bếp than hồng giòn rụm thơm lừng.',
+        desc: 'Bánh tráng béo vị nước cốt dừa nướng trên bếp than hồng giòn xốp dậy mùi thơm.',
         badge: 'Đặc sản',
       },
       {
         title: 'Chiếu lác Tân Duyệt Vũng Liêm',
-        desc: 'Làng nghề dệt chiếu cói dẻo dai in hoa rực rỡ mang đậm phong vị thủ công Nam Bộ.',
+        desc: 'Làng nghề dệt chiếu cói dẻo dai in hoa nhiều màu mang đậm phong vị thủ công Nam Bộ.',
         badge: 'Làng nghề',
       },
     ]
@@ -412,7 +412,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
   return [
     {
       title: 'Bánh tét 3 màu nghệ nhân',
-      desc: 'Nếp dẻo thơm quyện lá cẩm tím, lá dứa xanh biếc và nhân đậu xanh thịt mỡ đậm đà.',
+      desc: 'Nếp dẻo thơm quyện lá cẩm tím, lá dứa xanh và nhân đậu xanh thịt mỡ béo vừa.',
       badge: 'OCOP',
     },
     {
@@ -422,7 +422,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     },
     {
       title: 'Cá tai tượng chiên xù miệt vườn',
-      desc: 'Vảy cá giòn rụm cuốn bánh tráng rau rừng chấm nước mắm me quen thuộc ở vùng sông nước.',
+      desc: 'Vảy cá giòn tan cuốn bánh tráng rau rừng chấm nước mắm me quen thuộc ở vùng sông nước.',
       badge: 'Ẩm thực',
     },
   ]
@@ -463,7 +463,7 @@ const transitGuide = computed<TransitGuide>(() => {
     return {
       kicker: 'Dọc Kênh Thầy Cai',
       detail:
-        'Tuyến ĐT 902 chạy dọc bờ kênh Thầy Cai ngắm nhìn hàng ngàn lò gạch gốm đỏ cổ kính. Đường nhựa thông thoáng thuận tiện cho ô tô 4–16 chỗ và xe máy. Có thể thuê tàu du lịch từ bến sông để chiêm ngưỡng vương quốc gốm từ mặt nước.',
+        'Tuyến ĐT 902 chạy dọc bờ kênh Thầy Cai ngắm nhìn hàng ngàn lò gạch gốm đỏ lâu đời. Đường nhựa thông thoáng thuận tiện cho ô tô 4–16 chỗ và xe máy. Có thể thuê tàu du lịch từ bến sông để ngắm khu lò gốm từ mặt nước.',
       vehicle: 'Ô tô · Xe máy · Thuyền vỏ lãi',
       tide: 'ĐT 902 cao ráo quanh năm',
     }
@@ -483,7 +483,7 @@ const transitGuide = computed<TransitGuide>(() => {
     return {
       kicker: 'Vành đai Sông Măng Thít',
       detail:
-        'Trục ĐT 904 và ĐT 905 kết nối các vựa cam sành và miệt vườn trù phú. Đường nông thôn mới rộng rãi, ô tô dưới 16 chỗ tiếp cận dễ dàng. Vào dịp triều cường ngày rằm và mùng một âm lịch, du khách nên chú ý quan sát mé đường ven rạch.',
+        'Trục ĐT 904 và ĐT 905 kết nối các vựa cam sành và miệt vườn màu mỡ. Đường nông thôn mới rộng rãi, ô tô dưới 16 chỗ tiếp cận dễ dàng. Vào dịp triều cường ngày rằm và mùng một âm lịch, du khách nên chú ý quan sát mé đường ven rạch.',
       vehicle: 'Ô tô dưới 16 chỗ · Xe máy',
       tide: 'Triều cường nhẹ mé rạch ngày rằm',
     }

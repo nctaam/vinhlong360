@@ -52,7 +52,7 @@
         },
         {
           heading: 'Vùng Văn Hóa Khmer &amp; Biển Phù Sa (Trà Vinh trước 7-2025)',
-          text: 'Không gian trầm mặc hơn 140 ngôi chùa Nam tông Khmer, quần thể di tích Ao Bà Om, biển Ba Động và trái dừa sáp Cầu Kè.',
+          text: 'Quần thể yên lặng hơn 140 ngôi chùa Nam tông Khmer, thắng cảnh Ao Bà Om, biển Ba Động và trái dừa sáp Cầu Kè.',
         },
       ]"
       cta-to="/tim-kiem"
