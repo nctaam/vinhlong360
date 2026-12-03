@@ -1,0 +1,521 @@
+{
+  "wave": 33,
+  "commit": 1,
+  "notes": "Multi-source HTTP-200 cleanup + enrichment for 32 attraction/nature/experience/facility entities + weak/Wiki/1-source upgrades.",
+  "entities": {
+    "cho-cai-von": {
+      "source": [
+        "https://baovinhlong.com.vn/vinh-long-dat-nuoc-con-nguoi/202509/ve-cai-von-thuong-thuc-dac-san-ben-song-hau-6fe03cd/",
+        "https://nhandan.vn/vinh-long-nghe-lam-tau-hu-ky-xa-my-hoa-duoc-cong-nhan-di-san-van-hoa-quoc-gia-post746069.html"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/vinh-long-dat-nuoc-con-nguoi/202509/ve-cai-von-thuong-thuc-dac-san-ben-song-hau-6fe03cd/",
+            "title": "Về Cái Vồn dùng đặc sản bên sông Hậu — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://nhandan.vn/vinh-long-nghe-lam-tau-hu-ky-xa-my-hoa-duoc-cong-nhan-di-san-van-hoa-quoc-gia-post746069.html",
+            "title": "Nghề làm tàu hũ ky xã Mỹ Hòa được công nhận di sản văn hóa quốc gia — Báo Nhân Dân"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Về Cái Vồn dùng đặc sản bên sông Hậu — Báo Vĩnh Long; Nghề làm tàu hũ ky xã Mỹ Hòa được công nhận di sản văn hóa quốc gia — Báo Nhân Dân."
+      },
+      "description": "## Chợ đầu mối nông sản ven nhánh sông Hậu\n\nChợ Cái Vồn (nay là chợ Bình Minh) nằm tại Phường Cái Vồn, tỉnh Vĩnh Long (vùng Bình Minh trước tháng 7/2025), bên bờ nhánh sông Cái Vồn đổ ra sông Hậu gần chân cầu Cần Thơ. Từ thời chúa Nguyễn, khu vực quanh vàm Cái Vồn đã là tụ điểm trao đổi lúa gạo, trái cây miệt vườn và thủy sản nước ngọt.\n\n## Hoạt động họp chợ sớm và xóm nghề phụ trợ\n\nTheo Báo Vĩnh Long và Báo Nhân Dân, quanh khu chợ từng tập trung các xóm nghề truyền thống như se nhang, đan rổ rá, gói bánh nếp và làng nghề tàu hũ ky Mỹ Hòa cách đó không xa (hình thành hơn 100 năm từ anh em họ Châu gốc Quảng Đông, được công nhận Di sản văn hóa phi vật thể quốc gia ngày 4/8/2022). Chợ họp từ sáng sớm, nông sản và trái cây từ vườn Bình Minh được chuyển thẳng ra sạp phục vụ người dân địa phương."
+    },
+    "cho-dem-tra-vinh-pho-di-bo-hung-vuong-tra-vinh": {
+      "source": [
+        "https://travinh.baovinhlong.vn/thoi-su/di-doi-cho-dem-tao-dieu-kien-cho-ho-tieu-thuong-mua-ban-on-dinh-lau-dai-13134.html",
+        "https://travinh.baovinhlong.vn/thuong-mai-dich-vu/cho-dem-tra-vinh-nhung-ngay-dau-o-dia-diem-moi-13634.html"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://travinh.baovinhlong.vn/thoi-su/di-doi-cho-dem-tao-dieu-kien-cho-ho-tieu-thuong-mua-ban-on-dinh-lau-dai-13134.html",
+            "title": "Di dời chợ đêm tạo điều kiện cho hộ tiểu thương mua bán ổn định lâu dài — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://travinh.baovinhlong.vn/thuong-mai-dich-vu/cho-dem-tra-vinh-nhung-ngay-dau-o-dia-diem-moi-13634.html",
+            "title": "Chợ đêm Trà Vinh: Những ngày đầu ở địa điểm mới — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Di dời chợ đêm tạo điều kiện cho hộ tiểu thương mua bán ổn định lâu dài — Báo Vĩnh Long; Chợ đêm Trà Vinh: Những ngày đầu ở địa điểm mới — Báo Vĩnh Long."
+      },
+      "description": "## Quá trình hình thành và di dời khu chợ đêm\n\nChợ đêm Trà Vinh ban đầu được đầu tư từ năm 2009 dọc tuyến đường Lý Tự Trọng thuộc khu vực trung tâm Trà Vinh cũ. Theo Báo Vĩnh Long, đến cuối năm 2021 chợ có 91 hộ tiểu thương với 178 lô hàng, chủ yếu kinh doanh quần áo may sẵn, giày dép, quà lưu niệm và đồ ăn uống phục vụ buổi tối từ khoảng 15:00 đến 22:00.\n\n## Không gian buôn bán và ẩm thực đường phố\n\nThực hiện Kế hoạch số 143/KH-UBND ngày 26/11/2021, khu chợ đêm được bố trí di dời về khu vực dãy phân cách đường vào Khu Công nghiệp Long Đức (đoạn từ đường Trần Thành Đại đến đường Vũ Đình Liệu, ấp Vĩnh Yên, xã Long Đức trước tháng 7/2025) để tăng diện tích thông thoáng. Tại khu vực nội ô Trà Vinh, thực khách buổi tối có thể tìm ăn bún nước lèo, bánh xèo, bánh dân gian Khmer và các món đặc sản đóng gói."
+    },
+    "cho-tra-vinh-cho-trung-tam-tra-vinh": {
+      "description": "## Khu chợ trung tâm trên trục đường Nguyễn Thị Minh Khai\n\nChợ Trà Vinh là chợ đầu mối dân sinh lớn tại khu vực Phường Trà Vinh, tỉnh Vĩnh Long (trung tâm TP. Trà Vinh trước tháng 7/2025), nằm trên đường Nguyễn Thị Minh Khai. Chợ mở cửa hằng ngày từ khoảng 05:00 đến 18:00, tập trung đầy đủ các ngành hàng thủy hải sản tươi, nông sản miệt vườn, bánh dân gian Khmer, vải sợi và đồ gia dụng.\n\n## Nâng cấp ba dãy ngành hàng phục vụ mua sắm\n\nTheo Báo Vĩnh Long, khu chợ đã được sửa chữa, nâng cấp ba hạng mục chính gồm dãy trái cây – hoa tươi phía đầu chợ, dãy tạp hóa – nhà lồng và dãy vải sợi – đồ nang nhằm sắp xếp lô sạp gọn gàng, mở rộng lối đi thông thoáng hơn cho tiểu thương và người mua. Khu vực ẩm thực trong và quanh chợ cũng bán nhiều món địa phương như bún nước lèo, bánh tét và chè bưởi với giá bình dân."
+    },
+    "chua-ang-ka-nguol-an-truong": {
+      "description": "## Ngôi chùa Phật giáo Nam tông Khmer tại Xã An Trường\n\nChùa Âng Kà Nguôl (Wat Angkanuol) đặt tại ấp 6, Xã An Trường, tỉnh Vĩnh Long (vùng Càng Long, Trà Vinh trước tháng 7/2025). Đây là cơ sở sinh hoạt tín ngưỡng, lễ hội truyền thống và giữ gìn chữ viết Khmer của cộng đồng phật tử địa phương.\n\n## Kiến trúc chánh điện và khuôn viên cây cổ thụ\n\nTrong khuôn viên trồng nhiều cây sao, cây dầu lâu năm, ngôi chánh điện (vihear) được dựng theo lối kiến trúc chùa Khmer Nam Bộ với mái nhiều cấp uốn lượn, hình tượng chim thần Krud (Garuda) nâng mái, rắn thần Naga và các mảng bích họa kể chuyện tiền thân Đức Phật. Khách tham quan vào chùa miễn phí hằng ngày, lưu ý ăn mặc kín đáo và giữ trật tự trong giờ tụng kinh buổi sớm hoặc chiều."
+    },
+    "chua-bang-trau-song-loc": {
+      "description": "## Cơ sở tín ngưỡng và dạy học tiếng Pali tại Xã Song Lộc\n\nChùa Bâng Trau đặt tại ấp Bâng Trau, Xã Song Lộc, tỉnh Vĩnh Long (khu vực Châu Thành, Trà Vinh trước tháng 7/2025), gắn bó lâu năm với đời sống văn hóa của đồng bào Khmer trong phum sóc. Ngoài các nghi lễ Phật giáo Nam tông định kỳ, nhà chùa còn duy trì lớp dạy chữ Khmer và tiếng Pali truyền thống cho tăng sinh và thanh thiếu niên.\n\n## Bố cục mái tam cấp và không gian cây sao dầu\n\nKiến trúc chánh điện sử dụng bố cục tam cấp lợp ngói truyền thống, phần hiên có hàng cột đắp nổi tượng tiên nữ Kaynor (Kinnari) và chim thần Krud chống đỡ mái. Bao quanh chánh điện là sa la, tăng xá, tháp cốt và hàng cây dầu, cây sao cổ thụ tạo bóng mát, đón bà con đến dâng lễ vào các dịp Chôl Chnăm Thmây, Sene Đôlta và Ok Om Bok."
+    },
+    "chua-can-tho-ngu-lac": {
+      "description": "## Ngôi chùa Khmer hơn 160 năm tuổi vùng duyên hải Ngũ Lạc\n\nChùa Can Tho (tên chữ Cần Chông / Wat Kandhor) nằm tại ấp Can Tho, Xã Ngũ Lạc, tỉnh Vĩnh Long (khu vực Duyên Hải trước tháng 7/2025). Với lịch sử hình thành hơn 160 năm ở vùng giồng cát ven biển, ngôi chùa là điểm sinh hoạt tôn giáo và cộng đồng quan trọng của phật tử Khmer địa phương.\n\n## Kiến trúc cột gỗ cổ và kinh lá buông truyền thống\n\nNgôi chánh điện giữ nét chùa cổ Khmer Nam Bộ với hệ cột gỗ lớn chịu lực và bộ mái lợp ngói vảy cá phù hợp khí hậu gió biển. Bên trong chùa còn lưu giữ bộ kinh Phật chép khắc trên lá buông (Satra Slek Rit) cùng nhiều pho tượng Phật gỗ được các đời trụ trì và phật tử bảo quản cẩn thận để phục vụ việc nghiên cứu, lễ bái."
+    },
+    "chua-phno-om-pung-chua-long-truong": {
+      "source": [
+        "https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/kham-pha-chua-long-truong-tinh-tra-vinh-1997443.vov5",
+        "https://tinhdoanvinhlong.vn/2025/04/27/di-tich-lich-su-chua-phno-om-pung-sirivansarama/",
+        "https://baovinhlong.com.vn/xa-hoi/202608/pho-bi-thu-tinh-uy-kim-ngoc-thai-du-ngay-hoi-toan-dan-bao-ve-antq-tai-xa-long-hiep-5622f11/"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/kham-pha-chua-long-truong-tinh-tra-vinh-1997443.vov5",
+            "title": "Khám phá chùa Long Trường — VOV5 Đài Tiếng nói Việt Nam"
+          },
+          {
+            "url": "https://tinhdoanvinhlong.vn/2025/04/27/di-tich-lich-su-chua-phno-om-pung-sirivansarama/",
+            "title": "Di tích lịch sử chùa Phnô Om Pung (Sirivansaràma) — Tỉnh đoàn Vĩnh Long"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/xa-hoi/202608/pho-bi-thu-tinh-uy-kim-ngoc-thai-du-ngay-hoi-toan-dan-bao-ve-antq-tai-xa-long-hiep-5622f11/",
+            "title": "Chùa Phnô Ôm Pưng trong sinh hoạt cộng đồng tại Xã Long Hiệp — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Khám phá chùa Long Trường — VOV5 Đài Tiếng nói Việt Nam; Di tích lịch sử chùa Phnô Om Pung (Sirivansaràma) — Tỉnh đoàn Vĩnh Long; Chùa Phnô Ôm Pưng trong sinh hoạt cộng đồng tại Xã Long Hiệp — Báo Vĩnh Long."
+      },
+      "description": "## Ngôi chùa Khmer khởi lập từ năm 1868 tại Xã Long Hiệp\n\nChùa Phnô Ôm Pưng (tên Pali: Sirivansaràma, tên Việt: Long Trường) đặt tại ấp Long Trường, Xã Long Hiệp, tỉnh Vĩnh Long (địa bàn xã Tân Hiệp, Trà Cú trước tháng 7/2025). Theo VOV5 và Tỉnh đoàn Vĩnh Long, chùa được Hòa thượng Thạch Prum khởi lập năm 1868; đến năm 1928, gia đình ông Thạch Saray và bà Thạch Thị Em hiến khoảng 25.000 m² đất vườn để mở rộng khuôn viên, và ngôi chánh điện được trùng tu lớn vào năm 2005.\n\n## Di tích lịch sử cấp tỉnh và sinh hoạt lễ nghi định kỳ\n\nQuần thể kiến trúc gồm cổng tam quan, chánh điện (bên trong có tượng Phật nhập Niết bàn dài 19 m cùng 80 vị La hán), kỳ đài, sa la, tăng xá và tháp cốt. Tháng 8/1945 chùa từng là cơ sở nuôi giấu cán bộ với khoảng 30 sư sãi tham gia phong trào cách mạng. Ngày 15/3/2016, công trình được xếp hạng di tích lịch sử cấp tỉnh theo Quyết định số 543/QĐ-UBND."
+    },
+    "chua-van-phuoc-binh-dai": {
+      "source": [
+        "https://thanhnien.vn/ngoi-chua-mien-tay-co-tuong-quan-am-cao-71-m-dep-nhu-chon-tien-canh-185260316081411418.htm",
+        "https://dongkhoi.baovinhlong.vn/net-doc-dao-chua-van-phuoc-17022021-a83181.html",
+        "https://giacngo.vn/ben-tre-chua-van-phuoc-to-chuc-dai-le-an-vi-ton-tuong-duc-tu-thi-di-lac-post8405.html",
+        "https://phatgiao.org.vn/chua-van-phuoc-vinh-long-chiem-bai-ton-tuong-quan-am-cao-71m-d106834.html"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thanhnien.vn/ngoi-chua-mien-tay-co-tuong-quan-am-cao-71-m-dep-nhu-chon-tien-canh-185260316081411418.htm",
+            "title": "Chùa Vạn Phước tại Bình Đại với tôn tượng Quan Âm cao 71 m — Báo Thanh Niên"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/net-doc-dao-chua-van-phuoc-17022021-a83181.html",
+            "title": "Chùa Vạn Phước bên Quốc lộ 57B vùng Bình Đại — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://giacngo.vn/ben-tre-chua-van-phuoc-to-chuc-dai-le-an-vi-ton-tuong-duc-tu-thi-di-lac-post8405.html",
+            "title": "Đại lễ an vị tôn tượng Đức Từ Thị Di Lặc tại Chùa Vạn Phước — Báo Giác Ngộ"
+          },
+          {
+            "url": "https://phatgiao.org.vn/chua-van-phuoc-vinh-long-chiem-bai-ton-tuong-quan-am-cao-71m-d106834.html",
+            "title": "Chùa Vạn Phước Vĩnh Long — Cổng thông tin Phật giáo Việt Nam"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Chùa Vạn Phước tại Bình Đại với tôn tượng Quan Âm cao 71 m — Báo Thanh Niên; Chùa Vạn Phước bên Quốc lộ 57B vùng Bình Đại — Báo Vĩnh Long; Đại lễ an vị tôn tượng Đức Từ Thị Di Lặc tại Chùa Vạn Phước — Báo Giác Ngộ; Chùa Vạn Phước Vĩnh Long — Cổng thông tin Phật giáo Việt Nam."
+      },
+      "description": "## Quần thể Phật giáo hình thành từ vùng đất mặn Bình Đại\n\nChùa Vạn Phước đặt tại ấp Bình Chiến, Xã Bình Đại, tỉnh Vĩnh Long, cạnh Quốc lộ 57B. Theo Báo Đồng Khởi và Báo Giác Ngộ, năm 2000 Đại đức Thích Phước Chí về khu đất trũng nhiễm mặn khoảng 8 ha này khai hoang tu tập, dựng am nhỏ năm 2005 và đến năm 2008 được Giáo hội Phật giáo Việt Nam công nhận thành lập chùa; hiện khuôn viên đã mở rộng lên hơn 12 ha.\n\n## Các công trình tôn tượng quy mô lớn trong khuôn viên\n\nTheo Báo Thanh Niên và Cổng thông tin Phật giáo Việt Nam, khu chùa gồm cổng tam quan, khu chánh điện, vườn lan, tượng Phật Thích Ca nhập Niết bàn trước bảo tháp xá lợi 7 tầng, tôn tượng Phật Di Lặc cao hơn 12 m bên hồ sen (khởi công rằm tháng 7 năm Kỷ Sửu 2009, an vị năm 2010) và đài tượng Quan Thế Âm Bồ Tát cao 71 m hướng ra biển Đông. Chùa mở cửa miễn phí hằng ngày."
+    },
+    "khu-du-lich-dai-loc": {
+      "source": [
+        "https://dongkhoi.baovinhlong.vn/-danh-thuc-tiem-nang-du-lich-27022015-a33348.html",
+        "https://tuoitre.vn/kham-pha-vuong-quoc-trai-cay-hoa-kieng-mua-tet-585978.htm",
+        "https://dulichvn.org.vn/index.php/item/32373"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/-danh-thuc-tiem-nang-du-lich-27022015-a33348.html",
+            "title": "Mô hình du lịch sinh thái Đại Lộc tại Sơn Định — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://tuoitre.vn/kham-pha-vuong-quoc-trai-cay-hoa-kieng-mua-tet-585978.htm",
+            "title": "Vùng cây ăn trái và hoa kiểng Chợ Lách mùa Tết — Báo Tuổi Trẻ"
+          },
+          {
+            "url": "https://dulichvn.org.vn/index.php/item/32373",
+            "title": "Khu du lịch sinh thái dã ngoại Đại Lộc — Tạp chí Du lịch"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Mô hình du lịch sinh thái Đại Lộc tại Sơn Định — Báo Vĩnh Long; Vùng cây ăn trái và hoa kiểng Chợ Lách mùa Tết — Báo Tuổi Trẻ; Khu du lịch sinh thái dã ngoại Đại Lộc — Tạp chí Du lịch."
+      },
+      "description": "## Điểm dã ngoại miệt vườn rộng hơn 2 ha tại Xã Phú Phụng\n\nKhu du lịch sinh thái Đại Lộc đặt tại ấp Sơn Châu, Xã Phú Phụng, tỉnh Vĩnh Long (xã Sơn Định, Chợ Lách trước tháng 7/2025). Theo Báo Đồng Khởi và Báo Tuổi Trẻ, khu vườn do ông Nguyễn Công Thành (Tư Thành) đầu tư gần 6 tỷ đồng xây dựng từ năm 2012, mở cửa đầu năm 2013 trên diện tích vườn cây ăn trái và khu ươm cây giống hơn 20.000 m².\n\n## Hoạt động tát mương bắt cá và tham quan làng nghề cây giống\n\nTheo Tạp chí Du lịch, du khách có thể hái sầu riêng, chôm chôm, măng cụt, bòn bon, bưởi da xanh và ca cao tại vườn, chèo xuồng trên mương rạch, tát mương bắt cá để chế biến món cá nướng hoặc ăn bánh xèo hến, nem Đại Lộc. Cơ sở còn liên kết hộ dân ấp Sơn Châu giới thiệu kỹ thuật ghép cây giống, sửa kiểng và có khu nhà sàn nghỉ qua đêm."
+    },
+    "khu-du-lich-lang-be": {
+      "source": [
+        "https://vov.gov.vn/xu-dua-ben-tre-phat-trien-du-lich-thanh-nganh-kinh-te-mui-nhon-dtnew-177451",
+        "https://dongkhoi.baovinhlong.vn/phat-trien-du-lich-cong-dong-gan-voi-bao-ve-moi-truong-10062024-a131044.html",
+        "https://dongkhoi.baovinhlong.vn/da-dang-san-pham-du-lich-ben-tre-dip-le-quoc-khanh-2-9-31082024-a134725.html"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vov.gov.vn/xu-dua-ben-tre-phat-trien-du-lich-thanh-nganh-kinh-te-mui-nhon-dtnew-177451",
+            "title": "Xứ dừa phát triển du lịch sinh thái sông nước — VOV.VN"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/phat-trien-du-lich-cong-dong-gan-voi-bao-ve-moi-truong-10062024-a131044.html",
+            "title": "Phát triển du lịch cộng đồng gắn với bảo vệ môi trường tại vùng sông Tiền — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/da-dang-san-pham-du-lich-ben-tre-dip-le-quoc-khanh-2-9-31082024-a134725.html",
+            "title": "Đa dạng sản phẩm du lịch vùng Châu Thành cũ dịp lễ — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Xứ dừa phát triển du lịch sinh thái sông nước — VOV.VN; Phát triển du lịch cộng đồng gắn với bảo vệ môi trường tại vùng sông Tiền — Báo Vĩnh Long; Đa dạng sản phẩm du lịch vùng Châu Thành cũ dịp lễ — Báo Vĩnh Long."
+      },
+      "description": "## Điểm sinh thái gắn với nghề nuôi cá bè trên sông Tiền\n\nKhu du lịch Làng Bè đặt tại số 81B/6B ấp An Thới, Xã Giao Long, tỉnh Vĩnh Long (địa bàn xã An Khánh, Châu Thành trước tháng 7/2025). Theo Báo Đồng Khởi, cơ sở nằm trong cụm các điểm du lịch cộng đồng quy mô lớn dọc các xã ven sông Tiền, gắn với mô hình nhà bè nổi trên rạch dừa nước và nghề nuôi cá bè truyền thống của người dân địa phương.\n\n## Trò chơi dân gian sông nước và thực đơn miệt vườn\n\nTại đây, nhóm khách gia đình hoặc đoàn dã ngoại có thể chèo xuồng, đi cầu khỉ, qua dây văng trên rạch, tát mương bắt cá đồng và mặc áo bà ba tham gia trò chơi tập thể. Các nhà chòi trên bè phục vụ món cá tai tượng chiên xù, gỏi bần, canh chua lá me và trái cây theo mùa từ tháng 6 đến tháng 8 như măng cụt, chôm chôm, sầu riêng, nhãn."
+    },
+    "khu-sinh-thai-gio-duoc-thanh-phu-ben-tre": {
+      "source": [
+        "https://dongkhoi.baovinhlong.vn/khu-du-lich-con-bung-thu-hut-tren-22-ngan-luot-khach-30042024-a129253.html",
+        "https://tuoitre.vn/plo/ben-tre-thu-hut-nhieu-khach-tham-quan-tam-bien-dip-30-4-va-1-5-109788441.htm"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/khu-du-lich-con-bung-thu-hut-tren-22-ngan-luot-khach-30042024-a129253.html",
+            "title": "Khu du lịch Cồn Bửng và Điểm sinh thái Gió Đước — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://tuoitre.vn/plo/ben-tre-thu-hut-nhieu-khach-tham-quan-tam-bien-dip-30-4-va-1-5-109788441.htm",
+            "title": "Khách tham quan vùng biển Thạnh Phú dịp lễ — Báo Tuổi Trẻ"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Khu du lịch Cồn Bửng và Điểm sinh thái Gió Đước — Báo Vĩnh Long; Khách tham quan vùng biển Thạnh Phú dịp lễ — Báo Tuổi Trẻ."
+      },
+      "description": "## Điểm du lịch dưới tán rừng đước cạnh biển Cồn Bửng\n\nKhu sinh thái Gió Đước đặt tại ấp Thạnh Thới B, Xã Thạnh Hải, tỉnh Vĩnh Long (vùng Thạnh Phú trước tháng 7/2025), nằm gần cụm điện gió và khu vực bãi biển Cồn Bửng. Theo Báo Đồng Khởi, trong kỳ nghỉ lễ 30/4–1/5/2024 điểm sinh thái Gió Đước đón bình quân 400–500 lượt khách mỗi ngày, đạt khoảng 2.600 lượt khách trong cả kỳ nghỉ.\n\n## Cầu gỗ xuyên rừng ngập mặn và tuyến kết nối ven biển\n\nKhuôn viên có hệ thống cầu gỗ và cầu treo dẫn lối dưới tán đước, kết hợp chèo thuyền trên rạch, câu cá, thả diều và các nhà sàn nghỉ qua đêm. Khách tham quan có thể ghép cùng tuyến thăm Khu di tích Đường Hồ Chí Minh trên biển (cạnh Cồn Bửng), ruộng muối ven biển và dùng hải sản địa phương."
+    },
+    "nha-san-ong-muoi-day": {
+      "description": "## Nhà sàn gỗ truyền thống bên rạch Ninh Hòa\n\nNhà sàn ông Mười Đầy đặt trên rạch Ninh Hòa thuộc cù lao An Bình, Xã An Bình, tỉnh Vĩnh Long. Theo Cục Du lịch Quốc gia Việt Nam và Cổng thông tin Du lịch Vĩnh Long, đây là điểm dừng chân miệt vườn lâu năm trên cù lao giữa sông Tiền, cách khu vực phường trung tâm tỉnh khoảng 1 km đường thủy.\n\n## Tham quan vườn trái cây và dùng bữa cơm cù lao\n\nNgôi nhà sàn dựng bằng gỗ, phía sau mở ra khu vườn trồng nhãn, bưởi và sa-pô-chê xanh tốt quanh năm nhờ đất phù sa nước ngọt. Khách đi đò qua rạch hoặc đạp xe đường làng có thể ghé tham quan nhà sàn miễn phí trong khung giờ 07:00–17:00, thử trái cây theo mùa hoặc đặt trước bữa cơm gia đình gồm cá đồng và rau vườn."
+    },
+    "vuon-dua-sap-ba-thuy": {
+      "description": "## Vườn dừa sáp hơn 300 gốc tại vùng Cầu Kè\n\nVườn dừa sáp Ba Thúy đặt tại Xã Cầu Kè, tỉnh Vĩnh Long, canh tác khoảng 300 cây dừa sáp (Makapuno) có tuổi đời 15–20 năm. Do đặc tính sinh học của giống dừa đặc sản này, trên mỗi buồng tự nhiên thường chỉ có khoảng một phần năm số trái phát triển phần cơm dày đặc với nước dừa sền sệt bên trong.\n\n## Thử phân biệt dừa sáp và thăm Bảo tàng Dừa sáp\n\nTheo Báo Vĩnh Long, khi ghé vườn vào buổi sáng hoặc chiều, khách được hướng dẫn tự hái dừa, lắc nhẹ để phân biệt độ sánh của nước, chẻ trái ăn tại chỗ hoặc dầm cùng đá và sữa đặc, đồng thời tham gia trò chơi dân gian từ gáo dừa. Gần khu vườn là Bảo tàng Dừa sáp tại ấp 2 (xã Thạnh Phú, Cầu Kè cũ) giới thiệu lịch sử giống dừa từ năm 1924 và quy trình làm kẹo dừa sáp."
+    },
+    "vuon-sau-rieng-bay-thao": {
+      "description": "## Vườn sầu riêng cổ thụ hơn 30 năm tại Xã Vĩnh Thành\n\nVườn sầu riêng Bảy Thảo đặt tại ấp Vĩnh Nam, Xã Vĩnh Thành, tỉnh Vĩnh Long (vùng Chợ Lách trên cù lao Minh trước tháng 7/2025). Nhờ nằm giữa hai nhánh sông Hàm Luông và Cổ Chiên với nguồn nước ngọt quanh năm và đất phù sa màu mỡ, khu vườn giữ được hàng chục gốc sầu riêng trên 30 năm tuổi, tán rộng và sai trái từ thân đến các nhánh thấp.\n\n## Dạo bờ liếp và chọn trái rụng tại vườn\n\nTheo Cổng thông tin Du lịch Vĩnh Long và Báo Đồng Khởi, vùng Chợ Lách cũ có hàng chục nhà vườn đạt chuẩn tham quan sinh thái. Tại vườn Bảy Thảo, khách đi dọc bờ liếp xẻ mương tưới tự nhiên, xem cách chăm sóc cây ăn trái cù lao Minh và dùng cơm sầu riêng vừa tách vỏ tại bàn dưới tán cây cùng gia đình chủ vườn."
+    },
+    "banh-ray-khmer-la-dua": {
+      "source": [
+        "https://tuoitre.vn/banh-dua-om-chiel-cua-nguoi-khmer-542107.htm",
+        "https://thanhnien.vn/nho-thuong-vi-ngot-banh-om-chiet-thuo-nao-1851512985.htm",
+        "https://baocantho.com.vn/ve-can-tho-thuong-thuc-banh-dua-a202406.html"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://tuoitre.vn/banh-dua-om-chiel-cua-nguoi-khmer-542107.htm",
+            "title": "Bánh dứa “Ọm Chiếl” của người Khmer — Báo Tuổi Trẻ"
+          },
+          {
+            "url": "https://thanhnien.vn/nho-thuong-vi-ngot-banh-om-chiet-thuo-nao-1851512985.htm",
+            "title": "Nhớ thương vị ngọt bánh Ọm Chiết thuở nào — Báo Thanh Niên"
+          },
+          {
+            "url": "https://baocantho.com.vn/ve-can-tho-thuong-thuc-banh-dua-a202406.html",
+            "title": "Giới thiệu bánh dứa (bánh rây, Ọm Chiếl) của người Khmer — Báo Cần Thơ"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Bánh dứa “Ọm Chiếl” của người Khmer — Báo Tuổi Trẻ; Nhớ thương vị ngọt bánh Ọm Chiết thuở nào — Báo Thanh Niên; Giới thiệu bánh dứa (bánh rây, Ọm Chiếl) của người Khmer — Báo Cần Thơ."
+      },
+      "description": "## Món bánh thủ công không dầu của đồng bào Khmer Nam Bộ\n\nBánh rây Khmer (còn gọi bánh dứa hoặc Ọm Chiếl / Om-chơ-rơ-hây) là món bánh dân gian lâu năm của đồng bào Khmer tại khu vực Trà Vinh cũ, nay thuộc tỉnh Vĩnh Long. Theo Báo Tuổi Trẻ, Báo Thanh Niên và Báo Cần Thơ, nguyên liệu chính gồm gạo nếp ngon ngâm nhiều giờ rồi xay nhuyễn, có thể xay chung lá dứa để bột mang màu xanh dịu hoặc tách riêng nước lá dứa.\n\n## Kỹ thuật rây bột trên chảo nóng và dịp lễ cúng truyền thống\n\nThợ làm bánh cho bột vào chiếc rây tre hoặc rây mịn, lắc đều tay để bột rơi thành lớp mỏng tròn trên lòng chảo gang khô không dùng dầu. Khi mặt bột se dẻo, người làm rải nhân dừa rám nạo sợi trộn đường và đậu phộng rang giã nhỏ rồi gấp đôi thành hình bán nguyệt. Bánh thường xuất hiện trong dịp lễ Chôl Chnăm Thmây, Ok Om Bok và các kỳ lễ dâng y để cúng Phật, đãi khách."
+    },
+    "chuot-dong-nuong": {
+      "source": [
+        "https://vnexpress.net/chuot-dong-nuong-mon-ngon-dam-chat-mien-tay-4534689.html",
+        "https://dantri.com.vn/du-lich/ve-mien-tay-nem-dac-san-thit-chuot-dong-20170103073006809.htm"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vnexpress.net/chuot-dong-nuong-mon-ngon-dam-chat-mien-tay-4534689.html",
+            "title": "Chuột đồng nướng — món ngon miền Tây — Báo VnExpress"
+          },
+          {
+            "url": "https://dantri.com.vn/du-lich/ve-mien-tay-nem-dac-san-thit-chuot-dong-20170103073006809.htm",
+            "title": "Về miền Tây nếm món thịt chuột đồng — Báo Dân trí"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Chuột đồng nướng — món ngon miền Tây — Báo VnExpress; Về miền Tây nếm món thịt chuột đồng — Báo Dân trí."
+      }
+    },
+    "cau-ca-miet-vuon": {
+      "source": [
+        "https://dantri.com.vn/du-lich/du-khach-du-lich-mien-tay-tat-muong-bat-ca-tim-lai-vi-que-xua-20251126060958606.htm",
+        "https://vinhlongtourist.vn/vi/detailnews/?t=ve-cu-lao-an-binh-trai-nghiem-du-lich-miet-vuon&id=news_10852"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://dantri.com.vn/du-lich/du-khach-du-lich-mien-tay-tat-muong-bat-ca-tim-lai-vi-que-xua-20251126060958606.htm",
+            "title": "Tát mương, bắt cá miền Tây — Báo Dân trí"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=ve-cu-lao-an-binh-trai-nghiem-du-lich-miet-vuon&id=news_10852",
+            "title": "Về Cù lao An Bình du lịch miệt vườn — Cổng thông tin Du lịch Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Tát mương, bắt cá miền Tây — Báo Dân trí; Về Cù lao An Bình du lịch miệt vườn — Cổng thông tin Du lịch Vĩnh Long."
+      },
+      "description": "## Hoạt động câu cá ao vườn và bắt cá mương cù lao\n\nCâu cá miệt vườn tại Xã An Bình, tỉnh Vĩnh Long và các khu sinh thái vùng sông Tiền – sông Cổ Chiên mang lại nhịp sinh hoạt gần gũi cùng nhà nông địa phương. Theo Báo Dân trí và Cổng thông tin Du lịch Vĩnh Long, khách thường bắt đầu buổi sáng bằng việc đi đò qua rạch, sau đó câu cá cần trúc bên bờ ao vườn chôm chôm, nhãn hoặc đặt lờ, giăng lưới bắt cá đồng trong mương vườn.\n\n## Chế biến chiến lợi phẩm ngay tại bàn vườn\n\nNhững loài cá quen thuộc trong mương vườn gồm cá lóc, cá rô, cá trê và cá tai tượng. Sau buổi câu hoặc tát mương, du khách cùng chủ vườn làm cá nướng than, chiên xù, kho tộ hoặc nấu canh chua rau vườn ăn trưa ngay dưới bóng cây; hoạt động phù hợp nhóm gia đình và dễ kết hợp nghỉ homestay trên cù lao."
+    },
+    "dan-la-dua": {
+      "description": "## Nghề thủ công từ lá dừa tươi tại vùng Mỏ Cày – Bến Tre cũ\n\nĐan thắt lá dừa là sinh hoạt thủ công quen thuộc tại vùng đất dừa tỉnh Vĩnh Long (đặc biệt khu vực Mỏ Cày, Giồng Trôm thuộc Bến Tre trước tháng 7/2025). Theo Báo Nhân Dân và Báo Đồng Khởi, từ nguyên liệu sẵn có quanh vườn như lá dừa nước, lá dừa xiêm và lá đủng đỉnh, người dân địa phương từng dùng để làm nón, quạt, đồ chơi dân gian cho trẻ nhỏ hoặc dựng cổng cưới lá dừa truyền thống.\n\n## Thực hành thắt cào cào, hoa hồng và làm quà mang về\n\nNhiều cơ sở trẻ ở khu vực Mỏ Cày và Giồng Trôm đã phục hồi nghề này thành lớp hướng dẫn ngắn 30–60 phút cho khách tham quan. Dưới sự hướng dẫn từng bước của thợ thủ công, du khách tập tước sống lá, đan các hình quen thuộc như con cào cào, con cá, chim bồ câu hay hoa lá dừa để giữ làm kỷ niệm."
+    },
+    "hoc-nau-an-mien-tay": {
+      "source": [
+        "https://baovinhlong.com.vn/phong-su-ky-su/202312/homestay-the-manh-va-dac-trung-cua-du-lich-long-ho-3178876/index.htm",
+        "https://vinhlongtourist.vn/vi/detailnews/?t=gioi-thieu-san-pham-luu-tru-trai-nghiem-du-lich-an-binh&id=news_69062"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/phong-su-ky-su/202312/homestay-the-manh-va-dac-trung-cua-du-lich-long-ho-3178876/index.htm",
+            "title": "Homestay — thế mạnh du lịch cù lao An Bình — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=gioi-thieu-san-pham-luu-tru-trai-nghiem-du-lich-an-binh&id=news_69062",
+            "title": "Sản phẩm lưu trú và sinh hoạt du lịch tại Cù lao An Bình — Cổng thông tin Du lịch Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Homestay — thế mạnh du lịch cù lao An Bình — Báo Vĩnh Long; Sản phẩm lưu trú và sinh hoạt du lịch tại Cù lao An Bình — Cổng thông tin Du lịch Vĩnh Long."
+      },
+      "description": "## Sinh hoạt vào bếp cùng gia đình homestay cù lao An Bình\n\nTại Xã An Bình, tỉnh Vĩnh Long (nơi có nhiều homestay đạt Giải thưởng Du lịch ASEAN như Út Trinh, Ba Lình, Phương Thảo), hoạt động học nấu ăn không tách rời thành trường lớp riêng mà được lồng ghép trực tiếp vào lịch sinh hoạt của các gia đình làm du lịch. Theo Báo Vĩnh Long và Cổng thông tin Du lịch Vĩnh Long, khách thường đi chợ quê buổi sáng hoặc hái rau trong vườn cùng chủ nhà để chọn nguyên liệu.\n\n## Tự tay đổ bánh xèo, cuốn chả giò và dùng bữa tối\n\nBuổi chiều muộn trước bữa cơm tối, gia chủ hướng dẫn khách pha bột đổ bánh xèo, cuốn và rán nem (chả giò), chế biến cá tai tượng chiên xù, canh chua cá đồng hoặc gói các loại bánh dân gian Nam Bộ. Một buổi kéo dài khoảng 3–4 tiếng, kết thúc bằng bữa ăn chung ngay tại sân vườn."
+    },
+    "mot-ngay-lam-nong-dan": {
+      "source": [
+        "https://dongkhoi.baovinhlong.vn/di-du-lich-trai-nghiem-o-ben-tre-voi-thu-vui-bat-ca-14092023-a119717.html",
+        "https://vnexpress.net/6-diem-trai-nghiem-miet-vuon-song-nuoc-mien-tay-4962275.html",
+        "https://dantri.com.vn/du-lich/du-khach-du-lich-mien-tay-tat-muong-bat-ca-tim-lai-vi-que-xua-20251126060958606.htm"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/di-du-lich-trai-nghiem-o-ben-tre-voi-thu-vui-bat-ca-14092023-a119717.html",
+            "title": "Du lịch sinh thái với thú vui tát mương bắt cá — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://vnexpress.net/6-diem-trai-nghiem-miet-vuon-song-nuoc-mien-tay-4962275.html",
+            "title": "Điểm sinh hoạt miệt vườn, sông nước miền Tây — Báo VnExpress"
+          },
+          {
+            "url": "https://dantri.com.vn/du-lich/du-khach-du-lich-mien-tay-tat-muong-bat-ca-tim-lai-vi-que-xua-20251126060958606.htm",
+            "title": "Tát mương, bắt cá miệt vườn miền Tây — Báo Dân trí"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Du lịch sinh thái với thú vui tát mương bắt cá — Báo Vĩnh Long; Điểm sinh hoạt miệt vườn, sông nước miền Tây — Báo VnExpress; Tát mương, bắt cá miệt vườn miền Tây — Báo Dân trí."
+      },
+      "description": "## Lịch trình một ngày sống theo nhịp nhà nông cù lao An Bình\n\nHoạt động diễn ra tại các nhà vườn du lịch ở Xã An Bình, tỉnh Vĩnh Long và khu vực lân cận trên sông Cổ Chiên. Theo Báo VnExpress và Báo Dân trí, buổi sáng khách đi xuồng ba lá qua các nhánh rạch nhỏ thăm vườn chôm chôm, nhãn, bưởi rồi tự hái trái cây chín và rau vườn chuẩn bị cho bữa ăn.\n\n## Mặc áo bà ba tát mương và nướng cá đồng tại vườn\n\nTheo Báo Đồng Khởi, phần được nhiều đoàn khách gia đình và nhóm bạn yêu thích vào buổi chiều là khoác áo bà ba đen, dùng gàu dây tát cạn mương vườn rồi chụp nơm bắt cá lóc, cá trê, cá rô phi. Thành quả bắt được mang lên làm sạch để nướng trui, chiên giòn hoặc nấu canh chua ngay tại vườn; chi phí tham khảo trọn ngày từ 250.000 đồng/khách."
+    },
+    "mua-chan": {
+      "description": "## Vũ kịch sử thi dựa trên truyện Riêm Kê của người Khmer\n\nMúa chằn (tên gốc Rôbăm Yeak Roăm) là loại hình sân khấu dân gian truyền thống của đồng bào Khmer Nam Bộ, lưu truyền rộng tại khu vực Phường Trà Vinh, tỉnh Vĩnh Long. Theo Báo Tin tức và VietnamPlus, tiết mục chuyển thể từ sử thi Riêm Kê (tương đồng sử thi Ramayana Ấn Độ), trong đó nhân vật Chằn tượng trưng cho lực lượng đối nghịch thường mặc giáp trụ, bước đi oai vệ cùng điệu múa kết hợp âm nhạc ngũ âm Pinpeat (trống, chiêng, đàn, kèn).\n\n## Biểu đạt không mặt nạ và 35 đội múa tại vùng Trà Vinh cũ\n\nKhác với lối đeo mặt nạ ở một số vùng, nghệ nhân múa chằn Khmer Trà Vinh nhiều nơi biểu cảm trực tiếp bằng nét mặt và động tác tay chân, thể hiện ý niệm trừ tà, cầu bình an cho phum sóc. Địa bàn Trà Vinh trước tháng 7/2025 duy trì 35 đội múa chằn–khỉ biểu diễn trong các lễ hội lớn như Chôl Chnăm Thmây, Sene Đôlta, Ok Om Bok và Đom Lơng Néak Tà."
+    },
+    "ben-xe-mien-tay-hcm": {
+      "source": [
+        "https://bxmt.com.vn/vi/gioi-thieu.html",
+        "https://samco.com.vn/vn/cong-ty-co-phan-ben-xe-mien-tay.html",
+        "https://tuoitre.vn/nld/cong-ty-co-phan-ben-xe-mien-tay-vi-khach-hang-phuc-vu-196241205134145105.htm"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://bxmt.com.vn/vi/gioi-thieu.html",
+            "title": "Giới thiệu Công ty Cổ phần Bến xe Miền Tây — Trang chính thức BXMT"
+          },
+          {
+            "url": "https://samco.com.vn/vn/cong-ty-co-phan-ben-xe-mien-tay.html",
+            "title": "Công ty Cổ phần Bến xe Miền Tây — Tổng công ty SAMCO"
+          },
+          {
+            "url": "https://tuoitre.vn/nld/cong-ty-co-phan-ben-xe-mien-tay-vi-khach-hang-phuc-vu-196241205134145105.htm",
+            "title": "Bến xe Miền Tây nâng cao chất lượng phục vụ hành khách ĐBSCL — Báo Người Lao Động"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Giới thiệu Công ty Cổ phần Bến xe Miền Tây — Trang chính thức BXMT; Công ty Cổ phần Bến xe Miền Tây — Tổng công ty SAMCO; Bến xe Miền Tây nâng cao chất lượng phục vụ hành khách ĐBSCL — Báo Người Lao Động."
+      },
+      "description": "## Đầu mối trung chuyển hành khách TP.HCM – Tây Nam Bộ\n\nBến xe Miền Tây đặt tại số 395 Kinh Dương Vương, phường An Lạc, TP.HCM (tổng đài 1900 7373). Tiền thân bến hình thành trước ngày 30/4/1975 với tên Xa cảng Miền Tây, đổi tên thành Bến xe Miền Tây từ tháng 7/1975, mở rộng lên diện tích 47.392,4 m² khi chuyển về Tổng công ty SAMCO năm 2004 và cổ phần hóa năm 2006.\n\n## Mạng lưới tuyến đi Vĩnh Long và lưu ý giờ khởi hành\n\nTheo Báo Người Lao Động và tài liệu doanh nghiệp, bến hiện khai thác 175 tuyến vận tải liên tỉnh đi 29 tỉnh, thành (bao gồm toàn bộ Đồng bằng sông Cửu Long) với hơn 130 đơn vị vận tải và bình quân 1.280 lượt xe xuất bến, phục vụ hơn 27.450 lượt khách mỗi ngày, kết hợp khoảng 700 lượt xe buýt nội đô. Khách đi Vĩnh Long nên chọn chuyến sáng 05:00–07:00 để kịp tham quan trong ngày."
+    },
+    "lang-ong-tien-quan-thong-che-dieu-bat": {
+      "source": [
+        "https://baovinhlong.com.vn/tin-moi/202502/khoang-18600-luot-khach-vieng-lang-ong-nhung-ngay-dau-xuan-at-ty-2025-e34339a/",
+        "https://dsvh.gov.vn/le-hoi-lang-ong-tra-on-3264",
+        "https://vinhlongtourist.vn/vi/langong",
+        "https://baovinhlong.com.vn/thoi-su/202001/trao-chung-nhan-di-san-van-hoa-phi-vat-the-quoc-gia-le-hoi-lang-ong-tra-on-2985329/"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/tin-moi/202502/khoang-18600-luot-khach-vieng-lang-ong-nhung-ngay-dau-xuan-at-ty-2025-e34339a/",
+            "title": "Khoảng 18.600 lượt khách viếng Lăng Ông những ngày đầu xuân Ất Tỵ 2025 — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://dsvh.gov.vn/le-hoi-lang-ong-tra-on-3264",
+            "title": "Lễ hội Lăng Ông Trà Ôn — Cục Di sản văn hóa (Bộ VHTTDL)"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/langong",
+            "title": "Lăng Ông Tiền quân Thống chế Điều bát — Cổng thông tin Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/thoi-su/202001/trao-chung-nhan-di-san-van-hoa-phi-vat-the-quoc-gia-le-hoi-lang-ong-tra-on-2985329/",
+            "title": "Trao chứng nhận Di sản văn hóa phi vật thể quốc gia Lễ hội Lăng Ông Trà Ôn — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Khoảng 18.600 lượt khách viếng Lăng Ông những ngày đầu xuân Ất Tỵ 2025 — Báo Vĩnh Long; Lễ hội Lăng Ông Trà Ôn — Cục Di sản văn hóa (Bộ VHTTDL); Lăng Ông Tiền quân Thống chế Điều bát — Cổng thông tin Du lịch Vĩnh Long; Trao chứng nhận Di sản văn hóa phi vật thể quốc gia Lễ hội Lăng Ông Trà Ôn — Báo Vĩnh Long."
+      }
+    },
+    "bien-thoi-thuan": {
+      "description": "## Bãi cát đen phù sa dài gần 7 km vùng cửa sông Bình Đại\n\nBiển Thới Thuận nằm tại Xã Thới Thuận, tỉnh Vĩnh Long (trên cù lao An Hóa, vùng Bình Đại trước tháng 7/2025), cách khu vực đô thị Bến Tre cũ khoảng 45 km. Bờ biển mang màu cát đen mịn giàu phù sa sông Cửu Long, độ dốc thoai thoải và sóng êm. Theo Báo Người Lao Động, vào mùa gió chướng từ tháng 9 đến tháng 3 âm lịch hằng năm, thủy triều đưa lượng lớn ốc viết trôi dạt vào bãi, tạo nguồn thu nhập thêm cho bà con đi soi đèn bắt ốc ban đêm.\n\n## Đầm nuôi thủy sản ven bờ và hải sản địa phương\n\nKhu vực bãi biển chưa xây dựng resort và không thu vé vào cổng, giữ lại khung cảnh ghe thuyền đánh cá cập bến buổi sáng. Phía trong đê biển là các vuông nuôi tôm sú, đầm sò huyết và bãi nghêu do người dân địa phương bảo vệ, cung cấp hải sản tươi bán ngay tại vài quán ăn bình dân ven bãi."
+    },
+    "con-ngheu": {
+      "source": [
+        "https://travinh.baovinhlong.vn/xa-hoi/tiem-nang-du-lich-tai-vung-bien-my-long-46507.html",
+        "https://thvl.vn/lang-ven-bien-my-long.html"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://travinh.baovinhlong.vn/xa-hoi/tiem-nang-du-lich-tai-vung-bien-my-long-46507.html",
+            "title": "Tiềm năng du lịch tại vùng biển Mỹ Long — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/lang-ven-bien-my-long.html",
+            "title": "Làng ven biển Mỹ Long — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Tiềm năng du lịch tại vùng biển Mỹ Long — Báo Vĩnh Long; Làng ven biển Mỹ Long — Đài PTTH Vĩnh Long."
+      },
+      "description": "## Bãi cát nổi hơn 700 ha ngoài khơi vùng biển Mỹ Long\n\nCồn Nghêu nằm ngoài khơi Xã Mỹ Long, tỉnh Vĩnh Long (vùng Cầu Ngang trước tháng 7/2025), bên cửa biển Cung Hầu nơi sông Cổ Chiên đổ ra Biển Đông. Theo Báo Vĩnh Long và Đài PTTH Vĩnh Long, khi thủy triều rút, bãi cát rộng hơn 700 ha mới nổi lên khỏi mặt nước và chỉ cách bờ khoảng 10 phút đi ca nô; đến kỳ nước lớn toàn bộ bãi cồn lại ngập chìm dưới biển.\n\n## Hoạt động bắt nghêu lúc nước ròng mùa biển êm\n\nNhờ lượng phù sa dồi dào vùng cửa sông, khu vực này tập trung mật độ nghêu tự nhiên cao dưới lớp cát nông. Thời điểm thích hợp nhất để ra cồn là mùa khô từ tháng 11 đến tháng 4 khi biển lặng và đúng con nước ròng; du khách có thể lội bãi cạn cào nghêu và luộc sả ớt tại chỗ, kết hợp thăm Làng ven biển Mỹ Long hoặc dịp Lễ hội Cúng biển."
+    },
+    "con-nhan-bien-ba-tri-ben-tre": {
+      "description": "## Bãi cát phù sa cửa sông tại Xã Bảo Thạnh\n\nCồn Nhàn đặt tại ấp Thạnh Hải, Xã Bảo Thạnh, tỉnh Vĩnh Long (vùng xã Bảo Thuận, Ba Tri trước tháng 7/2025), cách khu vực đô thị Bến Tre cũ khoảng 50 km theo hướng Tỉnh lộ 882. Do nằm ở khu vực cửa sông đổ ra biển, bãi cát trải rộng theo con nước ròng và ít công trình xây dựng thương mại nên giữ được nét sinh hoạt mộc mạc của xóm chài địa phương.\n\n## Mùa biển lặng và lưu ý thủy triều ven bờ\n\nTheo Báo Thanh Niên và Báo Tuổi Trẻ, khu vực biển Ba Tri thường thu hút khách dạo bãi vào dịp đầu năm và mùa khô từ tháng 12 đến tháng 4 khi nắng nhẹ, sóng êm; tuy nhiên bờ biển cũng chịu tác động triều cường, sạt lở theo mùa mưa bão. Khách tham quan có thể mua cá ghẹ từ ghe đánh bắt gần bờ, đồng thời kết hợp viếng Khu di tích Nguyễn Đình Chiểu và cánh đồng muối Bảo Thạnh gần đó."
+    },
+    "con-oc": {
+      "source": [
+        "https://www.sggp.org.vn/vua-dua-xu-cu-lao-post197246.html",
+        "https://tuoitre.vn/ben-tre-khanh-thanh-pha-hung-phong-316878.htm",
+        "https://tuoitre.vn/nhung-vuon-dua-50-trieu-59753.htm"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://www.sggp.org.vn/vua-dua-xu-cu-lao-post197246.html",
+            "title": "“Vua dừa” xứ cù lao Cồn Ốc — Báo Sài Gòn Giải Phóng"
+          },
+          {
+            "url": "https://tuoitre.vn/ben-tre-khanh-thanh-pha-hung-phong-316878.htm",
+            "title": "Khánh thành phà Hưng Phong kết nối Cồn Ốc — Báo Tuổi Trẻ"
+          },
+          {
+            "url": "https://tuoitre.vn/nhung-vuon-dua-50-trieu-59753.htm",
+            "title": "Những vườn dừa 50 triệu tại Cồn Ốc — Báo Tuổi Trẻ"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: “Vua dừa” xứ cù lao Cồn Ốc — Báo Sài Gòn Giải Phóng; Khánh thành phà Hưng Phong kết nối Cồn Ốc — Báo Tuổi Trẻ; Những vườn dừa 50 triệu tại Cồn Ốc — Báo Tuổi Trẻ."
+      }
+    },
+    "con-quy": {
+      "source": [
+        "https://vnexpress.net/kham-pha-tu-linh-du-lich-dong-bang-song-cuu-long-2860382.html",
+        "https://vinhlongtourist.vn/vi/detailnews/?t=nhung-diem-den-hap-dan-o-vinh-long-dip-tet-nguyen-dan-phan-3-khu-vuc-ben-tre-cu&id=news_57283"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vnexpress.net/kham-pha-tu-linh-du-lich-dong-bang-song-cuu-long-2860382.html",
+            "title": "Cồn Quy trong cụm “tứ linh” sông Tiền — Báo VnExpress"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=nhung-diem-den-hap-dan-o-vinh-long-dip-tet-nguyen-dan-phan-3-khu-vuc-ben-tre-cu&id=news_57283",
+            "title": "Điểm sinh thái Cồn Quy khu vực Bến Tre cũ — Cổng thông tin Du lịch Vĩnh Long"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Cồn Quy trong cụm “tứ linh” sông Tiền — Báo VnExpress; Điểm sinh thái Cồn Quy khu vực Bến Tre cũ — Cổng thông tin Du lịch Vĩnh Long."
+      },
+      "description": "## Cù lao cây trái giữa sông Tiền thuộc Phường Phú Túc\n\nCồn Quy đặt tại Phường Phú Túc, tỉnh Vĩnh Long (trước tháng 7/2025 thuộc khu vực Tân Thạch – Quới Sơn, Châu Thành, Bến Tre), là một trong bốn cù lao thuộc cụm “Long – Lân – Quy – Phụng” nằm giữa lòng sông Tiền. Nhờ nguồn nước ngọt quanh năm và lớp phù sa bồi đắp thường xuyên, người dân trên cồn chủ yếu phát triển vườn chôm chôm, sầu riêng, bưởi da xanh, nhãn xuồng cơm vàng và nuôi ong lấy mật hoa nhãn.\n\n## Xuồng chèo rạch dừa và đờn ca tài tử miệt vườn\n\nTheo Báo VnExpress và Cổng thông tin Du lịch Vĩnh Long, khách đi tàu hoặc đò cập cù lao thường trải nghiệm ngồi xuồng chèo tay len qua các rạch dừa nước rợp mát, tham quan vườn trái cây thu hoạch theo mùa (rộ nhất vào tháng 5 đến tháng 8) và nghe đờn ca tài tử Nam Bộ tại các nhà vườn địa phương."
+    },
+    "con-tien": {
+      "description": "## Bãi cát nổi rộng 7 ha giữa sông Hàm Luông\n\nCồn Tiên nằm giữa dòng sông Hàm Luông thuộc Xã Tân Phú, tỉnh Vĩnh Long (địa bàn xã Tiên Long, Châu Thành trước tháng 7/2025), cách trung tâm khu vực Bến Tre cũ khoảng 23 km đường bộ hoặc 15 km theo đường sông và mất chừng 15 phút đi đò ngang ra cồn. Cồn có diện tích khoảng 7 ha, nổi bật là dải bãi cát nổi dài và bằng phẳng mỗi khi con nước ròng rút xuống.\n\n## Tục tắm sông ngày Tết Đoan Ngọ (mùng 5/5 âm lịch)\n\nTheo tư liệu của Cục Du lịch Quốc gia Việt Nam, cứ đến ngày mùng 5 tháng 5 âm lịch hằng năm, rất đông người dân quanh vùng tìm ra bãi cát Cồn Tiên để tắm sông buổi trưa, vui chơi và dùng bánh trái theo phong tục Tết Đoan Ngọ. Vào các ngày thường, khách vẫn có thể đi đò ra ngắm sông Hàm Luông, câu cá hoặc kết hợp tham quan vùng cây giống Cái Mơn bên bờ đối diện; cồn không thu vé cổng."
+    },
+    "cu-lao-my-hoa": {
+      "description": "## Vùng chuyên canh bưởi Năm Roi bên dòng sông Hậu\n\nCù lao Mỹ Hòa thuộc Phường Cái Vồn, tỉnh Vĩnh Long (xã Mỹ Hòa, Bình Minh trước tháng 7/2025), trải dài từ khu vực ấp Mỹ An (xóm Chài) xuống Mỹ Phước, Mỹ Thới và đầu cù lao Cồn Ấu bên sông Hậu. Theo Trung tâm Xúc tiến Thương mại tỉnh Vĩnh Long và Đài PTTH Vĩnh Long, xã Mỹ Hòa cũ là nơi tập trung diện tích trồng bưởi Năm Roi lớn nhất khu vực với khoảng 1.300 ha, cho sản lượng ước đạt 26.000 tấn mỗi năm.\n\n## Đặc điểm trái bưởi mùa thuận và cách mua tại vườn\n\nCây bưởi Năm Roi trồng trên đất phù sa có tuổi thọ khai thác phổ biến 15–17 năm, vụ thuận thu hoạch rộ từ tháng 9 đến tháng 12 âm lịch. Trái hình quả lê nặng trung bình 1,2–1,4 kg, vỏ mỏng, tép ráo nước vị ngọt pha chua nhẹ, rất ít hạt và giữ tươi được khoảng 2 tháng. Khách đi đò qua cù lao có thể ghé trực tiếp nhà vườn thuộc hợp tác xã bưởi để dùng thử và chọn mua."
+    },
+    "rung-ngap-man-thanh-phong": {
+      "description": "## Hệ sinh thái 2.584 ha thuộc Khu bảo vệ cảnh quan Thạnh Phú\n\nRừng ngập mặn Thạnh Phong đặt tại Xã Thạnh Phong, tỉnh Vĩnh Long, thuộc vùng lõi Khu bảo vệ cảnh quan (trước đây là Khu bảo tồn thiên nhiên đất ngập nước) Thạnh Phú, trải rộng 2.584 ha qua các xã An Điền cũ, Thạnh Phong và Thạnh Hải theo Quyết định số 57/2005/QĐ-TTg. Rừng đóng vai trò chắn sóng, chống xói lở bờ biển và bảo vệ hệ sinh thái bãi bồi giữa hai cửa sông Hàm Luông – Cổ Chiên.\n\n## Đa dạng sinh học và mô hình du lịch dưới tán rừng\n\nTheo Cổng thông tin Bảo tồn Thiên nhiên và Bộ VHTTDL, khu rừng ghi nhận khoảng 88 loài thực vật ngập mặn (đước, mắm, bần, sú, vẹt), 152 loài chim và 12 loài thú. Du khách có thể theo người dân bản địa chèo xuồng xuyên lạch rừng ngập mặn, tìm hiểu mô hình đồng quản lý bảo vệ rừng gắn với nuôi thủy sản dưới tán rừng và ăn bữa trưa hải sản tự đánh bắt."
+    },
+    "song-hau-doan-cua-dinh-an-tra-vinh": {
+      "description": "## Cửa sông lớn vùng hạ lưu đổ ra Biển Đông\n\nSông Hậu đoạn qua cửa Định An dài khoảng 25 km nằm tại khu vực Xã Đại An, tỉnh Vĩnh Long, là một trong sáu cửa sông lớn của tỉnh mới thông trực tiếp ra Biển Đông. Từ lâu tuyến sông này giữ vai trò luồng hàng hải trọng yếu của vùng Đồng bằng sông Cửu Long, đồng thời hình thành bãi bồi phù sa ngập mặn là nơi sinh sản của nhiều loài tôm cá ven bờ.\n\n## Quy hoạch Khu kinh tế Định An và nâng cấp cảng cá\n\nTheo Cổng thông tin UBND tỉnh Vĩnh Long và Báo Sài Gòn Giải Phóng, Thủ tướng Chính phủ đã phê duyệt Điều chỉnh Quy hoạch chung Khu kinh tế Định An đến năm 2040 (Quyết định 455/QĐ-TTg ngày 19/3/2026) trên diện tích khoảng 39.020 ha gắn với cảng biển, logistics và du lịch ven biển; tỉnh cũng đề xuất dự án nâng cấp, mở rộng Cảng cá Định An (vốn dự kiến gần 640 tỷ đồng). Tại khu vực Mũi Cồn Cát, khách có thể ngắm tàu cá ra vào cửa biển."
+    },
+    "song-long-binh": {
+      "description": "## Tuyến sông trung tâm qua Phường Trà Vinh\n\nSông Long Bình chảy qua khu vực nội ô Phường Trà Vinh, tỉnh Vĩnh Long, gắn với đời sống sinh hoạt và văn hóa đường thủy của cư dân vùng Trà Vinh cũ. Đoạn sông có lòng rộng và bờ kè thoáng nên hằng năm được chọn làm đường đua chính cho Giải đua ghe Ngo mừng Lễ hội Ok Om Bok (cúng trăng) của đồng bào Khmer vào dịp rằm tháng 10 âm lịch.\n\n## Đường đua giải ghe Ngo mở rộng vùng Trà Vinh\n\nTheo Báo Nông nghiệp & Môi trường, Báo Giác Ngộ và Báo Vĩnh Long, giải đua quy tụ khoảng 900 đến hơn 1.000 vận động viên thuộc nhiều đội ghe nam và đội nam–nữ phối hợp từ các địa phương trong tỉnh (tham gia không phân biệt dân tộc, kể cả chùa bạn), tranh tài theo thể thức loại trực tiếp ở ba cự ly: 1.000 m nam, 800 m nam và 800 m phối hợp nam–nữ."
+    },
+    "song-thom-rach-thom-ben-tre": {
+      "description": "## Con kênh đào năm 1905 kết nối vùng dừa Mỏ Cày\n\nSông Thom (tên cũ kênh Mỏ Cày – Thom; tiếng Khmer *Thom* nghĩa là lớn) chảy qua khu vực Phường Mỏ Cày và xã Thành Thới, tỉnh Vĩnh Long. Theo tư liệu của Tạp chí Du lịch (Tổng cục Du lịch), con kênh được đào từ năm 1905 với chiều dài ban đầu 15,1 km nhằm nối tuyến vận chuyển nông sản qua vùng Mỏ Cày, sau hơn một thế kỷ nạo vét mở rộng hơn gấp đôi nên quen gọi là sông Thom.\n\n## Chợ nổi dừa và xóm nghề chế biến ven bờ\n\nTheo Bộ VHTTDL và Báo Tuổi Trẻ, khu vực chợ nổi dừa sông Thom tập trung cách trung tâm Mỏ Cày cũ khoảng 7 km (đoạn qua xã An Thạnh cũ và Khánh Thạnh Tân cũ). Dọc hai bờ sông có hàng loạt cơ sở sơ chế dừa sản xuất cơm dừa sấy, chỉ xơ dừa, than gáo dừa, dầu dừa và kẹo dừa với ghe xuồng mua bán dừa trái nhộn nhịp trên sông."
+    },
+    "vung-chuyen-canh-sau-rieng-cu-lao-quoi-an": {
+      "description": "## Hệ thống đê bao giữ ngọt trên cù lao Quới An\n\nVùng chuyên canh cây ăn trái cù lao Quới An đặt tại Xã Quới An, tỉnh Vĩnh Long (vùng Vũng Liêm tiếp giáp cù lao Dài trước tháng 7/2025). Theo Báo Vĩnh Long và Báo Dân Việt, vùng Vũng Liêm cũ có tổng diện tích vườn cây ăn trái gần 9.800 ha, trong đó sầu riêng chiếm hơn 1.046 ha; nhờ hệ thống đê bao ngăn mặn và điều tiết triều cường, vùng cù lao giữ được nguồn nước ngọt phù sa ổn định quanh năm.\n\n## Sản xuất sầu riêng Ri6 và chôm chôm theo quy trình an toàn\n\nCác nhà vườn tập trung trồng giống sầu riêng Ri6, chôm chôm và áp dụng biện pháp thoát nước mặt, bón phân hữu cơ sinh học để hạn chế bệnh xì mủ, đáp ứng tiêu chuẩn xuất khẩu. Vào mùa trái chín, du khách đến tuyến du lịch Vũng Liêm – Quới Thiện thường kết hợp đạp xe đường cù lao, thăm vườn và mua trái cây chín cây ngọt đậm trực tiếp từ chủ vườn."
+    },
+    "vung-nuoi-so-huyet-tom-quang-canh-thanh-tri": {
+      "description": "## Mô hình thủy sản dưới tán rừng cửa biển Bình Đại\n\nVùng nuôi sò huyết và tôm sinh thái tập trung tại Xã Thạnh Trị, tỉnh Vĩnh Long (vùng Bình Đại, khu vực Bến Tre trước tháng 7/2025), tận dụng hệ thống bãi bồi cửa biển và tán rừng ngập mặn. Theo Báo Đồng Khởi, địa bàn Bình Đại cũ đã quy hoạch phát triển khoảng 2.000 ha nuôi tôm biển ứng dụng công nghệ cao song song với mô hình quảng canh sinh thái; tại Xã Thạnh Trị có câu lạc bộ nuôi tôm công nghệ cao với diện tích ban đầu hơn 66 ha.\n\n## Nguồn lợi sò huyết tự nhiên và thu nhập ổn định\n\nTheo Tạp chí Thủy sản Việt Nam và Báo Tuổi Trẻ, toàn vùng Bến Tre cũ có hơn 800 ha mặt nước cửa sông nuôi sò huyết tự nhiên không tốn chi phí thức ăn, tận dụng nguồn phù du theo con nước thủy triều. Du khách tham gia tuyến sinh thái có thể tìm hiểu cách lội bãi bùn bắt sò huyết tươi sống và dùng món sò nướng mỡ hành ngay tại đầm."
+    },
+    "vuon-dua-sap-cau-ke-phong-thanh": {
+      "description": "## Vùng trồng giống dừa sáp đặc sản tại Xã Phong Thạnh\n\nVườn dừa sáp sinh thái đặt tại Xã Phong Thạnh, tỉnh Vĩnh Long (vùng Cầu Kè, Trà Vinh trước tháng 7/2025) — nơi gắn liền với hơn một thế kỷ phát triển giống dừa sáp (Makapuno) từ năm 1924 khi Hòa thượng Thạch Sô mang hai cây giống từ Campuchia về trồng tại chùa Botumsakor. Theo Thông tấn xã Việt Nam (VietnamPlus), khu vực Cầu Kè hiện có khoảng 780 ha với hơn 171.000 cây dừa sáp, sản lượng trên 3,3 triệu trái mỗi năm, tạo thu nhập cho gần 2.600 hộ dân (hơn 70% là đồng bào Khmer).\n\n## Giá trị kinh tế và chế biến sản phẩm OCOP 5 sao\n\nTrên mỗi buồng dừa chỉ cho tỷ lệ 2–3 trái sáp có cơm dày xốp, nước dừa đặc sánh; giá bán tại vườn khoảng 30.000–100.000 đồng một trái. Theo Báo Nhân Dân và Báo Vĩnh Long, ngoài bán trái tươi dầm sữa đá, cơ sở Vicosap tại địa phương đã chế biến kẹo dừa sáp và dừa sáp sợi đạt OCOP 5 sao quốc gia."
+    },
+    "banh-trang-tra-vi": {
+      "source": [
+        "https://chinhgoc.vn/banh-trang-tra-vi"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://chinhgoc.vn/banh-trang-tra-vi",
+            "title": "Bánh tráng Trà Vi — Làng nghề bánh tráng Trà Vinh — Chính Gốc"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Bánh tráng Trà Vi — Làng nghề bánh tráng Trà Vinh — Chính Gốc."
+      }
+    },
+    "cua-bien-ben-tre": {
+      "source": [
+        "https://baochinhphu.vn/bao-ho-chi-dan-dia-ly-cho-cua-bien-ben-tre-102291432.htm",
+        "https://thuysanvietnam.com.vn/ben-tre-tom-cang-xanh-cua-bien-duoc-bao-ho-chi-dan-dia-ly/",
+        "https://thuysanvietnam.com.vn/ba-tri-ben-tre-hieu-qua-nuoi-cua-trong-vuong-tom/",
+        "https://thuysanvietnam.com.vn/ben-tre-mo-hinh-nuoi-cua-lot-trong-thung-nhua-o-thanh-phu/"
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baochinhphu.vn/bao-ho-chi-dan-dia-ly-cho-cua-bien-ben-tre-102291432.htm",
+            "title": "Bảo hộ chỉ dẫn địa lý cho Cua biển Bến Tre — Báo Điện tử Chính phủ"
+          },
+          {
+            "url": "https://thuysanvietnam.com.vn/ben-tre-tom-cang-xanh-cua-bien-duoc-bao-ho-chi-dan-dia-ly/",
+            "title": "Bến Tre: Tôm càng xanh, cua biển được bảo hộ chỉ dẫn địa lý — Tạp chí Thủy sản Việt Nam"
+          },
+          {
+            "url": "https://thuysanvietnam.com.vn/ba-tri-ben-tre-hieu-qua-nuoi-cua-trong-vuong-tom/",
+            "title": "Hiệu quả nuôi cua biển trong vuông tôm tại An Bình, Ba Tri — Tạp chí Thủy sản Việt Nam"
+          },
+          {
+            "url": "https://thuysanvietnam.com.vn/ben-tre-mo-hinh-nuoi-cua-lot-trong-thung-nhua-o-thanh-phu/",
+            "title": "Mô hình nuôi cua lột trong thùng nhựa ở Thạnh Phú — Tạp chí Thủy sản Việt Nam"
+          }
+        ],
+        "verifiedAt": "2026-12-03T16:25:00+07:00",
+        "verifiedSource": "Đối chiếu nguồn: Bảo hộ chỉ dẫn địa lý cho Cua biển Bến Tre — Báo Điện tử Chính phủ; Bến Tre: Tôm càng xanh, cua biển được bảo hộ chỉ dẫn địa lý — Tạp chí Thủy sản Việt Nam; Hiệu quả nuôi cua biển trong vuông tôm tại An Bình, Ba Tri — Tạp chí Thủy sản Việt Nam; Mô hình nuôi cua lột trong thùng nhựa ở Thạnh Phú — Tạp chí Thủy sản Việt Nam."
+      }
+    }
+  }
+}
