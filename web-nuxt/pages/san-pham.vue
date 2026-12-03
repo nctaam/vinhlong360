@@ -64,7 +64,7 @@
     </section>
 
     <CatalogAeoPlaque
-      title="Chỉ dẫn địa lý & Đặc sản Vĩnh Long — Nông sản thượng hạng đất phù sa"
+      title="Chỉ dẫn địa lý & Đặc sản Vĩnh Long — Nông sản tiêu biểu đất phù sa"
       kicker="Chỉ dẫn địa lý PGI & Bảo hộ thương hiệu"
       accent="leaf"
       icon="fruit"

@@ -267,7 +267,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Bưởi Năm Roi Hoàng Gia',
-        desc: 'Tép vàng óng, ráo nước không hạt, vị chua ngọt trồng tại vùng chuyên canh sông Hậu.',
+        desc: 'Tép vàng tươi, ráo nước không hạt, vị chua ngọt trồng tại vùng chuyên canh sông Hậu.',
         badge: 'Chỉ dẫn PGI',
         season: 'Rộ tháng 8 – Chạp (Tết)',
       },
@@ -300,7 +300,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Nhãn xuồng cơm vàng Cù lao',
-        desc: 'Cơm dày khô ráo, vị ngọt thanh sâu, ngát hương hoa nhãn phù sa sông Cổ Chiên.',
+        desc: 'Cơm dày khô ráo, vị ngọt thanh sâu, thơm mùi hoa nhãn phù sa sông Cổ Chiên.',
         badge: 'Đặc sản',
       },
       {
@@ -357,7 +357,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Cam sành Tam Bình ruột vàng',
-        desc: 'Trái to vỏ sần mọng nước, tép cam vàng óng ngọt dịu được ưa chuộng khắp các tỉnh phía Nam.',
+        desc: 'Trái to vỏ sần mọng nước, tép cam vàng tươi ngọt dịu được ưa chuộng khắp các tỉnh phía Nam.',
         badge: 'OCOP 4 sao',
       },
       {

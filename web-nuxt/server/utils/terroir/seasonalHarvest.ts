@@ -98,7 +98,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       peak_season: 'T9–T11',
       status: (month >= 9 && month <= 11) ? 'chính vụ' : 'rải vụ',
       terroir_origin: 'Vùng đất sét pha phù sa sông Măng Thít, huyện Tam Bình',
-      flavor_profile: 'Vỏ sần đậm tinh dầu, tép cam vàng óng, vị ngọt đậm đà',
+      flavor_profile: 'Vỏ sần đậm tinh dầu, tép cam vàng tươi, vị ngọt đậm đà',
       certifications: ['OCOP 3 sao'],
     },
     {
@@ -118,7 +118,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       peak_season: 'T4–T7',
       status: (month >= 4 && month <= 7) ? 'chính vụ' : 'cuối vụ',
       terroir_origin: 'Cù lao An Bình, huyện Long Hồ',
-      flavor_profile: 'Cơm vàng hạt lép, béo ngậy đượm hương, không xơ',
+      flavor_profile: 'Cơm vàng hạt lép, vị béo bùi thơm rõ, không xơ',
       certifications: ['OCOP 4 sao'],
     },
   ]
@@ -131,7 +131,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       season_range: 'T8–T11',
       status: (month >= 8 && month <= 11) ? 'đỉnh vụ nước nổi' : 'chờ vụ nước mới',
       terroir_origin: 'Hạ lưu sông Cổ Chiên & đồng bằng Vĩnh Long',
-      culinary_note: 'Cá linh non đầu mùa xương mềm, béo ngậy nấu lẩu me thanh mát cùng hoa điên điển vàng tươi hái ven sông',
+      culinary_note: 'Cá linh non đầu mùa xương mềm, vị béo ngọt nấu lẩu me thanh mát cùng hoa điên điển vàng tươi hái ven sông',
     },
     {
       id: 'canh-chua-ca-linh-bong-sung',

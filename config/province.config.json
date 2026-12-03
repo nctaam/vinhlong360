@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "be4165a82d08635e9de0ce9a53accd98b56b4dd771aad149e9ee6074c4d04888",
-    "dbSha256": "f182163e08cbcc9734c4980fc7ddda4fe66a67435e8ceaad85e2e87230701550"
+    "dataJsonSha256": "e7993aab722d7e901920686161b72aaa1fe349bd3f0033d7f3fbaca2d1a0c508",
+    "dbSha256": "8bc7dbf3c8b5e7d91cd1a4a8ab062d79702c1eb7a883646db90dc520cdb50d35"
   },
   "map": {
     "center": [
@@ -546,7 +546,7 @@
           },
           {
             "heading": "Đất Danh Nhân & Làng Nghề Bền Bỉ",
-            "text": "Cái nôi văn hóa Long Hồ Dinh với Văn Thánh Miếu 1864, làng bánh tráng Cù lao Mây và tàu hũ ky Mỹ Hòa."
+            "text": "Trung tâm văn hóa Long Hồ Dinh xưa với Văn Thánh Miếu 1864, làng bánh tráng Cù lao Mây và tàu hũ ky Mỹ Hòa."
           }
         ],
         "ctaTo": "/kham-pha/van-hoa",
@@ -563,7 +563,7 @@
             "text": "Hệ sinh thái xanh mát trải dài với hàng chục giống dừa bản địa, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa."
           },
           {
-            "heading": "Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn",
+            "heading": "Chợ Lách — Vùng hoa kiểng Cái Mơn",
             "text": "Nơi khởi nguồn hàng triệu gốc cây giống ăn quả và hoa kiểng cung ứng cho cả nước mỗi dịp Tết đến xuân về."
           },
           {
@@ -586,11 +586,11 @@
           },
           {
             "heading": "Ao Bà Om & Danh thắng Cây cổ thụ",
-            "text": "Hồ nước ngọt huyền thoại được bao bọc bởi hàng cây sao, cây dầu cổ thụ rễ trồi kỳ vĩ hàng trăm năm tuổi."
+            "text": "Hồ nước ngọt gắn với truyền tích dân gian, bao quanh bởi hàng cây sao, cây dầu cổ thụ rễ trồi hàng trăm năm tuổi."
           },
           {
             "heading": "Dừa sáp Cầu Kè & Biển Ba Động",
-            "text": "Đặc sản dừa sáp sánh đặc quý hiếm béo ngậy đặc thù cùng bờ biển phù sa lộng gió biển Đông hoang sơ."
+            "text": "Đặc sản dừa sáp cơm dày sánh đặc vị béo bùi đặc trưng, cùng bờ biển phù sa đón gió biển Đông còn giữ nét tự nhiên."
           }
         ],
         "ctaTo": "/kham-pha/lang-nghe",

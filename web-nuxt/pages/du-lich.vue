@@ -321,7 +321,7 @@ const catalogAeoEntries = [
   },
   {
     heading: 'Vùng trái cây & sắc tộc Tam Bình — Trà Ôn',
-    text: 'Thủ phủ cam sành Tam Bình mọng nước, chợ nổi Trà Ôn sông Hậu cùng nhịp sống giao thoa văn hóa ba dân tộc Kinh, Khmer, Hoa.',
+    text: 'Vùng chuyên canh cam sành Tam Bình mọng nước, chợ nổi Trà Ôn sông Hậu và đời sống văn hóa ba dân tộc Kinh, Khmer, Hoa.',
   },
 ]
 

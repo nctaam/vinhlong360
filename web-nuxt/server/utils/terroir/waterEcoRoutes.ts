@@ -85,7 +85,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     safety_advisory: 'Lưu ý luồng sà lan cát di chuyển giữa tim sông Cổ Chiên; luôn mặc áo phao tiêu chuẩn khi rời bến.',
     terroir_highlights: [
       'Ngắm nhìn nhịp sống làng bè nuôi cá điêu hồng trải dài đôi bờ sông Cổ Chiên',
-      'Rặng bần trổ hoa tím ngát hương ven các dải cù lao phù sa cổ',
+      'Rặng bần trổ hoa tím ven các dải cù lao phù sa cổ',
       'Trải nghiệm cập cầu khỉ và cầu ván miệt vườn Nam Bộ',
     ],
   },

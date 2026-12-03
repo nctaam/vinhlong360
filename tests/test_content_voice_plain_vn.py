@@ -308,3 +308,62 @@ def test_r50_2_flags_wave31_tier4_ai_prompt_and_brochure_slop(tmp_path: Path):
         encoding="utf-8",
     )
     assert _content_check(clean).run(files=None)["count"] == 0
+
+
+def test_r50_2_flags_wave32_tier5_brochure_slop(tmp_path: Path):
+    """Wave 32: Tier-5 brochure & AI clichés in authored fields must fail R50.2."""
+    (tmp_path / "web").mkdir(parents=True, exist_ok=True)
+    slop = (
+        "Vùng đất lừng danh nổi danh với nghề độc bản, dấu ấn bất diệt gắn liền huyền thoại, "
+        "vốn là cái nôi mang hồn quê có bề dày lịch sử của thủ phủ nông sản thượng hạng, "
+        "tôm cá tươi rói, trái ngọt lịm, vườn cây thơm ngát ngát hương, đồng lúa vàng óng "
+        "rặng dừa xanh ngát bên dòng sông xanh biếc lộng gió, món ăn béo ngậy giao hòa tròn vị "
+        "cùng bao tâm huyết gửi gắm."
+    )
+    (tmp_path / "web" / "data.json").write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "demo-tier5",
+                        "type": "attraction",
+                        "name": "Điểm mẫu",
+                        "summary": slop,
+                        "description": "Điểm tham quan miệt vườn tại xã An Bình.",
+                        "attributes": {},
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = _content_check(tmp_path).run(files=None)
+    assert res["count"] >= 22
+
+    clean = tmp_path / "clean_w32"
+    (clean / "web").mkdir(parents=True, exist_ok=True)
+    (clean / "web" / "data.json").write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "clean-w32",
+                        "type": "attraction",
+                        "name": "Cù lao An Bình",
+                        "summary": "Vườn cây ăn trái ven sông Cổ Chiên phục vụ tham quan theo mùa.",
+                        "description": "Khách đi phà từ bến trung tâm và dạo bộ đường làng.",
+                        "attributes": {
+                            "image_caption": "Hàng dừa xanh tốt ven kênh buổi sáng tại Xã An Bình."
+                        },
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    assert _content_check(clean).run(files=None)["count"] == 0

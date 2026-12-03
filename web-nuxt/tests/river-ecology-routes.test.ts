@@ -41,7 +41,7 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
       const digests = JSON.stringify(PROVINCE_CONFIG.seo?.areaAeoDigest ?? {})
       // ben-tre
       expect(digests).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Bến Tre (Cũ)')
-      expect(digests).toContain('Chợ Lách — Thủ phủ Hoa kiểng Cái Mơn')
+      expect(digests).toContain('Chợ Lách — Vùng hoa kiểng Cái Mơn')
       // tra-vinh
       expect(digests).toContain('Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Trà Vinh (Cũ)')
       expect(digests).toContain('Quần thể 140+ Chùa Khmer Cổ kính')

@@ -479,7 +479,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
     entries: [
       {
         heading: 'Bưởi Năm Roi & Sầu riêng Ri6',
-        text: 'Trái cây bảo hộ chỉ dẫn địa lý PGI tép vàng óng và sầu riêng múi cơm khô vàng thơm béo bùi miệt Cửu Long.',
+        text: 'Trái cây bảo hộ chỉ dẫn địa lý PGI tép vàng tươi và sầu riêng múi cơm khô vàng thơm béo bùi miệt Cửu Long.',
       },
       {
         heading: 'Khoai lang tím Nhật & Cam sành Tam Bình',

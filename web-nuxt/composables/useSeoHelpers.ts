@@ -1964,7 +1964,7 @@ export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOpti
   const total = options.totalCount ?? items.length
   const month = options.currentMonth || new Date().getMonth() + 1
   const title = `Đặc sản & Sản phẩm ${PROVINCE_NAME} — Chợ phiên tháng ${month} đất phù sa`
-  const desc = `Trái cây nhiệt đới tươi ngon chính vụ, nông sản thượng hạng, đặc sản OCOP và quà quê bản địa ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = `Trái cây nhiệt đới chính vụ, nông sản đạt chuẩn, đặc sản OCOP và quà quê bản địa ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',

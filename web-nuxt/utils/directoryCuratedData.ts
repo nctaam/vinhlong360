@@ -87,7 +87,7 @@ export const craftArtisans: GazetteerEntry[] = [
     locality: 'Phường 1, TP. Vĩnh Long',
     address: 'Số 1 Phan Bội Châu, Phường 1',
     phone: '0270 3824 786',
-    notes: 'Không gian ẩm thực bờ sông Tiền lộng gió đối diện Khách sạn Cửu Long, phục vụ đặc sản cá tai tượng chiên xù và tôm càng sông.',
+    notes: 'Quán ăn ven bờ sông Tiền thoáng mát đối diện Khách sạn Cửu Long, phục vụ đặc sản cá tai tượng chiên xù và tôm càng sông.',
     tag: 'Nhà hàng bờ sông',
   },
   {
