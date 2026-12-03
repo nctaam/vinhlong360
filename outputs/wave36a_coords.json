@@ -1,0 +1,507 @@
+{
+  "wave": "36A",
+  "generatedAt": "2026-12-03T15:00:00Z",
+  "entities": {
+    "bao-tang-dua-sap-tra-vinh": {
+      "coordinates": [
+        9.946571,
+        106.102831
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "bao-tang-van-hoa-dan-toc-khmer": {
+      "coordinates": [
+        9.916167,
+        106.304994
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "ben-pha-dai-ngai-dau-cau-quan-tra-vinh-tra-vinh": {
+      "coordinates": [
+        9.759058,
+        106.114556
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "ben-xe-mien-tay-hcm": {
+      "coordinates": [
+        10.740788,
+        106.618993
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "bo-to-ba-tri---cac-mon-bo": {
+      "coordinates": [
+        10.254004,
+        106.373892
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "bun-nuoc-leo-cay-sung-tra-vinh": {
+      "coordinates": [
+        9.91518,
+        106.315135
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "canh-dong-dien-gio-ngoai-khoi-ba-dong": {
+      "coordinates": [
+        9.612239,
+        106.554531
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "cho-dem-tra-vinh-pho-di-bo-hung-vuong-tra-vinh": {
+      "coordinates": [
+        9.967707,
+        106.349941
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "chua-ang": {
+      "coordinates": [
+        9.915955,
+        106.303464
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "OSM Nominatim"
+      }
+    },
+    "chua-co-nodol": {
+      "coordinates": [
+        9.644311,
+        106.303332
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "chua-hoi-tong-ben-tre": {
+      "coordinates": [
+        10.309176,
+        106.404923
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      },
+      "placeId": "xa-giao-long"
+    },
+    "chua-samrong-ek": {
+      "coordinates": [
+        9.915794,
+        106.311621
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "chua-shanghamangala-khmer-vung-liem": {
+      "coordinates": [
+        10.076056,
+        106.192685
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "chua-tuyen-linh": {
+      "coordinates": [
+        10.051138,
+        106.411599
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "chua-van-phuoc-binh-dai": {
+      "coordinates": [
+        10.163936,
+        106.706604
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "coco-home": {
+      "coordinates": [
+        10.271444,
+        105.987221
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "coconut-homestay": {
+      "coordinates": [
+        10.145162,
+        106.334611
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "con-nhan-bien-ba-tri-ben-tre": {
+      "coordinates": [
+        10.017589,
+        106.684191
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "OSM Nominatim"
+      }
+    },
+    "cu-lao-may": {
+      "coordinates": [
+        9.942367,
+        105.918812
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "OSM Nominatim"
+      }
+    },
+    "diem-du-lich-sinh-thai-tam-trong": {
+      "coordinates": [
+        9.998172,
+        105.851387
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "dinh-long-thanh-long-thanh-vo-mieu": {
+      "coordinates": [
+        10.238323,
+        105.989898
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "OSM Nominatim"
+      }
+    },
+    "homestay-bep-nam-bo-xua-con-chim": {
+      "coordinates": [
+        9.922889,
+        106.421697
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "homestay-tu-pha-con-chim": {
+      "coordinates": [
+        9.920848,
+        106.424869
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "homestay-ut-trinh-con-tam-hiep": {
+      "coordinates": [
+        10.29023,
+        106.472656
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khach-san-kim-chi-hoang-gia": {
+      "coordinates": [
+        10.246845,
+        105.977851
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khu-di-tich-dong-khoi": {
+      "coordinates": [
+        10.144079,
+        106.357349
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khu-du-lich-sinh-thai-anh-ba-khia": {
+      "coordinates": [
+        10.139313,
+        106.712313
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khu-du-lich-sinh-thai-nguoi-giu-rung": {
+      "coordinates": [
+        10.151505,
+        106.712587
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khu-luu-niem-thu-tuong-vo-van-kiet": {
+      "coordinates": [
+        10.084959,
+        106.190624
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khu-mo-than-nhan-thoai-ngoc-hau": {
+      "coordinates": [
+        10.111592,
+        106.228292
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "khu-pho-am-thuc-bo-ho": {
+      "coordinates": [
+        10.238593,
+        106.378209
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "lang-ong-nam-hai-binh-thang": {
+      "coordinates": [
+        10.197597,
+        106.705946
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "lang-van-hoa-du-lich-khmer-tra-vinh": {
+      "coordinates": [
+        9.914444,
+        106.298769
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "le-ngan-homestay": {
+      "coordinates": [
+        9.81636,
+        106.266926
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "le-thi-thuy-an-homestay": {
+      "coordinates": [
+        10.324021,
+        105.983111
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "mekong-garden-homestay": {
+      "coordinates": [
+        10.023413,
+        106.270711
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "mekong-riverside-homestay": {
+      "coordinates": [
+        10.263127,
+        105.961837
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "mo-va-khu-luu-niem-vo-truong-toan": {
+      "coordinates": [
+        10.080499,
+        106.657123
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "nha-co-cau-ke": {
+      "coordinates": [
+        9.872336,
+        106.057839
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "nha-co-huynh-phu-thanh-phu": {
+      "coordinates": [
+        10.018579,
+        106.446027
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "nha-tho-duc-my-cho-cua": {
+      "coordinates": [
+        10.0398,
+        106.283924
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "resort-ben-tre-riverside": {
+      "coordinates": [
+        10.221891,
+        106.350069
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "riverside-park-eco-resort": {
+      "coordinates": [
+        10.290719,
+        106.0204
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "somo-farm-cuu-long": {
+      "coordinates": [
+        10.179909,
+        106.093719
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "song-mang-thit-vinh-long": {
+      "coordinates": [
+        10.12765,
+        106.102182
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "OSM Nominatim"
+      }
+    },
+    "song-thom-rach-thom-ben-tre": {
+      "coordinates": [
+        10.085466,
+        106.281138
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "OSM Nominatim"
+      }
+    },
+    "suonsia-homestay": {
+      "coordinates": [
+        9.888928,
+        106.057889
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "tau-nha-hang-sai-gon-vinh-long": {
+      "coordinates": [
+        10.256842,
+        105.968897
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "the-grand-hotel-vinh-long": {
+      "coordinates": [
+        10.251487,
+        105.942947
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    },
+    "ut-thuy-homestay": {
+      "coordinates": [
+        10.270578,
+        105.984827
+      ],
+      "attrs_patch": {
+        "coords_approximate": false,
+        "coords_source": "Google Maps"
+      }
+    }
+  }
+}
