@@ -1,0 +1,1375 @@
+{
+  "wave": 31,
+  "commit": 1,
+  "entity_count": 46,
+  "entities": {
+    "banh-canh-bot-xat-ben-tre": {
+      "source": [
+        {
+          "url": "https://danviet.vn/dia-chi-an-ngon-cho-khach-du-lich-o-ben-tre-banh-canh-bot-xat-huong-vi-thoi-thuc-vi-them-20240801101103685-d1176166.html",
+          "title": "Bánh canh bột xắt đặc sản Bến Tre — Báo Dân Việt"
+        },
+        {
+          "url": "https://tcdulichtphcm.vn/an-gi/banh-canh-bot-xat-ben-tre-net-cham-pha-an-tuong-tren-ban-do-am-thuc-xu-dua-c12a45193.html",
+          "title": "Bánh canh bột xắt Bến Tre — Tạp chí Du lịch TP.HCM"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://danviet.vn/dia-chi-an-ngon-cho-khach-du-lich-o-ben-tre-banh-canh-bot-xat-huong-vi-thoi-thuc-vi-them-20240801101103685-d1176166.html",
+            "title": "Bánh canh bột xắt đặc sản Bến Tre — Báo Dân Việt"
+          },
+          {
+            "url": "https://tcdulichtphcm.vn/an-gi/banh-canh-bot-xat-ben-tre-net-cham-pha-an-tuong-tren-ban-do-am-thuc-xu-dua-c12a45193.html",
+            "title": "Bánh canh bột xắt Bến Tre — Tạp chí Du lịch TP.HCM"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bánh canh bột xắt đặc sản Bến Tre — Báo Dân Việt; Bánh canh bột xắt Bến Tre — Tạp chí Du lịch TP.HCM."
+      }
+    },
+    "bao-tang-van-hoa-dan-toc-khmer": {
+      "source": [
+        {
+          "url": "https://dantoc.vietnamtourism.gov.vn/bao-ton-phat-huy-ban-sac-van-hoa-dan-toc-khmer-tra-vinh/",
+          "title": "Bảo tồn, phát huy bản sắc văn hóa dân tộc Khmer — Cục Du lịch Quốc gia Việt Nam"
+        },
+        {
+          "url": "https://travinh.baovinhlong.vn/xa-hoi/noi-bao-ton-va-phat-huy-ban-sac-van-hoa-dan-toc-23682.html",
+          "title": "Nơi bảo tồn và phát huy bản sắc văn hóa dân tộc — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://baotanglichsu.vn/vi/Articles/3096/16337/bao-tang-van-hoa-dan-toc-khmer-tinh-tra-vinh.html",
+          "title": "Bảo tàng văn hóa dân tộc Khmer — Bảo tàng Lịch sử Quốc gia"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://dantoc.vietnamtourism.gov.vn/bao-ton-phat-huy-ban-sac-van-hoa-dan-toc-khmer-tra-vinh/",
+            "title": "Bảo tồn, phát huy bản sắc văn hóa dân tộc Khmer — Cục Du lịch Quốc gia Việt Nam"
+          },
+          {
+            "url": "https://travinh.baovinhlong.vn/xa-hoi/noi-bao-ton-va-phat-huy-ban-sac-van-hoa-dan-toc-23682.html",
+            "title": "Nơi bảo tồn và phát huy bản sắc văn hóa dân tộc — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://baotanglichsu.vn/vi/Articles/3096/16337/bao-tang-van-hoa-dan-toc-khmer-tinh-tra-vinh.html",
+            "title": "Bảo tàng văn hóa dân tộc Khmer — Bảo tàng Lịch sử Quốc gia"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bảo tồn, phát huy bản sắc văn hóa dân tộc Khmer — Cục Du lịch Quốc gia Việt Nam; Nơi bảo tồn và phát huy bản sắc văn hóa dân tộc — Báo Vĩnh Long; Bảo tàng văn hóa dân tộc Khmer — Bảo tàng Lịch sử Quốc gia."
+      },
+      "summary": "Bảo tàng chuyên đề văn hóa Khmer Nam Bộ tại Khóm 4, Phường Nguyệt Hóa, tỉnh Vĩnh Long; khánh thành năm 1997 trong quần thể Ao Bà Om – Chùa Âng, trưng bày hơn 800 hiện vật.",
+      "description": "## Kiến trúc trong quần thể Ao Bà Om – Chùa Âng\n\nBảo tàng văn hóa dân tộc Khmer đặt tại Khóm 4, Phường Nguyệt Hóa, tỉnh Vĩnh Long, thuộc cụm danh thắng Ao Bà Om – Chùa Âng. Công trình khánh thành năm 1997 trên khuôn viên rộng gần 1 ha; tòa nhà 2 tầng có diện tích sàn hơn 1.700 m², kết hợp mái chùa Khmer truyền thống với bố cục nhà trưng bày hiện đại.\n\n## Bốn không gian trưng bày chuyên đề\n\nTheo Cục Du lịch Quốc gia Việt Nam và Bảo tàng Lịch sử Quốc gia, bảo tàng lưu giữ hơn 800 hiện vật gồm nông ngư cụ, trang phục truyền thống, nhạc cụ ngũ âm, mô hình chùa chiền, sách lá buông và mặt nạ sân khấu Dù Kê. Bốn phòng trưng bày tái hiện khá đầy đủ đời sống lao động, tín ngưỡng Phật giáo Nam tông và các lễ hội lớn của cộng đồng Khmer Nam Bộ; mở cửa miễn phí từ 07:00 đến 17:00."
+    },
+    "ben-pha-dai-ngai-dau-cau-quan-tra-vinh-tra-vinh": {
+      "source": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/29229",
+          "title": "Bến phà Đại Ngãi trên hành lang Quốc lộ 60 — Cục Du lịch Quốc gia Việt Nam"
+        },
+        {
+          "url": "https://travinh.baovinhlong.vn/kinh-te/ben-pha-dai-ngai-dam-bao-nang-luc-phuc-vu-8504.html",
+          "title": "Bến phà Đại Ngãi đảm bảo năng lực phục vụ — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://baocantho.com.vn/khanh-thanh-thong-pha-dai-ngai-cau-quan-a62411.html",
+          "title": "Khánh thành thông phà Đại Ngãi - Cầu Quan — Báo Cần Thơ"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vietnamtourism.gov.vn/post/29229",
+            "title": "Bến phà Đại Ngãi trên hành lang Quốc lộ 60 — Cục Du lịch Quốc gia Việt Nam"
+          },
+          {
+            "url": "https://travinh.baovinhlong.vn/kinh-te/ben-pha-dai-ngai-dam-bao-nang-luc-phuc-vu-8504.html",
+            "title": "Bến phà Đại Ngãi đảm bảo năng lực phục vụ — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://baocantho.com.vn/khanh-thanh-thong-pha-dai-ngai-cau-quan-a62411.html",
+            "title": "Khánh thành thông phà Đại Ngãi - Cầu Quan — Báo Cần Thơ"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bến phà Đại Ngãi trên hành lang Quốc lộ 60 — Cục Du lịch Quốc gia Việt Nam; Bến phà Đại Ngãi đảm bảo năng lực phục vụ — Báo Vĩnh Long; Khánh thành thông phà Đại Ngãi - Cầu Quan — Báo Cần Thơ."
+      },
+      "placeId": "p-tan-hoa",
+      "area": "tra-vinh",
+      "address": "Trên Quốc lộ 60 vượt sông Hậu, Phường Tân Hoà, tỉnh Vĩnh Long",
+      "summary": "Bến phà vượt sông Hậu qua Cù lao Dung trên Quốc lộ 60 tại đầu Cầu Quan, Phường Tân Hoà, tỉnh Vĩnh Long; hoạt động hằng ngày từ 04:00 đến 21:30."
+    },
+    "bien-an-thuy": {
+      "source": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/12601",
+          "title": "Cục Du lịch QG VN — Ba Tri tiềm năng du lịch"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vietnamtourism.gov.vn/post/12601",
+            "title": "Cục Du lịch QG VN — Ba Tri tiềm năng du lịch"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Cục Du lịch QG VN — Ba Tri tiềm năng du lịch."
+      }
+    },
+    "bun-nuoc-leo-cay-sung-tra-vinh": {
+      "source": [
+        {
+          "url": "https://thvl.vn/bep-viet-bun-nuoc-leo-tra-vinh.html",
+          "title": "Bếp Việt: Bún nước lèo Trà Vinh — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/bun-nuoc-leo-tra-vinh.html",
+          "title": "Bún nước lèo Trà Vinh — Đài PTTH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thvl.vn/bep-viet-bun-nuoc-leo-tra-vinh.html",
+            "title": "Bếp Việt: Bún nước lèo Trà Vinh — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/bun-nuoc-leo-tra-vinh.html",
+            "title": "Bún nước lèo Trà Vinh — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bếp Việt: Bún nước lèo Trà Vinh — Đài PTTH Vĩnh Long; Bún nước lèo Trà Vinh — Đài PTTH Vĩnh Long."
+      },
+      "description": "## Quán bún nước lèo lâu năm trên đường Võ Nguyên Giáp\n\nBún Nước Lèo Cây Sung nằm tại số 676 đường Võ Nguyên Giáp, Phường Nguyệt Hóa, tỉnh Vĩnh Long (khu vực Phường 8 cũ), được nhiều thực khách địa phương biết tới với nồi nước dùng nấu theo lối truyền thống Khmer. Quán thường mở cửa từ 06:30 đến 18:00 và có thể hết sớm vào cuối tuần hoặc dịp lễ Chôl Chnăm Thmây.\n\n## Hương vị mắm bò hóc và ngải bún\n\nTheo giới thiệu ẩm thực của Đài PTTH Vĩnh Long về món bún nước lèo Trà Vinh, nước dùng nấu từ mắm bò hóc lọc kỹ, hầm cùng ngải bún, sả và dừa xiêm để tạo vị thanh. Mỗi tô dùng kèm bún tươi, cá lóc gỡ thịt, tép luộc, thịt heo quay, chả giò và rổ rau muống bào, bắp chuối, bông súng với giá khoảng 30.000–40.000 đồng một tô."
+    },
+    "ca-coc-kho-nuoc-dua": {
+      "source": [
+        {
+          "url": "https://thvl.vn/tinh-hoa-bep-viet-mon-ngon-mien-song-nuoc-tap-20-ca-coc.html",
+          "title": "Bếp Việt Tập 20: Cá cóc — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/thvl-ve-mien-tay-an-ca-coc.html",
+          "title": "Đặc sản cá cóc vùng sông nước — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/vao-mua-san-ca-coc-tren-song-tien.html",
+          "title": "Vào mùa săn cá cóc trên sông Tiền — Đài PTTH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thvl.vn/tinh-hoa-bep-viet-mon-ngon-mien-song-nuoc-tap-20-ca-coc.html",
+            "title": "Bếp Việt Tập 20: Cá cóc — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/thvl-ve-mien-tay-an-ca-coc.html",
+            "title": "Đặc sản cá cóc vùng sông nước — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/vao-mua-san-ca-coc-tren-song-tien.html",
+            "title": "Vào mùa săn cá cóc trên sông Tiền — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bếp Việt Tập 20: Cá cóc — Đài PTTH Vĩnh Long; Đặc sản cá cóc vùng sông nước — Đài PTTH Vĩnh Long; Vào mùa săn cá cóc trên sông Tiền — Đài PTTH Vĩnh Long."
+      },
+      "description": "## Đặc sản sông Tiền kho với nước dừa xiêm\n\nCá cóc kho nước dừa là món ăn tiêu biểu của ẩm thực Vĩnh Long. Theo Đài PTTH Vĩnh Long, cá cóc sống tự nhiên tại khu vực sông Tiền và sông Hậu, thịt trắng ngọt, ít tanh nhưng nguồn cá chủ yếu đánh bắt tự nhiên theo mùa nước.\n\n## Cách chế biến và phục vụ\n\nCá cóc làm sạch, cắt khứa vừa ăn, ướp nước mắm ngon, hành tím, tiêu và đường rồi kho liu riu cùng nước dừa xiêm tươi cho tới khi nước kho sánh sệt màu hổ phách và thấm vào thớ thịt săn chắc. Món thường dọn nóng ăn cùng cơm trắng, dưa giá hoặc rau luộc vườn nhà, giá tham khảo khoảng 80.000–150.000 đồng mỗi phần tùy kích cỡ cá."
+    },
+    "cang-ca-binh-thang": {
+      "source": [
+        {
+          "url": "https://thuysanvietnam.com.vn/ben-tre-cang-ca-binh-dai-tiep-nhan-hon-2-ngan-luot-tau-cap-ben/",
+          "title": "Cảng cá Bình Đại tiếp nhận hơn 2 ngàn lượt tàu cập bến — Tạp chí Thủy sản Việt Nam"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/cang-ca-binh-dai-tiep-nhan-tren-39-ngan-tan-hang-hoa-07012024-a124656.html",
+          "title": "Cảng cá Bình Đại tiếp nhận trên 39 ngàn tấn hàng hóa — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://www.vietnamplus.vn/ben-tre-dau-tu-114-ty-dong-mo-rong-cang-ca-binh-dai-post240174.vnp",
+          "title": "Đầu tư 114 tỷ đồng mở rộng Cảng cá Bình Đại — VietnamPlus"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thuysanvietnam.com.vn/ben-tre-cang-ca-binh-dai-tiep-nhan-hon-2-ngan-luot-tau-cap-ben/",
+            "title": "Cảng cá Bình Đại tiếp nhận hơn 2 ngàn lượt tàu cập bến — Tạp chí Thủy sản Việt Nam"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/cang-ca-binh-dai-tiep-nhan-tren-39-ngan-tan-hang-hoa-07012024-a124656.html",
+            "title": "Cảng cá Bình Đại tiếp nhận trên 39 ngàn tấn hàng hóa — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://www.vietnamplus.vn/ben-tre-dau-tu-114-ty-dong-mo-rong-cang-ca-binh-dai-post240174.vnp",
+            "title": "Đầu tư 114 tỷ đồng mở rộng Cảng cá Bình Đại — VietnamPlus"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Cảng cá Bình Đại tiếp nhận hơn 2 ngàn lượt tàu cập bến — Tạp chí Thủy sản Việt Nam; Cảng cá Bình Đại tiếp nhận trên 39 ngàn tấn hàng hóa — Báo Vĩnh Long; Đầu tư 114 tỷ đồng mở rộng Cảng cá Bình Đại — VietnamPlus."
+      },
+      "address": "Cảng cá Bình Thắng, Xã Bình Đại, tỉnh Vĩnh Long",
+      "summary": "Cảng cá biển và trung tâm hậu cần nghề cá tại Xã Bình Đại, tỉnh Vĩnh Long (vùng cửa sông Cửa Đại); được đầu tư mở rộng 114 tỷ đồng và tiếp nhận trên 39.000 tấn hàng hóa thủy sản mỗi năm.",
+      "description": "## Đầu mối hậu cần nghề cá vùng cửa sông Cửa Đại\n\nCảng cá Bình Thắng nằm tại Xã Bình Đại, tỉnh Vĩnh Long (xã Bình Thắng, vùng Bình Đại trước tháng 7/2025), giữ vai trò bến đậu, bốc dỡ hải sản và cung ứng nhiên liệu, đá lạnh cho đội tàu đánh bắt xa bờ khu vực ven biển.\n\n## Quy mô tiếp nhận tàu cá và chợ cá sớm\n\nTheo Tạp chí Thủy sản Việt Nam và Báo Vĩnh Long, cảng tiếp nhận hàng nghìn lượt tàu cập bến với sản lượng thông qua hơn 39.000 tấn hàng hóa/năm, từng được đầu tư dự án mở rộng hạ tầng 114 tỷ đồng. Từ 02:00 đến 08:00 sáng là lúc tàu về bến đông nhất, thương lái phân loại cá, mực tươi chuyển đi các chợ đầu mối và cung cấp nguyên liệu cho làng nghề cá khô địa phương."
+    },
+    "chao-am-tra-vinh": {
+      "source": [
+        {
+          "url": "https://thvl.vn/bep-viet-chao-am-tra-vinh.html",
+          "title": "THVL — Bếp Việt: Cháo ám Trà Vinh"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thvl.vn/bep-viet-chao-am-tra-vinh.html",
+            "title": "THVL — Bếp Việt: Cháo ám Trà Vinh"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: THVL — Bếp Việt: Cháo ám Trà Vinh."
+      },
+      "summary": "Món cháo dân gian đặc trưng vùng Trà Vinh từ thế kỷ XIX, nấu từ cá lóc đồng xào nghệ, tôm khô đập dập ăn kèm rau đắng đất và mắm tôm.",
+      "description": "## Tên gọi và giai thoại ẩm thực dân gian\n\nCháo ám là món ăn truyền thống lâu đời tại khu vực Phường Trà Vinh, tỉnh Vĩnh Long. Theo chương trình Bếp Việt của Đài PTTH Vĩnh Long, tên gọi dân gian gắn với câu chuyện người con dâu nấu nồi cháo cá lóc thơm ngon khiến mẹ chồng khó tính đổi ý khen ngợi.\n\n## Công thức cá lóc xào nghệ và rau đồng\n\nGạo mùa được vo sạch, rang sơ trước khi ninh để hạt cháo sánh mềm không nát. Cá lóc đồng luộc chín, gỡ xương lấy thịt rồi xào với nghệ, hành tím và tôm khô giã dập. Khi ăn múc cháo nóng cho thịt cá và trứng cá lên trên, dùng kèm rau đắng đất, giá sống và chén mắm tôm chanh ớt; giá bán phổ biến từ 30.000 đến 45.000 đồng một tô."
+    },
+    "cho-ben-tre": {
+      "source": [
+        {
+          "url": "https://banquanlychobentre.vn/cho-ben-tre/",
+          "title": "Giới thiệu Chợ Bến Tre — Ban Quản lý chợ Bến Tre"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/kinh-te/202608/cho-truyen-thong-chuyen-minh-cung-cong-nghe-so-51f3880/",
+          "title": "Chợ truyền thống chuyển mình cùng công nghệ số — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/ban-quan-ly-cho-tp-ben-tre-cac-nguon-thu-dich-vu-tang-hon-10--03122020-a80755.html",
+          "title": "Ban Quản lý chợ: Các nguồn thu dịch vụ tăng hơn 10% — Báo Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://banquanlychobentre.vn/cho-ben-tre/",
+            "title": "Giới thiệu Chợ Bến Tre — Ban Quản lý chợ Bến Tre"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/kinh-te/202608/cho-truyen-thong-chuyen-minh-cung-cong-nghe-so-51f3880/",
+            "title": "Chợ truyền thống chuyển mình cùng công nghệ số — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/ban-quan-ly-cho-tp-ben-tre-cac-nguon-thu-dich-vu-tang-hon-10--03122020-a80755.html",
+            "title": "Ban Quản lý chợ: Các nguồn thu dịch vụ tăng hơn 10% — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Giới thiệu Chợ Bến Tre — Ban Quản lý chợ Bến Tre; Chợ truyền thống chuyển mình cùng công nghệ số — Báo Vĩnh Long; Ban Quản lý chợ: Các nguồn thu dịch vụ tăng hơn 10% — Báo Vĩnh Long."
+      },
+      "summary": "Khu chợ trung tâm tại Phường An Hội, tỉnh Vĩnh Long; hoạt động ban ngày từ 04:00 đến 18:30 và khu chợ đêm từ 17:30 đến 22:30, tập trung nông sản, thủy hải sản và đặc sản địa phương.",
+      "description": "## Vị trí và nhịp sinh hoạt thương mại\n\nChợ Bến Tre nằm tại Phường An Hội, tỉnh Vĩnh Long, dọc rạch và trung tâm đô thị Bến Tre trước tháng 7/2025. Chợ ngày mở từ khoảng 04:00 đến 18:30, tiếp nối bằng khu chợ đêm từ 17:30 đến 22:30 phục vụ ăn uống và mua sắm. Đây là điểm giao thương nông sản, thủy hải sản và các mặt hàng đặc sản quen thuộc như kẹo dừa, mứt dừa, bánh tráng và hủ tiếu buổi sáng.\n\n## Công tác quản lý và chuyển đổi số\n\nTheo Ban Quản lý chợ địa phương và Báo Vĩnh Long, chợ đang từng bước áp dụng thanh toán không dùng tiền mặt, niêm yết mã QR tại quầy hàng và sắp xếp khu ẩm thực phục vụ người dân lẫn khách tham quan. Du khách nên ghé chợ vào sáng sớm để quan sát cảnh lên hàng và tìm mua đặc sản đóng gói có nhãn mác rõ ràng."
+    },
+    "chua-giac-thien-vinh-long": {
+      "source": [
+        {
+          "url": "https://giacngo.vn/vinh-long-trang-nghiem-dai-le-phat-dan-phat-lich-2567-tai-chua-giac-thien-post67188.html",
+          "title": "Vĩnh Long trang nghiêm Đại lễ Phật đản tại chùa Giác Thiên — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://giacngo.vn/vinh-long-ban-tri-su-ghpgvn-tinh-to-chuc-phien-hop-thuong-ky-tai-chua-giac-thien-post68987.html",
+          "title": "Ban Trị sự GHPGVN tỉnh Vĩnh Long họp thường kỳ tại chùa Giác Thiên — Báo Giác Ngộ"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://giacngo.vn/vinh-long-trang-nghiem-dai-le-phat-dan-phat-lich-2567-tai-chua-giac-thien-post67188.html",
+            "title": "Vĩnh Long trang nghiêm Đại lễ Phật đản tại chùa Giác Thiên — Báo Giác Ngộ"
+          },
+          {
+            "url": "https://giacngo.vn/vinh-long-ban-tri-su-ghpgvn-tinh-to-chuc-phien-hop-thuong-ky-tai-chua-giac-thien-post68987.html",
+            "title": "Ban Trị sự GHPGVN tỉnh Vĩnh Long họp thường kỳ tại chùa Giác Thiên — Báo Giác Ngộ"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Vĩnh Long trang nghiêm Đại lễ Phật đản tại chùa Giác Thiên — Báo Giác Ngộ; Ban Trị sự GHPGVN tỉnh Vĩnh Long họp thường kỳ tại chùa Giác Thiên — Báo Giác Ngộ."
+      },
+      "description": "## Ngôi cổ tự khởi dựng năm 1906\n\nChùa Giác Thiên (còn gọi là Chùa Gò Công) đặt tại số 70 đường Trần Phú, Phường Phước Hậu, tỉnh Vĩnh Long, khởi dựng từ năm 1906 theo truyền thống Phật giáo Bắc tông. Khuôn viên chùa gồm chánh điện kiến trúc cổ truyền cải cách, khu vườn tượng Phật ngoài trời, tháp mộ tổ sư và ao sen yên tĩnh.\n\n## Nơi đặt Văn phòng Ban Trị sự Phật giáo tỉnh\n\nTheo thông tin từ Báo Giác Ngộ, chùa Giác Thiên hiện là nơi đặt Văn phòng Ban Trị sự Giáo hội Phật giáo Việt Nam tỉnh Vĩnh Long, thường xuyên diễn ra các phiên họp thường kỳ và Đại lễ Phật đản, lễ Vu lan của tăng ni, phật tử trong tỉnh. Chùa mở cửa miễn phí từ 05:30 đến 20:00 hằng ngày cho người dân và du khách chiêm bái."
+    },
+    "chua-samrong-ek": {
+      "source": [
+        {
+          "url": "https://giacngo.vn/tra-vinh-khanh-thanh-chanh-dien-chua-samrongek-post66276.html",
+          "title": "Khánh thành chánh điện chùa Samrông Ek — Báo Giác Ngộ"
+        },
+        {
+          "url": "https://anphat.org/tieng-viet/chua-viet/mien-nam/vinh-long/chua-samrong-ek-khmer/",
+          "title": "Chùa Samrông Ek Khmer (Vĩnh Long) — Cổng thông tin Phật giáo An Phát"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://giacngo.vn/tra-vinh-khanh-thanh-chanh-dien-chua-samrongek-post66276.html",
+            "title": "Khánh thành chánh điện chùa Samrông Ek — Báo Giác Ngộ"
+          },
+          {
+            "url": "https://anphat.org/tieng-viet/chua-viet/mien-nam/vinh-long/chua-samrong-ek-khmer/",
+            "title": "Chùa Samrông Ek Khmer (Vĩnh Long) — Cổng thông tin Phật giáo An Phát"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Khánh thành chánh điện chùa Samrông Ek — Báo Giác Ngộ; Chùa Samrông Ek Khmer (Vĩnh Long) — Cổng thông tin Phật giáo An Phát."
+      },
+      "placeId": "p-nguyet-hoa",
+      "area": "tra-vinh",
+      "address": "Chùa Samrông Ek, Phường Nguyệt Hóa, tỉnh Vĩnh Long"
+    },
+    "chua-shanghamangala-khmer-vung-liem": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?t=chua-hanh-phuc-tang-diem-den-tam-linh-co-xua&id=news_11710",
+          "title": "Chùa Hạnh Phúc Tăng - Điểm đến tâm linh cổ xưa — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/chua-hanh-phuc-tang-sanghamangala.html",
+          "title": "Chùa Hạnh Phúc Tăng (Sanghamangala) — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://thamhiemmekong.com/thong-tin-du-lich-mien-tay/chua-hanh-phuc-tang-vinh-long.html",
+          "title": "Chùa Hạnh Phúc Tăng Vĩnh Long — thamhiemmekong.com"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=chua-hanh-phuc-tang-diem-den-tam-linh-co-xua&id=news_11710",
+            "title": "Chùa Hạnh Phúc Tăng - Điểm đến tâm linh cổ xưa — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/chua-hanh-phuc-tang-sanghamangala.html",
+            "title": "Chùa Hạnh Phúc Tăng (Sanghamangala) — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://thamhiemmekong.com/thong-tin-du-lich-mien-tay/chua-hanh-phuc-tang-vinh-long.html",
+            "title": "Chùa Hạnh Phúc Tăng Vĩnh Long — thamhiemmekong.com"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Chùa Hạnh Phúc Tăng - Điểm đến tâm linh cổ xưa — Cổng TTĐT Du lịch Vĩnh Long; Chùa Hạnh Phúc Tăng (Sanghamangala) — Đài PTTH Vĩnh Long; Chùa Hạnh Phúc Tăng Vĩnh Long — thamhiemmekong.com."
+      }
+    },
+    "co-diem---banh-canh-vit-bot-xat": {
+      "source": [
+        {
+          "url": "https://danviet.vn/dia-chi-an-ngon-cho-khach-du-lich-o-ben-tre-banh-canh-bot-xat-huong-vi-thoi-thuc-vi-them-20240801101103685-d1176166.html",
+          "title": "Bánh canh bột xắt BT — Dân Việt"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://danviet.vn/dia-chi-an-ngon-cho-khach-du-lich-o-ben-tre-banh-canh-bot-xat-huong-vi-thoi-thuc-vi-them-20240801101103685-d1176166.html",
+            "title": "Bánh canh bột xắt BT — Dân Việt"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bánh canh bột xắt BT — Dân Việt."
+      }
+    },
+    "co-so-keo-dua-hong-van": {
+      "source": [
+        {
+          "url": "https://chatluongvacuocsong.vn/keo-dua-hong-van--su-lua-chon-cua-nguoi-tieu-dung-d35882.html",
+          "title": "Kẹo dừa Hồng Vân — Chất lượng và Cuộc sống"
+        },
+        {
+          "url": "https://phutuc.vinhlong.gov.vn/gioi-thieu/gioi-thieu-tong-quan",
+          "title": "Giới thiệu tổng quan xã Phú Túc — UBND xã Phú Túc"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://chatluongvacuocsong.vn/keo-dua-hong-van--su-lua-chon-cua-nguoi-tieu-dung-d35882.html",
+            "title": "Kẹo dừa Hồng Vân — Chất lượng và Cuộc sống"
+          },
+          {
+            "url": "https://phutuc.vinhlong.gov.vn/gioi-thieu/gioi-thieu-tong-quan",
+            "title": "Giới thiệu tổng quan xã Phú Túc — UBND xã Phú Túc"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Kẹo dừa Hồng Vân — Chất lượng và Cuộc sống; Giới thiệu tổng quan xã Phú Túc — UBND xã Phú Túc."
+      }
+    },
+    "coco-home": {
+      "source": [
+        {
+          "url": "https://cocohomevinhlong.vn/",
+          "title": "Trang chính thức Nhà dừa CocoHome Vĩnh Long"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/cch",
+          "title": "Nhà dừa CocoHome — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/du-lich/202312/cong-nhan-nha-dua-cocohome-3178506/",
+          "title": "Công nhận Nhà dừa Cocohome — Báo Vĩnh Long (14/12/2023)"
+        },
+        {
+          "url": "https://www.sggp.org.vn/kham-pha-nha-dua-post677479.html",
+          "title": "Khám phá Nhà dừa — Báo Sài Gòn Giải Phóng (03/02/2023)"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://cocohomevinhlong.vn/",
+            "title": "Trang chính thức Nhà dừa CocoHome Vĩnh Long"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/cch",
+            "title": "Nhà dừa CocoHome — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/xa-hoi/du-lich/202312/cong-nhan-nha-dua-cocohome-3178506/",
+            "title": "Công nhận Nhà dừa Cocohome — Báo Vĩnh Long (14/12/2023)"
+          },
+          {
+            "url": "https://www.sggp.org.vn/kham-pha-nha-dua-post677479.html",
+            "title": "Khám phá Nhà dừa — Báo Sài Gòn Giải Phóng (03/02/2023)"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Trang chính thức Nhà dừa CocoHome Vĩnh Long; Nhà dừa CocoHome — Cổng TTĐT Du lịch Vĩnh Long; Công nhận Nhà dừa Cocohome — Báo Vĩnh Long (14/12/2023).",
+        "price_range": "Từ 150.000 đ/khách (phòng quạt tập thể nhóm 10 người; vé tham quan khu cốm kẹo 5.000 đ/khách; phòng riêng liên hệ cơ sở)"
+      },
+      "price_range": "Từ 150.000 đ/khách (phòng quạt tập thể nhóm 10 người; vé tham quan khu cốm kẹo 5.000 đ/khách; phòng riêng liên hệ cơ sở)",
+      "attrs_remove": [
+        "admission",
+        "price"
+      ]
+    },
+    "coco-riverside-lodge": {
+      "source": [
+        {
+          "url": "https://cocoriversidelodge.com/about-us",
+          "title": "Giới thiệu Coco Riverside Lodge — Trang chính thức"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://cocoriversidelodge.com/about-us",
+            "title": "Giới thiệu Coco Riverside Lodge — Trang chính thức"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Giới thiệu Coco Riverside Lodge — Trang chính thức.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ],
+      "description": "Coco Riverside Lodge đặt tại ấp Phú Ân, Xã Trung Ngãi, tỉnh Vĩnh Long, bên nhánh sông Vũng Liêm – Cổ Chiên. Khu nghỉ dưỡng gồm các căn bungalow bằng gỗ dừa và mái lợp lá dừa nước, bao quanh bởi vườn cây ăn trái, ao súng và những lối đi lát gạch dẫn ra bến sông.\n\nKhách lưu trú thường kết hợp đạp xe qua đường làng vùng Vũng Liêm, chèo xuồng trên rạch nhỏ và dùng bữa với các món dân dã địa phương. Mức giá phòng phụ thuộc hạng bungalow và mùa du lịch; du khách nên liên hệ trực tiếp cơ sở qua kênh chính thức trước khi đặt."
+    },
+    "con-nhan-bien-ba-tri-ben-tre": {
+      "source": [
+        {
+          "url": "https://thanhnien.vn/ve-mien-tay-di-bien-hoang-so-chup-hinh-voi-nhung-con-rong-doc-la-185240216151218291.htm",
+          "title": "Bãi biển Cồn Nhàn Ba Tri — Thanh Niên"
+        },
+        {
+          "url": "https://tuoitre.vn/song-bien-danh-sap-2-nha-dan-o-con-nhan-ben-tre-1265236.htm",
+          "title": "Biển Cồn Nhàn — Tuổi Trẻ"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thanhnien.vn/ve-mien-tay-di-bien-hoang-so-chup-hinh-voi-nhung-con-rong-doc-la-185240216151218291.htm",
+            "title": "Bãi biển Cồn Nhàn Ba Tri — Thanh Niên"
+          },
+          {
+            "url": "https://tuoitre.vn/song-bien-danh-sap-2-nha-dan-o-con-nhan-ben-tre-1265236.htm",
+            "title": "Biển Cồn Nhàn — Tuổi Trẻ"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bãi biển Cồn Nhàn Ba Tri — Thanh Niên; Biển Cồn Nhàn — Tuổi Trẻ."
+      }
+    },
+    "con-tien": {
+      "source": [
+        {
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/1658",
+          "title": "Cục Du lịch QG VN — Cồn Tiên, điểm đến Bến Tre"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vietnamtourism.vn/index.php/tourism/items/1658",
+            "title": "Cục Du lịch QG VN — Cồn Tiên, điểm đến Bến Tre"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Cục Du lịch QG VN — Cồn Tiên, điểm đến Bến Tre."
+      }
+    },
+    "cu-lao-dai": {
+      "source": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/44078",
+          "title": "Về miền Cù Lao Dài — TCDL"
+        },
+        {
+          "url": "https://vi.wikipedia.org/wiki/Qu%E1%BB%9Bi_Thi%E1%BB%87n",
+          "title": "Xã Quới Thiện — Wikipedia"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vietnamtourism.gov.vn/post/44078",
+            "title": "Về miền Cù Lao Dài — TCDL"
+          },
+          {
+            "url": "https://vi.wikipedia.org/wiki/Qu%E1%BB%9Bi_Thi%E1%BB%87n",
+            "title": "Xã Quới Thiện — Wikipedia"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Về miền Cù Lao Dài — TCDL; Xã Quới Thiện — Wikipedia."
+      }
+    },
+    "diamond-stars-ben-tre-hotel": {
+      "source": [
+        {
+          "url": "https://diamondstarbentre.com/",
+          "title": "Diamond Stars Bến Tre — Trang chính thức"
+        },
+        {
+          "url": "https://diamondstarbentre.com/vn/nha-hang.html",
+          "title": "Nhà hàng Khách sạn Diamond Stars Bến Tre"
+        },
+        {
+          "url": "https://csdl.vietnamtourism.gov.vn/cslt/?item=16132",
+          "title": "Khách sạn Diamond Star Bến Tre — CSDL Du lịch Quốc gia"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202602/diem-hen-du-xuan-mien-song-nuoc-aa03fad/",
+          "title": "Điểm hẹn du xuân miền sông nước — Báo Vĩnh Long (07/02/2026)"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://diamondstarbentre.com/",
+            "title": "Diamond Stars Bến Tre — Trang chính thức"
+          },
+          {
+            "url": "https://diamondstarbentre.com/vn/nha-hang.html",
+            "title": "Nhà hàng Khách sạn Diamond Stars Bến Tre"
+          },
+          {
+            "url": "https://csdl.vietnamtourism.gov.vn/cslt/?item=16132",
+            "title": "Khách sạn Diamond Star Bến Tre — CSDL Du lịch Quốc gia"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202602/diem-hen-du-xuan-mien-song-nuoc-aa03fad/",
+            "title": "Điểm hẹn du xuân miền sông nước — Báo Vĩnh Long (07/02/2026)"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Diamond Stars Bến Tre — Trang chính thức; Nhà hàng Khách sạn Diamond Stars Bến Tre; Khách sạn Diamond Star Bến Tre — CSDL Du lịch Quốc gia."
+      },
+      "description": "## Quy mô lưu trú và hội nghị tại Phường An Hội\n\nKhách sạn Diamond Stars Bến Tre đặt tại số 140 Hùng Vương, Phường An Hội, tỉnh Vĩnh Long (trung tâm Bến Tre cũ, bên bờ sông Bến Tre). Theo Cơ sở dữ liệu Du lịch Quốc gia và trang chính thức của khách sạn, cơ sở có quy mô 138 phòng nghỉ kèm hồ bơi vô cực ngoài trời và quầy bar.\n\n## Nhà hàng, không gian sự kiện và giải thưởng\n\nKhu ẩm thực phục vụ khung giờ 06:30–22:00 gồm Nhà hàng Adamas (138 chỗ), Nhà hàng Emerald (180 chỗ), phòng ăn Amber & Topaz (14 chỗ) và Maquise Lounge (72 chỗ); mảng hội nghị có sảnh Princess Ballroom (600 khách) và Blue Oval 1–2 (600 khách). Theo Báo Vĩnh Long, đơn vị đạt giải thưởng Khách sạn Xanh ASEAN 2024, Phòng họp ASEAN 2025 và nằm trong nhóm 26 Điểm du lịch tiêu biểu Đồng bằng sông Cửu Long."
+    },
+    "dinh-tan-hoa": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/dinhtanhoa",
+          "title": "Đình Tân Hòa — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/le-khanh-thanh-dinh-tan-hoa-o-dia-diem-moi.html",
+          "title": "Lễ khánh thành Đình Tân Hòa ở địa điểm mới — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202211/phe-duyet-chu-truong-dau-tu-du-an-cai-tao-sua-chua-dinh-tan-hoa-3144587/index.htm",
+          "title": "Phê duyệt chủ trương đầu tư dự án cải tạo, sửa chữa Đình Tân Hòa — Báo Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/dinhtanhoa",
+            "title": "Đình Tân Hòa — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/le-khanh-thanh-dinh-tan-hoa-o-dia-diem-moi.html",
+            "title": "Lễ khánh thành Đình Tân Hòa ở địa điểm mới — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202211/phe-duyet-chu-truong-dau-tu-du-an-cai-tao-sua-chua-dinh-tan-hoa-3144587/index.htm",
+            "title": "Phê duyệt chủ trương đầu tư dự án cải tạo, sửa chữa Đình Tân Hòa — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Đình Tân Hòa — Cổng TTĐT Du lịch Vĩnh Long; Lễ khánh thành Đình Tân Hòa ở địa điểm mới — Đài PTTH Vĩnh Long; Phê duyệt chủ trương đầu tư dự án cải tạo, sửa chữa Đình Tân Hòa — Báo Vĩnh Long."
+      },
+      "summary": "Di tích lịch sử văn hóa cấp tỉnh tại ấp Tân Hưng, Phường Tân Ngãi, tỉnh Vĩnh Long; đình được di dời khánh thành ngày 16/01/2008 trên khuôn viên khoảng 3.400 m² và lưu giữ tấm biển năm Mậu Ngọ 1798.",
+      "description": "## Lịch sử hình thành và hiện vật cổ\n\nĐình Tân Hòa được dựng từ giữa thế kỷ XVIII, thờ Thành Hoàng Đại Vương theo tín ngưỡng dân gian Nam Bộ. Trong đình hiện còn lưu giữ tấm biển cổ khắc ba chữ Tân Hoa Đình theo lối triện làm năm Mậu Ngọ 1798 cùng bài văn tế thần xưa.\n\n## Di dời tôn tạo tại Phường Tân Ngãi\n\nTheo Cổng TTĐT Du lịch Vĩnh Long và Đài PTTH Vĩnh Long, công trình được di dời về địa điểm mới tại ấp Tân Hưng, Phường Tân Ngãi, hoàn thành và khánh thành ngày 16/01/2008 trên khuôn viên khoảng 3.400 m². Đến cuối năm 2022, tỉnh đã phê duyệt chủ trương đầu tư cải tạo, sửa chữa một số hạng mục nhằm bảo tồn không gian sinh hoạt lễ hội truyền thống và đón khách tham quan miễn phí từ 06:30 đến 18:00 hằng ngày."
+    },
+    "farmstay-dat-cu-lao": {
+      "source": [
+        {
+          "url": "https://vinhlong.gov.vn/du-khach-old/khach-san-nha-nghi",
+          "title": "Danh bạ cơ sở lưu trú Vĩnh Long — UBND tỉnh Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlong.gov.vn/du-khach-old/khach-san-nha-nghi",
+            "title": "Danh bạ cơ sở lưu trú Vĩnh Long — UBND tỉnh Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Danh bạ cơ sở lưu trú Vĩnh Long — UBND tỉnh Vĩnh Long."
+      }
+    },
+    "homestay-bep-nam-bo-xua-con-chim": {
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202507/du-lich-xanh-huong-phat-trien-ben-vung-66305c3/",
+          "title": "Du lịch xanh cộng đồng Cồn Chim — Báo và PT-TH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202507/du-lich-xanh-huong-phat-trien-ben-vung-66305c3/",
+            "title": "Du lịch xanh cộng đồng Cồn Chim — Báo và PT-TH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Du lịch xanh cộng đồng Cồn Chim — Báo và PT-TH Vĩnh Long.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ]
+    },
+    "homestay-tu-pha-con-chim": {
+      "source": [
+        {
+          "url": "https://tuoitre.vn/nld/con-chim-di-thuong-ve-nho-1962502222105238.htm",
+          "title": "Cồn Chim đi thương, về nhớ — Báo Người Lao Động / Tuổi Trẻ"
+        },
+        {
+          "url": "https://thanhnien.vn/check-in-mien-tay-he-ve-dan-da-thuan-tu-nhien-noi-con-chim-cuoi-dong-co-chien-185968071.htm",
+          "title": "Dân dã thuận tự nhiên nơi Cồn Chim cuối dòng Cổ Chiên — Báo Thanh Niên"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://tuoitre.vn/nld/con-chim-di-thuong-ve-nho-1962502222105238.htm",
+            "title": "Cồn Chim đi thương, về nhớ — Báo Người Lao Động / Tuổi Trẻ"
+          },
+          {
+            "url": "https://thanhnien.vn/check-in-mien-tay-he-ve-dan-da-thuan-tu-nhien-noi-con-chim-cuoi-dong-co-chien-185968071.htm",
+            "title": "Dân dã thuận tự nhiên nơi Cồn Chim cuối dòng Cổ Chiên — Báo Thanh Niên"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Cồn Chim đi thương, về nhớ — Báo Người Lao Động / Tuổi Trẻ; Dân dã thuận tự nhiên nơi Cồn Chim cuối dòng Cổ Chiên — Báo Thanh Niên.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ]
+    },
+    "homestay-ut-trinh": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?t=hanh-trinh-giu-hon-miet-vuon-cua-ut-trinh-homestay&id=news_12295",
+          "title": "Hành trình giữ hồn miệt vườn của Út Trinh Homestay — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://uttrinhhomestay.com/gioi-thieu",
+          "title": "Giới thiệu Homestay Út Trinh"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/uttrinhhomestay",
+          "title": "Út Trinh Homestay — Cổng TTĐT Du lịch Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=hanh-trinh-giu-hon-miet-vuon-cua-ut-trinh-homestay&id=news_12295",
+            "title": "Hành trình giữ hồn miệt vườn của Út Trinh Homestay — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://uttrinhhomestay.com/gioi-thieu",
+            "title": "Giới thiệu Homestay Út Trinh"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/uttrinhhomestay",
+            "title": "Út Trinh Homestay — Cổng TTĐT Du lịch Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Hành trình giữ hồn miệt vườn của Út Trinh Homestay — Cổng TTĐT Du lịch Vĩnh Long; Giới thiệu Homestay Út Trinh; Út Trinh Homestay — Cổng TTĐT Du lịch Vĩnh Long.",
+        "price_range": "Từ 800.000 đ/khách (tham khảo Cổng TTĐT Du lịch Vĩnh Long; liên hệ trực tiếp theo đoàn và mùa vụ)"
+      },
+      "price_range": "Từ 800.000 đ/khách (tham khảo Cổng TTĐT Du lịch Vĩnh Long; liên hệ trực tiếp theo đoàn và mùa vụ)",
+      "attrs_remove": [
+        "admission",
+        "price"
+      ]
+    },
+    "khach-san-kim-chi-hoang-gia": {
+      "source": [
+        {
+          "url": "https://vinhlong.gov.vn/du-khach-old/khach-san-nha-nghi",
+          "title": "Danh bạ cơ sở lưu trú Vĩnh Long — UBND tỉnh Vĩnh Long"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/hotels",
+          "title": "Danh mục cơ sở lưu trú — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://baovinhlong.com.vn/thoi-su/202604/nam-2026-nganh-du-lich-tinh-dung-truoc-nhieu-co-hoi-va-thach-thuc-10c2093/",
+          "title": "Ngành du lịch tỉnh năm 2026 — Báo Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlong.gov.vn/du-khach-old/khach-san-nha-nghi",
+            "title": "Danh bạ cơ sở lưu trú Vĩnh Long — UBND tỉnh Vĩnh Long"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/hotels",
+            "title": "Danh mục cơ sở lưu trú — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://baovinhlong.com.vn/thoi-su/202604/nam-2026-nganh-du-lich-tinh-dung-truoc-nhieu-co-hoi-va-thach-thuc-10c2093/",
+            "title": "Ngành du lịch tỉnh năm 2026 — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Danh bạ cơ sở lưu trú Vĩnh Long — UBND tỉnh Vĩnh Long; Danh mục cơ sở lưu trú — Cổng TTĐT Du lịch Vĩnh Long; Ngành du lịch tỉnh năm 2026 — Báo Vĩnh Long."
+      },
+      "description": "## Vị trí tại cụm đô thị Phường Phước Hậu\n\nKhách sạn Kim Chi Hoàng Gia được dữ liệu địa bàn ghi nhận nằm trên trục đường Phạm Thái Bường, Phường Phước Hậu, tỉnh Vĩnh Long (thuộc Phường 4, khu vực đô thị Vĩnh Long trước tháng 7/2025). Tuyến đường này kết nối thuận tiện với khu hành chính, bệnh viện và các điểm ăn uống ở trung tâm tỉnh.\n\n## Lưu ý xác minh thông tin cơ sở\n\nQua đối chiếu danh mục của Cổng TTĐT Du lịch Vĩnh Long, báo chí tỉnh và 110 hồ sơ lưu trú Vĩnh Long trên Cơ sở dữ liệu Du lịch Quốc gia, hiện chưa có trang hồ sơ chính thức công bố số phòng, hạng sao, số điện thoại hay bảng giá phòng của cơ sở này (trên Cơ sở dữ liệu Quốc gia chỉ ghi nhận hai cơ sở trùng tên Kim Chi Hoàng Gia nằm ngoài tỉnh). Khách có nhu cầu đặt phòng nên kiểm tra trực tiếp bảng giá và điều kiện lưu trú tại quầy hoặc kênh liên hệ xác thực trước khi đến."
+    },
+    "khu-du-lich-lan-vuong": {
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202604/ra-mat-xom-nghe-lan-vuong-phuc-vu-du-khach-trai-nghiem-dip-le-304-va-15-c942616/",
+          "title": "Ra mắt Xóm nghề Lan Vương phục vụ du khách dịp lễ 30/4 và 1/5 — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/du-lich-lan-vuong-duoc-ubnd-tinh-cong-nhan-diem-du-lich-theo-luat-du-lich-nam-2017-21022025-a142697.html",
+          "title": "Du lịch Lan Vương được công nhận điểm du lịch theo Luật Du lịch năm 2017 — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/khu-du-lich-lan-vuong-thu-hut-dong-dao-khach-tham-quan-01052023-a114118.html",
+          "title": "Khu du lịch Lan Vương thu hút khách tham quan — Báo Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/van-hoa-giai-tri/202604/ra-mat-xom-nghe-lan-vuong-phuc-vu-du-khach-trai-nghiem-dip-le-304-va-15-c942616/",
+            "title": "Ra mắt Xóm nghề Lan Vương phục vụ du khách dịp lễ 30/4 và 1/5 — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/du-lich-lan-vuong-duoc-ubnd-tinh-cong-nhan-diem-du-lich-theo-luat-du-lich-nam-2017-21022025-a142697.html",
+            "title": "Du lịch Lan Vương được công nhận điểm du lịch theo Luật Du lịch năm 2017 — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/khu-du-lich-lan-vuong-thu-hut-dong-dao-khach-tham-quan-01052023-a114118.html",
+            "title": "Khu du lịch Lan Vương thu hút khách tham quan — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Ra mắt Xóm nghề Lan Vương phục vụ du khách dịp lễ 30/4 và 1/5 — Báo Vĩnh Long; Du lịch Lan Vương được công nhận điểm du lịch theo Luật Du lịch năm 2017 — Báo Vĩnh Long; Khu du lịch Lan Vương thu hút khách tham quan — Báo Vĩnh Long."
+      },
+      "placeId": "p-an-hoi",
+      "area": "ben-tre",
+      "address": "Khu du lịch Lan Vương, Phường An Hội, tỉnh Vĩnh Long",
+      "summary": "Điểm du lịch sinh thái được UBND tỉnh công nhận theo Luật Du lịch năm 2017 tại Phường An Hội, tỉnh Vĩnh Long, nổi bật với hoạt động chèo xuồng, tát mương bắt cá và Xóm nghề dân gian.",
+      "description": "## Điểm du lịch được công nhận tại Phường An Hội\n\nKhu du lịch Lan Vương nằm tại Phường An Hội, tỉnh Vĩnh Long (xã Phú Nhuận cũ sau sắp xếp đơn vị hành chính). Theo Báo Vĩnh Long, cơ sở đã được UBND tỉnh cấp quyết định công nhận là điểm du lịch theo Luật Du lịch năm 2017 và thường xuyên đón lượng khách đông đảo vào dịp cuối tuần, lễ Tết.\n\n## Hoạt động miệt vườn và Xóm nghề Lan Vương\n\nĐến đây, du khách tham gia chèo xuồng ba lá theo rạch dừa nước, đi cầu khỉ, tát mương bắt cá, nướng cá tại chỗ dùng cùng nước dừa và mặc áo bà ba sinh hoạt đồng quê. Từ dịp lễ 30/4 và 1/5/2026, khu du lịch bổ sung không gian Xóm nghề Lan Vương giới thiệu thêm một số nghề thủ công và ẩm thực dân gian địa phương."
+    },
+    "khu-du-lich-sinh-thai-hoang-hao": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailevents/?t=khu-du-lich-sinh-thai-hoang-hao-diem-den-dam-net-van-hoa-nam-bo&id=event_10393",
+          "title": "Khu du lịch sinh thái Hoàng Hảo — Cổng TTĐT Du lịch Vĩnh Long (07/01/2020)"
+        },
+        {
+          "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=1072",
+          "title": "Khu du lịch sinh thái Hoàng Hảo — CSDL Du lịch Quốc gia"
+        },
+        {
+          "url": "https://www.sggp.org.vn/vinh-long-khai-truong-lang-du-lich-sinh-thai-hoang-hao-post527811.html",
+          "title": "Vĩnh Long khai trương Làng du lịch sinh thái Hoàng Hảo — Báo Sài Gòn Giải Phóng (16/08/2019)"
+        },
+        {
+          "url": "https://vnexpress.net/cam-nang-du-lich-vinh-long-4698188.html",
+          "title": "Cẩm nang du lịch Vĩnh Long — VnExpress (09/01/2024)"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailevents/?t=khu-du-lich-sinh-thai-hoang-hao-diem-den-dam-net-van-hoa-nam-bo&id=event_10393",
+            "title": "Khu du lịch sinh thái Hoàng Hảo — Cổng TTĐT Du lịch Vĩnh Long (07/01/2020)"
+          },
+          {
+            "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=1072",
+            "title": "Khu du lịch sinh thái Hoàng Hảo — CSDL Du lịch Quốc gia"
+          },
+          {
+            "url": "https://www.sggp.org.vn/vinh-long-khai-truong-lang-du-lich-sinh-thai-hoang-hao-post527811.html",
+            "title": "Vĩnh Long khai trương Làng du lịch sinh thái Hoàng Hảo — Báo Sài Gòn Giải Phóng (16/08/2019)"
+          },
+          {
+            "url": "https://vnexpress.net/cam-nang-du-lich-vinh-long-4698188.html",
+            "title": "Cẩm nang du lịch Vĩnh Long — VnExpress (09/01/2024)"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Khu du lịch sinh thái Hoàng Hảo — Cổng TTĐT Du lịch Vĩnh Long (07/01/2020); Khu du lịch sinh thái Hoàng Hảo — CSDL Du lịch Quốc gia; Vĩnh Long khai trương Làng du lịch sinh thái Hoàng Hảo — Báo Sài Gòn Giải Phóng (16/08/2019)."
+      },
+      "description": "## Quy mô mặt bằng trên Quốc lộ 57\n\nKhu du lịch sinh thái Hoàng Hảo nằm dọc Quốc lộ 57 tại Phường Thanh Đức, tỉnh Vĩnh Long (xã Thanh Đức, vùng Long Hồ trước tháng 7/2025), cách bến phà Đình Khao khoảng 2 km và gần trung tâm Vĩnh Long. Doanh nghiệp đầu tư là Công ty BĐS Hoàng Hảo (giám đốc ông Trương Hoàng Hảo), khai trương giai đoạn đầu vào tháng 8–10/2019 trên quy mô quy hoạch 68–70 ha (giai đoạn 1 hoàn thiện khoảng 10 ha).\n\n## Hạ tầng lưu trú và trò chơi ngoài trời\n\nTheo Cổng TTĐT Du lịch Vĩnh Long và Cơ sở dữ liệu Du lịch Quốc gia, khu du lịch có khu nghỉ dưỡng với 45 bungalow hoàn thành trên tổng quy hoạch 63 căn, sức chứa đón hơn 1.000 khách mỗi ngày. Hoạt động vui chơi gồm câu cá, tát mương bắt cá, xem cá lóc bay, đi cầu khỉ, đạp xe qua cầu ván, chèo xuồng quanh hồ sen – rừng tràm, khu cắm trại và nhà hàng ẩm thực Nam Bộ; điện thoại liên hệ ghi nhận là 0270 3899 699."
+    },
+    "lang-nghe-dan-gio-cong-dua-hung-phong": {
+      "source": [
+        {
+          "url": "https://langngheviet.com.vn/lang-nghe-dan-gio-cong-dua-hung-phong-giong-trom-ben-tre-bao-ton-gia-tri-nghe-truyen-thong-19372.html",
+          "title": "Đan giỏ cọng dừa Hưng Phong — Làng Nghề Việt"
+        },
+        {
+          "url": "https://vietnamtourism.gov.vn/post/29348",
+          "title": "Kế hoạch phát triển du lịch Cồn Ốc — TCDL VN"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://langngheviet.com.vn/lang-nghe-dan-gio-cong-dua-hung-phong-giong-trom-ben-tre-bao-ton-gia-tri-nghe-truyen-thong-19372.html",
+            "title": "Đan giỏ cọng dừa Hưng Phong — Làng Nghề Việt"
+          },
+          {
+            "url": "https://vietnamtourism.gov.vn/post/29348",
+            "title": "Kế hoạch phát triển du lịch Cồn Ốc — TCDL VN"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Đan giỏ cọng dừa Hưng Phong — Làng Nghề Việt; Kế hoạch phát triển du lịch Cồn Ốc — TCDL VN."
+      }
+    },
+    "lang-van-hoa-du-lich-cho-lach": {
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/xa-hoi/202510/kien-tao-khong-gian-dac-trung-lang-van-hoa-du-lich-cho-lach-33703b3/",
+          "title": "Kiến tạo không gian đặc trưng Làng Văn hóa Du lịch Chợ Lách — Báo Vĩnh Long"
+        },
+        {
+          "url": "https://www.sggp.org.vn/lang-van-hoa-du-lich-cho-lach-mo-hinh-lang-diem-dbscl-post620774.html",
+          "title": "Làng Văn hóa Du lịch Chợ Lách - mô hình làng điểm ĐBSCL — Báo Sài Gòn Giải Phóng"
+        },
+        {
+          "url": "https://laodong.vn/du-lich/tin-tuc/cho-lach-tu-thu-phu-cay-giong-hoa-kieng-den-lang-du-lich-sinh-thai-1598768.html",
+          "title": "Chợ Lách từ vùng cây giống hoa kiểng đến làng du lịch sinh thái — Báo Lao Động"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?t=lang-van-hoa-du-lich-cho-lach-ron-rang-sac-xuan-mung-tet-binh-ngo-2026&id=news_57271",
+          "title": "Làng Văn hóa Du lịch Chợ Lách dịp Tết Bính Ngọ 2026 — Cổng TTĐT Du lịch Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/xa-hoi/202510/kien-tao-khong-gian-dac-trung-lang-van-hoa-du-lich-cho-lach-33703b3/",
+            "title": "Kiến tạo không gian đặc trưng Làng Văn hóa Du lịch Chợ Lách — Báo Vĩnh Long"
+          },
+          {
+            "url": "https://www.sggp.org.vn/lang-van-hoa-du-lich-cho-lach-mo-hinh-lang-diem-dbscl-post620774.html",
+            "title": "Làng Văn hóa Du lịch Chợ Lách - mô hình làng điểm ĐBSCL — Báo Sài Gòn Giải Phóng"
+          },
+          {
+            "url": "https://laodong.vn/du-lich/tin-tuc/cho-lach-tu-thu-phu-cay-giong-hoa-kieng-den-lang-du-lich-sinh-thai-1598768.html",
+            "title": "Chợ Lách từ vùng cây giống hoa kiểng đến làng du lịch sinh thái — Báo Lao Động"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=lang-van-hoa-du-lich-cho-lach-ron-rang-sac-xuan-mung-tet-binh-ngo-2026&id=news_57271",
+            "title": "Làng Văn hóa Du lịch Chợ Lách dịp Tết Bính Ngọ 2026 — Cổng TTĐT Du lịch Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Kiến tạo không gian đặc trưng Làng Văn hóa Du lịch Chợ Lách — Báo Vĩnh Long; Làng Văn hóa Du lịch Chợ Lách - mô hình làng điểm ĐBSCL — Báo Sài Gòn Giải Phóng; Chợ Lách từ vùng cây giống hoa kiểng đến làng du lịch sinh thái — Báo Lao Động."
+      },
+      "description": "## Đề án mô hình làng du lịch nông thôn tiêu biểu\n\nLàng Văn hóa Du lịch Chợ Lách thuộc Xã Chợ Lách, tỉnh Vĩnh Long, được quy hoạch trên địa bàn 4 xã cũ (Vĩnh Thành, Phú Sơn, Long Thới và Hưng Khánh Trung B). Đây là mô hình gắn bảo tồn sinh cảnh miệt vườn cây giống – hoa kiểng với chương trình OCOP và là mô hình làng du lịch điểm của vùng Đồng bằng sông Cửu Long.\n\n## Vùng chuyên canh cây giống và điểm tham quan mùa Tết\n\nTheo Báo Sài Gòn Giải Phóng, Báo Lao Động và Cổng TTĐT Du lịch Vĩnh Long, khu vực quy tụ hơn 8.000 hộ sản xuất cây giống và hoa kiểng lâu đời. Du khách có thể đạp xe qua các tuyến ấp trồng mai vàng, hoa cúc mâm xôi, bon sai và ghé nhà vườn ăn trái cây theo mùa, nhộn nhịp nhất vào các tháng giáp Tết Nguyên đán."
+    },
+    "maison-du-pays-de-ben-tre": {
+      "source": [
+        {
+          "url": "https://vietnamtourism.gov.vn/post/44839",
+          "title": "Phát triển hạ tầng du lịch cộng đồng vùng Giồng Trôm — Cục Du lịch Quốc gia Việt Nam"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vietnamtourism.gov.vn/post/44839",
+            "title": "Phát triển hạ tầng du lịch cộng đồng vùng Giồng Trôm — Cục Du lịch Quốc gia Việt Nam"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Phát triển hạ tầng du lịch cộng đồng vùng Giồng Trôm — Cục Du lịch Quốc gia Việt Nam.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ]
+    },
+    "mam-chung-chuoi-dap": {
+      "source": [
+        {
+          "url": "https://thvl.vn/d%e1%ba%adm-da-m%e1%ba%afm-ch%c6%b0ng-th%e1%bb%8bt-mi%e1%bb%81n-tay.html",
+          "title": "Mắm chưng thịt Nam Bộ — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/bi-ham-va-mam-chung.html",
+          "title": "Bí hầm và mắm chưng — Đài PTTH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thvl.vn/d%e1%ba%adm-da-m%e1%ba%afm-ch%c6%b0ng-th%e1%bb%8bt-mi%e1%bb%81n-tay.html",
+            "title": "Mắm chưng thịt Nam Bộ — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/bi-ham-va-mam-chung.html",
+            "title": "Bí hầm và mắm chưng — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Mắm chưng thịt Nam Bộ — Đài PTTH Vĩnh Long; Bí hầm và mắm chưng — Đài PTTH Vĩnh Long."
+      },
+      "description": "## Món ăn dân dã trên Cù lao An Bình\n\nMắm chưng chuối đập là món cơm nhà quen thuộc tại Xã An Bình và nhiều vùng miệt vườn tỉnh Vĩnh Long. Theo hướng dẫn chế biến phổ biến trên Đài PTTH Vĩnh Long, nguyên liệu chính gồm mắm cá sặc hoặc mắm cá linh băm nhuyễn trộn thịt ba rọi xay, trứng vịt, hành tím và tiêu.\n\n## Kết hợp chuối chát và rau vườn\n\nHỗn hợp mắm được chưng cách thủy cho chín đều, phết thêm lòng đỏ trứng lên mặt rồi hấp tiếp tới khi săn mặt và dậy mùi. Khi ăn, người địa phương thường kẹp mắm chưng nóng với chuối sứ hoặc chuối chát non đập dập cùng rau sống, khế chua và dưa leo để cân bằng vị mặn béo, giá phổ biến khoảng 40.000–60.000 đồng một phần."
+    },
+    "mekong-lodge-resort": {
+      "source": [
+        {
+          "url": "https://mekonglodge.com/vi/our-lodge.html",
+          "title": "Giới thiệu Mekong Lodge — Trang chính thức Mekong Lodge"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://mekonglodge.com/vi/our-lodge.html",
+            "title": "Giới thiệu Mekong Lodge — Trang chính thức Mekong Lodge"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Giới thiệu Mekong Lodge — Trang chính thức Mekong Lodge.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ],
+      "description": "## Lưu ý đối chiếu vị trí và dịch vụ\n\nMekong Lodge Resort bố trí các căn bungalow xây bằng gạch đất nung và mái lá dừa nước bao quanh bởi vườn cây ăn trái ven sông. Trên website chính thức của đơn vị vận hành, cơ sở chính đặt bên bờ bắc sông Tiền phía ngoài ranh tỉnh Vĩnh Long, đón khách đi chuyến tham quan sông nước kết nối sang Cù lao An Bình, Vĩnh Long.\n\n## Thông tin đặt phòng theo mùa\n\nHệ thống trang chủ không niêm yết bảng giá công khai cố định trên web; chi phí phòng bungalow, dịch vụ tàu đưa đón và bữa ăn được báo giá trực tiếp theo từng thời điểm đặt phòng."
+    },
+    "nha-dua-cocohome": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/cch",
+          "title": "Nhà dừa CocoHome — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://cocohomevinhlong.vn/",
+          "title": "Trang chính thức Nhà dừa CocoHome Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/cch",
+            "title": "Nhà dừa CocoHome — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://cocohomevinhlong.vn/",
+            "title": "Trang chính thức Nhà dừa CocoHome Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Nhà dừa CocoHome — Cổng TTĐT Du lịch Vĩnh Long; Trang chính thức Nhà dừa CocoHome Vĩnh Long.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá vé và giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ],
+      "summary": "Hồ sơ điểm nhà dừa ghi nhận tại khu vực Xã Phú Phụng, tỉnh Vĩnh Long; cần lưu ý cơ sở Nhà dừa CocoHome đã được công nhận chính thức nằm tại số 203A/12 ấp Hòa Quí, Xã An Bình (Cù lao An Bình).",
+      "description": "## Đối chiếu thông tin cơ sở Nhà dừa CocoHome\n\nBản ghi này từng được tổng hợp cho một điểm lưu trú nhà dừa tại Xã Phú Phụng, tỉnh Vĩnh Long với mô tả không gian nội thất và mái nhà làm từ gỗ dừa. Tuy nhiên, qua rà soát Cổng TTĐT Du lịch Vĩnh Long và website chính thức, cơ sở Nhà dừa CocoHome được tỉnh công nhận điểm du lịch nằm tại số 203A/12 ấp Hòa Quí, Xã An Bình trên Cù lao An Bình (xem mục Coco Home).\n\n## Giá tham quan và đặt phòng\n\nHiện chưa có trang hồ sơ độc lập xác nhận bảng giá vé hay giá phòng riêng tại Xã Phú Phụng trên hệ thống du lịch tỉnh; du khách cần liên hệ trực tiếp cơ sở trước khi đến để xác nhận địa điểm đón khách và chi phí theo mùa."
+    },
+    "nha-hang-phuong-thuy": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/nhpt",
+          "title": "Nhà hàng Phương Thủy — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://csdl.vietnamtourism.gov.vn/rest/?item=1102",
+          "title": "Nhà hàng Phương Thủy — CSDL Du lịch Quốc gia"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/nhpt",
+            "title": "Nhà hàng Phương Thủy — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://csdl.vietnamtourism.gov.vn/rest/?item=1102",
+            "title": "Nhà hàng Phương Thủy — CSDL Du lịch Quốc gia"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Nhà hàng Phương Thủy — Cổng TTĐT Du lịch Vĩnh Long; Nhà hàng Phương Thủy — CSDL Du lịch Quốc gia."
+      },
+      "description": "## Nhà hàng ven bờ sông Tiền tại Phường Long Châu\n\nNhà hàng Phương Thủy đặt tại số 2 đường Phan Bội Châu, Phường Long Châu, tỉnh Vĩnh Long (đối diện Khách sạn Cửu Long, hướng mặt sông Tiền nhìn về phía cầu Mỹ Thuận). Theo Cổng TTĐT Du lịch Vĩnh Long và Cơ sở dữ liệu Du lịch Quốc gia, cơ sở mở cửa hằng ngày từ 06:30 đến 22:00.\n\n## Thực đơn và quy mô phòng tiệc\n\nBếp phục vụ các món địa phương (trong đó Cơ sở dữ liệu Du lịch Quốc gia ghi nhận món bún cá Phương Thủy, lẩu măng chua cá hô) cùng món Á – Âu, buffet sáng và buffet dịp lễ Tết hơn 50 món; khoảng giá tham khảo trên hệ thống từ 0 đến 120.000 đồng. Nhà hàng có 3 hội trường sức chứa 50, 150 và 200 chỗ, đại sảnh Thiên Long sức chứa tới 700 khách và nhận đặt tiệc cưới tới 500 chỗ."
+    },
+    "nha-tho-chanh-toa-ben-tre-ben-tre": {
+      "source": [
+        {
+          "url": "https://giaophanvinhlong.net/Ho-Dao-Ben-Tre.html",
+          "title": "Họ Đạo Bến Tre — Giáo phận Vĩnh Long"
+        },
+        {
+          "url": "https://dongkhoi.baovinhlong.vn/bi-thu-tinh-uy-tiep-linh-muc-va-ban-quoi-chuc-nha-tho-ben-tre-den-chuc-tet-tinh-uy-27012022-a96322.html",
+          "title": "Tiếp linh mục và Ban quới chức Nhà thờ Bến Tre — Báo Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://giaophanvinhlong.net/Ho-Dao-Ben-Tre.html",
+            "title": "Họ Đạo Bến Tre — Giáo phận Vĩnh Long"
+          },
+          {
+            "url": "https://dongkhoi.baovinhlong.vn/bi-thu-tinh-uy-tiep-linh-muc-va-ban-quoi-chuc-nha-tho-ben-tre-den-chuc-tet-tinh-uy-27012022-a96322.html",
+            "title": "Tiếp linh mục và Ban quới chức Nhà thờ Bến Tre — Báo Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Họ Đạo Bến Tre — Giáo phận Vĩnh Long; Tiếp linh mục và Ban quới chức Nhà thờ Bến Tre — Báo Vĩnh Long."
+      },
+      "name": "Nhà thờ Bến Tre (Họ Đạo Bến Tre)",
+      "address": "75 Hùng Vương, Phường An Hội, tỉnh Vĩnh Long",
+      "summary": "Nhà thờ Họ Đạo Bến Tre tại số 75 Hùng Vương, Phường An Hội, tỉnh Vĩnh Long (thuộc Giáo phận Vĩnh Long); khởi dựng năm 1928 theo kiến trúc Gothic kết hợp không gian thông thoáng nhiệt đới.",
+      "description": "## Tên gọi chính xác và vị trí tại Phường An Hội\n\nCông trình có tên chính thức là Nhà thờ Bến Tre (Họ Đạo Bến Tre) thuộc Giáo phận Vĩnh Long, đặt tại số 75 Hùng Vương, Phường An Hội, tỉnh Vĩnh Long (khác với Nhà thờ Chánh Tòa nằm tại trung tâm Vĩnh Long). Cơ sở là nơi sinh hoạt tôn giáo lâu năm của giáo dân khu vực đô thị bên sông Bến Tre.\n\n## Kiến trúc Gothic xây dựng từ năm 1928\n\nTheo tư liệu của Giáo phận Vĩnh Long và Báo Vĩnh Long, nhà thờ khởi dựng năm 1928, nổi bật với tháp chuông cao, các ô cửa kính màu và hàng vòm nhọn kiểu Gothic được điều chỉnh thông thoáng cho khí hậu nhiệt đới Nam Bộ. Khuôn viên mở cửa tham quan ngoài giờ hành lễ từ 06:00 đến 18:00 hằng ngày."
+    },
+    "nha-tho-mac-bac-tieu-can": {
+      "source": [
+        {
+          "url": "https://laodong.vn/lao-dong-cuoi-tuan/nha-tho-dep-nhat-vung-song-nuoc-mien-tay-586178.ldo",
+          "title": "Nhà thờ Mặc Bắc vùng sông nước Nam Bộ — Báo Lao Động"
+        },
+        {
+          "url": "https://www.cgvdt.vn/cong-giao-viet-nam/nha-tho-dep-o-tra-vinh_a10925",
+          "title": "Nhà thờ Mặc Bắc ở Trà Vinh — Báo Công giáo và Dân tộc"
+        },
+        {
+          "url": "https://giaophanvinhlong.net/ho-dao-mac-bac/",
+          "title": "Họ Đạo Mặc Bắc — Giáo phận Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://laodong.vn/lao-dong-cuoi-tuan/nha-tho-dep-nhat-vung-song-nuoc-mien-tay-586178.ldo",
+            "title": "Nhà thờ Mặc Bắc vùng sông nước Nam Bộ — Báo Lao Động"
+          },
+          {
+            "url": "https://www.cgvdt.vn/cong-giao-viet-nam/nha-tho-dep-o-tra-vinh_a10925",
+            "title": "Nhà thờ Mặc Bắc ở Trà Vinh — Báo Công giáo và Dân tộc"
+          },
+          {
+            "url": "https://giaophanvinhlong.net/ho-dao-mac-bac/",
+            "title": "Họ Đạo Mặc Bắc — Giáo phận Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Nhà thờ Mặc Bắc vùng sông nước Nam Bộ — Báo Lao Động; Nhà thờ Mặc Bắc ở Trà Vinh — Báo Công giáo và Dân tộc; Họ Đạo Mặc Bắc — Giáo phận Vĩnh Long."
+      }
+    },
+    "oc-lac-hap-la-gung": {
+      "source": [
+        {
+          "url": "https://thvl.vn/thu-nhap-hang-tram-trieu-dong-moi-namnho-nuoi-ba-ba-va-oc-lac.html",
+          "title": "Thu nhập từ mô hình nuôi ba ba và ốc lác — Đài PTTH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thvl.vn/thu-nhap-hang-tram-trieu-dong-moi-namnho-nuoi-ba-ba-va-oc-lac.html",
+            "title": "Thu nhập từ mô hình nuôi ba ba và ốc lác — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Thu nhập từ mô hình nuôi ba ba và ốc lác — Đài PTTH Vĩnh Long."
+      },
+      "description": "## Nguyên liệu ốc lác đồng bằng sông nước\n\nỐc lác nước ngọt sinh sống nhiều ở vùng sông rạch, mương vườn và các mô hình nuôi thủy sản kết hợp tại Vĩnh Long. Theo Đài PTTH Vĩnh Long, nhiều hộ nông dân địa phương nuôi ốc lác cho thịt giòn và kích cỡ đồng đều phục vụ thị trường ẩm thực.\n\n## Cách hấp lá gừng và nước chấm\n\nỐc được ngâm nước vo gạo hoặc ớt cho nhả sạch bùn, rửa kỹ rồi cho vào nồi hấp cùng lá gừng tươi và sả đập dập đến khi vừa chín tới. Thịt ốc giữ độ giòn tự nhiên, thơm dịu mùi gừng sả, thường dùng nóng kèm nước mắm gừng pha chua ngọt hoặc muối ớt chanh với mức giá bình dân khoảng 50.000–80.000 đồng một dĩa."
+    },
+    "resort-ben-tre-riverside": {
+      "source": [
+        {
+          "url": "https://www.sggp.org.vn/ben-tre-riverside-resort-duoc-vinh-danh-ve-tieu-chuan-to-chuc-mice-asean-2024-post746465.html",
+          "title": "Bến Tre Riverside Resort được vinh danh về Tiêu chuẩn tổ chức MICE ASEAN 2024 — Báo Sài Gòn Giải Phóng"
+        },
+        {
+          "url": "https://bentreriverside.com/khach-san",
+          "title": "Hệ thống phòng khách sạn — Bến Tre Riverside Resort"
+        },
+        {
+          "url": "https://bentreriverside.com/nha-hang",
+          "title": "Nhà hàng Hoàng Lam — Bến Tre Riverside Resort"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://www.sggp.org.vn/ben-tre-riverside-resort-duoc-vinh-danh-ve-tieu-chuan-to-chuc-mice-asean-2024-post746465.html",
+            "title": "Bến Tre Riverside Resort được vinh danh về Tiêu chuẩn tổ chức MICE ASEAN 2024 — Báo Sài Gòn Giải Phóng"
+          },
+          {
+            "url": "https://bentreriverside.com/khach-san",
+            "title": "Hệ thống phòng khách sạn — Bến Tre Riverside Resort"
+          },
+          {
+            "url": "https://bentreriverside.com/nha-hang",
+            "title": "Nhà hàng Hoàng Lam — Bến Tre Riverside Resort"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Bến Tre Riverside Resort được vinh danh về Tiêu chuẩn tổ chức MICE ASEAN 2024 — Báo Sài Gòn Giải Phóng; Hệ thống phòng khách sạn — Bến Tre Riverside Resort; Nhà hàng Hoàng Lam — Bến Tre Riverside Resort.",
+        "address": "708 Nguyễn Văn Tư, Phường Bến Tre, tỉnh Vĩnh Long",
+        "price_range": "990.000 – 3.800.000 VNĐ/đêm (giá ưu đãi trực tuyến theo hạng phòng; niêm yết 1.900.000 – 7.000.000 VNĐ)",
+        "star_rating": 4,
+        "rooms": 81
+      },
+      "address": "708 Nguyễn Văn Tư, Phường Bến Tre, tỉnh Vĩnh Long",
+      "price_range": "990.000 – 3.800.000 VNĐ/đêm (giá ưu đãi trực tuyến theo hạng phòng; niêm yết 1.900.000 – 7.000.000 VNĐ)",
+      "attrs_remove": [
+        "admission",
+        "price"
+      ]
+    },
+    "rooster-mekong-resort": {
+      "source": [
+        {
+          "url": "https://roostermekong.com.vn/gioi-thieu",
+          "title": "Giới thiệu về Khu Nghỉ Dưỡng Rooster Mekong"
+        },
+        {
+          "url": "https://roostermekong.com.vn/nghi-duong",
+          "title": "Các loại phòng — Khu Nghỉ Dưỡng Rooster Mekong"
+        },
+        {
+          "url": "https://roostermekong.com.vn/am-thuc",
+          "title": "Ẩm thực — Khu Nghỉ Dưỡng Rooster Mekong"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://roostermekong.com.vn/gioi-thieu",
+            "title": "Giới thiệu về Khu Nghỉ Dưỡng Rooster Mekong"
+          },
+          {
+            "url": "https://roostermekong.com.vn/nghi-duong",
+            "title": "Các loại phòng — Khu Nghỉ Dưỡng Rooster Mekong"
+          },
+          {
+            "url": "https://roostermekong.com.vn/am-thuc",
+            "title": "Ẩm thực — Khu Nghỉ Dưỡng Rooster Mekong"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Giới thiệu về Khu Nghỉ Dưỡng Rooster Mekong; Các loại phòng — Khu Nghỉ Dưỡng Rooster Mekong; Ẩm thực — Khu Nghỉ Dưỡng Rooster Mekong.",
+        "price_range": "Từ 1.060.000 đ/đêm (tham khảo website chính thức, gồm bữa sáng và thuế phí)"
+      },
+      "price_range": "Từ 1.060.000 đ/đêm (tham khảo website chính thức, gồm bữa sáng và thuế phí)",
+      "attrs_remove": [
+        "admission",
+        "price"
+      ]
+    },
+    "somo-farm-cuu-long": {
+      "source": [
+        {
+          "url": "https://thvl.vn/diem-du-lich-somo-farm-cuu-long.html",
+          "title": "Điểm du lịch Somo Farm Cửu Long — Đài Phát thanh và Truyền hình Vĩnh Long"
+        },
+        {
+          "url": "https://somogroup.vn/products/nong-trai-somofarm",
+          "title": "Nông trại (SomoFarm) — Somo Group"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/smf",
+          "title": "Khu du lịch SOMO FARM Cửu Long — Cổng TTĐT Du lịch Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://thvl.vn/diem-du-lich-somo-farm-cuu-long.html",
+            "title": "Điểm du lịch Somo Farm Cửu Long — Đài Phát thanh và Truyền hình Vĩnh Long"
+          },
+          {
+            "url": "https://somogroup.vn/products/nong-trai-somofarm",
+            "title": "Nông trại (SomoFarm) — Somo Group"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/smf",
+            "title": "Khu du lịch SOMO FARM Cửu Long — Cổng TTĐT Du lịch Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Điểm du lịch Somo Farm Cửu Long — Đài Phát thanh và Truyền hình Vĩnh Long; Nông trại (SomoFarm) — Somo Group; Khu du lịch SOMO FARM Cửu Long — Cổng TTĐT Du lịch Vĩnh Long.",
+        "admission": "Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa."
+      },
+      "price_range": null,
+      "attrs_remove": [
+        "price_range",
+        "price"
+      ]
+    },
+    "tau-hu-ky-my-hoa": {
+      "source": [
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?t=chuyen-lang-nghe-tau-hu-ky-my-hoa-&id=news_11195",
+          "title": "Chuyện làng nghề tàu hủ ky Mỹ Hòa — Cổng TTĐT Du lịch Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/cong-bo-quyet-dinh-di-san-van-hoa-phi-vat-the-cap-quoc-gia-nghe-lam-tau-hu-ky-my-hoa.html",
+          "title": "Công bố quyết định Di sản văn hóa phi vật thể quốc gia nghề làm tàu hủ ky Mỹ Hòa — Đài PTTH Vĩnh Long"
+        },
+        {
+          "url": "https://thvl.vn/nhip-song-dong-bang-nghe-lam-tau-hu-ky-my-hoa.html",
+          "title": "Nhịp sống đồng bằng: Nghề làm tàu hủ ky Mỹ Hòa — Đài PTTH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?t=chuyen-lang-nghe-tau-hu-ky-my-hoa-&id=news_11195",
+            "title": "Chuyện làng nghề tàu hủ ky Mỹ Hòa — Cổng TTĐT Du lịch Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/cong-bo-quyet-dinh-di-san-van-hoa-phi-vat-the-cap-quoc-gia-nghe-lam-tau-hu-ky-my-hoa.html",
+            "title": "Công bố quyết định Di sản văn hóa phi vật thể quốc gia nghề làm tàu hủ ky Mỹ Hòa — Đài PTTH Vĩnh Long"
+          },
+          {
+            "url": "https://thvl.vn/nhip-song-dong-bang-nghe-lam-tau-hu-ky-my-hoa.html",
+            "title": "Nhịp sống đồng bằng: Nghề làm tàu hủ ky Mỹ Hòa — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Chuyện làng nghề tàu hủ ky Mỹ Hòa — Cổng TTĐT Du lịch Vĩnh Long; Công bố quyết định Di sản văn hóa phi vật thể quốc gia nghề làm tàu hủ ky Mỹ Hòa — Đài PTTH Vĩnh Long; Nhịp sống đồng bằng: Nghề làm tàu hủ ky Mỹ Hòa — Đài PTTH Vĩnh Long."
+      }
+    },
+    "tom-hap-nuoc-dua": {
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/giai-tri/am-thuc/201612/nhung-mon-an-dan-da-ngon-het-say-cua-xu-dua-ben-tre-2760335/",
+          "title": "Những món ăn dân dã \"ngon hết sảy\" của xứ dừa Bến Tre"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/giai-tri/am-thuc/201612/nhung-mon-an-dan-da-ngon-het-say-cua-xu-dua-ben-tre-2760335/",
+            "title": "Những món ăn dân dã \"ngon hết sảy\" của xứ dừa Bến Tre"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Những món ăn dân dã \"ngon hết sảy\" của xứ dừa Bến Tre."
+      },
+      "description": "## Món hải sản đặc trưng vùng xứ dừa\n\nTôm hấp nước dừa thường dùng tôm càng xanh hoặc tôm sú tươi vừa đánh bắt từ các vùng sông rạch và đầm nuôi ven biển thuộc tỉnh Vĩnh Long. Theo Báo Vĩnh Long, nước dừa xiêm tươi vừa độ ngọt giúp giữ màu đỏ tự nhiên của vỏ tôm và làm thịt tôm săn chắc mà không cần nhiều gia vị.\n\n## Cách trình bày truyền thống\n\nTôm được rửa sạch, cắt râu, xếp vào nồi đất hoặc xửng hấp cùng nước dừa xiêm đun sôi vài phút đến khi chín đều. Món thường trình bày quanh trái dừa tươi tỉa miệng, dọn kèm rau thơm, xà lách và chén muối tiêu chanh ớt, giá tham khảo tại quán ăn địa phương khoảng 120.000–250.000 đồng tùy loại tôm và trọng lượng."
+    },
+    "tom-kho-vinh-kim": {
+      "source": [
+        {
+          "url": "https://danviet.vn/dac-san-tom-kho-vinh-kim-do-hong-tu-nhien-kho-noi-nao-sanh-duoc-7777650801.htm",
+          "title": "Tôm khô Vinh Kim đỏ hồng tự nhiên — Báo Dân Việt"
+        },
+        {
+          "url": "https://vov.vn/kinh-te/tom-kho-vinh-kimtra-vinh-khong-du-ban-trong-dip-tet-465118.vov",
+          "title": "Tôm khô Vinh Kim mùa Tết — Đài Tiếng nói Việt Nam (VOV)"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://danviet.vn/dac-san-tom-kho-vinh-kim-do-hong-tu-nhien-kho-noi-nao-sanh-duoc-7777650801.htm",
+            "title": "Tôm khô Vinh Kim đỏ hồng tự nhiên — Báo Dân Việt"
+          },
+          {
+            "url": "https://vov.vn/kinh-te/tom-kho-vinh-kimtra-vinh-khong-du-ban-trong-dip-tet-465118.vov",
+            "title": "Tôm khô Vinh Kim mùa Tết — Đài Tiếng nói Việt Nam (VOV)"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Tôm khô Vinh Kim đỏ hồng tự nhiên — Báo Dân Việt; Tôm khô Vinh Kim mùa Tết — Đài Tiếng nói Việt Nam (VOV)."
+      },
+      "description": "## Nghề làm tôm khô bằng tép bạc đất tự nhiên\n\nTôm khô Vinh Kim là đặc sản nổi tiếng tại Xã Vinh Kim, tỉnh Vĩnh Long (vùng Cầu Ngang trước tháng 7/2025). Theo Báo Dân Việt và Đài Tiếng nói Việt Nam (VOV), nguyên liệu làm tôm khô truyền thống là tép bạc đất đánh bắt tự nhiên ở vùng nước lợ giáp sông Cổ Chiên; trung bình gần 10 kg tép tươi luộc sơ rồi phơi nắng 2–3 ngày mới thu được 1 kg tôm khô thành phẩm.\n\n## Nhãn hiệu tập thể và giá trị thương phẩm\n\nNhờ không dùng phẩm màu, con tôm khô Vinh Kim có sắc đỏ hồng tự nhiên, thịt dẻo ngọt và đã được Cục Sở hữu trí tuệ bảo hộ nhãn hiệu. Sản phẩm thường đắt hàng vào dịp lễ Tết để làm quà biếu, giá tham khảo dao động khoảng 800.000–1.300.000 đồng/kg tùy kích cỡ tôm."
+    },
+    "vuon-trai-cay-6-tan": {
+      "source": [
+        {
+          "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202511/trai-nghiem-miet-vuon-song-nuoc-o-cu-lao-an-binh-34a03cf/",
+          "title": "Du lịch miệt vườn sông nước ở Cù lao An Bình — Báo Vĩnh Long (01/11/2025)"
+        },
+        {
+          "url": "https://vinhlongtourist.vn/vi/detailnews/?id=news_69193&t=du-lich-miet-vuon-vinh-long-trai-nghiem-hai-trai-chon-dac-san-lam-qua",
+          "title": "Du lịch miệt vườn Vĩnh Long — Cổng TTĐT Du lịch Vĩnh Long (30/11/2026)"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://baovinhlong.com.vn/nhip-song-dong-bang/202511/trai-nghiem-miet-vuon-song-nuoc-o-cu-lao-an-binh-34a03cf/",
+            "title": "Du lịch miệt vườn sông nước ở Cù lao An Bình — Báo Vĩnh Long (01/11/2025)"
+          },
+          {
+            "url": "https://vinhlongtourist.vn/vi/detailnews/?id=news_69193&t=du-lich-miet-vuon-vinh-long-trai-nghiem-hai-trai-chon-dac-san-lam-qua",
+            "title": "Du lịch miệt vườn Vĩnh Long — Cổng TTĐT Du lịch Vĩnh Long (30/11/2026)"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Du lịch miệt vườn sông nước ở Cù lao An Bình — Báo Vĩnh Long (01/11/2025); Du lịch miệt vườn Vĩnh Long — Cổng TTĐT Du lịch Vĩnh Long (30/11/2026)."
+      },
+      "description": "## Mô hình vườn cây ăn trái tại Xã An Bình\n\nVườn trái cây 6 Tấn là một điểm vườn cây ăn trái dân gian tại Xã An Bình, tỉnh Vĩnh Long (Cù lao An Bình — vùng tập trung nhiều vườn chôm chôm, nhãn, bưởi, dâu da kết hợp du lịch sông nước sau tuyến phà An Bình). Các nhà vườn trên cù lao thường đón khách theo mùa thu hoạch trái cây vào ban ngày.\n\n## Phạm vi nguồn xác minh hiện có\n\nQua tra cứu các kênh chính thống gồm Cổng TTĐT Du lịch Vĩnh Long, Cơ sở dữ liệu Du lịch Quốc gia, Báo Vĩnh Long và báo chí trung ương, hiện chưa có trang hồ sơ riêng cho Vườn trái cây 6 Tấn (trước đây tên điểm vườn chỉ xuất hiện trên một số trang tin du lịch tổng hợp). Số nhà, số điện thoại liên hệ, giờ đóng mở cửa và giá vé hiện chưa xác minh được từ nguồn chính thức."
+    },
+    "xoai-tu-quy": {
+      "source": [
+        {
+          "url": "https://moit.gov.vn/tin-tuc/hoat-dong/chi-dan-dia-ly-xoai-tu-quy-ben-tre.html",
+          "title": "Chỉ dẫn địa lý xoài tứ quý — Bộ Công Thương"
+        },
+        {
+          "url": "https://vov.vn/kinh-te/xoai-tu-quy-ben-duyen-voi-vung-dat-ven-bien-ben-tre-post968255.vov",
+          "title": "Xoài Tứ Quý ở vùng đất ven biển — Đài Tiếng nói Việt Nam (VOV)"
+        },
+        {
+          "url": "https://thvl.vn/trong-xoai-tu-quy-cho-thu-nhap-cao.html",
+          "title": "Trồng xoài tứ quý cho thu nhập cao — Đài PTTH Vĩnh Long"
+        }
+      ],
+      "attrs_patch": {
+        "source_citations": [
+          {
+            "url": "https://moit.gov.vn/tin-tuc/hoat-dong/chi-dan-dia-ly-xoai-tu-quy-ben-tre.html",
+            "title": "Chỉ dẫn địa lý xoài tứ quý — Bộ Công Thương"
+          },
+          {
+            "url": "https://vov.vn/kinh-te/xoai-tu-quy-ben-duyen-voi-vung-dat-ven-bien-ben-tre-post968255.vov",
+            "title": "Xoài Tứ Quý ở vùng đất ven biển — Đài Tiếng nói Việt Nam (VOV)"
+          },
+          {
+            "url": "https://thvl.vn/trong-xoai-tu-quy-cho-thu-nhap-cao.html",
+            "title": "Trồng xoài tứ quý cho thu nhập cao — Đài PTTH Vĩnh Long"
+          }
+        ],
+        "verifiedSource": "Đối chiếu nguồn: Chỉ dẫn địa lý xoài tứ quý — Bộ Công Thương; Xoài Tứ Quý ở vùng đất ven biển — Đài Tiếng nói Việt Nam (VOV); Trồng xoài tứ quý cho thu nhập cao — Đài PTTH Vĩnh Long."
+      }
+    }
+  }
+}
