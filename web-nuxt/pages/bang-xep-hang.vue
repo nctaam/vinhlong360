@@ -20,7 +20,7 @@
         },
         {
           heading: 'Top 3 Đại sứ Bản xứ Vinh danh Trang trọng',
-          text: 'Những thành viên đóng góp tích cực nhất được vinh danh trên bục podium, tạo cảm hứng gìn giữ và lan tỏa nét đẹp châu thổ.',
+          text: 'Những thành viên đóng góp tích cực nhất được vinh danh trên bục podium, tạo cảm hứng gìn giữ và chia sẻ nét đẹp châu thổ.',
         },
         {
           heading: 'Đặc quyền Đóng góp &amp; Huy hiệu Xác thực',

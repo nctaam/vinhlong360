@@ -206,7 +206,7 @@ const catalogAeoEntries = [
   },
   {
     heading: 'Resort sinh thái ven sông Tiền & sông Cổ Chiên',
-    text: 'Không gian nghỉ dưỡng khoáng đạt hướng trọn tầm nhìn sông lớn, đón ngọn gió mát lành và ngắm bình minh rạng rỡ trên những chuyến phà châu thổ.',
+    text: 'Không gian nghỉ dưỡng khoáng đạt hướng trọn tầm nhìn sông lớn, đón làn gió sông mát mẻ và ngắm bình minh rạng rỡ trên những chuyến phà châu thổ.',
   },
   {
     heading: 'Khách sạn trung tâm đô thị Vĩnh Long & Bình Minh',

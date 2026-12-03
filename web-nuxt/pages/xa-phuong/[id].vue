@@ -240,7 +240,7 @@
           <div v-if="!totalContent" class="wp-empty-card" data-ward-unvisited-state>
             <div class="wp-empty-motif" aria-hidden="true"></div>
             <IconLine class="wp-empty-icon" name="compass" aria-hidden="true" />
-            <p class="wp-empty-title">Vùng đất nguyên sơ đang chờ dấu chân khám phá</p>
+            <p class="wp-empty-title">Địa bàn đang tiếp tục cập nhật dữ liệu thực địa</p>
             <p class="wp-empty-msg">{{ data.place.name }} giữ nhịp sống sinh hoạt thường ngày vùng sông nước Vĩnh Long. Dữ liệu thực địa, di tích và sản vật bản xứ đang được đội ngũ ghi nhận liên tục.</p>
             <div class="wp-empty-actions">
               <NuxtLink to="/danh-ba" class="btn btn-outline btn-sm"><IconLine name="landmark" aria-hidden="true" /> Danh bạ hành chính</NuxtLink>

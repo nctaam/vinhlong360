@@ -114,7 +114,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     waypoints: [
       { order: 1, name: 'Ngã ba Thầy Cai đón dòng phù sa', lat: 10.2600, lng: 106.0200, note: 'Điểm chuyển hướng từ Cổ Chiên vào kênh' },
       { order: 2, name: 'Kênh Thầy Cai rợp bóng dừa nước', lat: 10.2300, lng: 106.0400, note: 'Đoạn nước êm, mạn thuyền chạm tàu dừa' },
-      { order: 3, name: 'Vòng cung lò gạch Mỹ Phước', lat: 10.2000, lng: 106.0600, note: 'Cụm lò gạch trăm năm soi bóng nước' },
+      { order: 3, name: 'Vòng cung lò gạch Mỹ Phước', lat: 10.2000, lng: 106.0600, note: 'Cụm lò gạch trăm năm ven bờ nước' },
       { order: 4, name: 'Bến lò gạch gốm đỏ Nhơn Phú', lat: 10.1800, lng: 106.0800, note: 'Bến gốm thủ công vương quốc gạch đỏ' },
     ],
     safety_advisory: 'Kênh nhiều khúc quanh hẹp và ghe chở trấu di chuyển chậm; giảm tốc độ khi qua ngã ba kênh.',
@@ -182,13 +182,13 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     waypoints: [
       { order: 1, name: 'Bến phà Quới An đón khách', lat: 10.1500, lng: 106.1900, note: 'Cửa ngõ cù lao' },
       { order: 2, name: 'Doi đất bồi đầu Cù Lao Dài', lat: 10.1300, lng: 106.2100, note: 'Vùng nước cạn khi triều rút' },
-      { order: 3, name: 'Rạch rợp bóng bần Thanh Bình', lat: 10.1100, lng: 106.2300, note: 'Cảnh quan sông nước nguyên sơ' },
+      { order: 3, name: 'Rạch rợp bóng bần Thanh Bình', lat: 10.1100, lng: 106.2300, note: 'Cảnh quan sông nước tự nhiên' },
       { order: 4, name: 'Bến Cù Lao Dài cổ kính', lat: 10.0900, lng: 106.2600, note: 'Điểm hẹn miệt vườn sinh thái' },
     ],
     safety_advisory: 'Mép cù lao có bãi cát bồi ngầm khi triều rút; phương tiện cần đi theo tim luồng phao tiêu chỉ dẫn.',
     terroir_highlights: [
       'Dải cù lao cát dài nhất hạ lưu sông Cổ Chiên với những rặng sầu riêng trăm tuổi',
-      'Khung cảnh yên ả với tiếng chèo khua nước và chim nước kiếm ăn ven bãi bồi',
+      'Khung cảnh yên tĩnh với tiếng chèo khua nước và chim nước kiếm ăn ven bãi bồi',
     ],
   },
 ])

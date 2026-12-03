@@ -31,7 +31,7 @@ describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
       expect(src).toContain('<CatalogAeoPlaque')
       expect(src).toContain('Cẩm Nang Trải Nghiệm Thực Địa &amp; Gợi Ý Bản Địa')
       expect(src).toContain('Tối ưu Di chuyển &amp; Nhịp Điệu Hành Trình')
-      expect(src).toContain('Trải Nghiệm Đậm Chất Sông Nước Nam Bộ')
+      expect(src).toContain('Trải Nghiệm Sông Nước Nam Bộ')
       expect(src).toContain('Mẹo Bỏ Túi Cho Chuyến Đi Trọn Vẹn')
     })
 

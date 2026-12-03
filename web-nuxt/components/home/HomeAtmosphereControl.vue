@@ -99,7 +99,7 @@ const MODES: readonly AtmosphereConfig[] = [
     weather: 'Gió lộng chiều tà',
     temp: '28°C',
     weatherDesc: 'Nắng xiên rực đỏ vòm gốm',
-    tideLabel: 'Nước lững soi bóng',
+    tideLabel: 'Nước lững phẳng mặt',
     tideDesc: 'Mặt nước dát vàng, đờn ca tài tử bến sông',
     advice: 'Sunset đò ngang sông Cổ Chiên & Đêm đờn ca tài tử Homestay Út Trinh',
     icon: 'moon',

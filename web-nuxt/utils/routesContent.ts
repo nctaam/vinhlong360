@@ -95,7 +95,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     distance: '~50 km',
     description: 'Vòng ẩm thực xuyên 3 vùng đất tỉnh Vĩnh Long hợp nhất — từ bánh xèo Vĩnh Long, kẹo dừa Bến Tre đến bún nước lèo Trà Vinh (trước 7-2025).',
     stops: [
-      { name: 'Quán cháo cá lóc Vĩnh Long', note: 'Bữa sáng đậm chất Nam Bộ' },
+      { name: 'Quán cháo cá lóc Vĩnh Long', note: 'Bữa sáng quen thuộc Nam Bộ' },
       { name: 'Bánh xèo miệt vườn', note: 'Cuốn rau vườn, chấm nước mắm' },
       { name: 'Chợ Vĩnh Long', note: 'Ăn vặt: hủ tiếu, bánh tầm' },
       { name: 'Kẹo dừa Bến Tre (cũ)', note: 'Nếm + mua về làm quà' },

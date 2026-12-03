@@ -405,7 +405,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
       entries: [
         {
           heading: 'Lò gạch gốm đỏ Mang Thít',
-          text: 'Hơn 100 năm di sản đương đại dọc kênh Thầy Cai, nơi những lò nung hình tháp sừng sững trầm tích đất sét đỏ.',
+          text: 'Hơn 100 năm di sản đương đại dọc kênh Thầy Cai, nơi những lò nung hình tháp dựng từ đất sét đỏ.',
         },
         {
           heading: 'Làng nghề Tàu hũ ky Mỹ Hòa',
@@ -413,7 +413,7 @@ const aeoContent = computed<AeoDigestPayload>(() => {
         },
         {
           heading: 'Bánh tráng Cù lao Mây & Chiếu Tân Duyệt',
-          text: 'Làng tráng bánh nem thủ công trên cồn bãi Trà Ôn và nghề dệt chiếu cói dẻo dai in hoa đậm chất Nam Bộ.',
+          text: 'Làng tráng bánh nem thủ công trên cồn bãi Trà Ôn và nghề dệt chiếu cói dẻo dai in hoa đặc trưng Nam Bộ.',
         },
       ],
       ctaTo: '/tuyen-duong',

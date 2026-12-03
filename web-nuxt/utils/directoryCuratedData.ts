@@ -353,7 +353,7 @@ export const boatPiers: GazetteerEntry[] = [
     locality: 'Xã Nhơn Phú, tỉnh Vĩnh Long',
     address: 'Bến đò Kênh Thầy Cai, Xã Nhơn Phú',
     phone: '0270 3842 305',
-    notes: 'Tuyến đò dọc sông ngắm toàn cảnh tháp lò gạch đỏ gốm nung soi bóng dòng kênh lịch sử.',
+    notes: 'Tuyến đò dọc sông ngắm toàn cảnh tháp lò gạch đỏ gốm nung dọc dòng kênh lịch sử.',
     tag: 'Đò di sản',
   },
 ]

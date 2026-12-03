@@ -223,14 +223,14 @@
 
     <!-- AEO Plaque: Community Co-Creation & Responsible Storytelling (placed below live feed) -->
     <CatalogAeoPlaque
-      title="Diễn Đàn Đồng Sáng Tạo &amp; Lan Tỏa Văn Hóa Bản Địa"
+      title="Diễn Đàn Đồng Sáng Tạo &amp; Chia Sẻ Văn Hóa Bản Địa"
       kicker="Góc nhìn cộng đồng · Trải nghiệm thực địa từ người bản xứ"
       accent="river"
       icon="users"
       :entries="[
         {
           heading: 'Không Gian Chia Sẻ Thực Chất &amp; Khách Quan',
-          text: 'Cộng đồng du khách và người dân cùng ghi nhận những góc quán mộc mạc, con đò quen và nếp sống hào sảng.',
+          text: 'Cộng đồng du khách và người dân cùng ghi nhận những góc quán mộc mạc, con đò quen và nếp sống cởi mở.',
         },
         {
           heading: 'Quy Chuẩn Gắn Thẻ &amp; Xác Thực Địa Điểm',

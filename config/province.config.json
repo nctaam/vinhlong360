@@ -247,7 +247,7 @@
         "id": "chua-ang",
         "title": "Chùa Âng — Di tích kiến trúc Khmer bên Ao Bà Om",
         "location": "Phường Long Đức · Trà Vinh (cũ)",
-        "desc": "Ngôi chùa Khmer cổ gần một thiên niên kỷ ẩn mình dưới tán dầu cổ thụ soi bóng xuống thắng cảnh Ao Bà Om.",
+        "desc": "Quần thể Ao Bà Om hơn một thiên niên kỷ bao quanh bởi tán cây dầu cổ thụ ven đường.",
         "coverSrc": "/img/entities/chua-ang.webp",
         "to": "/dia-diem/chua-ang",
         "mapTo": "/ban-do?selected=chua-ang"
@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "b11e603c7a2ed6fc8657ad796685361d47509273ea4f1855fc86b6e0653fa7dc",
-    "dbSha256": "e5d2ecdbbbe9b1af121611e44bcbab5beac858edd62b41af889127f5c20e93a3"
+    "dataJsonSha256": "7ef1ba28813128594bce6a24114968b47de74c8ccbfcd5f131566f5446a524d5",
+    "dbSha256": "4033eba0da2a220c96d63eefaf04ec58313f7e3daa44c352d997564e5b8dc012"
   },
   "map": {
     "center": [
@@ -542,7 +542,7 @@
           },
           {
             "heading": "Di sản Đương đại Mang Thít",
-            "text": "Hàng ngàn lò gạch gốm đỏ rực rỡ dọc kênh Thầy Cai và sông Cổ Chiên với bề dày kỹ nghệ hơn một thế kỷ."
+            "text": "Hàng nghìn lò gạch gốm đỏ nung đất sét dọc kênh Thầy Cai và sông Cổ Chiên với hơn 100 năm lịch sử."
           },
           {
             "heading": "Đất Danh Nhân & Làng Nghề Bền Bỉ",
@@ -568,7 +568,7 @@
           },
           {
             "heading": "Cồn bãi ven sông Hàm Luông",
-            "text": "Trải nghiệm du lịch sinh thái sông nước miệt vườn nguyên sơ, lưu trú homestay đậm chất hào sảng Nam Bộ."
+            "text": "Tham quan sinh thái sông nước miệt vườn tự nhiên, lưu trú homestay gần gũi nếp sống gia đình Nam Bộ."
           }
         ],
         "ctaTo": "/kham-pha/thien-nhien",
@@ -582,7 +582,7 @@
         "entries": [
           {
             "heading": "Quần thể 140+ Chùa Khmer Cổ kính",
-            "text": "Kiến trúc Angkor rực rỡ, lễ hội Ok Om Bok và nghệ thuật múa Chhay-dâm lưu giữ dòng chảy tâm linh đặc sắc phương Nam."
+            "text": "Kiến trúc Angkor sơn thếp, lễ hội Ok Om Bok và nghệ thuật múa Chhay-dâm truyền thống phương Nam."
           },
           {
             "heading": "Ao Bà Om & Danh thắng Cây cổ thụ",

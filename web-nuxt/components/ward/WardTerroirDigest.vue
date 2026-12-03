@@ -294,7 +294,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Chôm chôm Bình Hòa Phước',
-        desc: 'Chôm chôm nhãn giòn ráo tróc cơm, chôm chôm Java chín đỏ rực vườn cây miệt cù lao An Bình.',
+        desc: 'Chôm chôm nhãn giòn ráo tróc cơm, chôm chôm Java chín đỏ vườn cây miệt cù lao An Bình.',
         badge: 'OCOP 4 sao',
         season: 'Rộ tháng 5 – 7 âm lịch',
       },

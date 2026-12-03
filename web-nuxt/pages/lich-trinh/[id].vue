@@ -107,7 +107,7 @@
           text: 'Các điểm dừng được sắp xếp tuần tự khoa học từ sáng đến chiều tà, giảm thiểu thời gian di chuyển giữa các bến đò và phà sông.',
         },
         {
-          heading: 'Trải Nghiệm Đậm Chất Sông Nước Nam Bộ',
+          heading: 'Trải Nghiệm Sông Nước Nam Bộ',
           text: 'Kết hợp cân đối giữa nếm thử sản vật miệt vườn, tìm hiểu di sản văn hóa lịch sử và gặp gỡ người dân địa phương.',
         },
         {

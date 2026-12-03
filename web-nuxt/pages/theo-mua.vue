@@ -175,7 +175,7 @@
         <cite>— Ban biên tập vinhlong360 · Ký sự thổ nhưỡng</cite>
       </blockquote>
       <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về những đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
-      <p>Đi xuồng giữa đồng nước mênh mông, hái bông điên điển vàng rực hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — và chỉ ở xứ ngập nước này.</p>
+      <p>Đi xuồng giữa đồng nước mênh mông, hái bông điên điển nở vàng hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — và chỉ ở xứ ngập nước này.</p>
 
       <!-- declutter-2 A2: interstitial inline vào mạch bài (đặt đúng ngữ cảnh mùa-nước-nổi) -->
       <CatalogInterstitial
@@ -271,7 +271,7 @@ const catalogAeoEntries = [
   },
   {
     heading: 'Tháng 8 – 10: Mùa nước nổi phù sa & ẩm thực đồng chiêm',
-    text: 'Nước son từ thượng nguồn đổ về đem theo cá linh non béo ngọt, hoa điên điển vàng rực bờ kênh và mùa bưởi Năm Roi vào độ thu hoạch.',
+    text: 'Nước son từ thượng nguồn đổ về đem theo cá linh non béo ngọt, hoa điên điển nở vàng bờ kênh và mùa bưởi Năm Roi vào độ thu hoạch.',
   },
   {
     heading: 'Tháng 11 – 1: Sắc hoa chợ nổi & lễ hội đón xuân',

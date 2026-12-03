@@ -13,7 +13,7 @@ describe('Community Forum, Posts & User Profiles (Moc 131)', () => {
     it('integrates CatalogAeoPlaque with co-creation and etiquette guidelines', () => {
       const src = readPage('pages/cong-dong.vue')
       expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Diễn Đàn Đồng Sáng Tạo &amp; Lan Tỏa Văn Hóa Bản Địa')
+      expect(src).toContain('Diễn Đàn Đồng Sáng Tạo &amp; Chia Sẻ Văn Hóa Bản Địa')
       expect(src).toContain('Không Gian Chia Sẻ Thực Chất &amp; Khách Quan')
       expect(src).toContain('Quy Chuẩn Gắn Thẻ &amp; Xác Thực Địa Điểm')
       expect(src).toContain('Tôn Trọng Sự Thật &amp; Gìn Giữ Cảnh Quan Bản Địa')

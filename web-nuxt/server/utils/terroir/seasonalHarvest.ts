@@ -62,7 +62,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       key: 'summer',
       tag: 'mùa trái cây',
       label: 'Cao điểm miệt vườn trái cây',
-      description: 'Chôm chôm Java chín đỏ rực vườn cây, nhãn xuồng cơm vàng trĩu cành.',
+      description: 'Chôm chôm Java chín đỏ vườn cây, nhãn xuồng cơm vàng trĩu cành.',
     }
   } else if (month >= 9 && month <= 10) {
     quarter = {
