@@ -255,11 +255,11 @@ const ocopCount = computed(() => allEntities.value.filter((e: Entity) => isOcopC
 const catalogAeoEntries = [
   {
     heading: 'Bưởi Năm Roi Bình Minh & Sầu riêng Ri6 Quới Thiện',
-    text: 'Vùng đất cù lao màu mỡ phù sa sông Hậu tạo nên hương vị bưởi vỏ mỏng không hạt ngọt thanh cùng múi sầu riêng vàng ươm cơm dày béo bùi.',
+    text: 'Vùng đất cù lao bồi đắp phù sa sông Hậu cho giống bưởi vỏ mỏng không hạt ngọt thanh cùng múi sầu riêng vàng sậm cơm dày béo bùi.',
   },
   {
     heading: 'Cam sành Tam Bình & Khoai lang tím Bình Tân',
-    text: 'Thổ nhưỡng đất phù sa kết hợp phèn nhẹ đặc thù tạo ra khoai lang tím xuất khẩu danh tiếng và những vườn cam sành mọng nước ngọt thanh đậm vị.',
+    text: 'Đất phù sa pha phèn nhẹ thích hợp trồng khoai lang tím xuất khẩu lâu năm cùng những vườn cam sành mọng nước vị ngọt thanh.',
   },
   {
     heading: 'Bánh tráng Cù lao Mây & Tàu hũ ky Mỹ Hòa',

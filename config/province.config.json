@@ -118,7 +118,7 @@
         "name": "Bến Tre",
         "emoji": "🥥",
         "icon": "leaf",
-        "blurb": "Xứ dừa: kẹo dừa, mật hoa dừa, bưởi da xanh và những rẫy dừa bạt ngàn.",
+        "blurb": "Xứ dừa: kẹo dừa, mật hoa dừa, bưởi da xanh và những rẫy dừa rộng khắp.",
         "distance": "~35km",
         "hub": "Cầu Cổ Chiên",
         "lat": 10.2415,
@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "cb2ccf8f0d32ae42a0e4c587385b4bfbeae29689679f138e01792b58bff0e54d",
-    "dbSha256": "f99a7f4ac0997d29d06efd06c2996bc5d93277d1c30b62cb0ea80dfe5f153f7e"
+    "dataJsonSha256": "603e8ed895dd7069ee04c8a6d09d58bc0a1ed4d785eed32a69e82161691ac1d7",
+    "dbSha256": "07d993e9a295c71b89e9f16e4626170b5946bb751cd0d57ab9ee4214d2ad50ff"
   },
   "map": {
     "center": [

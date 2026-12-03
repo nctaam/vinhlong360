@@ -238,7 +238,7 @@
         },
         {
           heading: 'Tôn Trọng Sự Thật &amp; Gìn Giữ Cảnh Quan Bản Địa',
-          text: 'Khuyến khích các đánh giá trung thực, văn minh, bảo vệ môi trường và tôn vinh phong tục tập quán truyền thống.',
+          text: 'Khuyến khích các đánh giá trung thực, văn minh, bảo vệ môi trường và giữ gìn phong tục tập quán truyền thống.',
         },
       ]"
       cta-to="/huong-dan-thanh-vien"

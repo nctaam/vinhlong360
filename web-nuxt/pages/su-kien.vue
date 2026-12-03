@@ -250,13 +250,13 @@
     <!-- AEO Plaque & Contemporary Event Ledger Digest -->
     <CatalogAeoPlaque
       title="Nhịp Điệu Sự Kiện &amp; Hội Chợ Vĩnh Long"
-      kicker="Góc nhìn bản địa · Nhịp đập sự kiện đương đại"
+      kicker="Thông tin địa phương · Sự kiện &amp; lễ hội theo mùa"
       accent="amber"
       icon="megaphone"
       :entries="[
         {
           heading: 'Festival Gạch Gốm Đỏ Mang Thít',
-          text: 'Sự kiện văn hóa du lịch quy mô lớn tôn vinh hơn 100 năm di sản đương đại dọc kênh Thầy Cai và nghệ thuật nung đất sét đỏ độc bản.',
+          text: 'Sự kiện văn hóa du lịch quy mô lớn giới thiệu hơn 100 năm di sản lò gạch dọc kênh Thầy Cai và nghề nung đất sét đỏ địa phương.',
         },
         {
           heading: 'Ngày hội Du lịch Sông nước Cù lao',

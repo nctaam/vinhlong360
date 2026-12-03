@@ -48,7 +48,7 @@
         },
         {
           heading: 'Vùng Xứ Dừa &amp; Rạch Sông Nước (Bến Tre trước 7-2025)',
-          text: 'Vương quốc cây giống hoa kiểng Chợ Lách, làng nghề bánh tráng Mỹ Lồng, cồn Ốc và hệ thống homestay rặng dừa xanh mướt.',
+          text: 'Vùng cây giống hoa kiểng Chợ Lách, làng nghề bánh tráng Mỹ Lồng, cồn Ốc và hệ thống homestay ven rặng dừa.',
         },
         {
           heading: 'Vùng Văn Hóa Khmer &amp; Biển Phù Sa (Trà Vinh trước 7-2025)',

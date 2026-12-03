@@ -130,6 +130,28 @@ DATA_SLANG = [
     r"(?i)\blung linh\b",
     r"(?i)\bhuyền ảo\b",
     r"(?i)hành trình trải nghiệm",
+    # Wave 31 Tier-4 AI-prompt & brochure cliche lock
+    r"(?i)\bgóc máy\b",
+    r"(?i)\bflycam\b",
+    r"(?i)\btôn vinh\b",
+    r"(?i)\bminh chứng\b",
+    r"(?i)\bkhắc họa\b",
+    r"(?i)\btráng lệ\b",
+    r"(?i)\btuyệt vời\b",
+    r"(?i)\bđáng nhớ\b",
+    r"(?i)\bnức lòng\b",
+    r"(?i)\btinh túy\b",
+    r"(?i)di sản sống",
+    r"(?i)\bnhịp đập\b",
+    r"(?i)\bdanh tiếng\b",
+    r"(?i)\bbạt ngàn\b",
+    r"(?i)\bbát ngát\b",
+    r"(?i)\bxanh mướt\b",
+    r"(?i)\bmát rượi\b",
+    r"(?i)\bthơm phức\b",
+    r"(?i)\bthơm nức\b",
+    r"(?i)\bvàng ươm\b",
+    r"(?i)\bđỏ au\b",
 ]
 _DEFAULT_OUT_OF_PROVINCE = [r"Cái Bè", r"Lai Vung", r"Định Yên"]
 _DEFAULT_OUT_OF_PROVINCE_MSG = "địa danh NGOÀI tỉnh (Đồng Tháp/Tiền Giang cũ) — kiểm xuất xứ (R10.9)"

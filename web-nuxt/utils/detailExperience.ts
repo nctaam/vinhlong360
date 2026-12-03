@@ -211,13 +211,11 @@ type ExtraSectionSpec = {
 }
 
 const EXTRA_SECTION_SPECS: readonly ExtraSectionSpec[] = [
-  { key: 'cultural_notes', icon: 'landmark', title: 'Khảo cứu Văn hóa Thổ nhưỡng' },
-  { key: 'visual_narrative', icon: 'camera', title: 'Chỉ dẫn Thị giác Thổ nhưỡng' },
-  { key: 'culinary_secrets', icon: 'flame', title: 'Bí quyết Ẩm thực Bản địa' },
-  { key: 'stay_experience', icon: 'compass', title: 'Trải nghiệm Lưu trú Bản địa' },
-  { key: 'welcome_menu', icon: 'bowl', title: 'Thức quà Đón khách' },
-  { key: 'transit_guidance', icon: 'route', title: 'Chỉ dẫn Kết nối & Lộ trình' },
-  { key: 'waterway_access', icon: 'route', title: 'Tiếp cận Đường thủy' },
+  { key: 'cultural_notes', icon: 'landmark', title: 'Thông tin văn hóa địa phương' },
+  { key: 'culinary_secrets', icon: 'flame', title: 'Đặc trưng chế biến' },
+  { key: 'stay_experience', icon: 'compass', title: 'Không gian lưu trú' },
+  { key: 'transit_guidance', icon: 'route', title: 'Hướng dẫn di chuyển' },
+  { key: 'waterway_access', icon: 'route', title: 'Di chuyển đường thủy' },
   { key: 'significance', icon: 'landmark', title: 'Ý nghĩa', when: a => Boolean(a.highlight || a.famous_for) },
   { key: 'atmosphere', icon: 'leaf', title: 'Không gian' },
   { key: 'famous_for', icon: 'star', title: 'Điểm đặc trưng', when: a => Boolean(a.highlight) },

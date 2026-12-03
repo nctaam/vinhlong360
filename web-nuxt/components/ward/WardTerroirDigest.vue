@@ -278,7 +278,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Rau xà lách xoong Thuận An',
-        desc: 'Rau ngập dòng nước ngọt mát tự nhiên, lá dày xanh mướt giòn ngọt đặc trưng.',
+        desc: 'Rau trồng theo dòng nước ngọt tự nhiên, lá dày xanh tốt, vị giòn ngọt đặc trưng.',
         badge: 'OCOP',
       },
     ]
@@ -347,7 +347,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Dưa hấu Ba Bầu ngọt giòn',
-        desc: 'Dưa hấu vỏ mỏng ruột đỏ au mọng nước, giải nhiệt ngày hè miệt sông Hậu.',
+        desc: 'Dưa hấu vỏ mỏng ruột đỏ tươi mọng nước, giải nhiệt ngày nắng ở miệt sông Hậu.',
         badge: 'Đặc sản',
       },
     ]

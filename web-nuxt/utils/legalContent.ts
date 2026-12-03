@@ -160,7 +160,7 @@ export const ABOUT_PAGE: LegalDoc = {
   sections: [
     {
       heading: '1. Sứ mệnh',
-      body: `Giúp mọi người **khám phá tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}) theo cách của người bản địa** — từ điểm đến, lễ hội, lưu trú đến đặc sản theo mùa và sản phẩm OCOP.\n\nChúng tôi muốn thông tin về vùng đất này trở nên dễ tìm, dễ hiểu và đáng tin cậy, đồng thời tôn vinh giá trị văn hoá, ẩm thực và sản vật địa phương.`,
+      body: `Giúp mọi người **khám phá tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}) theo cách của người bản địa** — từ điểm đến, lễ hội, lưu trú đến đặc sản theo mùa và sản phẩm OCOP.\n\nChúng tôi muốn thông tin về vùng đất này trở nên dễ tìm, dễ hiểu và đáng tin cậy, đồng thời giới thiệu đầy đủ giá trị văn hoá, ẩm thực và sản vật địa phương.`,
     },
     {
       heading: `2. Phạm vi: ${AREA_COUNT} vùng đất`,

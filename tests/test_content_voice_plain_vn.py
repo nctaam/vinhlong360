@@ -249,6 +249,62 @@ def test_r50_2_flags_wave30_tier3_pr_slop_and_image_caption(tmp_path: Path) -> N
             },
             ensure_ascii=False,
         ),
-        encoding="utf-8",
     )
     assert _content_check(clean_caption).run(files=None)["count"] == 0
+
+
+def test_r50_2_flags_wave31_tier4_ai_prompt_and_brochure_slop(tmp_path: Path):
+    """Wave 31: Tier-4 AI visual-prompt & brochure clichés in authored fields must fail R50.2."""
+    (tmp_path / "web").mkdir(parents=True, exist_ok=True)
+    slop = (
+        "Góc máy flycam tôn vinh minh chứng khắc họa kiến trúc tráng lệ tuyệt vời đáng nhớ "
+        "nức lòng mang tinh túy di sản sống nhịp đập danh tiếng bạt ngàn bát ngát xanh mướt "
+        "mát rượi thơm phức thơm nức vàng ươm đỏ au."
+    )
+    (tmp_path / "web" / "data.json").write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "demo-tier4",
+                        "type": "attraction",
+                        "name": "Điểm mẫu",
+                        "summary": slop,
+                        "description": slop[:40],
+                        "attributes": {},
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    res = _content_check(tmp_path).run(files=None)
+    assert res["count"] >= 21
+
+    clean = tmp_path / "clean_w31"
+    (clean / "web").mkdir(parents=True, exist_ok=True)
+    (clean / "web" / "data.json").write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "id": "clean-w31",
+                        "type": "attraction",
+                        "name": "Vườn trái cây Cù lao An Bình",
+                        "summary": "Vườn cây ăn trái rộng nhiều mẫu bên bờ sông Cổ Chiên, thu hoạch theo mùa.",
+                        "description": "Khách đi xuồng qua rạch nhỏ và chọn trái cây ngay tại vườn.",
+                        "attributes": {
+                            "image_caption": "Hàng dừa xanh tốt ven kênh sáng sớm tại Xã An Bình."
+                        },
+                    }
+                ],
+                "itineraries": [],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    assert _content_check(clean).run(files=None)["count"] == 0

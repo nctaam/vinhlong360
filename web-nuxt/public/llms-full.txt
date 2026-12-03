@@ -19,7 +19,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cù lao Mỹ Hòa](https://vinhlong360.vn/dia-diem/cu-lao-my-hoa)
 - **Mã ID**: `cu-lao-my-hoa` | **Phân loại**: `nature` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0380, 105.8150]
 - **Ảnh tư liệu ghi nguồn**: Nguyễn Bách · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Nằm giữa dòng sông Hậu hiền hòa như một chiếc bè trái cây khổng lồ — bưởi Năm Roi vàng ươm rủ chùm từ cành thấp, mùi hương ngọt nhẹ lan tỏa khắp vườn. Đây là vùng chuyên canh bưởi Năm Roi danh tiếng của Bình Minh, nơi trái cây ngon bởi đất phù sa màu mỡ bồi đắp quanh năm. Đi đò từ bờ ra cù lao, ngắm sông nước trải rộng, ghé vào vườn hái bưởi tươi ăn tại chỗ — múi vàng, vị ngọt pha chua thanh, ít hạt, tép bưởi căng mọng. Hỏi chủ vườn mua thẳng để có giá tốt và trái tươi nhất.
+- **Tóm lược**: Nằm giữa dòng sông Hậu hiền hòa như một chiếc bè trái cây khổng lồ — bưởi Năm Roi vàng sậm rủ chùm từ cành thấp, mùi hương ngọt nhẹ lan tỏa khắp vườn. Đây là vùng chuyên canh bưởi Năm Roi có tiếng của Bình Minh, nơi trái cây ngon bởi đất phù sa màu mỡ bồi đắp quanh năm. Đi đò từ bờ ra cù lao, ngắm sông nước trải rộng, ghé vào vườn hái bưởi tươi ăn tại chỗ — múi vàng, vị ngọt pha chua thanh, ít hạt, tép bưởi căng mọng. Hỏi chủ vườn mua thẳng để có giá tốt và trái tươi nhất.
 
 #### [Khu lưu niệm Nguyễn Đình Chiểu](https://vinhlong360.vn/dia-diem/khu-luu-niem-nguyen-dinh-chieu)
 - **Mã ID**: `khu-luu-niem-nguyen-dinh-chieu` | **Phân loại**: `attraction` | **Địa bàn**: p-ba-tri | **Tọa độ**: [10.0381, 106.5862]
@@ -1112,7 +1112,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Ngày hội Thanh trà](https://vinhlong360.vn/dia-diem/ngay-hoi-thanh-tra)
 - **Mã ID**: `ngay-hoi-thanh-tra` | **Phân loại**: `event` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Ảnh tư liệu ghi nguồn**: Quang Vinh · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Ngày hội Thanh trà lần đầu tiên tổ chức tháng 4/2025 tại xã Đông Thành (vùng Bình Minh, Vĩnh Long) tôn vinh trái thanh trà chua – ngọt đặc sản và xác lập kỷ lục 135 món ăn chế biến từ thanh trà.
+- **Tóm lược**: Ngày hội Thanh trà lần đầu tiên tổ chức tháng 4/2025 tại xã Đông Thành (vùng Bình Minh, Vĩnh Long) đề cao trái thanh trà chua – ngọt đặc sản và xác lập kỷ lục 135 món ăn chế biến từ thanh trà.
 
 #### [Dừa xiêm xanh](https://vinhlong360.vn/dia-diem/dua-xiem-xanh)
 - **Mã ID**: `dua-xiem-xanh` | **Phân loại**: `product` | **Địa bàn**: p-mo-cay | **Tọa độ**: [10.0711, 106.3585]
@@ -1412,7 +1412,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Làng nghề bánh phồng Sơn Đốc](https://vinhlong360.vn/dia-diem/lang-nghe-banh-phong-son-doc)
 - **Mã ID**: `lang-nghe-banh-phong-son-doc` | **Phân loại**: `craft_village` | **Địa bàn**: xa-hung-nhuong | **Tọa độ**: [10.0882, 106.4842]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Tư liệu báo chí / Báo Đồng Khởi)
-- **Tóm lược**: 51 hộ ở ấp Hưng Bình, xã Hưng Nhượng quết ra 25 triệu cái bánh phồng mỗi năm — nghề hơn trăm tuổi, công nhận Di sản Văn hóa Phi vật thể Quốc gia năm 2018. Nếp hấp chín giã nhuyễn với đường và nước cốt dừa, cán tay thành bánh tròn mỏng phơi nắng — đợi đến khi nướng mới bung phồng to gấp đôi, giòn tan vị dừa.
+- **Tóm lược**: 51 hộ ở ấp Hưng Bình, xã Hưng Nhượng quết ra 25 triệu cái bánh phồng mỗi năm — nghề hơn trăm tuổi, công nhận Di sản Văn hóa Phi vật thể Quốc gia năm 2018. Nếp hấp chín giã nhuyễn với đường và nước cốt dừa, cán tay thành bánh tròn mỏng phơi nắng — đợi đến khi nướng mới bung phồng to gấp đôi, giòn rụm vị dừa.
 
 #### [Chợ Cái Vồn](https://vinhlong360.vn/dia-diem/cho-cai-von)
 - **Mã ID**: `cho-cai-von` | **Phân loại**: `attraction` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0655, 105.8227]
@@ -1534,7 +1534,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chả hoa Năm Thụy](https://vinhlong360.vn/dia-diem/cha-hoa-nam-thuy)
 - **Mã ID**: `cha-hoa-nam-thuy` | **Phân loại**: `product` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [10.0260, 106.2930]
 - **Ảnh tư liệu ghi nguồn**: Thanh Điền · Báo Trà Vinh (Tư liệu báo chí / Báo Trà Vinh)
-- **Tóm lược**: Cắt ngang khoanh chả hoa thấy lòng đỏ trứng vịt muối vàng ươm giữa, bao quanh là chả lụa hồng, nấm mèo, viền ngoài lớp trứng gà chiên — cơ sở Năm Thụy ở chợ Trà Vinh làm món này từ 1999, đạt OCOP 4 sao năm 2019.
+- **Tóm lược**: Cắt ngang khoanh chả hoa thấy lòng đỏ trứng vịt muối vàng sậm giữa, bao quanh là chả lụa hồng, nấm mèo, viền ngoài lớp trứng gà chiên — cơ sở Năm Thụy ở chợ Trà Vinh làm món này từ 1999, đạt OCOP 4 sao năm 2019.
 
 #### [Bánh ú Đa Lộc](https://vinhlong360.vn/dia-diem/banh-u-da-loc)
 - **Mã ID**: `banh-u-da-loc` | **Phân loại**: `product` | **Địa bàn**: p-hoa-thuan | **Tọa độ**: [10.0260, 106.2930]
@@ -1714,7 +1714,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `banh-tet-tra-cuon` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
 - **Ảnh tư liệu ghi nguồn**: Tư liệu Báo và Phát thanh - Truyền hình Vĩnh Long · Báo và Phát thanh - Truyền hình Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Báo và Phát thanh - Truyền hình Vĩnh Long)
 - **Nguồn truy vết**: https://baovinhlong.com.vn/nhip-song-dong-bang/202508/dua-banh-tet-tra-cuon-ngay-cang-vuon-xa-b111984/
-- **Tóm lược**: Đặc sản di sản ẩm thực danh tiếng của ấp Trà Cuôn, xã Kim Hòa, vùng Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
+- **Tóm lược**: Đặc sản di sản ẩm thực có tiếng của ấp Trà Cuôn, xã Kim Hòa, vùng Cầu Ngang (trước 7-2025), đòn bánh nếp dẻo quánh ba màu nhân trứng muối, đậu xanh và thịt mỡ.
 
 #### [Chùa Phật Ngọc Xá Lợi](https://vinhlong360.vn/dia-diem/chua-phat-ngoc-xa-loi)
 - **Mã ID**: `chua-phat-ngoc-xa-loi` | **Phân loại**: `attraction` | **Địa bàn**: p-tan-ngai | **Tọa độ**: [10.2542, 105.9628]
@@ -1752,7 +1752,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Út Trà Ôn](https://vinhlong360.vn/dia-diem/ut-tra-on)
 - **Mã ID**: `ut-tra-on` | **Phân loại**: `person` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
 - **Ảnh tư liệu ghi nguồn**: Minh Triết · Báo Vĩnh Long (Tư liệu báo chí / Báo Vĩnh Long)
-- **Tóm lược**: Tên thật Nguyễn Thành Út, sinh ngày 23/5/1919 tại ấp Đông Phú, làng Đông Hậu, Trà Ôn — được tôn vinh "Đệ nhất danh ca miền Nam" năm 1960 và "Vua vọng cổ" suốt nửa thế kỷ. Bài "Tình Anh Bán Chiếu" (soạn giả Viễn Châu, 1959) gắn liền với tên ông đến ngày nay.
+- **Tóm lược**: Tên thật Nguyễn Thành Út, sinh ngày 23/5/1919 tại ấp Đông Phú, làng Đông Hậu, Trà Ôn — được đề cao "Đệ nhất danh ca miền Nam" năm 1960 và "Vua vọng cổ" suốt nửa thế kỷ. Bài "Tình Anh Bán Chiếu" (soạn giả Viễn Châu, 1959) gắn liền với tên ông đến ngày nay.
 
 #### [Thành Tôn](https://vinhlong360.vn/dia-diem/thanh-ton)
 - **Mã ID**: `thanh-ton` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
@@ -1873,7 +1873,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xà lách xoong Thuận An](https://vinhlong360.vn/dia-diem/xa-lach-xoong-thuan-an)
 - **Mã ID**: `xa-lach-xoong-thuan-an` | **Phân loại**: `product` | **Địa bàn**: p-binh-minh | **Tọa độ**: [10.0688, 105.8115]
 - **Ảnh tư liệu ghi nguồn**: Thanh Đức · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Dọc kênh rạch xã Thuận An, gần 100 hecta cải xà lách xoong xanh mướt cung ứng hơn bốn ngàn tấn rau mỗi năm — vùng trồng lớn nhất tỉnh Vĩnh Long.
+- **Tóm lược**: Dọc kênh rạch xã Thuận An, gần 100 hecta cải xà lách xoong xanh tốt cung ứng hơn bốn ngàn tấn rau mỗi năm — vùng trồng lớn nhất tỉnh Vĩnh Long.
 
 #### [Cá cháy Trà Ôn](https://vinhlong360.vn/dia-diem/ca-chay-tra-on)
 - **Mã ID**: `ca-chay-tra-on` | **Phân loại**: `product` | **Địa bàn**: p-tra-on | **Tọa độ**: [10.0000, 106.0330]
@@ -1933,7 +1933,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Quýt đường Long Trị](https://vinhlong360.vn/dia-diem/quyt-duong-long-tri)
 - **Mã ID**: `quyt-duong-long-tri` | **Phân loại**: `product` | **Địa bàn**: xa-binh-phu | **Tọa độ**: [9.9582, 106.2589]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, vùng Càng Long (trước 7-2025) — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng ươm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
+- **Tóm lược**: Hơn nửa thế kỷ bám rễ trên đất ấp Long Trị, xã Bình Phú, vùng Càng Long (trước 7-2025) — quýt đường Trà Vinh cho trái tròn đều, vỏ vàng sậm bằng quả cam, ngọt thanh hơn hẳn quýt vùng khác.
 
 #### [Tôm khô Vinh Kim](https://vinhlong360.vn/dia-diem/tom-kho-vinh-kim)
 - **Mã ID**: `tom-kho-vinh-kim` | **Phân loại**: `product` | **Địa bàn**: xa-vinh-kim | **Tọa độ**: [9.8555, 106.4422]
@@ -1996,7 +1996,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `banh-xeo-mien-tay` | **Phân loại**: `dish` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2764, 105.9933]
 - **Ảnh tư liệu ghi nguồn**: Tư liệu Báo VnExpress · Báo VnExpress (Trích dẫn tư liệu báo chí chính thống — Báo VnExpress)
 - **Nguồn truy vết**: https://vnexpress.net/banh-xeo-mien-tay-goi-noi-nho-que-nha-4354003.html
-- **Tóm lược**: Bánh xèo đổ bằng bột gạo pha nước cốt dừa, vàng nghệ, giòn tan — nhân tôm, thịt, giá, hẹ, đặc biệt có củ hủ dừa. Cuốn rau sống chấm nước mắm chua ngọt.
+- **Tóm lược**: Bánh xèo đổ bằng bột gạo pha nước cốt dừa, vàng nghệ, giòn rụm — nhân tôm, thịt, giá, hẹ, đặc biệt có củ hủ dừa. Cuốn rau sống chấm nước mắm chua ngọt.
 
 #### [Câu cá miệt vườn](https://vinhlong360.vn/dia-diem/cau-ca-miet-vuon)
 - **Mã ID**: `cau-ca-miet-vuon` | **Phân loại**: `experience` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2502, 105.9291]
@@ -2628,7 +2628,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Quy](https://vinhlong360.vn/dia-diem/con-quy)
 - **Mã ID**: `con-quy` | **Phân loại**: `nature` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.3339, 106.3843]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Cù lao xanh mướt giữa sông Tiền, nơi thời gian như chậm lại theo nhịp chèo đò và tiếng lá dừa xào xạc.
+- **Tóm lược**: Cù lao xanh tốt giữa sông Tiền, nơi thời gian như chậm lại theo nhịp chèo đò và tiếng lá dừa xào xạc.
 
 #### [Thiên Hậu Cung Vĩnh Long](https://vinhlong360.vn/dia-diem/thien-hau-cung)
 - **Mã ID**: `thien-hau-cung` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2531, 105.9764]
@@ -2803,7 +2803,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Xứ dừa Bến Tre 1 ngày](https://vinhlong360.vn/lich-trinh/xu-dua-ben-tre)
 - **Mã lộ trình**: `xu-dua-ben-tre` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 2
-- **Mô tả hành trình**: Lịch trình 1 ngày tại vùng dừa Bến Tre cũ: theo chân nông dân vào rẫy dừa bạt ngàn, xem thu hoạch dừa xiêm, tự tay ngào và gói kẹo dừa Mỏ Cày trên chảo đồng, tham quan làng nghề chế biến dừa truyền thống và nếm thử mật hoa dừa thơm mát.
+- **Mô tả hành trình**: Lịch trình 1 ngày tại vùng dừa Bến Tre cũ: theo chân nông dân vào rẫy dừa rộng khắp, xem thu hoạch dừa xiêm, tự tay ngào và gói kẹo dừa Mỏ Cày trên chảo đồng, tham quan làng nghề chế biến dừa truyền thống và nếm thử mật hoa dừa thơm mát.
 - **Các điểm dừng tiêu biểu**: Làng nghề sản xuất chỉ xơ dừa An Thạnh → Cồn Phụng (Cồn Ông Đạo Dừa)
 
 ### [Di sản gốm Mang Thít & văn hóa Khmer Trà Vinh](https://vinhlong360.vn/lich-trinh/di-san-mang-thit-tra-vinh)
@@ -2828,7 +2828,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Tuyến ẩm thực vùng Bến Tre 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-ben-tre-1-ngay)
 - **Mã lộ trình**: `food-tour-ben-tre-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: Một ngày ăn các món quen thuộc xứ dừa: ăn sáng bánh canh bột xắt vịt xiêm ngậy béo nước cốt dừa, trưa ăn bánh xèo tôm nhảy giòn tan, chiều tự tay làm kẹo dừa Mỏ Cày, uống nước dừa xiêm ngọt thanh và tối ăn chè chuối nướng dậy mùi thơm.
+- **Mô tả hành trình**: Một ngày ăn các món quen thuộc xứ dừa: ăn sáng bánh canh bột xắt vịt xiêm ngậy béo nước cốt dừa, trưa ăn bánh xèo tôm nhảy giòn rụm, chiều tự tay làm kẹo dừa Mỏ Cày, uống nước dừa xiêm ngọt thanh và tối ăn chè chuối nướng dậy mùi thơm.
 - **Các điểm dừng tiêu biểu**:  →  → Làng nghề sản xuất chỉ xơ dừa An Thạnh → 
 
 ### [Vĩnh Long + Bến Tre 2 ngày](https://vinhlong360.vn/lich-trinh/vinh-long-ben-tre-2-ngay)
@@ -2848,7 +2848,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Thiên nhiên + phiêu lưu 2 ngày](https://vinhlong360.vn/lich-trinh/thien-nhien-phieu-luu-2-ngay)
 - **Mã lộ trình**: `thien-nhien-phieu-luu-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 5
-- **Mô tả hành trình**: 2 ngày phiêu lưu sông nước miệt vườn: mặc áo bà ba tát mương bắt cá, nướng trui rơm vàng thơm nức, chèo xuồng vượt rạch, đạp xe quanh cù lao An Bình và ăn thử tô cháo cá lóc rau đắng thanh mát giữa thiên nhiên phù sa.
+- **Mô tả hành trình**: 2 ngày phiêu lưu sông nước miệt vườn: mặc áo bà ba tát mương bắt cá, nướng trui rơm vàng thơm rõ, chèo xuồng vượt rạch, đạp xe quanh cù lao An Bình và ăn thử tô cháo cá lóc rau đắng thanh mát giữa thiên nhiên phù sa.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  → 
 
 ### [Tuyến làng nghề thủ công 1 ngày](https://vinhlong360.vn/lich-trinh/lang-nghe-thu-cong-1-ngay)
@@ -2868,7 +2868,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Gia đình vui 1 ngày](https://vinhlong360.vn/lich-trinh/gia-dinh-vui-1-ngay)
 - **Mã lộ trình**: `gia-dinh-vui-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: 1 ngày vui chơi miệt vườn trọn vẹn cho cả gia đình: tham gia trò chơi dân gian sông nước tại khu sinh thái Vinh Sang, ăn thử cá tai tượng chiên xù giòn tan, cùng nhau lội mương tát cá, tự tay hái chôm chôm chín cây và ăn kem dừa mát lạnh.
+- **Mô tả hành trình**: 1 ngày vui chơi miệt vườn trọn vẹn cho cả gia đình: tham gia trò chơi dân gian sông nước tại khu sinh thái Vinh Sang, ăn thử cá tai tượng chiên xù giòn rụm, cùng nhau lội mương tát cá, tự tay hái chôm chôm chín cây và ăn kem dừa mát lạnh.
 - **Các điểm dừng tiêu biểu**:  →  →  → 
 
 ### [Ba lô tiết kiệm 3 ngày](https://vinhlong360.vn/lich-trinh/ba-lo-budget-3-ngay)
@@ -2888,7 +2888,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Tuyến đạp xe cù lao An Bình 1 ngày](https://vinhlong360.vn/lich-trinh/dap-xe-1-ngay)
 - **Mã lộ trình**: `dap-xe-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Tuyến đạp xe 20–30 km qua các đường đan cù lao An Bình: vượt sông Cổ Chiên bằng phà, đạp xe thong thả qua đường đan rợp bóng vườn cây, ăn thử bánh xèo giòn tan và uống nước dừa tươi ngọt thanh giữa không gian sông nước tĩnh lặng.
+- **Mô tả hành trình**: Tuyến đạp xe 20–30 km qua các đường đan cù lao An Bình: vượt sông Cổ Chiên bằng phà, đạp xe thong thả qua đường đan rợp bóng vườn cây, ăn thử bánh xèo giòn rụm và uống nước dừa tươi ngọt thanh giữa không gian sông nước tĩnh lặng.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  → 
 
 ### [Weekend getaway 2 ngày](https://vinhlong360.vn/lich-trinh/cuoi-tuan-2-ngay)

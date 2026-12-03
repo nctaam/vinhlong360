@@ -377,7 +377,6 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     }
   }
   if (e.attributes?.cultural_notes) ld.disambiguatingDescription = e.attributes.cultural_notes
-  if (e.attributes?.visual_narrative) ld.abstract = e.attributes.visual_narrative
   const geoCoords = normalizeCoords(e.coordinates)
   if (geoCoords) {
     ld.geo = { '@type': 'GeoCoordinates', latitude: geoCoords[0], longitude: geoCoords[1] }
@@ -1918,7 +1917,7 @@ export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}
   const defaultFaqs = [
     {
       q: `Sản phẩm OCOP ${PROVINCE_NAME} là gì?`,
-      a: `Chương trình Mỗi xã một sản phẩm (OCOP) tại ${PROVINCE_NAME} tôn vinh và chứng nhận các đặc sản nông nghiệp, làng nghề thủ công và ẩm thực truyền thống đạt tiêu chuẩn chất lượng cao từ 3 sao đến 5 sao.`,
+      a: `Chương trình Mỗi xã một sản phẩm (OCOP) tại ${PROVINCE_NAME} đánh giá và chứng nhận các đặc sản nông nghiệp, làng nghề thủ công và ẩm thực truyền thống đạt tiêu chuẩn chất lượng từ 3 sao đến 5 sao.`,
     },
     {
       q: `${PROVINCE_NAME} hiện có những sản phẩm OCOP nổi bật nào?`,
@@ -2184,7 +2183,7 @@ export interface ContemporaryEventSchemaOptions {
 export function buildContemporaryEventSchemaGraph(options: ContemporaryEventSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/su-kien')
   const total = options.totalCount ?? (options.events?.length || 0)
-  const title = `Sự kiện & Hội chợ ${PROVINCE_NAME} — Nhịp đập văn hóa & xúc tiến thương mại`
+  const title = `Sự kiện & Hội chợ ${PROVINCE_NAME} — Sinh hoạt văn hóa & xúc tiến thương mại`
   const desc = `Hội chợ, triển lãm nông nghiệp OCOP, ngày hội du lịch và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_NAME}.`
 
   const webpageNode = {

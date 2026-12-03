@@ -120,7 +120,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     safety_advisory: 'Kênh nhiều khúc quanh hẹp và ghe chở trấu di chuyển chậm; giảm tốc độ khi qua ngã ba kênh.',
     terroir_highlights: [
       'Quần thể hàng ngàn lò gạch gốm đỏ hình chuông nung trấu trăm năm bên dòng kênh',
-      'Những rặng dừa nước bạt ngàn xanh ngắt che mát mạn thuyền',
+      'Những rặng dừa nước mọc dày che mát hai bên mạn thuyền',
     ],
   },
   {
