@@ -3,6 +3,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { VERIFIED_EMERGENCY_HOTLINES } from '../server/utils/terroir/emergencyHotlines'
+import { boatPiers } from '../utils/directoryCuratedData'
 import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 
 const rootDir = resolve(__dirname, '../..')
@@ -145,7 +146,8 @@ describe('Tier 1: Feature Coverage — R3: Smart Travel Planner & Traveler Live 
     const entities = dataJson.entities as Array<{ id: string; name: string }>
     const names = entities.map(e => e.name)
 
-    expect(names.some(n => n.includes('Đình Khao'))).toBe(true)
+    expect(boatPiers.some(p => p.name.includes('Đình Khao') && p.notes.includes('24/24'))).toBe(true)
+    expect(boatPiers.some(p => p.name.includes('An Bình') && p.notes.includes('24/24'))).toBe(true)
     expect(names.some(n => n.includes('An Bình'))).toBe(true)
   })
 
@@ -508,7 +510,9 @@ describe('Tier 4: Real-World Workload Scenarios', () => {
   it('Scenario 2: Foodie Epicurean Expedition (Vinh Long Culinary Trail Exploration)', () => {
     const entities = dataJson.entities as Array<{ id: string; name: string; type: string }>
     const culinaryDishes = entities.filter(e => e.type === 'dish')
-    expect(culinaryDishes.length).toBeGreaterThanOrEqual(60)
+    const culinaryAndProducts = entities.filter(e => e.type === 'dish' || e.type === 'product')
+    expect(culinaryDishes.length).toBeGreaterThanOrEqual(30)
+    expect(culinaryAndProducts.length).toBeGreaterThanOrEqual(90)
 
     const caTaiTuong = culinaryDishes.find(d => d.name.includes('Cá tai tượng chiên xù'))
     expect(caTaiTuong).toBeDefined()

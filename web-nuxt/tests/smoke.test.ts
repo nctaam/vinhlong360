@@ -675,7 +675,7 @@ describe('UserCP regressions', () => {
     expect(layout).toContain('const clientReady = ref(false)')
     expect(layout).toContain('<template v-if="clientReady">')
     expect(layout).toContain('<LazyChatWidget />')
-    expect(layout).toContain('<SearchAutocomplete class="topbar-search public-shell-search" />')
+    expect(layout).toMatch(/<SearchAutocomplete\b[^>]*class="topbar-search public-shell-search"[^>]*\/>/)
     expect(layout).toContain('<ShellThemeModeControl />')
     expect(themeControl).toContain('Nocturne')
     expect(themeControl).toContain('Nền sáng dễ đọc')
