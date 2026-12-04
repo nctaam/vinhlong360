@@ -121,7 +121,7 @@ const SPOTLIGHT_CATEGORY_IMAGES: Record<string, string> = {
 const leadPhotoUrl = computed(() => {
   if (!pick.value) return ''
   const descs = describeEntityImages(pick.value)
-  return descs.find(d => d.url && d.source !== 'placeholder')?.url || ''
+  return descs.find(d => d.url && d.source_class !== 'placeholder')?.url || ''
 })
 
 const satellites = computed(() => {
@@ -134,7 +134,7 @@ const satellites = computed(() => {
       const areaKey = e.area || e.attributes?.area || e.place_area
       const areaObj = areaKey ? (AREA_META as Record<string, { name: string }>)[String(areaKey)] : null
       const descs = describeEntityImages(e)
-      const photoUrl = descs.find(d => d.url && d.source !== 'placeholder')?.url || ''
+      const photoUrl = descs.find(d => d.url && d.source_class !== 'placeholder')?.url || ''
       return {
         id: e.id,
         name: e.name,
