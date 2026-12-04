@@ -103,15 +103,15 @@ describe('Milestone 137: Field Discovery, Map Ergonomics & Local Terroir Digest'
       },
     }
 
-    it('renders agricultural season tags and local verification stamp', async () => {
+    it('renders agricultural season tags cleanly without unverified verification stamp', async () => {
       const wrapper = await mountSuspended(WardTerroirDigest, {
         props: { place: mockPlace },
         global: { stubs: { IconLine: true } },
       })
       wrappers.push(wrapper)
 
-      expect(wrapper.find('.ward-terroir-digest__stamp').exists()).toBe(true)
-      expect(wrapper.text()).toContain('Xác thực thực địa bản xứ')
+      expect(wrapper.find('.ward-terroir-digest__stamp').exists()).toBe(false)
+      expect(wrapper.text()).toContain('Thông tin địa phương')
       expect(wrapper.text()).toContain('Chôm chôm Bình Hòa Phước')
       expect(wrapper.text()).toContain('Rộ tháng 5 – 7 âm lịch')
     })

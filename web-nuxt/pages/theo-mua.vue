@@ -154,26 +154,12 @@
       <NuxtLink to="/lien-he" class="b2b-callout-link">Gửi yêu cầu <IconLine name="arrow-right" class="b2b-arrow" /></NuxtLink>
     </aside>
 
-    <CatalogAeoPlaque
-      title="Nhịp điệu mùa vụ sông nước — Lịch nông sản & con nước nổi Vĩnh Long"
-      kicker="Chu kỳ tự nhiên · Thời điểm vàng trải nghiệm"
-      accent="clay"
-      icon="calendar"
-      :entries="catalogAeoEntries"
-      cta-to="/su-kien"
-      cta-label="Xem lịch sự kiện và lễ hội sắp tới"
-    />
-
     <!-- Editorial -->
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Khí hậu Vĩnh Long và du lịch theo mùa</h2></div>
       <p>Vùng đồng bằng sông Cửu Long có khí hậu nhiệt đới gió mùa với hai mùa rõ rệt. <strong>Mùa khô</strong> (tháng 12–4) trời nắng ấm, ít mưa, nhiệt độ 25–32°C — đây là thời điểm thuận tiện nhất để đi lại, đạp xe xuyên vườn và tham quan xóm nghề. <strong>Mùa mưa</strong> (tháng 5–11) có những cơn mưa rào buổi chiều nhưng sáng thường còn nắng đẹp, và đây lại là mùa trái cây rộ nhất.</p>
 
       <div class="sediment-head"><h2>Mùa nước nổi — trải nghiệm theo mùa</h2></div>
-      <blockquote class="pull-quote">
-        Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong tràn về mang theo phù sa màu mỡ — mùa nước nổi không phải thiên tai mà là nhịp thở tự nhiên nuôi dưỡng đất mẹ và con người châu thổ.
-        <cite>— Ban biên tập vinhlong360 · Ký sự thổ nhưỡng</cite>
-      </blockquote>
       <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về những đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
       <p>Đi xuồng giữa đồng nước mênh mông, hái bông điên điển nở vàng hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — và chỉ ở xứ ngập nước này.</p>
 

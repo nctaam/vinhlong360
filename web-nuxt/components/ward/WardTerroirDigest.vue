@@ -9,18 +9,14 @@
       <div class="ward-terroir-digest__meta-row">
         <div class="ward-terroir-digest__badge">
           <IconLine name="file-text" aria-hidden="true" />
-          <span>Hồ sơ Thực địa Bản xứ · Địa hạt {{ placeName }}</span>
+          <span>Thông tin địa phương · {{ placeName }}</span>
         </div>
-        <span class="ward-terroir-digest__stamp">
-          <IconLine name="shield-check" aria-hidden="true" />
-          <span>Xác thực thực địa bản xứ</span>
-        </span>
       </div>
       <h2 :id="headingId" class="ward-terroir-digest__title">
         Đặc điểm địa phương &amp; Lưu ý đi lại
       </h2>
       <p class="ward-terroir-digest__dek">
-        Chỉ dẫn đặc sản OCOP chủ lực, nhịp điệu {{ PROVINCE_CONFIG.identity.terroirBasin }} &amp; liên lạc cứu hộ tại địa bàn.
+        Đặc sản OCOP tiêu biểu, lưu ý di chuyển và số liên hệ khẩn cấp tại địa bàn.
       </p>
     </header>
 
@@ -62,7 +58,7 @@
           </span>
           <div class="ward-terroir-digest__head-text">
             <span class="ward-terroir-digest__kicker">{{ transitGuide.kicker }}</span>
-            <h3 class="ward-terroir-digest__card-title">Lưu ý đò giang &amp; lộ trình</h3>
+            <h3 class="ward-terroir-digest__card-title">Di chuyển &amp; lưu ý đường sông</h3>
           </div>
         </div>
 

@@ -86,17 +86,6 @@
       <p v-for="(p, i) in areaEditorial.paragraphs" :key="i">{{ p }}</p>
     </section>
 
-    <!-- AEO Plaque: District Terroir & Cultural Geography Portfolio -->
-    <CatalogAeoPlaque
-      :title="areaAeoDigest.title"
-      :kicker="areaAeoDigest.kicker"
-      :accent="areaAeoDigest.accent"
-      :icon="areaAeoDigest.icon"
-      :entries="areaAeoDigest.entries"
-      :cta-to="areaAeoDigest.ctaTo"
-      :cta-label="areaAeoDigest.ctaLabel"
-    />
-
     <!-- Interstitial -->
     <CatalogInterstitial
       v-if="typeStats.length"

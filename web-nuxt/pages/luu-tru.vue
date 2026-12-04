@@ -152,16 +152,6 @@
       </EmptyState>
     </section>
 
-    <CatalogAeoPlaque
-      title="Chỉ dẫn lưu trú Vĩnh Long — Thức dậy cùng nhịp sống cù lao"
-      kicker="Mẹo chọn chỗ nghỉ · Thực địa miệt vườn"
-      accent="river"
-      icon="home"
-      :entries="catalogAeoEntries"
-      cta-to="/ban-do"
-      cta-label="Xem vị trí các homestay trên bản đồ số"
-    />
-
     <CatalogFaqAccordion
       :items="STAY_CATALOG_FAQS"
       title="Hỏi đáp lưu trú & homestay Vĩnh Long"

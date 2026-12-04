@@ -96,9 +96,8 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
       expect(amThucVue).toContain('Ẩm thực sông nước')
       expect(amThucVue).toMatch(/bún nước lèo|bánh xèo|cá linh|bông điên điển/i)
 
-      // Verifies AEO Plaque guidance
-      expect(amThucVue).toContain('CatalogAeoPlaque')
-      expect(amThucVue).toContain('Chỉ dẫn Ẩm thực Bản địa')
+      // Verifies boilerplate plaque is removed for a calmer catalog layout
+      expect(amThucVue).not.toContain('<CatalogAeoPlaque')
 
       // Verifies asymmetric layout and flow dividers
       expect(amThucVue).toContain('grid--asymmetric')

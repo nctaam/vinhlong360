@@ -91,16 +91,6 @@
       </div>
     </section>
 
-    <CatalogAeoPlaque
-      title="Bộ tiêu chuẩn chất lượng OCOP Vĩnh Long"
-      kicker="Quy chuẩn quốc gia · Xếp hạng 3 đến 5 sao"
-      accent="amber"
-      icon="trophy"
-      :entries="ocopAeoEntries"
-      cta-to="/san-pham"
-      cta-label="Xem chợ đặc sản theo mùa"
-    />
-
     <!-- declutter-2 A5: region-picks đã bỏ — lớp discovery thứ 4 trùng FilterChips
          khu-vực trong controls (nhà của 3 tầng filter sao/khu-vực/tháng). -->
 

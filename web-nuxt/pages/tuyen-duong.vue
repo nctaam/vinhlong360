@@ -155,30 +155,6 @@
       />
     </section>
 
-    <!-- AEO Plaque: River Ecology Routes & Land Road Adventures -->
-    <CatalogAeoPlaque
-      title="Cẩm Nang Tuyến Đường Khám Phá &amp; Hành Trình Sông Nước"
-      kicker="Góc nhìn bản địa · Kết nối liên vùng &amp; Nhịp sống bến phà"
-      accent="leaf"
-      icon="route"
-      :entries="[
-        {
-          heading: 'Cung đường Cù lao An Bình &amp; Đò ngang sông Cổ Chiên',
-          text: 'Lộ trình đi qua các liếp vườn cây trái sai quả, qua phà An Bình ngắm toàn cảnh sông nước rộng mở.',
-        },
-        {
-          heading: 'Cung đường Di sản Gốm đỏ Mang Thít (ĐT 902)',
-          text: 'Chạy xe dọc kênh Thầy Cai ngắm hàng ngàn mái lò nung gạch đất nung rêu phong lâu đời vùng Mang Thít.',
-        },
-        {
-          heading: 'Hành trình Liên Vùng Ba Con Sông (Tiền – Cổ Chiên – Hậu)',
-          text: 'Kết nối các trục lộ huyết mạch QL53, QL57 qua Chợ Lách và Trà Vinh (địa hạt trước 7-2025), ngắm những rặng bần xanh ngắt và cồn bãi màu mỡ.',
-        },
-      ]"
-      cta-to="/tao-lich-trinh"
-      cta-label="Khởi tạo lịch trình theo tuyến đường"
-    />
-
     <!-- Cross-links -->
     <CatalogCrossLinks subtitle="Tiếp tục hành trình Vĩnh Long của bạn" />
 

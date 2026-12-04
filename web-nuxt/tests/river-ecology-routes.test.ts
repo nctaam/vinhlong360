@@ -9,13 +9,10 @@ function readPage(relPath: string): string {
 
 describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', () => {
   describe('Main Directory Hub (pages/dia-diem/index.vue)', () => {
-    it('integrates CatalogAeoPlaque with tri-region directory highlights', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/dia-diem/index.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Cẩm Nang Tra Cứu Toàn Bộ 1.500+ Điểm Đến Vĩnh Long')
-      expect(src).toContain('Vùng Đất Gốm Đỏ &amp; Miệt Vườn Cù Lao (Vĩnh Long)')
-      expect(src).toContain('Vùng Xứ Dừa &amp; Rạch Sông Nước (Bến Tre trước 7-2025)')
-      expect(src).toContain('Vùng Văn Hóa Khmer &amp; Biển Phù Sa (Trà Vinh trước 7-2025)')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Tra cứu theo khu vực')
     })
 
     it('injects speakable AEO selectors into buildCatalogDirectorySchemaGraph', () => {
@@ -27,12 +24,10 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
   })
 
   describe('Regional & District Terroir Hub (pages/khu-vuc/[area].vue)', () => {
-    it('integrates dynamic CatalogAeoPlaque for regional terroir portfolios', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/khu-vuc/[area].vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain(':title="areaAeoDigest.title"')
-      expect(src).toContain(':kicker="areaAeoDigest.kicker"')
-      expect(src).toContain(':entries="areaAeoDigest.entries"')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('areaEditorial')
     })
 
     it('defines authoritative terroir digests for all 3 historical regions', () => {
@@ -66,13 +61,10 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
   })
 
   describe('River Routes & Transit Hub (pages/tuyen-duong.vue)', () => {
-    it('integrates CatalogAeoPlaque with river ecology & road routes', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/tuyen-duong.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Cẩm Nang Tuyến Đường Khám Phá &amp; Hành Trình Sông Nước')
-      expect(src).toContain('Cung đường Cù lao An Bình &amp; Đò ngang sông Cổ Chiên')
-      expect(src).toContain('Cung đường Di sản Gốm đỏ Mang Thít (ĐT 902)')
-      expect(src).toContain('Hành trình Liên Vùng Ba Con Sông (Tiền – Cổ Chiên – Hậu)')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('buildRoutesCatalogSchemaGraph')
     })
 
     it('includes speakable selectors in WebPage schema', () => {

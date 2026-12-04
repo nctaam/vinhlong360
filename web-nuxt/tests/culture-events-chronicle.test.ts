@@ -42,9 +42,9 @@ describe('R4: Mekong Cultural Chronicle, Water Badges & Editorial Craft', () => 
       expect(theoMuaVue).toMatch(/\.pull-quote\s*\{[\s\S]*?border-left:\s*3px\s+solid\s+var\(--(?:color-material-gold|alluvial-gold)/)
     })
 
-    it('enforces mandatory <cite> attribution inside pull-quotes in theo-mua.vue', () => {
-      expect(theoMuaVue).toMatch(/<blockquote\s+class="pull-quote">[\s\S]*?<cite>[\s\S]*?<\/cite>[\s\S]*?<\/blockquote>/)
-      expect(theoMuaVue).toMatch(/Ban biên tập vinhlong360/)
+    it('removes boilerplate self-attribution <cite> quote clutter in theo-mua.vue', () => {
+      expect(theoMuaVue).not.toContain('<blockquote class="pull-quote">')
+      expect(theoMuaVue).not.toContain('Ký sự thổ nhưỡng')
     })
   })
 

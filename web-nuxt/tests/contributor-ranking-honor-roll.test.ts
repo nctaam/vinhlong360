@@ -20,9 +20,7 @@ describe('R2: Contributor Ranking & Honor Roll Journal Craft (Moc 134)', () => {
       const src = doc('pages/bang-xep-hang.vue')
       expect(src).toContain('Sổ vàng cộng đồng')
       expect(src).toContain('Thành viên tích cực')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('title="Sổ Vàng Đóng Góp &amp; Danh Hiệu Đại Sứ Bản Địa"')
-      expect(src).toContain('kicker="Góc nhìn cộng đồng · Vinh danh người đồng hành"')
+      expect(src).not.toContain('<CatalogAeoPlaque')
     })
 
     it('F3-2: presents architectural Contributor Podium (Sổ Vàng Cộng Đồng) with medal hierarchy', () => {

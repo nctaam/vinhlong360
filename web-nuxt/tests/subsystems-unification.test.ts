@@ -309,12 +309,11 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       expect(sanPham).toContain('grid--asymmetric')
     })
 
-    it('integrates Green Tourism Criteria badge and removes redundant inline TufteSidenote in dia-diem/[id].vue', () => {
+    it('keeps dia-diem/[id].vue clean of redundant TufteSidenote and Green Tourism clutter badge', () => {
       const detail = readSource('pages/dia-diem/[id].vue')
       expect(detail).not.toContain('<TufteSidenote')
-      expect(detail).toContain('green-tourism-badge')
-      expect(detail).toContain('Tiêu chí Du lịch Xanh Vĩnh Long')
-      expect(detail).toContain('VernacularGlyph')
+      expect(detail).not.toContain('green-tourism-badge')
+      expect(detail).not.toContain('Tiêu chí Du lịch Xanh Vĩnh Long')
     })
 
     it('preserves Monocle editorial 65ch measure in bai-viet/[id].vue', () => {
@@ -322,11 +321,11 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       expect(article).toContain('max-width: 65ch')
     })
 
-    it('provides high-contrast outdoor mode and one-handed thumb dock in ban-do.vue', () => {
+    it('provides high-contrast outdoor mode and one-handed thumb dock without raw GPS coordinate clutter in ban-do.vue', () => {
       const map = readSource('pages/ban-do.vue')
       expect(map).toContain('data-outdoor-contrast')
       expect(map).toContain('map-field-dock')
-      expect(map).toContain('fieldCoordsText')
+      expect(map).not.toContain('map-terroir-gps-btn')
       expect(map).toContain('is-fullbleed')
     })
 

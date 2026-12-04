@@ -31,7 +31,7 @@ describe('R3: Cartography Field Ergonomics & Interactive Terroir Map', () => {
       expect(banDoVue).toContain('map-floating-thumb-dock')
       expect(banDoVue).toContain('map-quick-presets')
       expect(banDoVue).toContain('map-zoom-btn')
-      expect(banDoVue).toContain('map-terroir-gps-btn')
+      expect(banDoVue).not.toContain('map-terroir-gps-btn')
       expect(banDoVue).toContain('map-contrast-toggle')
     })
 

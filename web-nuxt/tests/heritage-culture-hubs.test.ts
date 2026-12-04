@@ -10,10 +10,10 @@ describe('Heritage, Culture Hubs & Lunar Terroir Calendar (Moc 128)', () => {
   describe('Discovery Interest Hub (pages/kham-pha/[interest].vue)', () => {
     it('integrates CatalogAeoPlaque with reactive dynamic content', () => {
       const src = readPage('pages/kham-pha/[interest].vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain(':title="aeoContent.title"')
-      expect(src).toContain(':kicker="aeoContent.kicker"')
-      expect(src).toContain(':entries="aeoContent.entries"')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('interestCrossLinks')
+      expect(src).not.toContain(':kicker="aeoContent.kicker"')
+      expect(src).not.toContain(':entries="aeoContent.entries"')
     })
 
     it('defines authoritative AEO digests for all 5 core themes', () => {
@@ -45,11 +45,11 @@ describe('Heritage, Culture Hubs & Lunar Terroir Calendar (Moc 128)', () => {
   describe('Events & Festivals Hub (pages/su-kien.vue)', () => {
     it('integrates CatalogAeoPlaque with contemporary event highlights', () => {
       const src = readPage('pages/su-kien.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Nhịp Điệu Sự Kiện &amp; Hội Chợ Vĩnh Long')
-      expect(src).toContain('Festival Gạch Gốm Đỏ Mang Thít')
-      expect(src).toContain('Ngày hội Du lịch Sông nước Cù lao')
-      expect(src).toContain('Hội chợ Nông nghiệp &amp; Triển lãm OCOP')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Sự kiện tại Vĩnh Long')
+      expect(src).not.toContain('Festival Gạch Gốm Đỏ Mang Thít')
+      expect(src).not.toContain('Ngày hội Du lịch Sông nước Cù lao')
+      expect(src).not.toContain('Hội chợ Nông nghiệp &amp; Triển lãm OCOP')
     })
 
     it('includes speakable selectors in Schema.org LD+JSON graph', () => {
@@ -62,11 +62,11 @@ describe('Heritage, Culture Hubs & Lunar Terroir Calendar (Moc 128)', () => {
   describe('Lunar Terroir Calendar (pages/lich-van-nien.vue)', () => {
     it('integrates CatalogAeoPlaque for Mekong tidal rhythm & solar terms', () => {
       const src = readPage('pages/lich-van-nien.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Nhịp Con Nước &amp; Tiết Khí Sông Nước Vĩnh Long')
-      expect(src).toContain('Con nước rong (Rằm &amp; Mùng 1 âm lịch)')
-      expect(src).toContain('Con nước kém (Mùng 7–8 &amp; 22–23 âm lịch)')
-      expect(src).toContain('24 Tiết khí &amp; Vụ mùa cây trái')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Trang này tính gì')
+      expect(src).not.toContain('Con nước rong (Rằm &amp; Mùng 1 âm lịch)')
+      expect(src).not.toContain('Con nước kém (Mùng 7–8 &amp; 22–23 âm lịch)')
+      expect(src).not.toContain('24 Tiết khí &amp; Vụ mùa cây trái')
     })
 
     it('includes speakable selectors in WebApplication Schema', () => {

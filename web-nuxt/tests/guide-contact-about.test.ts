@@ -8,13 +8,10 @@ function readPage(relPath: string): string {
 
 describe('Guide, Member Guide, About, and Contact Hubs (Moc 132)', () => {
   describe('Contact Page (pages/lien-he.vue)', () => {
-    it('integrates CatalogAeoPlaque for visitor support & editorial commitments', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/lien-he.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Cam kết tiếp nhận phản ánh & hỗ trợ du khách Vĩnh Long')
-      expect(src).toContain('Thời gian phản hồi cam kết')
-      expect(src).toContain('Kênh hỗ trợ khẩn cấp & thực địa')
-      expect(src).toContain('Minh bạch & độc lập biên tập')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Dữ liệu cá nhân')
     })
 
     it('injects speakable AEO selectors into buildContactPageSchemaGraph', () => {
@@ -25,13 +22,10 @@ describe('Guide, Member Guide, About, and Contact Hubs (Moc 132)', () => {
   })
 
   describe('About Page (pages/gioi-thieu.vue)', () => {
-    it('integrates CatalogAeoPlaque for non-commercial mission & field verification', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/gioi-thieu.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Tôn chỉ số hóa di sản & kiến thức bản địa Vĩnh Long')
-      expect(src).toContain('Phi thương mại & Công tâm')
-      expect(src).toContain('Dữ liệu đa nguồn & Kiểm chứng thực địa')
-      expect(src).toContain('Đồng sáng tạo cùng cư dân địa hạt')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Tiếp nhận hiệu đính')
     })
 
     it('injects speakable AEO selectors into buildAboutPageSchemaGraph', () => {
@@ -42,13 +36,10 @@ describe('Guide, Member Guide, About, and Contact Hubs (Moc 132)', () => {
   })
 
   describe('User Guide Page (pages/huong-dan.vue)', () => {
-    it('integrates CatalogAeoPlaque for system guide & navigation answers', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/huong-dan.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Hỏi đáp cốt lõi khi trải nghiệm nền tảng số vinhlong360')
-      expect(src).toContain('Khám phá & Lưu điểm không cần đăng ký')
-      expect(src).toContain('Công cụ lập lộ trình thông minh')
-      expect(src).toContain('Đóng góp & Nâng hạng thành viên')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('guideAeoEntries')
     })
 
     it('injects speakable AEO selectors into buildGuideSchemaGraph', () => {
@@ -59,13 +50,10 @@ describe('Guide, Member Guide, About, and Contact Hubs (Moc 132)', () => {
   })
 
   describe('Member Reputation Guide Page (pages/huong-dan-thanh-vien.vue)', () => {
-    it('integrates CatalogAeoPlaque for reputation formulas & honor levels', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/huong-dan-thanh-vien.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Hỏi đáp danh tiếng & cơ chế vinh danh thành viên vinhlong360')
-      expect(src).toContain('Hệ thống 4 cấp bậc danh dự')
-      expect(src).toContain('Chống lạm phát & Giới hạn trần điểm')
-      expect(src).toContain('Huy hiệu thành tích tự động')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Người đóng góp')
     })
 
     it('injects speakable AEO selectors into buildMemberGuideSchemaGraph', () => {

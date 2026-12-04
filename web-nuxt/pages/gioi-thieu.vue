@@ -78,16 +78,6 @@
       </div>
     </article>
 
-    <CatalogAeoPlaque
-      kicker="Tôn chỉ biên tập · Sứ mệnh độc lập"
-      title="Tôn chỉ số hóa di sản & kiến thức bản địa Vĩnh Long"
-      accent="river"
-      icon="book"
-      :entries="aboutAeoEntries"
-      cta-to="/huong-dan"
-      cta-label="Tìm hiểu cách tham gia đóng góp dữ liệu"
-    />
-
     <!-- declutter-3 T8: province-band 3-glyph → sediment-divider (motif phù-sa giữ)
          + 1 dòng narrative đắt nhất; 3 mệnh đề tỉnh đã có trong intro/sections. -->
     <div class="sediment-divider" aria-hidden="true"></div>

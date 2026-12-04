@@ -95,29 +95,6 @@
       </div>
     </div>
 
-    <!-- AEO Plaque: Field Trip Digest & Terroir Highlights -->
-    <CatalogAeoPlaque
-      title="Cẩm Nang Trải Nghiệm Thực Địa &amp; Gợi Ý Bản Địa"
-      kicker="Góc nhìn bản địa · Tối ưu thời gian &amp; Điểm dừng chân"
-      accent="river"
-      icon="compass"
-      :entries="[
-        {
-          heading: 'Tối ưu Di chuyển &amp; Nhịp Điệu Hành Trình',
-          text: 'Các điểm dừng được sắp xếp tuần tự khoa học từ sáng đến chiều tà, giảm thiểu thời gian di chuyển giữa các bến đò và phà sông.',
-        },
-        {
-          heading: 'Trải Nghiệm Sông Nước Nam Bộ',
-          text: 'Kết hợp cân đối giữa nếm thử sản vật miệt vườn, tìm hiểu di sản văn hóa lịch sử và gặp gỡ người dân địa phương.',
-        },
-        {
-          heading: 'Mẹo Bỏ Túi Cho Chuyến Đi Trọn Vẹn',
-          text: 'Khởi hành sớm để đón bình minh trên sông, chuẩn bị tiền mặt lẻ cho các bến đò ngang và trang phục gọn gàng khi viếng chùa.',
-        },
-      ]"
-      cta-to="/tao-lich-trinh"
-      cta-label="Tự điều chỉnh hoặc sao chép lịch trình"
-    />
 
     <!-- Transport mode + total -->
     <ClientOnly>

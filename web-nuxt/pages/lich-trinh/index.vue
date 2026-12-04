@@ -225,29 +225,6 @@
       ]"
     />
 
-    <!-- AEO Plaque: Custom Itinerary Design & Travel Rhythm -->
-    <CatalogAeoPlaque
-      title="Sổ Tay Thiết Kế Lịch Trình &amp; Cung Đường Khám Phá"
-      kicker="Góc nhìn bản địa · Tối ưu thời gian &amp; Cung bậc trải nghiệm"
-      accent="river"
-      icon="calendar"
-      :entries="[
-        {
-          heading: 'Nhịp Điệu Nửa Ngày (Sáng sớm hoặc Chiều tà)',
-          text: 'Thích hợp dạo chợ sớm ven sông, khám phá cù lao An Bình hoặc ghé thăm cụm di tích danh nhân Long Hồ Dinh.',
-        },
-        {
-          heading: 'Nhịp Điệu Trọn Ngày (Khám phá Sâu sắc)',
-          text: 'Theo sát nhịp sinh hoạt bản địa: đi xuồng rạch dừa nước, ăn cá đồng và ngắm chiều tà bên sông Cổ Chiên.',
-        },
-        {
-          heading: 'Nhịp Điệu Nhiều Ngày (Hành trình Liên vùng)',
-          text: 'Cung đường liên thông 3 vùng địa hạt kết nối di sản lò gạch Mang Thít, làng hoa Cái Mơn và quần thể chùa Khmer lâu đời.',
-        },
-      ]"
-      cta-to="/tao-lich-trinh"
-      cta-label="Khởi tạo hành trình cá nhân hóa"
-    />
 
     <!-- Cross-links -->
     <CatalogCrossLinks />

@@ -12,11 +12,11 @@ describe('Community Forum, Posts & User Profiles (Moc 131)', () => {
   describe('Community Forum Hub (pages/cong-dong.vue)', () => {
     it('integrates CatalogAeoPlaque with co-creation and etiquette guidelines', () => {
       const src = readPage('pages/cong-dong.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Diễn Đàn Đồng Sáng Tạo &amp; Chia Sẻ Văn Hóa Bản Địa')
-      expect(src).toContain('Không Gian Chia Sẻ Thực Chất &amp; Khách Quan')
-      expect(src).toContain('Quy Chuẩn Gắn Thẻ &amp; Xác Thực Địa Điểm')
-      expect(src).toContain('Tôn Trọng Sự Thật &amp; Gìn Giữ Cảnh Quan Bản Địa')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).not.toContain('Diễn Đàn Đồng Sáng Tạo &amp; Chia Sẻ Văn Hóa Bản Địa')
+      expect(src).not.toContain('Không Gian Chia Sẻ Thực Chất &amp; Khách Quan')
+      expect(src).not.toContain('Quy Chuẩn Gắn Thẻ &amp; Xác Thực Địa Điểm')
+      expect(src).not.toContain('Tôn Trọng Sự Thật &amp; Gìn Giữ Cảnh Quan Bản Địa')
     })
 
     it('includes speakable selectors in CollectionPage schema', () => {

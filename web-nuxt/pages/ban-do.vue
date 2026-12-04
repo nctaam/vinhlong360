@@ -13,7 +13,7 @@
       <div class="catalog-hero-inner map-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="map" /></span>
         <div>
-          <span class="dateline-eyebrow">Bản đồ thực địa · {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} · {{ fieldCoordsText }}</span>
+          <span class="dateline-eyebrow">Bản đồ · {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</span>
           <h1>Bản đồ</h1>
           <p>So sánh vị trí bằng bản đồ, đối chiếu bằng danh sách và địa chỉ ngay cả khi tile không tải.</p>
         </div>
@@ -76,16 +76,6 @@
               @click="zoomOut"
             >
               <IconLine name="minus" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              class="map-terroir-gps-btn"
-              :title="`${fieldHubLabel} (${fieldCoordsText})`"
-              :aria-label="`Định vị tâm điểm ${fieldCoordsText}`"
-              @click="resetToTerroirEpicenter"
-            >
-              <IconLine name="pin" aria-hidden="true" />
-              <span>{{ fieldCoordsText }}</span>
             </button>
             <button
               type="button"
@@ -190,13 +180,6 @@ import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
 import { PROVINCE_CONFIG, PROVINCE_MAP_CENTER, PROVINCE_MAP_ZOOM } from '~/utils/provinceConfig'
 import { viewportTileBounds } from '~/utils/publicStateUrl'
 
-const fieldHubLabel = PROVINCE_CONFIG.offlineFieldNotes?.hubLabel || PROVINCE_CONFIG.weather.measurePoint.label
-const fieldCoordsText = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
-const epicenterCoords: [number, number] = [
-  PROVINCE_CONFIG.weather.measurePoint.coordinates[1],
-  PROVINCE_CONFIG.weather.measurePoint.coordinates[0],
-]
-
 type MapListResult = Entity & {
   lat?: number | string
   lng?: number | string
@@ -262,11 +245,6 @@ function zoomOut() {
   const current = searchView.state.value.viewport || { center: [...PROVINCE_MAP_CENTER] as [number, number], zoom: PROVINCE_MAP_ZOOM }
   const newZoom = Math.max(5, (current.zoom || PROVINCE_MAP_ZOOM) - 1)
   searchView.setViewport({ center: current.center, zoom: newZoom })
-}
-
-function resetToTerroirEpicenter() {
-  searchView.setViewport({ center: [...epicenterCoords] as [number, number], zoom: 12 })
-  scopeAnnouncement.value = `Đã định vị về ${fieldHubLabel} (${fieldCoordsText}).`
 }
 
 function filterTypes(value: unknown) {
@@ -608,8 +586,7 @@ useHead({
 .map-quick-preset-btn:focus-visible,
 .map-contrast-toggle:focus-visible,
 .map-fullbleed-toggle:focus-visible,
-.map-zoom-btn:focus-visible,
-.map-terroir-gps-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.map-zoom-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .map-quick-preset-btn.is-active,
 .map-fullbleed-toggle.is-active {
   background: color-mix(in srgb, var(--color-brand) 14%, var(--card));
@@ -629,10 +606,14 @@ useHead({
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.map-zoom-btn,
-.map-terroir-gps-btn {
+.map-zoom-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 46px;
+  padding: var(--space-2);
+  font-size: var(--text-base);
   color: var(--color-text);
   background: var(--card);
   border: 1.5px solid var(--border-liquid-glass, var(--line));
@@ -641,12 +622,8 @@ useHead({
   cursor: pointer;
   transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.map-zoom-btn { justify-content: center; min-width: 46px; min-height: 46px; padding: var(--space-2); font-size: var(--text-base); }
-.map-terroir-gps-btn { gap: var(--space-1); min-height: 46px; padding: var(--space-2) var(--space-3); font-size: var(--text-xs); font-family: var(--font-mono); }
-.map-zoom-btn:hover,
-.map-terroir-gps-btn:hover { background: var(--bg-warm); border-color: var(--color-brand); color: var(--color-brand); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.12); }
+.map-zoom-btn:hover { background: var(--bg-warm); border-color: var(--color-brand); color: var(--color-brand); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.12); }
 .map-zoom-btn:active { transform: scale(0.94); }
-.map-terroir-gps-btn:active { transform: scale(0.95); }
 
 [data-outdoor-contrast="high"] .map-filters {
   border: 2px solid var(--color-brand);
@@ -655,7 +632,6 @@ useHead({
 }
 [data-outdoor-contrast="high"] .map-quick-preset-btn,
 [data-outdoor-contrast="high"] .map-zoom-btn,
-[data-outdoor-contrast="high"] .map-terroir-gps-btn,
 [data-outdoor-contrast="high"] .map-contrast-toggle,
 [data-outdoor-contrast="high"] .map-fullbleed-toggle {
   border: 2px solid var(--color-brand);
@@ -663,7 +639,6 @@ useHead({
 }
 [data-outdoor-contrast="high"] .map-quick-preset-btn,
 [data-outdoor-contrast="high"] .map-zoom-btn,
-[data-outdoor-contrast="high"] .map-terroir-gps-btn,
 [data-outdoor-contrast="high"] .result-meta {
   color: var(--color-text);
 }
@@ -694,10 +669,7 @@ useHead({
   .map-fullbleed-toggle:active,
   .map-zoom-btn,
   .map-zoom-btn:hover,
-  .map-zoom-btn:active,
-  .map-terroir-gps-btn,
-  .map-terroir-gps-btn:hover,
-  .map-terroir-gps-btn:active {
+  .map-zoom-btn:active {
     transition: none;
     transform: none;
   }

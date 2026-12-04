@@ -71,7 +71,7 @@ describe("Adversarial Empirical Challenger: Mobile Ergonomics & Micro-Typography
     it("pages/ban-do.vue: all field action buttons have >= 44px touch targets", () => {
       const banDoVue = readFileSync(resolve(root, "pages/ban-do.vue"), "utf8")
       expect(banDoVue).toMatch(/\.map-zoom-btn\s*\{[\s\S]*?min-width:\s*46px;[\s\S]*?min-height:\s*46px;/)
-      expect(banDoVue).toMatch(/\.map-terroir-gps-btn\s*\{[\s\S]*?min-height:\s*46px;/)
+      expect(banDoVue).not.toContain('map-terroir-gps-btn')
       expect(banDoVue).toMatch(/\.map-quick-preset-btn\s*\{[\s\S]*?min-height:\s*44px;/)
       expect(banDoVue).toMatch(/\.map-contrast-toggle\s*\{[\s\S]*?min-height:\s*44px;/)
       expect(banDoVue).toMatch(/\.map-fullbleed-toggle\s*\{[\s\S]*?min-height:\s*44px;/)

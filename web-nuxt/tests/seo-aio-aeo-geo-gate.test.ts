@@ -132,7 +132,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(detail).toContain('buildEntityDetailSchemaGraph')
       expect(detail).toContain('<DetailCoverLightbox')
       expect(detail).toContain('<DetailActionSuite')
-      expect(detail).toContain('<DetailAeoSummary')
+      expect(detail).not.toContain('<DetailAeoSummary')
       const lines = detail.split('\n').length
       expect(lines).toBeLessThan(1200)
 
@@ -199,9 +199,9 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('pages/index.vue integrates buildHomeSchemaGraph and maintains Clean Code SFC < 1.100 lines', () => {
       const index = doc('pages/index.vue')
       expect(index).toContain('buildHomeSchemaGraph')
-      expect(index).toContain('<CatalogAeoPlaque')
+      expect(index).not.toContain('<CatalogAeoPlaque')
       expect(index).toContain('<HomeCommunityFeed')
-      expect(index).toContain('<HomeContinuation')
+      expect(index).not.toContain('<HomeContinuation')
       const lines = index.split('\n').length
       expect(lines).toBeLessThan(1100)
     })
@@ -223,7 +223,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with program About node, Speakable, and 3-to-5 star FAQ', () => {
       const ocop = doc('pages/ocop.vue')
       expect(ocop).toContain('buildOcopLedgerSchemaGraph')
-      expect(ocop).toContain('<CatalogAeoPlaque')
+      expect(ocop).not.toContain('<CatalogAeoPlaque')
       expect(ocop).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildOcopLedgerSchemaGraph({ items: [] })
@@ -238,7 +238,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with tri-ethnic cultural About node and etiquette FAQ', () => {
       const festival = doc('pages/le-hoi.vue')
       expect(festival).toContain('buildFestivalEventSchemaGraph')
-      expect(festival).toContain('<CatalogAeoPlaque')
+      expect(festival).not.toContain('<CatalogAeoPlaque')
       expect(festival).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildFestivalEventSchemaGraph({ events: [] })
@@ -253,7 +253,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with route ItemList, road-trip Speakable, and transit FAQ', () => {
       const routes = doc('pages/tuyen-duong.vue')
       expect(routes).toContain('buildRoutesCatalogSchemaGraph')
-      expect(routes).toContain('<CatalogAeoPlaque')
+      expect(routes).not.toContain('<CatalogAeoPlaque')
       expect(routes).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildRoutesCatalogSchemaGraph({ routes: [] })
@@ -293,7 +293,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with about Tourism, Speakable, and itinerary FAQ', () => {
       const tourism = doc('pages/du-lich.vue')
       expect(tourism).toContain('buildTourismCatalogSchemaGraph')
-      expect(tourism).toContain('<CatalogAeoPlaque')
+      expect(tourism).not.toContain('<CatalogAeoPlaque')
       expect(tourism).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildTourismCatalogSchemaGraph({ items: [] })
@@ -308,7 +308,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with about Lodging, Speakable, and homestay FAQ', () => {
       const lodging = doc('pages/luu-tru.vue')
       expect(lodging).toContain('buildStayCatalogSchemaGraph')
-      expect(lodging).toContain('<CatalogAeoPlaque')
+      expect(lodging).not.toContain('<CatalogAeoPlaque')
       expect(lodging).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildStayCatalogSchemaGraph({ items: [] })
@@ -323,7 +323,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with about Products, Speakable, and gift FAQ', () => {
       const product = doc('pages/san-pham.vue')
       expect(product).toContain('buildProductCatalogSchemaGraph')
-      expect(product).toContain('<CatalogAeoPlaque')
+      expect(product).not.toContain('<CatalogAeoPlaque')
       expect(product).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildProductCatalogSchemaGraph({ products: [] })
@@ -338,7 +338,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with about Seasonal crops, Speakable, and harvest FAQ', () => {
       const season = doc('pages/theo-mua.vue')
       expect(season).toContain('buildSeasonalitySchemaGraph')
-      expect(season).toContain('<CatalogAeoPlaque')
+      expect(season).not.toContain('<CatalogAeoPlaque')
       expect(season).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildSeasonalitySchemaGraph({ currentMonth: 1 })
@@ -353,7 +353,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
     it('publishes CollectionPage with about Events, Speakable, and cultural fair FAQ', () => {
       const events = doc('pages/su-kien.vue')
       expect(events).toContain('buildContemporaryEventSchemaGraph')
-      expect(events).toContain('<CatalogAeoPlaque')
+      expect(events).not.toContain('<CatalogAeoPlaque')
       expect(events).toContain('safeJsonLd(schemaGraph)')
 
       const graph = buildContemporaryEventSchemaGraph({ events: [] })

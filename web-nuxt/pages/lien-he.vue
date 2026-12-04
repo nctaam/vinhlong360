@@ -83,15 +83,6 @@
       </section>
     </div>
 
-    <CatalogAeoPlaque
-      kicker="Đầu mối tiếp nhận · Trực tiếp 24/7"
-      title="Cam kết tiếp nhận phản ánh & hỗ trợ du khách Vĩnh Long"
-      accent="river"
-      icon="message"
-      :entries="contactAeoEntries"
-      cta-to="/yeu-cau/tra-cuu"
-      cta-label="Tra cứu tiến độ yêu cầu bằng mã biên nhận"
-    />
   </div>
 </template>
 

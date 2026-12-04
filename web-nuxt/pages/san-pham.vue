@@ -63,16 +63,6 @@
       </NuxtLink>
     </section>
 
-    <CatalogAeoPlaque
-      title="Chỉ dẫn địa lý & Đặc sản Vĩnh Long — Nông sản tiêu biểu đất phù sa"
-      kicker="Chỉ dẫn địa lý PGI & Bảo hộ thương hiệu"
-      accent="leaf"
-      icon="fruit"
-      :entries="catalogAeoEntries"
-      cta-to="/ocop"
-      cta-label="Danh mục sản phẩm OCOP đạt sao"
-    />
-
     <!-- Editorial — drop-cap (auto via .page-article) + pull-quote (concept §4).
          declutter-2 A2 (pilot): interstitial thôi đứng section riêng — inline vào giữa
          mạch editorial làm callout (props tĩnh, an toàn dưới v-once). -->

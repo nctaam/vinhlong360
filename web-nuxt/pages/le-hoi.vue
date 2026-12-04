@@ -264,16 +264,6 @@
     </template>
     </section>
 
-    <CatalogAeoPlaque
-      title="Cẩm nang nghi thức lễ hội ba dân tộc Kinh — Khmer — Hoa"
-      kicker="Văn hóa tâm linh · Nghi thức bản địa"
-      accent="river"
-      icon="calendar"
-      :entries="festivalAeoEntries"
-      cta-to="/lich-van-nien"
-      cta-label="Tra cứu lịch vạn niên & âm lịch"
-    />
-
     <!-- Editorial: le-hoi's strongest asset, elevated with pull-quote treatment
          so the strongest lines aren't buried in dense paragraph body text. -->
     <section v-once class="page-article reveal">
@@ -281,7 +271,6 @@
       <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi giao thoa của ba nền văn hoá: Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt với nhiều sắc thái văn hoá đa dạng.</p>
       <blockquote class="pull-quote">
         Từ đình miếu Kinh ven sông đến chùa Khmer tháp nhọn, từ hội quán Hoa treo đèn lồng đến giỗ kỵ danh nhân — lễ hội ở đây không chỉ là dịp vui mà là sợi dây kết nối cộng đồng qua nhiều thế hệ.
-        <cite>— Ban biên tập vinhlong360 · Ký sự di sản văn hóa</cite>
       </blockquote>
 
       <!-- Ba dòng lễ hội: makes the tri-ethnic framing visible at a glance -->

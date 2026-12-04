@@ -8,13 +8,10 @@ function readPage(relPath: string): string {
 
 describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
   describe('Community Hall of Honor (pages/bang-xep-hang.vue)', () => {
-    it('integrates CatalogAeoPlaque with ambassador vinh danh highlights', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/bang-xep-hang.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Sổ Vàng Đóng Góp &amp; Danh Hiệu Đại Sứ Bản Địa')
-      expect(src).toContain('Hệ thống Cấp bậc &amp; Điểm Danh tiếng Minh bạch')
-      expect(src).toContain('Top 3 Đại sứ Bản xứ Vinh danh Trang trọng')
-      expect(src).toContain('Đặc quyền Đóng góp &amp; Huy hiệu Xác thực')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('Thành viên tích cực')
     })
 
     it('injects speakable AEO selectors into buildLeaderboardSchemaGraph', () => {
@@ -26,13 +23,10 @@ describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
   })
 
   describe('Itinerary Detail Hub (pages/lich-trinh/[id].vue)', () => {
-    it('integrates CatalogAeoPlaque for field trip guidance & terroir insights', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/lich-trinh/[id].vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Cẩm Nang Trải Nghiệm Thực Địa &amp; Gợi Ý Bản Địa')
-      expect(src).toContain('Tối ưu Di chuyển &amp; Nhịp Điệu Hành Trình')
-      expect(src).toContain('Trải Nghiệm Sông Nước Nam Bộ')
-      expect(src).toContain('Mẹo Bỏ Túi Cho Chuyến Đi Trọn Vẹn')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).toContain('pocket-pass-card')
     })
 
     it('injects speakable AEO selectors into buildItineraryDetailSchemaGraph', () => {
@@ -74,13 +68,9 @@ describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
   })
 
   describe('Itinerary Catalog Hub (pages/lich-trinh/index.vue)', () => {
-    it('integrates CatalogAeoPlaque with itinerary design rhythms', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/lich-trinh/index.vue')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Sổ Tay Thiết Kế Lịch Trình &amp; Cung Đường Khám Phá')
-      expect(src).toContain('Nhịp Điệu Nửa Ngày (Sáng sớm hoặc Chiều tà)')
-      expect(src).toContain('Nhịp Điệu Trọn Ngày (Khám phá Sâu sắc)')
-      expect(src).toContain('Nhịp Điệu Nhiều Ngày (Hành trình Liên vùng)')
+      expect(src).not.toContain('<CatalogAeoPlaque')
     })
 
     it('includes speakable selectors in itineraryCollectionSchema', () => {

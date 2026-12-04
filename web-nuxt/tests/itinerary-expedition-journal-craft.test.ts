@@ -20,8 +20,7 @@ describe('R1: Mekong Expedition Itinerary Builder & Pocket Field Journal (Moc 13
       expect(src).toContain('step-card')
       expect(src).toContain('timeline-chapter')
       expect(src).toContain('CHAPTER_LABEL')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('kicker="Góc nhìn bản địa · Tối ưu thời gian &amp; Điểm dừng chân"')
+      expect(src).not.toContain('<CatalogAeoPlaque')
     })
 
     it('F1-2: integrates astronomical tide cycle and MekongWaterBadge on river transit components', () => {

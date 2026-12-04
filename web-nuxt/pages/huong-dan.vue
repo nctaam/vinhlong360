@@ -218,16 +218,6 @@
         </div>
       </section>
 
-      <CatalogAeoPlaque
-        kicker="Cẩm nang du khách · Tra cứu tức thì"
-        title="Hỏi đáp cốt lõi khi trải nghiệm nền tảng số vinhlong360"
-        accent="leaf"
-        icon="help-circle"
-        :entries="guideAeoEntries"
-        cta-to="/huong-dan-thanh-vien"
-        cta-label="Khám phá quy chế tính điểm danh tiếng & huy hiệu"
-      />
-
       <!-- declutter-3 T7: CTA band đã bỏ — thay 1 dòng hỗ trợ -->
       <p class="guide-support-line">Cần thêm giúp đỡ? <NuxtLink to="/lien-he">Liên hệ hỗ trợ</NuxtLink> · <NuxtLink to="/huong-dan-thanh-vien">Hệ thống cấp bậc &amp; điểm</NuxtLink></p>
 

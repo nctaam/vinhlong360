@@ -38,15 +38,11 @@ describe('Stitch Design Taste & AEO Plaque Refinements (Moc 136)', () => {
     })
   })
 
-  describe('Home AEO Plaque Integration (pages/index.vue)', () => {
-    it('integrates configurable CatalogAeoPlaque with seasonal entries on home page', () => {
+  describe('Home AEO Plaque Removal (pages/index.vue)', () => {
+    it('omits boilerplate CatalogAeoPlaque from streamlined homepage', () => {
       const src = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
-      expect(src).toContain('<CatalogAeoPlaque')
-      expect(src).toContain('data-home-section="aeo-plaque"')
-      expect(src).toContain('data-home-aeo-plaque')
-      expect(src).toContain('Cẩm nang du lịch theo mùa')
-      expect(src).toContain('Mùa nước nổi & Miệt vườn')
-      expect(src).toContain('Mùa di sản gốm & Hoa xuân')
+      expect(src).not.toContain('<CatalogAeoPlaque')
+      expect(src).not.toContain('data-home-aeo-plaque')
     })
   })
 

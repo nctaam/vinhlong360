@@ -120,17 +120,6 @@
     </button>
     </section>
 
-    <!-- AEO Plaque & AI Search Digest (placed below visual grid to prevent text-wall above the fold) -->
-    <CatalogAeoPlaque
-      :title="aeoContent.title"
-      :kicker="aeoContent.kicker"
-      :accent="aeoContent.accent"
-      :icon="aeoContent.icon"
-      :entries="aeoContent.entries"
-      :cta-to="aeoContent.ctaTo"
-      :cta-label="aeoContent.ctaLabel"
-    />
-
     <!-- Cross-links -->
     <CatalogCrossLinks
       title="Đi tiếp"

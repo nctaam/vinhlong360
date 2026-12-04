@@ -92,16 +92,6 @@
       </div>
     </section>
 
-    <CatalogAeoPlaque
-      kicker="Quy chế cộng đồng · Minh bạch điểm số"
-      title="Hỏi đáp danh tiếng & cơ chế vinh danh thành viên vinhlong360"
-      accent="amber"
-      icon="award"
-      :entries="memberAeoEntries"
-      cta-to="/bang-xep-hang"
-      cta-label="Xem bảng vinh danh thành viên tiêu biểu"
-    />
-
   </section>
 </template>
 

@@ -180,17 +180,6 @@
       />
     </section>
 
-    <!-- AEO Plaque — Culinary Guidance (placed below main dish grid for visual-first discovery) -->
-    <CatalogAeoPlaque
-      :title="`Chỉ dẫn Ẩm thực Bản địa ${PROVINCE_CONFIG.identity.provinceName}`"
-      kicker="Góc nhìn bản địa · Giải đáp nhanh"
-      accent="amber"
-      icon="cup"
-      :entries="culinaryAeoEntries"
-      cta-to="/ocop"
-      cta-label="Khám phá sản vật OCOP ẩm thực"
-    />
-
     <!-- Cross-links -->
     <CatalogCrossLinks
       title="Khám phá tiếp theo"
