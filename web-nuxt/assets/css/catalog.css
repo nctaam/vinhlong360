@@ -1161,7 +1161,7 @@
   line-height: var(--leading-normal);
 }
 
-.map-list-surface__map-pane { position: relative; min-height: 560px; background: var(--bg-alt); }
+.map-list-surface__map-pane { position: relative; min-height: 560px; background: var(--color-surface-subtle, var(--bg-alt)); }
 .map-list-surface__map { position: absolute; inset: 0; }
 .map-list-surface__search-area {
   position: absolute;
@@ -1216,9 +1216,10 @@
   background:
     radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--river-600) 12%, transparent), transparent 40%),
     repeating-linear-gradient(135deg, transparent 0 18px, color-mix(in srgb, var(--line) 30%, transparent) 18px 19px),
-    var(--bg-alt);
+    var(--color-surface-subtle, var(--bg-alt));
 }
 .map-list-fallback-state > .line-icon { color: var(--color-action); font-size: 2rem; }
+.map-list-fallback-state h2,
 .map-list-fallback-state h3 { margin: 0 0 var(--space-2); font-family: var(--font-editorial); line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; }
 .map-list-fallback-state p { max-width: 46ch; margin: 0; color: var(--muted); }
 .map-list-fallback-state__continuity { margin-top: var(--space-2) !important; color: var(--ink) !important; font-weight: var(--weight-semibold); }

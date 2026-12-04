@@ -890,6 +890,10 @@
   align-items: center;
   gap: var(--space-3);
   margin-inline-start: var(--space-3);
+  padding: 3px 6px;
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--color-surface-subtle) 78%, transparent);
+  border: 1px solid var(--color-border);
   flex: 0 0 auto;
 }
 
@@ -899,7 +903,7 @@
   padding: 5px 11px;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-control, 8px);
+  border-radius: var(--radius-pill, 999px);
   border: 0;
   background: transparent;
   color: var(--color-text-muted);
@@ -911,6 +915,7 @@
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-out),
               background-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
               transform var(--duration-fast) var(--ease-out);
 }
 
@@ -920,20 +925,10 @@
 }
 
 .public-shell-inline-nav a.active {
-  color: var(--color-text);
+  color: var(--color-action);
   font-weight: 650;
-  background: color-mix(in srgb, var(--color-surface-subtle) 95%, transparent);
-}
-
-.public-shell-inline-nav a.active::after {
-  content: '';
-  position: absolute;
-  bottom: 2px;
-  left: 10px;
-  right: 10px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-action);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
 }
 
 .public-shell-inline-nav a:focus-visible {
@@ -947,6 +942,7 @@
 
 .public-shell-inline-nav .public-shell-catalog-button {
   margin-inline-start: 0;
+  border-radius: var(--radius-pill, 999px);
 }
 
 .public-shell-catalog-button {

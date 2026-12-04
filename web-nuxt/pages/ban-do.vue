@@ -505,7 +505,7 @@ useHead({
 @media (max-width: 768px) {
   .map-floating-thumb-dock {
     position: fixed;
-    bottom: calc(env(safe-area-inset-bottom) + 64px);
+    bottom: calc(var(--shell-public-bottom-nav-reserved-height) + var(--space-2));
     left: 12px;
     right: 12px;
     z-index: var(--z-overlay-raised);

@@ -81,7 +81,7 @@ a.hl-action[href^="https://zalo"]:hover { background: var(--brand-zalo-hover); }
   .map-filters { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: var(--space-1); }
   .map-filters::-webkit-scrollbar { display: none; }
 }
-#mapContainer { height: 560px; border-radius: var(--radius-sheet); overflow: hidden; border: .5px solid var(--line); background: var(--map-bg); box-shadow: var(--shadow-sm); }
+#mapContainer { height: 560px; border-radius: var(--radius-sheet); overflow: hidden; border: .5px solid var(--line); background: var(--color-surface-subtle, var(--map-bg)); box-shadow: var(--shadow-sm); }
 @media (max-width: 768px) { #mapContainer { height: 400px; } }
 @media (max-width: 480px) { #mapContainer { height: 300px; } }
 
