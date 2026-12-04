@@ -50,7 +50,7 @@
               source-url="/gioi-thieu#ban-bien-tap"
               byline="Ban biên tập vinhlong360"
             />
-            <span class="thread-author-tag">SourceMark: Ban biên tập vinhlong360</span>
+            <span class="thread-author-tag">Ban biên tập vinhlong360</span>
           </span>
         </div>
         <time class="thread-time thread-dateline" :datetime="post.created_at">{{ timeAgo(post.created_at) }}</time>

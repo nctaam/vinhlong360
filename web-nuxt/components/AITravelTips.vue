@@ -1,7 +1,7 @@
 <template>
   <div class="ai-tips">
     <button type="button" class="ai-tips-header sediment-head" @click="toggle" :aria-expanded="expanded">
-      <h3>Mẹo đi thực địa</h3>
+      <h3>Lưu ý khi tham quan</h3>
       <span class="ai-tips-header-right">
         <span class="ai-label"><IconLine name="bulb" class="emoji-chip" /> Kinh nghiệm bản địa</span>
         <span class="ai-toggle"><IconLine :name="expanded ? 'chevron-up' : 'chevron-down'" aria-hidden="true" /></span>
@@ -31,7 +31,7 @@
 const props = defineProps<{ entityId: string; entityName: string }>()
 
 const { get: ss } = useSiteSettings()
-const disclaimerText = computed(() => ss('ai.disclaimer_text', 'Kinh nghiệm thực địa mang tính tham khảo.'))
+const disclaimerText = computed(() => ss('ai.disclaimer_text', 'Thông tin mang tính tham khảo.'))
 
 const tips = ref('')
 const loading = ref(false)

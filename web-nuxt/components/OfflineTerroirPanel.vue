@@ -4,7 +4,7 @@
     class="offline-terroir-panel"
     data-offline-terroir-panel
     role="region"
-    aria-label="Bảng điều hướng cứu hộ thực địa ngoại tuyến"
+    aria-label="Bảng hỗ trợ đường thủy khi ngoại tuyến"
   >
     <!-- Scrim when open as overlay/modal -->
     <div v-if="isModalOpen" class="offline-panel-scrim" aria-hidden="true" @click="dismissModal" />
@@ -17,7 +17,7 @@
             <VernacularGlyph name="three-plank-sampan" :size="20" accent="clay" />
           </span>
           <div>
-            <strong class="status-title">Chế độ Thực địa Ngoại tuyến</strong>
+            <strong class="status-title">Chế độ ngoại tuyến</strong>
             <p class="status-desc">
               {{ networkText }}
             </p>
@@ -76,7 +76,7 @@
         <section class="offline-section" aria-labelledby="offline-nav-heading">
           <h3 id="offline-nav-heading" class="offline-section-title">
             <IconLine name="compass" aria-hidden="true" />
-            <span>Chỉ dẫn qua sông &amp; tọa độ thực địa</span>
+            <span>Chỉ dẫn qua sông &amp; thông tin khẩn cấp</span>
           </h3>
 
           <div class="offline-nav-card">
@@ -160,7 +160,7 @@ const networkText = computed(() => {
   if (effectiveOffline.value) {
     return 'Mất kết nối Internet · Đang hiển thị bản đồ số & danh bạ cứu hộ từ bộ nhớ đệm an toàn.'
   }
-  return 'Bảng hỗ trợ khẩn cấp thực địa · Khả dụng ngoại tuyến 100% không phụ thuộc sóng di động.'
+  return 'Thông tin hỗ trợ khẩn cấp dùng được cả khi không có mạng.'
 })
 
 const fieldHubLabel = PROVINCE_CONFIG.offlineFieldNotes?.hubLabel || PROVINCE_CONFIG.weather.measurePoint.label

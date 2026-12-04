@@ -16,7 +16,7 @@
             <span class="home-community-banner__avatar" aria-hidden="true">Đ</span>
             <div class="home-community-banner__meta">
               <strong class="home-community-banner__name">Nhật ký lữ khách phương Nam</strong>
-              <span class="cm-author-badge"><IconLine name="shield-check" aria-hidden="true" /> Tác giả thực địa</span>
+              <span class="cm-author-badge"><IconLine name="shield-check" aria-hidden="true" /> Thành viên đóng góp</span>
             </div>
           </div>
         </div>
@@ -29,7 +29,7 @@
           </NuxtLink>
           <NuxtLink to="/cong-dong" class="btn btn-outline" data-color-role="action-secondary">
             <IconLine name="pin" aria-hidden="true" />
-            <span>Góp chuyện & Mẹo thực địa</span>
+            <span>Chia sẻ kinh nghiệm</span>
           </NuxtLink>
           <NuxtLink v-if="topMembers && topMembers.length" to="/bang-xep-hang" class="home-leaders-teaser">
             <IconLine name="trophy" aria-hidden="true" />
@@ -51,7 +51,7 @@
               <span class="cm-avatar" aria-hidden="true">{{ (p.display_name || '?').charAt(0).toUpperCase() }}</span>
               <span class="cm-name">{{ p.display_name || 'Người dùng' }}</span>
               <span v-if="p.post_type_label" class="cm-type">{{ p.post_type_label }}</span>
-              <span class="cm-author-badge"><IconLine name="shield-check" aria-hidden="true" /> Tác giả thực địa</span>
+              <span class="cm-author-badge"><IconLine name="shield-check" aria-hidden="true" /> Thành viên đóng góp</span>
             </div>
             <NuxtLink :to="postPath(p.id)" class="cm-content-link" :aria-label="`Đọc bài viết của ${p.display_name || 'Người dùng'}: ${p.content}`">
               <p class="cm-content">{{ p.content }}</p>

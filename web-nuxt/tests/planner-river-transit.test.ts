@@ -28,7 +28,7 @@ describe('PlannerRiverTransitWarning — Mekong Ferry & Water Route Advisories',
     const wrapper = await mount({ stops })
 
     expect(wrapper.find('[data-planner-river-transit]').exists()).toBe(true)
-    expect(wrapper.text()).toContain('Lưu ý đò phà & nhịp sông nước thực địa')
+    expect(wrapper.text()).toContain('Lưu ý đò phà & đường sông')
     expect(wrapper.text()).toContain('Phà An Bình')
   })
 

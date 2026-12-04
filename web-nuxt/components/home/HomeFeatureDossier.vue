@@ -59,7 +59,7 @@
           v-else
           class="home-feature-dossier__coords"
           :data-geo-coordinates="coordinates || defaultCoordsText"
-          :title="`Tọa độ thực địa: ${coordinates || defaultCoordsText}`"
+          :title="`Tọa độ: ${coordinates || defaultCoordsText}`"
         >
           <IconLine name="compass" aria-hidden="true" />
           <span>{{ coordinates || defaultCoordsText }}</span>

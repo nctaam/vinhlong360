@@ -147,7 +147,7 @@ const memberAeoEntries = [
   },
   {
     heading: 'Huy hiệu thành tích tự động',
-    text: 'Huy hiệu được hệ thống trao tự động khi đạt cột mốc đánh giá, chia sẻ ảnh thực tế hoặc khám phá đa dạng các địa hạt xã/phường.',
+    text: 'Huy hiệu được hệ thống trao tự động khi đạt cột mốc đánh giá, chia sẻ ảnh thực tế hoặc khám phá đa dạng các xã, phường.',
   },
 ]
 

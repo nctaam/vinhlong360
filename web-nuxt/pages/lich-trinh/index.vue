@@ -9,7 +9,7 @@
         <div>
           <span class="itin-eyebrow dateline-eyebrow">Lịch trình gợi ý · 124 xã, phường tỉnh Vĩnh Long</span>
           <h1 class="day-arc-title">Chọn một ngày ở Vĩnh Long</h1>
-          <p>Có ngày chỉ cần nửa buổi ở miệt vườn, có ngày cần trọn ba hôm để đi hết một khúc sông. Chọn nhịp ngày phù hợp — phần còn lại, tụi mình đã sắp sẵn.</p>
+          <p>Có ngày chỉ cần nửa buổi ở miệt vườn, có ngày cần trọn ba hôm để đi hết một khúc sông. Chọn nhịp ngày phù hợp để xem lộ trình chi tiết.</p>
         </div>
       </div>
       <div v-if="itineraries?.length" class="catalog-stats">

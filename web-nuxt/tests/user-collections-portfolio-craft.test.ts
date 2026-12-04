@@ -43,8 +43,8 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       expect(src).toContain('cp-privacy-cert-badge')
       expect(src).toContain('Cam kết minh bạch')
       expect(src).toContain('Nghị định 13/2023/NĐ-CP')
-      expect(src).toContain('zero-telemetry')
-      expect(src).toContain('kiểm soát lưu trữ cục bộ trên thiết bị')
+      expect(src).toContain('không gắn công cụ theo dõi hành vi')
+      expect(src).toContain('lưu ngay trên thiết bị của bạn')
       expect(src).toContain('/cai-dat#du-lieu')
       expect(src).toContain('/cai-dat#rieng-tu')
     })
@@ -165,7 +165,7 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       const src = doc('pages/tai-khoan.vue')
       // Contributor views transparent privacy cert
       expect(src).toContain('cp-privacy-cert-badge')
-      expect(src).toContain('Hệ thống bảo đảm 100% zero-telemetry')
+      expect(src).toContain('Hệ thống không gắn công cụ theo dõi hành vi')
       // Verified profile completion checklist
       expect(src).toContain('completedProfileChecks')
       expect(src).toContain('securitySummary')

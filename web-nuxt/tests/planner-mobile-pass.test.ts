@@ -33,7 +33,7 @@ describe('PlannerMobilePassModal — Offline Field Itinerary Pass', () => {
     })
 
     expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
-    expect(wrapper.text()).toContain('Thẻ lịch trình thực địa')
+    expect(wrapper.text()).toContain('Thẻ lịch trình')
     expect(wrapper.text()).toContain('Khám phá 1 ngày gốm đỏ')
     expect(wrapper.text()).toContain('Chợ Vĩnh Long')
     expect(wrapper.text()).toContain('Lò Gốm Mang Thít')

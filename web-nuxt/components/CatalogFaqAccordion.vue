@@ -38,7 +38,7 @@ withDefaults(defineProps<{
   kicker?: string
 }>(), {
   title: 'Câu hỏi thường gặp',
-  kicker: 'Hỏi đáp · Cẩm nang thực địa',
+  kicker: 'Câu hỏi thường gặp · Giải đáp nhanh',
 })
 </script>
 

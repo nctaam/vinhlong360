@@ -170,9 +170,9 @@ describe('Adaptive Nocturne public discovery composition', () => {
     const anatomy = wrapper
       .findAll('[data-home-section]')
       .map(node => node.attributes('data-home-section'))
-      .filter(section => ['context', 'editorial-lead', 'quick-decisions', 'signals', 'journey-continuation'].includes(section || ''))
+      .filter(section => ['context', 'editorial-lead', 'quick-decisions', 'signals'].includes(section || ''))
 
-    expect(anatomy).toEqual(['context', 'editorial-lead', 'quick-decisions', 'signals', 'journey-continuation'])
+    expect(anatomy).toEqual(['context', 'editorial-lead', 'quick-decisions', 'signals'])
     expect(wrapper.findAll('[data-media-led-feature], [data-legacy-media-feature]')).toHaveLength(1)
     expect(wrapper.find('.spot-visual').exists()).toBe(false)
 

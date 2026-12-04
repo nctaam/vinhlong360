@@ -65,11 +65,11 @@
           <ul>
             <li><strong>Tầng 1 (Nguồn thẩm quyền Nhà nước &amp; Pháp lý):</strong> Cổng thông tin điện tử UBND tỉnh và 124 xã/phường mới (<code>.gov.vn</code>), Cục Di sản Văn hóa, hồ sơ xếp hạng di tích lịch sử - văn hóa các cấp và các quyết định công nhận OCOP chính thức.</li>
             <li><strong>Tầng 2 (Khảo cứu địa chí &amp; Học thuật chuyên sâu):</strong> Tư liệu từ Viện Khoa học Xã hội vùng Nam Bộ, Địa chí Vĩnh Long, công trình nghiên cứu văn hóa dân gian Nam Bộ. Dữ liệu chỉ có một nguồn yếu hoặc không rõ xuất xứ sẽ bị loại bỏ thay vì phỏng đoán.</li>
-            <li><strong>Tầng 3 (Kiểm chứng thực địa &amp; Nhân chứng bản xứ):</strong> Khảo sát trực tiếp của ban biên tập, ghi nhận tọa độ vệ tinh GPS chính xác, phỏng vấn nghệ nhân lão thành, đại diện hợp tác xã và tiếp thu ý kiến đối chứng từ cộng đồng cư dân địa hạt.</li>
+            <li><strong>Tầng 3 (Kiểm tra thực tế &amp; Ý kiến người dân địa phương):</strong> Khảo sát trực tiếp của ban biên tập, ghi nhận vị trí thực tế, trao đổi với nghệ nhân, đại diện hợp tác xã và người dân tại xã, phường.</li>
           </ul>
 
-          <h3>2. Minh bạch kiểm chứng thực địa &amp; Nhãn SourceMark</h3>
-          <p><strong>“Kiểm chứng thực địa”</strong> chỉ được công nhận khi người của ban biên tập đã trực tiếp khảo sát tận nơi và xác nhận trạng thái thực tế. Nhãn <SourceMark tier="official" compact /> chỉ gắn mốc thời gian ISO <code>attributes.verifiedAt</code> khi việc kiểm chứng đã hoàn tất tại chỗ. Những địa điểm đang trong lộ trình xác thực đều được ghi chú công khai là <em>“Chưa kiểm chứng thực địa”</em> — chúng tôi không che giấu mức độ hoàn thiện của dữ liệu.</p>
+          <h3>2. Minh bạch kiểm tra thực tế &amp; Nhãn nguồn thông tin</h3>
+          <p><strong>“Đã kiểm tra thực tế”</strong> chỉ được ghi nhận khi ban biên tập đã khảo sát trực tiếp và xác nhận tình trạng hoạt động. Nhãn <SourceMark tier="official" compact /> chỉ gắn mốc thời gian khi việc kiểm tra đã hoàn tất tại chỗ. Những địa điểm đang chờ xác nhận được ghi rõ là <em>“Chưa kiểm tra trực tiếp”</em>.</p>
           <p>Tuân thủ chính sách dữ liệu chân thực (Unavailable Policy per CLAUDE.md §1.7): khi chưa có dữ liệu thời gian thực hoặc số liệu ngoại vi, hệ thống thực hiện sụp đổ thanh lịch (graceful collapse), tuyệt đối không dựng khung rỗng hoặc bịa đặt số liệu thống kê ảo.</p>
 
           <h3>3. Tiếp nhận hiệu đính &amp; Trách nhiệm giải trình</h3>

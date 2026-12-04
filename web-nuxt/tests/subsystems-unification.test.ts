@@ -206,7 +206,7 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
 
       const expectedCoords = PROVINCE_CONFIG.offlineFieldNotes?.coordsText || `${PROVINCE_CONFIG.weather.measurePoint.coordinates[0].toFixed(3)}° N, ${PROVINCE_CONFIG.weather.measurePoint.coordinates[1].toFixed(3)}° E`
       const text = wrapper.text()
-      expect(text).toContain('Chế độ Thực địa Ngoại tuyến')
+      expect(text).toContain('Chế độ ngoại tuyến')
       expect(text).toContain(expectedCoords)
       expect(text).toMatch(/Nước (lớn|ròng|êm|đứng)/)
     })

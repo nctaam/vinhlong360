@@ -441,7 +441,7 @@ describe.sequential('home route state evidence', () => {
   stateIt('home', 'empty', async () => {
     mockHome(() => Promise.resolve(emptyHomeFixture()))
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
-    expect(wrapper.get('[data-home-section="recovery"]').text()).toContain('Đang cập nhật nội dung')
+    expect(wrapper.get('[data-home-section="recovery"]').text()).toContain('Đang cập nhật dữ liệu')
   })
 
   stateIt('home', 'error', async () => {
@@ -454,7 +454,7 @@ describe.sequential('home route state evidence', () => {
     setOnline(false)
     mockHome(() => Promise.reject(new TypeError('Failed to fetch')))
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
-    expect(wrapper.get('[data-home-section="recovery"]').text()).toContain('Mạng chậm')
+    expect(wrapper.get('[data-home-section="recovery"]').text()).toContain('Kết nối đang chậm')
     expect(wrapper.get('[data-home-section="recovery"] button').text()).toContain('Tải lại')
   })
 

@@ -36,7 +36,7 @@ const { capabilityMode } = useFeature()
 const searchExpansionEnabled = computed(() => capabilityMode('searchExpansion') === 'enhanced')
 
 const { get: ss } = useSiteSettings()
-const disclaimerText = computed(() => ss('ai.disclaimer_text', 'Kinh nghiệm thực địa mang tính tham khảo.'))
+const disclaimerText = computed(() => ss('ai.disclaimer_text', 'Thông tin mang tính tham khảo.'))
 
 const aiReply = ref('')
 const suggestions = ref<string[]>([])

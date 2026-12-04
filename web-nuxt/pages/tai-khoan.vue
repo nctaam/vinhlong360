@@ -195,7 +195,7 @@
                 <span class="cp-pcb-sub">Nghị định 13/2023/NĐ-CP</span>
               </div>
             </div>
-            <p class="cp-pcb-desc">Hệ thống bảo đảm 100% zero-telemetry, không theo dõi và kiểm soát lưu trữ cục bộ trên thiết bị.</p>
+            <p class="cp-pcb-desc">Hệ thống không gắn công cụ theo dõi hành vi, toàn bộ tùy chọn được lưu ngay trên thiết bị của bạn.</p>
           </div>
           <div class="cp-data-list">
             <NuxtLink to="/da-luu" class="cp-data-row" :aria-label="`Địa điểm đã lưu: ${counts.bookmarks ?? 0}`">
@@ -271,7 +271,7 @@ const profileCompletion = computed(() => Math.round((completedProfileChecks.valu
 const securityChecks = computed(() => [
   { key: 'password', label: 'Mật khẩu', done: hasPassword.value },
   { key: 'sessions', label: 'Dữ liệu tài khoản tải ổn định', done: !fetchIssue.value },
-  { key: 'privacy', label: 'Tuân thủ NĐ 13/2023/NĐ-CP (Zero-telemetry)', done: true },
+  { key: 'privacy', label: 'Tuân thủ NĐ 13/2023/NĐ-CP (Không theo dõi)', done: true },
 ])
 const completedSecurityChecks = computed(() => securityChecks.value.filter(i => i.done).length)
 const securitySummary = computed(() => `${completedSecurityChecks.value}/${securityChecks.value.length} lớp ổn định`)

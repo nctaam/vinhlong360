@@ -13,7 +13,7 @@
       <div class="planner-river-transit__meta">
         <div class="planner-river-transit__title-row">
           <h3 id="river-transit-title" class="planner-river-transit__title">
-            Lưu ý đò phà &amp; nhịp sông nước thực địa
+            Lưu ý đò phà &amp; đường sông
           </h3>
           <MekongWaterBadge :interactive="false" compact />
         </div>

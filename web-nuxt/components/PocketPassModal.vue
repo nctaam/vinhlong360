@@ -85,7 +85,7 @@
             <div class="pocket-pass-body">
               <h3 class="pocket-pass-section-label">
                 <VernacularGlyph name="three-plank-sampan" :size="16" accent="silt" />
-                <span>Các Chặng Dừng Chân Thực Địa ({{ resolvedStops.length }})</span>
+                <span>Các điểm dừng chân ({{ resolvedStops.length }})</span>
               </h3>
 
               <ol class="pocket-pass-timeline">
@@ -112,7 +112,7 @@
             <!-- Bottom Section: Wax Seal & QR Code -->
             <div class="pocket-pass-attestation">
               <!-- Terracotta Wax Seal -->
-              <div class="pocket-pass-wax-seal" role="img" :aria-label="`Dấu niêm phong thực địa ${PROVINCE_CONFIG.identity.provinceName}`">
+              <div class="pocket-pass-wax-seal" role="img" :aria-label="`Con dấu hành trình ${PROVINCE_CONFIG.identity.provinceName}`">
                 <div class="wax-seal-ring">
                   <VernacularGlyph name="mangthit-kiln" :size="28" accent="clay" />
                   <span class="wax-seal-text">LỘ TRÌNH {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }}</span>

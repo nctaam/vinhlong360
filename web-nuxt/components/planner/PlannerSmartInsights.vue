@@ -5,7 +5,7 @@
       <div class="ps-between">
         <div>
           <span class="ps-cap">Khả thi lịch trình</span>
-          <h3 class="ps-serif">Độ khớp thực địa</h3>
+          <h3 class="ps-serif">Mức độ phù hợp</h3>
         </div>
         <button
           type="button"

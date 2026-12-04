@@ -86,7 +86,7 @@ const { enabled: ff } = useFeature()
 const { authHeaders } = useAuth()
 const chatTitle = computed(() => ss('chat.title', PROVINCE_CONFIG.identity.chatTitle))
 const chatPlaceholder = computed(() => ss('chat.placeholder', PROVINCE_CONFIG.identity.chatPlaceholder))
-const chatDisclaimer = computed(() => ss('chat.disclaimer', 'Thông tin thực địa mang tính tham khảo — vui lòng kiểm chứng trước khi khởi hành.'))
+const chatDisclaimer = computed(() => ss('chat.disclaimer', 'Thông tin mang tính tham khảo, vui lòng kiểm tra lại trước khi đi.'))
 const open = ref(false)
 const inputText = ref('')
 interface ChatMessage {

@@ -28,7 +28,7 @@
 const props = defineProps<{ entityId: string; entityName: string }>()
 
 const { get: ss } = useSiteSettings()
-const disclaimerText = computed(() => ss('ai.disclaimer_text', 'Kinh nghiệm thực địa mang tính tham khảo.'))
+const disclaimerText = computed(() => ss('ai.disclaimer_text', 'Thông tin mang tính tham khảo.'))
 
 const result = ref('')
 const loading = ref(false)

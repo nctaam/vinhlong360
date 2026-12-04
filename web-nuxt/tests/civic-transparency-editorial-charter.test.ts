@@ -33,17 +33,17 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('Viện Khoa học Xã hội vùng Nam Bộ')
       expect(src).toContain('Địa chí Vĩnh Long')
       // Tier 3: Field Verification & Local Witnesses
-      expect(src).toContain('Tầng 3 (Kiểm chứng thực địa &amp; Nhân chứng bản xứ)')
-      expect(src).toContain('tọa độ vệ tinh GPS')
-      expect(src).toContain('nghệ nhân lão thành')
+      expect(src).toContain('Tầng 3 (Kiểm tra thực tế &amp; Ý kiến người dân địa phương)')
+      expect(src).toContain('vị trí thực tế')
+      expect(src).toContain('nghệ nhân')
     })
 
     it('F4-3: integrates SourceMark tier="official" seal in mastheads and adheres to verifiedAt transparency protocol', () => {
       const srcAbout = doc('pages/gioi-thieu.vue')
       expect(srcAbout).toContain('<SourceMark tier="official" />')
-      expect(srcAbout).toContain('Minh bạch kiểm chứng thực địa &amp; Nhãn SourceMark')
-      expect(srcAbout).toContain('attributes.verifiedAt')
-      expect(srcAbout).toContain('Chưa kiểm chứng thực địa')
+      expect(srcAbout).toContain('Minh bạch kiểm tra thực tế &amp; Nhãn nguồn thông tin')
+      expect(srcAbout).toContain('mốc thời gian')
+      expect(srcAbout).toContain('Chưa kiểm tra trực tiếp')
       expect(srcAbout).toContain('graceful collapse')
 
       const srcContact = doc('pages/lien-he.vue')

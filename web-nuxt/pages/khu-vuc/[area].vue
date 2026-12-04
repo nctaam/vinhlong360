@@ -198,7 +198,7 @@ const areaAeoDigest = computed(() => {
   }
   const toneAccent = areaTone === 'secondary' ? 'leaf' : areaTone === 'tertiary' ? 'clay' : 'river'
   return {
-    title: `Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt ${areaMeta.name}`,
+    title: `Đặc trưng văn hóa & địa phương ${areaMeta.name}`,
     kicker: `Góc nhìn bản địa · ${PROVINCE_CONFIG.identity.terroirBasin}`,
     accent: toneAccent as 'leaf' | 'clay' | 'river',
     icon: areaMeta.icon || 'compass',

@@ -11,7 +11,7 @@
       <header class="planner-pass-modal__head">
         <div class="planner-pass-modal__brand">
           <div class="planner-pass-modal__badge-row">
-            <span class="planner-pass-modal__pill">Thẻ lịch trình thực địa</span>
+            <span class="planner-pass-modal__pill">Thẻ lịch trình</span>
             <span class="planner-pass-modal__offline-pill">
               <IconLine name="wifi" aria-hidden="true" />
               <span>Khả dụng ngoại tuyến</span>

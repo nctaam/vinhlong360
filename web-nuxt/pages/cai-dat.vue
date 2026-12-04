@@ -282,14 +282,14 @@
           <span class="privacy-cert-badge"><IconLine name="shield-check" aria-hidden="true" /> Cam kết minh bạch</span>
           <h2>Bảng điều khiển quyền riêng tư</h2>
         </div>
-        <p class="sf-hint">Bảo chứng dữ liệu minh bạch, zero-telemetry tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
+        <p class="sf-hint">Minh bạch dữ liệu cá nhân, không theo dõi người dùng, tuân thủ Nghị định 13/2023/NĐ-CP.</p>
       </div>
 
       <div class="privacy-cert-grid">
         <div class="privacy-cert-card">
           <div class="pcc-head">
             <IconLine name="shield" aria-hidden="true" class="pcc-icon" />
-            <strong>Zero-telemetry</strong>
+            <strong>Không theo dõi người dùng</strong>
           </div>
           <p class="sf-hint">100% không gắn tracker, không SDK quảng cáo bên thứ ba, không bán dữ liệu hành vi.</p>
           <span class="pcc-status"><IconLine name="check" aria-hidden="true" /> Tuyệt đối</span>
