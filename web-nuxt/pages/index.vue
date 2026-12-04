@@ -283,6 +283,8 @@
       </template>
     </ClientOnly>
 
+    <HomeRegionalDirectoryStrip />
+
     <div class="home-river-divider" aria-hidden="true" />
 
     <!-- Continuation with JourneyActionRail -->
@@ -299,6 +301,7 @@ import HomeFeatureDossier from '~/components/home/HomeFeatureDossier.vue'
 import HomeCommunityFeed from '~/components/home/HomeCommunityFeed.vue'
 import HomeContinuation from '~/components/home/HomeContinuation.vue'
 import HomeCuratedShowcase from '~/components/home/HomeCuratedShowcase.vue'
+import HomeRegionalDirectoryStrip from '~/components/home/HomeRegionalDirectoryStrip.vue'
 import type { AtmosphereMode } from '~/components/home/HomeAtmosphereControl.vue'
 import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { describeEntityImages, describeEntityPlaceholder, isCanonicalLegacyEntityImageUrl } from '~/utils/imageDescriptors'

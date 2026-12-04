@@ -37,12 +37,14 @@
         <div class="home-curated-lead__media-container">
           <img
             class="home-curated-lead__img"
+            :class="{ 'is-loaded': leadImgLoaded }"
             :src="activeLead.coverSrc"
             :alt="activeLead.title"
             width="1200"
             height="800"
             loading="lazy"
             decoding="async"
+            @load="leadImgLoaded = true"
             @error="onImgFallback"
           >
           <div class="home-curated-lead__scrim" aria-hidden="true" />
@@ -181,6 +183,7 @@ const satelliteItems: readonly CuratedSatellite[] = showcaseCfg.satellites
 
 const activeCategory = ref<'all' | 'history' | 'nature' | 'craft_village'>('all')
 const indexPool = ref<Array<Record<string, any>>>([])
+const leadImgLoaded = ref(true)
 
 async function selectShowcaseTab(key: 'all' | 'history' | 'nature' | 'craft_village') {
   activeCategory.value = key
@@ -256,8 +259,9 @@ function onImgFallback(e: Event) {
 }
 
 .curated-filter-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-.curated-filter-tab { min-height: 44px; padding: 6px var(--space-4); border-radius: var(--radius-pill, 999px); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--ink); font-size: var(--text-sm); cursor: pointer; }
-.curated-filter-tab.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.curated-filter-tab { min-height: 44px; padding: 6px var(--space-4); border-radius: var(--radius-pill, 999px); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.curated-filter-tab:hover { border-color: var(--color-brand); }
+.curated-filter-tab.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); font-weight: var(--weight-semibold); }
 
 .home-curated-showcase__layout {
   display: grid;
@@ -280,7 +284,7 @@ function onImgFallback(e: Event) {
   flex-direction: column;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-surface-refined, var(--radius-surface));
   overflow: hidden;
   transition: border-color 0.25s ease;
 }
@@ -305,7 +309,7 @@ function onImgFallback(e: Event) {
   height: 100%;
   min-height: clamp(22rem, 36vw, 31rem);
   overflow: hidden;
-  background: var(--color-canvas);
+  background: var(--color-surface-subtle);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
