@@ -85,11 +85,11 @@
 .cover-disclosure .image-disclosure { font-size: var(--text-2xs); line-height: 1.25; padding: 2px 6px; background: rgba(var(--white-rgb), 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: var(--radius-control, 6px); border: 1px solid rgba(var(--white-rgb), 0.6); color: var(--color-text-muted); box-shadow: 0 2px 4px rgba(var(--black-rgb), 0.08); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 100%; display: inline-block; }
 .cover-disclosure span { font-size: inherit; filter: none; }
 .dark .cover-disclosure .image-disclosure { background: color-mix(in srgb, var(--color-surface) 90%, transparent); border-color: rgba(var(--white-rgb), 0.15); }
-.cover-img { position: relative; height: auto; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(110deg, var(--bg-alt) 30%, var(--card) 50%, var(--bg-alt) 70%); background-size: 200% 100%; animation: shimmer 1.6s infinite linear; }
-.cover-img:has(img.loaded), .cover-img:has(img:not([loading="lazy"])) { animation: none; background: var(--bg-alt); }
-.cover-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out-expo), opacity .5s var(--ease-out-expo), filter .5s var(--ease-out-expo); }
-.cover-img img[loading="lazy"] { opacity: 0; transform: scale(1.02); filter: blur(2px); }
-.cover-img img.loaded, .cover-img img:not([loading="lazy"]) { opacity: 1; transform: scale(1); filter: blur(0); transition: opacity .6s var(--ease-out-expo), transform .6s var(--ease-out-expo), filter .6s var(--ease-out-expo); }
+.cover-img { position: relative; height: auto; aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-surface-subtle, var(--bg-alt)); }
+.cover-img:has(img.loaded), .cover-img:has(img:not([loading="lazy"])) { background: var(--color-surface-subtle, var(--bg-alt)); }
+.cover-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s var(--ease-out-expo), opacity .35s ease; }
+.cover-img img[loading="lazy"] { opacity: 0; }
+.cover-img img.loaded, .cover-img img:not([loading="lazy"]) { opacity: 1; transform: scale(1); transition: opacity .4s ease, transform .5s var(--ease-out-expo); }
 .card:hover .cover-img img.loaded { transform: scale(var(--img-hover-scale)); }
 /* Deterministic per-entity gradient placeholder (no real photos yet) */
 .cover-generated { background-size: cover; background-position: center; background-repeat: no-repeat; animation: none; }
