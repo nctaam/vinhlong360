@@ -15,7 +15,7 @@
           <span class="hero-kicker" data-color-role="brand">{{ ss('homepage.hero_kicker', 'Tỉnh Vĩnh Long thống nhất · 124 xã, phường') }}</span>
           <h1>{{ seasonalTagline }}</h1>
           <p class="hero-lead">{{ heroSubtitle }}</p>
-          <search class="hero-search-island" aria-label="Tìm kiếm lữ hành">
+          <search class="hero-search-island" aria-label="Tìm kiếm địa điểm">
             <SearchAutocomplete
               class="hero-search hero-ac"
               data-color-role="action-primary"
@@ -68,21 +68,9 @@
       <HomeDecisionLedger :entries="homePresentation.decisionEntries" />
     </div>
 
-    <CatalogAeoPlaque
-      data-home-section="aeo-plaque"
-      data-home-aeo-plaque
-      title="Cẩm nang du lịch theo mùa"
-      kicker="Thông tin thực địa · Toàn tỉnh Vĩnh Long"
-      accent="amber"
-      icon="bulb"
-      :entries="homeAeoEntries"
-      cta-to="/theo-mua"
-      cta-label="Lịch trình theo mùa"
-    />
-
     <!-- Degraded/empty fallback -->
     <section v-if="homeFailed" class="block reveal" data-home-section="recovery">
-      <EmptyState :tone="homeError ? 'error' : 'empty'" title="Bến đò chờ con nước · Đang cập nhật nội dung" :message="homeError ? 'Mạng chậm một chút rồi. Bạn thử tải lại giúp tụi mình nhé!' : 'Tụi mình đang bổ sung điểm đến và đặc sản cho khu vực này. Quay lại sau nhé!'">
+      <EmptyState :tone="homeError ? 'error' : 'empty'" title="Đang cập nhật dữ liệu" :message="homeError ? 'Kết nối đang chậm. Vui lòng thử tải lại trang.' : 'Nội dung cho khu vực này đang được bổ sung.'">
         <template #actions>
           <button v-if="homeError" type="button" class="btn btn-outline" @click="refreshHome()">Tải lại</button>
         </template>
@@ -97,11 +85,11 @@
     </section>
 
     <div class="home-signals" data-home-section="signals">
-      <section v-if="upcomingEventList.length || seasonalList.length" class="block reveal" aria-label="Tín hiệu địa phương" data-material-accent="amber">
+      <section v-if="upcomingEventList.length || seasonalList.length" class="block reveal" aria-label="Lễ hội và mùa trái cây" data-material-accent="amber">
         <div class="section-head">
           <div class="sh-text">
-            <h2>Tín hiệu địa phương <em class="editorial-italic-accent" aria-hidden="true">theo mùa</em></h2>
-            <p class="sh-sub">Lịch hội hè sắp tới và mùa vụ cây trái đương rộ trên bến dưới thuyền.</p>
+            <h2>Lễ hội &amp; <em class="editorial-italic-accent" aria-hidden="true">mùa trái cây</em></h2>
+            <p class="sh-sub">Lịch lễ hội sắp diễn ra và các loại trái cây đang vào mùa.</p>
           </div>
           <NuxtLink class="see-all" to="/su-kien">Xem trọn lịch hội</NuxtLink>
         </div>
@@ -247,27 +235,10 @@
       </section>
       <section v-else class="block reveal" aria-label="Cộng đồng" data-home-section="community" data-material-accent="neutral">
         <EmptyState tone="empty" title="Cộng đồng đang khởi động"
-          message="Chưa có bài viết nổi bật tuần này — bạn là người kể chuyện đầu tiên nhé!">
+          message="Chưa có bài viết mới trong tuần này. Bạn có thể chia sẻ trải nghiệm đầu tiên.">
           <template #actions>
             <NuxtLink to="/cong-dong" class="btn btn-outline"><IconLine name="message" aria-hidden="true" /> Tham gia cộng đồng</NuxtLink>
           </template>
-          <div class="community-seed-prompts" aria-label="Gợi ý chủ đề chia sẻ">
-            <p class="community-seed-label">Gợi ý chủ đề người Vĩnh Long đang quan tâm:</p>
-            <div class="community-seed-grid">
-              <NuxtLink to="/cong-dong" class="community-seed-card">
-                <strong>Giờ phà &amp; đường đò ngang</strong>
-                <span>Cập nhật chuyến phà sáng qua các cù lao</span>
-              </NuxtLink>
-              <NuxtLink to="/cong-dong" class="community-seed-card">
-                <strong>Mùa trái chín tại vườn</strong>
-                <span>Kinh nghiệm chọn vườn trái sạch cuối tuần</span>
-              </NuxtLink>
-              <NuxtLink to="/cong-dong" class="community-seed-card">
-                <strong>Quán quê ít người biết</strong>
-                <span>Góc ăn sáng bình dân khắp 124 xã, phường</span>
-              </NuxtLink>
-            </div>
-          </div>
         </EmptyState>
       </section>
       <template #fallback>
@@ -285,21 +256,14 @@
 
     <HomeRegionalDirectoryStrip />
 
-    <div class="home-river-divider" aria-hidden="true" />
-
-    <!-- Continuation with JourneyActionRail -->
-    <HomeContinuation :actions="homeJourneyActions" :pending="homePending" />
-
   </div>
 </template>
 
 <script setup lang="ts">
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
-import { useJourneyActions } from '~/composables/useJourneyActions'
 import HomeDecisionLedger from '~/components/home/HomeDecisionLedger.vue'
 import HomeFeatureDossier from '~/components/home/HomeFeatureDossier.vue'
 import HomeCommunityFeed from '~/components/home/HomeCommunityFeed.vue'
-import HomeContinuation from '~/components/home/HomeContinuation.vue'
 import HomeCuratedShowcase from '~/components/home/HomeCuratedShowcase.vue'
 import HomeRegionalDirectoryStrip from '~/components/home/HomeRegionalDirectoryStrip.vue'
 import type { AtmosphereMode } from '~/components/home/HomeAtmosphereControl.vue'
@@ -314,23 +278,6 @@ const HERO_QUICK_LINKS = [
   { label: 'Bản đồ thực địa', to: '/ban-do' },
 ] as const
 
-const homeAeoEntries = [
-  {
-    heading: 'Mùa nước nổi & Miệt vườn (Tháng 8 – 10)',
-    tag: 'Khung giờ & xuồng',
-    text: 'Phù hợp đi rạch từ 06:30–09:00 trước nắng trưa; mang áo khoác mỏng và giày chống trượt khi lên xuống bến đò phù sa.',
-  },
-  {
-    heading: 'Mùa di sản gốm & Hoa xuân (Tháng 1 – 3)',
-    tag: 'Lịch trình khô ráo',
-    text: 'Nắng dịu đầu năm, đường đê dọc kênh rạch khô ráo thuận tiện chạy xe máy tham quan làng nghề và chợ hoa kiểng.',
-  },
-  {
-    heading: 'Mùa trái cây rộ hè (Tháng 5 – 7)',
-    tag: 'Qua phà cuối tuần',
-    text: 'Nên qua phà cù lao trước 08:30 cuối tuần để tránh kẹt xe, đồng thời hỏi chủ vườn giá hái trái tại gốc trước khi vào thăm.',
-  },
-]
 import {
   eventSourceTier,
   eventSourceTitle,
@@ -358,11 +305,7 @@ const seasonalFruitHighlight = computed(() => {
   return 'Mùa cam sành ngọt Tam Bình & sắc hoa gốm đỏ Mang Thít'
 })
 
-const { homepageDecisionActions } = useJourneyActions()
-
 const { favorites } = useFavorites()
-
-const { recentItems } = useRecentlyViewed()
 
 const { isLoggedIn } = useAuth()
 const { show: showToast } = useToast()
@@ -586,13 +529,6 @@ const homePresentation = computed(() => createHomeNocturnePresentation({
 
 const upcomingEventList = computed(() => homePresentation.value.upcomingEventEntries)
 const seasonalList = computed(() => homePresentation.value.seasonalEntries)
-
-const homeJourneyActions = computed(() => homepageDecisionActions({
-  isLoggedIn: isLoggedIn.value,
-  savedCount: favorites.value.length,
-  recentCount: recentItems.value.length,
-  currentMonth: currentMonth.value,
-}))
 
 const hasHomepageContent = computed(() => !!(upcomingEvents.value.length || seasonal.value.length || itineraries.value.length || spotlight.value || topDishes.value.length))
 const homeFailed = computed(() => !homePending.value && (!!homeError.value || (!!homeData.value && !hasHomepageContent.value)))

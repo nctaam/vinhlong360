@@ -69,7 +69,9 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(catalogAeo).not.toContain('Giải đáp nhanh AEO')
     expect(indexVue).not.toContain('hero-cognitive-chip--weather')
     expect(indexVue).not.toContain('28°C Nắng dịu')
-    expect(detailVue).toContain('article-sourcemark-label sr-only')
+    expect(detailVue).not.toContain('article-sourcemark-label sr-only')
+    expect(detailVue).not.toContain('<DetailAeoSummary')
+    expect(detailVue).not.toContain('green-tourism-badge')
   })
 
   it('QW-68 & QW-69: Standardizes pure Vietnamese copy and normalizes Title-Case Vietnamese headings', () => {

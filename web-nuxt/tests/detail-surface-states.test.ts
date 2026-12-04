@@ -125,7 +125,7 @@ describe('detail dossier surface states', () => {
     wrappers.push(wrapper)
 
     const facts = wrapper.get('dl[data-kbyg-facts]')
-    expect(facts.findAll('dt > span:not([aria-hidden])').map(node => node.text())).toEqual(['Giờ vàng', 'Ngày đông', 'Mức đông'])
+    expect(facts.findAll('dt > span:not([aria-hidden])').map(node => node.text())).toEqual(['Khung giờ đẹp', 'Ngày đông', 'Mức đông'])
     expect(facts.findAll('dd').map(node => node.text())).toEqual(['06:00-08:00', 'Cuối tuần', 'Đông vừa'])
     expect(wrapper.get('[data-kbyg-evidence] [data-source-mark]').text()).toContain('Chính thức')
     expect(wrapper.get('[data-kbyg-evidence] [data-freshness-line]').text()).toContain('Cần kiểm tra định kỳ')

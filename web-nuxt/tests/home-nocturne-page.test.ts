@@ -371,7 +371,7 @@ describe('homepage Existing Screen Evolution B1', () => {
     await flushUi()
 
     expect(wrapper.get('[data-home-search]')).toBeTruthy()
-    expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật nội dung')
+    expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
     expect(wrapper.get('.hero-quick-index').findAll('a').map(link => link.attributes('href'))).toEqual([
       '/du-lich',
@@ -452,8 +452,8 @@ describe('homepage Existing Screen Evolution B1', () => {
     await flushUi()
 
     expect(wrapper.get('[data-home-section="community"]')).toBeTruthy()
-    expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật nội dung')
-    expect(wrapper.get('[data-empty-state]').text()).toContain('Tụi mình đang bổ sung điểm đến')
+    expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
+    expect(wrapper.get('[data-empty-state]').text()).toContain('Nội dung cho khu vực này đang được bổ sung.')
   })
 
   it('isolates community failure and omits personalization without a real signal', async () => {
@@ -475,7 +475,9 @@ describe('homepage Existing Screen Evolution B1', () => {
     expect(wrapper.find('[data-existing-story-spread]').exists()).toBe(false)
     expect(wrapper.findAll('[data-media-led-feature]')).toHaveLength(1)
     expect(wrapper.get('[data-home-section="signals"]')).toBeTruthy()
-    expect(wrapper.get('[data-home-section="journey-continuation"]')).toBeTruthy()
+    expect(wrapper.find('[data-home-section="journey-continuation"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-aeo-plaque]').exists()).toBe(false)
+    expect(wrapper.get('.home-regional-strip')).toBeTruthy()
     expect(wrapper.get('[data-home-section="community"] a[href="/cong-dong"]')).toBeTruthy()
     expect(wrapper.find('[data-home-section="for-you"]').exists()).toBe(false)
   })
@@ -502,7 +504,6 @@ describe('homepage Existing Screen Evolution B1', () => {
       'editorial-lead',
       'quick-decisions',
       'signals',
-      'journey-continuation',
     ])
     const sectionOrder = () => wrapper
       .findAll('[data-home-section]')
@@ -518,7 +519,6 @@ describe('homepage Existing Screen Evolution B1', () => {
       'editorial-lead',
       'quick-decisions',
       'signals',
-      'journey-continuation',
     ])
   })
 

@@ -4,10 +4,10 @@
       <div class="sh-text">
         <span class="home-regional-strip__eyebrow" data-color-role="brand">
           <IconLine name="compass" aria-hidden="true" />
-          <span>Địa bàn &amp; Tiện ích công</span>
+          <span>Khu vực &amp; Tiện ích</span>
         </span>
         <h2 id="home-regional-strip-title">Ba tiểu vùng &amp; tiện ích tra cứu nhanh</h2>
-        <p class="sh-sub">Lối vào trực tiếp theo 124 xã, phường sau hợp nhất cùng các công cụ đi đường thiết yếu.</p>
+        <p class="sh-sub">Tra cứu theo 124 xã, phường cùng bản đồ, danh bạ và lịch vạn niên.</p>
       </div>
       <NuxtLink to="/dia-diem" class="see-all">
         <span>Tra cứu toàn tỉnh</span>
@@ -27,7 +27,7 @@
           <strong class="home-regional-card__title">{{ region.name }}</strong>
           <span class="home-regional-card__desc">{{ region.desc }}</span>
           <span class="home-regional-card__cta">
-            <span>Mở hồ sơ vùng</span>
+            <span>Xem khu vực</span>
             <IconLine name="arrow-right" aria-hidden="true" />
           </span>
         </NuxtLink>

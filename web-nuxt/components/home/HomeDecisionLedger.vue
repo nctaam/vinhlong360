@@ -7,11 +7,9 @@
     aria-labelledby="home-decision-title"
   >
     <header class="home-decision-ledger__intro">
-      <p>Mở lối đi nhanh</p>
-      <h2 id="home-decision-title">Hôm nay mình đi đâu, ngắm chi?</h2>
-      <!-- Giữ tương thích hợp đồng giao diện: Hôm nay bạn muốn bắt đầu thế nào? -->
-      <p class="sr-only">Hôm nay bạn muốn bắt đầu thế nào?</p>
-      <p>Lối vào trực tiếp theo dữ liệu lễ hội, mùa trái cây, món nổi bật và lộ trình hiện có.</p>
+      <p>Chọn nhanh</p>
+      <h2 id="home-decision-title">Hôm nay bạn muốn đi đâu?</h2>
+      <p>Đi thẳng tới lễ hội, đặc sản theo mùa, ẩm thực và lịch trình gợi ý.</p>
     </header>
     <ul class="home-decision-ledger__list" role="list">
       <li

@@ -293,20 +293,8 @@
       </aside>
 
       <article class="detail-main" data-detail-region="narrative" aria-label="Thông tin chi tiết">
-        <!-- Prominent SourceMark verified badge at the top of the heritage article -->
-        <div class="article-sourcemark-bar" data-article-sourcemark>
-          <SourceMark
-            :tier="trustTier"
-            :source-title="trustSourceTitle"
-            :source-url="trustSourceUrl"
-            :verified-at="trustVerifiedAt"
-            compact
-          />
-          <span class="article-sourcemark-label sr-only">SourceMark: <strong>Ban biên tập vinhlong360</strong></span>
-        </div>
-
-        <!-- Editorial Dossier: Dải tóm lược thực địa nhanh (chỉ hiện trường có dữ liệu thực) -->
-        <div v-if="hasAtAGlanceFacts" class="detail-at-a-glance" role="region" aria-label="Tóm lược thực địa">
+        <!-- Dải thông tin nhanh (chỉ hiện trường có dữ liệu thực) -->
+        <div v-if="hasAtAGlanceFacts" class="detail-at-a-glance" role="region" aria-label="Thông tin nhanh">
           <div v-if="atAGlanceHours" class="dc-field-fact">
             <IconLine name="clock" aria-hidden="true" />
             <span><strong>Giờ mở cửa:</strong> {{ atAGlanceHours }}</span>
@@ -328,18 +316,6 @@
         <p class="lead">
           {{ entity.summary }}
         </p>
-
-        <!-- Green Tourism Criteria badge (chỉ áp dụng cho điểm sinh thái, thiên nhiên, trải nghiệm, làng nghề) -->
-        <div v-if="isGreenTourismEligible" class="green-tourism-badge" data-green-tourism="vinhlong">
-          <VernacularGlyph name="green-lotus" class="gt-icon" aria-hidden="true" />
-          <div class="gt-content">
-            <strong class="gt-label">Tiêu chí Du lịch Xanh Vĩnh Long</strong>
-            <p class="gt-sub">Thực hành du lịch sinh thái trách nhiệm · Bảo tồn văn hóa dòng sông và miệt vườn Cửu Long</p>
-          </div>
-        </div>
-
-        <!-- Hộp Tóm tắt Thực địa 30s & AEO -->
-        <DetailAeoSummary :entity="entity" :accent="detailMaterialAccent" />
 
         <!-- Mô tả chi tiết -->
         <div v-if="descriptionSections.length" class="entity-description" :class="{ 'rich-desc': hasRichDescription }">
@@ -553,7 +529,6 @@
 </template>
 
 <script setup lang="ts">
-import VernacularGlyph from '~/components/VernacularGlyph.vue'
 import { ocopBadgeLabel, ocopStars as ocopStarsOf } from '~/utils/ocop'
 import type { Entity } from '~/types'
 import type { ImageDescriptor } from '~/types/image'
@@ -836,15 +811,6 @@ const atAGlanceTransport = computed(() => entity.value?.attributes?.transport ||
 const hasAtAGlanceFacts = computed(() => Boolean(
   atAGlanceHours.value || atAGlanceFee.value || atAGlanceBestTime.value || atAGlanceTransport.value,
 ))
-const GREEN_TOURISM_TYPES = new Set(['nature', 'attraction', 'experience', 'craft_village'])
-const isGreenTourismEligible = computed(() => {
-  const e = entity.value
-  if (!e) return false
-  if (GREEN_TOURISM_TYPES.has(e.type)) return true
-  const rawTags = (e as { tags?: unknown }).tags
-  const tags = Array.isArray(rawTags) ? rawTags : []
-  return tags.some((t: unknown) => /sinh[-_ ]?th[aá]i|eco|xanh|m[iị][eệ]t[-_ ]?v[uư][oơờ]n/i.test(String(t)))
-})
 // Cover-story hook (one line): highlight → famous_for → first sentence of description.
 const heroHook = computed(() => {
   if (!entity.value) return ''
@@ -1080,46 +1046,3 @@ useHead({
 
 <!-- detail.css nạp theo route (bỏ khỏi global entry.css; phần dùng-chung ở detail-shared.css) -->
 <style src="~/assets/css/detail.css"></style>
-
-<style scoped>
-/* Wave 12: Open Left-Rule Architectural Seal (Zero Card-in-Card) */
-.green-tourism-badge {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) 0 var(--space-2) var(--space-3);
-  margin: var(--space-3) 0 var(--space-4);
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-  border-inline-start: 2px solid var(--color-material-leaf);
-  max-width: var(--measure-read);
-}
-.green-tourism-badge .gt-icon {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  color: var(--color-material-leaf);
-}
-.green-tourism-badge .gt-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.green-tourism-badge .gt-label {
-  font-family: var(--font-editorial);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  line-height: 1.3;
-  letter-spacing: .01em;
-  color: var(--ink);
-  overflow-wrap: break-word;
-}
-.green-tourism-badge .gt-sub {
-  margin: 0;
-  font-size: var(--text-2xs);
-  color: var(--muted);
-  line-height: var(--leading-normal);
-  overflow-wrap: break-word;
-}
-</style>

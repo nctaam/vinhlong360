@@ -3,7 +3,7 @@
     <div class="sediment-head kbyg-head">
       <h2 class="kbyg-title">
         <IconLine class="icon-chip" name="briefcase" aria-hidden="true" />
-        Biết trước khi đi
+        Lưu ý trước khi đi
       </h2>
       <div v-if="hasTimeSensitiveFacts" class="kbyg-evidence" data-kbyg-evidence>
         <SourceMark :tier="sourceTier" compact />
@@ -22,7 +22,7 @@
     <!-- Golden hours -->
     <dl v-if="hasTimeSensitiveFacts" class="kbyg-golden" data-kbyg-facts>
       <div v-if="goldenHours" class="kbyg-golden-item">
-        <dt><IconLine class="kbyg-golden-icon" name="clock" aria-hidden="true" /><span>Giờ vàng</span></dt>
+        <dt><IconLine class="kbyg-golden-icon" name="clock" aria-hidden="true" /><span>Khung giờ đẹp</span></dt>
         <dd>{{ goldenHours }}</dd>
       </div>
       <div v-if="peakDays" class="kbyg-golden-item">
@@ -86,34 +86,13 @@ const AMENITY_MAP: Record<string, { icon: string; label: string }> = {
   wifi: { icon: 'wind', label: 'Wi-Fi' },
   wheelchair: { icon: 'users', label: 'Xe lăn' },
   cash_only: { icon: 'tag', label: 'Chỉ tiền mặt' },
-  pet_friendly: { icon: 'heart', label: 'Thú cưng OK' },
+  pet_friendly: { icon: 'heart', label: 'Cho phép thú cưng' },
   air_conditioned: { icon: 'wind', label: 'Máy lạnh' },
-  kid_friendly: { icon: 'users', label: 'Trẻ em OK' },
+  kid_friendly: { icon: 'users', label: 'Phù hợp trẻ em' },
   free_entry: { icon: 'check', label: 'Miễn phí' },
   guided_tour: { icon: 'message', label: 'Có hướng dẫn' },
   restroom: { icon: 'building', label: 'Nhà vệ sinh' },
-  photography: { icon: 'camera', label: 'Chụp ảnh OK' },
-}
-
-const TYPE_CHECKLIST: Record<string, string[]> = {
-  attraction: ['Kem chống nắng', 'Nước uống', 'Giày thoải mái', 'Máy ảnh'],
-  nature: ['Kem chống nắng', 'Thuốc chống muỗi', 'Giày đi bộ', 'Nước uống'],
-  history: ['Trang phục lịch sự', 'Nước uống', 'Giày thoải mái'],
-  experience: ['Kem chống nắng', 'Trang phục gọn nhẹ', 'Nước uống', 'Tiền mặt lẻ'],
-  temple: ['Trang phục lịch sự', 'Nước uống', 'Tiền lẻ cúng dường'],
-  pagoda: ['Trang phục lịch sự', 'Nước uống', 'Tiền lẻ cúng dường'],
-  market: ['Tiền mặt (tiền lẻ)', 'Túi đựng đồ', 'Nón/mũ'],
-  eco_tourism: ['Kem chống nắng', 'Thuốc chống muỗi', 'Giày đi bộ', 'Nước uống', 'Áo mưa'],
-  craft_village: ['Tiền mặt', 'Túi đựng quà', 'Máy ảnh'],
-  island: ['Kem chống nắng', 'Áo phao (nếu đi thuyền)', 'Nước uống', 'Dép đi nước'],
-  restaurant: ['Đặt bàn trước dịp cuối tuần', 'Tiền mặt hoặc chuyển khoản'],
-  cafe: ['Sạc dự phòng', 'Tiền mặt hoặc chuyển khoản'],
-  dish: ['Hỏi giá trước khi gọi món theo thời giá', 'Tiền mặt lẻ'],
-  drink: ['Tiền mặt lẻ'],
-  product: ['Túi bảo quản hoặc thùng xốp nếu mua đi xa', 'Kiểm tra hạn sử dụng và tem OCOP'],
-  accommodation: ['CMND/CCCD', 'Đồ dùng cá nhân'],
-  event: ['Xác nhận vé/đăng ký', 'Nước uống'],
-  festival: ['Kem chống nắng', 'Nước uống', 'Máy ảnh', 'Tiền mặt'],
+  photography: { icon: 'camera', label: 'Được chụp ảnh' },
 }
 
 const attrs = computed(() => props.attributes || {})
@@ -188,7 +167,7 @@ const tips = computed(() => {
 const checklist = computed(() => {
   const custom = attrs.value.checklist
   if (Array.isArray(custom) && custom.length) return custom.filter((s: unknown) => typeof s === 'string' && s.trim()) as string[]
-  return TYPE_CHECKLIST[props.entityType] || []
+  return []
 })
 
 const hasContent = computed(() =>

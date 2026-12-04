@@ -51,10 +51,13 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
     })
   })
 
-  describe('Tier 1 & Tier 3: SourceMark Attribution & Anti-AI-Slop Governance', () => {
-    it('displays official SourceMark attribution to Ban biên tập vinhlong360', () => {
-      expect(detailVue).toContain('article-sourcemark-bar')
-      expect(detailVue).toMatch(/SourceMark:\s*<strong>Ban biên tập vinhlong360<\/strong>/)
+  describe('Tier 1 & Tier 3: Source Provenance & Anti-AI-Slop Governance', () => {
+    it('keeps source provenance cleanly consolidated in sidebar without duplicate top-of-article bars', () => {
+      expect(detailVue).toContain('<SourceTrustDrawer')
+      expect(detailVue).toContain('<SourceMark')
+      expect(detailVue).not.toContain('article-sourcemark-bar')
+      expect(detailVue).not.toContain('<DetailAeoSummary')
+      expect(detailVue).not.toContain('green-tourism-badge')
     })
 
     it('strictly avoids unverified claims in article and sidebar per CLAUDE.md §1.7', () => {

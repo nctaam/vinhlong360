@@ -178,15 +178,16 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(showcaseVue).not.toContain('home-curated-lead__tip')
   })
 
-  it('Task 26: Folio IV and Closing decluttered: streamlined AEO and continuation labels', () => {
+  it('Task 26: Folio IV and Closing decluttered: redundant AEO plaque and continuation footer removed from homepage', () => {
     const indexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
     const contVue = readFileSync(resolve(__dirname, '../components/home/HomeContinuation.vue'), 'utf8')
 
-    // 3. Folio IV: AEO plaque cta label streamlined
-    expect(indexVue).toContain('cta-label="Lịch trình theo mùa"')
-    expect(indexVue).not.toContain('cta-label="Khám phá lịch trình theo mùa"')
+    // 3. Folio IV & Closing: duplicate AEO plaque and continuation block removed from homepage
+    expect(indexVue).not.toContain('<CatalogAeoPlaque')
+    expect(indexVue).not.toContain('<HomeContinuation')
+    expect(indexVue).not.toContain('home-river-divider')
 
-    // 4. Closing: Continuation link 3 streamlined
+    // 4. Closing component itself remains streamlined
     expect(contVue).toContain('16 lịch trình thong dong')
     expect(contVue).not.toContain('Xem 16 lịch trình thong dong')
   })
