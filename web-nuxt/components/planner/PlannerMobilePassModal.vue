@@ -6,7 +6,7 @@
     aria-modal="true"
     aria-labelledby="pass-modal-title"
   >
-    <div class="planner-pass-modal__backdrop" @click="close" />
+    <div class="planner-pass-modal__backdrop" aria-hidden="true" @click="close" />
     <div class="planner-pass-modal__sheet">
       <header class="planner-pass-modal__head">
         <div class="planner-pass-modal__brand">

@@ -167,7 +167,7 @@ const computedState = computed<TideMeta>(() => {
         type: 'rong-can',
         label: 'Nước ròng',
         sublabel: 'Triều rút',
-        description: 'Mực nước sông đang hạ cạn, để lộ bãi bồi phù sa',
+        description: 'Mực nước sông đang hạ cạn, để lộ bãi bồi ven sông',
         icon: 'arrow-down',
       }
     }

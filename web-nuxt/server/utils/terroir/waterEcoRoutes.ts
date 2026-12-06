@@ -71,7 +71,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     },
     destination: {
       id: 'pier-an-binh-binh-hoa-phuoc',
-      name: 'Bến Cù Lao An Bình (Xã Bình Hòa Phước)',
+      name: 'Bến Cù Lao An Bình (Xã An Bình)',
       lat: 10.2300,
       lng: 105.9800,
       type: 'orchard_pier',
@@ -85,7 +85,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     safety_advisory: 'Lưu ý luồng sà lan cát di chuyển giữa tim sông Cổ Chiên; luôn mặc áo phao tiêu chuẩn khi rời bến.',
     terroir_highlights: [
       'Ngắm nhìn nhịp sống làng bè nuôi cá điêu hồng trải dài đôi bờ sông Cổ Chiên',
-      'Rặng bần trổ hoa tím ven các dải cù lao phù sa cổ',
+      'Rặng bần trổ hoa tím ven các dải cù lao ven sông Cổ Chiên',
       'Trải nghiệm cập cầu khỉ và cầu ván miệt vườn Nam Bộ',
     ],
   },
@@ -112,7 +112,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
       type: 'heritage_pier',
     },
     waypoints: [
-      { order: 1, name: 'Ngã ba Thầy Cai đón dòng phù sa', lat: 10.2600, lng: 106.0200, note: 'Điểm chuyển hướng từ Cổ Chiên vào kênh' },
+      { order: 1, name: 'Ngã ba Cổ Chiên – kênh Thầy Cai', lat: 10.2600, lng: 106.0200, note: 'Điểm chuyển hướng từ Cổ Chiên vào kênh' },
       { order: 2, name: 'Kênh Thầy Cai rợp bóng dừa nước', lat: 10.2300, lng: 106.0400, note: 'Đoạn nước êm, mạn thuyền chạm tàu dừa' },
       { order: 3, name: 'Vòng cung lò gạch Mỹ Phước', lat: 10.2000, lng: 106.0600, note: 'Cụm lò gạch trăm năm ven bờ nước' },
       { order: 4, name: 'Bến lò gạch gốm đỏ Nhơn Phú', lat: 10.1800, lng: 106.0800, note: 'Bến gốm thủ công vương quốc gạch đỏ' },
@@ -140,26 +140,26 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     },
     destination: {
       id: 'con-phung-buffer',
-      name: 'Vùng đệm Cồn Phụng (Chợ Lách)',
+      name: 'Cồn Phụng (Phường Phú Túc)',
       lat: 10.3500,
       lng: 106.3300,
       type: 'island_pier',
     },
     waypoints: [
       { order: 1, name: 'Chân cầu Mỹ Thuận lịch sử', lat: 10.2800, lng: 105.9100, note: 'Cửa ngõ sông Tiền' },
-      { order: 2, name: 'Cồn Đồng Phú phù sa', lat: 10.2900, lng: 106.0500, note: 'Bãi bồi trồng cây ăn trái' },
+      { order: 2, name: 'Cồn Đồng Phú (Cù lao An Bình)', lat: 10.2900, lng: 106.0500, note: 'Bãi bồi trồng cây ăn trái' },
       { order: 3, name: 'Vàm rạch Chợ Lách miệt hoa kiểng', lat: 10.3200, lng: 106.2000, note: 'Điểm giao thoa văn hóa sông Tiền' },
       { order: 4, name: 'Bến Cồn Phụng rợp bóng dừa', lat: 10.3500, lng: 106.3300, note: 'Điểm kết thúc hành trình' },
     ],
     safety_advisory: 'Đoạn sông rộng gió lớn khi vào mùa chướng; theo dõi cảnh báo gió giật và mặc áo phao suốt hành trình.',
     terroir_highlights: [
-      'Toàn cảnh kỳ vĩ của sông Tiền cuồn cuộn phù sa dưới nắng sớm',
+      'Toàn cảnh rộng mở của sông Tiền và các bến cù lao dưới nắng sớm',
       'Các cồn nổi trù phú đan xen giữa hai nhánh sông lớn',
     ],
   },
   {
     id: 'route-vung-liem-co-chien',
-    name: 'Thủy lộ Phù Sa Vũng Liêm — Cù Lao Dài',
+    name: 'Thủy lộ Sông Cổ Chiên — Vũng Liêm đến Cù Lao Dài',
     corridor: 'Hạ lưu Sông Cổ Chiên',
     distance_km: 9.2,
     typical_duration_minutes: 40,
@@ -174,7 +174,7 @@ export const VERIFIED_WATER_ROUTES: readonly WaterEcoRouteDefinition[] = Object.
     },
     destination: {
       id: 'cu-lao-dai',
-      name: 'Cù Lao Dài (Xã Thanh Bình)',
+      name: 'Cù Lao Dài (Xã Quới Thiện)',
       lat: 10.0900,
       lng: 106.2600,
       type: 'island_pier',

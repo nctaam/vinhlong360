@@ -358,8 +358,8 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         badge: 'OCOP',
       },
       {
-        title: 'Dưa hấu Ba Bầu ngọt giòn',
-        desc: 'Dưa hấu vỏ mỏng ruột đỏ tươi mọng nước, giải nhiệt ngày nắng ở miệt sông Hậu.',
+        title: 'Dưa hấu & Nông sản Bình Tân',
+        desc: 'Dưa hấu vỏ mỏng ruột đỏ mọng nước cùng rau màu chuyên canh ven sông Hậu.',
         badge: 'Đặc sản',
       },
     ]
@@ -398,8 +398,8 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         badge: 'Đặc sản',
       },
       {
-        title: 'Chiếu lác Tân Duyệt Vũng Liêm',
-        desc: 'Làng nghề dệt chiếu cói dẻo dai in hoa nhiều màu mang đậm phong vị thủ công Nam Bộ.',
+        title: 'Làng dệt chiếu Cù lao Dài',
+        desc: 'Làng nghề dệt chiếu cói dẻo dai in hoa nhiều màu gắn với đời sống thủ công vùng Vũng Liêm.',
         badge: 'Làng nghề',
       },
     ]

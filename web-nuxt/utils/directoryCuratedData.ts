@@ -280,7 +280,7 @@ export const orchardOwners: GazetteerEntry[] = [
     locality: 'Phường Cái Vồn, tỉnh Vĩnh Long',
     address: 'Cù lao Mỹ Hòa, Phường Cái Vồn (xã Mỹ Hòa trước 07/2025)',
     phone: '0270 3851 123',
-    notes: 'Vựa bưởi Năm Roi không hạt ruột vàng mọng nước sai quả phù sa bãi bồi ven sông Hậu.',
+    notes: 'Vựa bưởi Năm Roi không hạt ruột vàng mọng nước trồng trên bãi bồi ven sông Hậu.',
     tag: 'Bưởi Năm Roi PGI',
   },
   {
@@ -290,7 +290,7 @@ export const orchardOwners: GazetteerEntry[] = [
     locality: 'Xã Quới Thiện, tỉnh Vĩnh Long',
     address: 'Cù lao Dài, Xã Quới Thiện',
     phone: '0270 3829 456',
-    notes: 'Đất phù sa cồn bãi tạo nên giống sầu riêng Ri6 cơm vàng hạt lép, vị ngọt béo, trồng phổ biến tại ĐBSCL.',
+    notes: 'Vùng đất cồn bãi ven sông Cổ Chiên tạo nên giống sầu riêng Ri6 cơm vàng hạt lép, vị ngọt béo, trồng phổ biến tại ĐBSCL.',
     tag: 'Sầu riêng Ri6',
   },
   {
@@ -310,7 +310,7 @@ export const orchardOwners: GazetteerEntry[] = [
     locality: 'Xã Cái Ngang, tỉnh Vĩnh Long',
     address: 'Dọc sông Mang Thít, Xã Cái Ngang (xã Hậu Lộc trước 07/2025)',
     phone: '0270 3721 890',
-    notes: 'Vựa cam sành ruột vàng ngọt đậm phù sa châu thổ, thương hiệu nông sản xuất sắc vùng Vĩnh Long.',
+    notes: 'Vựa cam sành ruột vàng ngọt đậm vùng ven sông Măng Thít, thương hiệu nông sản tiêu biểu của tỉnh Vĩnh Long.',
     tag: 'Cam sành Tam Bình',
   },
 ]

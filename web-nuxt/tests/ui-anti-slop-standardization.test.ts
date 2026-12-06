@@ -343,4 +343,34 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(baseCss).toMatch(/h2\s*\{[^}]*text-wrap:\s*balance;/)
     expect(baseCss).toMatch(/h3\s*\{[^}]*text-wrap:\s*balance;/)
   })
+
+  it('Stage 7: removes abolished district units & AI-slop clichés from terroir API/directory/ward cards and hardens backdrop a11y', () => {
+    const seasonalHarvest = readWeb('server/utils/terroir/seasonalHarvest.ts')
+    expect(seasonalHarvest).not.toContain('thị xã Bình Minh')
+    expect(seasonalHarvest).not.toContain('huyện Tam Bình')
+    expect(seasonalHarvest).not.toContain('huyện Bình Tân')
+    expect(seasonalHarvest).not.toContain('huyện Long Hồ')
+    expect(seasonalHarvest).not.toMatch(/phù sa/i)
+
+    const waterRoutes = readWeb('server/utils/terroir/waterEcoRoutes.ts')
+    expect(waterRoutes).not.toContain('Vùng đệm Cồn Phụng (Chợ Lách)')
+    expect(waterRoutes).toContain('Cồn Phụng (Phường Phú Túc)')
+    expect(waterRoutes).not.toContain('Cù Lao Dài (Xã Thanh Bình)')
+    expect(waterRoutes).toContain('Cù Lao Dài (Xã Quới Thiện)')
+    expect(waterRoutes).not.toMatch(/phù sa/i)
+
+    const directoryData = readWeb('utils/directoryCuratedData.ts')
+    expect(directoryData).not.toMatch(/phù sa/i)
+
+    const wardDigest = readWeb('components/ward/WardTerroirDigest.vue')
+    expect(wardDigest).not.toContain('Chiếu lác Tân Duyệt Vũng Liêm')
+    expect(wardDigest).toContain('Làng dệt chiếu Cù lao Dài')
+    expect(wardDigest).not.toContain('Dưa hấu Ba Bầu')
+
+    const waterBadge = readWeb('components/MekongWaterBadge.vue')
+    expect(waterBadge).not.toContain('bãi bồi phù sa')
+
+    const passModal = readWeb('components/planner/PlannerMobilePassModal.vue')
+    expect(passModal).toContain('class="planner-pass-modal__backdrop" aria-hidden="true"')
+  })
 })

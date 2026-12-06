@@ -76,7 +76,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       key: 'flood',
       tag: 'mùa nước nổi',
       label: 'Mùa nước nổi sông Tiền & Cổ Chiên',
-      description: 'Phù sa dâng tràn đồng nội, cá linh non về nguồn cùng hoa điên điển trổ vàng.',
+      description: 'Mùa nước nổi về đồng bằng, cá linh non và hoa điên điển vào chính vụ.',
     }
   }
 
@@ -87,7 +87,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       category: 'fruit',
       peak_season: 'T8–T12',
       status: (month >= 8 && month <= 12) ? 'chính vụ' : 'nghịch vụ',
-      terroir_origin: 'Vùng bãi bồi phù sa ven sông Hậu, thị xã Bình Minh',
+      terroir_origin: 'Cù lao Mỹ Hòa, Phường Cái Vồn (vùng Bình Minh cũ), ven sông Hậu',
       flavor_profile: 'Vị ngọt thanh pha chua dịu đặc trưng, múi ráo, tép mọng nước',
       certifications: ['Chỉ dẫn địa lý', 'OCOP 4 sao'],
     },
@@ -97,7 +97,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       category: 'fruit',
       peak_season: 'T9–T11',
       status: (month >= 9 && month <= 11) ? 'chính vụ' : 'rải vụ',
-      terroir_origin: 'Vùng đất sét pha phù sa sông Măng Thít, huyện Tam Bình',
+      terroir_origin: 'Vùng chuyên canh ven sông Măng Thít, Phường Tam Bình và khu vực lân cận',
       flavor_profile: 'Vỏ sần đậm tinh dầu, tép cam vàng tươi, vị ngọt đậm đà',
       certifications: ['OCOP 3 sao'],
     },
@@ -107,7 +107,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       category: 'crop',
       peak_season: 'T9–T11',
       status: (month >= 9 && month <= 11) ? 'thu hoạch rộ' : 'chăm sóc',
-      terroir_origin: 'Vùng đất giồng cát phù sa bồi huyện Bình Tân',
+      terroir_origin: 'Vùng giồng cát ven sông Hậu, Phường Tân Quới – Xã Mỹ Thuận – Xã Tân Lược',
       flavor_profile: 'Ruột tím thẫm, dẻo bùi tự nhiên, độ ngọt đượm',
       certifications: ['OCOP 4 sao'],
     },
@@ -117,7 +117,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       category: 'fruit',
       peak_season: 'T4–T7',
       status: (month >= 4 && month <= 7) ? 'chính vụ' : 'cuối vụ',
-      terroir_origin: 'Cù lao An Bình, huyện Long Hồ',
+      terroir_origin: 'Cù lao An Bình, Xã An Bình, tỉnh Vĩnh Long',
       flavor_profile: 'Cơm vàng hạt lép, vị béo bùi thơm rõ, không xơ',
       certifications: ['OCOP 4 sao'],
     },
@@ -139,7 +139,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       category: 'seasonal_dish',
       season_range: 'T8–T11',
       status: (month >= 8 && month <= 11) ? 'đang mùa' : 'trái mùa',
-      terroir_origin: 'Đồng trũng phù sa sông Tiền',
+      terroir_origin: 'Vùng đồng trũng ven sông Tiền',
       culinary_note: 'Bông súng ma thân dài giòn ngọt kết hợp cá linh non nấu me dốt chấm nước mắm nhĩ ớt hiểm',
     },
     {
@@ -148,7 +148,7 @@ export function resolveSeasonalHarvest(date: Date = new Date()): SeasonalHarvest
       category: 'traditional_dish',
       season_range: 'Quanh năm',
       status: 'quanh năm',
-      terroir_origin: 'Làng nghề ủ mắm truyền thống phù sa Nam Bộ',
+      terroir_origin: 'Làng nghề ủ mắm truyền thống Nam Bộ',
       culinary_note: 'Cốt mắm ủ lu sành đậm đà ăn kèm hơn 20 loại rau đồng nội miệt vườn',
     },
   ]
