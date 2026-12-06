@@ -43,17 +43,17 @@
 ### Khu vực Vĩnh Long (cũ) — 22 xã
 **Mang Thít:** Bình Phước · Cái Nhum · Nhơn Phú · Tân Long Hội
 **Long Hồ:** An Bình · Phú Quới
-**Vũng Liêm:** Hiếu Phụng · Hiếu Thành · Lục Sĩ Thành · Quới An · Quới Thiện · Trung Hiệp · Trung Ngãi
-**Tam Bình:** Hậu Lộc *(tên theo NQ 1687: Xã Cái Ngang)* · Hòa Bình · Hòa Hiệp · Ngãi Tứ · Song Phú · Trà Côn
+**Vũng Liêm:** Hiếu Phụng · Hiếu Thành · Quới An · Quới Thiện · Trung Hiệp · Trung Ngãi
+**Tam Bình:** Hậu Lộc *(tên theo NQ 1687: Xã Cái Ngang)* · Hòa Hiệp · Ngãi Tứ · Song Phú · Trà Côn
 **Bình Tân:** Mỹ Thuận · Tân Lược
-**Trà Ôn:** Vĩnh Xuân
+**Trà Ôn:** Hòa Bình · Lục Sĩ Thành · Vĩnh Xuân
 
 ### Khu vực Trà Vinh (cũ) — 30 xã
 **Càng Long:** An Trường · Bình Phú · Nhị Long · Tân An
-**Châu Thành:** Châu Thành · Hưng Mỹ · Song Lộc
+**Châu Thành:** Châu Thành · Hòa Minh · Hưng Mỹ · Long Hòa · Song Lộc
 **Cầu Kè:** An Phú Tân · Cầu Kè · Phong Thạnh · Tam Ngãi
 **Cầu Ngang:** Cầu Ngang · Hiệp Mỹ · Mỹ Long · Nhị Trường · Vinh Kim
-**Duyên Hải:** Đôn Châu · Đông Hải · Hòa Minh · Long Hòa · Long Hữu · Long Thành · Long Vĩnh · Ngũ Lạc
+**Duyên Hải:** Đôn Châu · Đông Hải · Long Hữu · Long Thành · Long Vĩnh · Ngũ Lạc
 **Trà Cú:** Đại An · Hàm Giang · Long Hiệp · Lưu Nghiệp Anh · Tập Sơn · Trà Cú
 
 ### Khu vực Bến Tre (cũ) — 37 xã

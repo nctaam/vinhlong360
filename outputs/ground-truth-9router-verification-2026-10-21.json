@@ -736,8 +736,8 @@
     {
       "entityId": "khu-du-lich-lang-be",
       "currentPlaceId": "p-ben-tre",
-      "verifiedPlaceId": "xa-giao-long",
-      "basis": "An Khánh, Châu Thành cũ -> Xã Giao Long"
+      "verifiedPlaceId": "p-phu-tuc",
+      "basis": "Ấp An Thới, xã An Khánh cũ (sáp nhập vào TT Châu Thành theo NQ 1237/2024) -> Phường Phú Túc (Nghị quyết 1687/NQ-UBTVQH15; Nominatim xác nhận)"
     }
   ],
   "mistypedEntities": [

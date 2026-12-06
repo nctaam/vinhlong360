@@ -876,7 +876,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Xã Tân Lược, tỉnh Vĩnh Long, ra đời khi xã Tân Thành, xã Tân An Thạnh và xã Tân Lược thuộc địa bàn Bình Tân (trước 7-2025) nhập lại.
 
 #### [Xã Tân Phú](https://vinhlong360.vn/dia-diem/xa-tan-phu)
-- **Mã ID**: `xa-tan-phu` | **Phân loại**: `place` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.3102, 106.3320]
+- **Mã ID**: `xa-tan-phu` | **Phân loại**: `place` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.2894, 106.1828]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
 - **Tóm lược**: Xã Tân Phú thuộc tỉnh Vĩnh Long, gộp từ xã Tân Phú, xã Tiên Long và xã Phú Đức của vùng Châu Thành (trước 7-2025) (BT).
 
@@ -998,7 +998,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Món ăn di sản dân gian tiêu biểu của Bến Tre, kết hợp sợi bột gạo thái tay dẻo dai với nước dùng vịt xiêm ngọt thanh và chén mắm gừng cay nồng.
 
 #### [Làng Bánh Tráng Giấy Tường Lộc](https://vinhlong360.vn/dia-diem/lang-banh-trang-giay-tuong-loc)
-- **Mã ID**: `lang-banh-trang-giay-tuong-loc` | **Phân loại**: `craft_village` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `lang-banh-trang-giay-tuong-loc` | **Phân loại**: `craft_village` | **Địa bàn**: p-tam-binh | **Tọa độ**: [10.0500, 105.9300]
 - **Ảnh tư liệu ghi nguồn**: Trần Phước · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
 - **Tóm lược**: Hơn trăm năm truyền nghề mẹ-con ở ấp Tường Lễ, xã Tường Lộc — 40 hộ tráng bánh trên bếp lửa mỗi ngày, sản lượng 110 tấn/năm. Một trong 17 làng nghề truyền thống được công nhận của tỉnh Vĩnh Long.
 
@@ -1123,7 +1123,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `le-hoi-ok-om-bok` | **Phân loại**: `event` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9334, 106.3122]
 - **Ảnh tư liệu ghi nguồn**: Báo Nhân Dân · Báo Nhân Dân (Trích dẫn tư liệu báo chí chính thống — Báo Nhân Dân)
 - **Nguồn truy vết**: https://nhandan.vn/dac-sac-dem-hoi-ok-om-bok-cua-dong-bao-khmer-tai-tra-vinh-post845154.html
-- **Tóm lược**: Cúng Trăng rằm tháng 10 — lễ hội Khmer lớn nhất Trà Vinh, di sản văn hóa phi vật thể quốc gia — đua ghe ngo trên Ao Bà Om với 50-60 tay chèo mỗi thuyền.
+- **Tóm lược**: Cúng Trăng rằm tháng 10 — lễ hội Khmer lớn nhất vùng Trà Vinh cũ, di sản văn hóa phi vật thể quốc gia — thả đèn nước tại Ao Bà Om và đua ghe Ngo trên sông Long Bình với 50–60 tay chèo mỗi thuyền.
 
 #### [Cồn Phụng (Cồn Ông Đạo Dừa)](https://vinhlong360.vn/dia-diem/con-phung-con-ong-dao-dua)
 - **Mã ID**: `con-phung-con-ong-dao-dua` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.3336, 106.3573]
@@ -1213,7 +1213,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Chùa Samrông Ek](https://vinhlong360.vn/dia-diem/chua-samrong-ek)
 - **Mã ID**: `chua-samrong-ek` | **Phân loại**: `history` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9158, 106.3116]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Pho tượng thần Vishnu bằng đá bốn tay, cao 1,2 m, có niên đại thế kỷ 6 — cổ hơn ngôi chùa vài trăm năm. Chùa Samrông Ek (Khmer: cây gòn cổ thụ cô đơn) khởi dựng khoảng năm 1642, dựng lại trên nền cũ năm 1850, nay trải rộng 4 ha giữa phường 8 TP Trà Vinh (trước 7-2025) với 18 tháp stupa và chánh điện trùng tu từ 1944.
+- **Tóm lược**: Pho tượng thần Vishnu bằng đá bốn tay, cao 1,2 m, có niên đại thế kỷ 6 — cổ hơn ngôi chùa vài trăm năm. Chùa Samrông Ek (Khmer: cây gòn cổ thụ cô đơn) khởi dựng khoảng năm 1642, dựng lại trên nền cũ năm 1850, nay trải rộng 4 ha tại Phường Nguyệt Hóa, tỉnh Vĩnh Long với 18 tháp stupa và chánh điện trùng tu từ 1944.
 
 #### [Nhà Cổ Huỳnh Phủ Thạnh Phú](https://vinhlong360.vn/dia-diem/nha-co-huynh-phu-thanh-phu)
 - **Mã ID**: `nha-co-huynh-phu-thanh-phu` | **Phân loại**: `history` | **Địa bàn**: xa-dai-dien | **Tọa độ**: [10.0186, 106.4460]
@@ -1251,7 +1251,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Di tích kiến trúc nghệ thuật cấp tỉnh (2020) khởi dựng năm 1897 tại Phường Tiểu Cần — nổi bật với mái ngói âm dương gắn gốm lưỡng long tranh châu và chạm khắc gỗ tỉ mỉ.
 
 #### [Làng Văn hóa - Du lịch Khmer Trà Vinh](https://vinhlong360.vn/dia-diem/lang-van-hoa-du-lich-khmer-tra-vinh)
-- **Mã ID**: `lang-van-hoa-du-lich-khmer-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9144, 106.2988]
+- **Mã ID**: `lang-van-hoa-du-lich-khmer-tra-vinh` | **Phân loại**: `attraction` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9144, 106.2988]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
 - **Tóm lược**: Bảy phân khu trải quanh Ao Bà Om — mặt hồ vuông 500 m nhân 300 m dưới tán sao cổ thụ — gộp chùa Âng gần nghìn tuổi, bảo tàng Khmer và làng bích họa 78 bức thành quần thể văn hóa lớn nhất Trà Vinh.
 
@@ -1383,7 +1383,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Cồn nổi lớn nhất sông Hàm Luông — 647 ha trải dài 8,3 km thuộc xã Hưng Phong, Giồng Trôm — nơi vườn dừa ông Đỗ Thành Thưởng giữ hơn 20 giống dừa khác nhau.
 
 #### [Cồn Tiên](https://vinhlong360.vn/dia-diem/con-tien)
-- **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.3659, 106.3542]
+- **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.2894, 106.1828]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
 - **Tóm lược**: Bảy hecta cát nổi giữa sông Hàm Luông chỉ lộ khi nước ròng — cồn Tiên thuộc xã Tiên Long, vùng Châu Thành (trước 7-2025), mỗi Tết Đoan Ngọ đón hàng vạn người tắm trưa theo tục xưa.
 
@@ -1420,7 +1420,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Từ thời chúa Nguyễn, chợ Cái Vồn đã là nơi giao thương nông sản ven sông Hậu — nay là chợ Bình Minh thuộc phường Cái Vồn, TX Bình Minh, Vĩnh Long.
 
 #### [Nhà thờ Chánh Tòa Vĩnh Long](https://vinhlong360.vn/dia-diem/nha-tho-chanh-toa-vinh-long)
-- **Mã ID**: `nha-tho-chanh-toa-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2530, 105.9640]
+- **Mã ID**: `nha-tho-chanh-toa-vinh-long` | **Phân loại**: `attraction` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2530, 105.9640]
 - **Ảnh có nguồn**: Philiplam990 · Wikimedia Commons
 - **Nguồn truy vết**: https://commons.wikimedia.org/wiki/File:NhathochinhtoaVinhLong.jpg
 - **Tóm lược**: Đặt tại trung tâm phường Long Châu làm nơi sinh hoạt tôn giáo của cả vùng — công trình Công giáo uy nghi với tháp chuông vút lên nền trời xanh, mái vòm cong thanh thoát và khuôn viên rộng rãi mang lại khoảng không gian tĩnh lặng ngay khu vực trung tâm. Ánh sáng len qua cửa sổ kính màu tạo ra vũ điệu sắc màu tĩnh lặng bên trong thánh đường.
@@ -1431,7 +1431,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Điểm du lịch sinh thái được UBND tỉnh công nhận theo Luật Du lịch năm 2017 tại Phường An Hội, tỉnh Vĩnh Long, nổi bật với hoạt động chèo xuồng, tát mương bắt cá và Xóm nghề dân gian.
 
 #### [Khu du lịch Làng Bè](https://vinhlong360.vn/dia-diem/khu-du-lich-lang-be)
-- **Mã ID**: `khu-du-lich-lang-be` | **Phân loại**: `attraction` | **Địa bàn**: xa-giao-long | **Tọa độ**: [10.3276, 106.3513]
+- **Mã ID**: `khu-du-lich-lang-be` | **Phân loại**: `attraction` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.3276, 106.3513]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
 - **Tóm lược**: Bè nổi giữa rừng dừa nước ở An Khánh, Châu Thành — du khách chèo kayak luồn qua kênh rạch rồi lên bè ăn cá tai tượng chiên xù, gỏi bần chua thanh và canh chua lá me đồng.
 
@@ -1668,7 +1668,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Tôm khô Bình Đại](https://vinhlong360.vn/dia-diem/tom-kho-binh-dai)
 - **Mã ID**: `tom-kho-binh-dai` | **Phân loại**: `product` | **Địa bàn**: p-binh-dai | **Tọa độ**: [10.1673, 106.6971]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Mỗi năm, 65 hộ dân xã An Thủy dùng hơn 2.500 tấn tôm tươi từ vùng biển Bình Đại để chế biến tôm khô — sản phẩm đã được cấp nhãn hiệu tập thể từ tháng 8/2013.
+- **Tóm lược**: Đặc sản chế biến từ tôm tự nhiên vùng biển Bình Đại và rừng ngập mặn ven biển tỉnh Vĩnh Long, nổi bật với các dòng tôm khô đạt chuẩn OCOP 3–4 sao (như Người giữ rừng, Diễm Bình Đại), thịt chắc và ngọt tự nhiên.
 
 #### [Chùa Long Quang (Chùa Dừa)](https://vinhlong360.vn/dia-diem/chua-long-quang-chua-dua)
 - **Mã ID**: `chua-long-quang-chua-dua` | **Phân loại**: `attraction` | **Địa bàn**: xa-phuoc-my-trung | **Tọa độ**: [10.1787, 106.2582]
@@ -2143,9 +2143,9 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Ngôi đình có sắc phong vua Tự Đức năm 1852 bên bờ sông Hậu và Quốc lộ 54 tại Phường Trà Ôn, xây lại quy mô lớn năm 1935 trên nền đá ong rộng 17,5 m × 65 m với hơn 70 cột gỗ căm xe.
 
 #### [Miếu Công thần](https://vinhlong360.vn/dia-diem/mieu-cong-than)
-- **Mã ID**: `mieu-cong-than` | **Phân loại**: `history` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2603, 105.9863]
+- **Mã ID**: `mieu-cong-than` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2603, 105.9863]
 - **Ảnh tư liệu ghi nguồn**: Ngọc Trảng · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: ở sau lớp tường rêu lâu đời là nơi thờ phụng 85 vị Trung Hưng Công thần — những người đã dâng hiến cả cuộc đời để khai phá và bảo vệ vùng đất phương Nam.
+- **Tóm lược**: Ở sau lớp tường rêu lâu đời là nơi thờ phụng 85 vị Trung Hưng Công thần — những người đã dâng hiến cả cuộc đời để khai phá và bảo vệ vùng đất phương Nam.
 
 #### [Miếu quan tiền hiền Phan Công An](https://vinhlong360.vn/dia-diem/mieu-quan-tien-hien-phan-cong-an)
 - **Mã ID**: `mieu-quan-tien-hien-phan-cong-an` | **Phân loại**: `history` | **Địa bàn**: p-tam-binh | **Tọa độ**: [10.0597, 105.9710]
@@ -2265,7 +2265,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Cơ sở lưu trú đạt chuẩn 1 sao thuộc cụm 6 homestay An Bình giành Giải thưởng Homestay ASEAN tại ATF 2023.
 
 #### [Lê Thị Thúy An Homestay](https://vinhlong360.vn/dia-diem/le-thi-thuy-an-homestay)
-- **Mã ID**: `le-thi-thuy-an-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-long-ho | **Tọa độ**: [10.3240, 105.9831]
+- **Mã ID**: `le-thi-thuy-an-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2808, 105.9977]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
 - **Tóm lược**: Cơ sở lưu trú nhà vườn đạt chuẩn 1 sao tại ấp Phú Mỹ 1, xã An Bình (Đồng Phú trước 7-2025), gắn với vườn cây ăn trái cù lao và kênh rạch sông Cổ Chiên.
 
@@ -2598,10 +2598,10 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Đặc sản nuôi trồng của Duyên Hải, là cua biển được thu hoạch đúng giai đoạn vừa lột vỏ.
 
 #### [Lễ hội Nguyên Tiêu](https://vinhlong360.vn/dia-diem/le-hoi-nguyen-tieu)
-- **Mã ID**: `le-hoi-nguyen-tieu` | **Phân loại**: `event` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `le-hoi-nguyen-tieu` | **Phân loại**: `event` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2547, 105.9822]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Cần Thơ · Báo Cần Thơ (Trích dẫn tư liệu báo chí chính thống — Báo Cần Thơ)
 - **Nguồn truy vết**: https://baocantho.com.vn/that-phu-mieu-o-vinh-long-a171609.html
-- **Tóm lược**: Lễ hội Nguyên Tiêu vào Rằm tháng Giêng tại khu vực phường Long Châu, tỉnh Vĩnh Long gắn liền với sinh hoạt tín ngưỡng cộng đồng người Hoa tại Thất Phủ Miếu (Vĩnh An Cung – Chùa Ông).
+- **Tóm lược**: Lễ hội Nguyên Tiêu vào Rằm tháng Giêng tại Phường Thanh Đức, tỉnh Vĩnh Long gắn liền với sinh hoạt tín ngưỡng cộng đồng người Hoa tại Thất Phủ Miếu (Vĩnh An Cung – Chùa Ông).
 
 #### [Lễ hội cúng biển Mỹ Long](https://vinhlong360.vn/dia-diem/le-hoi-cung-bien-my-long)
 - **Mã ID**: `le-hoi-cung-bien-my-long` | **Phân loại**: `event` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.7523, 106.5284]
@@ -2631,7 +2631,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Cù lao xanh tốt giữa sông Tiền, nơi thời gian như chậm lại theo nhịp chèo đò và tiếng lá dừa xào xạc.
 
 #### [Thiên Hậu Cung Vĩnh Long](https://vinhlong360.vn/dia-diem/thien-hau-cung)
-- **Mã ID**: `thien-hau-cung` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2531, 105.9764]
+- **Mã ID**: `thien-hau-cung` | **Phân loại**: `history` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2531, 105.9764]
 - **Ảnh tư liệu ghi nguồn**: Ngọc Trảng · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
 - **Tóm lược**: Tháng 5 năm Nhâm Ngọ 1882, dịch bệnh lớn hoành hành Vĩnh Long — cộng đồng người Hoa bang Quảng-Triệu lên Chợ Lớn thỉnh tượng Thiên Hậu Thánh Mẫu về trấn yểm, dịch dứt. Ngôi miếu dựng năm 1897 tại đường 30 tháng 4, bia đá Mậu Tuất (1898) còn lưu, kiến trúc hiện tại hoàn thiện năm Canh Tý 1900 — mái ngói âm dương tráng men xanh ngọc, phù điêu đắp nổi Bát tiên quá hải, Lưỡng long tranh châu.
 
