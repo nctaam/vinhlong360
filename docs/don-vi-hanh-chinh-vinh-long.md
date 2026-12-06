@@ -44,9 +44,9 @@
 **Mang Thít:** Bình Phước · Cái Nhum · Nhơn Phú · Tân Long Hội
 **Long Hồ:** An Bình · Phú Quới
 **Vũng Liêm:** Hiếu Phụng · Hiếu Thành · Quới An · Quới Thiện · Trung Hiệp · Trung Ngãi
-**Tam Bình:** Hậu Lộc *(tên theo NQ 1687: Xã Cái Ngang)* · Hòa Hiệp · Ngãi Tứ · Song Phú · Trà Côn
+**Tam Bình:** Hậu Lộc *(tên theo NQ 1687: Xã Cái Ngang)* · Hòa Hiệp · Ngãi Tứ · Song Phú
 **Bình Tân:** Mỹ Thuận · Tân Lược
-**Trà Ôn:** Hòa Bình · Lục Sĩ Thành · Vĩnh Xuân
+**Trà Ôn:** Hòa Bình · Lục Sĩ Thành · Trà Côn · Vĩnh Xuân
 
 ### Khu vực Trà Vinh (cũ) — 30 xã
 **Càng Long:** An Trường · Bình Phú · Nhị Long · Tân An
