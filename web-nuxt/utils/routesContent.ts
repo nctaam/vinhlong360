@@ -77,7 +77,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: 'Nửa ngày',
     distance: '~20 km',
-    description: 'Khám phá "vương quốc gạch gốm" — thăm các lò gốm truyền thống, xem nghệ nhân tạo hình và mua gốm thủ công mang về.',
+    description: 'Khám phá làng nghề gạch gốm Mang Thít — thăm các lò gốm truyền thống, xem nghệ nhân tạo hình và mua gốm thủ công mang về.',
     stops: [
       { name: 'Làng gốm Mang Thít', note: 'Hàng trăm lò gốm dọc sông' },
       { name: 'Xưởng gốm truyền thống', note: 'Xem nghệ nhân làm gốm' },

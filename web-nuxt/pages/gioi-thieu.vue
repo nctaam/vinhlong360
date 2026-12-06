@@ -58,7 +58,7 @@
       <div class="about-section-content">
         <h2><IconLine name="shield-check" /> Tôn chỉ biên tập &amp; Phương pháp thẩm định thông tin</h2>
         <div class="legal-body">
-          <p>Nội dung trên vinhlong360 do <strong>Ban biên tập vinhlong360</strong> độc lập xây dựng và quản trị. Chúng tôi theo đuổi sứ mệnh <strong>phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin bản địa, và không làm trung gian thương mại.</p>
+          <p>Nội dung trên vinhlong360 do <strong>Ban biên tập vinhlong360</strong> độc lập xây dựng và quản trị. Chúng tôi theo đuổi sứ mệnh <strong>phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin địa phương, và không làm trung gian thương mại.</p>
 
           <h3>1. Quy trình thẩm định dữ liệu 3 tầng</h3>
           <p>Mỗi mục thông tin về di tích, làng nghề, danh nhân và sản phẩm OCOP đều được đối chiếu qua 3 tầng thẩm định độc lập:</p>

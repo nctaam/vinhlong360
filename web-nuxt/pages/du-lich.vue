@@ -300,21 +300,6 @@ function selectDiscoveryMode(mode: DiscoveryMode) {
   typeFilter.value = mode.filterType
 }
 
-const catalogAeoEntries = [
-  {
-    heading: 'Cù lao An Bình & nhịp sông Tiền',
-    text: 'Miệt vườn sinh thái bốn mùa, chôm chôm và sầu riêng chín cây. Di chuyển bằng phà An Bình, trải nghiệm đạp xe đường làng và nghỉ đêm homestay miệt vườn.',
-  },
-  {
-    heading: 'Vương quốc gốm đỏ Mang Thít — Long Hồ',
-    text: 'Quần thể hơn 1.000 lò gạch gốm đỏ nung dọc kênh Thầy Cai. Di sản công nghiệp địa phương trăm năm quy mô lớn vùng Đồng bằng sông Cửu Long.',
-  },
-  {
-    heading: 'Vùng trái cây & sắc tộc Tam Bình — Trà Ôn',
-    text: 'Vùng chuyên canh cam sành Tam Bình mọng nước, chợ nổi Trà Ôn sông Hậu và đời sống văn hóa ba dân tộc Kinh, Khmer, Hoa.',
-  },
-]
-
 const typeFilterOptions = [
   { key: 'all', label: 'Tất cả' },
   ...TYPES.map(t => ({ key: t, label: typeMeta(t).label })),

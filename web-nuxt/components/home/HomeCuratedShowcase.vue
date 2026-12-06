@@ -167,12 +167,12 @@ const SHOWCASE_TABS = [
 
 const { isSaved, toggle } = useFavorites()
 
-function toggleBookmark(target: { id: string; title: string; coverSrc?: string }) {
+function toggleBookmark(target: { id: string; title: string; coverSrc?: string; type?: string }) {
   toggle({
     id: target.id,
     name: target.title,
     title: target.title,
-    type: 'attraction',
+    type: target.type || (activeCategory.value === 'all' ? 'attraction' : activeCategory.value),
     image: target.coverSrc,
   })
 }
@@ -212,7 +212,7 @@ const activeLead = computed<CuratedLead>(() => {
     coverSrc: `/img/entities/${encodeURIComponent(first.id)}.webp`,
     location: [first.place_name, first.place_area].filter(Boolean).join(' · ') || 'Vĩnh Long',
     to: `/dia-diem/${first.id}`,
-    mapTo: `/ban-do?focus=${encodeURIComponent(first.id)}`,
+    mapTo: `/ban-do?selected=${encodeURIComponent(first.id)}`,
   }
 })
 

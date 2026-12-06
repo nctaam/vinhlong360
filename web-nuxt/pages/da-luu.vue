@@ -109,17 +109,17 @@
                 <NuxtLink to="/dia-diem?q=Mang+Thít" class="saved-sugg-card saved-sugg-lead">
                   <div class="sugg-top">
                     <span class="sugg-badge sugg-clay">Mang Thít</span>
-                    <span class="sugg-terroir">Vương quốc gốm đỏ</span>
+                    <span class="sugg-terroir">Làng nghề gốm đỏ</span>
                   </div>
-                  <strong class="sugg-lead-title">Lò gạch gốm đỏ ven sông Thầy Kay</strong>
-                  <p class="sugg-lead-desc">Quần thể di sản lò gạch thủ công nung đỏ truyền thống trải dài bên dòng sông Cổ Chiên và kinh Thầy Kay.</p>
+                  <strong class="sugg-lead-title">Lò gạch gốm đỏ ven kênh Thầy Cai</strong>
+                  <p class="sugg-lead-desc">Quần thể di sản lò gạch thủ công nung đỏ truyền thống trải dài bên dòng sông Cổ Chiên và kênh Thầy Cai.</p>
                   <span class="sugg-sub">Di sản làng nghề · ~14km</span>
                 </NuxtLink>
                 <div class="saved-sugg-secondary">
                   <NuxtLink to="/dia-diem?q=An+Bình" class="saved-sugg-card">
                     <span class="sugg-badge sugg-leaf">Cù lao An Bình</span>
                     <strong>Cù lao An Bình miệt vườn sinh thái</strong>
-                    <span class="sugg-sub">Vườn trái cây bốn mùa · 10p phà Cổ Chiên</span>
+                    <span class="sugg-sub">Vườn trái cây bốn mùa · 5–10 phút phà An Bình</span>
                   </NuxtLink>
                   <NuxtLink to="/dia-diem?q=Trà+Ôn" class="saved-sugg-card">
                     <span class="sugg-badge sugg-river">Trà Ôn</span>

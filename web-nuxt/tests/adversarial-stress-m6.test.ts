@@ -260,7 +260,7 @@ describe('Adversarial Verification & Empirical Stress Harness (Moc 134)', () => 
       const src = doc('pages/da-luu.vue')
       expect(src).toContain('class="saved-catalyst-box"')
       expect(src).toContain('Bạn chưa lưu địa điểm nào')
-      expect(src).toContain('Vương quốc gốm đỏ')
+      expect(src).toContain('Làng nghề gốm đỏ')
       expect(src).toContain('Cù lao An Bình miệt vườn sinh thái')
       expect(src).toContain('Chợ nổi ngã ba sông Hậu')
     })

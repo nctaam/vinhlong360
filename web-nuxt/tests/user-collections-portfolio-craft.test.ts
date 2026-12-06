@@ -24,15 +24,15 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       expect(src).toMatch(/grid-template-columns:\s*1\.35fr\s+1fr/)
       expect(src).toContain('saved-sugg-lead')
       expect(src).toMatch(/border-left:\s*3px solid var\(--mangthit-500\)/)
-      expect(src).toContain('Lò gạch gốm đỏ ven sông Thầy Kay')
-      expect(src).toContain('Vương quốc gốm đỏ')
+      expect(src).toContain('Lò gạch gốm đỏ ven kênh Thầy Cai')
+      expect(src).toContain('Làng nghề gốm đỏ')
     })
 
     it('F3-3: purges obsolete colonial/district "Long Hồ" and establishes "Cù lao An Bình" terroir in suggestions', () => {
       const src = doc('pages/da-luu.vue')
       // Must contain Cù lao An Bình miệt vườn sinh thái
       expect(src).toContain('Cù lao An Bình miệt vườn sinh thái')
-      expect(src).toContain('Vườn trái cây bốn mùa · 10p phà Cổ Chiên')
+      expect(src).toContain('Vườn trái cây bốn mùa · 5–10 phút phà An Bình')
       // Must not contain obsolete recommendation label "Long Hồ"
       expect(src).not.toMatch(/<span class="sugg-badge[^"]*">Long Hồ<\/span>/)
       expect(src).not.toMatch(/Long Hồ miệt vườn/)

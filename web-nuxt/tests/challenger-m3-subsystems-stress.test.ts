@@ -135,7 +135,7 @@ describe('Milestone M3: Adversarial Stress & Edge Case Harness (Challenger m3_2_
       })
 
       const text = wrapper.text()
-      expect(text).toContain('10.254° N, 105.972° E')
+      expect(text).toContain('10.223° N, 106.068° E')
       expect(text).toMatch(/(?:Nước lớn|Nước ròng|Nước êm|Nước đứng)/)
       expect(text).toMatch(/(?:Thuận dòng|Ngược dòng|Đứng con nước|Nước đứng|Nước ròng|Nước lớn)/)
     })

@@ -344,21 +344,6 @@ function clearFilters() {
   q.value = ''
 }
 
-const festivalAeoEntries = [
-  {
-    heading: 'Lễ hội Kỳ Yên & đình miếu người Kinh',
-    text: 'Cầu quốc thái dân an, phong điều vũ thuận. Diễn ra trang nghiêm tại các đình làng lâu năm với nghi thức rước sắc thần, lễ tế tiền hiền và nghệ thuật hát bội truyền thống.',
-  },
-  {
-    heading: 'Lễ Tết Chôl Chnăm Thmây & Ok Om Bok người Khmer',
-    text: 'Tết năm mới ấm áp và lễ hội cúng trăng tạ ơn đất trời. Phần lễ chính gồm nghi thức tắm Phật, đút cốm dẹp truyền thống và hội chùa tại các phum sóc Khmer Nam Bộ.',
-  },
-  {
-    heading: 'Lễ Vía Bà & Thất Phủ Miếu người Hoa',
-    text: 'Không gian văn hóa tín ngưỡng đặc sắc tại Thất Phủ Miếu (Chùa Ông), múa lân sư rồng sôi động cùng tục xin xăm, thỉnh lộc linh thiêng đầu xuân.',
-  },
-]
-
 const { data, error: fetchError } = await useAsyncData('festivals', () =>
   apiFetch<{ events: Entity[] }>('/api/events?limit=200&include_past=true')
 )

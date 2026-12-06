@@ -406,7 +406,7 @@ const seasonalTideCue = computed(() => {
   const m = month.value
   if (m >= 1 && m <= 3) return 'Mùa nước trong, gió chướng nhẹ — thuận tiện xuồng ghe cù lao'
   if (m >= 4 && m <= 5) return 'Giao mùa nắng ấm, con nước ròng buổi sáng, nước lớn chiều tà'
-  if (m >= 6 && m <= 8) return 'Mùa mưa Nam Bộ, nước dâng đều — phù sa bồi đắp vườn trái cây'
+  if (m >= 6 && m <= 8) return 'Mùa mưa Nam Bộ, nước dâng đều — vườn cây ăn trái vào vụ chính'
   if (m >= 9 && m <= 11) return 'Đỉnh lũ Mekong (nước nổi) — cá linh, điên điển tràn bờ sông'
   return 'Nước giật rút chậm, gió bấc se lạnh — chuẩn bị làng hoa Tết'
 })

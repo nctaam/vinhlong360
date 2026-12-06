@@ -188,8 +188,8 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(indexVue).not.toContain('home-river-divider')
 
     // 4. Closing component itself remains streamlined
-    expect(contVue).toContain('16 lịch trình thong dong')
-    expect(contVue).not.toContain('Xem 16 lịch trình thong dong')
+    expect(contVue).toContain('32 lịch trình gợi ý')
+    expect(contVue).not.toContain('16 lịch trình thong dong')
   })
 
   it('Task 27: Folio I and Hero decluttered: modernized satellite link, removed orphaned/redundant data fields, streamlined terroir chips label', () => {

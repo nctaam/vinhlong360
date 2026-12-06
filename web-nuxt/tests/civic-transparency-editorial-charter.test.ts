@@ -18,7 +18,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long')
       expect(src).toContain('không thu phí xếp hạng điểm đến')
       expect(src).toContain('không bán tour du lịch')
-      expect(src).toContain('không nhận quảng cáo ẩn làm sai lệch thông tin bản địa')
+      expect(src).toContain('không nhận quảng cáo ẩn làm sai lệch thông tin địa phương')
     })
 
     it('F4-2: documents the 3-tier fact-checking methodology across official, academic, and field witnesses', () => {

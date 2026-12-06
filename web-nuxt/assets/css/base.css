@@ -659,7 +659,7 @@ body.has-journey-bar .chat-fab {
 .chat-panel-msgs .cmsg.assistant .csuggestions button:disabled { opacity: 1; cursor: default; border-color: var(--color-action); background: var(--clay-50); }
 
 .chat-panel-input { display: flex; gap: var(--space-2); padding: var(--space-3); border-top: .5px solid var(--line); background: var(--card); flex-shrink: 0; }
-.chat-panel-input input { flex: 1; padding: var(--space-2) var(--space-3); border: .5px solid var(--border-input); border-radius: var(--radius-control); font-size: var(--text-sm); outline: none; transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.chat-panel-input input { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); border: .5px solid var(--border-input); border-radius: var(--radius-control); font-size: var(--text-sm); outline: none; transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
 .chat-panel-input input:focus { border-color: var(--color-action); box-shadow: var(--focus-ring); }
 .chat-panel-input input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 .chat-panel-input button { padding: 0 var(--space-4); border: none; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); cursor: pointer; min-height: 44px; transition: opacity .3s, transform .35s var(--ease-out-expo), background .3s; }
@@ -1050,6 +1050,14 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
   .btn, .tag, .chip, .badge, .auth-btn,
   [data-color-role="action-primary"], .btn-primary, button, input, select, textarea, summary, [role="button"] {
     border: 1px solid ButtonText !important;
+  }
+  .btn-primary,
+  .curated-filter-tab.active,
+  [role="tab"][aria-selected="true"],
+  [data-color-role="action-primary"] {
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
   }
   a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 2px solid Highlight; }
   .topbar, .site-footer { border-bottom: 1px solid CanvasText; }

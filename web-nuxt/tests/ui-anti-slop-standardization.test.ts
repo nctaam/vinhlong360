@@ -373,4 +373,56 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const passModal = readWeb('components/planner/PlannerMobilePassModal.vue')
     expect(passModal).toContain('class="planner-pass-modal__backdrop" aria-hidden="true"')
   })
+
+  it('Stage 8: fixes Mang Thít GPS & seasonal events in province.config, da-luu factual typos, HomeCuratedShowcase map query, and prunes last dead AEO arrays', () => {
+    const cfg = JSON.parse(readRepo('config/province.config.json'))
+    expect(cfg.offlineFieldNotes.coordsText).toBe('10.223° N, 106.068° E')
+    expect(cfg.tide.ebbFlowDesc).not.toMatch(/phù sa/i)
+    expect(JSON.stringify(cfg.home.riversideStays)).not.toMatch(/phù sa/i)
+    expect(JSON.stringify(cfg.seo.faqs)).not.toMatch(/phù sa/i)
+    expect(cfg.seo.areaEditorial['ben-tre'].title).not.toContain('ngàn năm')
+    expect(cfg.seo.areaAeoDigest['vinh-long'].entries[0].text).not.toMatch(/Vương quốc|trứ danh/i)
+    // Chôl Chnăm Thmây is fixed April 13–16 (month 4), Đua ghe Ngo is during Ok Om Bok (month 11)
+    expect(JSON.stringify(cfg.ai.seasonalEvents['4'])).toContain('Chôl Chnăm Thmây')
+    expect(JSON.stringify(cfg.ai.seasonalEvents['3'])).not.toContain('Chôl Chnăm Thmây')
+    expect(JSON.stringify(cfg.ai.seasonalEvents['11'])).toContain('đua ghe Ngo')
+    expect(JSON.stringify(cfg.ai.seasonalEvents['8'])).not.toContain('đua ghe Ngo')
+
+    const saved = readWeb('pages/da-luu.vue')
+    expect(saved).not.toMatch(/Thầy Kay/i)
+    expect(saved).not.toContain('phà Cổ Chiên')
+    expect(saved).not.toContain('Vương quốc gốm đỏ')
+    expect(saved).toContain('kênh Thầy Cai')
+    expect(saved).toContain('phà An Bình')
+
+    const cont = readWeb('components/home/HomeContinuation.vue')
+    expect(cont).toContain('32 lịch trình gợi ý')
+    expect(cont).not.toContain('16 lịch trình thong dong')
+    expect(cont).not.toContain('thực địa')
+
+    const showcase = readWeb('components/home/HomeCuratedShowcase.vue')
+    expect(showcase).not.toContain('/ban-do?focus=')
+    expect(showcase).toContain('/ban-do?selected=')
+
+    expect(readWeb('pages/du-lich.vue')).not.toContain('catalogAeoEntries')
+    expect(readWeb('pages/le-hoi.vue')).not.toContain('festivalAeoEntries')
+    expect(readWeb('pages/gioi-thieu.vue')).not.toContain('thông tin bản địa')
+    expect(readWeb('pages/theo-mua.vue')).not.toContain('phù sa bồi đắp vườn trái cây')
+
+    const dirTs = readWeb('utils/directoryCuratedData.ts')
+    const dirJson = readWeb('public/data/directory-curated.json')
+    expect(dirTs).not.toContain('Vương quốc Lò gạch')
+    expect(dirJson).not.toContain('Vương quốc Lò gạch')
+    expect(readWeb('utils/routesContent.ts')).not.toContain('vương quốc gạch gốm')
+
+    // Real-Chrome WCAG 2.2 hardening: forced-colors primary/tab contrast & 200%-zoom zero-overflow
+    const baseCss = readWeb('assets/css/base.css')
+    expect(baseCss).toContain('.chat-panel-input input { flex: 1; min-width: 0;')
+    expect(baseCss).toContain('.curated-filter-tab.active,')
+    expect(baseCss).toContain('background: Highlight !important;')
+    expect(baseCss).toContain('color: HighlightText !important;')
+
+    const shellCss = readWeb('assets/css/shell.css')
+    expect(shellCss).toMatch(/\.public-shell-chrome\.is-home-page:not\(\.scrolled\)\s+\.public-shell-search\s*\{[^}]*overflow:\s*hidden;/)
+  })
 })

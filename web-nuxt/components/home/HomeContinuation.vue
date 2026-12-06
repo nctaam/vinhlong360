@@ -3,7 +3,7 @@
     <div class="home-continuation__intro">
       <p class="home-continuation__eyebrow">Tiếp tục hành trình</p>
       <h2 id="home-continuation-title">Giữ mạch khám phá khi bạn đã có một điểm bắt đầu</h2>
-      <p class="home-continuation__lead-desc">Tra cứu tọa độ thực địa, kết nối tuyến sông miệt vườn và lên kế hoạch tự túc thuận tiện nhất.</p>
+      <p class="home-continuation__lead-desc">Tra cứu vị trí trên bản đồ, kết nối tuyến sông miệt vườn và lên kế hoạch tự túc thuận tiện.</p>
       <!-- Personalized continuation is client-only because it reads saved/recent local state. -->
       <ClientOnly>
         <JourneyActionRail
@@ -32,7 +32,7 @@
           <IconLine name="map" aria-hidden="true" />
         </span>
         <span class="home-continuation__link-text">
-          <strong class="home-continuation__link-title">Mở bản đồ thực địa</strong>
+          <strong class="home-continuation__link-title">Mở bản đồ địa điểm</strong>
           <span class="home-continuation__link-sub">Định vị bến phà, vườn trái cây & quán ngon</span>
         </span>
         <IconLine name="arrow-right" class="home-continuation__arrow" aria-hidden="true" />
@@ -42,7 +42,7 @@
           <IconLine name="calendar" aria-hidden="true" />
         </span>
         <span class="home-continuation__link-text">
-          <strong class="home-continuation__link-title">16 lịch trình thong dong</strong>
+          <strong class="home-continuation__link-title">32 lịch trình gợi ý</strong>
           <span class="home-continuation__link-sub">Gợi ý 1 ngày, 2N1Đ và 3N2Đ từ người địa phương</span>
         </span>
         <IconLine name="arrow-right" class="home-continuation__arrow" aria-hidden="true" />

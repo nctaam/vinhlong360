@@ -12,7 +12,7 @@ export interface GazetteerEntry {
 export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'craft-mangthit-pottery',
-    name: 'Xưởng Gốm Đỏ Mỹ Phước — Vương quốc Lò gạch Mang Thít',
+    name: 'Xưởng Gốm Đỏ Mỹ Phước — Làng nghề Gốm Đỏ Mang Thít',
     lead: 'Nghệ nhân Sáu Hưng & HTX Gốm Đỏ Mỹ Phước',
     locality: 'Xã Nhơn Phú, tỉnh Vĩnh Long',
     address: 'Dọc tuyến ĐT 902 & Kênh Thầy Cai',

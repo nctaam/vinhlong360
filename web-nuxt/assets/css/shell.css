@@ -255,6 +255,9 @@
   opacity: 0;
   visibility: hidden;
   max-width: 0;
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
   pointer-events: none;
   transform: translateY(-6px) scale(0.96);
   margin-inline: 0;
