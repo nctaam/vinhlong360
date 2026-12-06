@@ -10,11 +10,11 @@
 
       <!-- Cultural Heritage Narrative -->
       <h1 class="error-heading">
-        {{ is404 ? 'Bến Đò Lỡ Chuyến · Xin Quý Khách Thong Thả Đợi Chuyến Sau' : 'Con Nước Tạm Đứng · Xin Quý Khách Chờ Trong Giây Lát' }}
+        {{ is404 ? 'Bến Đò Lỡ Chuyến — Không tìm thấy trang' : 'Con Nước Tạm Đứng — Tạm thời không tải được trang' }}
       </h1>
 
       <p class="error-msg">
-        {{ is404 ? 'Dòng sông Cổ Chiên mênh mông nghìn năm con nước lớn ròng. Đôi khi lối rẽ bạn tìm tạm thời đổi bến hoặc con nước chưa kịp đưa thuyền cập bến. Xin mời thong thả quay về bến chính hoặc chọn một ngả đường sông nước thân quen dưới đây.' : message }}
+        {{ is404 ? 'Dòng sông Cổ Chiên mênh mông — đôi khi liên kết bạn tìm đã đổi địa chỉ hoặc không còn tồn tại. Bạn có thể tìm kiếm hoặc chọn các mục chính bên dưới.' : message }}
       </p>
 
       <!-- 404: Tìm kiếm nhanh & Lối rẽ về bến an toàn -->
@@ -34,7 +34,7 @@
           </button>
         </div>
 
-        <p class="error-discovery-label">Hoặc chọn các ngả đường sông nước thân quen:</p>
+        <p class="error-discovery-label">Hoặc truy cập nhanh:</p>
         <nav class="error-links" aria-label="Liên kết phổ biến">
           <NuxtLink v-for="l in popularLinks" :key="l.to" :to="l.to" class="error-link-pill">
             <IconLine v-if="l.icon" :name="l.icon" class="error-link-pill__icon" />
@@ -48,16 +48,16 @@
         <button type="button" class="safe-haven-card haven-primary" @click="handleError">
           <IconLine name="home" aria-hidden="true" />
           <div>
-            <strong>Về Bến Chính</strong>
-            <small>Trang chủ Di sản Vĩnh Long 360</small>
+            <strong>Về trang chủ</strong>
+            <small>Trang chủ Vĩnh Long 360</small>
           </div>
         </button>
 
         <NuxtLink to="/ban-do" class="safe-haven-card">
           <IconLine name="map" aria-hidden="true" />
           <div>
-            <strong>Bản Đồ Thủy Thổ</strong>
-            <small>Tọa độ GPS &amp; Cẩm nang bến bãi</small>
+            <strong>Bản đồ địa điểm</strong>
+            <small>Vị trí điểm đến &amp; bến đò</small>
           </div>
         </NuxtLink>
 
@@ -65,15 +65,15 @@
           <IconLine name="bowl" aria-hidden="true" />
           <div>
             <strong>Ký Sự Ẩm Thực</strong>
-            <small>Hương vị miệt vườn phù sa</small>
+            <small>Món ngon &amp; đặc sản miệt vườn</small>
           </div>
         </NuxtLink>
 
         <NuxtLink to="/danh-ba" class="safe-haven-card">
           <IconLine name="phone" aria-hidden="true" />
           <div>
-            <strong>Danh Bạ Cứu Hộ</strong>
-            <small>Số điện thoại bến phà &amp; y tế 24/7</small>
+            <strong>Danh bạ khẩn cấp</strong>
+            <small>Số điện thoại hỗ trợ &amp; y tế 24/7</small>
           </div>
         </NuxtLink>
       </div>

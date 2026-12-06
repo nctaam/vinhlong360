@@ -92,6 +92,33 @@ describe('WardTerroirDigest & 24/7 Emergency Directory Ergonomics (Moc 127)', ()
       expect(wrapper.text()).toContain('0275 3592 10')
       expect(wrapper.text()).toContain('Dải Cù Lao Xứ Dừa')
     })
+
+    it('resolves post-merger legacyArea to Mang Thit ceramics & DT 902 even when area is vinh-long', async () => {
+      const place = {
+        id: 'xa-nhon-phu',
+        name: 'Xã Nhơn Phú',
+        area: 'vinh-long',
+        legacyArea: 'Mang Thít',
+        attributes: {},
+      }
+      const wrapper = await mountDigest({ place })
+      expect(wrapper.text()).toContain('Gốm đỏ Di sản Đương đại')
+      expect(wrapper.text()).toContain('ĐT 902')
+    })
+
+    it('falls back to accurate regional specialties for Ben Tre and Tra Vinh wards without terroir_anchors', async () => {
+      const bt = await mountDigest({
+        place: { id: 'p-ben-tre', name: 'Phường Bến Tre', area: 'ben-tre', legacyArea: 'TP Bến Tre', attributes: {} },
+      })
+      expect(bt.text()).toContain('Kẹo dừa & Sản phẩm từ dừa')
+      expect(bt.text()).not.toContain('Kẹo thèo lèo')
+
+      const tv = await mountDigest({
+        place: { id: 'p-tra-vinh', name: 'Phường Trà Vinh', area: 'tra-vinh', legacyArea: 'TP Trà Vinh', attributes: {} },
+      })
+      expect(tv.text()).toContain('Dừa sáp Cầu Kè')
+      expect(tv.text()).not.toContain('Kẹo thèo lèo')
+    })
   })
 
   describe('Integration in pages/xa-phuong/[id].vue', () => {

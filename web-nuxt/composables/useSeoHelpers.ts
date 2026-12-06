@@ -1694,7 +1694,7 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
     },
     {
       q: `Đến ${PROVINCE_NAME} vào mùa nước nổi (tháng 9 đến tháng 11) có gì nổi bật?`,
-      a: 'Mùa nước nổi đem lại nguồn thủy sản dồi dào cùng sinh hoạt đồng quê vùng sông nước phù sa qua các khu vực địa phương.',
+      a: 'Mùa nước nổi đem lại nguồn thủy sản dồi dào cùng sinh hoạt đồng quê vùng sông nước Cửu Long qua các khu vực địa phương.',
     },
     {
       q: `Nhịp con nước và nông vụ ${PROVINCE_NAME} trong tháng ${m} ra sao?`,
@@ -2143,7 +2143,7 @@ export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOption
     },
     {
       q: 'Thời điểm nào trong năm thích hợp nhất để đi các tuyến đường này?',
-      a: `Từ tháng 5 đến tháng 8 là mùa trái cây chín rộ; từ tháng 9 đến tháng 11 là mùa phù sa tại ${PROVINCE_NAME}.`,
+      a: `Từ tháng 5 đến tháng 8 là mùa trái cây chín rộ; từ tháng 9 đến tháng 11 là mùa nước nổi tại ${PROVINCE_NAME}.`,
     },
     {
       q: 'Các cung đường gợi ý có dễ tìm trạm xăng và điểm dừng chân nghỉ ngơi không?',

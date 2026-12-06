@@ -6,14 +6,8 @@
     :aria-labelledby="headingId"
   >
     <header class="ward-terroir-digest__header">
-      <div class="ward-terroir-digest__meta-row">
-        <div class="ward-terroir-digest__badge">
-          <IconLine name="file-text" aria-hidden="true" />
-          <span>Thông tin địa phương · {{ placeName }}</span>
-        </div>
-      </div>
       <h2 :id="headingId" class="ward-terroir-digest__title">
-        Đặc điểm địa phương &amp; Lưu ý đi lại
+        Thông tin địa phương &amp; Lưu ý đi lại · {{ placeName }}
       </h2>
       <p class="ward-terroir-digest__dek">
         Đặc sản OCOP tiêu biểu, lưu ý di chuyển và số liên hệ khẩn cấp tại địa bàn.
@@ -21,7 +15,7 @@
     </header>
 
     <div class="ward-terroir-digest__grid">
-      <!-- Cột 1: OCOP & Thổ nhưỡng -->
+      <!-- Cột 1: Đặc sản & OCOP -->
       <article class="ward-terroir-digest__card ward-terroir-digest__card--ocop">
         <div class="ward-terroir-digest__card-head">
           <span class="ward-terroir-digest__card-icon" aria-hidden="true">
@@ -186,6 +180,7 @@ interface PlaceInput {
   id: string
   name: string
   area?: string
+  legacyArea?: string
   level?: string
   attributes?: Record<string, any>
 }
@@ -200,6 +195,25 @@ const headingId = `ward-terroir-heading-${instanceId}`
 const placeName = computed(() => props.place?.name || 'Xã/Phường')
 const areaKey = computed(() => props.place?.area || '')
 const attrs = computed(() => (props.place?.attributes || {}) as Record<string, any>)
+
+function slugifyLocality(raw: string): string {
+  return raw
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/^(tp\.?|tx\.?|h\.?|huyen|thi xa|thanh pho)\s+/i, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+// Sau sáp nhập 07/2025, `place.area` là 1 trong 3 khu vực ('vinh-long' | 'ben-tre' | 'tra-vinh'),
+// còn tiểu vùng cũ (Mang Thít, Bình Minh, Trà Ôn…) nằm ở `legacyArea` hoặc `attributes.former_district`.
+const localityKey = computed(() => {
+  const legacy = props.place?.legacyArea || (typeof attrs.value.former_district === 'string' ? attrs.value.former_district : '')
+  if (legacy) return slugifyLocality(legacy)
+  return areaKey.value
+})
 
 const supportHotline = PROVINCE_EMERGENCY_HOTLINES.find(h => h.id === 'rescue-tourism') || PROVINCE_EMERGENCY_HOTLINES[0] || {
   name: `Cứu hộ Du lịch ${PROVINCE_CONFIG.identity.brandDisplayName}`,
@@ -218,11 +232,12 @@ const healthPhone = computed(() => {
 })
 
 const accent = computed<'leaf' | 'clay' | 'amber' | 'river' | 'neutral'>(() => {
+  const loc = localityKey.value
   const area = areaKey.value
-  if (area === 'long-ho') return 'leaf'
-  if (area === 'mang-thit' || area === 'vung-liem') return 'clay'
-  if (area === 'binh-minh' || area === 'binh-tan') return 'amber'
-  if (area === 'tra-on' || area === 'vinh-long') return 'river'
+  if (loc === 'long-ho') return 'leaf'
+  if (loc === 'mang-thit' || loc === 'vung-liem') return 'clay'
+  if (loc === 'binh-minh' || loc === 'binh-tan') return 'amber'
+  if (loc === 'tra-on' || area === 'vinh-long') return 'river'
   return 'leaf'
 })
 
@@ -235,9 +250,10 @@ interface TerroirSpec {
 
 const terroirSpecs = computed<TerroirSpec[]>(() => {
   const name = props.place?.name || ''
+  const loc = localityKey.value
   const area = areaKey.value
 
-  if (name.includes('Lục Sĩ Thành') || name.includes('Phú Thành') || area === 'tra-on') {
+  if (name.includes('Lục Sĩ Thành') || name.includes('Phú Thành') || loc === 'tra-on') {
     return [
       {
         title: 'Bánh tráng nem Cù lao Mây',
@@ -246,8 +262,8 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         season: 'Quanh năm (rộ dịp Tết)',
       },
       {
-        title: 'Cam sành Trà Ôn đất phù sa',
-        desc: 'Cam sành trồng trên dải đất phù sa cổ ven sông Măng Thít, tép mọng nước ngọt thanh.',
+        title: 'Cam sành Trà Ôn',
+        desc: 'Cam sành trồng ven sông Măng Thít và vùng Trà Ôn cũ, tép mọng nước ngọt thanh.',
         badge: 'OCOP',
         season: 'Tháng 10 – Giêng âm lịch',
       },
@@ -259,7 +275,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     ]
   }
 
-  if (name.includes('Mỹ Hòa') || area === 'binh-minh') {
+  if (name.includes('Mỹ Hòa') || name.includes('Cái Vồn') || loc === 'binh-minh') {
     return [
       {
         title: 'Bưởi Năm Roi Hoàng Gia',
@@ -285,7 +301,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     name.includes('Bình Hòa Phước') ||
     name.includes('Đồng Phú') ||
     name.includes('Hòa Ninh') ||
-    area === 'long-ho'
+    loc === 'long-ho'
   ) {
     return [
       {
@@ -296,7 +312,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Nhãn xuồng cơm vàng Cù lao',
-        desc: 'Cơm dày khô ráo, vị ngọt thanh sâu, thơm mùi hoa nhãn phù sa sông Cổ Chiên.',
+        desc: 'Cơm dày khô ráo, vị ngọt thanh sâu, thơm mùi hoa nhãn ven sông Cổ Chiên.',
         badge: 'Đặc sản',
       },
       {
@@ -307,7 +323,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     ]
   }
 
-  if (area === 'mang-thit') {
+  if (loc === 'mang-thit') {
     return [
       {
         title: 'Gốm đỏ Di sản Đương đại',
@@ -316,7 +332,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         season: 'Quanh năm bên dòng Thầy Cai',
       },
       {
-        title: 'Bưởi da xanh đất sét phù sa',
+        title: 'Bưởi da xanh ruột hồng',
         desc: 'Trái da xanh ruột hồng mọng nước, vị ngọt thanh mát đạt tiêu chuẩn nông nghiệp sạch.',
         badge: 'OCOP',
       },
@@ -328,7 +344,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     ]
   }
 
-  if (area === 'binh-tan') {
+  if (loc === 'binh-tan') {
     return [
       {
         title: 'Khoai lang tím Nhật Bình Tân',
@@ -349,7 +365,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     ]
   }
 
-  if (area === 'tam-binh') {
+  if (loc === 'tam-binh') {
     return [
       {
         title: 'Cam sành Tam Bình ruột vàng',
@@ -358,7 +374,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Lúa thảo dược tím Ba Loan',
-        desc: 'Hạt gạo giàu vi lượng dinh dưỡng canh tác tự nhiên trên đồng đất phù sa màu mỡ.',
+        desc: 'Hạt gạo giàu vi lượng dinh dưỡng canh tác tự nhiên trên đồng ruộng địa phương.',
         badge: 'OCOP',
       },
       {
@@ -369,7 +385,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     ]
   }
 
-  if (area === 'vung-liem') {
+  if (loc === 'vung-liem') {
     return [
       {
         title: 'Xoài cát núm Trung Thành',
@@ -405,6 +421,46 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     }))
   }
 
+  if (area === 'ben-tre') {
+    return [
+      {
+        title: 'Kẹo dừa & Sản phẩm từ dừa',
+        desc: 'Đặc sản truyền thống chế biến từ nước cốt dừa tươi vùng Bến Tre cũ, đóng gói tiện mang làm quà.',
+        badge: 'OCOP',
+      },
+      {
+        title: 'Bưởi da xanh & Trái cây miệt vườn',
+        desc: 'Vườn cây ăn trái quanh năm dọc sông Tiền và sông Hàm Luông với bưởi da xanh, chôm chôm, sầu riêng.',
+        badge: 'Chỉ dẫn PGI',
+      },
+      {
+        title: 'Bánh tráng Mỹ Lồng & Bánh phồng Sơn Đốc',
+        desc: 'Hai làng nghề bánh truyền thống hơn trăm năm tuổi nổi tiếng khắp vùng sông nước.',
+        badge: 'Di sản Quốc gia',
+      },
+    ]
+  }
+
+  if (area === 'tra-vinh') {
+    return [
+      {
+        title: 'Dừa sáp Cầu Kè',
+        desc: 'Giống dừa đặc sản cơm dày dẻo béo hiếm có, chế biến sinh tố, kem và mứt dừa sáp.',
+        badge: 'Chỉ dẫn PGI',
+      },
+      {
+        title: 'Bánh tét Trà Cuôn & Bún nước lèo',
+        desc: 'Ẩm thực giao thoa Kinh – Khmer – Hoa đặc trưng của khu vực Trà Vinh cũ.',
+        badge: 'Đặc sản',
+      },
+      {
+        title: 'Cốm dẹp & Nông sản vùng giồng cát',
+        desc: 'Sản phẩm gắn với lễ hội Ok Om Bok cùng đậu phộng, quýt đường và thủy sản ven biển.',
+        badge: 'OCOP',
+      },
+    ]
+  }
+
   return [
     {
       title: 'Bánh tét 3 màu nghệ nhân',
@@ -433,6 +489,7 @@ interface TransitGuide {
 
 const transitGuide = computed<TransitGuide>(() => {
   const name = props.place?.name || ''
+  const loc = localityKey.value
   const area = areaKey.value
 
   const isIsland =
@@ -455,7 +512,7 @@ const transitGuide = computed<TransitGuide>(() => {
     }
   }
 
-  if (area === 'mang-thit') {
+  if (loc === 'mang-thit') {
     return {
       kicker: 'Dọc Kênh Thầy Cai',
       detail:
@@ -465,7 +522,7 @@ const transitGuide = computed<TransitGuide>(() => {
     }
   }
 
-  if (area === 'binh-minh' || area === 'binh-tan') {
+  if (loc === 'binh-minh' || loc === 'binh-tan') {
     return {
       kicker: 'Cửa ngõ Cầu Cần Thơ & QL1A',
       detail:
@@ -475,7 +532,7 @@ const transitGuide = computed<TransitGuide>(() => {
     }
   }
 
-  if (area === 'tam-binh' || area === 'tra-on') {
+  if (loc === 'tam-binh' || loc === 'tra-on') {
     return {
       kicker: 'Vành đai Sông Măng Thít',
       detail:
@@ -533,20 +590,6 @@ const transitGuide = computed<TransitGuide>(() => {
 
 .ward-terroir-digest__header {
   margin-block-end: var(--space-5);
-}
-
-.ward-terroir-digest__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--color-action);
-  background: var(--color-action-surface);
-  border-radius: var(--radius-pill, 999px);
-  margin-block-end: var(--space-2);
 }
 
 .ward-terroir-digest__title {

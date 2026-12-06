@@ -306,4 +306,41 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(routesRaw).not.toContain('TP Vĩnh Long')
     expect(routesRaw).toContain('Xuất phát từ Phường Long Châu, Vĩnh Long')
   })
+
+  it('Stage 6: fixes WardTerroirDigest post-merger legacyArea routing, SearchDrawer factual accuracy, error.vue anti-slop copy, sr-only keyboard trap, and balanced heading wrap', () => {
+    const wardDigest = readWeb('components/ward/WardTerroirDigest.vue')
+    expect(wardDigest).toContain('legacyArea?: string')
+    expect(wardDigest).toContain('slugifyLocality')
+    expect(wardDigest).toContain("if (area === 'ben-tre')")
+    expect(wardDigest).toContain("if (area === 'tra-vinh')")
+    expect(wardDigest).not.toContain('ward-terroir-digest__badge')
+    expect(wardDigest).not.toContain('đất phù sa')
+    expect(wardDigest).not.toContain('hoa nhãn phù sa')
+
+    const searchDrawer = readWeb('components/SearchDrawer.vue')
+    expect(searchDrawer).not.toContain('Đề cử UNESCO')
+    expect(searchDrawer).not.toContain('10.254° N, 105.972° E')
+    expect(searchDrawer).toContain('10.223° N, 106.068° E')
+    expect(searchDrawer).not.toContain('Cù lao An Bình — Vườn chôm chôm & Bưởi Năm Roi')
+    expect(searchDrawer).not.toContain('đất phù sa')
+
+    const errorPage = readWeb('error.vue')
+    expect(errorPage).not.toContain('Xin Quý Khách Thong Thả')
+    expect(errorPage).not.toContain('Bản Đồ Thủy Thổ')
+    expect(errorPage).not.toContain('Hương vị miệt vườn phù sa')
+    expect(errorPage).toContain('Bản đồ địa điểm')
+    expect(errorPage).toContain('Danh bạ khẩn cấp')
+
+    const communityFeed = readWeb('components/home/HomeCommunityFeed.vue')
+    expect(communityFeed).not.toContain('home-community-dispatches sr-only" role="region" aria-label="Bài viết cộng đồng mới" tabindex="0"')
+
+    const seoHelpers = readWeb('composables/useSeoHelpers.ts')
+    expect(seoHelpers).not.toContain('sông nước phù sa')
+    expect(seoHelpers).not.toContain('mùa phù sa')
+
+    const baseCss = readWeb('assets/css/base.css')
+    expect(baseCss).toMatch(/h1\s*\{[^}]*text-wrap:\s*balance;/)
+    expect(baseCss).toMatch(/h2\s*\{[^}]*text-wrap:\s*balance;/)
+    expect(baseCss).toMatch(/h3\s*\{[^}]*text-wrap:\s*balance;/)
+  })
 })

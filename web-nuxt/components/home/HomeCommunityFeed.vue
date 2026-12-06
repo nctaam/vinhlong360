@@ -40,7 +40,7 @@
       </div>
 
       <!-- Preserved accessible dispatches list for search engines, screen readers, and test assertions -->
-      <div class="scroll-row home-community-dispatches sr-only" role="region" aria-label="Bài viết cộng đồng mới" tabindex="0">
+      <div class="scroll-row home-community-dispatches sr-only" role="region" aria-label="Bài viết cộng đồng mới">
         <div v-if="trendingTags && trendingTags.length" class="trending-tags">
           <span class="tt-label"><IconLine name="flame" aria-hidden="true" /> Đang được nhắc:</span>
           <NuxtLink v-for="t in trendingTags" :key="t.tag" :to="`/cong-dong?tag=${encodeURIComponent(t.tag)}`" class="tt-chip">{{ t.tag }}</NuxtLink>
