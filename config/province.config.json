@@ -177,7 +177,7 @@
     "tau1Hours": 3.5,
     "tau2Hours": 1.2,
     "floodFlowDesc": "Triều dâng, nước từ biển dồn vào sông Cổ Chiên",
-    "ebbFlowDesc": "Triều rút, dòng nước phù sa đổ mạnh ra biển",
+    "ebbFlowDesc": "Triều rút, dòng nước đổ mạnh ra biển",
     "folkWisdom": "Nước rong rằm & mùng một, nước kém mùng bảy & hăm ba"
   },
   "emergencyHotlines": [
@@ -359,7 +359,7 @@
           "name": "Mekong Riverside Homestay",
           "price": "600.000–1.200.000đ/đêm",
           "area": "Xã An Bình · Cù lao An Bình",
-          "desc": "Khu nghỉ ven sông đón khách bằng tàu gỗ, tầm nhìn thẳng ra bến phù sa xanh mát.",
+          "desc": "Khu nghỉ ven sông đón khách bằng tàu gỗ, tầm nhìn thẳng ra bến sông xanh mát.",
           "coverSrc": "/img/entities/mekong-riverside-homestay.webp",
           "to": "/dia-diem/mekong-riverside-homestay"
         },
@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "b1937e240ae30966670bfb70197927410bf5c7efb08b30d5641160d267e616d5",
-    "dbSha256": "16746a4e05ef01a8d92e2d2678069991352d4bf715770fbd393f65a154e2e099"
+    "dataJsonSha256": "f92e3eb648bbf15f44cf4efe82e710eb4b469084e142cc674b293b7ac6c1d1f7",
+    "dbSha256": "f673d76ed775ef3af5825c7f6a8938e124c29a93caab5858b3935de3352fb78b"
   },
   "map": {
     "center": [
@@ -431,7 +431,7 @@
   },
   "offlineFieldNotes": {
     "hubLabel": "Tâm điểm Lò gạch Mang Thít",
-    "coordsText": "10.254° N, 105.972° E",
+    "coordsText": "10.223° N, 106.068° E",
     "notes": [
       {
         "title": "Phà An Bình",
@@ -452,7 +452,7 @@
       "tourism": [
         {
           "q": "Đi du lịch Vĩnh Long mùa nào trong năm là đẹp nhất?",
-          "a": "Mùa trái cây chín rộ từ tháng 5 đến tháng 8 tại các vườn cù lao An Bình là thời điểm nhộn nhịp nhất. Ngoài ra, mùa phù sa từ tháng 9 đến tháng 11 có cảnh quan sông nước và nguồn thủy sản riêng."
+          "a": "Mùa trái cây chín rộ từ tháng 5 đến tháng 8 tại các vườn cù lao An Bình là thời điểm nhộn nhịp nhất. Ngoài ra, mùa nước nổi từ tháng 9 đến tháng 11 có cảnh quan sông nước và nguồn thủy sản riêng."
         },
         {
           "q": "Những điểm đến du lịch nổi bật nhất tại Vĩnh Long gồm những nơi nào?",
@@ -515,7 +515,7 @@
         ]
       },
       "ben-tre": {
-        "title": "Khu vực Bến Tre (trước 7-2025) — xứ dừa ngàn năm",
+        "title": "Khu vực Bến Tre (trước 7-2025) — xứ dừa sông nước",
         "paragraphs": [
           "Khu vực Bến Tre (trước 7-2025) được mệnh danh là \"xứ dừa\" với hơn 70.000 hecta dừa — lớn nhất cả nước. Cả vùng là một hệ thống cù lao được bao bọc bởi sông Tiền và biển Đông, tạo nên cảnh quan sông nước đặc trưng bậc nhất đồng bằng.",
           "Du lịch vùng Bến Tre (trước 7-2025) xoay quanh trải nghiệm sông nước: chèo thuyền trên rạch dừa, thăm lò kẹo dừa, uống nước dừa tươi trong vườn, và nghỉ tại các homestay ven sông. Sản phẩm OCOP nổi bật của xứ dừa gồm kẹo dừa Bến Tre (cũ), rượu dừa, tinh dầu dừa và các sản phẩm thủ công từ gáo dừa."
@@ -538,7 +538,7 @@
         "entries": [
           {
             "heading": "Cù lao An Bình & Bình Hòa Phước",
-            "text": "Vương quốc chôm chôm, nhãn xuồng, sầu riêng và hệ sinh thái homestay miệt vườn sông Cổ Chiên trứ danh."
+            "text": "Vùng chuyên canh chôm chôm, nhãn xuồng, sầu riêng và hệ thống homestay miệt vườn sông Cổ Chiên."
           },
           {
             "heading": "Di sản Đương đại Mang Thít",
@@ -683,7 +683,7 @@
       "3": [
         {
           "type": "festival",
-          "text": "Lễ Chôl Chnăm Thmây (Tết Khmer) — chùa Trà Vinh"
+          "text": "Lễ hội Văn Thánh Miếu (Xuân Đinh tháng 2 âm lịch)"
         },
         {
           "type": "fruit",
@@ -692,12 +692,12 @@
       ],
       "4": [
         {
-          "type": "event",
-          "text": "Mùa đờn ca tài tử — hòa nhạc sông nước"
+          "type": "festival",
+          "text": "Lễ Chôl Chnăm Thmây (13–16/4 dương lịch) — các chùa Khmer Vĩnh Long"
         },
         {
           "type": "fruit",
-          "text": "Mùa sầu riêng bắt đầu"
+          "text": "Mùa sầu riêng và thanh trà Bình Minh bắt đầu"
         }
       ],
       "5": [
@@ -733,7 +733,7 @@
       "8": [
         {
           "type": "festival",
-          "text": "Lễ hội đua ghe Ngo — Trà Vinh"
+          "text": "Lễ giỗ Phan Thanh Giản tại Văn Thánh Miếu (mùng 4–5/7 âm lịch)"
         },
         {
           "type": "nature",
@@ -762,12 +762,12 @@
       ],
       "11": [
         {
-          "type": "event",
-          "text": "Mùa trái cây đặc sản Vĩnh Long"
+          "type": "festival",
+          "text": "Lễ hội Ok Om Bok và đua ghe Ngo truyền thống (rằm tháng 10 âm lịch)"
         },
         {
           "type": "fruit",
-          "text": "Mùa quýt đường"
+          "text": "Mùa quýt đường và trái cây cuối năm"
         }
       ],
       "12": [

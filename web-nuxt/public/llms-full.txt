@@ -612,7 +612,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Xã Đồng Khởi, tỉnh Vĩnh Long, hợp nhất từ xã Định Thủy, xã Phước Hiệp và xã Bình Khánh thuộc địa bàn Mỏ Cày Nam (trước 7-2025).
 
 #### [Nguyễn Thị Út](https://vinhlong360.vn/dia-diem/nguyen-thi-ut)
-- **Mã ID**: `nguyen-thi-ut` | **Phân loại**: `person` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8716, 106.0899]
+- **Mã ID**: `nguyen-thi-ut` | **Phân loại**: `person` | **Địa bàn**: xa-tam-ngai | **Tọa độ**: [9.9181, 106.0461]
 - **Ảnh tư liệu ghi nguồn**: Thanh Điền · Báo Trà Vinh (Tư liệu báo chí / Báo Trà Vinh)
 - **Tóm lược**: Sinh ngày 19/4/1931 tại Tam Ngãi, Cầu Kè — lớn lên trong kiếp ở đợ cho địa chủ, thoát thân nhờ cán bộ Việt Minh. Câu nói để đời: "Còn cái lai quần cũng đánh". Tham gia 23 trận, diệt và làm tan rã trên 200 địch, thu 70 súng. Hy sinh ngày 27/11/1968 tại Kiên Giang, phong Anh hùng LLVT.
 
@@ -642,7 +642,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Xã Hiếu Phụng, tỉnh Vĩnh Long, hợp nhất từ xã Hiếu Thuận, xã Trung An và xã Hiếu Phụng thuộc địa bàn Vũng Liêm (trước 7-2025).
 
 #### [Trương Duy Toản](https://vinhlong360.vn/dia-diem/truong-duy-toan)
-- **Mã ID**: `truong-duy-toan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
+- **Mã ID**: `truong-duy-toan` | **Phân loại**: `person` | **Địa bàn**: xa-tan-long-hoi | **Tọa độ**: [10.1394, 106.0716]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Vĩnh Long · Báo Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long)
 - **Nguồn truy vết**: https://baovinhlong.com.vn/van-hoa-giai-tri/202611/mach-nguon-cai-luong-trong-nhip-song-moi-29a4fb7/
 - **Tóm lược**: Cụ Trương Duy Toản (1885–1957), quê vùng Tam Bình, Vĩnh Long, là nhà văn, nhà báo, chiến sĩ Đông Du và soạn giả tuồng Kim Vân Kiều (1918) cho gánh Năm Tú.
@@ -848,7 +848,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Tân An](https://vinhlong360.vn/dia-diem/xa-tan-an)
 - **Mã ID**: `xa-tan-an` | **Phân loại**: `place` | **Địa bàn**: xa-tan-an | **Tọa độ**: [9.9300, 106.1200]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Mang mã hành chính 29278, xã Tân An của tỉnh Vĩnh Long gom hai xã cũ Huyền Hội và Tân An thuộc địa bàn Càng Long (trước 7-2025), Trà Vinh trước 7-2025.
+- **Tóm lược**: Mang mã hành chính 29278, xã Tân An của tỉnh Vĩnh Long gom hai xã cũ Huyền Hội và Tân An thuộc địa bàn Càng Long, Trà Vinh trước tháng 7/2025.
 
 #### [Xã Tân Hào](https://vinhlong360.vn/dia-diem/xa-tan-hao)
 - **Mã ID**: `xa-tan-hao` | **Phân loại**: `place` | **Địa bàn**: xa-tan-hao | **Tọa độ**: [10.1095, 106.4465]
@@ -1058,7 +1058,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Sinh ngày 30/9/1919 tại Càng Long, Trà Vinh — Giáo sư, Thầy thuốc Nhân dân, Anh hùng Lao động, Đại tá Quân đội. Người tiên phong lão khoa Việt Nam, Giám đốc đầu tiên Bệnh viện Thống Nhất (1975-1989). Con trai: Nguyễn Thiện Nhân.
 
 #### [Thạch Sok Xane](https://vinhlong360.vn/dia-diem/thach-sok-xane)
-- **Mã ID**: `thach-sok-xane` | **Phân loại**: `person` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9513, 106.3346]
+- **Mã ID**: `thach-sok-xane` | **Phân loại**: `person` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9160, 106.3035]
 - **Ảnh tư liệu ghi nguồn**: Phương Chi · Cổng TTĐT Trà Vinh (Tư liệu báo chí / Cổng TTĐT Trà Vinh)
 - **Tóm lược**: Hòa thượng Thạch Sok Xane (sinh năm 1949) giữ chức Phó Chủ tịch Hội đồng Trị sự GHPGVN, Trưởng Ban Trị sự GHPGVN tỉnh Vĩnh Long nhiệm kỳ 2026–2031 và Sư cả chùa Âng.
 
@@ -1760,25 +1760,25 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Tên thật Nguyễn Thành Tôn, sinh ngày 7/4/1913 tại Trường Thọ, Vũng Liêm, Vĩnh Long. NSND đợt 3 (1993), chuyên tuồng/hát bội, sự nghiệp 65 năm (1926-1985), soạn khoảng 27 vở. Cha của NSND Thành Lộc — gia tộc thuộc "Ngũ đại gia" sân khấu cải lương.
 
 #### [Lệ Thủy](https://vinhlong360.vn/dia-diem/le-thuy)
-- **Mã ID**: `le-thuy` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `le-thuy` | **Phân loại**: `person` | **Địa bàn**: p-dong-thanh | **Tọa độ**: [10.0363, 105.8510]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Sài Gòn Giải Phóng · Báo Sài Gòn Giải Phóng (Trích dẫn tư liệu báo chí chính thống — Báo Sài Gòn Giải Phóng)
 - **Nguồn truy vết**: https://www.sggp.org.vn/nsnd-le-thuy-duoc-trao-thanh-tuu-tron-doi-sang-tao-nghe-thuat-va-cong-hien-phuc-vu-nhan-dan-post760201.html
 - **Tóm lược**: Tên thật Dương Thị Lệ Thủy, sinh ngày 20/5/1948 tại làng Đông Thạnh, vùng Bình Minh (trước 7-2025), Vĩnh Long. Giải Thanh Tâm năm 1964 khi mới 16 tuổi — người trẻ nhất nhận giải thưởng này. Cặp đôi Lệ Thủy-Minh Vương là biểu tượng cải lương.
 
 #### [Thanh Loan](https://vinhlong360.vn/dia-diem/thanh-loan)
-- **Mã ID**: `thanh-loan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2527, 105.9410]
+- **Mã ID**: `thanh-loan` | **Phân loại**: `person` | **Địa bàn**: p-vung-liem | **Tọa độ**: [10.0965, 106.1855]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Vĩnh Long · Báo Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long)
 - **Nguồn truy vết**: https://baovinhlong.com.vn/van-hoa-giai-tri/202204/hoa-chung-tinh-yeu-don-ca-tai-tu-3110854/
 - **Tóm lược**: Nghệ sĩ Ưu tú Thanh Loan (Nguyễn Thị Ba, 1917–1982), quê làng Phong Thới (Vũng Liêm), từng đảm nhận nhiều vai chính tại đoàn Nam Tình, Phước Chung, Vân Hảo trước khi thoát ly năm 1961.
 
 #### [Thanh Hương](https://vinhlong360.vn/dia-diem/thanh-huong)
-- **Mã ID**: `thanh-huong` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
+- **Mã ID**: `thanh-huong` | **Phân loại**: `person` | **Địa bàn**: p-vung-liem | **Tọa độ**: [10.0965, 106.1855]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Vĩnh Long · Báo Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long)
 - **Nguồn truy vết**: https://baovinhlong.com.vn/van-hoa-giai-tri/202603/hoi-ngo-tai-tu-cai-luong-2b4486a/
 - **Tóm lược**: Nghệ sĩ Ưu tú Thanh Hương (Nguyễn Thị Thanh Hương, 1923–1985), quê làng Phong Thới (Vũng Liêm), em ruột NSƯT Thanh Loan, từng giảng dạy tại Trường Nghệ thuật Sân khấu II.
 
 #### [Trường Xuân](https://vinhlong360.vn/dia-diem/truong-xuan)
-- **Mã ID**: `truong-xuan` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2542, 105.9628]
+- **Mã ID**: `truong-xuan` | **Phân loại**: `person` | **Địa bàn**: p-tra-on | **Tọa độ**: [9.9655, 105.9223]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Vĩnh Long · Báo Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long)
 - **Nguồn truy vết**: https://baovinhlong.com.vn/van-hoa-giai-tri/tin-tuc-giai-tri/202603/giu-gin-nghe-thuat-san-khau-cai-luong-eda6279/
 - **Tóm lược**: Nghệ sĩ Ưu tú Trường Xuân (Hồ Trường Xuân, 1929–1998), quê vùng Trà Ôn, Vĩnh Long, thành danh qua các vai kép độc sắc sảo với biệt danh kép đầu trọc trên sân khấu cải lương.
@@ -2179,7 +2179,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Chùa Phật giáo tại xã Phú Lễ, vùng Ba Tri (trước 7-2025) — khuôn viên rộng với hồ sen, cổng tam quan và chánh điện. Không liên quan đến Quốc Ân Khải Tường Tự ở Sài Gòn (nơi sinh vua Minh Mạng).
 
 #### [Khu Tưởng niệm Nguyễn Thị Út (Út Tịch)](https://vinhlong360.vn/dia-diem/khu-tuong-niem-nguyen-thi-ut-ut-tich)
-- **Mã ID**: `khu-tuong-niem-nguyen-thi-ut-ut-tich` | **Phân loại**: `history` | **Địa bàn**: xa-cau-ke | **Tọa độ**: [9.8689, 106.0540]
+- **Mã ID**: `khu-tuong-niem-nguyen-thi-ut-ut-tich` | **Phân loại**: `history` | **Địa bàn**: xa-tam-ngai | **Tọa độ**: [9.9181, 106.0461]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
 - **Tóm lược**: Sinh năm 1931 tại Tam Ngãi, Cầu Kè, Nguyễn Thị Út ghép tên chồng Lâm Văn Tịch thành biệt danh Út Tịch — nữ Anh hùng lực lượng vũ trang tham gia 23 trận, hy sinh năm 1968.
 
@@ -2496,7 +2496,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Cồn Nhàn (Biển Ba Tri)](https://vinhlong360.vn/dia-diem/con-nhan-bien-ba-tri-ben-tre)
 - **Mã ID**: `con-nhan-bien-ba-tri-ben-tre` | **Phân loại**: `nature` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0176, 106.6842]
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Bãi biển phù sa ven cửa sông tại xã Bảo Thuận, vùng Ba Tri (trước 7-2025) — cách TP Bến Tre (trước 7-2025) khoảng 50 km. Bãi cát rộng, ít công trình xây dựng, thích hợp cắm trại qua đêm.
+- **Tóm lược**: Bãi biển ven cửa sông tại Xã Bảo Thạnh (xã Bảo Thuận, vùng Ba Tri trước 7-2025), cách khu vực Phường Bến Tre khoảng 50 km. Bãi cát rộng, ít công trình xây dựng, thích hợp cắm trại qua đêm.
 
 #### [Nhà thờ Cái Mơn](https://vinhlong360.vn/dia-diem/nha-tho-cai-mon)
 - **Mã ID**: `nha-tho-cai-mon` | **Phân loại**: `history` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2089, 106.2186]
@@ -2808,12 +2808,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Di sản gốm Mang Thít & văn hóa Khmer Trà Vinh](https://vinhlong360.vn/lich-trinh/di-san-mang-thit-tra-vinh)
 - **Mã lộ trình**: `di-san-mang-thit-tra-vinh` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 6
-- **Mô tả hành trình**: Lịch trình 2 ngày nối tuyến di sản gạch gốm và văn hóa Khmer: ngắm quần thể vương quốc gạch gốm đỏ Mang Thít, tự tay vuốt gốm nung Thầy Cai, đi bộ dưới rặng sao dầu cổ thụ Ao Bà Om, viếng lễ Chùa Âng cổ kính và ăn thử bún nước lèo cùng dừa sáp Cầu Kè.
+- **Mô tả hành trình**: Lịch trình 2 ngày nối tuyến di sản gạch gốm và văn hóa Khmer: ngắm quần thể làng nghề gạch gốm đỏ Mang Thít, tự tay vuốt gốm nung Thầy Cai, đi bộ dưới rặng sao dầu cổ thụ Ao Bà Om, viếng lễ Chùa Âng cổ kính và ăn thử bún nước lèo cùng dừa sáp Cầu Kè.
 - **Các điểm dừng tiêu biểu**: Lò gạch Mang Thít →  →  →  →  → 
 
 ### [Tham quan trung tâm Vĩnh Long nửa ngày](https://vinhlong360.vn/lich-trinh/tp-vinh-long-nua-ngay)
 - **Mã lộ trình**: `tp-vinh-long-nua-ngay` | **Thời lượng**: Nửa ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: Nửa ngày dạo quanh di tích lịch sử và danh lam TP Vĩnh Long (trước 7-2025): viếng lễ Văn Thánh Miếu và Tụy Văn Lâu lâu đời, tìm hiểu cổ vật tại Bảo tàng tỉnh, viếng Chùa Phật Ngọc Xá Lợi và uống ly cam sành Tam Bình mát lạnh bờ sông Cổ Chiên.
+- **Mô tả hành trình**: Nửa ngày dạo quanh di tích lịch sử và danh thắng trung tâm Vĩnh Long: viếng lễ Văn Thánh Miếu và Tụy Văn Lâu lâu đời, tìm hiểu cổ vật tại Bảo tàng tỉnh, viếng Chùa Phật Ngọc Xá Lợi và uống ly cam sành Tam Bình mát lạnh bờ sông Cổ Chiên.
 - **Các điểm dừng tiêu biểu**:  →  →  → 
 
 ### [Vòng quanh 3 khu vực trong 3 ngày](https://vinhlong360.vn/lich-trinh/mien-tay-3-ngay)
@@ -2848,7 +2848,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Thiên nhiên + phiêu lưu 2 ngày](https://vinhlong360.vn/lich-trinh/thien-nhien-phieu-luu-2-ngay)
 - **Mã lộ trình**: `thien-nhien-phieu-luu-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 5
-- **Mô tả hành trình**: 2 ngày phiêu lưu sông nước miệt vườn: mặc áo bà ba tát mương bắt cá, nướng trui rơm vàng thơm rõ, chèo xuồng vượt rạch, đạp xe quanh cù lao An Bình và ăn thử tô cháo cá lóc rau đắng thanh mát giữa thiên nhiên phù sa.
+- **Mô tả hành trình**: 2 ngày phiêu lưu sông nước miệt vườn: mặc áo bà ba tát mương bắt cá, nướng trui rơm vàng thơm rõ, chèo xuồng vượt rạch, đạp xe quanh cù lao An Bình và ăn thử tô cháo cá lóc rau đắng thanh mát giữa không gian sông nước miệt vườn.
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  → 
 
 ### [Tuyến làng nghề thủ công 1 ngày](https://vinhlong360.vn/lich-trinh/lang-nghe-thu-cong-1-ngay)
@@ -2863,7 +2863,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Nghỉ dưỡng lãng mạn 2 ngày](https://vinhlong360.vn/lich-trinh/lang-man-2-ngay)
 - **Mã lộ trình**: `lang-man-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 5
-- **Mô tả hành trình**: 2 ngày nghỉ dưỡng yên tĩnh giữa sông nước: du thuyền riêng lướt sóng sông Cổ Chiên, ăn thử tôm càng xanh nướng mọi, chèo xuồng hoàng hôn, lắng nghe đờn ca tài tử đêm trăng và thức giấc đón bình minh tĩnh lặng giữa vườn cây phù sa.
+- **Mô tả hành trình**: 2 ngày nghỉ dưỡng yên tĩnh giữa sông nước: du thuyền riêng lướt sóng sông Cổ Chiên, ăn thử tôm càng xanh nướng mọi, chèo xuồng hoàng hôn, lắng nghe đờn ca tài tử đêm trăng và thức giấc đón bình minh tĩnh lặng giữa vườn cây ăn trái ven sông.
 - **Các điểm dừng tiêu biểu**:  → Cù lao An Bình →  →  → 
 
 ### [Gia đình vui 1 ngày](https://vinhlong360.vn/lich-trinh/gia-dinh-vui-1-ngay)
@@ -2878,12 +2878,12 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Tuyến chụp ảnh sông nước và làng nghề 1 ngày](https://vinhlong360.vn/lich-trinh/nhiep-anh-1-ngay)
 - **Mã lộ trình**: `nhiep-anh-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 5
-- **Mô tả hành trình**: 1 ngày săn ảnh di sản và nhịp sống sông nước: đón bình minh tươi sáng trên chợ nổi Trà Ôn, ghi hình khung cảnh vương quốc lò gạch nung Mang Thít, chụp cận cảnh xóm nghề gốm đỏ và cảnh chiều xuống bên cầu Mỹ Thuận.
+- **Mô tả hành trình**: 1 ngày săn ảnh di sản và nhịp sống sông nước: đón bình minh tươi sáng trên chợ nổi Trà Ôn, ghi hình khung cảnh làng nghề lò gạch nung Mang Thít, chụp cận cảnh xóm nghề gốm đỏ và cảnh chiều xuống bên cầu Mỹ Thuận.
 - **Các điểm dừng tiêu biểu**:  → Lò gạch Mang Thít →  →  → Chùa Phật Ngọc Xá Lợi
 
 ### [Wellness & thư giãn 2 ngày](https://vinhlong360.vn/lich-trinh/wellness-2-ngay)
 - **Mã lộ trình**: `wellness-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: 2 ngày wellness phục hồi sức khỏe: tập yoga đón bình minh trên sàn gỗ bờ sông Cổ Chiên, ăn các món chay thực dưỡng, ngâm chân thảo dược sả gừng, chèo xuồng tịnh dưỡng và tắm mát giữa dòng phù sa trong lành.
+- **Mô tả hành trình**: 2 ngày wellness phục hồi sức khỏe: tập yoga đón bình minh trên sàn gỗ bờ sông Cổ Chiên, ăn các món chay thực dưỡng, ngâm chân thảo dược sả gừng, chèo xuồng tịnh dưỡng và tắm mát bên dòng sông Cổ Chiên trong lành.
 - **Các điểm dừng tiêu biểu**:  → Cù lao An Bình →  → 
 
 ### [Tuyến đạp xe cù lao An Bình 1 ngày](https://vinhlong360.vn/lich-trinh/dap-xe-1-ngay)
@@ -2893,7 +2893,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Weekend getaway 2 ngày](https://vinhlong360.vn/lich-trinh/cuoi-tuan-2-ngay)
 - **Mã lộ trình**: `cuoi-tuan-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Kỳ nghỉ cuối tuần 2 ngày thư thái tại miệt vườn: vượt cầu Mỹ Thuận về xứ Vĩnh, ăn thử nem nướng, chèo xuồng ngắm hoàng hôn sông Cổ Chiên, nghỉ đêm resort sinh thái và quây quần bên nồi lẩu mắm đậm vị phong vị phù sa.
+- **Mô tả hành trình**: Kỳ nghỉ cuối tuần 2 ngày thư thái tại miệt vườn: vượt cầu Mỹ Thuận về xứ Vĩnh, ăn thử nem nướng, chèo xuồng ngắm hoàng hôn sông Cổ Chiên, nghỉ đêm resort sinh thái và quây quần bên nồi lẩu mắm đậm đà hương vị địa phương.
 - **Các điểm dừng tiêu biểu**: Chùa Phật Ngọc Xá Lợi → Cù lao An Bình → 
 
 ### [Tuyến 1 ngày: Xứ Dừa - Cồn Phụng](https://vinhlong360.vn/lich-trinh/tour-p01)
@@ -2923,7 +2923,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Mùa Tết: Chợ Lách - Lăng Ông - An Bình](https://vinhlong360.vn/lich-trinh/tour-p06)
 - **Mã lộ trình**: `tour-p06` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Tuyến du xuân mùa Tết cổ truyền: ngắm nhìn vương quốc hoa kiểng Cái Mơn - Chợ Lách nở hoa nhiều màu, thắp hương cầu an đầu năm tại Lăng Ông Trà Ôn và tận hưởng làn gió xuân trong lành giữa miệt vườn cù lao An Bình.
+- **Mô tả hành trình**: Tuyến du xuân mùa Tết cổ truyền: ngắm nhìn làng hoa kiểng Cái Mơn - Chợ Lách nở hoa nhiều màu, thắp hương cầu an đầu năm tại Lăng Ông Trà Ôn và tận hưởng làn gió xuân trong lành giữa miệt vườn cù lao An Bình.
 - **Các điểm dừng tiêu biểu**:  →  → 
 
 ### [Tuyến ẩm thực liên kết 3 tiểu vùng](https://vinhlong360.vn/lich-trinh/tour-p07)
