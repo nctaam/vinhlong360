@@ -140,7 +140,7 @@ export function useSmartItineraryPlanner() {
     const themeLabel = options.theme === 'heritage'
       ? 'di sản & làng nghề'
       : options.theme === 'cuisine'
-        ? 'ẩm thực bản địa'
+        ? 'ẩm thực địa phương'
         : options.theme === 'island'
           ? 'cù lao sông nước'
           : 'khám phá Vĩnh Long'

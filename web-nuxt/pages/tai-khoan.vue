@@ -49,7 +49,7 @@
       </section>
 
       <!-- Traveler Hub Navigation Tabs -->
-      <nav class="traveler-hub-tabs" aria-label="Điều hướng trung tâm lữ khách">
+      <nav class="traveler-hub-tabs" aria-label="Điều hướng tài khoản">
         <NuxtLink to="/lich-trinh" class="th-tab tab-journeys" aria-label="Chuyến đi & Lịch trình">
           <IconLine name="map" aria-hidden="true" />
           <span>Hành trình</span>

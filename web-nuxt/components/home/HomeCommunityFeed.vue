@@ -27,7 +27,7 @@
             <span>Xem chuyện người đi trước</span>
             <IconLine name="arrow-right" aria-hidden="true" />
           </NuxtLink>
-          <NuxtLink to="/cong-dong" class="btn btn-outline" data-color-role="action-secondary">
+          <NuxtLink to="/cong-dong?compose=1" class="btn btn-outline" data-color-role="action-secondary">
             <IconLine name="pin" aria-hidden="true" />
             <span>Chia sẻ kinh nghiệm</span>
           </NuxtLink>

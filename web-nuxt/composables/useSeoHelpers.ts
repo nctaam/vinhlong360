@@ -131,7 +131,7 @@ export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.touri
   : [
       {
         q: `Đi du lịch ${PROVINCE_NAME} mùa nào trong năm là đẹp nhất?`,
-        a: `Khí hậu sông nước tại ${PROVINCE_NAME} dễ chịu quanh năm; mùa khô và mùa nước nổi mỗi giai đoạn đều có sản vật, lễ hội và sinh hoạt miệt vườn đặc trưng.`,
+        a: `Khí hậu sông nước tại ${PROVINCE_NAME} dễ chịu quanh năm; mùa khô và mùa nước nổi mỗi giai đoạn đều có đặc sản, lễ hội và sinh hoạt miệt vườn đặc trưng.`,
       },
       {
         q: `Những điểm đến du lịch nổi bật nhất tại ${PROVINCE_NAME} gồm những nơi nào?`,
@@ -139,7 +139,7 @@ export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.touri
       },
       {
         q: `Phương tiện di chuyển phổ biến và thuận tiện nhất khi du lịch ${PROVINCE_NAME} là gì?`,
-        a: `Xe máy và ô tô thuận tiện kết nối các trục đường liên vùng, kết hợp đi đò sông hoặc xuồng chèo qua kênh rạch bản địa.`,
+        a: `Xe máy và ô tô thuận tiện kết nối các trục đường liên vùng, kết hợp đi đò sông hoặc xuồng chèo qua kênh rạch địa phương.`,
       },
     ])
 
@@ -1235,7 +1235,7 @@ export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchema
     },
     {
       q: 'Thông tin giờ mở cửa và số điện thoại trên danh bạ có được cập nhật thường xuyên không?',
-      a: 'Dữ liệu được Ban biên tập đối soát thực địa và tiếp nhận phản hồi cập nhật liên tục từ các chủ cơ sở kinh doanh và người dùng bản địa.',
+      a: 'Dữ liệu được Ban biên tập đối chiếu thường xuyên và tiếp nhận phản hồi cập nhật liên tục từ các chủ cơ sở kinh doanh và người dùng địa phương.',
     },
   ]
   const faqNode = buildFaqPageSchema(faqItems, `${pageUrl}#faq`)
@@ -1379,7 +1379,7 @@ export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = 
     },
     {
       q: 'Làm thế nào để xuất hiện trên bục vinh danh Top 3 thành viên tích cực?',
-      a: 'Thành viên cần duy trì các đóng góp chất lượng và đều đặn ở nhiều danh mục (đánh giá, bài viết, ảnh thực địa) để tích lũy điểm danh tiếng trong tuần, tháng hoặc toàn thời gian.',
+      a: 'Thành viên cần duy trì các đóng góp chất lượng và đều đặn ở nhiều danh mục (đánh giá, bài viết, ảnh chụp thực tế) để tích lũy điểm danh tiếng trong tuần, tháng hoặc toàn thời gian.',
     },
   ]
 
@@ -1524,7 +1524,7 @@ export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptio
   const defaultFaqs = [
     {
       q: `Quy định đối với việc chia sẻ bài viết, đánh giá và ảnh trên cộng đồng ${BRAND_NAME}?`,
-      a: 'Nội dung chia sẻ phải dựa trên ghi nhận thực tế, trung thực, tôn trọng văn hóa bản địa, không sao chép hình ảnh không thuộc quyền sở hữu, không phát tán thư rác hoặc thông tin sai lệch.',
+      a: 'Nội dung chia sẻ phải dựa trên ghi nhận thực tế, trung thực, tôn trọng văn hóa địa phương, không sao chép hình ảnh không thuộc quyền sở hữu, không phát tán thư rác hoặc thông tin sai lệch.',
     },
     {
       q: `Bản quyền đối với tư liệu và đồ thị dữ liệu trên ${BRAND_NAME} thuộc về ai?`,
@@ -1606,7 +1606,7 @@ export function buildInterestCategorySchemaGraph(options: InterestCategorySchema
     },
     {
       q: 'Thông tin về giờ mở cửa, địa chỉ và số điện thoại liên hệ có chính xác không?',
-      a: 'Mọi địa điểm trong danh mục đều được Ban biên tập đối soát thực địa, xác minh tọa độ số và cập nhật liên tục từ cộng đồng địa phương.',
+      a: 'Mọi địa điểm trong danh mục đều được Ban biên tập kiểm tra, xác minh vị trí và cập nhật liên tục từ cộng đồng địa phương.',
     },
   ]
 
@@ -1637,7 +1637,7 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
   const m = options.currentMonth || options.month || 1
   const pageUrl = options.canonicalUrl || canonicalUrl('/theo-mua')
   const title = `Tháng ${m}: đi đâu, ăn gì ở ${PROVINCE_NAME} — Lịch mùa vụ nông sản & sông nước`
-  const desc = `Những sản vật đang mùa, ngon nhất vào tháng ${m} tại ${PROVINCE_NAME} — trái cây, nông sản miệt vườn, và nhịp nước ${TERROIR_BASIN}.`
+  const desc = `Những đặc sản đang mùa, ngon nhất vào tháng ${m} tại ${PROVINCE_NAME} — trái cây, nông sản miệt vườn và điểm đến theo mùa.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1682,7 +1682,7 @@ export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): 
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
     name: `Đặc sản và điểm đến tháng ${m} tại ${PROVINCE_NAME}`,
-    description: `Danh mục sản vật và điểm đến ngon nhất vào tháng ${m}.`,
+    description: `Danh mục đặc sản và điểm đến ngon nhất vào tháng ${m}.`,
     numberOfItems: options.totalInSeason ?? (options.items?.length || 0),
     itemListElement: itemListElements,
   }
@@ -1733,7 +1733,7 @@ export interface FestivalEventSchemaOptions {
 export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/le-hoi')
   const total = options.totalCount ?? (options.events?.length || 0)
-  const title = `Lễ hội truyền thống ${PROVINCE_NAME} — Di sản văn hóa & lễ hội bản địa`
+  const title = `Lễ hội truyền thống ${PROVINCE_NAME} — Di sản văn hóa & lễ hội địa phương`
   const desc = `Lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
@@ -1849,8 +1849,8 @@ export interface OcopLedgerSchemaOptions {
 export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/ocop')
   const total = options.totalCount ?? (options.items?.length || 0)
-  const title = `Sản phẩm OCOP ${PROVINCE_NAME} — Sổ vàng vinh danh đặc sản quốc gia`
-  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_FULL_NAME.toLowerCase()} xếp hạng 3 đến 5 sao — nông sản sạch, thủ công mỹ nghệ và ẩm thực bản địa kiểm định chất lượng cao.`
+  const title = `Sản phẩm OCOP ${PROVINCE_NAME} — Danh mục đặc sản đạt chuẩn`
+  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_FULL_NAME.toLowerCase()} xếp hạng 3 đến 5 sao — nông sản sạch, thủ công mỹ nghệ và ẩm thực địa phương kiểm định chất lượng cao.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1963,8 +1963,8 @@ export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOpti
   const pageUrl = options.canonicalUrl || canonicalUrl('/san-pham')
   const total = options.totalCount ?? items.length
   const month = options.currentMonth || new Date().getMonth() + 1
-  const title = `Đặc sản & Sản phẩm ${PROVINCE_NAME} — Chợ phiên tháng ${month} đất phù sa`
-  const desc = `Trái cây nhiệt đới chính vụ, nông sản đạt chuẩn, đặc sản OCOP và quà quê bản địa ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const title = `Đặc sản & Sản phẩm ${PROVINCE_NAME} — Sản phẩm nổi bật tháng ${month}`
+  const desc = `Trái cây nhiệt đới chính vụ, nông sản đạt chuẩn, đặc sản OCOP và quà quê địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',

@@ -124,6 +124,35 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const account = readWeb('pages/tai-khoan.vue')
     expect(account).not.toContain('lớp ổn định')
+    expect(account).not.toContain('trung tâm lữ khách')
+
+    const constants = readWeb('composables/useConstants.ts')
+    expect(constants).not.toContain('Món ngon bản địa')
+    expect(constants).not.toContain('đời sống bản địa')
+
+    const plannerComposable = readWeb('composables/useSmartItineraryPlanner.ts')
+    expect(plannerComposable).not.toContain('ẩm thực bản địa')
+
+    const seoHelpers = readWeb('composables/useSeoHelpers.ts')
+    for (const banned of [
+      'kênh rạch bản địa',
+      'đối soát thực địa',
+      'người dùng bản địa',
+      'ảnh thực địa',
+      'văn hóa bản địa',
+      'lễ hội bản địa',
+      'ẩm thực bản địa',
+      'quà quê bản địa',
+      'sản vật đang mùa',
+      'Danh mục sản vật',
+      'Sổ vàng vinh danh đặc sản quốc gia',
+      'đất phù sa',
+    ]) {
+      expect(seoHelpers, `useSeoHelpers.ts should not contain "${banned}"`).not.toContain(banned)
+    }
+
+    const communityFeed = readWeb('components/home/HomeCommunityFeed.vue')
+    expect(communityFeed).toContain('to="/cong-dong?compose=1"')
 
     const home = readWeb('pages/index.vue')
     expect(home).not.toContain('Bản đồ thực địa')
@@ -152,6 +181,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(hasVisitMatch![0]).toContain('a?.vehicle_access')
     expect(hasVisitMatch![0]).toContain('a?.parking')
     expect(detail).toContain('const priceText = a.price_range || a.price')
+    expect(detail).not.toContain('HeroImageRef')
 
     const kbyg = readWeb('components/KnowBeforeYouGo.vue')
     expect(kbyg).not.toContain('a.heritage_level')

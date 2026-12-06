@@ -546,7 +546,7 @@ import { resolveFreshnessStatus, resolveRegionalAccent, resolveSourceTier } from
 import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
 import SourceTrustDrawer from '~/components/SourceTrustDrawer.vue'
-import { useDetailHeroTransition, type HeroImageRef } from '~/composables/useDetailHeroTransition'
+import { useDetailHeroTransition } from '~/composables/useDetailHeroTransition'
 
 interface LaunchEntityCarrier extends Entity {
   readonly __launchGeneration: number
