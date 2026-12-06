@@ -244,7 +244,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Long Đức](https://vinhlong360.vn/dia-diem/p-long-duc)
 - **Mã ID**: `p-long-duc` | **Phân loại**: `place` | **Địa bàn**: p-long-duc | **Tọa độ**: [9.9763, 106.3446]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Thuộc TP Trà Vinh (trước 7-2025) trước đợt sắp xếp, Phường 4 và xã Long Đức nay nhập lại thành Phường Long Đức của tỉnh Vĩnh Long.
+- **Tóm lược**: Thuộc địa bàn TP Trà Vinh trước tháng 7/2025, Phường 4 và xã Long Đức nay nhập lại thành Phường Long Đức của tỉnh Vĩnh Long.
 
 #### [Phường Mỏ Cày](https://vinhlong360.vn/dia-diem/p-mo-cay)
 - **Mã ID**: `p-mo-cay` | **Phân loại**: `place` | **Địa bàn**: p-mo-cay | **Tọa độ**: [10.0711, 106.3585]
@@ -357,7 +357,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Maison du Pays de Bến Tre](https://vinhlong360.vn/dia-diem/maison-du-pays-de-ben-tre)
 - **Mã ID**: `maison-du-pays-de-ben-tre` | **Phân loại**: `accommodation` | **Địa bàn**: xa-tan-hao | **Tọa độ**: [10.1041, 106.4451]
 - **Ảnh tư liệu ghi nguồn**: Ánh Nguyệt · Báo Đồng Khởi (Tư liệu báo chí / Báo Đồng Khởi)
-- **Tóm lược**: Homestay Maison du Pays de Bến Tre, tại Xã Thạnh Phú Đông, tỉnh Vĩnh Long.
+- **Tóm lược**: Homestay Maison du Pays de Bến Tre tại Xã Tân Hào, tỉnh Vĩnh Long (vùng Thạnh Phú Đông, Giồng Trôm trước tháng 7/2025), đạt chứng nhận Homestay ASEAN 2025.
 
 #### [Mắm bò hóc (Prohok)](https://vinhlong360.vn/dia-diem/mam-bo-hoc-prohok)
 - **Mã ID**: `mam-bo-hoc-prohok` | **Phân loại**: `product` | **Địa bàn**: xa-nhi-long | **Tọa độ**: [10.0260, 106.2930]
@@ -454,7 +454,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Phường Tập Ngãi](https://vinhlong360.vn/dia-diem/p-tap-ngai)
 - **Mã ID**: `p-tap-ngai` | **Phân loại**: `place` | **Địa bàn**: p-tap-ngai | **Tọa độ**: [9.8416, 106.2184]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Hai xã cũ Hiếu Tử và Tập Ngãi của vùng Tiểu Cần (trước 7-2025) trước đây nhập lại thành phường Tập Ngãi thuộc tỉnh Vĩnh Long, mã hành chính 29365.
+- **Tóm lược**: Hai xã cũ Hiếu Tử và Tập Ngãi thuộc địa bàn Tiểu Cần trước tháng 7/2025 nhập lại thành phường Tập Ngãi thuộc tỉnh Vĩnh Long, mã hành chính 29365.
 
 #### [Phường Thanh Đức](https://vinhlong360.vn/dia-diem/p-thanh-duc)
 - **Mã ID**: `p-thanh-duc` | **Phân loại**: `place` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2438, 106.0044]
@@ -706,7 +706,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Mã ID**: `xa-long-huu` | **Phân loại**: `place` | **Địa bàn**: xa-long-huu | **Tọa độ**: [9.7039, 106.5329]
 - **Ảnh tư liệu ghi nguồn**: Tư liệu Báo Sài Gòn Giải Phóng · Báo Sài Gòn Giải Phóng (Trích dẫn tư liệu báo chí chính thống — Báo Sài Gòn Giải Phóng)
 - **Nguồn truy vết**: https://www.sggp.org.vn/vinh-long-moi-goi-dau-tu-10-du-an-nang-luong-hon-55000-ty-dong-post825550.html
-- **Tóm lược**: Hai xã cũ của khu vực Duyên Hải (trước 7-2025) trước sắp xếp — Long Hữu và Hiệp Thạnh — nhập làm một thành xã Long Hữu, nay thuộc tỉnh Vĩnh Long.
+- **Tóm lược**: Hai xã cũ thuộc địa bàn Duyên Hải trước tháng 7/2025 — Long Hữu và Hiệp Thạnh — nhập làm một thành xã Long Hữu, nay thuộc tỉnh Vĩnh Long.
 
 #### [Xã Long Thành](https://vinhlong360.vn/dia-diem/xa-long-thanh)
 - **Mã ID**: `xa-long-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-long-thanh | **Tọa độ**: [9.5975, 106.4351]
@@ -722,7 +722,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Lục Sĩ Thành](https://vinhlong360.vn/dia-diem/xa-luc-si-thanh)
 - **Mã ID**: `xa-luc-si-thanh` | **Phân loại**: `place` | **Địa bàn**: xa-luc-si-thanh | **Tọa độ**: [10.0040, 105.9440]
 - **Ảnh tư liệu ghi nguồn**: Quang Thuần · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Thuộc vùng Trà Ôn (trước 7-2025) trước sắp xếp, hai xã Phú Thành và Lục Sĩ Thành nay về chung một tên: xã Lục Sĩ Thành, tỉnh Vĩnh Long.
+- **Tóm lược**: Thuộc địa bàn Trà Ôn trước tháng 7/2025, hai xã Phú Thành và Lục Sĩ Thành nay về chung một tên: xã Lục Sĩ Thành, tỉnh Vĩnh Long.
 
 #### [Xã Lương Hòa](https://vinhlong360.vn/dia-diem/xa-luong-hoa)
 - **Mã ID**: `xa-luong-hoa` | **Phân loại**: `place` | **Địa bàn**: xa-luong-hoa | **Tọa độ**: [10.2135, 106.4457]
@@ -893,7 +893,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Xã Tập Sơn](https://vinhlong360.vn/dia-diem/xa-tap-son)
 - **Mã ID**: `xa-tap-son` | **Phân loại**: `place` | **Địa bàn**: xa-tap-son | **Tọa độ**: [9.7571, 106.2842]
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Từ ba xã cũ Tân Sơn, Phước Hưng và Tập Sơn của vùng Trà Cú (trước 7-2025) trước đây, xã Tập Sơn mới ra đời, nay thuộc tỉnh Vĩnh Long.
+- **Tóm lược**: Từ ba xã cũ Tân Sơn, Phước Hưng và Tập Sơn thuộc địa bàn Trà Cú trước tháng 7/2025, xã Tập Sơn mới ra đời, nay thuộc tỉnh Vĩnh Long.
 
 #### [Xã Thạnh Hải](https://vinhlong360.vn/dia-diem/xa-thanh-hai)
 - **Mã ID**: `xa-thanh-hai` | **Phân loại**: `place` | **Địa bàn**: xa-thanh-hai | **Tọa độ**: [9.8450, 106.6350]
@@ -1069,7 +1069,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Ông Tống Hữu Định (1869–1932), bút hiệu Tịnh Trai, thường gọi Thầy Phó Mười Hai, khởi xướng thử nghiệm Ca ra bộ giai đoạn 1916–1918 giúp hình thành sân khấu cải lương.
 
 #### [Trần Quang Quờn](https://vinhlong360.vn/dia-diem/tran-quang-quon)
-- **Mã ID**: `tran-quang-quon` | **Phân loại**: `person` | **Địa bàn**: p-long-chau | **Tọa độ**: [10.2539, 105.9722]
+- **Mã ID**: `tran-quang-quon` | **Phân loại**: `person` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2438, 106.0044]
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Báo Vĩnh Long · Báo Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Báo Vĩnh Long)
 - **Nguồn truy vết**: https://baovinhlong.com.vn/van-hoa-giai-tri/202510/van-nghe-si-tri-an-coi-nguon-khoi-day-khat-vong-sang-tao-aaa009b/
 - **Tóm lược**: Nhạc sư Trần Quang Quờn (1875–1946), quê làng Thiềng Đức (Vĩnh Long), thường gọi Kinh lịch Quờn, là thủ lĩnh nhóm đờn ca tài tử miền Tây đầu thế kỷ XX.
@@ -2563,7 +2563,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 #### [Sông Mang Thít](https://vinhlong360.vn/dia-diem/song-mang-thit-vinh-long)
 - **Mã ID**: `song-mang-thit-vinh-long` | **Phân loại**: `nature` | **Địa bàn**: xa-cai-nhum | **Tọa độ**: [10.1276, 106.1022]
 - **Ảnh tư liệu ghi nguồn**: Trần Phước · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Chảy 47 km nối sông Tiền với sông Cổ Chiên theo hướng đông — tây, sông Mang Thít mang theo phù sa bồi thành vỉa đất sét dẻo dọc hai bờ — chính lớp đất sét ấy nuôi hơn 3.000 lò gạch nung suốt thời hoàng kim thập niên 1960–1980. "Vương quốc lò gạch" lớn nhất Đồng bằng sông Cửu Long, nghề truyền thống hơn một thế kỷ nay đang chuyển mình thành điểm du lịch di sản.
+- **Tóm lược**: Chảy 47 km nối sông Tiền với sông Cổ Chiên theo hướng đông — tây, sông Mang Thít mang theo phù sa bồi thành vỉa đất sét dẻo dọc hai bờ — chính lớp đất sét ấy nuôi hơn 3.000 lò gạch nung suốt thời hoàng kim thập niên 1960–1980. vùng sản xuất gạch gốm đỏ quy mô lớn tại Đồng bằng sông Cửu Long, nghề truyền thống hơn một thế kỷ nay đang chuyển mình thành điểm du lịch di sản.
 
 #### [Đuông Dừa](https://vinhlong360.vn/dia-diem/duong-dua)
 - **Mã ID**: `duong-dua` | **Phân loại**: `dish` | **Địa bàn**: p-phu-tan | **Tọa độ**: [10.2693, 106.3963]
@@ -2822,14 +2822,14 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  → Làng nghề sản xuất chỉ xơ dừa An Thạnh →  →  → 
 
 ### [Tuyến ẩm thực Vĩnh Long 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-vinh-long-1-ngay)
-- **Mã lộ trình**: `food-tour-vinh-long-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 2
-- **Mô tả hành trình**: Một ngày ăn thử các món quen thuộc của Vĩnh Long: mở màn với bún mắm cá linh đậm vị, ăn nhẹ cơm tấm sườn nướng, trưa cuốn nem nướng bánh hỏi, chiều ăn bò tơ nướng ngói, dạo chợ đêm nhộn nhịp và tráng miệng chè bưởi ngọt ngào.
-- **Các điểm dừng tiêu biểu**:  → 
+- **Mã lộ trình**: `food-tour-vinh-long-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
+- **Mô tả hành trình**: Một ngày ăn các món địa phương Vĩnh Long quanh khu vực trung tâm và cù lao An Bình: sáng ăn bún mắm cá linh, trưa dùng cá tai tượng chiên xù và bánh xèo củ hủ dừa, chiều mua mứt me Cái Vồn làm quà.
+- **Các điểm dừng tiêu biểu**:  →  →  → 
 
 ### [Tuyến ẩm thực vùng Bến Tre 1 ngày](https://vinhlong360.vn/lich-trinh/food-tour-ben-tre-1-ngay)
-- **Mã lộ trình**: `food-tour-ben-tre-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: Một ngày ăn các món quen thuộc xứ dừa: ăn sáng bánh canh bột xắt vịt xiêm ngậy béo nước cốt dừa, trưa ăn bánh xèo tôm nhảy giòn rụm, chiều tự tay làm kẹo dừa Mỏ Cày, uống nước dừa xiêm ngọt thanh và tối ăn chè chuối nướng dậy mùi thơm.
-- **Các điểm dừng tiêu biểu**:  →  → Làng nghề sản xuất chỉ xơ dừa An Thạnh → 
+- **Mã lộ trình**: `food-tour-ben-tre-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 5
+- **Mô tả hành trình**: Một ngày ăn các món đặc trưng vùng Bến Tre cũ: ăn sáng bánh canh bột xắt vịt xiêm, trưa dùng tôm hấp nước dừa và hủ tiếu pate Bến Tre, chiều ghé làng nghề dừa và uống nước dừa xiêm tươi.
+- **Các điểm dừng tiêu biểu**:  →  →  →  → 
 
 ### [Vĩnh Long + Bến Tre 2 ngày](https://vinhlong360.vn/lich-trinh/vinh-long-ben-tre-2-ngay)
 - **Mã lộ trình**: `vinh-long-ben-tre-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 7
@@ -2873,8 +2873,8 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Ba lô tiết kiệm 3 ngày](https://vinhlong360.vn/lich-trinh/ba-lo-budget-3-ngay)
 - **Mã lộ trình**: `ba-lo-budget-3-ngay` | **Thời lượng**: 3 ngày | **Số điểm dừng**: 8
-- **Mô tả hành trình**: Lịch trình 3 ngày đi phà và xe buýt tiết kiệm qua 3 tiểu vùng: đi phà vượt sông Cổ Chiên, đạp xe đường đan cù lao An Bình, ăn cơm tấm bình dân, nghỉ homestay miệt vườn, dạo phố Bến Tre và viếng Chùa Âng Trà Vinh dưới 1,5 triệu đồng.
-- **Các điểm dừng tiêu biểu**: Cù lao An Bình →  →  →  →  → Maison du Pays de Bến Tre →  → 
+- **Mô tả hành trình**: Lịch trình 3 ngày đi phà và xe buýt tiết kiệm qua 3 tiểu vùng: đi phà qua cù lao An Bình, ăn bún mắm bình dân, nghỉ homestay miệt vườn, sang Bến Tre thăm làng nghề dừa và thăm Ao Bà Om – Chùa Âng Trà Vinh.
+- **Các điểm dừng tiêu biểu**:  →  →  →  →  →  →  → 
 
 ### [Tuyến chụp ảnh sông nước và làng nghề 1 ngày](https://vinhlong360.vn/lich-trinh/nhiep-anh-1-ngay)
 - **Mã lộ trình**: `nhiep-anh-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 5
@@ -2888,8 +2888,8 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Tuyến đạp xe cù lao An Bình 1 ngày](https://vinhlong360.vn/lich-trinh/dap-xe-1-ngay)
 - **Mã lộ trình**: `dap-xe-1-ngay` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Tuyến đạp xe 20–30 km qua các đường đan cù lao An Bình: vượt sông Cổ Chiên bằng phà, đạp xe thong thả qua đường đan rợp bóng vườn cây, ăn thử bánh xèo giòn rụm và uống nước dừa tươi ngọt thanh giữa không gian sông nước tĩnh lặng.
-- **Các điểm dừng tiêu biểu**: Cù lao An Bình →  → 
+- **Mô tả hành trình**: Tuyến đạp xe 20–30 km qua các đường đan cù lao An Bình: qua phà An Bình vượt sông Cổ Chiên, đạp xe dưới tán vườn cây ăn trái, ăn trưa bánh xèo cuốn rau vườn và nghỉ chân tại nhà vườn địa phương.
+- **Các điểm dừng tiêu biểu**:  →  → 
 
 ### [Weekend getaway 2 ngày](https://vinhlong360.vn/lich-trinh/cuoi-tuan-2-ngay)
 - **Mã lộ trình**: `cuoi-tuan-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 3
@@ -2897,9 +2897,9 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Các điểm dừng tiêu biểu**: Chùa Phật Ngọc Xá Lợi → Cù lao An Bình → 
 
 ### [Tuyến 1 ngày: Xứ Dừa - Cồn Phụng](https://vinhlong360.vn/lich-trinh/tour-p01)
-- **Mã lộ trình**: `tour-p01` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 5
-- **Mô tả hành trình**: Tuyến 1 ngày từ Cồn Phụng đến khu vực Mỏ Cày và Trà Vinh: viếng đình cổ Bình Phụng, xem công đoạn ngào kẹo dừa Mỏ Cày, viếng lễ di tích tâm linh Chùa Âng, nghe đờn ca tài tử Nam Bộ và vui chơi sông nước tại khu du lịch Lan Vương.
-- **Các điểm dừng tiêu biểu**:  →  →  →  → 
+- **Mã lộ trình**: `tour-p01` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
+- **Mô tả hành trình**: Tuyến 1 ngày đi vùng Bến Tre cũ và Cồn Phụng: tham quan khu di tích Cồn Phụng trên sông Tiền, xem nghề làm kẹo dừa truyền thống, ghé Bảo tàng Bến Tre và chèo xuồng tại khu du lịch Lan Vương.
+- **Các điểm dừng tiêu biểu**:  →  →  → 
 
 ### [Tuyến 2N1Đ: An Bình - Mang Thít - Chợ Lách](https://vinhlong360.vn/lich-trinh/tour-p02)
 - **Mã lộ trình**: `tour-p02` | **Thời lượng**: 2 ngày 1 đêm | **Số điểm dừng**: 4
@@ -2908,7 +2908,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Tuyến 2N1Đ: Khmer Trà Vinh - Dừa sáp - Ba Động](https://vinhlong360.vn/lich-trinh/tour-p03)
 - **Mã lộ trình**: `tour-p03` | **Thời lượng**: 2 ngày 1 đêm | **Số điểm dừng**: 5
-- **Mô tả hành trình**: Tuyến 2 ngày 1 đêm tham quan di sản Khmer và ven biển Trà Vinh cũ: đi bộ thắng cảnh Ao Bà Om, viếng Chùa Hang Kompong Chray, tìm hiểu hiện vật bảo tàng, ăn thử đặc sản dừa sáp Cầu Kè và đón gió biển mặn mòi tại bãi tắm Ba Động.
+- **Mô tả hành trình**: Tuyến 2 ngày 1 đêm thăm di sản Khmer và vùng ven biển Trà Vinh cũ: dạo quanh Ao Bà Om, tham quan Bảo tàng Văn hóa Dân tộc Khmer và Chùa Hang, ăn thử dừa sáp Cầu Kè và đón gió biển Ba Động.
 - **Các điểm dừng tiêu biểu**:  →  →  →  → 
 
 ### [Tuyến 3N2Đ: Tam giác từ sông ra biển](https://vinhlong360.vn/lich-trinh/tour-p04)
@@ -2938,13 +2938,13 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Phototrip: Gốm đỏ - Ao Bà Om - Ba Động](https://vinhlong360.vn/lich-trinh/tour-p09)
 - **Mã lộ trình**: `tour-p09` | **Thời lượng**: 1–2 ngày | **Số điểm dừng**: 3
-- **Mô tả hành trình**: Phototrip chuyên đề săn ảnh nghệ thuật: bắt trọn khoảnh khắc khói lò gạch gốm đỏ Mang Thít bên sông Thầy Cai, chụp rễ cây cổ thụ ma mị quanh Ao Bà Om và ngắm hoàng hôn tươi sáng trên bãi biển Ba Động duyên hải.
+- **Mô tả hành trình**: Tuyến chụp ảnh 1–2 ngày kết nối làng nghề và duyên hải: ghi lại ánh nắng sớm bên các lò gạch gốm đỏ Mang Thít dọc kênh Thầy Cai, chụp hàng cây dầu, sao cổ thụ quanh mặt hồ Ao Bà Om và khung cảnh cánh đồng điện gió ven biển Ba Động.
 - **Các điểm dừng tiêu biểu**:  →  → 
 
 ### [Tuyến 1 ngày gắn kết đội nhóm vùng Bến Tre](https://vinhlong360.vn/lich-trinh/tour-p10)
 - **Mã lộ trình**: `tour-p10` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: Tuyến 1 ngày sinh hoạt tập thể tại vùng Bến Tre cũ: sinh hoạt tập thể gắn kết đội ngũ tại khu sinh thái, thăm di tích lịch sử Đình Long Phụng, dùng bữa trưa món dân gian và đi bộ viếng lễ Chùa Lò Gạch thanh tịnh.
-- **Các điểm dừng tiêu biểu**:  →  → Bảo tàng Bến Tre → 
+- **Mô tả hành trình**: Tuyến 1 ngày sinh hoạt tập thể tại khu vực Bến Tre cũ: thăm di tích Đình Long Phụng, xem nghề làm kẹo dừa tại cơ sở Thanh Long, tham quan Bảo tàng Bến Tre và viếng Chùa Viên Minh tại Phường An Hội.
+- **Các điểm dừng tiêu biểu**:  →  →  → 
 
 ### [Du lịch xanh cộng đồng](https://vinhlong360.vn/lich-trinh/tour-p11)
 - **Mã lộ trình**: `tour-p11` | **Thời lượng**: 1–2 ngày | **Số điểm dừng**: 3
@@ -2952,9 +2952,9 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Các điểm dừng tiêu biểu**:  →  → 
 
 ### [Tuyến tâm linh - lễ hội Nam Bộ](https://vinhlong360.vn/lich-trinh/tour-p12)
-- **Mã lộ trình**: `tour-p12` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 2
-- **Mô tả hành trình**: 1 ngày viếng lễ tâm linh và lễ hội cổ truyền: viếng Thất Phủ Miếu (Chùa Ông) lâu đời, tìm hiểu nghi thức Lễ hội Kỳ Yên đình làng, cảm nhận không khí tết Nguyên Tiêu tươi sáng và tham quan Chùa Khmer Phù Ly cổ kính bên bờ sông.
-- **Các điểm dừng tiêu biểu**:  → 
+- **Mã lộ trình**: `tour-p12` | **Thời lượng**: 1 ngày | **Số điểm dừng**: 3
+- **Mô tả hành trình**: 1 ngày tìm hiểu tín ngưỡng và lễ hội truyền thống tại Vĩnh Long: viếng Thất Phủ Miếu (Chùa Ông), tìm hiểu sinh hoạt Lễ hội Nguyên Tiêu và tham quan kiến trúc Phật giáo Nam tông Khmer tại Chùa Phù Ly.
+- **Các điểm dừng tiêu biểu**:  →  → 
 
 ## 4. Danh Mục 124/124 Xã/Phường Thuộc Tỉnh Vĩnh Long
 
@@ -3087,15 +3087,15 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 - **Tháng 1**: Tết Nguyên Đán — chợ hoa, bánh tét, đua ghe; Mùa bưởi Năm Roi chín rộ
 - **Tháng 2**: Lễ hội Chùa Bà (rằm tháng Giêng); Bắt đầu mùa xoài cát Hòa Lộc
-- **Tháng 3**: Lễ Chôl Chnăm Thmây (Tết Khmer) — chùa Trà Vinh; Mùa cam sành Tam Bình
-- **Tháng 4**: Mùa đờn ca tài tử — hòa nhạc sông nước; Mùa sầu riêng bắt đầu
+- **Tháng 3**: Lễ hội Văn Thánh Miếu (Xuân Đinh tháng 2 âm lịch); Mùa cam sành Tam Bình
+- **Tháng 4**: Lễ Chôl Chnăm Thmây (13–16/4 dương lịch) — các chùa Khmer Vĩnh Long; Mùa sầu riêng và thanh trà Bình Minh bắt đầu
 - **Tháng 5**: Mùa nước nổi bắt đầu — cảnh quan đẹp nhất; Mùa chôm chôm An Bình rộ
 - **Tháng 6**: Mùa chôm chôm & măng cụt chín rộ; Mùa mưa — chèo xuồng rạch An Bình
 - **Tháng 7**: Mùa nước nổi — lũ về, cá linh nhiều; Mùa cam sành vụ 2
-- **Tháng 8**: Lễ hội đua ghe Ngo — Trà Vinh; Mùa cá linh — đặc sản mùa nước nổi
+- **Tháng 8**: Lễ giỗ Phan Thanh Giản tại Văn Thánh Miếu (mùng 4–5/7 âm lịch); Mùa cá linh — đặc sản mùa nước nổi
 - **Tháng 9**: Tết Trung Thu — lồng đèn truyền thống; Mùa dừa sáp Cầu Kè
 - **Tháng 10**: Lễ Ok Om Bok (cúng trăng Khmer) — Trà Vinh; Mùa nước rút — hoa súng nở rộ
-- **Tháng 11**: Mùa trái cây đặc sản Vĩnh Long; Mùa quýt đường
+- **Tháng 11**: Lễ hội Ok Om Bok và đua ghe Ngo truyền thống (rằm tháng 10 âm lịch); Mùa quýt đường và trái cây cuối năm
 - **Tháng 12**: Mùa bưởi da xanh Bến Tre; Mùa du lịch cao điểm — nên đặt trước
 
 ## 6. Lịch Lễ Hội Truyền Thống & Sự Kiện Văn Hóa Vĩnh Long
