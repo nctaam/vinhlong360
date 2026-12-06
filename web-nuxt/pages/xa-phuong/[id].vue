@@ -212,7 +212,6 @@
 
         <div data-detail-region="related">
           <section v-if="data.tourism?.length" class="wp-sec">
-            <p class="wp-eyebrow"><IconLine name="pin" aria-hidden="true" /> Tham quan</p>
             <h2>Địa điểm tham quan <span class="cnt">({{ data.tourism.length }})</span></h2>
             <div class="wp-grid grid grid--asymmetric">
               <EntityCard v-for="e in data.tourism" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
@@ -221,7 +220,6 @@
 
           <section v-if="data.lodging?.length" class="wp-sec reveal">
             <div class="wp-divider" aria-hidden="true"></div>
-            <p class="wp-eyebrow"><IconLine name="home" aria-hidden="true" /> Nghỉ ngơi</p>
             <h2>Lưu trú <span class="cnt">({{ data.lodging.length }})</span></h2>
             <div class="wp-grid grid grid--asymmetric">
               <EntityCard v-for="e in data.lodging" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
@@ -230,7 +228,6 @@
 
           <section v-if="data.products?.length" class="wp-sec reveal">
             <div class="wp-divider" aria-hidden="true"></div>
-            <p class="wp-eyebrow"><IconLine name="gift" aria-hidden="true" /> Đặc sản</p>
             <h2>Đặc sản &amp; sản phẩm <span class="cnt">({{ data.products.length }})</span></h2>
             <div class="wp-grid grid grid--asymmetric">
               <EntityCard v-for="e in data.products" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
@@ -240,8 +237,8 @@
           <div v-if="!totalContent" class="wp-empty-card" data-ward-unvisited-state>
             <div class="wp-empty-motif" aria-hidden="true"></div>
             <IconLine class="wp-empty-icon" name="compass" aria-hidden="true" />
-            <p class="wp-empty-title">Địa bàn đang tiếp tục cập nhật dữ liệu thực địa</p>
-            <p class="wp-empty-msg">{{ data.place.name }} giữ nhịp sống sinh hoạt thường ngày vùng sông nước Vĩnh Long. Dữ liệu thực địa, di tích và sản vật bản xứ đang được đội ngũ ghi nhận liên tục.</p>
+            <p class="wp-empty-title">Thông tin địa bàn đang được cập nhật</p>
+            <p class="wp-empty-msg">Chưa có điểm tham quan hay đặc sản nào được đăng tải tại {{ data.place.name }}. Ban biên tập đang tiếp tục bổ sung dữ liệu địa phương.</p>
             <div class="wp-empty-actions">
               <NuxtLink to="/danh-ba" class="btn btn-outline btn-sm"><IconLine name="landmark" aria-hidden="true" /> Danh bạ hành chính</NuxtLink>
               <NuxtLink to="/ban-do" class="btn btn-primary btn-sm"><IconLine name="map" aria-hidden="true" /> Xem vị trí trên bản đồ</NuxtLink>
@@ -823,7 +820,6 @@ useHead({
 /* Sections */
 .wp-sec { margin-bottom: var(--space-6); }
 .wp-divider { height: 0; border-top: .5px dashed var(--line); margin: var(--space-8) 0 var(--space-6); }
-.wp-eyebrow { font-size: var(--text-xs); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-brand); margin: 0 0 var(--space-1); }
 .wp-sec h2 { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
 .cnt { color: rgba(var(--color-action-rgb), .7); font-weight: var(--weight-medium); font-size: var(--text-sm); }
 .dark .cnt { color: rgba(var(--color-action-rgb), .85); }

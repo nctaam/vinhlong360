@@ -23,7 +23,8 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
 
     it('F4-2: documents the 3-tier fact-checking methodology across official, academic, and field witnesses', () => {
       const src = doc('pages/gioi-thieu.vue')
-      expect(src).toContain('Quy trình thẩm định dữ liệu 3 tầng (3-Tier Fact-Checking)')
+      expect(src).toContain('Quy trình thẩm định dữ liệu 3 tầng')
+      expect(src).not.toContain('3-Tier Fact-Checking')
       // Tier 1: State Authority & Legal Sources
       expect(src).toContain('Tầng 1 (Nguồn thẩm quyền Nhà nước &amp; Pháp lý)')
       expect(src).toContain('.gov.vn')
@@ -44,7 +45,9 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(srcAbout).toContain('Minh bạch kiểm tra thực tế &amp; Nhãn nguồn thông tin')
       expect(srcAbout).toContain('mốc thời gian')
       expect(srcAbout).toContain('Chưa kiểm tra trực tiếp')
-      expect(srcAbout).toContain('graceful collapse')
+      expect(srcAbout).toContain('tự động ẩn mục còn thiếu')
+      expect(srcAbout).not.toContain('CLAUDE.md')
+      expect(srcAbout).not.toContain('graceful collapse')
 
       const srcContact = doc('pages/lien-he.vue')
       expect(srcContact).toContain('<SourceMark tier="official" />')
@@ -54,7 +57,8 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       const src = doc('pages/lien-he.vue')
       expect(src).toContain('card-correction')
       expect(src).toContain('card-correction--prominent')
-      expect(src).toContain('Trách nhiệm giải trình · Ombudsman')
+      expect(src).toContain('Tiếp nhận &amp; kiểm chứng góp ý')
+      expect(src).not.toContain('Ombudsman')
       expect(src).toContain('Sửa thông tin chưa đúng')
       expect(src).toContain('to="/yeu-cau/sua-thong-tin"')
       expect(src).toContain('to="/yeu-cau/tra-cuu"')
@@ -156,7 +160,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(srcAbout).toContain('to="/yeu-cau/sua-thong-tin"')
 
       const srcContact = doc('pages/lien-he.vue')
-      expect(srcContact).toContain('Mọi đề xuất đính chính di tích, toạ độ thực địa')
+      expect(srcContact).toContain('Mọi đề xuất đính chính di tích, vị trí bản đồ')
 
       const srcIntake = doc('pages/yeu-cau/sua-thong-tin.vue')
       // Intake form receives entity and field parameters

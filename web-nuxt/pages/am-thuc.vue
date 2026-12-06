@@ -5,7 +5,7 @@
     <!-- Hero — Culinary Editorial -->
     <section class="wake-hero cat-dish" :aria-label="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`">
       <div class="wake-hero-inner">
-        <p class="wake-hero-eyebrow">{{ PROVINCE_CONFIG.identity.provinceFullName.toUpperCase() }} · ẨM THỰC BẢN ĐỊA &amp; ĐẶC SẢN MIỆT VƯỜN</p>
+        <p class="wake-hero-eyebrow">{{ PROVINCE_CONFIG.identity.provinceFullName.toUpperCase() }} · ẨM THỰC ĐỊA PHƯƠNG &amp; ĐẶC SẢN MIỆT VƯỜN</p>
         <h1 class="wake-hero-title">Ẩm thực sông nước {{ PROVINCE_CONFIG.identity.provinceName }}</h1>
         <p class="wake-hero-sub">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
       </div>
@@ -16,7 +16,7 @@
         </div>
         <div v-if="dishCount" class="stat-item">
           <CountUp :value="dishCount" class="stat-num" />
-          <span class="stat-label">món ăn bản địa</span>
+          <span class="stat-label">món ăn địa phương</span>
         </div>
         <div v-if="productCount" class="stat-item">
           <CountUp :value="productCount" class="stat-num" />
@@ -64,7 +64,7 @@
             :aria-pressed="typeFilter === 'dish'"
             @click="typeFilter = 'dish'"
           >
-            <IconLine name="bowl" /> Món ăn bản địa
+            <IconLine name="bowl" /> Món ăn địa phương
           </button>
           <button
             type="button"
@@ -89,7 +89,7 @@
               <button type="button" class="afl-remove" aria-label="Bỏ lọc vùng" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <span v-if="typeFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ typeFilter === 'dish' ? 'Món ăn bản địa' : 'Đặc sản làm quà' }}</span>
+              <span class="afl-text">{{ typeFilter === 'dish' ? 'Món ăn địa phương' : 'Đặc sản làm quà' }}</span>
               <button type="button" class="afl-remove" aria-label="Bỏ lọc loại" @click="typeFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
@@ -121,7 +121,7 @@
       >
         <template v-for="(e, i) in visible" :key="e.id">
           <div v-if="i > 0 && i % 9 === 0" class="cuisine-divider reveal" role="presentation" aria-hidden="true">
-            <span class="cuisine-divider-label">Hương vị tiếp nối · {{ dividerFact(i) }}</span>
+            <span class="cuisine-divider-label">Gợi ý thêm · {{ dividerFact(i) }}</span>
           </div>
           <EntityCard :entity="e" color-recipe="tri-region-v1" />
         </template>
@@ -151,7 +151,6 @@
       <div class="sediment-head">
         <h2>{{ PROVINCE_CONFIG.home.culinaryTrail.title }}</h2>
       </div>
-      <p class="section-desc">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
       <div class="cuisine-triad">
         <article v-for="(dish, idx) in signatureHighlights" :key="dish.id" class="cuisine-tile">
           <div class="cuisine-tile-media">
@@ -170,20 +169,19 @@
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Nét riêng ẩm thực miệt vườn sông nước</h2></div>
       <div class="editorial-body drop-cap">
-        <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) gắn liền với nguồn sản vật theo chu kỳ mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
+        <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) gắn liền với nguồn nguyên liệu theo mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
       </div>
       <CatalogInterstitial
-        :fact="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} quy tụ nhiều món ngon và đặc sản truyền thống bản địa được ban biên tập tổng hợp và cập nhật liên tục.`"
+        :fact="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} quy tụ nhiều món ngon và đặc sản truyền thống được tổng hợp và cập nhật thường xuyên.`"
         icon-name="award"
         variant="warm"
-        :links="[{ to: '/san-pham', label: 'Xem sản vật OCOP' }, { to: '/theo-mua', label: 'Ẩm thực theo mùa' }]"
+        :links="[{ to: '/san-pham', label: 'Xem đặc sản OCOP' }, { to: '/theo-mua', label: 'Ẩm thực theo mùa' }]"
       />
     </section>
 
     <!-- Cross-links -->
     <CatalogCrossLinks
       title="Khám phá tiếp theo"
-      subtitle="Trải nghiệm trọn vẹn văn hóa sông nước"
       :links="cuisineCrossLinks"
     />
   </section>
@@ -210,16 +208,11 @@ useSeoMeta({
 
 const signatureHighlights = PROVINCE_CONFIG.home.culinaryTrail.dishes.slice(0, 3)
 
-const culinaryAeoEntries = PROVINCE_CONFIG.home.culinaryTrail.dishes.map(dish => ({
-  heading: dish.name,
-  text: `${dish.reputableVenue} (${dish.origin} · mức giá tham khảo ${dish.priceRange}).`,
-}))
-
 const cuisineCrossLinks = computed(() => [
   {
     to: '/san-pham',
     label: 'Đặc sản & OCOP',
-    desc: 'Sản vật nông nghiệp, bánh mứt làm quà',
+    desc: 'Nông sản địa phương, bánh mứt làm quà',
     icon: 'gift',
   },
   {

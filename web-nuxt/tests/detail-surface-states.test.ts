@@ -204,4 +204,68 @@ describe('detail dossier surface states', () => {
     expect(parseDescriptionSections(`${summary} Vé: Miễn phí. Giờ mở cửa: 7:00–17:00.`, summary)).toEqual([])
     expect(parseDescriptionSections(`${summary} .`, summary)).toEqual([])
   })
+
+  it('does not duplicate hero heritage_level or sidebar parking inside KnowBeforeYouGo', async () => {
+    const onlyDupes = await mountSuspended(KnowBeforeYouGo, {
+      props: {
+        attributes: {
+          heritage_level: 'Di tích quốc gia',
+          parking: 'Bãi xe miễn phí',
+        },
+        entityType: 'attraction',
+      },
+      global: { stubs: { IconLine: true } },
+    })
+    wrappers.push(onlyDupes)
+    expect(onlyDupes.find('section.kbyg').exists()).toBe(false)
+
+    const withBooking = await mountSuspended(KnowBeforeYouGo, {
+      props: {
+        attributes: {
+          heritage_level: 'Di tích quốc gia',
+          parking: 'Bãi xe miễn phí',
+          booking_note: 'Nên liên hệ trước 1 ngày',
+        },
+        entityType: 'attraction',
+      },
+      global: { stubs: { IconLine: true } },
+    })
+    wrappers.push(withBooking)
+    const practical = withBooking.get('[data-kbyg-practical]')
+    expect(practical.text()).toContain('Đặt trước')
+    expect(practical.text()).toContain('Nên liên hệ trước 1 ngày')
+    expect(practical.text()).not.toContain('Xếp hạng di sản')
+    expect(practical.text()).not.toContain('Đậu xe')
+  })
+
+  it('does not duplicate DetailFoodSpecialties raw_material or households inside KnowBeforeYouGo for craft/food entities', async () => {
+    const craftDupesOnly = await mountSuspended(KnowBeforeYouGo, {
+      props: {
+        attributes: {
+          raw_material: 'Đất sét đỏ',
+          households: 'Hơn 100 hộ làm nghề',
+        },
+        entityType: 'craft_village',
+      },
+      global: { stubs: { IconLine: true } },
+    })
+    wrappers.push(craftDupesOnly)
+    expect(craftDupesOnly.find('section.kbyg').exists()).toBe(false)
+
+    const attractionFallback = await mountSuspended(KnowBeforeYouGo, {
+      props: {
+        attributes: {
+          raw_material: 'Gỗ sao',
+          households: '12 hộ',
+        },
+        entityType: 'attraction',
+      },
+      global: { stubs: { IconLine: true } },
+    })
+    wrappers.push(attractionFallback)
+    const practical = attractionFallback.get('[data-kbyg-practical]')
+    expect(practical.text()).toContain('Nguyên liệu')
+    expect(practical.text()).toContain('Gỗ sao')
+    expect(practical.text()).toContain('Quy mô làng nghề')
+  })
 })

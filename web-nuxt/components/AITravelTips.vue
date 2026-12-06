@@ -3,7 +3,7 @@
     <button type="button" class="ai-tips-header sediment-head" @click="toggle" :aria-expanded="expanded">
       <h3>Lưu ý khi tham quan</h3>
       <span class="ai-tips-header-right">
-        <span class="ai-label"><IconLine name="bulb" class="emoji-chip" /> Kinh nghiệm bản địa</span>
+        <span class="ai-label"><IconLine name="bulb" class="emoji-chip" /> Gợi ý tham quan</span>
         <span class="ai-toggle"><IconLine :name="expanded ? 'chevron-up' : 'chevron-down'" aria-hidden="true" /></span>
       </span>
     </button>

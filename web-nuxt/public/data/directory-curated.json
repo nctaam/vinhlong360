@@ -77,7 +77,7 @@
       "locality": "Phường 1, TP. Vĩnh Long",
       "address": "Số 1 Phan Bội Châu, Phường 1",
       "phone": "0270 3824 786",
-      "notes": "Không gian ẩm thực bờ sông Tiền lộng gió đối diện Khách sạn Cửu Long, phục vụ đặc sản cá tai tượng chiên xù và tôm càng sông.",
+      "notes": "Quán ăn ven bờ sông Tiền thoáng mát đối diện Khách sạn Cửu Long, phục vụ đặc sản cá tai tượng chiên xù và tôm càng sông.",
       "tag": "Nhà hàng bờ sông"
     },
     {
@@ -142,13 +142,13 @@
     },
     {
       "id": "heritage-bao-tang-ben-tre",
-      "name": "Bảo tàng Bến Tre (Địa hạt Bến Tre trước 7-2025)",
+      "name": "Bảo tàng Bến Tre (Khu vực Bến Tre trước 7-2025)",
       "lead": "Sở Văn hóa, Thể thao và Du lịch (Khu vực Bến Tre)",
       "locality": "Phường An Hội, tỉnh Vĩnh Long",
       "address": "Số 146 Hùng Vương, Phường An Hội",
       "phone": "0275 3823 580",
       "notes": "Tòa nhà kiến trúc Pháp cổ nhìn ra sông Bến Tre, nơi lưu giữ hơn 20.000 hiện vật lịch sử Phong trào Đồng Khởi và văn hóa xứ dừa.",
-      "tag": "Bảo tàng địa hạt"
+      "tag": "Bảo tàng địa phương"
     },
     {
       "id": "heritage-tran-dai-nghia-tambinh",
@@ -162,7 +162,7 @@
     },
     {
       "id": "heritage-dong-khoi-bentre",
-      "name": "Khu Di tích Quốc gia Đặc biệt Đồng Khởi (Địa hạt Bến Tre)",
+      "name": "Khu Di tích Quốc gia Đặc biệt Đồng Khởi (Khu vực Bến Tre)",
       "lead": "Ban Quản lý Di tích Đồng Khởi Định Thủy",
       "locality": "Xã Định Thủy, tỉnh Vĩnh Long",
       "address": "Đường Hà Huy Giáp, Xã Định Thủy, vùng Mỏ Cày Nam",
@@ -197,7 +197,7 @@
       "locality": "Xã An Bình, tỉnh Vĩnh Long",
       "address": "Ấp Bình Lương, Xã An Bình, Cù lao An Bình",
       "phone": "0270 3858 965",
-      "notes": "Ngôi cổ tự hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tinh xảo.",
+      "notes": "Ngôi chùa cổ hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tỉ mỉ.",
       "tag": "Di tích Quốc gia"
     },
     {
@@ -207,12 +207,12 @@
       "locality": "Xã Ngãi Tứ, tỉnh Vĩnh Long",
       "address": "Ấp Đông Hậu, Xã Ngãi Tứ, vùng Tam Bình (Ven sông Hậu & QL54)",
       "phone": "0984 232 821",
-      "notes": "Di tích Lịch sử Cách mạng cấp Quốc gia, nổi tiếng với Vườn kinh Pháp Cú khắc trên 213 phiến đá xếp hình 8 lá bồ đề Bát Chánh Đạo.",
+      "notes": "Di tích Lịch sử Cách mạng cấp Quốc gia, có Vườn kinh Pháp Cú khắc trên 213 phiến đá xếp hình 8 lá bồ đề Bát Chánh Đạo.",
       "tag": "Di tích Quốc gia"
     },
     {
       "id": "heritage-con-phung-bentre",
-      "name": "Khu Du lịch Sinh thái & Di tích Cồn Phụng (Địa hạt Bến Tre)",
+      "name": "Khu Du lịch Sinh thái & Di tích Cồn Phụng (Khu vực Bến Tre)",
       "lead": "Phòng Điều hành Du lịch Cồn Phụng",
       "locality": "Xã An Khánh, tỉnh Vĩnh Long",
       "address": "199 Ấp An Thới A, Xã An Khánh, vùng Châu Thành (Chân cầu Rạch Miễu)",
@@ -225,10 +225,10 @@
       "name": "Chùa Kompongnikrodha (Chùa Hang Trà Vinh)",
       "lead": "Ban Quản trị Chùa Kompongnikrodha",
       "locality": "Thị trấn Châu Thành, tỉnh Vĩnh Long",
-      "address": "Khóm 4, Thị trấn Châu Thành, vùng Trà Vinh (Cổng vòm hình hang động cổ kính)",
+      "address": "Khóm 4, Xã Châu Thành, vùng Trà Vinh (Cổng vòm hình hang động lâu năm)",
       "phone": "0294 3872 384",
       "notes": "Ngôi chùa Khmer cổ khởi lập năm 1637, quen thuộc với xưởng điêu khắc gỗ thủ công của các chư tăng và đàn chim di trú trong rừng cây sao dầu cổ thụ.",
-      "tag": "Chùa Khmer cổ tự"
+      "tag": "Chùa Khmer cổ"
     },
     {
       "id": "heritage-van-thanh-mieu-vinhlong",
@@ -259,7 +259,7 @@
       "locality": "Xã An Bình, tỉnh Vĩnh Long",
       "address": "Tổ 14, Ấp An Thuận, Xã An Bình, Cù lao An Bình",
       "phone": "0270 6277 277",
-      "notes": "Khu sinh thái miệt vườn ven sông Tiền, vườn chôm chôm, dâu da, bưởi trĩu quả cùng các hoạt động tát mương bắt cá, chèo xuồng ba lá.",
+      "notes": "Khu sinh thái miệt vườn ven sông Tiền, vườn chôm chôm, dâu da, bưởi nhiều trái cùng các hoạt động tát mương bắt cá, chèo xuồng ba lá.",
       "tag": "Du lịch miệt vườn"
     },
     {
@@ -269,7 +269,7 @@
       "locality": "Xã Mỹ Hòa, tỉnh Vĩnh Long",
       "address": "Ven sông Hậu, Xã Mỹ Hòa",
       "phone": "0270 3851 123",
-      "notes": "Vựa bưởi Năm Roi không hạt ruột vàng mọng nước trĩu cành phù sa bãi bồi ven sông Hậu.",
+      "notes": "Vựa bưởi Năm Roi không hạt ruột vàng mọng nước sai quả phù sa bãi bồi ven sông Hậu.",
       "tag": "Bưởi Năm Roi PGI"
     },
     {
@@ -341,7 +341,7 @@
       "locality": "Xã Nhơn Phú, tỉnh Vĩnh Long",
       "address": "Bến đò Kênh Thầy Cai, Xã Nhơn Phú",
       "phone": "0270 3842 305",
-      "notes": "Tuyến đò dọc sông ngắm toàn cảnh tháp lò gạch đỏ gốm nung soi bóng dòng kênh lịch sử.",
+      "notes": "Tuyến đò dọc sông ngắm toàn cảnh tháp lò gạch đỏ gốm nung dọc dòng kênh lịch sử.",
       "tag": "Đò di sản"
     }
   ],

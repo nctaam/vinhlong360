@@ -259,7 +259,7 @@ describe('Adversarial Verification & Empirical Stress Harness (Moc 134)', () => 
     it('verifies empty collections in pages/da-luu.vue present terroir catalysts and authentic empty states', () => {
       const src = doc('pages/da-luu.vue')
       expect(src).toContain('class="saved-catalyst-box"')
-      expect(src).toContain('Hành trình sông nước của bạn chưa được đánh dấu')
+      expect(src).toContain('Bạn chưa lưu địa điểm nào')
       expect(src).toContain('Vương quốc gốm đỏ')
       expect(src).toContain('Cù lao An Bình miệt vườn sinh thái')
       expect(src).toContain('Chợ nổi ngã ba sông Hậu')

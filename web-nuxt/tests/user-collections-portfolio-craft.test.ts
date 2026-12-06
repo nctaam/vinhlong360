@@ -155,7 +155,7 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       expect(src).toContain('v-if="totalSaved === 0 && savedJourneyActions.length"')
       // Catalyst box provides starting points for the Delta
       expect(src).toContain('saved-catalyst-box')
-      expect(src).toContain('Hành trình sông nước của bạn chưa được đánh dấu')
+      expect(src).toContain('Bạn chưa lưu địa điểm nào')
       expect(src).toContain('/dia-diem?q=Mang+Thít')
       expect(src).toContain('/dia-diem?q=An+Bình')
       expect(src).toContain('/dia-diem?q=Trà+Ôn')

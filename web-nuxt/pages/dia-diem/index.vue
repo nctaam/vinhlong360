@@ -10,24 +10,21 @@
         <span class="catalog-hero-icon almanac-compass" aria-hidden="true" v-html="COMPASS_SVG"></span>
         <div>
           <h1>Danh bạ địa điểm</h1>
-          <p>Danh bạ điểm đến, đặc sản, làng nghề, lưu trú và di tích khắp tỉnh Vĩnh Long hợp nhất (gồm các vùng Bến Tre, Trà Vinh trước 7-2025), tổng hợp thực địa không sót nơi nào.</p>
+          <p>Tổng hợp điểm tham quan, đặc sản, làng nghề, lưu trú và di tích khắp tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025).</p>
         </div>
       </div>
       <div v-if="total" class="catalog-stats almanac-stats">
-        <div class="stat-item almanac-stat" tabindex="0">
+        <div class="stat-item almanac-stat">
           <CountUp :value="total" class="stat-num" />
           <span class="stat-label">địa điểm</span>
-          <span class="almanac-gloss" aria-hidden="true">từ chợ nổi đến chùa cổ</span>
         </div>
-        <div class="stat-item almanac-stat" tabindex="0">
+        <div class="stat-item almanac-stat">
           <CountUp :value="CARD_TYPES.length" class="stat-num" />
           <span class="stat-label">loại hình</span>
-          <span class="almanac-gloss" aria-hidden="true">nhịp sống miệt vườn bản địa</span>
         </div>
-        <div class="stat-item almanac-stat" tabindex="0">
+        <div class="stat-item almanac-stat">
           <CountUp :value="Object.keys(CURRENT_AREA_META).length" class="stat-num" />
           <span class="stat-label">khu vực</span>
-          <span class="almanac-gloss" aria-hidden="true">một dải sông chung dòng</span>
         </div>
       </div>
     </section>
@@ -85,7 +82,7 @@
       </div>
 
       <CatalogInterstitial
-        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) hiện có 541 hồ sơ địa bàn, điểm đến, đặc sản và dịch vụ từ vùng cù lao đến các làng nghề truyền thống, được cập nhật thường xuyên."
+        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) quy tụ nhiều điểm đến, đặc sản và làng nghề truyền thống, được cập nhật thường xuyên."
         icon-name="chart"
         variant="warm"
         :links="[{ to: '/ban-do', label: 'Xem bản đồ' }, { to: '/du-lich', label: 'Du lịch sinh thái' }]"
@@ -405,7 +402,7 @@ useHead(() => ({
 
 /* ============================================================
    ALMANAC HERO — bến đò signboard: horizon wash + hand-drawn
-   route line + compass glyph + stat hover-gloss.
+   route line + compass glyph.
    ============================================================ */
 .almanac-hero { isolation: isolate; }
 /* hand-drawn dashed route meandering behind the headline — decorative, static */
@@ -424,26 +421,7 @@ useHead(() => ({
 .dark .almanac-compass { color: var(--color-brand); }
 @media (max-width: 640px) { .almanac-compass :deep(svg) { width: 1.7rem; height: 1.7rem; } }
 
-/* Stat hover-gloss — a second poetic line reveals under the count on hover/focus,
-   absolute-positioned so it never shifts layout. */
 .almanac-stat { position: relative; }
-.almanac-gloss {
-  position: absolute; left: var(--space-3); top: 100%; margin-top: 2px;
-  font-family: var(--font-editorial); font-style: italic; font-size: var(--text-xs);
-  color: var(--color-brand); white-space: nowrap;
-  opacity: 0; transform: translateY(-2px);
-  transition: opacity .3s var(--ease-out), transform .3s var(--ease-out);
-  pointer-events: none;
-}
-.almanac-stat:hover .almanac-gloss,
-.almanac-stat:focus-visible .almanac-gloss { opacity: 1; transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) {
-  .almanac-gloss { transition: opacity .01s linear; transform: none; }
-}
-@media (max-width: 640px) {
-  /* no hover on touch — keep the gloss statically visible, small, understated */
-  .almanac-gloss { position: static; display: block; opacity: 1; transform: none; margin-top: 1px; }
-}
 
 /* ============================================================
    PROVINCE STAMPS — signature moment. Postage-stamp shaped cards

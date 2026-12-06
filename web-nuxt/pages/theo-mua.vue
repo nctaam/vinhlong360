@@ -168,7 +168,7 @@
         fact="Mùa nước nổi (tháng 8–11) đem về cá linh, bông điên điển, bông súng — những đặc sản chỉ có vài tháng mỗi năm."
         icon-name="sprout"
         variant="accent"
-        :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/kham-pha/am-thuc', label: 'Ẩm thực bản địa' }]"
+        :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/kham-pha/am-thuc', label: 'Ẩm thực địa phương' }]"
       />
 
       <div class="sediment-head"><h2>Mười hai tháng, một nhịp sông</h2></div>
@@ -250,21 +250,6 @@
 </template>
 
 <script lang="ts">
-const catalogAeoEntries = [
-  {
-    heading: 'Tháng 5 – 7: Đại tiệc trái cây hè chính vụ',
-    text: 'Mùa rộ nhất của chôm chôm, sầu riêng, măng cụt, dâu da trên khắp các dải cù lao Long Hồ; trái chín mọng ngọt thanh và giá tốt nhất năm.',
-  },
-  {
-    heading: 'Tháng 8 – 10: Mùa nước nổi phù sa & ẩm thực đồng chiêm',
-    text: 'Nước son từ thượng nguồn đổ về đem theo cá linh non béo ngọt, hoa điên điển nở vàng bờ kênh và mùa bưởi Năm Roi vào độ thu hoạch.',
-  },
-  {
-    heading: 'Tháng 11 – 1: Sắc hoa chợ nổi & lễ hội đón xuân',
-    text: 'Làng hoa kiểng Chợ Lách tấp nập tàu bè, dưa hấu Tết dọc bờ sông và các ngày hội văn hóa, hội chùa rộn rã đầu xuân.',
-  },
-]
-
 const WEDGE_TYPES = ['experience', 'product', 'dish']
 const TYPE_DESC: Record<string, string> = {
   experience: 'Chèo xuồng, đạp xe, tát mương — trải nghiệm đúng mùa đẹp nhất.',

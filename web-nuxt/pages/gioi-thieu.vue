@@ -60,20 +60,20 @@
         <div class="legal-body">
           <p>Nội dung trên vinhlong360 do <strong>Ban biên tập vinhlong360</strong> độc lập xây dựng và quản trị. Chúng tôi theo đuổi sứ mệnh <strong>phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin bản địa, và không làm trung gian thương mại.</p>
 
-          <h3>1. Quy trình thẩm định dữ liệu 3 tầng (3-Tier Fact-Checking)</h3>
-          <p>Mỗi mục thông tin về di tích, làng nghề, danh nhân và sản vật OCOP đều được đối chiếu qua 3 tầng thẩm định độc lập:</p>
+          <h3>1. Quy trình thẩm định dữ liệu 3 tầng</h3>
+          <p>Mỗi mục thông tin về di tích, làng nghề, danh nhân và sản phẩm OCOP đều được đối chiếu qua 3 tầng thẩm định độc lập:</p>
           <ul>
-            <li><strong>Tầng 1 (Nguồn thẩm quyền Nhà nước &amp; Pháp lý):</strong> Cổng thông tin điện tử UBND tỉnh và 124 xã/phường mới (<code>.gov.vn</code>), Cục Di sản Văn hóa, hồ sơ xếp hạng di tích lịch sử - văn hóa các cấp và các quyết định công nhận OCOP chính thức.</li>
+            <li><strong>Tầng 1 (Nguồn thẩm quyền Nhà nước &amp; Pháp lý):</strong> Cổng thông tin điện tử UBND tỉnh và 124 xã, phường mới (<code>.gov.vn</code>), Cục Di sản Văn hóa, hồ sơ xếp hạng di tích lịch sử - văn hóa các cấp và các quyết định công nhận OCOP chính thức.</li>
             <li><strong>Tầng 2 (Khảo cứu địa chí &amp; Học thuật chuyên sâu):</strong> Tư liệu từ Viện Khoa học Xã hội vùng Nam Bộ, Địa chí Vĩnh Long, công trình nghiên cứu văn hóa dân gian Nam Bộ. Dữ liệu chỉ có một nguồn yếu hoặc không rõ xuất xứ sẽ bị loại bỏ thay vì phỏng đoán.</li>
             <li><strong>Tầng 3 (Kiểm tra thực tế &amp; Ý kiến người dân địa phương):</strong> Khảo sát trực tiếp của ban biên tập, ghi nhận vị trí thực tế, trao đổi với nghệ nhân, đại diện hợp tác xã và người dân tại xã, phường.</li>
           </ul>
 
           <h3>2. Minh bạch kiểm tra thực tế &amp; Nhãn nguồn thông tin</h3>
           <p><strong>“Đã kiểm tra thực tế”</strong> chỉ được ghi nhận khi ban biên tập đã khảo sát trực tiếp và xác nhận tình trạng hoạt động. Nhãn <SourceMark tier="official" compact /> chỉ gắn mốc thời gian khi việc kiểm tra đã hoàn tất tại chỗ. Những địa điểm đang chờ xác nhận được ghi rõ là <em>“Chưa kiểm tra trực tiếp”</em>.</p>
-          <p>Tuân thủ chính sách dữ liệu chân thực (Unavailable Policy per CLAUDE.md §1.7): khi chưa có dữ liệu thời gian thực hoặc số liệu ngoại vi, hệ thống thực hiện sụp đổ thanh lịch (graceful collapse), tuyệt đối không dựng khung rỗng hoặc bịa đặt số liệu thống kê ảo.</p>
+          <p>Chính sách dữ liệu trung thực: khi chưa có nguồn xác nhận hoặc dữ liệu thời gian thực, hệ thống tự động ẩn mục còn thiếu thay vì để khung trống hoặc tự điền số liệu ước đoán.</p>
 
           <h3>3. Tiếp nhận hiệu đính &amp; Trách nhiệm giải trình</h3>
-          <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi hồ sơ qua <NuxtLink to="/yeu-cau/sua-thong-tin">Cổng tiếp nhận hiệu đính thông tin</NuxtLink> để nhận mã biên nhận tra cứu độc lập theo dõi tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink> — người thật trực tiếp tiếp nhận và xử lý, không sử dụng chatbot tự động.</p>
+          <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi góp ý qua <NuxtLink to="/yeu-cau/sua-thong-tin">trang yêu cầu sửa thông tin</NuxtLink> để nhận mã biên nhận tra cứu tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink> — người thật trực tiếp tiếp nhận và xử lý, không dùng chatbot tự động.</p>
         </div>
       </div>
     </article>
@@ -85,7 +85,7 @@
 
     <!-- Closing band: About page should never dead-end. -->
     <section class="about-cta reveal">
-      <NuxtLink to="/dia-diem" class="btn btn-primary">Xem hành trình mẫu</NuxtLink>
+      <NuxtLink to="/dia-diem" class="btn btn-primary">Khám phá địa điểm</NuxtLink>
       <NuxtLink to="/lien-he" class="btn btn-outline">Liên hệ với chúng tôi</NuxtLink>
     </section>
   </section>
@@ -131,21 +131,6 @@ const missionRest = computed(() => {
   const parts = raw.split(/\n\s*\n/)
   return parts.slice(1).join('\n\n').trim()
 })
-
-const aboutAeoEntries = [
-  {
-    heading: 'Phi thương mại & Công tâm',
-    text: 'VinhLong360 là dự án số hóa văn hóa - du lịch độc lập, không thu tiền vị trí địa điểm, không quảng cáo ẩn và không bán tour du lịch.',
-  },
-  {
-    heading: 'Dữ liệu đa nguồn & Kiểm chứng thực địa',
-    text: 'Mỗi điểm đến, làng nghề và sản vật OCOP đều được đối chiếu từ tư liệu địa phương, cổng thông tin chính thống và có lộ trình xác thực thực địa minh bạch.',
-  },
-  {
-    heading: 'Đồng sáng tạo cùng cư dân địa hạt',
-    text: 'Chúng tôi tin người kể chuyện hay nhất về Vĩnh Long chính là người dân bản xứ. Hệ thống mở cửa để mọi du khách và cư dân đóng góp, đính chính tri thức.',
-  },
-]
 
 useSeoMeta({
   title: () => doc.value.seo_title,

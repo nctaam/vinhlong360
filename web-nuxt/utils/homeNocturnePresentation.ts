@@ -69,7 +69,7 @@ type CategoryDefinition = Omit<HomeCategoryLink, 'countLabel'> & {
 
 const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
   { group: 'primary', icon: 'leaf', label: 'Du lịch', hint: 'Vườn, sông, làng nghề', to: '/du-lich', accent: 'leaf', countKey: 'experiences', key: 'du-lich' },
-  { group: 'primary', icon: 'bowl', label: 'Ẩm thực', hint: 'Quán ngon, món bản địa', to: '/kham-pha/am-thuc', accent: 'amber', countKey: 'dishes', key: 'am-thuc' },
+  { group: 'primary', icon: 'bowl', label: 'Ẩm thực', hint: 'Quán ngon, món địa phương', to: '/kham-pha/am-thuc', accent: 'amber', countKey: 'dishes', key: 'am-thuc' },
   { group: 'primary', icon: 'gift', label: 'OCOP', hint: 'Đặc sản làm quà', to: '/ocop', accent: 'clay', countKey: 'products', key: 'ocop' },
   { group: 'primary', icon: 'lantern', label: 'Lễ hội', hint: 'Lịch và văn hóa địa phương', to: '/le-hoi', accent: 'amber', countKey: 'events', key: 'le-hoi' },
   { group: 'utility', icon: 'home', label: 'Lưu trú', hint: 'Nghỉ lại theo khu vực', to: '/luu-tru', accent: 'river', key: 'luu-tru' },

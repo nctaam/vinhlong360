@@ -9,15 +9,12 @@
 
     <!-- Hero: masthead + hero-scale input, with one Clay editorial tick. -->
     <section class="catalog-hero cat-search search-hero">
-      <span class="dateline-eyebrow">Tìm kiếm đa thực thể · 124 xã, phường tỉnh Vĩnh Long</span>
+      <span class="dateline-eyebrow">Tìm kiếm toàn tỉnh · 124 xã, phường Vĩnh Long</span>
       <h1>{{ pc('hero_title') }}</h1>
-      <p class="search-ticker-line" aria-live="off">
-        <span class="search-ticker-word" :key="tickerIdx">{{ tickerPhrase }}<span class="search-ticker-q">?</span></span>
-      </p>
 
       <div class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" role="search" aria-label="Tìm kiếm địa điểm">
         <div class="search-input-wrap" role="combobox" :aria-expanded="showSuggestions" aria-haspopup="listbox" aria-owns="search-suggestions">
-          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" :placeholder="inputPlaceholder" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @focus="inputFocused = true" @blur="onInputBlur" />
+          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, món ngon, đặc sản, làng nghề…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
           <div v-if="sugLoading" class="sug-loading" aria-hidden="true"><span class="spinner spinner-xs"></span></div>
           <Transition name="sug-fade">
             <ul v-if="showSuggestions && suggestions.length" id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Gợi ý tìm kiếm">
@@ -153,7 +150,7 @@
 
       <!-- Không có kết quả nào — đây là khoảnh khắc phục hồi, không phải ngõ cụt -->
       <template v-if="!results.length && !postResults.length && !userResults.length">
-        <EmptyState title="Chưa thấy đúng ý bạn" message="Nhưng biết đâu những gợi ý dưới đây lại hợp — phù sa vẫn còn nhiều thứ để kể." color-recipe="tri-region-v1">
+        <EmptyState title="Chưa thấy đúng ý bạn" message="Bạn có thể rút gọn từ khóa hoặc chọn một gợi ý bên dưới." color-recipe="tri-region-v1">
           <template #actions>
             <button
               v-for="action in zeroResultRecoverySteps"
@@ -179,25 +176,10 @@
           </NuxtLink>
           <NuxtLink to="/ban-do" class="zrhs-card">
             <IconLine name="map" aria-hidden="true" />
-            <div><strong>Bản đồ số thực địa</strong><small>Tìm quanh vị trí hoặc theo vùng</small></div>
+            <div><strong>Bản đồ Vĩnh Long</strong><small>Tìm quanh vị trí hoặc theo vùng</small></div>
           </NuxtLink>
         </div>
 
-        <div class="zero-result-curated-wrap" aria-label="Gợi ý tìm kiếm phổ biến">
-          <p class="zero-result-curated-label"><IconLine name="compass" aria-hidden="true" /> Gợi ý chủ đề phổ biến:</p>
-          <div class="scroll-row trending-row">
-            <button
-              v-for="(chip, i) in trendingChips"
-              :key="'zr-' + i"
-              type="button"
-              class="trending-chip"
-              @click="goTrending(chip)"
-            >
-              <span class="trending-dot" aria-hidden="true"></span>
-              <span>{{ chip }}</span>
-            </button>
-          </div>
-        </div>
         <NuxtErrorBoundary>
           <ClientOnly>
             <LazySmartRecommendations context="search" :query="q" title="Có phải bạn muốn tìm…" :limit="6" color-recipe="tri-region-v1" />
@@ -253,7 +235,7 @@
 
       <!-- Row D: Khám phá theo chủ đề — glyph thay emoji, cùng ngôn ngữ với EntityCard -->
       <section class="block reveal">
-        <div class="section-head sediment-head"><h2>Bạn đang tò mò điều gì?</h2></div>
+        <div class="section-head sediment-head"><h2>Khám phá theo chuyên mục</h2></div>
         <div class="quick-picks">
           <NuxtLink v-for="qp in quickPicks" :key="qp.to" :to="qp.to" class="quick-pick">
             <span class="quick-pick-icon" :style="{ backgroundImage: categoryPlaceholderBg(qp.to, qp.cat) }">
@@ -331,24 +313,6 @@ function categoryPlaceholderBg(seedId: string, cat?: string) {
   return generateCategoryPlaceholder(seedId, cat || 'place')
 }
 
-// Câu hỏi thật, đặc trưng Vĩnh Long — danh sách tĩnh đã tuyển chọn (không gọi LLM,
-// không backend trending — đúng tinh thần §B8: đây là copy trình bày, không phải
-// dữ liệu sống). Dùng làm cả ticker hero lẫn placeholder input khi rảnh gõ.
-const TICKER_PHRASES = [
-  'bún nước lèo ở đâu chuẩn vị Khmer',
-  'mùa này bưởi Năm Roi ngọt chưa',
-  'ngủ đêm giữa vườn dừa, ở đâu',
-  'chợ nổi Trà Ôn còn họp giờ nào',
-  'dừa xiêm xứ dừa (Bến Tre cũ) uống tại vườn',
-  'đờn ca tài tử nghe ở đâu',
-  'cù lao nào yên tĩnh nhất',
-]
-const tickerIdx = ref(0)
-const tickerPhrase = computed(() => TICKER_PHRASES[tickerIdx.value % TICKER_PHRASES.length])
-const inputFocused = ref(false)
-const inputPlaceholder = computed(() =>
-  inputFocused.value || searchInput.value ? 'Tìm đặc sản, trải nghiệm…' : `${tickerPhrase.value}…`
-)
 const heroInputEl = ref<HTMLInputElement | null>(null)
 function onHeroGlobalKey(e: KeyboardEvent) {
   if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName) && !(e.target as HTMLElement)?.isContentEditable) {
@@ -357,15 +321,10 @@ function onHeroGlobalKey(e: KeyboardEvent) {
     heroInputEl.value?.select()
   }
 }
-let tickerTimer: ReturnType<typeof setInterval> | null = null
 onMounted(() => {
-  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    tickerTimer = setInterval(() => { tickerIdx.value++ }, 4000)
-  }
   document.addEventListener('keydown', onHeroGlobalKey)
 })
 onBeforeUnmount(() => {
-  if (tickerTimer) clearInterval(tickerTimer)
   document.removeEventListener('keydown', onHeroGlobalKey)
 })
 
@@ -385,7 +344,7 @@ function selectQuickSearch(term: string) {
 
 const trendingChips = [
   'bún nước lèo',
-  'bưởi Năm Roi',
+  'vườn trái cây',
   'homestay vườn dừa',
   'chợ nổi Trà Ôn',
   'dừa sáp Cầu Kè',
@@ -542,10 +501,10 @@ const resultStrapLine = computed(() => {
   const n = results.value.length
   if (!n) return ''
   const parts = typeBreakdown.value.map(t => pluralLabel(t.label, t.count))
-  if (parts.length <= 1) return `phù sa mang về ${parts[0] || `${n} kết quả`} quanh câu hỏi này.`
+  if (parts.length <= 1) return `tìm thấy ${parts[0] || `${n} kết quả`}.`
   const last = parts[parts.length - 1]
   const head = parts.slice(0, -1).join(', ')
-  return `phù sa mang về ${head} và ${last} quanh câu hỏi này.`
+  return `tìm thấy ${head} và ${last}.`
 })
 
 function doSearch() {
@@ -571,7 +530,7 @@ const {
   sugNext,
   sugPrev,
   sugClose,
-  onInputBlur: sugInputBlur,
+  onInputBlur,
   goToSuggestion,
   onEnter,
 } = useSearchTypeahead({
@@ -579,11 +538,6 @@ const {
   fetchSuggestions: fetchEntitySuggestions,
   onSelectAll: doSearch,
 })
-
-function onInputBlur() {
-  inputFocused.value = false
-  sugInputBlur()
-}
 
 watch(q, (v) => { searchInput.value = v; sugClose() })
 
@@ -783,28 +737,7 @@ useHead({
   padding-bottom: var(--space-2);
   border-bottom: .5px solid var(--line);
 }
-.search-hero h1 { max-width: 18ch; line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; }
-
-/* Ticker — murmur distinct from the authoritative serif h1: sans, italic-ish via
-   letter-spacing/opacity, small, muted. Cross-fades every 4s (JS index-cycle), freezes
-   under reduced-motion (interval never starts — see script onMounted guard). */
-.search-ticker-line {
-  margin: var(--space-2) 0 var(--space-6);
-  font-family: var(--font-sans);
-  font-style: italic;
-  font-size: var(--text-base);
-  color: var(--muted);
-  min-height: 1.4em;
-}
-.search-ticker-word {
-  display: inline-block;
-  animation: tickerIn .5s var(--ease-out) both;
-}
-.search-ticker-q { opacity: .6; margin-left: 1px; }
-@keyframes tickerIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
-}
+.search-hero h1 { max-width: 18ch; line-height: var(--leading-snug); margin-bottom: var(--space-5); text-wrap: balance; overflow-wrap: break-word; }
 
 /* Hero-scale input: oversized, sits on a hairline underline (not a boxed input), with a
    single Clay editorial tick at the left edge. */
@@ -843,7 +776,6 @@ useHead({
 @media (max-width: 640px) {
   .search-row-hero { padding-left: var(--space-3); max-width: none; }
   .search-row-hero .search-input-wrap input { font-size: var(--text-xl); }
-  .search-ticker-line { font-size: var(--text-sm); }
 }
 
 /* Row A: trending chips — reuses .scroll-row (catalog.css) for snap + edge-mask. */
@@ -874,33 +806,6 @@ useHead({
 }
 .dark .trending-chip { background: var(--bg-alt); }
 .dark .trending-chip:hover { background: var(--color-action-surface); }
-
-/* Curated recovery chips in zero-result state */
-.zero-result-curated-wrap {
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-4);
-  padding: var(--space-4);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-surface);
-}
-.zero-result-curated-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-3);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--muted);
-}
-.zero-result-curated-label :deep(svg) {
-  width: 16px;
-  height: 16px;
-  color: var(--color-action);
-}
-.dark .zero-result-curated-wrap {
-  background: var(--bg-alt);
-}
 
 /* Grid results stagger */
 .grid { animation: fadeInGrid .4s var(--ease-out) both; }
@@ -961,7 +866,6 @@ useHead({
   .recent-card:hover { transform: none; }
   .recent-card:active { transform: none; }
   .grid { animation: none; opacity: 1; transform: none; }
-  .search-ticker-word { animation: none; opacity: 1; transform: none; }
   .trending-dot { animation: none; box-shadow: none; }
   .trending-chip:hover { transform: none; }
   .trending-chip:active { transform: none; }

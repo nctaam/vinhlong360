@@ -35,7 +35,7 @@
       </div>
     </dl>
 
-    <!-- Practical facts (booking, fee, transport, parking, access) -->
+    <!-- Practical facts (booking, dress code, payment, queue, family) -->
     <dl v-if="practicalItems.length" class="kbyg-practical" data-kbyg-practical>
       <div v-for="item in practicalItems" :key="item.label" class="kbyg-practical-item">
         <dt>
@@ -123,18 +123,20 @@ const peakDays = computed(() => (attrs.value.peak_days as string) || '')
 const crowdLevel = computed(() => (attrs.value.crowd_level as string) || '')
 const hasTimeSensitiveFacts = computed(() => Boolean(goldenHours.value || peakDays.value || crowdLevel.value))
 
+const FOOD_CRAFT_ENTITY_TYPES = new Set(['dish', 'drink', 'product', 'craft_village', 'restaurant', 'cafe'])
+
 const practicalItems = computed(() => {
   const a = attrs.value
   const items: { icon: string; label: string; value: string }[] = []
-  if (a.heritage_level) items.push({ icon: 'shield-check', label: 'Xếp hạng di sản', value: String(a.heritage_level) })
   if (a.booking_note) items.push({ icon: 'clipboard-list', label: 'Đặt trước', value: String(a.booking_note) })
   if (a.dress_code) items.push({ icon: 'users', label: 'Trang phục', value: String(a.dress_code) })
   if (a.best_view_point) items.push({ icon: 'camera', label: 'Góc nhìn đẹp', value: String(a.best_view_point) })
   if (a.payment_methods) items.push({ icon: 'tag', label: 'Thanh toán', value: Array.isArray(a.payment_methods) ? a.payment_methods.join(', ') : String(a.payment_methods) })
   if (a.queue_level) items.push({ icon: 'clock', label: 'Mức độ chờ', value: String(a.queue_level) })
-  if (a.raw_material) items.push({ icon: 'leaf', label: 'Nguyên liệu', value: String(a.raw_material) })
-  if (a.households) items.push({ icon: 'home', label: 'Quy mô làng nghề', value: String(a.households) })
-  if (a.parking) items.push({ icon: 'pin', label: 'Đậu xe', value: String(a.parking) })
+  if (!FOOD_CRAFT_ENTITY_TYPES.has(props.entityType)) {
+    if (a.raw_material) items.push({ icon: 'leaf', label: 'Nguyên liệu', value: String(a.raw_material) })
+    if (a.households) items.push({ icon: 'home', label: 'Quy mô làng nghề', value: String(a.households) })
+  }
   if (a.family_friendly || (Array.isArray(a.suitable_for) && a.suitable_for.includes('family'))) {
     if (!amenities.value.some(b => b.key === 'kid_friendly')) {
       items.push({ icon: 'users', label: 'Gia đình', value: 'Phù hợp cho gia đình có trẻ em' })

@@ -50,7 +50,7 @@
             {{ profile.is_private ? 'Hồ sơ riêng tư' : 'Hồ sơ công khai' }}
           </span>
           <span v-if="isVerifiedContributor" class="profile-chip is-verified">
-            <IconLine name="shield-check" class="icon-inline" aria-hidden="true" /> Đã kiểm chứng thực địa
+            <IconLine name="shield-check" class="icon-inline" aria-hidden="true" /> Đã xác minh
           </span>
           <span v-if="isSelf" class="profile-chip is-self">Hồ sơ của bạn</span>
           <span v-else-if="isFollowing" class="profile-chip is-following">Đang theo dõi</span>

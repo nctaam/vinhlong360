@@ -122,8 +122,8 @@
               <NuxtLink :to="item.to">{{ item.title }}</NuxtLink>
             </h4>
             <p class="home-curated-satellite__summary">{{ item.summary }}</p>
-            <NuxtLink :to="item.to" class="home-curated-satellite__link" :aria-label="`Xem hồ sơ ${item.title}`">
-              <span>Xem hồ sơ</span>
+            <NuxtLink :to="item.to" class="home-curated-satellite__link" :aria-label="`Xem chi tiết ${item.title}`">
+              <span>Xem chi tiết</span>
               <IconLine name="arrow-right" aria-hidden="true" />
             </NuxtLink>
           </div>

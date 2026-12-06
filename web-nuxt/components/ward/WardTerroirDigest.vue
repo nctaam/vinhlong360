@@ -253,7 +253,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Dưa lưới & Chuối xiêm hữu cơ',
-        desc: 'Sản vật vườn cồn ngập nắng phù sa ngọt mát quanh năm.',
+        desc: 'Đặc sản trái cây vườn cồn chín ngọt quanh năm.',
         badge: 'Đặc sản',
       },
     ]
@@ -311,7 +311,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return [
       {
         title: 'Gốm đỏ Di sản Đương đại',
-        desc: 'Đất sét đỏ trầm tích nung lò truyền thống rực lửa trăm năm dọc dải kênh Thầy Cai lâu đời.',
+        desc: 'Làng nghề nung gạch gốm từ đất sét đỏ truyền thống hơn trăm năm dọc kênh Thầy Cai.',
         badge: 'Di sản',
         season: 'Quanh năm bên dòng Thầy Cai',
       },
@@ -322,7 +322,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Nấm rơm & Nông sản hữu cơ',
-        desc: 'Mô hình ủ rơm truyền thống miệt đồng đem lại sản vật sạch tinh khiết cho bếp ăn gia đình.',
+        desc: 'Mô hình ủ rơm truyền thống mang lại sản phẩm sạch, thơm ngon cho bữa cơm gia đình.',
         badge: 'OCOP',
       },
     ]
@@ -363,7 +363,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Nấm mối thiên nhiên đầu mùa',
-        desc: 'Sản vật trời ban chỉ rộ vào đầu mùa mưa tại các líp vườn cam cổ thụ đất cát mịn.',
+        desc: 'Nấm mối tự nhiên chỉ xuất hiện vào đầu mùa mưa tại các vườn cam lâu năm đất cát mịn.',
         badge: 'Đặc sản quý',
       },
     ]
@@ -397,11 +397,11 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     return anchors.slice(0, 3).map((title: string, idx: number) => ({
       title,
       desc: idx === 0
-        ? `Nét văn hóa – sản vật tiêu biểu gắn với thổ nhưỡng địa bàn ${placeName.value}${former}.`
+        ? `Nét văn hóa và đặc sản tiêu biểu của ${placeName.value}${former}.`
         : idx === 1
-          ? `Di sản nghề truyền thống và ẩm thực bản địa đặc sắc của người dân ${placeName.value}.`
-          : `Không gian sinh thái, tín ngưỡng và trải nghiệm thực tế tại ${placeName.value}.`,
-      badge: idx === 0 ? 'Bản địa' : idx === 1 ? 'Đặc sản' : 'Tiêu biểu',
+          ? `Nghề truyền thống và món ăn đặc trưng của người dân ${placeName.value}.`
+          : `Điểm sinh thái, văn hóa và trải nghiệm nổi bật tại ${placeName.value}.`,
+      badge: idx === 0 ? 'Địa phương' : idx === 1 ? 'Đặc sản' : 'Tiêu biểu',
     }))
   }
 

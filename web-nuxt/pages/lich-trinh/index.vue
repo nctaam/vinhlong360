@@ -9,7 +9,7 @@
         <div>
           <span class="itin-eyebrow dateline-eyebrow">Lịch trình gợi ý · 124 xã, phường tỉnh Vĩnh Long</span>
           <h1 class="day-arc-title">Chọn một ngày ở Vĩnh Long</h1>
-          <p>Có ngày chỉ cần nửa buổi ở miệt vườn, có ngày cần trọn ba hôm để đi hết một khúc sông. Chọn nhịp ngày phù hợp để xem lộ trình chi tiết.</p>
+          <p>Có chuyến chỉ cần nửa buổi ở miệt vườn, có chuyến cần trọn ba ngày để đi hết một vùng sông nước. Chọn thời lượng phù hợp để xem lộ trình chi tiết.</p>
         </div>
       </div>
       <div v-if="itineraries?.length" class="catalog-stats">
@@ -113,10 +113,10 @@
     <!-- NEW: pace picker — "how much time do you have" before "which province" -->
     <section class="block band reveal">
       <div class="section-head">
-        <h2 class="sediment-head">Chọn theo nhịp ngày</h2>
+        <h2 class="sediment-head">Chọn theo thời lượng</h2>
       </div>
-      <div class="pace-chips" role="group" aria-label="Lọc theo nhịp ngày">
-        <button type="button" :class="['pace-chip', { active: paceFilter === 'all' }]" :aria-pressed="paceFilter === 'all'" @click="paceFilter = 'all'">Tất cả nhịp</button>
+      <div class="pace-chips" role="group" aria-label="Lọc theo thời lượng">
+        <button type="button" :class="['pace-chip', { active: paceFilter === 'all' }]" :aria-pressed="paceFilter === 'all'" @click="paceFilter = 'all'">Tất cả</button>
         <button type="button"
           v-for="p in PACE_DEFS" :key="p.key"
           :class="['pace-chip', { active: paceFilter === p.key }]"
@@ -155,8 +155,8 @@
           <span class="afl-heading">Đang lọc:</span>
           <div class="afl-chips">
             <span v-if="paceFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">Nhịp: {{ PACE_DEFS.find(p => p.key === paceFilter)?.label || paceFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc nhịp ngày" @click="paceFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
+              <span class="afl-text">Thời lượng: {{ PACE_DEFS.find(p => p.key === paceFilter)?.label || paceFilter }}</span>
+              <button type="button" class="afl-remove" aria-label="Bỏ lọc thời lượng" @click="paceFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <span v-if="areaFilter !== 'all'" class="afl-chip">
               <span class="afl-text">Khu vực: {{ AREA_META[areaFilter]?.name || areaFilter }}</span>

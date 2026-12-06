@@ -15,7 +15,7 @@
         <div>
           <span class="dateline-eyebrow">Bản đồ · {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</span>
           <h1>Bản đồ</h1>
-          <p>So sánh vị trí bằng bản đồ, đối chiếu bằng danh sách và địa chỉ ngay cả khi tile không tải.</p>
+          <p>Xem vị trí trên bản đồ, đối chiếu danh sách địa điểm và địa chỉ ngay cả khi bản đồ nền chưa tải.</p>
         </div>
       </div>
     </section>
@@ -43,7 +43,7 @@
           v-show="searchView.state.value.panel !== 'list'"
           class="map-field-dock map-floating-thumb-dock map-floating-dock"
           role="toolbar"
-          aria-label="Tiện ích thực địa & lọc chuyên đề"
+          aria-label="Tiện ích bản đồ và lọc nhanh"
         >
           <div class="map-quick-presets" role="group" aria-label="Lọc theo đặc trưng sông nước">
             <button
@@ -86,7 +86,7 @@
               @click="outdoorContrast = !outdoorContrast"
             >
               <IconLine :name="outdoorContrast ? 'sun' : 'bulb'" aria-hidden="true" />
-              <span>{{ outdoorContrast ? 'Tương phản ngoài trời: BẬT' : 'Độ tương phản thực địa' }}</span>
+              <span>{{ outdoorContrast ? 'Tương phản ngoài trời: BẬT' : 'Tương phản ngoài trời' }}</span>
             </button>
             <button
               type="button"

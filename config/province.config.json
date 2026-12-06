@@ -41,7 +41,7 @@
       "Bến Tre",
       "Trà Vinh"
     ],
-    "terroirBasin": "Lưu vực Thủy thổ Sông Tiền & Cổ Chiên (Vĩnh Long)",
+    "terroirBasin": "Lưu vực sông Tiền và sông Cổ Chiên (Vĩnh Long)",
     "isoCode": "VN-49",
     "contactPhone": "+84-270-3822182",
     "legacyDomains": [
@@ -143,9 +143,9 @@
       "name": "Liên vùng",
       "emoji": "🧭",
       "icon": "compass",
-      "blurb": "Tuyến kết nối nhiều tiểu vùng văn hóa - sinh thái trên toàn tỉnh Vĩnh Long.",
+      "blurb": "Tuyến kết nối nhiều khu vực văn hóa - sinh thái trên toàn tỉnh Vĩnh Long.",
       "distance": "Hành trình mở",
-      "hub": "Tam giác Phù sa"
+      "hub": "Toàn tỉnh Vĩnh Long"
     }
   },
   "weather": {
@@ -222,7 +222,7 @@
       "name": "Cứu hộ Du lịch Vĩnh Long 360",
       "phone": "0270 3822 188",
       "tel_uri": "tel:+842703822188",
-      "service_scope": "Hỗ trợ hướng dẫn thực địa, giải quyết khúc mắc dịch vụ và phản ánh du lịch.",
+      "service_scope": "Hỗ trợ hướng dẫn du khách, giải quyết vướng mắc dịch vụ và tiếp nhận phản ánh du lịch.",
       "badge": "Hỗ trợ du khách",
       "priority": false
     }
@@ -240,7 +240,7 @@
       "ariaLabel": "Bản đồ di sản hợp nhất Vĩnh Long",
       "eyebrow": "Di sản hợp nhất · Ba miền châu thổ",
       "title": "Bản đồ di sản hợp nhất",
-      "subtitle": "Những cổ tự Khmer, Văn Thánh Miếu và bến chợ nổi tiêu biểu trải dài khắp tỉnh Vĩnh Long thống nhất.",
+      "subtitle": "Những ngôi chùa Khmer cổ, Văn Thánh Miếu và bến chợ nổi tiêu biểu trải dài khắp tỉnh Vĩnh Long thống nhất.",
       "seeAllLabel": "Toàn bộ điểm đến",
       "fallbackImage": "/img/spread/song-nuoc.webp",
       "lead": {
@@ -279,7 +279,7 @@
         },
         {
           "id": "chua-tien-chau-tien-chau-tu",
-          "title": "Chùa Tiên Châu cổ tự",
+          "title": "Chùa Tiên Châu",
           "area": "Xã An Bình · Bãi Tiên",
           "summary": "Di tích lịch sử kiến trúc từ thế kỷ XVIII bên dòng Cổ Chiên xanh mát bóng cây cù lao.",
           "coverSrc": "/img/entities/chua-tien-chau-tien-chau-tu.webp",
@@ -487,7 +487,7 @@
           "a": "Nên liên hệ đặt trước vào các dịp cuối tuần, mùa lễ hội hoặc mùa trái cây rộ (tháng 5 đến tháng 8). Kiểm tra trước khung giờ hoạt động của phà hoặc đò sang cù lao để chủ động lịch trình di chuyển."
         },
         {
-          "q": "Các cơ sở lưu trú tại Vĩnh Long có cung cấp dịch vụ ẩm thực bản địa không?",
+          "q": "Các cơ sở lưu trú tại Vĩnh Long có cung cấp dịch vụ ẩm thực địa phương không?",
           "a": "Đa số các homestay sinh thái Vĩnh Long đều phục vụ bữa cơm gia đình nấu theo hương vị truyền thống địa phương với cá tai tượng chiên xù, canh chua cá lóc bông điên điển, cá kèo kho tộ và bánh xèo giòn rụm."
         }
       ],
@@ -560,7 +560,7 @@
         "entries": [
           {
             "heading": "Rừng dừa nước & Kênh rạch châu thổ",
-            "text": "Hệ sinh thái xanh mát trải dài với hàng chục giống dừa bản địa, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa."
+            "text": "Hệ sinh thái xanh mát trải dài với hàng chục giống dừa địa phương, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa."
           },
           {
             "heading": "Chợ Lách — Vùng hoa kiểng Cái Mơn",

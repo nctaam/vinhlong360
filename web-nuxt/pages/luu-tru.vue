@@ -189,20 +189,6 @@ function toggleAreaAndScroll(key: string) {
 const nhaMotif = generateCategoryIcon('accommodation')
 const natureMotif = generateCategoryIcon('nature')
 const attractionMotif = generateCategoryIcon('attraction')
-const catalogAeoEntries = [
-  {
-    heading: 'Homestay nhà vườn Cù lao An Bình & Bình Hòa Phước',
-    text: 'Sinh hoạt cùng gia chủ miệt vườn, chèo xuồng rạch nhỏ dừa nước, hái trái cây ăn tại vườn và dùng bữa cơm cá tai tượng chiên xù.',
-  },
-  {
-    heading: 'Resort sinh thái ven sông Tiền & sông Cổ Chiên',
-    text: 'Không gian nghỉ dưỡng khoáng đạt hướng trọn tầm nhìn sông lớn, đón làn gió sông mát mẻ và ngắm bình minh rạng rỡ trên những chuyến phà châu thổ.',
-  },
-  {
-    heading: 'Khách sạn trung tâm đô thị Vĩnh Long & Bình Minh',
-    text: 'Vị trí thuận tiện kết nối các trục quốc lộ huyết mạch, gần chợ đêm bờ kè, phố ẩm thực và bến tàu du lịch đường thủy.',
-  },
-]
 
 const stayTypes = [
   {
@@ -229,7 +215,7 @@ const stayTypes = [
     key: 'hotel',
     kicker: 'KHÁCH SẠN PHỐ',
     title: 'Tiện di chuyển',
-    body: 'Tập trung ở trung tâm các đô thị Vĩnh Long, Bến Tre, Trà Vinh (trước 7-2025) — gần chợ, gần bến xe, ít trải nghiệm bản địa hơn.',
+    body: 'Tập trung ở trung tâm các đô thị Vĩnh Long, Bến Tre, Trà Vinh (trước 7-2025) — gần chợ, gần bến xe, ít không gian miệt vườn hơn.',
     persona: 'đi công việc hoặc chỉ ghé qua một đêm',
     price: 'Thường 150.000–600.000đ/đêm',
     motif: attractionMotif,

@@ -152,13 +152,13 @@ export const craftArtisans: GazetteerEntry[] = [
   },
   {
     id: 'heritage-bao-tang-ben-tre',
-    name: 'Bảo tàng Bến Tre (Địa hạt Bến Tre trước 7-2025)',
+    name: 'Bảo tàng Bến Tre (Khu vực Bến Tre trước 7-2025)',
     lead: 'Sở Văn hóa, Thể thao và Du lịch (Khu vực Bến Tre)',
     locality: 'Phường An Hội, tỉnh Vĩnh Long',
     address: 'Số 146 Hùng Vương, Phường An Hội',
     phone: '0275 3823 580',
     notes: 'Tòa nhà kiến trúc Pháp cổ nhìn ra sông Bến Tre, nơi lưu giữ hơn 20.000 hiện vật lịch sử Phong trào Đồng Khởi và văn hóa xứ dừa.',
-    tag: 'Bảo tàng địa hạt',
+    tag: 'Bảo tàng địa phương',
   },
   {
     id: 'heritage-tran-dai-nghia-tambinh',
@@ -172,7 +172,7 @@ export const craftArtisans: GazetteerEntry[] = [
   },
   {
     id: 'heritage-dong-khoi-bentre',
-    name: 'Khu Di tích Quốc gia Đặc biệt Đồng Khởi (Địa hạt Bến Tre)',
+    name: 'Khu Di tích Quốc gia Đặc biệt Đồng Khởi (Khu vực Bến Tre)',
     lead: 'Ban Quản lý Di tích Đồng Khởi Định Thủy',
     locality: 'Xã Định Thủy, tỉnh Vĩnh Long',
     address: 'Đường Hà Huy Giáp, Xã Định Thủy, vùng Mỏ Cày Nam',
@@ -207,7 +207,7 @@ export const craftArtisans: GazetteerEntry[] = [
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
     address: 'Ấp Bình Lương, Xã An Bình, Cù lao An Bình',
     phone: '0270 3858 965',
-    notes: 'Ngôi cổ tự hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tỉ mỉ.',
+    notes: 'Ngôi chùa cổ hơn 250 năm tuổi bên dòng sông Cổ Chiên, kiến trúc kết hợp truyền thống Nam Bộ và hoa văn chạm khắc gỗ tỉ mỉ.',
     tag: 'Di tích Quốc gia',
   },
   {
@@ -222,7 +222,7 @@ export const craftArtisans: GazetteerEntry[] = [
   },
   {
     id: 'heritage-con-phung-bentre',
-    name: 'Khu Du lịch Sinh thái & Di tích Cồn Phụng (Địa hạt Bến Tre)',
+    name: 'Khu Du lịch Sinh thái & Di tích Cồn Phụng (Khu vực Bến Tre)',
     lead: 'Phòng Điều hành Du lịch Cồn Phụng',
     locality: 'Xã An Khánh, tỉnh Vĩnh Long',
     address: '199 Ấp An Thới A, Xã An Khánh, vùng Châu Thành (Chân cầu Rạch Miễu)',
@@ -238,7 +238,7 @@ export const craftArtisans: GazetteerEntry[] = [
     address: 'Khóm 4, Xã Châu Thành, vùng Trà Vinh (Cổng vòm hình hang động lâu năm)',
     phone: '0294 3872 384',
     notes: 'Ngôi chùa Khmer cổ khởi lập năm 1637, quen thuộc với xưởng điêu khắc gỗ thủ công của các chư tăng và đàn chim di trú trong rừng cây sao dầu cổ thụ.',
-    tag: 'Chùa Khmer cổ tự',
+    tag: 'Chùa Khmer cổ',
   },
   {
     id: 'heritage-van-thanh-mieu-vinhlong',

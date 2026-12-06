@@ -6,7 +6,7 @@
           <IconLine name="compass" aria-hidden="true" />
           <span>Khu vực &amp; Tiện ích</span>
         </span>
-        <h2 id="home-regional-strip-title">Ba tiểu vùng &amp; tiện ích tra cứu nhanh</h2>
+        <h2 id="home-regional-strip-title">Ba khu vực &amp; tiện ích tra cứu nhanh</h2>
         <p class="sh-sub">Tra cứu theo 124 xã, phường cùng bản đồ, danh bạ và lịch vạn niên.</p>
       </div>
       <NuxtLink to="/dia-diem" class="see-all">
@@ -16,7 +16,7 @@
     </div>
 
     <div class="home-regional-strip__grid">
-      <nav class="home-regional-strip__areas" aria-label="Khám phá theo ba tiểu vùng">
+      <nav class="home-regional-strip__areas" aria-label="Khám phá theo ba khu vực">
         <NuxtLink
           v-for="region in REGION_SHORTCUTS"
           :key="region.to"

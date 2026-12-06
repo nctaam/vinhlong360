@@ -191,7 +191,7 @@
     <CatalogFaqAccordion
       :items="TOURISM_CATALOG_FAQS"
       title="Hỏi đáp du lịch Vĩnh Long"
-      kicker="Hỏi đáp · Cẩm nang thực địa"
+      kicker="Câu hỏi thường gặp"
     />
 
     <section class="catalog-continuation block reveal" data-catalog-section="continuation" aria-labelledby="catalog-continuation-title">
@@ -307,7 +307,7 @@ const catalogAeoEntries = [
   },
   {
     heading: 'Vương quốc gốm đỏ Mang Thít — Long Hồ',
-    text: 'Quần thể hơn 1.000 lò gạch gốm đỏ nung dọc kênh Thầy Cai. Di sản công nghiệp bản địa trăm năm quy mô lớn vùng Đồng bằng sông Cửu Long.',
+    text: 'Quần thể hơn 1.000 lò gạch gốm đỏ nung dọc kênh Thầy Cai. Di sản công nghiệp địa phương trăm năm quy mô lớn vùng Đồng bằng sông Cửu Long.',
   },
   {
     heading: 'Vùng trái cây & sắc tộc Tam Bình — Trà Ôn',

@@ -16,23 +16,18 @@ describe('Heritage, Culture Hubs & Lunar Terroir Calendar (Moc 128)', () => {
       expect(src).not.toContain(':entries="aeoContent.entries"')
     })
 
-    it('defines authoritative AEO digests for all 5 core themes', () => {
+    it('removes unused dead aeoContent digest while preserving all 5 interest routes and schema graph', () => {
       const src = readPage('pages/kham-pha/[interest].vue')
-      // am-thuc
-      expect(src).toContain('Ẩm thực Địa phương Vĩnh Long')
-      expect(src).toContain('Khoai lang tím mắm sống & Cá tai tượng')
-      // lang-nghe
-      expect(src).toContain('Di sản Làng nghề & Vương quốc Gốm Đỏ')
-      expect(src).toContain('Lò gạch gốm đỏ Mang Thít')
-      // van-hoa
-      expect(src).toContain('Đất Địa Linh Nhân Kiệt & Di Tích Lịch Sử')
-      expect(src).toContain('Văn Thánh Miếu 1864')
-      // thien-nhien
-      expect(src).toContain('Nhịp Sống Cù Lao & Vườn Cây Trái Xanh Mát')
-      expect(src).toContain('Cù lao An Bình sông Cổ Chiên')
-      // mua-sam (fallback)
-      expect(src).toContain('Đặc Sản OCOP & Quà Quê Phù Sa')
-      expect(src).toContain('Bưởi Năm Roi & Sầu riêng Ri6')
+      expect(src).not.toContain('const aeoContent =')
+      expect(src).not.toContain('Góc nhìn bản địa')
+      expect(src).not.toContain('Đất Địa Linh Nhân Kiệt')
+      expect(src).not.toContain('Quà Quê Phù Sa')
+      expect(src).toContain("'am-thuc'")
+      expect(src).toContain("'lang-nghe'")
+      expect(src).toContain("'van-hoa'")
+      expect(src).toContain("'thien-nhien'")
+      expect(src).toContain("'mua-sam'")
+      expect(src).toContain('buildInterestCategorySchemaGraph')
     })
 
     it('injects speakable AEO selectors into interest schema helper', () => {

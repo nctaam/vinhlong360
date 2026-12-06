@@ -1,0 +1,214 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { guideSections, guideTroubleshooting } from '../utils/guideContent'
+import { boatPiers, craftArtisans, orchardOwners } from '../utils/directoryCuratedData'
+
+const root = resolve(process.cwd())
+const readWeb = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
+const readRepo = (rel: string) => readFileSync(resolve(root, '..', rel), 'utf8')
+
+describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy', () => {
+  it('removes leaked internal/dev jargon from public About, Contact, Map, Search, and User Guide copy', () => {
+    const about = readWeb('pages/gioi-thieu.vue')
+    expect(about).not.toContain('CLAUDE.md')
+    expect(about).not.toContain('Unavailable Policy')
+    expect(about).not.toContain('graceful collapse')
+    expect(about).not.toContain('3-Tier Fact-Checking')
+    expect(about).toContain('Khám phá địa điểm')
+    expect(about).not.toContain('Xem hành trình mẫu')
+
+    const contact = readWeb('pages/lien-he.vue')
+    expect(contact).not.toContain('Ombudsman')
+    expect(contact).not.toContain('toạ độ thực địa')
+    expect(contact.match(/to="\/yeu-cau\/tra-cuu"/g) ?? []).toHaveLength(1)
+
+    const mapPage = readWeb('pages/ban-do.vue')
+    expect(mapPage).not.toContain('tile không tải')
+    expect(mapPage).not.toContain('Độ tương phản thực địa')
+
+    const guide = readWeb('utils/guideContent.ts')
+    for (const banned of [
+      'OnboardingSheet',
+      'Open Graph metadata',
+      'native share',
+      'real-time',
+      'tụi mình',
+      'Hỏi đáp thực địa',
+      'JSON-LD',
+      'Schema.org',
+      'fire-and-forget',
+      'diminishing returns',
+      'OSRM',
+      'tile bản đồ',
+      'lightbox',
+      'localStorage',
+      'Incognito',
+      'trên header',
+      'ở footer',
+      'dropdown',
+      'popup',
+      'modal đăng nhập',
+      'sidebar phải',
+      'chip lọc',
+      'người bản địa',
+    ]) {
+      expect(guide, `guideContent.ts should not contain "${banned}"`).not.toContain(banned)
+    }
+  })
+
+  it('removes AI purple prose and non-standard Vietnamese jargon across public pages and config', () => {
+    const search = readWeb('pages/tim-kiem.vue')
+    expect(search).not.toContain('Tìm kiếm đa thực thể')
+    expect(search).not.toContain('phù sa mang về')
+    expect(search).not.toContain('phù sa vẫn còn nhiều thứ để kể')
+    expect(search).not.toContain('search-ticker-line')
+    expect(search).not.toContain('zero-result-curated-wrap')
+    expect(search).not.toContain('TICKER_PHRASES')
+    expect(search).not.toContain('tickerTimer')
+    expect(search).toContain('.search-hero h1 { max-width: 18ch; line-height: var(--leading-snug); margin-bottom: var(--space-5);')
+
+    const amThuc = readWeb('pages/am-thuc.vue')
+    const amThucTemplate = amThuc.split('</template>')[0] ?? amThuc
+    expect(amThuc).not.toContain('ẨM THỰC BẢN ĐỊA')
+    expect(amThuc).not.toContain('Món ăn bản địa')
+    expect(amThuc).not.toContain('món ăn bản địa')
+    expect(amThucTemplate.match(/culinaryTrail\.subtitle/g) ?? []).toHaveLength(1)
+
+    const sanPham = readWeb('pages/san-pham.vue')
+    expect(sanPham).not.toContain('chưa kịp nguội hơi đất')
+    expect(sanPham).not.toContain('nông dân bản địa')
+
+    const wardDigest = readWeb('components/ward/WardTerroirDigest.vue')
+    expect(wardDigest).not.toContain('Sản vật trời ban')
+
+    const onboarding = readWeb('utils/onboardingContent.ts')
+    expect(onboarding).not.toContain('Hỏi đáp AI bản địa')
+    expect(onboarding).not.toContain('người bản địa')
+
+    const foodSpec = readWeb('components/DetailFoodSpecialties.vue')
+    expect(foodSpec).not.toContain('Nguyên liệu bản địa')
+
+    const saved = readWeb('pages/da-luu.vue')
+    expect(saved).not.toContain('Tam giác Phù sa')
+    expect(saved).toContain('Bạn chưa lưu địa điểm nào')
+
+    const directory = readWeb('pages/danh-ba.vue')
+    expect(directory).not.toContain('Hạ tầng An toàn Thực địa')
+    expect(directory).not.toContain('Niên giám Thực địa')
+    expect(directory).not.toContain('Khám phá hồ sơ thực địa')
+
+    const planner = readWeb('pages/tao-lich-trinh.vue')
+    expect(planner).not.toContain('Thẻ thực địa')
+    expect(planner).toContain('Thẻ lịch trình')
+
+    const itinerary = readWeb('pages/lich-trinh/index.vue')
+    expect(itinerary).not.toContain('nhịp ngày')
+    expect(itinerary).toContain('Chọn theo thời lượng')
+
+    const sharedPlan = readWeb('pages/lich-trinh-chia-se/[id].vue')
+    expect(sharedPlan).not.toContain('Sổ Hành Trình Du Ký')
+    expect(sharedPlan).not.toContain('Bản Chia Sẻ Thực Địa')
+
+    const areaPage = readWeb('pages/khu-vuc/[area].vue')
+    expect(areaPage).not.toContain('Góc nhìn bản địa')
+    expect(areaPage).toContain('PROVINCE_CONFIG.seo?.areaAeoDigest')
+
+    const interestPage = readWeb('pages/kham-pha/[interest].vue')
+    expect(interestPage).not.toContain('aeoContent')
+    expect(interestPage).not.toContain('Góc nhìn bản địa')
+    expect(interestPage).not.toContain('Trầm tích văn hóa Long Hồ Dinh')
+    expect(interestPage).not.toContain('Đất Địa Linh Nhân Kiệt')
+    expect(interestPage).not.toContain('Quà Quê Phù Sa')
+
+    const account = readWeb('pages/tai-khoan.vue')
+    expect(account).not.toContain('lớp ổn định')
+
+    const home = readWeb('pages/index.vue')
+    expect(home).not.toContain('Bản đồ thực địa')
+
+    const showcase = readWeb('components/home/HomeCuratedShowcase.vue')
+    expect(showcase).not.toContain('Xem hồ sơ')
+    expect(showcase).toContain('Xem chi tiết')
+
+    const regionalStrip = readWeb('components/home/HomeRegionalDirectoryStrip.vue')
+    expect(regionalStrip).not.toContain('tiểu vùng')
+
+    const provinceCfg = readRepo('config/province.config.json')
+    expect(provinceCfg).not.toContain('Lưu vực Thủy thổ')
+    expect(provinceCfg).not.toContain('Tam giác Phù sa')
+  })
+
+  it('prevents empty visit-facts section on entity detail and removes duplicated fields in KnowBeforeYouGo', () => {
+    const detail = readWeb('pages/dia-diem/[id].vue')
+    const hasVisitMatch = detail.match(/const hasVisitFacts = computed\(\(\) => \{[^}]+\}\)/)
+    expect(hasVisitMatch).not.toBeNull()
+    expect(hasVisitMatch![0]).not.toContain('a?.hours')
+    expect(hasVisitMatch![0]).not.toContain('a?.fee')
+    expect(hasVisitMatch![0]).not.toContain('a?.admission')
+    expect(hasVisitMatch![0]).toContain('a?.suggested_duration')
+    expect(hasVisitMatch![0]).toContain('a?.transport')
+    expect(hasVisitMatch![0]).toContain('a?.vehicle_access')
+    expect(hasVisitMatch![0]).toContain('a?.parking')
+    expect(detail).toContain('const priceText = a.price_range || a.price')
+
+    const kbyg = readWeb('components/KnowBeforeYouGo.vue')
+    expect(kbyg).not.toContain('a.heritage_level')
+    expect(kbyg).not.toContain('a.parking')
+    expect(kbyg).toContain('FOOD_CRAFT_ENTITY_TYPES')
+  })
+
+  it('removes redundant eyebrows on ward page, dead CSS/tabindex leftovers, and dead AEO entry arrays left over from stage 2', () => {
+    const ward = readWeb('pages/xa-phuong/[id].vue')
+    expect(ward).not.toContain('class="wp-eyebrow"')
+    expect(ward).not.toContain('.wp-eyebrow')
+    expect(ward).not.toContain('sản vật bản xứ')
+
+    const placesIndex = readWeb('pages/dia-diem/index.vue')
+    expect(placesIndex).not.toContain('almanac-gloss')
+    expect(placesIndex).not.toContain('class="stat-item almanac-stat" tabindex="0"')
+
+    const deadArrayPages = [
+      ['pages/am-thuc.vue', 'culinaryAeoEntries'],
+      ['pages/gioi-thieu.vue', 'aboutAeoEntries'],
+      ['pages/huong-dan-thanh-vien.vue', 'memberAeoEntries'],
+      ['pages/kham-pha/[interest].vue', 'aeoContent'],
+      ['pages/lien-he.vue', 'contactAeoEntries'],
+      ['pages/luu-tru.vue', 'catalogAeoEntries'],
+      ['pages/ocop.vue', 'ocopAeoEntries'],
+      ['pages/san-pham.vue', 'catalogAeoEntries'],
+      ['pages/theo-mua.vue', 'catalogAeoEntries'],
+    ] as const
+
+    for (const [rel, symbol] of deadArrayPages) {
+      expect(readWeb(rel), `${rel} should not keep unused ${symbol}`).not.toContain(symbol)
+    }
+  })
+
+  it('keeps runtime public/data JSON mirrors synchronized with TypeScript content sources', () => {
+    const guideJson = JSON.parse(readWeb('public/data/guide-content.json'))
+    expect(guideJson.sections).toEqual(guideSections)
+    expect(guideJson.troubleshooting).toEqual(guideTroubleshooting)
+    const guideRaw = readWeb('public/data/guide-content.json')
+    expect(guideRaw).not.toContain('OnboardingSheet')
+    expect(guideRaw).not.toContain('JSON-LD')
+    expect(guideRaw).not.toContain('fire-and-forget')
+
+    const dirJson = JSON.parse(readWeb('public/data/directory-curated.json'))
+    expect(dirJson.craftArtisans).toEqual(craftArtisans)
+    expect(dirJson.orchardOwners).toEqual(orchardOwners)
+    expect(dirJson.boatPiers).toEqual(boatPiers)
+    const dirRaw = readWeb('public/data/directory-curated.json')
+    const dirTs = readWeb('utils/directoryCuratedData.ts')
+    expect(dirRaw).not.toMatch(/cổ tự/i)
+    expect(dirRaw).not.toMatch(/địa hạt/i)
+    expect(dirTs).not.toMatch(/cổ tự/i)
+    expect(dirTs).not.toMatch(/địa hạt/i)
+
+    const legalJson = JSON.parse(readWeb('public/data/legal-content.json'))
+    expect(legalJson.about.sections[0].body).toContain('theo góc nhìn địa phương')
+    expect(legalJson.about.sections[0].body).not.toContain('người bản địa')
+    expect(legalJson.about.sections[0].body).not.toContain('sản vật địa phương')
+  })
+})

@@ -199,7 +199,7 @@ const areaAeoDigest = computed(() => {
   const toneAccent = areaTone === 'secondary' ? 'leaf' : areaTone === 'tertiary' ? 'clay' : 'river'
   return {
     title: `Đặc trưng văn hóa & địa phương ${areaMeta.name}`,
-    kicker: `Góc nhìn bản địa · ${PROVINCE_CONFIG.identity.terroirBasin}`,
+    kicker: `Tổng quan khu vực · ${PROVINCE_CONFIG.identity.terroirBasin}`,
     accent: toneAccent as 'leaf' | 'clay' | 'river',
     icon: areaMeta.icon || 'compass',
     entries: [
@@ -355,7 +355,7 @@ if (areaMeta) {
       },
       {
         q: `Đặc sản và sản phẩm OCOP nổi bật của ${areaMeta.name} gồm những gì?`,
-        a: `Tại ${areaMeta.name}, du khách có thể ăn các loại trái cây đặc sản quen thuộc, nông thủy sản tươi ngon và tìm mua sản phẩm thủ công truyền thống của cư dân bản địa.`,
+        a: `Tại ${areaMeta.name}, du khách có thể ăn các loại trái cây đặc sản quen thuộc, nông thủy sản tươi ngon và tìm mua sản phẩm thủ công truyền thống của người dân địa phương.`,
       },
     ]
     const faqNode = buildFaqPageSchema(faqItems, `${pageUrl}#faq`)

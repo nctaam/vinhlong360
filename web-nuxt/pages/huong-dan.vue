@@ -322,9 +322,9 @@ const filteredSections = computed(() => {
 
 useSeoMeta({
   title: 'Hướng dẫn sử dụng — vinhlong360',
-  description: 'Cẩm nang đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp thực địa, cài đặt tài khoản và nhiều tính năng khác.',
+  description: 'Hướng dẫn đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
   ogTitle: 'Hướng dẫn sử dụng — vinhlong360',
-  ogDescription: 'Cẩm nang đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp thực địa, cài đặt tài khoản và nhiều tính năng khác.',
+  ogDescription: 'Hướng dẫn đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
   ogUrl: () => canonicalUrl('/huong-dan'),
   ogType: 'website',
   twitterCard: 'summary_large_image',
@@ -339,7 +339,7 @@ const coreGuideFaqs = computed(() => {
 const guideSchema = computed(() =>
   buildGuideSchemaGraph({
     title: 'Hướng dẫn sử dụng vinhlong360',
-    description: 'Cẩm nang đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp thực địa, cài đặt tài khoản và nhiều tính năng khác.',
+    description: 'Hướng dẫn đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
     faqs: coreGuideFaqs.value,
   })
 )

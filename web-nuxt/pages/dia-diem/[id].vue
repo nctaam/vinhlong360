@@ -6,7 +6,7 @@
       class="detail-offline-state"
       :state="{ kind: 'offline', cached: entity }"
     >
-      <p>Hồ sơ địa điểm đã tải vẫn có thể đọc và dùng để xem tiếp lịch trình.</p>
+      <p>Thông tin địa điểm đã tải vẫn có thể đọc và dùng để xem tiếp lịch trình.</p>
     </PageState>
     <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -889,7 +889,7 @@ const detailPrimaryAction = computed(() => resolveDetailAction({
 function trackContact(action: ContactAction) {
   trackContactView(id.value, action)
 }
-const hasVisitFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.hours || a?.price || a?.fee || a?.admission || a?.suggested_duration || a?.transport || a?.vehicle_access || a?.parking) })
+const hasVisitFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.suggested_duration || a?.transport || a?.vehicle_access || a?.parking) })
 const hasContactFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.phone || a?.address || (a?.coords_approximate && hasCoords.value) || a?.website) })
 const featureFactRows = computed(() => {
   const a = entity.value?.attributes
@@ -910,7 +910,8 @@ const featureFactRows = computed(() => {
   if (a.role) rows.push({ icon: 'user', label: 'Vai trò', value: String(a.role) })
   if (a.birth_year || a.death_year) rows.push({ icon: 'calendar', label: 'Niên biểu', value: `${a.birth_year || '?'} – ${a.death_year || 'nay'}` })
   if (a.amenities) rows.push({ icon: 'check', label: ss('labels.detail.fact_amenities', 'Tiện ích'), value: Array.isArray(a.amenities) ? a.amenities.join(', ') : String(a.amenities) })
-  if (a.price_range) rows.push({ icon: 'tag', label: 'Mức giá', value: String(a.price_range) })
+  const priceText = a.price_range || a.price
+  if (priceText) rows.push({ icon: 'tag', label: 'Mức giá', value: String(priceText) })
   return rows
 })
 

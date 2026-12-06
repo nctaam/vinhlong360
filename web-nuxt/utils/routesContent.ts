@@ -88,7 +88,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
   },
   {
     id: 'vong-am-thuc-mien-tay',
-    name: 'Vòng ẩm thực bản địa',
+    name: 'Vòng ẩm thực địa phương',
     emoji: 'food',
     area: 'vinh-long',
     duration: '1–2 ngày',

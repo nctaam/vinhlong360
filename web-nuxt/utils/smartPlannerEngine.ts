@@ -151,7 +151,7 @@ export const SMART_PLANNER_PRESETS: readonly SmartPresetDef[] = [
   },
   {
     id: 'river-cuisine',
-    label: 'Ẩm thực bản địa',
+    label: 'Ẩm thực địa phương',
     icon: 'bowl',
     options: { duration: 'day', theme: 'cuisine', pace: 'balanced', startTime: '08:00' },
   },

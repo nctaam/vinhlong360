@@ -274,7 +274,7 @@ const securityChecks = computed(() => [
   { key: 'privacy', label: 'Tuân thủ NĐ 13/2023/NĐ-CP (Không theo dõi)', done: true },
 ])
 const completedSecurityChecks = computed(() => securityChecks.value.filter(i => i.done).length)
-const securitySummary = computed(() => `${completedSecurityChecks.value}/${securityChecks.value.length} lớp ổn định`)
+const securitySummary = computed(() => `${completedSecurityChecks.value}/${securityChecks.value.length} mục an toàn`)
 const accountScore = computed(() => Math.round((profileCompletion.value * 0.65) + ((completedSecurityChecks.value / securityChecks.value.length) * 35)))
 const accountLevel = computed(() => accountScore.value >= 85 ? 'sẵn sàng' : accountScore.value >= 60 ? 'đang tốt' : 'cần hoàn thiện')
 

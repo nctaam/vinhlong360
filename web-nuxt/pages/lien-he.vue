@@ -40,16 +40,15 @@
       <section class="contact-card card-correction card-correction--prominent">
         <div class="correction-card-header">
           <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="pencil" /></span></div>
-          <span class="ombudsman-tag">Trách nhiệm giải trình · Ombudsman</span>
+          <span class="ombudsman-tag">Tiếp nhận &amp; kiểm chứng góp ý</span>
         </div>
         <h2>Sửa thông tin chưa đúng</h2>
         <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu — bạn theo dõi được từng bước và biết trước khi nào có cập nhật.</p>
-        <p class="card-ombudsman-desc">Mọi đề xuất đính chính di tích, toạ độ thực địa, tiện ích du lịch và sản phẩm OCOP đều được đối chiếu công tâm theo quy trình thẩm định 3 tầng.</p>
+        <p class="card-ombudsman-desc">Mọi đề xuất đính chính di tích, vị trí bản đồ, tiện ích du lịch và sản phẩm OCOP đều được đối chiếu công tâm theo quy trình thẩm định 3 tầng.</p>
         <div class="card-action correction-actions">
           <NuxtLink to="/yeu-cau/sua-thong-tin" class="btn btn-primary"><IconLine name="pencil" /> Gửi yêu cầu sửa thông tin</NuxtLink>
-          <NuxtLink to="/yeu-cau/tra-cuu" class="btn btn-outline"><IconLine name="tag" /> Tra cứu tiến độ yêu cầu</NuxtLink>
+          <NuxtLink to="/yeu-cau/tra-cuu" class="btn btn-outline"><IconLine name="tag" /> Tra cứu tiến độ bằng mã biên nhận</NuxtLink>
         </div>
-        <p class="card-note"><NuxtLink to="/yeu-cau/tra-cuu">Tra cứu yêu cầu đã gửi</NuxtLink> bằng mã trên biên nhận.</p>
       </section>
 
       <section class="contact-card card-general">
@@ -108,21 +107,6 @@ const claimSubject = computed(() => {
   const base = 'Đăng ký quản lý trang'
   return claimEntity.value ? `${base}: ${claimEntity.value}` : base
 })
-
-const contactAeoEntries = [
-  {
-    heading: 'Thời gian phản hồi cam kết',
-    text: 'Yêu cầu sửa đổi thông tin địa điểm được cấp mã tra cứu riêng để theo dõi tiến độ. Mọi phản hồi cộng đồng và liên hệ hợp tác được người thật tiếp nhận và xử lý theo thứ tự.',
-  },
-  {
-    heading: 'Kênh hỗ trợ khẩn cấp & thực địa',
-    text: 'Du khách cần trợ giúp tại thực địa có thể gọi trực tiếp Tổng đài hỗ trợ du lịch tỉnh Vĩnh Long hoặc sử dụng danh bạ hotline trên hệ thống.',
-  },
-  {
-    heading: 'Minh bạch & độc lập biên tập',
-    text: 'VinhLong360 hoạt động vì lợi ích cộng đồng, không bán tour, tôn trọng tính khách quan của dữ liệu và quyền tự quyết của cơ sở dịch vụ.',
-  },
-]
 
 useSeoMeta({
   title: () => pc('seo_title'),

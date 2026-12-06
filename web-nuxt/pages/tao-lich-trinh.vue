@@ -324,7 +324,7 @@
             class="btn btn-outline"
             @click="showPassModal = true"
           >
-            <IconLine name="ticket" aria-hidden="true" /> Thẻ thực địa
+            <IconLine name="ticket" aria-hidden="true" /> Thẻ lịch trình
           </button>
           <button v-if="stops.length" type="button" class="btn btn-outline" aria-label="Tải lịch trình định dạng lịch (.ics)" @click="exportPlanIcs">
             <IconLine name="calendar" aria-hidden="true" /> Tải lịch (.ics)

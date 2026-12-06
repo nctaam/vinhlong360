@@ -463,7 +463,7 @@ defineExpose({ importCuratedItinerary, toggleSavedMenu })
 const parseOpts = (s: string) => s.split('|').map(x => x.split(':') as [string, string])
 const MAIN_SELECTORS = [
   { key: 'duration' as const, label: 'Thời gian', opts: parseOpts('half:Nửa ngày (3 điểm)|day:1 ngày (5 điểm)|two_days:2 ngày 1 đêm (7 điểm)|three_days:3 ngày 2 đêm (10 điểm)') },
-  { key: 'theme' as const, label: 'Chủ đề chính', opts: parseOpts('balanced:Tổng hợp cân bằng|heritage:Di sản & làng nghề|cuisine:Ẩm thực bản địa|island:Cù lao & sinh thái') },
+  { key: 'theme' as const, label: 'Chủ đề chính', opts: parseOpts('balanced:Tổng hợp cân bằng|heritage:Di sản & làng nghề|cuisine:Ẩm thực địa phương|island:Cù lao & sinh thái') },
 ]
 const ADV_SELECTORS = [
   { key: 'budget' as const, label: 'Ngân sách', opts: parseOpts('saving:Tiết kiệm|moderate:Vừa phải|comfort:Thoải mái') },

@@ -133,7 +133,7 @@ useHead({
 
     <div v-if="plan" class="shared-plan">
       <header class="sp-header">
-        <span class="sp-eyebrow">Sổ Hành Trình Du Ký Cửu Long · Bản Chia Sẻ Thực Địa</span>
+        <span class="sp-eyebrow">Lịch trình chia sẻ · Vĩnh Long</span>
         <h1 class="sp-title">{{ plan.title }}</h1>
         <div class="sp-meta">
           <span v-if="plan.author" class="sp-meta-item"><IconLine name="user" /> {{ plan.author }}</span>

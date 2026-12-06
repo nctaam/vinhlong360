@@ -65,9 +65,9 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'du_lich', title: 'Du lịch & trải nghiệm', icon: 'leaf', route: '/du-lich',
     fields: heroSeoFields({
       heroTitle: 'Du lịch & trải nghiệm',
-      heroSubtitle: `Miệt vườn sông nước, cù lao xanh mát, làng nghề trăm năm — khám phá ${_PNAME} theo cách của người bản địa.`,
+      heroSubtitle: `Miệt vườn sông nước, cù lao xanh mát, làng nghề trăm năm — khám phá ${_PNAME} theo góc nhìn địa phương.`,
       seoTitle: `Du lịch ${_PFULL} hợp nhất (${_MERGED_TAG}) — ${_BRAND}`,
-      seoDescription: `Trải nghiệm bản địa, điểm tham quan, lưu trú, làng nghề và ẩm thực khắp ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}). Lọc theo loại hình, mùa vụ và khu vực.`,
+      seoDescription: `Trải nghiệm địa phương, điểm tham quan, lưu trú, làng nghề và ẩm thực khắp ${_PFULL.toLowerCase()} hợp nhất (${_LEGACY_NOTE}). Lọc theo loại hình, mùa vụ và khu vực.`,
       ogTitle: `Du lịch ${_PNAME} — ${_BRAND}`,
       ogDescription: `Trải nghiệm miệt vườn, điểm tham quan, làng nghề và ẩm thực khắp ${_PNAME}.`,
     }),
@@ -153,7 +153,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'tuyen_duong', title: 'Tuyến đường gợi ý', icon: 'compass', route: '/tuyen-duong',
     fields: heroSeoFields({
       heroTitle: 'Tuyến đường gợi ý',
-      heroSubtitle: 'Các vòng khám phá tự lái / xe máy qua miệt vườn, làng nghề và văn hóa bản địa — chọn vòng, lên xe và đi.',
+      heroSubtitle: 'Các tuyến khám phá tự lái hoặc đi xe máy qua miệt vườn, làng nghề và di tích địa phương.',
       seoTitle: `Tuyến đường gợi ý — Vòng khám phá ${_PNAME} — ${_BRAND}`,
       seoDescription: `Các tuyến đường tự khám phá qua miệt vườn, làng nghề và văn hóa ${_PFULL.toLowerCase()} hợp nhất (${_MERGED_TAG}).`,
       ogTitle: `Tuyến đường gợi ý — ${_BRAND}`,

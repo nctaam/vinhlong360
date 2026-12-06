@@ -259,21 +259,6 @@ const seasonFilterOptions = computed(() => [
   ...Array.from({ length: 12 }, (_, i) => ({ key: String(i + 1), label: `T${i + 1}` })),
 ])
 
-const ocopAeoEntries = [
-  {
-    heading: 'Hạng 5 sao Quốc gia — Tiêu chuẩn Xuất khẩu',
-    text: 'Sản phẩm đạt chuẩn chất lượng tối cao theo Quyết định của Thủ tướng Chính phủ, có khả năng cạnh tranh toàn cầu và truy xuất nguồn gốc minh bạch.',
-  },
-  {
-    heading: 'Hạng 4 sao Cấp Tỉnh — Nông sản Chế biến Tiên tiến',
-    text: 'Sản phẩm chủ lực đặc trưng của Vĩnh Long, quy trình đóng gói và an toàn vệ sinh thực phẩm đáp ứng nghiêm ngặt tiêu chuẩn HACCP/ISO.',
-  },
-  {
-    heading: 'Hạng 3 sao Địa phương — Hương vị Làng nghề Truyền thống',
-    text: 'Đặc sản tự nhiên và sản phẩm thủ công của các xã phường ven sông Tiền, Cổ Chiên và sông Hậu, giàu giá trị văn hóa nông nghiệp và đời sống cù lao châu thổ.',
-  },
-]
-
 const { sortByRegion } = useRegionPref()
 
 onMounted(() => {

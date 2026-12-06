@@ -53,7 +53,7 @@
                 <span class="display-settings-item-name">Chữ lớn dễ đọc</span>
                 <kbd class="display-settings-badge-kbd">Alt+E</kbd>
               </div>
-              <p class="display-settings-item-desc">Phóng to cỡ chữ 125%, giãn dòng 2.0 dễ đọc hơn</p>
+              <p class="display-settings-item-desc">Phóng to cỡ chữ 125% và giãn dòng để dễ đọc hơn</p>
             </div>
             <button
               type="button"
@@ -79,7 +79,7 @@
                 <span class="display-settings-item-name">Tương phản ngoài trời</span>
                 <kbd class="display-settings-badge-kbd">Alt+S</kbd>
               </div>
-              <p class="display-settings-item-desc">Tăng độ tương phản &ge; 14:1 khi xem dưới nắng gắt</p>
+              <p class="display-settings-item-desc">Tăng độ tương phản để dễ nhìn khi xem ngoài trời</p>
             </div>
             <button
               type="button"

@@ -100,11 +100,11 @@
         <div v-else :class="['saved-empty', { 'saved-empty-catalyst': !savedQuery }]">
           <div v-if="!savedQuery" class="saved-catalyst-box">
             <span class="saved-catalyst-icon" aria-hidden="true"><IconLine name="bookmark" /></span>
-            <h3 class="saved-catalyst-title">Hành trình sông nước của bạn chưa được đánh dấu</h3>
-            <p class="saved-catalyst-desc">Khi dạo quanh các cẩm nang, bấm biểu tượng trái tim để lưu lại những điểm đến, làng nghề và quán ngon bạn muốn ghé thăm.</p>
+            <h3 class="saved-catalyst-title">Bạn chưa lưu địa điểm nào</h3>
+            <p class="saved-catalyst-desc">Bấm biểu tượng lưu trên mỗi điểm đến, làng nghề hoặc quán ăn để xem lại nhanh khi cần.</p>
             
             <div class="saved-suggestions-block">
-              <span class="saved-suggestions-title">Gợi ý khám phá khởi đầu Tam giác Phù sa:</span>
+              <span class="saved-suggestions-title">Gợi ý điểm đến nổi bật tại Vĩnh Long:</span>
               <div class="saved-suggestions-grid">
                 <NuxtLink to="/dia-diem?q=Mang+Thít" class="saved-sugg-card saved-sugg-lead">
                   <div class="sugg-top">
@@ -136,7 +136,7 @@
               <IconLine name="repeat" /> Xóa bộ lọc
             </button>
             <NuxtLink :to="savedQuery ? searchLink : '/dia-diem'" class="btn btn-primary btn-sm">
-              <IconLine name="compass" /> {{ savedQuery ? 'Tìm trên hệ thống' : 'Khám phá danh bạ địa điểm' }}
+              <IconLine name="compass" /> {{ savedQuery ? 'Tìm trên hệ thống' : 'Xem tất cả địa điểm' }}
             </NuxtLink>
             <NuxtLink v-if="!savedQuery" to="/du-lich" class="btn btn-ghost btn-sm">
               <IconLine name="calendar" /> Cẩm nang theo mùa

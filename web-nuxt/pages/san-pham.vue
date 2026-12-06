@@ -43,7 +43,7 @@
                điều hướng bằng heading không có mắt nào để dừng ở khối này.
                Cỡ chữ và độ đậm giữ y hệt strong nên diện mạo không đổi. -->
           <h2 class="seasonal-banner-title">Chợ phiên tháng này</h2>
-          <p>Trái chín đúng độ, người vườn vừa hái, chưa kịp nguội hơi đất.</p>
+          <p>Trái cây và đặc sản đang vào vụ thu hoạch chính trong tháng.</p>
         </div>
         <span class="seasonal-banner-month" aria-hidden="true">Tháng {{ currentMonth }}</span>
       </div>
@@ -83,7 +83,7 @@
       <p>Trái cây ở đây có tính mùa vụ rõ rệt. <strong>Tháng 5–7</strong> là mùa sầu riêng, măng cụt, chôm chôm — thời điểm trái ngon nhất và giá tốt nhất. <strong>Tháng 8–10</strong> là mùa bưởi và cam, cũng là lúc mùa nước nổi mang về cá linh, bông điên điển. <strong>Tháng 12–2</strong> là mùa dưa hấu, dưa lê phục vụ Tết Nguyên đán. Dừa và các sản phẩm từ dừa (kẹo, dầu, nước cốt) có quanh năm.</p>
 
       <h2 class="sediment-head">Sản phẩm OCOP</h2>
-      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia — hiếm và rất uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và hỗ trợ sinh kế cho nông dân bản địa.</p>
+      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia — hiếm và rất uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và góp phần tăng thu nhập cho nông dân địa phương.</p>
     </section>
 
     <!-- Divider -->
@@ -241,21 +241,6 @@ const allEntities = computed(() => {
 // Lọc bằng `attributes.ocop` truthy bỏ sót 73 sản phẩm chỉ mang `ocop_star`
 // (đo 2026-08-27: 26 lọt / 99 thật) — cùng lỗi đã vá ở /ocop.
 const ocopCount = computed(() => allEntities.value.filter((e: Entity) => isOcopCertified(e as any)).length)
-
-const catalogAeoEntries = [
-  {
-    heading: 'Bưởi Năm Roi Bình Minh & Sầu riêng Ri6 Quới Thiện',
-    text: 'Vùng đất cù lao bồi đắp phù sa sông Hậu cho giống bưởi vỏ mỏng không hạt ngọt thanh cùng múi sầu riêng vàng sậm cơm dày béo bùi.',
-  },
-  {
-    heading: 'Cam sành Tam Bình & Khoai lang tím Bình Tân',
-    text: 'Đất phù sa pha phèn nhẹ thích hợp trồng khoai lang tím xuất khẩu lâu năm cùng những vườn cam sành mọng nước vị ngọt thanh.',
-  },
-  {
-    heading: 'Bánh tráng Cù lao Mây & Tàu hũ ky Mỹ Hòa',
-    text: 'Di sản làng nghề thủ công hơn trăm năm tuổi gìn giữ kỹ nghệ quết bánh phơi sương và tráng váng đậu truyền thống đạt chứng nhận OCOP.',
-  },
-]
 
 const inSeasonCount = computed(() => allEntities.value.filter((e: Entity) => inSeason(e, String(currentMonth))).length)
 

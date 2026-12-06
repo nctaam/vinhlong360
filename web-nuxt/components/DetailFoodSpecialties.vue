@@ -41,7 +41,7 @@ const SPECIALTY_FIELDS: readonly { key: string; icon: string; label: string }[] 
   { key: 'best_dish', icon: 'trophy', label: 'Món hay gọi nhất' },
   { key: 'specialty', icon: 'gift', label: 'Đặc sản' },
   { key: 'flavor_profile', icon: 'bowl', label: 'Hương vị đặc trưng' },
-  { key: 'terroir_ingredients', icon: 'leaf', label: 'Nguyên liệu bản địa' },
+  { key: 'terroir_ingredients', icon: 'leaf', label: 'Nguyên liệu địa phương' },
   { key: 'ingredients', icon: 'bowl', label: 'Nguyên liệu' },
   { key: 'raw_material', icon: 'leaf', label: 'Nguyên liệu chính' },
   { key: 'broth_style', icon: 'flame', label: 'Nước dùng & Chế biến' },

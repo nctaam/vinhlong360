@@ -224,7 +224,7 @@
             <h2 aria-label="Từ cộng đồng">Từ <em class="editorial-italic-accent" aria-hidden="true">cộng đồng</em></h2>
             <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
           </div>
-          <NuxtLink class="see-all" to="/cong-dong">Đọc thêm chuyện người đi trước <IconLine name="arrow-right" class="inline-arrow" aria-hidden="true" /></NuxtLink>
+          <NuxtLink class="see-all" to="/cong-dong">Xem tất cả bài viết <IconLine name="arrow-right" class="inline-arrow" aria-hidden="true" /></NuxtLink>
         </div>
         <HomeCommunityFeed
           :posts="communityPosts"
@@ -273,9 +273,9 @@ import { createHomeNocturnePresentation } from '~/utils/homeNocturnePresentation
 
 const HERO_QUICK_LINKS = [
   { label: 'Du lịch & Di sản', to: '/du-lich' },
-  { label: 'Ẩm thực bản địa', to: '/am-thuc' },
+  { label: 'Ẩm thực địa phương', to: '/am-thuc' },
   { label: 'Lưu trú ven sông', to: '/luu-tru' },
-  { label: 'Bản đồ thực địa', to: '/ban-do' },
+  { label: 'Bản đồ', to: '/ban-do' },
 ] as const
 
 import {

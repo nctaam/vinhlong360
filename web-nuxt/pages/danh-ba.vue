@@ -28,11 +28,11 @@
       <div class="section-head dir-emergency-head">
         <div class="dir-emergency-badge">
           <IconLine name="shield" aria-hidden="true" />
-          <span>Hạ tầng An toàn Thực địa</span>
+          <span>Hỗ trợ khẩn cấp 24/7</span>
         </div>
         <h2 id="dir-emergency-title" class="sediment-head">Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7</h2>
         <p class="dir-emergency-dek">
-          Đầu mối cứu hộ cứu nạn sông nước, cấp cứu y tế, an ninh trật tự và hỗ trợ thực địa luôn túc trực phục vụ người dân và khách tham quan.
+          Đầu mối cứu hộ đường thủy, cấp cứu y tế, an ninh trật tự và hỗ trợ du khách luôn túc trực phục vụ người dân và khách tham quan.
         </p>
       </div>
 
@@ -106,14 +106,14 @@
     <!-- Monocle Gazetteer Segmented Navigation -->
     <section class="block gazetteer-nav-block reveal">
       <div class="section-head gazetteer-head">
-        <p class="gazetteer-kicker">Niên giám Thực địa Vĩnh Long</p>
+        <p class="gazetteer-kicker">Danh bạ Vĩnh Long</p>
         <h2 class="sediment-head">Tra cứu Danh bạ Địa phương</h2>
         <p class="gazetteer-dek">
-          Hồ sơ liên lạc chính thức của các nghệ nhân làng nghề di sản, chủ vườn nông sản chỉ dẫn địa lý, đầu mối giao thông đường thủy và 124 cơ quan hành chính xã/phường.
+          Thông tin liên hệ của nghệ nhân làng nghề, chủ vườn nông sản, đầu mối giao thông đường thủy và 124 cơ quan hành chính xã, phường.
         </p>
       </div>
 
-      <div class="gazetteer-tabs" role="tablist" aria-label="Danh mục niên giám bản địa">
+      <div class="gazetteer-tabs" role="tablist" aria-label="Danh mục danh bạ địa phương">
         <button
           v-for="(t, idx) in gazetteerTabs"
           :key="t.id"
@@ -190,7 +190,7 @@
       id="gazetteer-panel-orchards"
       class="block gazetteer-panel reveal"
       role="tabpanel"
-      aria-label="Chủ vườn & Cây ăn trái bản địa"
+      aria-label="Chủ vườn & Cây ăn trái địa phương"
     >
       <div class="gazetteer-panel-header">
         <h3 class="gazetteer-panel-title">Chủ vườn Cây ăn trái &amp; Chỉ dẫn Địa lý Mekong</h3>
@@ -380,7 +380,7 @@
         </EmptyState>
         <EmptyState v-else icon-name="list" title="Chưa có danh bạ" message="Chưa có dữ liệu danh bạ cho xã/phường này. Dữ liệu đang được bổ sung từ nguồn chính thống.">
           <template #actions>
-            <NuxtLink :to="`/xa-phuong/${wardId}`" class="btn btn-primary btn-sm"><IconLine name="compass" aria-hidden="true" /> Khám phá hồ sơ thực địa xã/phường</NuxtLink>
+            <NuxtLink :to="`/xa-phuong/${wardId}`" class="btn btn-primary btn-sm"><IconLine name="compass" aria-hidden="true" /> Xem chi tiết xã, phường</NuxtLink>
             <NuxtLink to="/ban-do" class="btn btn-outline btn-sm"><IconLine name="map" aria-hidden="true" /> Xem trên bản đồ</NuxtLink>
           </template>
         </EmptyState>
