@@ -634,14 +634,14 @@
     {
       "entityId": "cha-hoa-nam-thuy",
       "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-nguyet-hoa",
-      "basis": "Cơ sở Chả hoa Năm Thụy tại đường Võ Nguyên Giáp, Phường 7/8, TP. Trà Vinh -> Phường Nguyệt Hóa"
+      "verifiedPlaceId": "p-tra-vinh",
+      "basis": "Cơ sở Chả hoa Năm Thụy tại 42-44 Phạm Thái Bường & 108 Lý Thường Kiệt, Phường 3 (chợ Trà Vinh trước 07/2025) -> Phường Trà Vinh (Nghị quyết 1687/NQ-UBTVQH15)"
     },
     {
       "entityId": "banh-u-da-loc",
       "currentPlaceId": "xa-nhi-long",
-      "verifiedPlaceId": "p-hoa-thuan",
-      "basis": "Đặc sản bánh ú xã Đa Lộc, huyện Châu Thành -> Phường Hòa Thuận"
+      "verifiedPlaceId": "xa-chau-thanh",
+      "basis": "Đặc sản bánh ú xã Đa Lộc, huyện Châu Thành (cũ) -> Xã Châu Thành (Nghị quyết 1687/NQ-UBTVQH15 khoản 34)"
     },
     {
       "entityId": "cho-tra-vinh-cho-trung-tam-tra-vinh",
