@@ -208,6 +208,18 @@ class CdpClient {
       this.events.delete(message.method)
       for (const listener of listeners) listener(message.params)
     }
+    this.socket.onclose = () => {
+      for (const pending of this.pending.values()) {
+        pending.reject(new Error('CDP WebSocket closed'))
+      }
+      this.pending.clear()
+    }
+    this.socket.onerror = () => {
+      for (const pending of this.pending.values()) {
+        pending.reject(new Error('CDP WebSocket error'))
+      }
+      this.pending.clear()
+    }
   }
 
   send(method, params = {}) {
@@ -503,7 +515,10 @@ async function run() {
     const reasons = evaluatePublicAccessibilitySnapshot(snapshot)
     process.stdout.write(`${JSON.stringify({ snapshot, reasons }, null, 2)}\n`)
     if (reasons.length) process.exitCode = 1
-    await cdp.send('Browser.close').catch(() => {})
+    await Promise.race([
+      cdp.send('Browser.close').catch(() => {}),
+      new Promise(resolveClose => setTimeout(resolveClose, 1500)),
+    ])
   } finally {
     cdp?.close()
     await stopChild(chrome?.child)
@@ -521,17 +536,20 @@ async function run() {
 }
 
 async function stopChild(child) {
-  if (!child || child.exitCode !== null) return
+  if (!child) return
+  child.stderr?.destroy?.()
+  child.stdout?.destroy?.()
+  if (child.exitCode !== null) return
   await new Promise(resolveExit => {
     const timer = setTimeout(() => {
-      child.kill()
+      try { child.kill('SIGKILL') } catch {}
       resolveExit()
     }, 3000)
     child.once('exit', () => {
       clearTimeout(timer)
       resolveExit()
     })
-    child.kill()
+    try { child.kill() } catch { clearTimeout(timer); resolveExit() }
   })
 }
 

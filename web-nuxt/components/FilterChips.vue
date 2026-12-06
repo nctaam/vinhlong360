@@ -187,7 +187,9 @@ function resolveIcon(f: FilterOption): string | null {
 }
 @media (forced-colors: active) {
   .fc-row { mask-image: none; -webkit-mask-image: none; }
-  .fc-chip { border: 1px solid ButtonText; }
-  .fc-chip.active { border: 2px solid Highlight; }
+  .fc-chip { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+  .fc-chip.active { border: 2px solid Highlight; background: Highlight; color: HighlightText; }
+  .fc-chip.active .fc-count,
+  .fc-chip.active .fc-sublabel { background: Highlight; color: HighlightText; }
 }
 </style>

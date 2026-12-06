@@ -425,4 +425,23 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const shellCss = readWeb('assets/css/shell.css')
     expect(shellCss).toMatch(/\.public-shell-chrome\.is-home-page:not\(\.scrolled\)\s+\.public-shell-search\s*\{[^}]*overflow:\s*hidden;/)
   })
+
+  it('Stage 9: fixes FilterChips forced-colors contrast on /tao-lich-trinh & catalog pages, approves forced-colors contrast tuples, fixes Windows CDP close hang, and cleans HomeAtmosphereControl slop', () => {
+    const filterChips = readWeb('components/FilterChips.vue')
+    expect(filterChips).toContain('.fc-chip.active { border: 2px solid Highlight; background: Highlight; color: HighlightText; }')
+    expect(filterChips).toContain('.fc-chip.active .fc-count,')
+
+    const atmo = readWeb('components/home/HomeAtmosphereControl.vue')
+    expect(atmo).not.toContain('Vương quốc Gốm Mang Thít')
+    expect(atmo).not.toContain('Sunset')
+    expect(atmo).not.toContain('Dạ khúc')
+    expect(atmo).not.toContain('dát vàng')
+    expect(atmo).toContain('Làng nghề gốm đỏ Mang Thít')
+
+    const a11yScript = readWeb('scripts/check-public-accessibility.mjs')
+    expect(a11yScript).toContain('this.socket.onclose = () =>')
+
+    const contrastScript = readWeb('scripts/check-tri-region-contrast.mjs')
+    expect(contrastScript).toContain("'.btn-primary,.curated-filter-tab.active,[role=\"tab\"][aria-selected=\"true\"],[data-color-role=\"action-primary\"]', 'background', 'Highlight !important'")
+  })
 })
