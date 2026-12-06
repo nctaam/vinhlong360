@@ -15,6 +15,7 @@ const mapHarness = vi.hoisted(() => {
   const listeners = new Map<string, Array<() => void>>()
   const removeMap = vi.fn()
   const jumpTo = vi.fn()
+  const resize = vi.fn()
   const popupSetHTML = vi.fn()
 
   class FakeMarker {
@@ -53,6 +54,7 @@ const mapHarness = vi.hoisted(() => {
     getCenter: () => ({ lng: 106.01, lat: 10.24 }),
     getZoom: () => 11,
     jumpTo,
+    resize,
     remove: removeMap,
   }
 
@@ -60,6 +62,7 @@ const mapHarness = vi.hoisted(() => {
     FakeMarker,
     FakePopup,
     jumpTo,
+    resize,
     listeners,
     map,
     popupSetHTML,
@@ -109,6 +112,7 @@ beforeEach(() => {
   window.history.replaceState({}, '', '/tim-kiem')
   mapHarness.removeMap.mockClear()
   mapHarness.jumpTo.mockClear()
+  mapHarness.resize.mockClear()
   mapHarness.popupSetHTML.mockClear()
   mapHarness.listeners.clear()
   apiFetchMock.mockReset()
@@ -575,6 +579,29 @@ describe('MapListSurface coordination and recovery', () => {
     expect(wrapper.get('[data-result-id="entity-42"]').classes()).toContain('is-selected')
     expect(wrapper.text()).toContain('Mang Thít, Vĩnh Long')
     expect(wrapper.text()).toContain('Chợ nổi Trà Ôn')
+  })
+
+  it('calls map.resize() when switching panel from list to map', async () => {
+    const wrapper = await mountSuspended(MapListSurface, {
+      props: {
+        results,
+        selectedId: undefined,
+        viewport: { center: [106, 10.2], zoom: 10 },
+        mapState: 'ready',
+        panel: 'list',
+      },
+      global: { stubs: { IconLine: true, SourceMark: true, FreshnessLine: true } },
+    })
+    wrappers.push(wrapper)
+    await nextTick()
+    await nextTick()
+    mapHarness.resize.mockClear()
+
+    await wrapper.setProps({ panel: 'map' })
+    await nextTick()
+    await nextTick()
+
+    expect(mapHarness.resize).toHaveBeenCalled()
   })
 })
 

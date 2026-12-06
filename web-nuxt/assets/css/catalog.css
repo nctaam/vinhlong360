@@ -416,6 +416,9 @@
   }
   .catalog-result-surface:not(.list-view) > :is(.catalog-result-item:first-child, .catalog-result-item:nth-child(7n + 1)) .cover-img {
     aspect-ratio: 21 / 9;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     height: 100%;
     min-height: 230px;
   }

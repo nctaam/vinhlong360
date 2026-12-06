@@ -172,6 +172,7 @@ let active = true
 let starting = false
 let suppressNextMoveEnd = false
 let lastMapViewport: MapViewport | undefined
+let resizeObserver: ResizeObserver | null = null
 
 const mappableResults = computed(() => props.results.flatMap(result => {
   const coordinates = resultCoordinates(result)
@@ -359,6 +360,11 @@ function commitSearchArea() {
   pendingViewport.value = null
 }
 
+function resizeMap() {
+  if (!active || !map || typeof map.resize !== 'function') return
+  map.resize()
+}
+
 async function startMap() {
   if (!active || starting || map || !mapElement.value || !mappableResults.value.length || ['error', 'offline'].includes(props.mapState)) return
   starting = true
@@ -374,9 +380,16 @@ async function startMap() {
     map = created.map
     maplibregl = created.maplibregl
     lastMapViewport = props.viewport ? { center: [...props.viewport.center], zoom: props.viewport.zoom } : DEFAULT_VIEWPORT
-    map.on('load', syncMarkers)
+    map.on('load', () => {
+      resizeMap()
+      syncMarkers()
+    })
     map.on('moveend', onViewportChange)
     syncMarkers()
+    if (typeof map.loaded === 'function' && map.loaded()) {
+      internalMapState.value = 'ready'
+      resizeMap()
+    }
   } catch {
     internalMapState.value = 'error'
   } finally {
@@ -403,15 +416,40 @@ watch(mappableResults, () => {
 watch(() => props.mapState, state => {
   if (state === 'ready' && !map) nextTick(startMap)
 })
+watch(() => props.panel, (panel) => {
+  if (panel !== 'map') return
+  nextTick(() => {
+    if (!map) {
+      startMap()
+      return
+    }
+    resizeMap()
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(resizeMap)
+    }
+  })
+})
 
 onMounted(() => {
   if (!navigator.onLine) internalMapState.value = 'error'
   restoreListScroll(props.scrollKey)
   startMap()
+  if (typeof ResizeObserver !== 'undefined' && mapElement.value) {
+    resizeObserver = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect
+      if (rect && rect.width > 0 && rect.height > 0) {
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(resizeMap)
+        else resizeMap()
+      }
+    })
+    resizeObserver.observe(mapElement.value)
+  }
 })
 
 onBeforeUnmount(() => {
   active = false
+  resizeObserver?.disconnect()
+  resizeObserver = null
   clearMarkers()
   map?.remove?.()
   map = null

@@ -152,6 +152,9 @@ export function useNDAMap() {
       mapOptions.onStateChange?.('error')
     })
     map.on('load', () => { if (isActive()) mapOptions.onStateChange?.('ready') })
+    map.on('style.load', () => {
+      if (isActive() && fallbackApplied) mapOptions.onStateChange?.('ready')
+    })
     if (!isActive()) {
       map.remove()
       return null

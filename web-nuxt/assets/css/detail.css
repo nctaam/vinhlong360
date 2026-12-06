@@ -746,5 +746,8 @@
   .scroll-top {
     bottom: calc(var(--shell-public-bottom-nav-reserved-height) + 72px);
   }
+  body:has([data-panel="map"] .map-floating-thumb-dock) .scroll-top {
+    bottom: calc(var(--shell-public-bottom-nav-reserved-height) + 132px);
+  }
 }
 

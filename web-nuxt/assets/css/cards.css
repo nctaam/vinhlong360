@@ -27,6 +27,9 @@
   .grid--asymmetric > :is(.season-item:nth-child(7n + 1), .season-item:first-child, .card:nth-child(7n + 1)) .cover-img,
   .grid--asymmetric > .card:first-child .cover-img {
     aspect-ratio: 21 / 9;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     height: 100%;
     min-height: 230px;
   }

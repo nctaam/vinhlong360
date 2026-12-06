@@ -469,6 +469,25 @@ useHead({
   text-transform: uppercase;
   overflow-wrap: break-word;
 }
+.controls.map-filters {
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  overflow: visible;
+}
+.controls.map-filters .result-meta {
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+@media (max-width: 840px) {
+  .controls.map-filters {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+}
 .map-field-dock,
 .map-floating-thumb-dock {
   display: flex;
@@ -503,6 +522,11 @@ useHead({
   }
   .map-floating-thumb-dock::-webkit-scrollbar {
     display: none;
+  }
+  .map-floating-thumb-dock .map-quick-presets,
+  .map-floating-thumb-dock .map-field-actions {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
   }
 }
 [data-panel="list"] .map-floating-thumb-dock {
