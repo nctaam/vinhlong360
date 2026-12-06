@@ -24,7 +24,7 @@ const ICS_ESCAPE_RE = /[,;\\]/g
 const NON_DIGIT_PLUS_RE = /[^\d+]/g
 const HASHTAG_RE = /#([\p{L}\p{N}_]{1,30})/gu
 const LEVEL_ICONS = ['', 'sprout', 'users', 'award', 'trophy'] as const
-const LEVEL_TIER_TITLES = ['', 'Khởi hành', 'Thực địa', 'Nòng cốt', 'Đại sứ bản địa'] as const
+const LEVEL_TIER_TITLES = ['', 'Khởi hành', 'Tích cực', 'Nòng cốt', 'Đại sứ địa phương'] as const
 
 /** Allow only http(s) URLs into an href; anything else (javascript:, data:, …) → '#'. */
 export function safeUrl(url?: string | null): string {
@@ -46,8 +46,18 @@ export function isRemoteUrl(url: string): boolean {
 
 /** Truncate text at a word boundary, appending '…' if trimmed. */
 export function truncateText(text: string, max: number): string {
-  if (!text || text.length <= max) return text || ''
-  return text.slice(0, max).replace(/\s+\S*$/, '') + '…'
+  if (!text || max <= 0) return ''
+  if (text.length <= max) return text
+  const slice = text.slice(0, max)
+  let cut: string
+  if (/\s/.test(text[max] ?? '')) {
+    cut = slice.trimEnd()
+  } else {
+    const wordCut = slice.replace(/\s+\S*$/, '')
+    cut = wordCut.length >= Math.floor(max * 0.6) ? wordCut : slice.trimEnd()
+  }
+  const cleaned = cut.replace(/[\s,.;:!?–—…-]+$/u, '') || slice.trimEnd()
+  return `${cleaned}…`
 }
 
 /** Get the area slug from an entity (place_area or area field). */

@@ -677,7 +677,7 @@ describe('UserCP regressions', () => {
     expect(layout).toContain('<LazyChatWidget />')
     expect(layout).toMatch(/<SearchAutocomplete\b[^>]*class="topbar-search public-shell-search"[^>]*\/>/)
     expect(layout).toContain('<ShellThemeModeControl />')
-    expect(themeControl).toContain('Nocturne')
+    expect(themeControl).toContain('Nền tối mặc định')
     expect(themeControl).toContain('Nền sáng dễ đọc')
     expect(layout).toContain('auth-user-snapshot')
     expect(layout).toContain('const { isLoggedIn, user } = useAuth()')

@@ -2,7 +2,7 @@
   <div
     class="home-atmosphere-control"
     role="region"
-    aria-label="Điều phối con nước và thời khắc thực địa Vĩnh Long"
+    aria-label="Thông tin con nước và thời điểm tham quan Vĩnh Long"
   >
     <!-- Switcher bar: 3 thời khắc đặc trưng -->
     <div class="home-atmosphere-control__modes" role="tablist" aria-label="Chọn thời khắc sông nước">

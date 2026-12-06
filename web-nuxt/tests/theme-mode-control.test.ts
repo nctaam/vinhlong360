@@ -24,7 +24,7 @@ describe('public theme mode control', () => {
     wrappers.push(wrapper)
     const control = wrapper.get('[data-theme-control]')
     expect(control.attributes('aria-label')).toBe('Chọn giao diện')
-    expect(wrapper.get('button[data-theme-mode="dark"]').text()).toContain('Nocturne')
+    expect(wrapper.get('button[data-theme-mode="dark"]').text()).toContain('Nền tối mặc định')
     expect(wrapper.get('button[data-theme-mode="light"]').text()).toContain('Nền sáng dễ đọc')
     expect(wrapper.findAll('button')).toHaveLength(2)
     expect(wrapper.get('button[data-theme-mode="dark"]').attributes('aria-pressed')).toBe('true')

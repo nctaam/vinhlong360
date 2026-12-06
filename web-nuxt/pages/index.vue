@@ -5,7 +5,6 @@
     data-color-system="tri-region-v1"
     data-page-recipe="homepage"
     data-material-accent="clay"
-    :data-atmosphere="atmosphereMode"
   >
     <!-- One editorial thesis: useful action first, one disclosed media dossier second. -->
     <div class="sr-only" role="region" data-home-section="context" aria-label="Địa bàn tra cứu">Địa bàn tra cứu: Vĩnh Long</div>
@@ -88,7 +87,7 @@
       <section v-if="upcomingEventList.length || seasonalList.length" class="block reveal" aria-label="Lễ hội và mùa trái cây" data-material-accent="amber">
         <div class="section-head">
           <div class="sh-text">
-            <h2>Lễ hội &amp; <em class="editorial-italic-accent" aria-hidden="true">mùa trái cây</em></h2>
+            <h2>Lễ hội &amp; <em class="editorial-italic-accent">mùa trái cây</em></h2>
             <p class="sh-sub">Lịch lễ hội sắp diễn ra và các loại trái cây đang vào mùa.</p>
           </div>
           <NuxtLink class="see-all" to="/su-kien">Xem trọn lịch hội</NuxtLink>
@@ -221,7 +220,7 @@
       >
         <div class="section-head">
           <div class="sh-text">
-            <h2 aria-label="Từ cộng đồng">Từ <em class="editorial-italic-accent" aria-hidden="true">cộng đồng</em></h2>
+            <h2>Từ <em class="editorial-italic-accent">cộng đồng</em></h2>
             <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
           </div>
           <NuxtLink class="see-all" to="/cong-dong">Xem tất cả bài viết <IconLine name="arrow-right" class="inline-arrow" aria-hidden="true" /></NuxtLink>
@@ -266,7 +265,6 @@ import HomeFeatureDossier from '~/components/home/HomeFeatureDossier.vue'
 import HomeCommunityFeed from '~/components/home/HomeCommunityFeed.vue'
 import HomeCuratedShowcase from '~/components/home/HomeCuratedShowcase.vue'
 import HomeRegionalDirectoryStrip from '~/components/home/HomeRegionalDirectoryStrip.vue'
-import type { AtmosphereMode } from '~/components/home/HomeAtmosphereControl.vue'
 import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { describeEntityImages, describeEntityPlaceholder, isCanonicalLegacyEntityImageUrl } from '~/utils/imageDescriptors'
 import { createHomeNocturnePresentation } from '~/utils/homeNocturnePresentation'
@@ -291,7 +289,6 @@ import { useId, ref, computed } from 'vue'
 
 useReveal()
 const { get: ss } = useSiteSettings()
-const atmosphereMode = ref<AtmosphereMode>('noon')
 
 // Contextual Seasonal Highlight
 

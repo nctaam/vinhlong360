@@ -10,12 +10,12 @@
             · <strong>{{ stats.members }}</strong> thành viên
           </p>
           <blockquote class="home-community-banner__quote">
-            “Vĩnh Long không vội được đâu — cứ thong thả xuôi đò Cù Lao An Bình, ghé làng gốm Mang Thít vào buổi chiều để cảm nhận rõ nếp sống sông nước tại đây.”
+            “{{ featuredQuote }}”
           </blockquote>
           <div class="home-community-banner__author">
-            <span class="home-community-banner__avatar" aria-hidden="true">Đ</span>
+            <span class="home-community-banner__avatar" aria-hidden="true">{{ featuredAuthorInitial }}</span>
             <div class="home-community-banner__meta">
-              <strong class="home-community-banner__name">Nhật ký lữ khách phương Nam</strong>
+              <strong class="home-community-banner__name">{{ featuredAuthorName }}</strong>
               <span class="cm-author-badge"><IconLine name="shield-check" aria-hidden="true" /> Thành viên đóng góp</span>
             </div>
           </div>
@@ -80,14 +80,31 @@
 
 <script setup lang="ts">
 import { entityPath, postPath } from '~/utils/routePaths'
+import { truncateText } from '~/utils/safe'
 import IconLine from '~/components/IconLine.vue'
 
-defineProps<{
+const DEFAULT_FEATURED_QUOTE = 'Chia sẻ trải nghiệm, quán ngon và điểm đến thực tế tại Vĩnh Long cùng cộng đồng.'
+const FEATURED_QUOTE_MAX_LENGTH = 220
+
+const props = defineProps<{
   posts: any[]
   stats?: { posts?: number; reviews?: number; members?: number } | null
   trendingTags: any[]
   topMembers: any[]
 }>()
+
+const featuredPost = computed(() => {
+  return props.posts.find(p => String(p?.content ?? '').trim().length > 0) ?? props.posts[0] ?? null
+})
+const featuredQuote = computed(() => {
+  const normalized = String(featuredPost.value?.content ?? '').replace(/\s+/g, ' ').trim()
+  if (!normalized) return DEFAULT_FEATURED_QUOTE
+  return truncateText(normalized, FEATURED_QUOTE_MAX_LENGTH)
+})
+const featuredAuthorName = computed(() => {
+  return String(featuredPost.value?.display_name ?? '').trim() || 'Thành viên cộng đồng'
+})
+const featuredAuthorInitial = computed(() => featuredAuthorName.value.charAt(0).toUpperCase())
 </script>
 
 <style scoped>
@@ -113,6 +130,7 @@ defineProps<{
 
   .home-community-banner__content {
     flex: 1;
+    min-width: 0;
     max-width: 680px;
   }
 }
@@ -125,6 +143,12 @@ defineProps<{
   line-height: 1.6;
   color: var(--color-text);
   letter-spacing: -0.005em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .home-community-banner__author {

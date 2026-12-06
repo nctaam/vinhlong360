@@ -263,12 +263,12 @@
       <h2>Giao diện</h2>
       <div class="sf-field">
         <span class="sf-label">Chế độ màu</span>
-        <div class="theme-options">
-          <button type="button" :class="['theme-btn', { active: colorMode === 'parchment' }]" @click="setColorMode('parchment')">
-            <IconLine class="theme-icon" name="sun" aria-hidden="true" /> Parchment sáng
+        <div class="theme-options" role="group" aria-label="Chọn chế độ màu">
+          <button type="button" :class="['theme-btn', { active: colorMode === 'parchment' }]" :aria-pressed="colorMode === 'parchment'" @click="setColorMode('parchment')">
+            <IconLine class="theme-icon" name="sun" aria-hidden="true" /> Nền sáng dễ đọc
           </button>
-          <button type="button" :class="['theme-btn', { active: colorMode === 'nocturne' }]" @click="setColorMode('nocturne')">
-            <IconLine class="theme-icon" name="moon" aria-hidden="true" /> Nocturne mặc định
+          <button type="button" :class="['theme-btn', { active: colorMode === 'nocturne' }]" :aria-pressed="colorMode === 'nocturne'" @click="setColorMode('nocturne')">
+            <IconLine class="theme-icon" name="moon" aria-hidden="true" /> Nền tối mặc định
           </button>
         </div>
         <span class="sf-hint">Giao diện chỉ đổi khi bạn chọn; hệ thống không tự đổi theo thiết bị hoặc thời gian.</span>

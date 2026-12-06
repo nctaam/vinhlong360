@@ -121,9 +121,10 @@ def test_seed_defaults_khop_editorial_fallback_khong_ai_slop():
     assert isinstance(chat_disclaimer, str) and chat_disclaimer
     assert isinstance(ai_disclaimer, str) and ai_disclaimer
 
-    for forbidden in ("do AI tạo", "AI có thể sai", "Trợ lý AI", "✨"):
+    for forbidden in ("do AI tạo", "AI có thể sai", "Trợ lý AI", "✨", "thực địa"):
         assert forbidden not in chat_disclaimer
         assert forbidden not in ai_disclaimer
+        assert forbidden not in defaults["homepage.chatbot_cta_text"]["value"]
 
     chat_vue = (ROOT / "web-nuxt" / "components" / "ChatWidget.vue").read_text(encoding="utf-8")
     assert chat_disclaimer in chat_vue

@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 const modes = [
-  { value: 'dark', label: 'Nocturne', description: 'Nền tối mặc định' },
+  { value: 'dark', label: 'Nền tối mặc định', description: 'Chế độ nền tối mặc định' },
   { value: 'light', label: 'Nền sáng dễ đọc', description: 'Biến thể tăng khả năng đọc' },
 ] as const
 

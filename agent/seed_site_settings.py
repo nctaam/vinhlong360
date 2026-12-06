@@ -204,7 +204,7 @@ DEFAULTS: dict[str, dict] = {
         "description": "Tiêu đề khối kêu gọi dùng chatbot",
     },
     "homepage.chatbot_cta_text": {
-        "value": "Sổ tay thực địa sẵn sàng gợi ý địa điểm, đặc sản, lịch trình phù hợp với bạn.",
+        "value": "Hỏi đáp du lịch Vĩnh Long sẵn sàng gợi ý địa điểm, đặc sản và lịch trình phù hợp với bạn.",
         "category": "homepage", "label": "CTA chatbot nội dung", "input_type": "textarea",
         "description": "Nội dung mô tả chatbot",
     },
@@ -268,7 +268,7 @@ DEFAULTS: dict[str, dict] = {
     },
     # B6: chat/AI config (frontend reads with inline fallback; empty = dùng mặc định).
     "chat.disclaimer": {
-        "value": "Thông tin thực địa mang tính tham khảo — vui lòng kiểm chứng trước khi khởi hành.",
+        "value": "Thông tin mang tính tham khảo, vui lòng kiểm tra lại trước khi đi.",
         "category": "chat", "label": "Dòng minh bạch AI (chat)", "input_type": "text",
         "description": "Dòng nhỏ dưới ô chat nhắc nội dung mang tính tham khảo. Để trống = ẩn.",
     },
@@ -278,9 +278,9 @@ DEFAULTS: dict[str, dict] = {
         "description": 'JSON {"/du-lich": ["..."], "default": ["..."]} — câu hỏi gợi ý theo route. Để trống {} = dùng bộ mặc định.',
     },
     "ai.disclaimer_text": {
-        "value": "Kinh nghiệm thực địa mang tính tham khảo.",
+        "value": "Thông tin mang tính tham khảo.",
         "category": "ai", "label": "Dòng minh bạch AI (khối gợi ý)", "input_type": "text",
-        "description": "Hiển thị dưới các khối gợi ý thực địa (mẹo, thời điểm, tìm kiếm). Để trống = ẩn.",
+        "description": "Hiển thị dưới các khối gợi ý (mẹo, thời điểm, tìm kiếm). Để trống = ẩn.",
     },
 
     # ── Theme ──

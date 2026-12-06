@@ -241,4 +241,69 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(legalJson.about.sections[0].body).not.toContain('người bản địa')
     expect(legalJson.about.sections[0].body).not.toContain('sản vật địa phương')
   })
+
+  it('Stage 5: removes dead homepage atmosphere state, WCAG heading aria-hidden bug, English theme codenames, planner OSRM/Haversine jargon, and fixes province.config factual locations', () => {
+    const indexVue = readWeb('pages/index.vue')
+    expect(indexVue).not.toContain('AtmosphereMode')
+    expect(indexVue).not.toContain('data-atmosphere')
+    expect(indexVue).not.toContain('<em class="editorial-italic-accent" aria-hidden="true">')
+    expect(indexVue).toContain('<h2>Lễ hội &amp; <em class="editorial-italic-accent">mùa trái cây</em></h2>')
+
+    const settingsVue = readWeb('pages/cai-dat.vue')
+    expect(settingsVue).not.toContain('Parchment sáng')
+    expect(settingsVue).not.toContain('Nocturne mặc định')
+    expect(settingsVue).toContain('Nền sáng dễ đọc')
+    expect(settingsVue).toContain('Nền tối mặc định')
+    expect(settingsVue).toContain(':aria-pressed="colorMode === \'parchment\'"')
+    expect(settingsVue).toContain(':aria-pressed="colorMode === \'nocturne\'"')
+
+    const tradeoffs = readWeb('utils/plannerTradeoffs.ts')
+    expect(tradeoffs).not.toContain('ma trận thời gian OSRM')
+    expect(tradeoffs).not.toContain('Haversine')
+
+    const opt = readWeb('composables/useItineraryOptimization.ts')
+    expect(opt).not.toContain('theo dữ liệu OSRM')
+
+    const cfg = JSON.parse(readRepo('config/province.config.json'))
+    expect(cfg.home.curatedShowcase.lead.location).toBe('Phường Nguyệt Hóa · Trà Vinh (cũ)')
+    const vamRay = cfg.home.curatedShowcase.satellites.find((s: { id: string }) => s.id === 'chua-vam-ray')
+    expect(vamRay.area).toBe('Xã Hàm Giang · Trà Vinh (cũ)')
+    const cocohome = cfg.home.riversideStays.stays.find((s: { id: string }) => s.id === 'nha-dua-cocohome')
+    expect(cocohome.area).toBe('Xã An Bình · Cù lao An Bình')
+    const mekong = cfg.home.riversideStays.stays.find((s: { id: string }) => s.id === 'mekong-riverside-homestay')
+    expect(mekong.area).toBe('Xã An Bình · Cù lao An Bình')
+    expect(cfg.home.riversideStays.seeAllLabel).toBe('Xem tất cả nơi lưu trú')
+    for (const key of ['vinh-long', 'ben-tre', 'tra-vinh']) {
+      expect(cfg.seo.areaAeoDigest[key].kicker).not.toContain('Góc nhìn bản địa')
+      expect(cfg.seo.areaAeoDigest[key].title).not.toContain('Địa Hạt')
+      expect(cfg.seo.areaAeoDigest[key].title).not.toContain('thổ nhưỡng')
+    }
+    expect(JSON.stringify(cfg.seo.faqs)).not.toContain('liên huyện')
+    expect(JSON.stringify(cfg.ai.transportNotes)).not.toContain('phà Mỹ Thuận')
+    expect(JSON.stringify(cfg.ai.transportNotes)).not.toContain('TP Vĩnh Long')
+    expect(JSON.stringify(cfg.ai.transportNotes)).toContain('Phường Long Châu, Vĩnh Long')
+
+    const communityFeed = readWeb('components/home/HomeCommunityFeed.vue')
+    expect(communityFeed).toContain('featuredPost')
+    expect(communityFeed).toContain('featuredQuote')
+    expect(communityFeed).toContain('-webkit-line-clamp: 3;')
+    expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
+
+    const themeControl = readWeb('components/shell/ThemeModeControl.vue')
+    expect(themeControl).toContain("label: 'Nền tối mặc định'")
+    expect(themeControl).not.toContain("label: 'Nocturne'")
+
+    const leaderboard = readWeb('pages/bang-xep-hang.vue')
+    expect(leaderboard).not.toContain('Đại sứ bản địa')
+    expect(leaderboard).not.toContain('> Thực địa<')
+
+    const dirRaw = readWeb('public/data/directory-curated.json')
+    for (const defunct of ['Xã Tân Ngãi', 'Xã Thanh Đức', 'Phường 1, TP. Vĩnh Long', '"locality": "Xã Mỹ Hòa, TX Bình Minh', 'Số 10 Nam Kỳ Khởi Nghĩa']) {
+      expect(dirRaw, `directory-curated.json should not contain defunct "${defunct}"`).not.toContain(defunct)
+    }
+
+    const routesRaw = readWeb('utils/routesContent.ts')
+    expect(routesRaw).not.toContain('TP Vĩnh Long')
+    expect(routesRaw).toContain('Xuất phát từ Phường Long Châu, Vĩnh Long')
+  })
 })

@@ -14,7 +14,7 @@
         <span class="tier-range">0 – 19 điểm</span>
       </div>
       <div class="honor-tier-item tier-2">
-        <span class="tier-badge"><IconLine name="users" aria-hidden="true" /> Thực địa</span>
+        <span class="tier-badge"><IconLine name="users" aria-hidden="true" /> Tích cực</span>
         <span class="tier-range">20 – 79 điểm</span>
       </div>
       <div class="honor-tier-item tier-3">
@@ -22,7 +22,7 @@
         <span class="tier-range">80 – 199 điểm</span>
       </div>
       <div class="honor-tier-item tier-4">
-        <span class="tier-badge"><IconLine name="trophy" aria-hidden="true" /> Đại sứ bản địa</span>
+        <span class="tier-badge"><IconLine name="trophy" aria-hidden="true" /> Đại sứ địa phương</span>
         <span class="tier-range">≥ 200 điểm</span>
       </div>
     </div>

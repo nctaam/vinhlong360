@@ -246,7 +246,7 @@
       "lead": {
         "id": "chua-ang",
         "title": "Chùa Âng — Di tích kiến trúc Khmer bên Ao Bà Om",
-        "location": "Phường Long Đức · Trà Vinh (cũ)",
+        "location": "Phường Nguyệt Hóa · Trà Vinh (cũ)",
         "desc": "Quần thể Ao Bà Om hơn một thiên niên kỷ bao quanh bởi tán cây dầu cổ thụ ven đường.",
         "coverSrc": "/img/entities/chua-ang.webp",
         "to": "/dia-diem/chua-ang",
@@ -272,7 +272,7 @@
         {
           "id": "chua-vam-ray",
           "title": "Chùa Vàm Ray",
-          "area": "Xã Trà Cú · Trà Vinh (cũ)",
+          "area": "Xã Hàm Giang · Trà Vinh (cũ)",
           "summary": "Ngôi chùa Khmer mái tháp chạm trổ rực rỡ với tượng Phật nhập Niết Bàn quy mô lớn.",
           "coverSrc": "/img/entities/chua-vam-ray.webp",
           "to": "/dia-diem/chua-vam-ray"
@@ -342,7 +342,7 @@
       "eyebrow": "Lưu trú miệt vườn · Đêm ven sông",
       "title": "Nhà vườn & Đêm ven sông",
       "subtitle": "Nghỉ đêm dưới tán nhãn cù lao và rặng dừa Bến Tre, đón con nước sớm bên hiên gỗ Nam Bộ.",
-      "seeAllLabel": "164 nơi lưu trú",
+      "seeAllLabel": "Xem tất cả nơi lưu trú",
       "fallbackImage": "/img/spread/song-nuoc.webp",
       "stays": [
         {
@@ -358,7 +358,7 @@
           "id": "mekong-riverside-homestay",
           "name": "Mekong Riverside Homestay",
           "price": "600.000–1.200.000đ/đêm",
-          "area": "Phường Bình Minh · Vĩnh Long",
+          "area": "Xã An Bình · Cù lao An Bình",
           "desc": "Khu nghỉ ven sông đón khách bằng tàu gỗ, tầm nhìn thẳng ra bến phù sa xanh mát.",
           "coverSrc": "/img/entities/mekong-riverside-homestay.webp",
           "to": "/dia-diem/mekong-riverside-homestay"
@@ -367,7 +367,7 @@
           "id": "nha-dua-cocohome",
           "name": "Nhà dừa CocoHome",
           "price": "350.000–600.000đ/đêm",
-          "area": "Xã Phú Phụng · Bến Tre (cũ)",
+          "area": "Xã An Bình · Cù lao An Bình",
           "desc": "Kiến trúc dựng hoàn toàn từ thân dừa già, mành tre đan tay và gian bếp ấm ánh đèn dầu.",
           "coverSrc": "/img/entities/nha-dua-cocohome.webp",
           "to": "/dia-diem/nha-dua-cocohome"
@@ -435,7 +435,7 @@
     "notes": [
       {
         "title": "Phà An Bình",
-        "detail": "Hoạt động 24/7 nối trung tâm TP Vĩnh Long với 4 xã cù lao An Bình, Bình Hòa Phước, Hòa Ninh, Đồng Phú."
+        "detail": "Hoạt động 24/7 nối trung tâm Vĩnh Long với cù lao An Bình (Xã An Bình, hợp nhất 4 xã cù lao trước 07/2025)."
       },
       {
         "title": "Phà Đình Khao",
@@ -460,7 +460,7 @@
         },
         {
           "q": "Phương tiện di chuyển phổ biến và thuận tiện nhất khi du lịch Vĩnh Long là gì?",
-          "a": "Xe máy và ô tô thuận tiện để kết nối các tuyến đường liên huyện, kết hợp trải nghiệm đò ngang, phà sông hoặc xuồng chèo len lỏi qua các rạch nhỏ miệt vườn."
+          "a": "Xe máy và ô tô thuận tiện để kết nối các tuyến đường liên xã, phường, kết hợp trải nghiệm đò ngang, phà sông hoặc xuồng chèo len lỏi qua các rạch nhỏ miệt vườn."
         }
       ],
       "product": [
@@ -531,8 +531,8 @@
     },
     "areaAeoDigest": {
       "vinh-long": {
-        "title": "Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Vĩnh Long",
-        "kicker": "Góc nhìn bản địa · Miệt vườn châu thổ & Lò gạch gốm đỏ",
+        "title": "Đặc trưng tự nhiên & văn hóa khu vực Vĩnh Long",
+        "kicker": "Tổng quan khu vực · Miệt vườn châu thổ & Lò gạch gốm đỏ",
         "accent": "river",
         "icon": "compass",
         "entries": [
@@ -553,8 +553,8 @@
         "ctaLabel": "Khám phá văn hóa & di tích Vĩnh Long"
       },
       "ben-tre": {
-        "title": "Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Bến Tre (Cũ)",
-        "kicker": "Góc nhìn bản địa · Xứ sở dừa xiêm & Vườn ươm cây giống",
+        "title": "Đặc trưng tự nhiên & văn hóa khu vực Bến Tre (cũ)",
+        "kicker": "Tổng quan khu vực · Xứ sở dừa xiêm & Vườn ươm cây giống",
         "accent": "leaf",
         "icon": "leaf",
         "entries": [
@@ -575,8 +575,8 @@
         "ctaLabel": "Khám phá sinh thái sông nước"
       },
       "tra-vinh": {
-        "title": "Đặc Trưng Thổ Nhưỡng & Văn Hóa Địa Hạt Trà Vinh (Cũ)",
-        "kicker": "Góc nhìn bản địa · Bản sắc Khmer & Hệ sinh thái ven biển",
+        "title": "Đặc trưng tự nhiên & văn hóa khu vực Trà Vinh (cũ)",
+        "kicker": "Tổng quan khu vực · Bản sắc Khmer & Hệ sinh thái ven biển",
         "accent": "clay",
         "icon": "landmark",
         "entries": [
@@ -600,10 +600,10 @@
   },
   "ai": {
     "transportNotes": [
-      "**Từ TP.HCM đến Vĩnh Long**: xe khách ~2.5h, xe máy qua phà Mỹ Thuận hoặc cầu Mỹ Thuận (~130km).",
+      "**Từ TP.HCM đến Vĩnh Long**: xe khách ~2.5h, xe máy qua cầu Mỹ Thuận (~130km).",
       "Các tuyến/địa danh Bến Tre cũ và Trà Vinh cũ nếu xuất hiện trong nội dung phải được gọi rõ là địa danh lịch sử thuộc tỉnh Vĩnh Long hiện hành.",
       "**Phà Đình Khao**: xe máy ~5.000đ, ô tô ~30.000đ, 24/7.",
-      "**Cù lao An Bình**: phà từ bến phà An Bình (TP Vĩnh Long), xe máy ~5.000đ, 5 phút.",
+      "**Cù lao An Bình**: phà từ bến phà An Bình (Phường Long Châu, Vĩnh Long), xe máy ~5.000đ, 5 phút.",
       "**Cồn Phụng**: thuyền từ bến Bến Tre, ~30.000–50.000đ/người.",
       "**Chợ Nổi Trà Ôn**: đi thuyền thuê từ bến Trà Ôn, ~100.000–200.000đ/thuyền.",
       "Di chuyển nội tỉnh: xe ôm/grab, thuê xe máy ~150.000–200.000đ/ngày."

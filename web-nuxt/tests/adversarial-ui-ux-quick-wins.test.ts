@@ -89,7 +89,8 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(displaySettings).toContain('Tiết kiệm dữ liệu')
     expect(displaySettings).not.toContain('Eco-Mode')
     expect(PROVINCE_CONFIG.home.riversideStays.title).toBe('Nhà vườn & Đêm ven sông')
-    expect(communityFeed).toContain('Nhật ký lữ khách phương Nam')
+    expect(communityFeed).toContain('featuredPost')
+    expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
     expect(offlinePanel).toContain('Lịch con nước thủy triều (tính toán ngoại tuyến)')
   })
 

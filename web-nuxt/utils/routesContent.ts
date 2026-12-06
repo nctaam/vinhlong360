@@ -26,7 +26,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     distance: '~40 km',
     description: 'Vòng lặp qua các vườn trái cây dọc cù lao An Bình và Bình Hòa Phước — ăn trái cây tại vườn, ghé homestay miệt vườn và đi xuồng sông nước.',
     stops: [
-      { name: 'Bến phà An Bình', note: 'Xuất phát từ TP Vĩnh Long' },
+      { name: 'Bến phà An Bình', note: 'Xuất phát từ Phường Long Châu, Vĩnh Long' },
       { name: 'Vườn chôm chôm cù lao An Bình', note: 'Hái và ăn ngay tại vườn' },
       { name: 'Vườn nhãn Bình Hòa Phước', note: 'Mùa nhãn T5-T7' },
       { name: 'Homestay miệt vườn', note: 'Nghỉ trưa, ăn cơm vườn' },

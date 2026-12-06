@@ -1205,7 +1205,7 @@ export async function runBoundedOptimization<T extends StopWithCoords>(
       || blockedEdgesForUturns(secondOrdered, secondRoute).length > 0
     const warnings = [...combinedOptimization.warnings]
     if (!secondRoute) warnings.push(validationWarning())
-    if (unresolvedUturn) warnings.push('Tuyến vẫn có thao tác quay đầu theo dữ liệu OSRM')
+    if (unresolvedUturn) warnings.push('Tuyến vẫn có thao tác quay đầu trên bản đồ đường bộ')
     return {
       ordered: secondOrdered,
       route: secondRoute,

@@ -210,8 +210,8 @@ describe('Deep & Simple Homepage UI Refinements', () => {
   it('Task 28: Culinary & stays config see-all labels streamlined', () => {
     expect(PROVINCE_CONFIG.home.culinaryTrail.seeAllLabel).toBe('Khám phá ẩm thực Vĩnh Long')
     expect(PROVINCE_CONFIG.home.culinaryTrail.seeAllLabel).not.toContain('120 món ngon di sản')
-    expect(PROVINCE_CONFIG.home.riversideStays.seeAllLabel).toBe('164 nơi lưu trú')
-    expect(PROVINCE_CONFIG.home.riversideStays.seeAllLabel).not.toContain('Xem toàn bộ 164 nơi lưu trú')
+    expect(PROVINCE_CONFIG.home.riversideStays.seeAllLabel).toBe('Xem tất cả nơi lưu trú')
+    expect(PROVINCE_CONFIG.home.riversideStays.seeAllLabel).not.toContain('164 nơi lưu trú')
   })
 
   it('Task 29: All field coordinates across homepage are removed or suppressed to prevent visual clutter', () => {

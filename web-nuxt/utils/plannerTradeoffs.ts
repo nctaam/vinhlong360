@@ -27,7 +27,7 @@ export function plannerWarningMessage<T extends StopWithCoords & { name: string 
     return `Khung giờ đã nhập cho "${name}" được giữ nguyên nhưng không dùng để lập lịch vì sai định dạng khoảng giờ.`
   }
   if (code === 'route-table-unavailable') {
-    return 'Không lấy được ma trận thời gian OSRM; yêu cầu đã bỏ ma trận để máy chủ dùng dự phòng Haversine.'
+    return 'Không lấy được dữ liệu thời gian di chuyển theo đường bộ; hệ thống tạm ước tính theo khoảng cách đường thẳng.'
   }
   if (code === 'schedule-fallback-order-only') {
     return 'Bộ lập lịch gặp lỗi; máy chủ chỉ tối ưu thứ tự tuyến.'
@@ -57,7 +57,7 @@ export function optimizationTradeoffs<T extends StopWithCoords & { name: string 
   const schedule = outcome.optimization.schedule
   if (itineraryScheduleV2 && !schedule) messages.push('Không có khung giờ đề xuất; ứng viên chỉ đổi thứ tự tuyến.')
   if (schedule?.matrix_source === 'haversine-fallback') {
-    messages.push('Thời gian di chuyển dùng ước tính Haversine vì ma trận OSRM không khả dụng.')
+    messages.push('Thời gian di chuyển đang được ước tính theo khoảng cách đường thẳng do dịch vụ định tuyến tạm gián đoạn.')
   }
   if (schedule && schedule.overtime_minutes > 0) {
     messages.push(`Ứng viên vượt cuối ngày ${Math.round(schedule.overtime_minutes)} phút.`)

@@ -13,9 +13,9 @@ describe('R2: Contributor Ranking & Honor Roll Journal Craft (Moc 134)', () => {
     it('F3-1: renders cultural leaderboard with 4 distinct honor tiers on pages/bang-xep-hang.vue', () => {
       // Test the 4 honor tiers from levelTierTitle
       expect(levelTierTitle(1)).toBe('Khởi hành')
-      expect(levelTierTitle(2)).toBe('Thực địa')
+      expect(levelTierTitle(2)).toBe('Tích cực')
       expect(levelTierTitle(3)).toBe('Nòng cốt')
-      expect(levelTierTitle(4)).toBe('Đại sứ bản địa')
+      expect(levelTierTitle(4)).toBe('Đại sứ địa phương')
 
       const src = doc('pages/bang-xep-hang.vue')
       expect(src).toContain('Sổ vàng cộng đồng')
