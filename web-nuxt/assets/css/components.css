@@ -416,7 +416,7 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
   animation: shimmer 1.4s var(--ease-out) infinite;
   border-radius: var(--radius-control);
 }
-.skeleton-text { height: 12px; border-radius: 6px; margin-bottom: var(--space-2); }
+.skeleton-text { height: 12px; border-radius: var(--radius-control); margin-bottom: var(--space-2); }
 .skeleton-text:last-child { width: 60%; }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 

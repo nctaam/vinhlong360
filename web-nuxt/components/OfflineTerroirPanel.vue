@@ -221,6 +221,7 @@ function dismissModal() {
   z-index: var(--z-modal);
   box-shadow: var(--shadow-xl);
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin-bottom: var(--space-fib-3);
 }
 

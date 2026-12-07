@@ -655,7 +655,7 @@ useHead({
   margin: var(--space-1) 0 0; padding: var(--space-1); list-style: none;
   background: var(--card); border: .5px solid var(--line);
   border-radius: var(--radius-sheet); box-shadow: var(--shadow-lg);
-  max-height: 320px; overflow-y: auto;
+  max-height: 320px; overflow-y: auto; overscroll-behavior: contain;
 }
 .sug-item {
   display: flex; align-items: center; gap: var(--space-2);

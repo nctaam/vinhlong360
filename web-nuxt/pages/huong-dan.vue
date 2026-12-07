@@ -4,7 +4,7 @@
     <aside class="guide-sidebar" aria-label="Điều hướng hướng dẫn">
       <div class="sidebar-inner">
         <div class="sidebar-search">
-          <input v-model="search" type="search" enterkeyhint="search" placeholder="Tìm trong hướng dẫn..." aria-label="Tìm trong hướng dẫn" class="search-input" />
+          <input v-model="search" type="search" enterkeyhint="search" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
         </div>
         <nav class="sidebar-nav" aria-label="Mục lục hướng dẫn">
           <a href="#bat-dau" class="snav-link" :class="{ active: activeId === 'bat-dau' }" @click.prevent="scrollTo('bat-dau')"><IconLine name="compass" /> Bắt đầu nhanh</a>
@@ -42,7 +42,7 @@
       <details class="mobile-toc reveal">
         <summary class="mobile-toc-toggle"><IconLine name="list" /> Mục lục ({{ sections.length + 2 }} phần)</summary>
         <div class="mobile-toc-search">
-          <input v-model="search" type="search" placeholder="Tìm trong hướng dẫn..." aria-label="Tìm trong hướng dẫn" class="search-input" />
+          <input v-model="search" type="search" enterkeyhint="search" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
         </div>
         <nav class="mobile-toc-nav" aria-label="Mục lục hướng dẫn">
           <a href="#bat-dau" @click.prevent="scrollTo('bat-dau')"><IconLine name="compass" /> Bắt đầu nhanh</a>
@@ -61,7 +61,7 @@
               <span class="qs-num">1</span>
               <div>
                 <strong>Duyệt và tìm kiếm</strong>
-                <p>Mở <NuxtLink to="/">trang chủ</NuxtLink>, gõ tên địa điểm trên thanh tìm kiếm hoặc nhấn vào danh mục (Du lịch, Ẩm thực, OCOP...). Không cần đăng ký.</p>
+                <p>Mở <NuxtLink to="/">trang chủ</NuxtLink>, gõ tên địa điểm trên thanh tìm kiếm hoặc nhấn vào danh mục (Du lịch, Ẩm thực, OCOP…). Không cần đăng ký.</p>
               </div>
             </div>
           </li>

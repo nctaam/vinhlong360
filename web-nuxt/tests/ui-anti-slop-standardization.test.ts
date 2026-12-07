@@ -494,4 +494,32 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('utils/directoryCuratedData.ts')).not.toContain('TP. Trà Vinh')
     expect(readWeb('public/data/directory-curated.json')).not.toContain('TP. Trà Vinh')
   })
+
+  it('Stage 12: closes Stage 11 overscroll, typographic ellipsis, semantic radius & LF line-ending gaps', () => {
+    // Remaining scrollable overlays/drawers/lists enforce overscroll-behavior: contain
+    for (const rel of [
+      'components/NotificationBell.vue',
+      'components/OfflineTerroirPanel.vue',
+      'pages/tao-lich-trinh.vue',
+      'pages/tim-kiem.vue',
+      'assets/css/shell.css',
+    ]) {
+      expect(readWeb(rel), `${rel} should enforce overscroll-behavior: contain`).toContain('overscroll-behavior: contain')
+    }
+
+    // Remaining public template ASCII "..." replaced with typographic ellipsis "…"
+    expect(readWeb('components/ChatWidget.vue')).toContain('aria-label="Đang trả lời…"')
+    expect(readWeb('components/ChatWidget.vue')).not.toContain('aria-label="Đang trả lời..."')
+    expect(readWeb('pages/huong-dan.vue')).toContain('placeholder="Tìm trong hướng dẫn…"')
+    expect(readWeb('pages/huong-dan.vue')).not.toContain('placeholder="Tìm trong hướng dẫn..."')
+
+    // Semantic radius unification on detail, components & feed
+    const detailCss = readWeb('assets/css/detail.css')
+    expect(detailCss).not.toMatch(/border-radius:\s*(?:4|6|8|12|999)px/)
+    expect(readWeb('assets/css/components.css')).not.toContain('.skeleton-text { height: 12px; border-radius: 6px;')
+    expect(readWeb('components/EntityFeed.vue')).not.toContain('.ef-sk-line { height: 10px; border-radius: 4px;')
+
+    // AvatarPlaceholder.vue uses clean LF line endings (no CRLF regression)
+    expect(readWeb('components/AvatarPlaceholder.vue')).not.toContain('\r\n')
+  })
 })

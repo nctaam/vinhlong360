@@ -43,7 +43,7 @@
           <div v-if="streaming && streamText" class="cmsg assistant">
             <span class="cmsg-body" v-html="formatMd(streamText)"></span>
           </div>
-          <div v-else-if="streaming" class="c-typing" role="status" aria-label="Đang trả lời...">
+          <div v-else-if="streaming" class="c-typing" role="status" aria-label="Đang trả lời…">
             <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
           </div>
           <div v-if="activeSuggestions.length" class="csuggestions">
