@@ -168,7 +168,7 @@
         fact="Mùa nước nổi (tháng 8–11) đem về cá linh, bông điên điển, bông súng — những đặc sản chỉ có vài tháng mỗi năm."
         icon-name="sprout"
         variant="accent"
-        :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/kham-pha/am-thuc', label: 'Ẩm thực địa phương' }]"
+        :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/am-thuc', label: 'Ẩm thực địa phương' }]"
       />
 
       <div class="sediment-head"><h2>Mười hai tháng, một nhịp sông</h2></div>
@@ -422,7 +422,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/theo-mua')
-  const schemaGraph = buildSeasonalitySchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildSeasonalitySchemaGraph({
     month: month.value,
     quarterTag: seasonQuarter.value.tag,
     quarterNote: seasonQuarter.value.note,
@@ -434,12 +434,13 @@ useHead(() => {
       summary: e.summary,
     })),
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },

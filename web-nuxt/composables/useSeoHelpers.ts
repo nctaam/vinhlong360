@@ -205,24 +205,78 @@ export function buildSpeakableSpecification(cssSelectors: string[] = ['.lead', '
   }
 }
 
+export type GeoMetaTag = {
+  name: 'geo.region' | 'geo.placename' | 'geo.position' | 'ICBM'
+  content: string
+}
+
+export function buildGeoMetaTags(
+  coords?: [number, number] | null,
+  placename?: string,
+): GeoMetaTag[] {
+  const lat = coords?.[0] ?? PROVINCE_CONFIG.areas.items[0]?.lat ?? 10.2537
+  const lon = coords?.[1] ?? PROVINCE_CONFIG.areas.items[0]?.lon ?? 105.9722
+  const cleanedPlace = placename?.trim() || ''
+  const lowerPlace = cleanedPlace.toLowerCase()
+  const lowerProvince = PROVINCE_NAME.toLowerCase()
+  const lowerFullProvince = PROVINCE_FULL_NAME.toLowerCase()
+  const resolvedPlace = !cleanedPlace || lowerPlace === lowerProvince || lowerPlace === lowerFullProvince
+    ? `${PROVINCE_NAME}, Việt Nam`
+    : lowerPlace.includes(lowerProvince)
+      ? `${cleanedPlace}, Việt Nam`
+      : `${cleanedPlace}, ${PROVINCE_NAME}, Việt Nam`
+  return [
+    { name: 'geo.region', content: ISO_CODE },
+    { name: 'geo.placename', content: resolvedPlace },
+    { name: 'geo.position', content: `${lat};${lon}` },
+    { name: 'ICBM', content: `${lat}, ${lon}` },
+  ]
+}
+
 const WEBSITE_SCHEMA_NODE: Readonly<Record<string, any>> = Object.freeze({
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
   name: BRAND_NAME,
+  alternateName: PROVINCE_CONFIG.identity.alternateName,
   description: `Cổng du lịch và sản phẩm địa phương ${PROVINCE_NAME}.`,
   inLanguage: 'vi-VN',
   publisher: Object.freeze({ '@id': `${SITE_URL}/#organization` }),
+  potentialAction: Object.freeze({
+    '@type': 'SearchAction',
+    target: Object.freeze({
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/tim-kiem?q={search_term_string}`,
+    }),
+    'query-input': 'required name=search_term_string',
+  }),
 })
 
 const ORGANIZATION_SCHEMA_NODE: Readonly<Record<string, any>> = Object.freeze({
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: BRAND_NAME,
+  alternateName: BRAND_DISPLAY,
   url: SITE_URL,
-  logo: `${SITE_URL}/icons/icon-512.png`,
+  logo: Object.freeze({
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/icons/icon-512.png`,
+    width: 512,
+    height: 512,
+  }),
   description: `Cổng du lịch và sản phẩm địa phương ${PROVINCE_NAME}.`,
   inLanguage: 'vi-VN',
+  email: CONTACT_EMAIL,
+  publishingPrinciples: `${SITE_URL}/gioi-thieu#ban-bien-tap`,
+  correctionsPolicy: `${SITE_URL}/yeu-cau/sua-thong-tin`,
+  contactPoint: Object.freeze({
+    '@type': 'ContactPoint',
+    telephone: CONTACT_PHONE,
+    email: CONTACT_EMAIL,
+    contactType: 'customer support',
+    areaServed: ISO_CODE,
+    availableLanguage: Object.freeze(['vi', 'en']),
+  }),
   areaServed: Object.freeze({
     '@type': 'AdministrativeArea',
     name: PROVINCE_FULL_NAME,
@@ -247,12 +301,20 @@ export function buildDatasetSchema(): Record<string, any> {
     description: `Tập dữ liệu cấu trúc mở về điểm đến, di tích, làng nghề, ẩm thực, sản phẩm OCOP, lộ trình và ${PROVINCE_CONFIG.identity.wardCount} xã/phường tại ${PROVINCE_FULL_NAME}.`,
     url: `${SITE_URL}/`,
     inLanguage: 'vi-VN',
+    version: '2026.1',
+    temporalCoverage: '2025-07/..',
     isAccessibleForFree: true,
+    license: `${SITE_URL}/dieu-khoan-su-dung`,
+    keywords: [...PROVINCE_CONFIG.identity.knowsAbout],
     creator: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
     spatialCoverage: {
       '@type': 'AdministrativeArea',
       name: PROVINCE_FULL_NAME,
+      geo: {
+        '@type': 'GeoShape',
+        box: SPATIAL_BOX,
+      },
     },
     distribution: [
       {
@@ -284,21 +346,41 @@ export function buildUnifiedSchemaGraph(nodes: Array<Record<string, any> | null 
   }
 }
 
+/**
+ * Strip BreadcrumbList from an @graph when the page already renders
+ * `<Breadcrumb :json-ld="true" />` (which emits `#breadcrumb` on its own script)
+ * so SSR HTML never duplicates BreadcrumbList JSON-LD.
+ */
+export function omitGraphBreadcrumb<T extends Record<string, any>>(graph: T): T {
+  if (!graph || !Array.isArray(graph['@graph'])) return graph
+  return {
+    ...graph,
+    '@graph': graph['@graph'].filter((node: any) => node?.['@type'] !== 'BreadcrumbList'),
+  }
+}
+
 import { normalizeCoords } from './useCoords'
 import { ocopBadgeLabel } from '../utils/ocop'
 
 const FREE_FEE_RE = /miễn phí|free|không mất phí|0\s*đ/i
 const PRICE_NON_DIGIT_RE = /[^\d]/g
-const PRICE_RANGE_SCHEMA_TYPES = new Set(['LocalBusiness', 'LodgingBusiness', 'FoodEstablishment'])
+const PRICE_RANGE_SCHEMA_TYPES = new Set(['LocalBusiness', 'LodgingBusiness', 'FoodEstablishment', 'Restaurant', 'CafeOrCoffeeShop'])
 
 export const TYPE_TO_SCHEMA: Record<string, string> = {
   product: 'Product',
+  drink: 'Product',
   accommodation: 'LodgingBusiness',
-  dish: 'FoodEstablishment',
+  dish: 'Recipe',
+  restaurant: 'Restaurant',
+  cafe: 'CafeOrCoffeeShop',
   craft_village: 'LocalBusiness',
   organization: 'LocalBusiness',
   attraction: 'TouristAttraction',
   experience: 'TouristAttraction',
+  nature: 'TouristAttraction',
+  history: 'LandmarksOrHistoricalBuildings',
+  facility: 'CivicStructure',
+  person: 'Person',
   event: 'Event',
   place: 'Place',
 }
@@ -312,6 +394,30 @@ export interface EntityDetailSchemaOptions {
   typeBreadcrumbUrl?: string
 }
 
+function extractEntitySourceCitations(entity: Entity): Array<{ title?: string; url: string }> {
+  const attrs = entity.attributes as Record<string, any> | undefined
+  if (Array.isArray(attrs?.source_citations) && attrs.source_citations.length) {
+    return attrs.source_citations
+      .filter((c: any) => c && typeof c.url === 'string' && c.url.startsWith('http'))
+      .map((c: any) => ({ title: c.title || c.url, url: c.url }))
+  }
+  const out: Array<{ title?: string; url: string }> = []
+  if (entity.quality?.source_url && entity.quality.source_url.startsWith('http')) {
+    out.push({ title: entity.quality.source_title || entity.quality.source_url, url: entity.quality.source_url })
+  }
+  const rawSource = (entity as any).source
+  if (!out.length && Array.isArray(rawSource)) {
+    for (const s of rawSource) {
+      if (s && typeof s.url === 'string' && s.url.startsWith('http')) {
+        out.push({ title: s.title || s.name || s.url, url: s.url })
+      }
+    }
+  } else if (!out.length && rawSource && typeof rawSource === 'object' && typeof rawSource.url === 'string' && rawSource.url.startsWith('http')) {
+    out.push({ title: rawSource.title || rawSource.name || rawSource.url, url: rawSource.url })
+  }
+  return out
+}
+
 export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions): Record<string, any> | null {
   const e = options.entity
   if (!e) return null
@@ -321,6 +427,9 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   const areaName = options.areaName || ''
   const typeLabel = options.typeLabel || ''
   const typeBreadcrumbUrl = options.typeBreadcrumbUrl || '/du-lich'
+  const isPerson = ldType === 'Person' || e.type === 'person'
+  const isRecipe = ldType === 'Recipe'
+  const isNonPlaceSchema = isPerson || isRecipe
 
   const postalAddress: Record<string, unknown> = {
     '@type': 'PostalAddress',
@@ -331,15 +440,28 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   if (e.attributes?.address) postalAddress.streetAddress = e.attributes.address
 
   const ld: Record<string, unknown> = {
-    '@context': 'https://schema.org',
     '@type': ldType,
     '@id': `${entityUrl}#entity`,
     name: e.name,
     description: e.description || e.summary,
     inLanguage: 'vi-VN',
     url: entityUrl,
-    address: postalAddress,
   }
+  if (!isNonPlaceSchema) {
+    ld.address = postalAddress
+  } else if (isPerson) {
+    if (e.attributes?.role) ld.jobTitle = e.attributes.role
+    if (e.attributes?.birth_year) ld.birthDate = String(e.attributes.birth_year)
+    if (e.attributes?.death_year) ld.deathDate = String(e.attributes.death_year)
+    if (e.place_name) {
+      ld.homeLocation = { '@type': 'Place', name: e.place_name, address: postalAddress }
+    }
+  }
+
+  const modifiedIso = e.source_freshness?.updated_at || e.updatedAt || ''
+  const publishedIso = (e as any).created_at || ''
+  if (modifiedIso) ld.dateModified = modifiedIso
+  if (publishedIso) ld.datePublished = publishedIso
 
   const imageObject = descriptorToImageObject(options.heroDescriptor)
   if (imageObject) {
@@ -360,48 +482,60 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     }
     ld.image = imageObject
   }
-  if (e.attributes?.phone) ld.telephone = e.attributes.phone
+  if (!isNonPlaceSchema && e.attributes?.phone) ld.telephone = e.attributes.phone
   const sameAs = [e.attributes?.website, e.quality?.source_url].filter(Boolean)
   if (sameAs.length) ld.sameAs = sameAs.length === 1 ? sameAs[0] : sameAs
-  if (Array.isArray(e.attributes?.source_citations) && e.attributes.source_citations.length) {
-    ld.citation = e.attributes.source_citations.map((c: { title?: string; url?: string }) => ({
+  const citations = extractEntitySourceCitations(e)
+  if (citations.length > 1) {
+    ld.citation = citations.map(c => ({
       '@type': 'CreativeWork',
       name: c.title || c.url,
       url: c.url,
     }))
-  } else if (e.quality?.source_url) {
+  } else if (citations.length === 1) {
     ld.citation = {
       '@type': 'CreativeWork',
-      name: e.quality?.source_title || e.quality.source_url,
-      url: e.quality.source_url,
+      name: citations[0]!.title || citations[0]!.url,
+      url: citations[0]!.url,
     }
   }
   if (e.attributes?.cultural_notes) ld.disambiguatingDescription = e.attributes.cultural_notes
   const geoCoords = normalizeCoords(e.coordinates)
-  if (geoCoords) {
+  if (geoCoords && !isNonPlaceSchema) {
     ld.geo = { '@type': 'GeoCoordinates', latitude: geoCoords[0], longitude: geoCoords[1] }
     ld.hasMap = `https://www.google.com/maps/search/?api=1&query=${geoCoords[0]},${geoCoords[1]}`
   }
-  if (e.attributes?.hours) ld.openingHours = e.attributes.hours
+  if (!isNonPlaceSchema && (e.attributes?.opening_hours || e.attributes?.hours)) {
+    ld.openingHours = e.attributes?.opening_hours || e.attributes?.hours
+  }
 
   // isAccessibleForFree
-  const fee = e.attributes?.fee || e.attributes?.price_range || ''
-  const isFree = FREE_FEE_RE.test(fee)
+  const fee = e.attributes?.fee || e.attributes?.admission || e.attributes?.price_range || ''
+  const isFree = FREE_FEE_RE.test(String(fee))
     || (e.attributes?.amenities && Array.isArray(e.attributes.amenities) && e.attributes.amenities.includes('free_entry'))
-  if (isFree) ld.isAccessibleForFree = true
+  if (isFree && !isNonPlaceSchema) ld.isAccessibleForFree = true
 
-  // LocalBusiness/LodgingBusiness/FoodEstablishment enrichment
+  // LocalBusiness/LodgingBusiness/FoodEstablishment/Restaurant enrichment
   if (PRICE_RANGE_SCHEMA_TYPES.has(ldType)) {
     if (e.attributes?.price_range) ld.priceRange = e.attributes.price_range
+    if (ldType === 'Restaurant' || ldType === 'CafeOrCoffeeShop' || ldType === 'FoodEstablishment') {
+      const cuisine = e.attributes?.specialty || e.attributes?.food_type
+      if (cuisine) ld.servesCuisine = cuisine
+    }
+  }
+  if (ldType === 'Recipe') {
+    const cuisine = e.attributes?.specialty || e.attributes?.food_type || `Ẩm thực ${PROVINCE_NAME}`
+    ld.recipeCuisine = cuisine
   }
   if (ldType === 'LodgingBusiness') {
-    if (e.attributes?.checkin) ld.checkinTime = e.attributes.checkin
-    if (e.attributes?.checkout) ld.checkoutTime = e.attributes.checkout
+    if (e.attributes?.checkin || e.attributes?.check_in) ld.checkinTime = e.attributes?.checkin || e.attributes?.check_in
+    if (e.attributes?.checkout || e.attributes?.check_out) ld.checkoutTime = e.attributes?.checkout || e.attributes?.check_out
   }
 
-  if (ldType === 'Event') {
+  if (ldType === 'Event' || ldType === 'Festival') {
     if (e.attributes?.date_start) ld.startDate = e.attributes.date_start
     if (e.attributes?.date_end) ld.endDate = e.attributes.date_end
+    if (e.attributes?.organizer) ld.organizer = { '@type': 'Organization', name: e.attributes.organizer }
     if (e.place_name || areaName) {
       const eventLocation: Record<string, unknown> = {
         '@type': 'Place',
@@ -436,10 +570,11 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
       ld.award = ocopLabel
       ld.category = 'Sản phẩm OCOP'
     }
+    ld.countryOfOrigin = { '@type': 'Country', name: 'Việt Nam' }
   }
 
-  // Geographic containment (all entity types)
-  if (e.place_name) {
+  // Geographic containment (place/business/event entity types only)
+  if (e.place_name && !isNonPlaceSchema) {
     ld.containedInPlace = {
       '@type': 'AdministrativeArea',
       name: e.place_name,
@@ -447,7 +582,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     }
   }
 
-  // BreadcrumbList
+  // BreadcrumbList (without redundant inner @context inside @graph)
   const bcItems: Array<Record<string, unknown>> = [
     { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_URL}/` },
     { '@type': 'ListItem', position: 2, name: typeLabel, item: `${SITE_URL}${typeBreadcrumbUrl}` },
@@ -464,7 +599,6 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   bcItems.push({ '@type': 'ListItem', position: bcItems.length + 1, name: e.name, item: entityUrl })
 
   const breadcrumb = {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     '@id': `${entityUrl}#breadcrumb`,
     itemListElement: bcItems,
@@ -474,8 +608,8 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   const faqItems: FaqItem[] = []
   if (e.attributes?.hours)
     faqItems.push({ q: `${e.name} mở cửa lúc mấy giờ?`, a: `Giờ mở cửa: ${e.attributes.hours}` })
-  if (e.attributes?.fee)
-    faqItems.push({ q: `Phí vào ${e.name} bao nhiêu?`, a: e.attributes.fee })
+  if (e.attributes?.fee || e.attributes?.admission)
+    faqItems.push({ q: `Phí vào ${e.name} bao nhiêu?`, a: String(e.attributes.fee || e.attributes.admission) })
   if (e.attributes?.transport)
     faqItems.push({ q: `Đi đến ${e.name} bằng cách nào?`, a: e.attributes.transport })
   if (e.attributes?.parking)
@@ -483,7 +617,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   if (e.attributes?.best_time)
     faqItems.push({ q: `Thời điểm nào đẹp nhất để đến ${e.name}?`, a: e.attributes.best_time })
 
-  const webpageNode = {
+  const webpageNode: Record<string, unknown> = {
     '@type': 'WebPage',
     '@id': `${entityUrl}#webpage`,
     url: entityUrl,
@@ -493,9 +627,11 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${entityUrl}#breadcrumb` },
     mainEntity: { '@id': `${entityUrl}#entity` },
-    speakable: buildSpeakableSpecification(['h1', '.lead', '.desc-heading', '.detail-aeo-summary__highlight', '.detail-aeo-summary__tip']),
+    speakable: buildSpeakableSpecification(['h1', '.dc-hook', '.lead', '.desc-heading', '.detail-aeo-summary__highlight', '.detail-aeo-summary__tip']),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }
+  if (modifiedIso) webpageNode.dateModified = modifiedIso
+  if (publishedIso) webpageNode.datePublished = publishedIso
 
   const faqNode = faqItems.length >= 2 ? buildFaqPageSchema(faqItems, `${entityUrl}#faq`) : null
 
@@ -530,7 +666,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
-    speakable: buildSpeakableSpecification(['h1', '.hero-lead', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+    speakable: buildSpeakableSpecification(['h1', '.hero-kicker', '.hero-lead', '.sh-sub', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
   }
 
   const websiteNode = {
@@ -547,6 +683,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
 
   const catalogHubs = [
     { name: 'Điểm đến du lịch', url: `${SITE_URL}/du-lich` },
+    { name: `Ẩm thực địa phương ${PROVINCE_NAME}`, url: `${SITE_URL}/am-thuc` },
     { name: 'Khách sạn & Lưu trú', url: `${SITE_URL}/luu-tru` },
     { name: 'Sản phẩm địa phương', url: `${SITE_URL}/san-pham` },
     { name: `Đặc sản OCOP ${PROVINCE_NAME}`, url: `${SITE_URL}/ocop` },
@@ -897,7 +1034,7 @@ export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}):
     url: dirUrl,
     name: dirTitle,
     description: dirDesc,
-    inLanguage: 'vi',
+    inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${dirUrl}#breadcrumb` },
     mainEntity: {
@@ -2386,7 +2523,7 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
     url: pageUrl,
     name: `Lưu trú ${PROVINCE_FULL_NAME}`,
     description: `Hệ thống homestay miệt vườn, khách sạn trung tâm và khu nghỉ dưỡng sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
-    inLanguage: 'vi',
+    inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     numberOfItems: total,
@@ -2465,6 +2602,106 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
     buildOrganizationSchema(),
     webpageNode,
     breadcrumbNode,
+    itemListNode,
+    faqNode,
+  ])
+}
+
+export const CUISINE_CATALOG_FAQS: FaqItem[] = [
+  {
+    q: `Ẩm thực ${PROVINCE_NAME} có những món ăn tiêu biểu nào?`,
+    a: `Các món ăn tiêu biểu tại ${PROVINCE_NAME} gồm bún nước lèo, cá tai tượng chiên xù, cá lóc nướng trui, bánh canh bột xắt nước cốt dừa và các món cá linh mùa nước nổi.`,
+  },
+  {
+    q: `Nên mua đặc sản nào tại ${PROVINCE_NAME} về làm quà?`,
+    a: `Các đặc sản dễ bảo quản và đạt chuẩn OCOP gồm kẹo dừa, bánh tét, bánh tráng cù lao Mây, tàu hũ ky, bưởi Năm Roi, dừa sáp và các loại mứt trái cây.`,
+  },
+  {
+    q: `Có thể tìm quán ăn ngon và cơ sở đặc sản gần vị trí hiện tại bằng cách nào?`,
+    a: `Bạn có thể tra cứu trực tiếp trên danh mục Ẩm thực hoặc mở Bản đồ số trên ${BRAND_NAME} để định vị quán ăn, chợ địa phương và điểm bán đặc sản gần nhất.`,
+  },
+]
+
+export interface CuisineCatalogSchemaOptions {
+  items?: Array<{
+    id: string | number
+    name: string
+    summary?: string
+    type?: string
+  }>
+  totalCount?: number
+  canonicalUrl?: string
+  faqs?: FaqItem[]
+}
+
+export function buildCuisineCatalogSchemaGraph(options: CuisineCatalogSchemaOptions = {}): Record<string, any> {
+  const pageUrl = options.canonicalUrl || canonicalUrl('/am-thuc')
+  const items = options.items || []
+  const total = options.totalCount ?? items.length
+  const title = `Ẩm thực ${PROVINCE_NAME} — Đặc sản và món ngon địa phương`
+  const desc = PROVINCE_CONFIG.home.culinaryTrail.subtitle || `Món ngon và đặc sản địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`
+
+  const webpageNode: Record<string, any> = {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#collection`,
+    url: pageUrl,
+    name: `${title} — ${BRAND_NAME}`,
+    description: desc,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#items` },
+    about: {
+      '@type': 'Thing',
+      name: `Ẩm thực và đặc sản ${PROVINCE_FULL_NAME.toLowerCase()}`,
+      description: desc,
+    },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
+    },
+    speakable: buildSpeakableSpecification([
+      '.wake-hero-title',
+      '.wake-hero-sub',
+      '.cuisine-tile-title',
+      '.editorial-body p',
+    ]),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  }
+
+  const itemListNode = {
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#items`,
+    name: `Danh mục món ngon và đặc sản ${PROVINCE_NAME}`,
+    description: desc,
+    numberOfItems: total,
+    itemListElement: items.slice(0, 30).map((item, index) => {
+      const itemUrl = canonicalUrl(entityPath(item.id))
+      const itemType = (item.type && TYPE_TO_SCHEMA[item.type]) || 'Recipe'
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': itemType,
+          '@id': `${itemUrl}#entity`,
+          name: item.name,
+          description: item.summary || item.name,
+          url: itemUrl,
+          ...(itemType === 'Recipe' ? { recipeCuisine: `Ẩm thực ${PROVINCE_NAME}` } : {}),
+          ...(itemType === 'Restaurant' || itemType === 'CafeOrCoffeeShop' ? { servesCuisine: `Ẩm thực ${PROVINCE_NAME}` } : {}),
+        },
+      }
+    }),
+  }
+
+  const faqs = options.faqs && options.faqs.length > 0 ? options.faqs : CUISINE_CATALOG_FAQS
+  const faqNode = buildFaqPageSchema(faqs, `${pageUrl}#faq`)
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    webpageNode,
     itemListNode,
     faqNode,
   ])

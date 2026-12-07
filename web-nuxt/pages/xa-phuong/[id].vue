@@ -708,13 +708,13 @@ const placeJsonLd = computed(() => {
         : `Các điểm đến, dịch vụ du lịch và đặc sản tại ${p.name} đang tiếp tục được cập nhật đầy đủ trên hệ thống VinhLong360.`,
     },
     {
-      q: `Làm sao để tìm số điện thoại cơ quan công an hoặc danh bạ hành chính của ${p.name}?`,
-      a: `Trang thông tin ${p.name} trên VinhLong360 cung cấp số điện thoại liên hệ công an xã/phường, trạm y tế, ủy ban và các dịch vụ công ích địa phương kèm bản đồ số tương tác.`,
+      q: `Làm sao để tra cứu danh bạ hành chính và hỗ trợ khẩn cấp tại ${p.name}?`,
+      a: `Trang thông tin ${p.name} trên VinhLong360 tổng hợp thông tin hành chính sau hợp nhất, bản đồ số tương tác và dẫn tới Danh bạ khẩn cấp 24/7 của tỉnh Vĩnh Long.`,
     },
   ]
   const faqNode = buildFaqPageSchema(faqItems, `${placeUrl}#faq`)
 
-  const graph = buildUnifiedSchemaGraph([
+  const graph = omitGraphBreadcrumb(buildUnifiedSchemaGraph([
     buildWebSiteSchema(),
     buildOrganizationSchema(),
     webpageNode,
@@ -722,12 +722,18 @@ const placeJsonLd = computed(() => {
     schema,
     itemListNode,
     faqNode,
-  ])
+  ]))
 
-  return [{ type: 'application/ld+json' as const, innerHTML: safeJsonLd(graph) }]
+  return [{ key: 'site-website-jsonld', type: 'application/ld+json' as const, innerHTML: safeJsonLd(graph) }]
 })
 
+const wardGeoMeta = computed(() => buildGeoMetaTags(
+  normalizeCoords(data.value?.place?.coordinates),
+  data.value?.place?.name || undefined,
+))
+
 useHead({
+  meta: () => wardGeoMeta.value,
   link: [{ rel: 'canonical', href: () => canonicalUrl(`/xa-phuong/${encodedId.value}`) }],
   script: placeJsonLd,
 })

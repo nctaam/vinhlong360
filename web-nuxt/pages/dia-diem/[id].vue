@@ -829,9 +829,12 @@ function openCoverLightbox(idx = 0) {
 }
 
 const TYPE_BREADCRUMB: Record<string, string> = {
-  product: '/san-pham', experience: '/du-lich', attraction: '/du-lich',
-  dish: '/du-lich', craft_village: '/du-lich', accommodation: '/luu-tru',
-  organization: '/danh-ba', place: '/xa-phuong',
+  product: '/san-pham', drink: '/san-pham',
+  experience: '/du-lich', attraction: '/du-lich', nature: '/du-lich', history: '/du-lich',
+  dish: '/du-lich', restaurant: '/am-thuc', cafe: '/am-thuc',
+  craft_village: '/du-lich', accommodation: '/luu-tru',
+  event: '/le-hoi', organization: '/danh-ba', facility: '/danh-ba',
+  person: '/du-lich', place: '/xa-phuong',
 }
 const typeBreadcrumbUrl = computed(() => {
   const type = entity.value?.type
@@ -998,12 +1001,18 @@ useSeoMeta({
   ogTitle: () => entity.value ? `${entity.value.name} — vinhlong360` : 'Địa điểm — vinhlong360',
   ogDescription: () => seoDesc.value,
   ogUrl: () => entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem'),
+  articleModifiedTime: () => trustUpdatedAt.value || undefined,
   twitterCard: 'summary_large_image',
   ogImage: () => heroImageMeta.value.ogImage,
   ogImageAlt: () => heroImageMeta.value.ogImageAlt,
   twitterImage: () => heroImageMeta.value.twitterImage,
   twitterImageAlt: () => heroImageMeta.value.twitterImageAlt,
 })
+
+const entityGeoMeta = computed(() => buildGeoMetaTags(
+  normalizeCoords(entity.value?.coordinates),
+  entity.value?.place_name || areaName.value || undefined,
+))
 
 // JSON-LD + canonical: rebuilt reactively via computed
 const fallbackJsonLdScripts = computed(() => {
@@ -1036,10 +1045,11 @@ const backendJsonLdScripts = computed(() => normalizeJsonLdPayload(backendJsonLd
 })))
 
 // P1-3: nếu backend /seo/jsonld fail/rỗng → dùng fallback (BreadcrumbList + entity schema + FAQ)
-const jsonLdScripts = computed<Array<{ type: 'application/ld+json'; innerHTML: string }>>(() =>
+const jsonLdScripts = computed<Array<{ key?: string; type: 'application/ld+json'; innerHTML: string }>>(() =>
   backendJsonLdScripts.value.length ? backendJsonLdScripts.value : fallbackJsonLdScripts.value)
 
 useHead({
+  meta: () => entityGeoMeta.value,
   link: [{ rel: 'canonical', href: () => entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem') }],
   script: jsonLdScripts,
 })

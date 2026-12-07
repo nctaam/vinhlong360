@@ -281,10 +281,10 @@
       <div class="sediment-head"><h2>Lễ hội tiêu biểu</h2></div>
       <p><strong>Lễ Kỳ Yên</strong> là lễ hội phổ biến nhất, tổ chức tại đình làng khắp vùng vào đầu năm âm lịch, cầu cho mưa thuận gió hoà, mùa màng bội thu.</p>
       <blockquote class="pull-quote">
-        Ok Om Bok — lễ Cúng Trăng của người Khmer vùng Trà Vinh (trước 7-2025), tổ chức vào rằm tháng 10 âm lịch với đua ghe ngo trên sông Maspéro.
+        Ok Om Bok — lễ Cúng Trăng của người Khmer vùng Trà Vinh (trước 7-2025), tổ chức vào rằm tháng 10 âm lịch với thả đèn nước tại Ao Bà Om và đua ghe ngo trên sông Long Bình.
         <cite>— Ban biên tập vinhlong360 · Lễ hội truyền thống</cite>
       </blockquote>
-      <p><strong>Lễ Nghinh Ông</strong> diễn ra ở các vùng ven biển, tri ân Cá Ông (cá voi) — vị thần bảo hộ ngư dân. Ngoài ra còn có các lễ giỗ danh nhân như giỗ Thủ khoa Bùi Hữu Nghĩa (Vĩnh Long), giỗ cụ Phan Thanh Giản, và nhiều lễ hội nông nghiệp như Hội trái cây ngon, Lễ hội bánh dân gian Nam Bộ. Mỗi lễ hội thường kéo dài 2–3 ngày với phần lễ trang nghiêm và phần hội sôi nổi.</p>
+      <p><strong>Lễ Nghinh Ông</strong> diễn ra ở các vùng ven biển, tri ân Cá Ông (cá voi) — vị thần bảo hộ ngư dân. Ngoài ra còn có các lễ giỗ danh nhân như lễ giỗ cụ Phan Thanh Giản tại Văn Thánh Miếu, lễ giỗ danh nhân Nguyễn Đình Chiểu, lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn, cùng nhiều ngày hội nông nghiệp như Hội trái cây ngon, Ngày hội Thanh trà. Mỗi lễ hội thường kéo dài 2–3 ngày với phần lễ trang nghiêm và phần hội sôi nổi.</p>
 
       <div class="sediment-head"><h2>Đi lễ hội — cần biết gì?</h2></div>
       <div class="etiquette-box">
@@ -585,34 +585,9 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
-const festivalListSchema = computed(() => {
-  const items = allEvents.value.slice(0, 30).map((e: Entity, i: number) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'Event',
-      name: e.name,
-      ...(eventStart(e) ? { startDate: eventStart(e) } : {}),
-      ...(eventEnd(e) ? { endDate: eventEnd(e) } : {}),
-      url: `https://vinhlong360.vn${entityPath(e.id)}`,
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      ...(e.place_name ? { location: { '@type': 'Place', name: e.place_name } } : {}),
-    },
-  }))
-  if (!items.length) return ''
-  return safeJsonLd({
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Lễ hội truyền thống',
-    numberOfItems: allEvents.value.length,
-    itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: items,
-  })
-})
-
 useHead(() => {
   const pageUrl = canonicalUrl('/le-hoi')
-  const schemaGraph = buildFestivalEventSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildFestivalEventSchemaGraph({
     events: allEvents.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -624,16 +599,16 @@ useHead(() => {
     totalCount: allEvents.value.length,
     todayLunarLabel,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },
-      ...(festivalListSchema.value ? [{ type: 'application/ld+json' as const, innerHTML: festivalListSchema.value }] : []),
     ],
   }
 })

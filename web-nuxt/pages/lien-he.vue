@@ -128,7 +128,7 @@ const contactJsonLd = computed(() => buildContactPageSchemaGraph({
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/lien-he') }],
   script: [
-    { type: 'application/ld+json', innerHTML: safeJsonLd(contactJsonLd.value) },
+    { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(contactJsonLd.value) },
   ],
 }))
 </script>

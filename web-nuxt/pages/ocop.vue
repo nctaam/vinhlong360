@@ -417,7 +417,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/ocop')
-  const schemaGraph = buildOcopLedgerSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildOcopLedgerSchemaGraph({
     items: filtered.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -428,12 +428,13 @@ useHead(() => {
     totalCount: allOcop.value.length,
     topStarTier: topStarTier.value,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },

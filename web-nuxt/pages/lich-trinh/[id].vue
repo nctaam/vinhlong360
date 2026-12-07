@@ -595,17 +595,17 @@ if (itinerary.value && !itinerary.value.error) {
   })
 
   // Schema stops mapped via canonicalUrl(entityPath(stopId))
-  const ld = buildItineraryDetailSchemaGraph({
+  const ld = omitGraphBreadcrumb(buildItineraryDetailSchemaGraph({
     itinerary: it,
     itineraryTitle: itTitle,
     itineraryDesc: itDesc,
     itineraryUrl: itineraryUrl(String(it.id || id)),
-  })
+  }))
 
   useHead({
     link: [{ rel: 'canonical', href: itineraryUrl(String(it.id || id)) }],
     script: [
-      { type: 'application/ld+json', innerHTML: safeJsonLd(ld) },
+      { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(ld) },
     ],
   })
 }

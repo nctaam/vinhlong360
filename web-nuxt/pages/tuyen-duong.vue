@@ -482,7 +482,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/tuyen-duong')
-  const schemaGraph = buildRoutesCatalogSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildRoutesCatalogSchemaGraph({
     routes: ROUTES.value.map((r: any) => ({
       id: r.id,
       name: r.name,
@@ -494,11 +494,12 @@ useHead(() => {
     })),
     totalCount: ROUTES.value.length,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [{
+      key: 'site-website-jsonld',
       type: 'application/ld+json',
       innerHTML: safeJsonLd(schemaGraph),
     }],

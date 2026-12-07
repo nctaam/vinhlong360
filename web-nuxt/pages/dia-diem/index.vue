@@ -325,17 +325,18 @@ useSeoMeta({
 })
 
 // Schema.org unified @graph: buildCatalogDirectorySchemaGraph
-const directorySchema = computed(() => buildCatalogDirectorySchemaGraph({
+const directorySchema = computed(() => omitGraphBreadcrumb(buildCatalogDirectorySchemaGraph({
   total: total.value,
   items: firstPage.value,
   activeType: typeFilter.value,
   activeArea: areaFilter.value,
-}))
+})))
 
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/dia-diem') }],
   script: [
     {
+      key: 'site-website-jsonld',
       type: 'application/ld+json',
       innerHTML: safeJsonLd({
         ...directorySchema.value,

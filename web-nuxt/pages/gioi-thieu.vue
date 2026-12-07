@@ -152,7 +152,7 @@ const aboutJsonLd = computed(() => buildAboutPageSchemaGraph({
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/gioi-thieu') }],
   script: [
-    { type: 'application/ld+json', innerHTML: safeJsonLd(aboutJsonLd) },
+    { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(aboutJsonLd) },
   ],
 }))
 </script>

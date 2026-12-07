@@ -1217,7 +1217,7 @@ class TestSeoTypeMappings:
         from seo import TYPE_SCHEMA
         valid = {"LodgingBusiness", "TouristAttraction", "CafeOrCoffeeShop",
                  "LocalBusiness", "Recipe", "Product", "Event", "CivicStructure",
-                 "LandmarkOrHistoricalBuilding", "TouristTrip", "Organization",
+                 "LandmarksOrHistoricalBuildings", "TouristTrip", "Organization",
                  "Person", "Place", "Restaurant", "Thing"}
         for etype, schema in TYPE_SCHEMA.items():
             assert schema in valid, f"{etype} maps to unknown schema type {schema}"

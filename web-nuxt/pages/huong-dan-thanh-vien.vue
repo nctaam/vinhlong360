@@ -150,6 +150,7 @@ useSeoMeta({
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/huong-dan-thanh-vien') }],
   script: [{
+    key: 'site-website-jsonld',
     type: 'application/ld+json',
     innerHTML: safeJsonLd(guideSchema.value),
   }],

@@ -328,7 +328,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/san-pham')
-  const schemaGraph = buildProductCatalogSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildProductCatalogSchemaGraph({
     items: filtered.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -340,12 +340,13 @@ useHead(() => {
     inSeasonCount: inSeasonCount.value,
     currentMonth: currentMonth,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },

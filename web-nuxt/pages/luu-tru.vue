@@ -348,7 +348,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/luu-tru')
-  const schemaGraph = buildStayCatalogSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildStayCatalogSchemaGraph({
     items: allEntities.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -358,12 +358,13 @@ useHead(() => {
     })),
     totalCount: allEntities.value.length,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },

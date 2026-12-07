@@ -13,7 +13,7 @@
         <div class="catalog-aeo-plaque__kicker-group">
           <div class="catalog-aeo-plaque__meta-row">
             <span class="catalog-aeo-plaque__kicker">{{ kicker }}</span>
-            <span class="catalog-aeo-plaque__stamp sr-only" title="Dữ liệu bản địa được đối soát">
+            <span class="catalog-aeo-plaque__stamp sr-only" title="Dữ liệu địa phương được đối soát">
               <IconLine name="shield-check" class="catalog-aeo-plaque__stamp-icon" aria-hidden="true" />
               <span>Xác thực thực địa</span>
             </span>
@@ -24,7 +24,7 @@
 
       <details class="catalog-aeo-plaque__details">
         <summary class="catalog-aeo-plaque__summary">
-          <span>Xem {{ resolvedEntries.length }} điểm tóm lược thực địa</span>
+          <span>Xem {{ resolvedEntries.length }} điểm tóm lược nhanh</span>
           <IconLine name="chevron-down" class="catalog-aeo-plaque__chevron" aria-hidden="true" />
         </summary>
 

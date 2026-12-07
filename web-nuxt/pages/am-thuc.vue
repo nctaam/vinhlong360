@@ -22,6 +22,10 @@
           <CountUp :value="productCount" class="stat-num" />
           <span class="stat-label">đặc sản làm quà</span>
         </div>
+        <div v-if="restaurantCount" class="stat-item">
+          <CountUp :value="restaurantCount" class="stat-num" />
+          <span class="stat-label">quán ăn tiêu biểu</span>
+        </div>
       </div>
     </section>
 
@@ -74,6 +78,15 @@
           >
             <IconLine name="gift" /> Đặc sản làm quà
           </button>
+          <button
+            v-if="restaurantCount"
+            type="button"
+            :class="['chip tactile-pill', { active: typeFilter === 'restaurant' }]"
+            :aria-pressed="typeFilter === 'restaurant'"
+            @click="typeFilter = 'restaurant'"
+          >
+            <IconLine name="coffee" /> Quán ăn tiêu biểu
+          </button>
         </div>
 
         <!-- Active filter ledger -->
@@ -84,12 +97,8 @@
               <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
               <button type="button" class="afl-remove" aria-label="Xóa từ khóa" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
             </span>
-            <span v-if="areaFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ AREA_META[areaFilter]?.name || areaFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc vùng" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
             <span v-if="typeFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ typeFilter === 'dish' ? 'Món ăn địa phương' : 'Đặc sản làm quà' }}</span>
+              <span class="afl-text">{{ activeTypeLabel }}</span>
               <button type="button" class="afl-remove" aria-label="Bỏ lọc loại" @click="typeFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
@@ -126,7 +135,7 @@
           <EntityCard :entity="e" color-recipe="tri-region-v1" />
         </template>
       </div>
-      <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử thay đổi từ khóa hoặc bộ lọc vùng xem sao nhé.">
+      <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử thay đổi từ khóa hoặc phân loại món xem sao nhé.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" /> Đặc sản & OCOP</NuxtLink>
@@ -152,16 +161,15 @@
         <h2>{{ PROVINCE_CONFIG.home.culinaryTrail.title }}</h2>
       </div>
       <div class="cuisine-triad">
-        <article v-for="(dish, idx) in signatureHighlights" :key="dish.id" class="cuisine-tile">
+        <NuxtLink v-for="dish in signatureHighlights" :key="dish.id" :to="dish.to" class="cuisine-tile">
           <div class="cuisine-tile-media">
             <img :src="dish.coverSrc" :alt="dish.name" loading="lazy" decoding="async" width="360" height="225" />
           </div>
-          <div class="cuisine-tile-icon" aria-hidden="true"><IconLine :name="idx === 0 ? 'bowl' : idx === 1 ? 'sun' : 'gift'" /></div>
           <p class="cuisine-tile-kicker">{{ dish.origin }}</p>
           <h3 class="cuisine-tile-title">{{ dish.name }}</h3>
           <p class="cuisine-tile-body">{{ dish.reputableVenue }}</p>
           <p class="cuisine-tile-tag">{{ dish.priceRange }}</p>
-        </article>
+        </NuxtLink>
       </div>
     </section>
 
@@ -179,6 +187,12 @@
       />
     </section>
 
+    <!-- Visible FAQ matching FAQPage JSON-LD (AEO parity) -->
+    <CatalogFaqAccordion
+      :items="CUISINE_CATALOG_FAQS"
+      :title="`Câu hỏi thường gặp về ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`"
+    />
+
     <!-- Cross-links -->
     <CatalogCrossLinks
       title="Khám phá tiếp theo"
@@ -189,21 +203,27 @@
 
 <script setup lang="ts">
 import type { Entity } from '~/types'
-import { AREA_META } from '~/composables/useConstants'
-import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
+import { PROVINCE_CONFIG, PROVINCE_DEFAULT_OG } from '~/utils/provinceConfig'
 
 useReveal()
 
 const culinaryTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} — Đặc sản và món ngon địa phương`
 const culinaryDesc = PROVINCE_CONFIG.home.culinaryTrail.subtitle
 
-useHead({
-  title: culinaryTitle,
-})
-
 useSeoMeta({
   title: culinaryTitle,
   description: culinaryDesc,
+  ogTitle: culinaryTitle,
+  ogDescription: culinaryDesc,
+  ogType: 'website',
+  ogUrl: () => canonicalUrl('/am-thuc'),
+  ogImage: PROVINCE_DEFAULT_OG,
+  ogImageAlt: culinaryTitle,
+  twitterCard: 'summary_large_image',
+  twitterTitle: culinaryTitle,
+  twitterDescription: culinaryDesc,
+  twitterImage: PROVINCE_DEFAULT_OG,
+  twitterImageAlt: culinaryTitle,
 })
 
 const signatureHighlights = PROVINCE_CONFIG.home.culinaryTrail.dishes.slice(0, 3)
@@ -236,21 +256,19 @@ const cuisineCrossLinks = computed(() => [
   },
 ])
 
-const areaFilter = ref('all')
 const typeFilter = ref('all')
 const q = ref('')
 const viewMode = ref<'grid' | 'list'>('grid')
 
-const activeFilterCount = computed(() => (areaFilter.value !== 'all' ? 1 : 0) + (typeFilter.value !== 'all' ? 1 : 0) + (q.value.trim() ? 1 : 0))
+const activeFilterCount = computed(() => (typeFilter.value !== 'all' ? 1 : 0) + (q.value.trim() ? 1 : 0))
 
 function clearFilters() {
-  areaFilter.value = 'all'
   typeFilter.value = 'all'
   q.value = ''
 }
 
 const { data, error: fetchError } = await useAsyncData('catalog-cuisine', () =>
-  apiFetch<{ entities: Entity[]; total?: number }>('/api/entities?type=dish,product&limit=500')
+  apiFetch<{ entities: Entity[]; total?: number }>('/api/entities?type=dish,product,restaurant&limit=500')
 )
 
 const allEntities = computed<Entity[]>(() => {
@@ -260,14 +278,34 @@ const allEntities = computed<Entity[]>(() => {
 
 const dishCount = computed(() => allEntities.value.filter((e: Entity) => e.type === 'dish').length)
 const productCount = computed(() => allEntities.value.filter((e: Entity) => e.type === 'product').length)
+const restaurantCount = computed(() => allEntities.value.filter((e: Entity) => e.type === 'restaurant').length)
+
+const activeTypeLabel = computed(() => {
+  if (typeFilter.value === 'dish') return 'Món ăn địa phương'
+  if (typeFilter.value === 'restaurant') return 'Quán ăn tiêu biểu'
+  return 'Đặc sản làm quà'
+})
+
+const schemaGraph = computed(() => buildCuisineCatalogSchemaGraph({
+  items: allEntities.value.map(e => ({ id: e.id, name: e.name, summary: e.summary, type: e.type })),
+  totalCount: allEntities.value.length,
+  canonicalUrl: canonicalUrl('/am-thuc'),
+  faqs: CUISINE_CATALOG_FAQS,
+}))
+
+useHead({
+  link: [{ rel: 'canonical', href: canonicalUrl('/am-thuc') }],
+  script: computed(() => [{
+    key: 'site-website-jsonld',
+    type: 'application/ld+json',
+    innerHTML: safeJsonLd(schemaGraph.value),
+  }]),
+})
 
 const filtered = computed(() => {
   let list = allEntities.value
   if (typeFilter.value !== 'all') {
     list = list.filter((e: Entity) => e.type === typeFilter.value)
-  }
-  if (areaFilter.value !== 'all') {
-    list = list.filter((e: Entity) => entityMatchesAreaScope(e, areaFilter.value))
   }
   if (q.value.trim()) {
     const keyword = q.value.trim().toLowerCase()
@@ -301,7 +339,7 @@ function dividerFact(index: number): string {
 }
 
 const gridSection = ref<HTMLElement | null>(null)
-watch([areaFilter, typeFilter, q], () => {
+watch([typeFilter, q], () => {
   visibleCount.value = PAGE_SIZE
 })
 </script>
@@ -334,8 +372,16 @@ watch([areaFilter, typeFilter, q], () => {
   flex-direction: column;
   gap: var(--space-2);
   box-shadow: none;
+  color: inherit;
+  text-decoration: none;
   counter-increment: cuisine-triad;
   transition: transform .3s var(--ease-out-expo), border-color .3s var(--ease-out);
+}
+
+.cuisine-tile:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-control);
 }
 
 .cuisine-tile-media {
@@ -384,15 +430,6 @@ watch([areaFilter, typeFilter, q], () => {
   .cuisine-more-icon {
     transition: none;
   }
-}
-
-.cuisine-tile-icon {
-  width: auto;
-  height: auto;
-  background: transparent;
-  color: var(--color-action);
-  display: inline-flex;
-  align-items: center;
 }
 
 .cuisine-tile-kicker {

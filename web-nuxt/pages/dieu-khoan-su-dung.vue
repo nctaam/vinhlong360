@@ -111,7 +111,7 @@ useSeoMeta({
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/dieu-khoan-su-dung') }],
   script: [
-    { type: 'application/ld+json', innerHTML: safeJsonLd(termsSchema.value) },
+    { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(termsSchema.value) },
   ],
 }))
 </script>

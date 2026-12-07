@@ -633,7 +633,7 @@ const defaultDirectoryTitle = `Danh bạ hành chính — ${PROVINCE_CONFIG.iden
 const defaultDirectoryDesc = `Danh bạ ${PROVINCE_CONFIG.identity.wardCount} xã/phường, cơ quan hành chính tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
 
 // Đồ thị tri thức hợp nhất: '@type': 'CollectionPage', GovernmentService, ContactPoint, GovernmentOffice, FAQPage
-const directorySchema = computed(() => buildDirectorySchemaGraph({
+const directorySchema = computed(() => omitGraphBreadcrumb(buildDirectorySchemaGraph({
   totalWards: totalWards.value,
   selectedArea: selectedArea.value,
   dirTitle: pc('seo_title') || defaultDirectoryTitle,
@@ -646,7 +646,7 @@ const directorySchema = computed(() => buildDirectorySchemaGraph({
     hours: attr(f, 'hours'),
     kind: attr(f, 'kind'),
   })),
-}))
+})))
 
 useSeoMeta({
   ogType: 'website',
@@ -660,7 +660,7 @@ useSeoMeta({
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/danh-ba') }],
   script: [
-    { type: 'application/ld+json', innerHTML: safeJsonLd(directorySchema.value) },
+    { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(directorySchema.value) },
   ],
 }))
 </script>

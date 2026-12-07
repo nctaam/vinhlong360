@@ -492,7 +492,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/du-lich')
-  const schemaGraph = buildTourismCatalogSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildTourismCatalogSchemaGraph({
     items: filtered.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -502,12 +502,13 @@ useHead(() => {
     totalCount: allEntities.value.length,
     currentMonth: currentMonthNumber,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },

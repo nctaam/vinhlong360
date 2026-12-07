@@ -366,6 +366,7 @@ const interestSchema = computed(() =>
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl(`/kham-pha/${interest}`) }],
   script: [{
+    key: 'site-website-jsonld',
     type: 'application/ld+json',
     innerHTML: safeJsonLd(interestSchema.value),
   }],

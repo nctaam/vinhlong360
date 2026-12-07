@@ -176,7 +176,7 @@ const leaderboardSchema = computed(() =>
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/bang-xep-hang') }],
   script: [
-    { type: 'application/ld+json', innerHTML: safeJsonLd(leaderboardSchema.value) },
+    { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(leaderboardSchema.value) },
   ],
 }))
 </script>

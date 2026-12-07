@@ -84,7 +84,7 @@ TYPE_SCHEMA = {
     "event": "Event",
     "experience": "TouristAttraction",
     "facility": "CivicStructure",
-    "history": "LandmarkOrHistoricalBuilding",
+    "history": "LandmarksOrHistoricalBuildings",
     "itinerary": "TouristTrip",
     "nature": "TouristAttraction",
     "organization": "Organization",
@@ -108,11 +108,15 @@ TYPE_BREADCRUMB_PATH = {
     "nature": "/du-lich",
     "history": "/du-lich",
     "dish": "/du-lich",
+    "restaurant": "/am-thuc",
+    "cafe": "/am-thuc",
     "drink": "/san-pham",
     "craft_village": "/du-lich",
     "accommodation": "/luu-tru",
     "event": "/le-hoi",
     "organization": "/danh-ba",
+    "facility": "/danh-ba",
+    "person": "/du-lich",
     "place": "/xa-phuong",
 }
 
@@ -123,11 +127,15 @@ TYPE_BREADCRUMB_LABEL = {
     "nature": "Du lịch",
     "history": "Du lịch",
     "dish": "Du lịch",
+    "restaurant": "Ẩm thực",
+    "cafe": "Ẩm thực",
     "drink": "Sản phẩm",
     "craft_village": "Du lịch",
     "accommodation": "Lưu trú",
     "event": "Lễ hội",
     "organization": "Danh bạ",
+    "facility": "Danh bạ",
+    "person": "Du lịch",
     "place": "Xã phường",
 }
 
@@ -173,6 +181,13 @@ def _build_collections() -> dict[str, dict[str, Any]]:
             "types": {"accommodation"},
             "name": "Lưu trú & Nơi ở",
             "description": f"Khách sạn, homestay, resort, nhà vườn lưu trú trên toàn tỉnh {pname}{merged_note}.",
+        },
+        "am-thuc": {
+            "types": {"dish", "restaurant", "cafe", "product"},
+            "name": f"Ẩm thực & Đặc sản {pname}",
+            "description": (
+                f"Món ngon địa phương, quán ăn tiêu biểu và đặc sản vùng miền trên toàn tỉnh {pname}{merged_note}."
+            ),
         },
         "le-hoi": {
             "types": {"event"},
@@ -682,7 +697,6 @@ def _build_breadcrumb(entity: dict[str, Any], by_id: dict[str, dict[str, Any]]) 
         "item": _entity_url(entity_id),
     })
     return {
-        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": items,
     }
@@ -806,6 +820,13 @@ def _jsonld_event(ld: dict[str, Any], entity: dict[str, Any], attrs: dict[str, A
     _jsonld_event_offers(ld, entity, attrs)
 
 
+def _jsonld_person(ld: dict[str, Any], attrs: dict[str, Any], place: dict[str, Any] | None) -> None:
+    if attrs.get("role"):
+        ld["jobTitle"] = attrs["role"]
+    if place and place.get("name"):
+        ld["homeLocation"] = {"@type": "Place", "name": place.get("name")}
+
+
 def _jsonld_type_fields(ld: dict[str, Any], schema_type: str, entity: dict[str, Any],
                         attrs: dict[str, Any], entity_id: str,
                         place: dict[str, Any] | None, coordinates: Any) -> None:
@@ -827,8 +848,8 @@ def _jsonld_type_fields(ld: dict[str, Any], schema_type: str, entity: dict[str, 
         _jsonld_lodging(ld, attrs)
     elif schema_type == "Event":
         _jsonld_event(ld, entity, attrs, place, coordinates)
-    elif schema_type == "Person" and attrs.get("role"):
-        ld["jobTitle"] = attrs["role"]
+    elif schema_type == "Person":
+        _jsonld_person(ld, attrs, place)
     if schema_type == "LocalBusiness" and str(entity.get("type")) == "craft_village":
         ld["additionalType"] = "https://schema.org/TouristAttraction"
 
@@ -1073,6 +1094,9 @@ def _jsonld_meta(ld: dict[str, Any], entity: dict[str, Any],
     ld["breadcrumb"] = _build_breadcrumb(entity, by_id)
 
 
+_NON_PLACE_SCHEMA_TYPES = frozenset({"Person", "Recipe"})
+
+
 def build_entity_jsonld(entity: dict[str, Any], by_id: dict[str, dict[str, Any]], *, relationships: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     schema_type = TYPE_SCHEMA.get(str(entity.get("type")), "Thing")
     entity_id = str(entity.get("id"))
@@ -1091,10 +1115,12 @@ def build_entity_jsonld(entity: dict[str, Any], by_id: dict[str, dict[str, Any]]
         "url": entity_url,
     }
     _jsonld_base(ld, entity, attrs)
-    _jsonld_location(ld, coordinates, area, place, attrs)
+    if schema_type not in _NON_PLACE_SCHEMA_TYPES:
+        _jsonld_location(ld, coordinates, area, place, attrs)
     _jsonld_sources(ld, entity, source_title, source_url)
     _jsonld_type_fields(ld, schema_type, entity, attrs, entity_id, place, coordinates)
-    _jsonld_contact(ld, attrs)
+    if schema_type not in _NON_PLACE_SCHEMA_TYPES:
+        _jsonld_contact(ld, attrs)
     if schema_type == "Place":
         _jsonld_place_containment(ld, entity, by_id, entity_id)
     if relationships:
@@ -1112,13 +1138,45 @@ def build_entity_jsonld(entity: dict[str, Any], by_id: dict[str, dict[str, Any]]
             description="Returns WebSite and Organization JSON-LD structured data for the homepage. Used by search engines to understand site identity and search action.")
 def site_jsonld():
     """Trả về hai khối JSON-LD cấp site: WebSite (kèm SearchAction) và Organization."""
+    logo_url = f"{SITE}/icons/icon-512.png"
+    org_node: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": f"{SITE}/#organization",
+        "name": _PROVINCE.brand_display_name,
+        "url": SITE,
+        "inLanguage": "vi-VN",
+        "logo": {
+            "@type": "ImageObject",
+            "url": logo_url,
+            "width": 512,
+            "height": 512,
+        },
+        "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": _PROVINCE.province_full_name,
+            "@id": f"{SITE}/#province",
+        },
+        "publishingPrinciples": f"{SITE}/gioi-thieu#ban-bien-tap",
+        "correctionsPolicy": f"{SITE}/yeu-cau/sua-thong-tin",
+        "sameAs": [
+            f"https://www.facebook.com/{_PROVINCE.slug}",
+        ],
+    }
+    if _PROVINCE.contact_email:
+        org_node["email"] = _PROVINCE.contact_email
+    knows_about = _PROVINCE.identity_raw.get("knowsAbout")
+    if isinstance(knows_about, list) and knows_about:
+        org_node["knowsAbout"] = list(knows_about)
     return [
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
             "@id": f"{SITE}/#website",
             "name": _PROVINCE.brand_display_name,
+            "alternateName": _PROVINCE.alternate_name,
             "url": SITE,
+            "inLanguage": "vi-VN",
             "publisher": {"@id": f"{SITE}/#organization"},
             "potentialAction": {
                 "@type": "SearchAction",
@@ -1126,17 +1184,7 @@ def site_jsonld():
                 "query-input": "required name=search_term_string",
             },
         },
-        {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "@id": f"{SITE}/#organization",
-            "name": _PROVINCE.brand_display_name,
-            "url": SITE,
-            "logo": f"{SITE}/logo.png",
-            "sameAs": [
-                f"https://www.facebook.com/{_PROVINCE.slug}",
-            ],
-        },
+        org_node,
     ]
 
 
@@ -1564,6 +1612,10 @@ def favicon():
 
 
 def robots():
+    # RFC 9309: named User-agent groups ignore User-agent: *, so every
+    # explicitly listed search/AI crawler must share the Disallow directives
+    # for sensitive/internal endpoints while still being allowed full public
+    # access without Crawl-delay throttling.
     return f"""User-agent: *
 Allow: /
 Disallow: /admin
@@ -1574,19 +1626,23 @@ Disallow: /tim-kiem
 Crawl-delay: 2
 
 User-agent: Googlebot
-Allow: /
-
+User-agent: Bingbot
 User-agent: GPTBot
-Allow: /
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
 User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin
+Disallow: /admin-api
+Disallow: /api/
+Disallow: /seo/
+Disallow: /tim-kiem
 
 Host: {SITE}
 Sitemap: {SITE}/sitemap-index.xml

@@ -565,6 +565,7 @@ useHead({
   ],
   script: computed(() => [
     {
+      key: 'site-website-jsonld',
       type: 'application/ld+json',
       innerHTML: safeJsonLd({
         ...homeSchema.value,

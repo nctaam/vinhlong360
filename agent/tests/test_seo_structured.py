@@ -955,7 +955,7 @@ def test_type_schema_all_values_are_known_schema_org_types():
         "Thing", "Place", "Organization", "Person", "Event", "Product",
         "Restaurant", "CafeOrCoffeeShop", "FoodEstablishment", "Recipe",
         "LodgingBusiness", "TouristAttraction", "TouristTrip",
-        "CivicStructure", "LocalBusiness", "LandmarkOrHistoricalBuilding",
+        "CivicStructure", "LocalBusiness", "LandmarksOrHistoricalBuildings",
     }
     for entity_type, schema_type in seo.TYPE_SCHEMA.items():
         assert schema_type in known_types, (

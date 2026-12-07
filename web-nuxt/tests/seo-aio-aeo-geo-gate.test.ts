@@ -8,6 +8,7 @@ import {
   buildWebSiteSchema,
   buildOrganizationSchema,
   buildUnifiedSchemaGraph,
+  omitGraphBreadcrumb,
   buildDirectorySchemaGraph,
   buildNewsArticleSchemaGraph,
   buildHomeSchemaGraph,
@@ -26,6 +27,11 @@ import {
   buildTourismCatalogSchemaGraph,
   buildStayCatalogSchemaGraph,
   buildProductCatalogSchemaGraph,
+  buildCuisineCatalogSchemaGraph,
+  buildEntityDetailSchemaGraph,
+  buildDatasetSchema,
+  buildGeoMetaTags,
+  CUISINE_CATALOG_FAQS,
   buildSeasonalitySchemaGraph,
   buildContemporaryEventSchemaGraph,
   safeJsonLd,
@@ -769,6 +775,168 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
           expect(detailSrc.includes(cls) || summarySrc.includes(cls), `Missing detail speakable class: ${sel}`).toBe(true)
         }
       }
+    })
+  })
+
+  describe('Phase 4 — 2026 SEO / GEO / AIO / AEO Standards & Stage 10 Anti-Slop', () => {
+    it('gives /am-thuc complete canonical, OG/Twitter, CollectionPage+ItemList+FAQPage JSON-LD, visible FAQ, and clickable simplified showcase tiles', () => {
+      const amThuc = doc('pages/am-thuc.vue')
+      expect(amThuc).toContain("canonicalUrl('/am-thuc')")
+      expect(amThuc).toContain("ogType: 'website'")
+      expect(amThuc).toContain("twitterCard: 'summary_large_image'")
+      expect(amThuc).toContain('buildCuisineCatalogSchemaGraph')
+      expect(amThuc).toContain('<CatalogFaqAccordion')
+      expect(amThuc).toContain('<NuxtLink v-for="dish in signatureHighlights"')
+      expect(amThuc).not.toContain('areaFilter')
+      expect(amThuc).not.toContain('cuisine-tile-icon')
+
+      const graph = buildCuisineCatalogSchemaGraph({
+        items: [
+          { id: 'bun-nuoc-leo-tra-vinh', name: 'Bún nước lèo Trà Vinh', type: 'dish', summary: 'Món đặc sản.' },
+          { id: 'keo-dua-ben-tre', name: 'Kẹo dừa Bến Tre', type: 'product', summary: 'Đặc sản xứ dừa.' },
+        ],
+        totalCount: 2,
+      })
+      expect(graph['@context']).toBe('https://schema.org')
+      const types = graph['@graph'].map((n: any) => n['@type'])
+      expect(types).toContain('WebSite')
+      expect(types).toContain('Organization')
+      expect(types).toContain('CollectionPage')
+      expect(types).toContain('ItemList')
+      expect(types).toContain('FAQPage')
+      expect(types).not.toContain('BreadcrumbList')
+      expect(CUISINE_CATALOG_FAQS.length).toBeGreaterThanOrEqual(3)
+
+      const listNode = graph['@graph'].find((n: any) => n['@type'] === 'ItemList')
+      expect(listNode.itemListElement[0].item['@type']).toBe('Recipe')
+      expect(listNode.itemListElement[1].item['@type']).toBe('Product')
+    })
+
+    it('enriches Organization and Dataset with E-E-A-T, licensing, GeoShape spatialCoverage, and zero nested @context in @graph', () => {
+      const org = buildOrganizationSchema()
+      expect(org.logo['@type']).toBe('ImageObject')
+      expect(org.logo.url).toContain('/icons/icon-512.png')
+      expect(org.publishingPrinciples).toContain('/gioi-thieu#ban-bien-tap')
+      expect(org.correctionsPolicy).toContain('/yeu-cau/sua-thong-tin')
+      expect(org.contactPoint['@type']).toBe('ContactPoint')
+
+      const dataset = buildDatasetSchema()
+      expect(dataset.license).toContain('/dieu-khoan-su-dung')
+      expect(dataset.temporalCoverage).toBe('2025-07/..')
+      expect(dataset.spatialCoverage.geo['@type']).toBe('GeoShape')
+      expect(dataset.spatialCoverage.geo.box).toBe(PROVINCE_CONFIG.bounds.spatialBox)
+
+      const personGraph = buildEntityDetailSchemaGraph({
+        entity: {
+          id: 'phan-thanh-gian',
+          type: 'person',
+          name: 'Phan Thanh Giản',
+          summary: 'Danh nhân lịch sử Nam Bộ.',
+          place_name: 'Phường Long Châu',
+          updatedAt: '2026-09-18T00:00:00Z',
+          attributes: { role: 'Tiến sĩ đầu tiên của Nam Kỳ', birth_year: '1796', death_year: '1867' },
+        },
+        typeLabel: 'Nhân vật',
+      })
+      expect(personGraph).not.toBeNull()
+      for (const node of personGraph!['@graph']) {
+        expect(node['@context']).toBeUndefined()
+      }
+      const personNode = personGraph!['@graph'].find((n: any) => n['@type'] === 'Person')
+      expect(personNode).toBeDefined()
+      expect(personNode.jobTitle).toBe('Tiến sĩ đầu tiên của Nam Kỳ')
+      expect(personNode.birthDate).toBe('1796')
+      expect(personNode.address).toBeUndefined()
+      expect(personNode.dateModified).toBe('2026-09-18T00:00:00Z')
+    })
+
+    it('emits AIO googlebot snippet directives, GEO meta tags, Breadcrumb @id + safeJsonLd, and zero internal 301 redirect links', () => {
+      const nuxtConfig = doc('nuxt.config.ts')
+      expect(nuxtConfig).toContain("name: 'googlebot', content: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1'")
+      expect(nuxtConfig).toContain("name: 'geo.region'")
+      expect(nuxtConfig).toContain("name: 'geo.position'")
+      expect(nuxtConfig).toContain("name: 'ICBM'")
+
+      const geoTags = buildGeoMetaTags([10.2537, 105.9722], 'Phường Long Châu')
+      expect(geoTags.find(t => t.name === 'geo.region')?.content).toBe(PROVINCE_CONFIG.identity.isoCode)
+      expect(geoTags.find(t => t.name === 'geo.position')?.content).toBe('10.2537;105.9722')
+      expect(geoTags.find(t => t.name === 'ICBM')?.content).toBe('10.2537, 105.9722')
+
+      expect(doc('pages/dia-diem/[id].vue')).toContain('buildGeoMetaTags(')
+      expect(doc('pages/xa-phuong/[id].vue')).toContain('buildGeoMetaTags(')
+
+      const bc = doc('components/Breadcrumb.vue')
+      expect(bc).toContain('safeJsonLd(')
+      expect(bc).toContain("'@id': `${canonicalUrl(route.path)}#breadcrumb`")
+
+      for (const rel of ['components/CatalogCrossLinks.vue', 'pages/theo-mua.vue', 'utils/guideContent.ts', 'public/data/guide-content.json', 'utils/homeNocturnePresentation.ts']) {
+        expect(doc(rel), `${rel} should link directly to /am-thuc instead of 301 /kham-pha/am-thuc`).not.toContain('/kham-pha/am-thuc')
+      }
+    })
+
+    it('enforces strict Recipe/Restaurant schema hygiene, SSR WebSite+BreadcrumbList dedupe, GEO placename dedupe, and festival factual accuracy', () => {
+      // GEO placename must never duplicate province name
+      const sameProvinceTags = buildGeoMetaTags([10.2537, 105.9722], PROVINCE_CONFIG.identity.provinceName)
+      expect(sameProvinceTags.find(t => t.name === 'geo.placename')?.content).toBe(`${PROVINCE_CONFIG.identity.provinceName}, Việt Nam`)
+
+      // Recipe (dish) must not emit invalid Place/LocalBusiness properties
+      const dishGraph = buildEntityDetailSchemaGraph({
+        entity: {
+          id: 'bun-nuoc-leo-tra-vinh',
+          name: 'Bún nước lèo Trà Vinh',
+          type: 'dish',
+          summary: 'Đặc sản bún nước lèo mắm bò hóc.',
+          place_name: 'Phường Trà Vinh',
+          coordinates: [9.9347, 106.3452],
+          attributes: { opening_hours: '06:00-20:00', address: 'Phường Trà Vinh', phone: '0294123456' },
+        },
+        typeLabel: 'Ẩm thực',
+      })
+      const recipeNode = dishGraph!['@graph'].find((n: any) => n['@type'] === 'Recipe')
+      expect(recipeNode).toBeDefined()
+      expect(recipeNode.recipeCuisine).toBeTruthy()
+      expect(recipeNode.address).toBeUndefined()
+      expect(recipeNode.geo).toBeUndefined()
+      expect(recipeNode.hasMap).toBeUndefined()
+      expect(recipeNode.openingHours).toBeUndefined()
+      expect(recipeNode.telephone).toBeUndefined()
+      expect(recipeNode.containedInPlace).toBeUndefined()
+
+      // Cuisine catalog maps restaurants to Restaurant (not Recipe)
+      const cuisineGraph = buildCuisineCatalogSchemaGraph({
+        items: [
+          { id: 'bun-nuoc-leo-tra-vinh', name: 'Bún nước lèo', type: 'dish' },
+          { id: 'nha-hang-phuong-thuy', name: 'Nhà hàng Phương Thủy', type: 'restaurant' },
+          { id: 'keo-dua', name: 'Kẹo dừa', type: 'product' },
+        ],
+      })
+      const list = cuisineGraph['@graph'].find((n: any) => n['@type'] === 'ItemList')
+      const itemTypes = list.itemListElement.map((el: any) => el.item['@type'])
+      expect(itemTypes).toEqual(['Recipe', 'Restaurant', 'Product'])
+
+      // omitGraphBreadcrumb strips BreadcrumbList cleanly for pages with <Breadcrumb :json-ld="true" />
+      const tourismWithBc = buildTourismCatalogSchemaGraph({ items: [], totalCount: 0, currentMonth: 6 })
+      expect(tourismWithBc['@graph'].some((n: any) => n['@type'] === 'BreadcrumbList')).toBe(true)
+      const tourismDeduped = omitGraphBreadcrumb(tourismWithBc)
+      expect(tourismDeduped['@graph'].some((n: any) => n['@type'] === 'BreadcrumbList')).toBe(false)
+
+      // WebSite schema carries SearchAction for single-graph SSR deduplication
+      const ws = buildWebSiteSchema()
+      expect(ws.potentialAction?.['@type']).toBe('SearchAction')
+
+      // /am-thuc includes restaurants, omits deleted area-filter copy, and deduplicates WebSite
+      const amThuc = doc('pages/am-thuc.vue')
+      expect(amThuc).toContain('/api/entities?type=dish,product,restaurant')
+      expect(amThuc).not.toContain('bộ lọc vùng')
+      expect(amThuc).toContain("key: 'site-website-jsonld'")
+
+      // /le-hoi editorial accuracy (no Sóc Trăng sông Maspéro or Cần Thơ Bùi Hữu Nghĩa misattribution)
+      const leHoi = doc('pages/le-hoi.vue')
+      expect(leHoi).not.toContain('Maspéro')
+      expect(leHoi).not.toContain('Bùi Hữu Nghĩa')
+      expect(leHoi).toContain('sông Long Bình')
+      expect(leHoi).toContain("key: 'site-website-jsonld'")
+      expect(leHoi).toContain('omitGraphBreadcrumb(')
     })
   })
 })

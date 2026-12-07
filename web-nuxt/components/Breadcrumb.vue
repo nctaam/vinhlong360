@@ -18,13 +18,17 @@ const props = defineProps<{
   jsonLd?: boolean
 }>()
 
+const route = useRoute()
+
 if (props.jsonLd) {
   useHead(() => ({
     script: [{
+      key: 'breadcrumb-jsonld',
       type: 'application/ld+json',
-      innerHTML: JSON.stringify({
+      innerHTML: safeJsonLd({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl(route.path)}#breadcrumb`,
         itemListElement: props.items.map((it, i) => ({
           '@type': 'ListItem',
           position: i + 1,

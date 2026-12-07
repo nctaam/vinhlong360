@@ -72,7 +72,7 @@ describe('homepage Nocturne presentation adapter', () => {
 
     expect(links.map(link => link.to)).toEqual([
       '/du-lich',
-      '/kham-pha/am-thuc',
+      '/am-thuc',
       '/ocop',
       '/le-hoi',
       '/luu-tru',

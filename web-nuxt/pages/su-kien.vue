@@ -515,7 +515,7 @@ useSeoMeta({
 })
 useHead(() => {
   const pageUrl = canonicalUrl('/su-kien')
-  const schemaGraph = buildContemporaryEventSchemaGraph({
+  const schemaGraph = omitGraphBreadcrumb(buildContemporaryEventSchemaGraph({
     events: allEvents.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -528,12 +528,13 @@ useHead(() => {
     todayGregorianLabel,
     todayLunarLabel,
     canonicalUrl: pageUrl,
-  })
+  }))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
     script: [
       {
+        key: 'site-website-jsonld',
         type: 'application/ld+json',
         innerHTML: safeJsonLd(schemaGraph),
       },

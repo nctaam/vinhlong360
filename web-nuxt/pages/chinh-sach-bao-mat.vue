@@ -111,7 +111,7 @@ useSeoMeta({
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/chinh-sach-bao-mat') }],
   script: [
-    { type: 'application/ld+json', innerHTML: safeJsonLd(privacySchema.value) },
+    { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(privacySchema.value) },
   ],
 }))
 </script>

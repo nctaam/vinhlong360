@@ -599,14 +599,14 @@ useHead({
       : null
 
     // Schema.org unified @graph: p.post_type === 'question' ('@type': 'QAPage' / '@type': 'Question'), 'review' ('Review') hoặc 'discussion' ('DiscussionForumPosting')
-    const articleLd = buildPostDetailSchemaGraph({
+    const articleLd = omitGraphBreadcrumb(buildPostDetailSchemaGraph({
       post: p,
       bestAnswer,
       commentsCount: p.comments_count ?? comments.value.length ?? 0,
-    })
+    }))
 
-    const scripts: Array<{ type: 'application/ld+json'; innerHTML: string }> = [
-      { type: 'application/ld+json', innerHTML: safeJsonLd(articleLd) },
+    const scripts: Array<{ key?: string; type: 'application/ld+json'; innerHTML: string }> = [
+      { key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(articleLd) },
     ]
 
     // Downstream test & consumer compatibility: standalone Review JSON-LD sink

@@ -72,7 +72,7 @@ const DEFAULT_CATALOG_CROSS_LINKS: Record<string, CatalogCrossLinkItem[]> = {
     { to: '/san-pham', label: 'Đặc sản', desc: 'Tất cả sản phẩm', icon: 'fruit' },
     { to: '/ocop', label: 'OCOP', desc: 'Sản phẩm đạt chuẩn', icon: 'star' },
     { to: '/du-lich', label: 'Du lịch', desc: 'Trải nghiệm miệt vườn', icon: 'leaf' },
-    { to: '/kham-pha/am-thuc', label: 'Ẩm thực', desc: 'Món ngon Vĩnh Long', icon: 'bowl' },
+    { to: '/am-thuc', label: 'Ẩm thực', desc: 'Món ngon Vĩnh Long', icon: 'bowl' },
   ],
   '/lich-trinh': [
     { to: '/du-lich', label: 'Du lịch', desc: 'Trải nghiệm miệt vườn', icon: 'leaf' },

@@ -111,11 +111,19 @@ export default defineNuxtConfig({
         { property: 'og:locale', content: 'vi_VN' },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: provinceOgImage },
+        { property: 'og:image:alt', content: provinceIdentity.seoTitle },
         { property: 'og:image:width', content: '1536' },
         { property: 'og:image:height', content: '1024' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:site', content: provinceIdentity.twitterHandle },
+        { name: 'twitter:title', content: provinceIdentity.seoTitle },
+        { name: 'twitter:description', content: provinceIdentity.ogDescription },
         { name: 'twitter:image', content: provinceOgImage },
+        { name: 'googlebot', content: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+        { name: 'geo.region', content: provinceIdentity.isoCode || 'VN-49' },
+        { name: 'geo.placename', content: `${provinceIdentity.provinceName}, Việt Nam` },
+        { name: 'geo.position', content: `${provinceConfig.areas.items[0]?.lat ?? 10.2537};${provinceConfig.areas.items[0]?.lon ?? 105.9722}` },
+        { name: 'ICBM', content: `${provinceConfig.areas.items[0]?.lat ?? 10.2537}, ${provinceConfig.areas.items[0]?.lon ?? 105.9722}` },
       ],
       link: [
         // Preload the editorial-serif subsets the masthead (LCP element on every page) actually
@@ -148,13 +156,16 @@ export default defineNuxtConfig({
         { innerHTML: "document.documentElement.classList.add('js')", tagPosition: 'head' },
         { innerHTML: "if('serviceWorker' in navigator&&location.protocol==='https:'&&!['localhost','127.0.0.1','::1'].includes(location.hostname)){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}", type: 'text/javascript' },
         {
+          key: 'site-website-jsonld',
           type: 'application/ld+json',
           innerHTML: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'WebSite',
+            '@id': `${provinceSiteUrl}/#website`,
             'name': provinceIdentity.brandDisplayName,
             'alternateName': provinceIdentity.alternateName,
             'url': provinceSiteUrl,
+            'inLanguage': 'vi-VN',
             'description': provinceIdentity.jsonLdDescription,
             'potentialAction': {
               '@type': 'SearchAction',
@@ -166,6 +177,7 @@ export default defineNuxtConfig({
             },
             'publisher': {
               '@type': 'Organization',
+              '@id': `${provinceSiteUrl}/#organization`,
               'name': provinceIdentity.brandDisplayName,
               'url': provinceSiteUrl,
             },
