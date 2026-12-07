@@ -134,11 +134,11 @@
           "desc": "Bộ sưu tập theo sở thích: Ẩm thực, Thiên nhiên, Văn hóa, Làng nghề, Mua sắm — mỗi chủ đề có phần giới thiệu ngắn và bộ lọc theo khu vực.",
           "steps": [
             "Truy cập từ cuối trang hoặc trang chủ → phần \"Khám phá\"",
-            "Chọn chủ đề quan tâm (ví dụ: /kham-pha/am-thuc)",
+            "Chọn chủ đề quan tâm (ví dụ: /am-thuc hoặc /kham-pha/van-hoa)",
             "Đọc giới thiệu tổng quan về chủ đề",
             "Duyệt danh sách địa điểm/sản phẩm thuộc chủ đề, lọc theo khu vực"
           ],
-          "link": "/kham-pha/am-thuc",
+          "link": "/am-thuc",
           "linkLabel": "Thử khám phá Ẩm thực"
         }
       ],

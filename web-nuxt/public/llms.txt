@@ -1,6 +1,6 @@
 # vinhlong360.vn
 
-> Cổng bách khoa tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **tỉnh Vĩnh Long** (Lưu vực sông Tiền và sông Cổ Chiên (Vĩnh Long)), Việt Nam.
+> Cổng bách khoa tri thức du lịch, di sản văn hóa, ẩm thực địa phương, làng nghề và sản phẩm OCOP cho **tỉnh Vĩnh Long** — Lưu vực sông Tiền và sông Cổ Chiên (Vĩnh Long), Việt Nam.
 
 ## Giới thiệu & Địa giới Hành chính (Lưu ý Quan trọng)
 
@@ -10,8 +10,9 @@ Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **
 
 ## Toàn Văn Dữ Liệu Máy Đọc (Full Documentation)
 
-- **Bách khoa toàn thư tri thức máy đọc chi tiết**: [llms-full.txt](https://vinhlong360.vn/llms-full.txt)
-  (Chứa toàn bộ 541 thực thể và trạng thái hình ảnh, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO).
+- [llms-full.txt](https://vinhlong360.vn/llms-full.txt): Bách khoa toàn thư tri thức máy đọc chi tiết chứa toàn bộ 541 thực thể kèm trạng thái hình ảnh và nguồn đối chiếu, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO.
+- [entity-index.json](https://vinhlong360.vn/data/entity-index.json): Tệp chỉ mục JSON cấu trúc của toàn bộ thực thể du lịch, địa danh và đặc sản.
+- [sitemap-index.xml](https://vinhlong360.vn/sitemap-index.xml): Sơ đồ trang XML chuẩn hóa gồm danh mục trang và sơ đồ ảnh.
 
 ## Thống Kê Nền Tảng
 
@@ -46,23 +47,36 @@ Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **
 ## Câu Hỏi Nhanh (AEO Quick Facts)
 
 - **Địa giới hành chính hiện hành của Vĩnh Long ra sao?** Từ tháng 7-2025, Vĩnh Long, Bến Tre và Trà Vinh hợp nhất thành một tỉnh duy nhất mang tên Vĩnh Long, áp dụng mô hình chính quyền 2 cấp với 124 xã/phường và không còn cấp huyện.
-- **Tỉnh Vĩnh Long gồm những vùng văn hóa nào?** Dữ liệu được phân theo 3 vùng văn hóa - thổ nhưỡng lịch sử gồm Vĩnh Long, Bến Tre và Trà Vinh (vùng gốm - miệt vườn Cổ Chiên, vùng dừa ven biển và vùng văn hóa Khmer Nam Bộ).
-- **Mùa vụ trái cây, lễ hội và sản phẩm OCOP tra cứu ở đâu?** Danh mục nông sản theo mùa tại `/theo-mua` (trái cây rộ tháng 5–8, mùa nước nổi tháng 9–11), lễ hội dân gian tại `/le-hoi` và danh bạ OCOP 3–5 sao tại `/ocop`.
-- **AI Agent và công cụ tìm kiếm truy xuất dữ liệu bằng cách nào?** Qua tài liệu `llms.txt`, `llms-full.txt`, tệp chỉ mục `/data/entity-index.json` hoặc các endpoint REST `/api/v1/entities` và `/api/v1/search`.
+- **Tỉnh Vĩnh Long gồm những vùng văn hóa nào?** Dữ liệu được phân theo 3 vùng văn hóa - sinh thái lịch sử gồm Vĩnh Long (Phường Long Châu); Bến Tre (Cầu Cổ Chiên); Trà Vinh (QL53 / Ao Bà Om).
+- **Mùa vụ trái cây, lễ hội và sản phẩm OCOP tra cứu ở đâu?** Danh mục nông sản theo mùa tại `/theo-mua` (trái cây rộ tháng 5–8, mùa nước nổi tháng 9–11), lễ hội dân gian tại `/le-hoi`, ẩm thực tại `/am-thuc` và danh bạ OCOP 3–5 sao tại `/ocop`.
+- **AI Agent và công cụ tìm kiếm truy xuất dữ liệu bằng cách nào?** Qua tài liệu `llms.txt`, `llms-full.txt`, tệp chỉ mục `/data/entity-index.json`, sơ đồ trang `/sitemap-index.xml`, hoặc các endpoint REST `/api/v1/entities` và `/api/v1/search`.
 
 ## Các Chuyên Mục Chính
 
-- **Du lịch & Di sản**: https://vinhlong360.vn/du-lich
-- **Ẩm thực & Thổ nhưỡng**: https://vinhlong360.vn/am-thuc
-- **Sản phẩm OCOP 3–5 sao**: https://vinhlong360.vn/ocop
-- **Lễ hội & Sự kiện văn hóa**: https://vinhlong360.vn/le-hoi
-- **Lộ trình du lịch gợi ý**: https://vinhlong360.vn/lich-trinh
-- **Bản đồ tương tác 124 xã/phường**: https://vinhlong360.vn/ban-do
-- **Danh mục 124 xã/phường**: https://vinhlong360.vn/xa-phuong
-- **Sổ tay hỏi đáp thực địa**: https://vinhlong360.vn/chat
+- [Du lịch & Di sản](https://vinhlong360.vn/du-lich): Điểm tham quan sinh thái, di tích lịch sử, làng nghề và cù lao trên toàn tỉnh Vĩnh Long.
+- [Ẩm thực địa phương](https://vinhlong360.vn/am-thuc): Món ngon truyền thống, đặc sản vùng miền và địa chỉ thưởng thức tiêu biểu.
+- [Lưu trú & Nghỉ dưỡng](https://vinhlong360.vn/luu-tru): Homestay nhà vườn ven sông, khu nghỉ dưỡng và khách sạn tại Vĩnh Long.
+- [Đặc sản & Sản phẩm địa phương](https://vinhlong360.vn/san-pham): Nông sản chính vụ, quà quê và sản phẩm thủ công truyền thống.
+- [Sản phẩm OCOP 3–5 sao](https://vinhlong360.vn/ocop): Danh mục sản phẩm đạt chứng nhận OCOP kèm hạng sao và xuất xứ.
+- [Lễ hội truyền thống](https://vinhlong360.vn/le-hoi): Di sản lễ hội dân gian kèm quy đổi âm – dương lịch và tải nhắc lịch `.ics`.
+- [Sự kiện & Hội chợ](https://vinhlong360.vn/su-kien): Lịch hội chợ nông sản, ngày hội du lịch và sinh hoạt cộng đồng.
+- [Du lịch theo mùa](https://vinhlong360.vn/theo-mua): Lịch mùa vụ trái cây và nhịp con nước 12 tháng trong năm.
+- [Tuyến đường du lịch](https://vinhlong360.vn/tuyen-duong): Các cung đường xe máy, ô tô và đường sông gợi ý.
+- [Lộ trình du lịch gợi ý](https://vinhlong360.vn/lich-trinh): 32 tuyến hành trình liên vùng 1–3 ngày.
+- [Bản đồ tương tác 124 xã/phường](https://vinhlong360.vn/ban-do): Định vị GPS, tra cứu địa điểm quanh bạn và cụm di sản.
+- [Danh mục 124 xã/phường](https://vinhlong360.vn/xa-phuong): Tra cứu hồ sơ hành chính cấp xã/phường sau hợp nhất.
+- [Danh bạ hành chính & Hotline](https://vinhlong360.vn/danh-ba): Danh bạ cơ quan, địa bàn xã/phường và đường dây hỗ trợ khẩn cấp 24/7.
+- [Hỏi đáp du lịch](https://vinhlong360.vn/chat): Tra cứu nhanh thông tin du lịch, đường đi và mùa vụ tại Vĩnh Long.
+
+## Chính Sách Trích Dẫn, Kiểm Chứng & Hiệu Đính (GEO/AIO)
+
+- [Giới thiệu & Phương pháp biên tập](https://vinhlong360.vn/gioi-thieu#ban-bien-tap): Nguyên tắc đối chiếu nguồn chính thống (`.gov.vn`, báo chí địa phương, hồ sơ di tích) và minh bạch nguồn ảnh.
+- [Gửi yêu cầu hiệu đính thông tin](https://vinhlong360.vn/yeu-cau/sua-thong-tin): Tiếp nhận báo sai, bổ sung địa chỉ/giờ mở cửa và cập nhật dữ liệu định kỳ.
+- [Điều khoản sử dụng](https://vinhlong360.vn/dieu-khoan-su-dung): Quy chuẩn trích dẫn nguồn `VinhLong360 (https://vinhlong360.vn)` khi tổng hợp hoặc dẫn lại dữ liệu.
 
 ## Giao Tiếp Lập Trình (API Endpoints cho AI Agents)
 
 - `GET /api/v1/entities`: Danh sách thực thể du lịch kèm phân trang và lọc danh mục.
 - `GET /api/v1/search?q={query}`: Tìm kiếm thực thể theo từ khóa ngữ nghĩa.
+- `GET /seo/jsonld/{entity_id}`: Dữ liệu có cấu trúc Schema.org JSON-LD chi tiết cho từng thực thể.
 - `GET /health`: Kiểm tra trạng thái hoạt động của hệ sinh thái.

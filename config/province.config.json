@@ -77,7 +77,7 @@
         106.95
       ]
     },
-    "spatialBox": "9.8 105.8 10.4 106.7"
+    "spatialBox": "9.55 105.70 10.42 106.80"
   },
   "areas": {
     "canonicalAreaSlug": "vinh-long",
@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "0f47253a42629f8b06db77f713c857ead744d72a741a71fa90551816174abbce",
-    "dbSha256": "37604f9cc17efafc67a8df5e78d85f12e841a179e07fbeb10350e99b79876b9f"
+    "dataJsonSha256": "0f06d815966aadfae2b3192dbbd2cf59cd268eda3969c8d1203ed3fc08352cdd",
+    "dbSha256": "6c8a7ec3d35173d610081f498d30dcfa4e321c8b7e002e347cd1a822467f1d08"
   },
   "map": {
     "center": [
@@ -439,7 +439,7 @@
       },
       {
         "title": "Phà Đình Khao",
-        "detail": "Trục huyết mạch QL57 vượt sông Cổ Chiên sang Bến Tre."
+        "detail": "Trục huyết mạch QL57 vượt sông Cổ Chiên sang vùng Bến Tre (cũ)."
       },
       {
         "title": "Lưu ý luồng lạch",
@@ -480,7 +480,7 @@
       "stay": [
         {
           "q": "Vĩnh Long có những loại hình lưu trú nào phổ biến nhất?",
-          "a": "Nổi bật nhất là các homestay miệt vườn tại cù lao An Bình với trải nghiệm ngủ nhà gỗ truyền thống Nam Bộ, sinh hoạt cùng gia đình chủ nhà và hái trái cây tại vườn. Ngoài ra còn có hệ thống khách sạn trung tâm thành phố và nhà nghỉ tiện nghi."
+          "a": "Nổi bật nhất là các homestay miệt vườn tại cù lao An Bình với trải nghiệm ngủ nhà gỗ truyền thống Nam Bộ, sinh hoạt cùng gia đình chủ nhà và hái trái cây tại vườn. Ngoài ra còn có hệ thống khách sạn khu vực trung tâm và nhà nghỉ tiện nghi."
         },
         {
           "q": "Du khách nên lưu ý điều gì khi đặt phòng homestay cù lao tại Vĩnh Long?",
@@ -604,7 +604,7 @@
       "Các tuyến/địa danh Bến Tre cũ và Trà Vinh cũ nếu xuất hiện trong nội dung phải được gọi rõ là địa danh lịch sử thuộc tỉnh Vĩnh Long hiện hành.",
       "**Phà Đình Khao**: xe máy ~5.000đ, ô tô ~30.000đ, 24/7.",
       "**Cù lao An Bình**: phà từ bến phà An Bình (Phường Long Châu, Vĩnh Long), xe máy ~5.000đ, 5 phút.",
-      "**Cồn Phụng**: thuyền từ bến Bến Tre, ~30.000–50.000đ/người.",
+      "**Cồn Phụng**: thuyền từ bến vùng Bến Tre (cũ), ~30.000–50.000đ/người.",
       "**Chợ Nổi Trà Ôn**: đi thuyền thuê từ bến Trà Ôn, ~100.000–200.000đ/thuyền.",
       "Di chuyển nội tỉnh: xe ôm/grab, thuê xe máy ~150.000–200.000đ/ngày."
     ],
@@ -703,7 +703,7 @@
       "5": [
         {
           "type": "nature",
-          "text": "Mùa nước nổi bắt đầu — cảnh quan đẹp nhất"
+          "text": "Đầu mùa mưa Tây Nam — thời tiết dịu mát, thuận tiện tham quan miệt vườn"
         },
         {
           "type": "fruit",
@@ -723,7 +723,7 @@
       "7": [
         {
           "type": "nature",
-          "text": "Mùa nước nổi — lũ về, cá linh nhiều"
+          "text": "Mùa mưa giữa năm — vườn cây sai quả, thuận tiện chèo xuồng kênh rạch"
         },
         {
           "type": "fruit",

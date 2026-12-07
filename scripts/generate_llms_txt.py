@@ -128,6 +128,63 @@ def media_lines(entity: dict) -> list[str]:
     return ["- **Hình ảnh**: Chưa có ảnh đã xác minh nguồn gốc."]
 
 
+def _clean_attr_str(attrs: dict, *keys: str) -> str:
+    for key in keys:
+        val = str(attrs.get(key) or "").strip()
+        if val and val.lower() != "unknown":
+            return val
+    return ""
+
+
+def _valid_cite_url(value: object) -> str | None:
+    if not isinstance(value, str):
+        return None
+    url = value.strip()
+    if not url.startswith(("http://", "https://")):
+        return None
+    if "google images" in url.lower():
+        return None
+    return url
+
+
+def _urls_from_items(raw: object) -> list[str]:
+    items = raw if isinstance(raw, list) else ([raw] if isinstance(raw, dict) else [])
+    urls: list[str] = []
+    for item in items:
+        url = _valid_cite_url(item.get("url")) if isinstance(item, dict) else None
+        if url and url not in urls:
+            urls.append(url)
+    return urls
+
+
+def _entity_fact_lines(e: dict, cfg) -> list[str]:
+    attrs = e.get("attributes")
+    if not isinstance(attrs, dict):
+        return []
+    parts: list[str] = []
+    address = _clean_attr_str(attrs, "address")
+    if address:
+        parts.append(f"**Địa chỉ**: {sanitize_historical(address, cfg=cfg)}")
+    hours = _clean_attr_str(attrs, "hours", "opening_hours")
+    if hours:
+        parts.append(f"**Giờ mở cửa**: {hours}")
+    price = _clean_attr_str(attrs, "price_range", "price", "fee", "admission")
+    if price:
+        parts.append(f"**Chi phí/Giá**: {price}")
+    ocop_star = attrs.get("ocop_star")
+    if isinstance(ocop_star, int) and 3 <= ocop_star <= 5:
+        parts.append(f"**OCOP**: {ocop_star} sao")
+    best_time = _clean_attr_str(attrs, "best_time")
+    if best_time:
+        parts.append(f"**Thời điểm gợi ý**: {best_time}")
+
+    out: list[str] = ["- " + " | ".join(parts)] if parts else []
+    cite_urls = _urls_from_items(attrs.get("source_citations")) or _urls_from_items(e.get("source"))
+    if cite_urls:
+        out.append("- **Nguồn đối chiếu**: " + " ; ".join(cite_urls[:3]))
+    return out
+
+
 def format_entity_block(e: dict, cfg=None) -> list:
     cfg = cfg or load_province_config()
     site_url = cfg.site_url.rstrip("/")
@@ -142,6 +199,7 @@ def format_entity_block(e: dict, cfg=None) -> list:
     return [
         f"#### [{name}]({site_url}/dia-diem/{eid})",
         f"- **Mã ID**: `{eid}` | **Phân loại**: `{entity_type}` | **Địa bàn**: {place} | **Tọa độ**: {coord_str}",
+        *_entity_fact_lines(e, cfg),
         *media_lines(e),
         f"- **Tóm lược**: {summary}",
         "",
@@ -177,11 +235,12 @@ def _llms_photo_stats(entities: list[dict]) -> tuple[int, int, int, str]:
 
 
 def _llms_aeo_quick_facts(cfg, merged_names: str) -> str:
+    area_blurbs = "; ".join(f"{area.name} ({area.hub})" for area in cfg.areas)
     return "\n".join([
         f"- **Địa giới hành chính hiện hành của {cfg.province_name} ra sao?** Từ tháng {cfg.merged_date}, {merged_names} hợp nhất thành một tỉnh duy nhất mang tên {cfg.province_name}, áp dụng mô hình chính quyền 2 cấp với {cfg.ward_count} xã/phường và không còn cấp huyện.",
-        f"- **Tỉnh {cfg.province_name} gồm những vùng văn hóa nào?** Dữ liệu được phân theo {len(cfg.areas)} vùng văn hóa - thổ nhưỡng lịch sử gồm {merged_names} (vùng gốm - miệt vườn Cổ Chiên, vùng dừa ven biển và vùng văn hóa Khmer Nam Bộ).",
-        "- **Mùa vụ trái cây, lễ hội và sản phẩm OCOP tra cứu ở đâu?** Danh mục nông sản theo mùa tại `/theo-mua` (trái cây rộ tháng 5–8, mùa nước nổi tháng 9–11), lễ hội dân gian tại `/le-hoi` và danh bạ OCOP 3–5 sao tại `/ocop`.",
-        "- **AI Agent và công cụ tìm kiếm truy xuất dữ liệu bằng cách nào?** Qua tài liệu `llms.txt`, `llms-full.txt`, tệp chỉ mục `/data/entity-index.json` hoặc các endpoint REST `/api/v1/entities` và `/api/v1/search`.",
+        f"- **Tỉnh {cfg.province_name} gồm những vùng văn hóa nào?** Dữ liệu được phân theo {len(cfg.areas)} vùng văn hóa - sinh thái lịch sử gồm {area_blurbs}.",
+        "- **Mùa vụ trái cây, lễ hội và sản phẩm OCOP tra cứu ở đâu?** Danh mục nông sản theo mùa tại `/theo-mua` (trái cây rộ tháng 5–8, mùa nước nổi tháng 9–11), lễ hội dân gian tại `/le-hoi`, ẩm thực tại `/am-thuc` và danh bạ OCOP 3–5 sao tại `/ocop`.",
+        "- **AI Agent và công cụ tìm kiếm truy xuất dữ liệu bằng cách nào?** Qua tài liệu `llms.txt`, `llms-full.txt`, tệp chỉ mục `/data/entity-index.json`, sơ đồ trang `/sitemap-index.xml`, hoặc các endpoint REST `/api/v1/entities` và `/api/v1/search`.",
     ])
 
 
@@ -204,7 +263,7 @@ def build_llms_txt(entities, itineraries, verified_entities, wards, cfg=None):
     province_lower = f"tỉnh {cfg.province_name}"
     return f"""# {cfg.domain}
 
-> Cổng bách khoa tri thức du lịch, văn hóa bản địa, ẩm thực truyền thống, làng nghề và sản phẩm OCOP chính thức cho **{province_lower}** ({cfg.terroir_basin}), Việt Nam.
+> Cổng bách khoa tri thức du lịch, di sản văn hóa, ẩm thực địa phương, làng nghề và sản phẩm OCOP cho **{province_lower}** — {cfg.terroir_basin}, Việt Nam.
 
 ## Giới thiệu & Địa giới Hành chính (Lưu ý Quan trọng)
 
@@ -214,8 +273,9 @@ Từ tháng {cfg.merged_date}, các địa bàn {merged_names} đã **HỢP NH�
 
 ## Toàn Văn Dữ Liệu Máy Đọc (Full Documentation)
 
-- **Bách khoa toàn thư tri thức máy đọc chi tiết**: [llms-full.txt]({site_url}/llms-full.txt)
-  (Chứa toàn bộ {len(entities)} thực thể và trạng thái hình ảnh, {len(itineraries)} tuyến lộ trình, {cfg.ward_count} xã/phường, lịch mùa vụ và lễ hội AEO).
+- [llms-full.txt]({site_url}/llms-full.txt): Bách khoa toàn thư tri thức máy đọc chi tiết chứa toàn bộ {len(entities)} thực thể kèm trạng thái hình ảnh và nguồn đối chiếu, {len(itineraries)} tuyến lộ trình, {cfg.ward_count} xã/phường, lịch mùa vụ và lễ hội AEO.
+- [entity-index.json]({site_url}/data/entity-index.json): Tệp chỉ mục JSON cấu trúc của toàn bộ thực thể du lịch, địa danh và đặc sản.
+- [sitemap-index.xml]({site_url}/sitemap-index.xml): Sơ đồ trang XML chuẩn hóa gồm danh mục trang và sơ đồ ảnh.
 
 ## Thống Kê Nền Tảng
 
@@ -239,19 +299,32 @@ Từ tháng {cfg.merged_date}, các địa bàn {merged_names} đã **HỢP NH�
 
 ## Các Chuyên Mục Chính
 
-- **Du lịch & Di sản**: {site_url}/du-lich
-- **Ẩm thực & Thổ nhưỡng**: {site_url}/am-thuc
-- **Sản phẩm OCOP 3–5 sao**: {site_url}/ocop
-- **Lễ hội & Sự kiện văn hóa**: {site_url}/le-hoi
-- **Lộ trình du lịch gợi ý**: {site_url}/lich-trinh
-- **Bản đồ tương tác {cfg.ward_count} xã/phường**: {site_url}/ban-do
-- **Danh mục {cfg.ward_count} xã/phường**: {site_url}/xa-phuong
-- **Sổ tay hỏi đáp thực địa**: {site_url}/chat
+- [Du lịch & Di sản]({site_url}/du-lich): Điểm tham quan sinh thái, di tích lịch sử, làng nghề và cù lao trên toàn {province_lower}.
+- [Ẩm thực địa phương]({site_url}/am-thuc): Món ngon truyền thống, đặc sản vùng miền và địa chỉ thưởng thức tiêu biểu.
+- [Lưu trú & Nghỉ dưỡng]({site_url}/luu-tru): Homestay nhà vườn ven sông, khu nghỉ dưỡng và khách sạn tại {cfg.province_name}.
+- [Đặc sản & Sản phẩm địa phương]({site_url}/san-pham): Nông sản chính vụ, quà quê và sản phẩm thủ công truyền thống.
+- [Sản phẩm OCOP 3–5 sao]({site_url}/ocop): Danh mục sản phẩm đạt chứng nhận OCOP kèm hạng sao và xuất xứ.
+- [Lễ hội truyền thống]({site_url}/le-hoi): Di sản lễ hội dân gian kèm quy đổi âm – dương lịch và tải nhắc lịch `.ics`.
+- [Sự kiện & Hội chợ]({site_url}/su-kien): Lịch hội chợ nông sản, ngày hội du lịch và sinh hoạt cộng đồng.
+- [Du lịch theo mùa]({site_url}/theo-mua): Lịch mùa vụ trái cây và nhịp con nước 12 tháng trong năm.
+- [Tuyến đường du lịch]({site_url}/tuyen-duong): Các cung đường xe máy, ô tô và đường sông gợi ý.
+- [Lộ trình du lịch gợi ý]({site_url}/lich-trinh): {len(itineraries)} tuyến hành trình liên vùng 1–3 ngày.
+- [Bản đồ tương tác {cfg.ward_count} xã/phường]({site_url}/ban-do): Định vị GPS, tra cứu địa điểm quanh bạn và cụm di sản.
+- [Danh mục {cfg.ward_count} xã/phường]({site_url}/xa-phuong): Tra cứu hồ sơ hành chính cấp xã/phường sau hợp nhất.
+- [Danh bạ hành chính & Hotline]({site_url}/danh-ba): Danh bạ cơ quan, địa bàn xã/phường và đường dây hỗ trợ khẩn cấp 24/7.
+- [Hỏi đáp du lịch]({site_url}/chat): Tra cứu nhanh thông tin du lịch, đường đi và mùa vụ tại {cfg.province_name}.
+
+## Chính Sách Trích Dẫn, Kiểm Chứng & Hiệu Đính (GEO/AIO)
+
+- [Giới thiệu & Phương pháp biên tập]({site_url}/gioi-thieu#ban-bien-tap): Nguyên tắc đối chiếu nguồn chính thống (`.gov.vn`, báo chí địa phương, hồ sơ di tích) và minh bạch nguồn ảnh.
+- [Gửi yêu cầu hiệu đính thông tin]({site_url}/yeu-cau/sua-thong-tin): Tiếp nhận báo sai, bổ sung địa chỉ/giờ mở cửa và cập nhật dữ liệu định kỳ.
+- [Điều khoản sử dụng]({site_url}/dieu-khoan-su-dung): Quy chuẩn trích dẫn nguồn `{cfg.brand_display_name} ({site_url})` khi tổng hợp hoặc dẫn lại dữ liệu.
 
 ## Giao Tiếp Lập Trình (API Endpoints cho AI Agents)
 
 - `GET /api/v1/entities`: Danh sách thực thể du lịch kèm phân trang và lọc danh mục.
 - `GET /api/v1/search?q={{query}}`: Tìm kiếm thực thể theo từ khóa ngữ nghĩa.
+- `GET /seo/jsonld/{{entity_id}}`: Dữ liệu có cấu trúc Schema.org JSON-LD chi tiết cho từng thực thể.
 - `GET /health`: Kiểm tra trạng thái hoạt động của hệ sinh thái.
 """
 
@@ -333,15 +406,18 @@ def build_llms_full_txt(entities, itineraries, verified_entities, wards, cfg=Non
     lines.extend(_ward_lines(wards, site_url, cfg))
     lines.extend(_calendar_lines(cfg))
     lines.extend([
-        "## 7. Cấu Trúc Semantic Schema.org & Tối Ưu Hóa AEO/GEO",
+        "## 7. Cấu Trúc Semantic Schema.org & Tối Ưu Hóa SEO/GEO/AIO/AEO",
         "",
-        f"Hệ sinh thái {cfg.brand_display_name} triển khai cấu trúc Schema.org JSON-LD chặt chẽ:",
-        "- `TouristAttraction`: Địa danh du lịch, di tích, danh lam thắng cảnh.",
-        "- `LodgingBusiness`: Cơ sở homestay, farmstay, khách sạn.",
-        "- `Event`: Sự kiện văn hóa, lễ hội với `eventStatus`, `isAccessibleForFree`, `offers`.",
-        "- `Product`: Nông sản, đặc sản OCOP kèm xếp hạng sao (`award`, `brand`).",
+        f"Hệ sinh thái {cfg.brand_display_name} triển khai đồ thị tri thức Schema.org JSON-LD (`@graph`) và tiêu chuẩn máy đọc hiện đại:",
+        "- `WebSite` & `Organization`: Khai báo `SearchAction`, `areaServed`, `knowsAbout`, `publishingPrinciples` (`/gioi-thieu#ban-bien-tap`), `correctionsPolicy` (`/yeu-cau/sua-thong-tin`).",
+        "- `Dataset`: Công bố tập dữ liệu mở kèm phân phối `llms.txt`, `llms-full.txt`, `entity-index.json`, phạm vi không gian `GeoShape` và điều khoản sử dụng.",
+        "- `TouristAttraction` / `LandmarksOrHistoricalBuildings` / `AdministrativeArea`: Địa danh, di tích, xã/phường kèm `GeoCoordinates`, `hasMap`, `containedInPlace`, `citation`.",
+        "- `LodgingBusiness` / `Restaurant` / `Recipe` / `Person`: Lưu trú, ẩm thực, công thức món địa phương và danh nhân lịch sử đúng loại Schema.org.",
+        "- `Event` / `TouristTrip`: Sự kiện văn hóa – lễ hội (`startDate`, `endDate`, `eventStatus`, `isAccessibleForFree`) và lộ trình du lịch (`ItemList` các điểm dừng).",
+        "- `Product`: Nông sản, đặc sản OCOP kèm xếp hạng sao (`award`, `brand`, `PropertyValue`).",
+        "- `CollectionPage` + `ItemList` + `FAQPage`: Đồng bộ giữa nội dung hiển thị và dữ liệu có cấu trúc trên tất cả các trang danh mục (kể cả `/am-thuc`).",
         "- `ImageObject`: Chỉ công bố các trường quyền và nguồn khi dữ liệu có bằng chứng đầy đủ; thiếu bằng chứng sẽ được ghi rõ là chưa xác minh.",
-        "- `SpeakableSpecification`: Hỗ trợ công cụ đọc màn hình và AI voice search qua CSS selectors `h1`, `.lead`, `.detail-aeo-summary__highlight`, `.detail-aeo-summary__tip`, `.catalog-aeo-plaque__title`, `.catalog-aeo-plaque__dek`.",
+        "- `SpeakableSpecification` & GEO Meta Tags (`geo.region`, `geo.placename`, `geo.position`, `ICBM`): Hỗ trợ đọc màn hình, tìm kiếm giọng nói và trích xuất AI Overviews.",
         "",
     ])
     return "\n".join(lines)
