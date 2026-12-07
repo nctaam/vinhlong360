@@ -537,4 +537,31 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     expect(readWeb('pages/lich-van-nien.vue')).not.toContain('\r\n')
   })
+
+  it('Stage 14: closes all real-Chrome WCAG 2.2 violations on /lich-trinh, /lich-van-nien & /dia-diem/[id]', () => {
+    // Planner schematic SVG uses role="group" (no nested-interactive with child role="button")
+    expect(readWeb('components/planner/PlannerSchematicMap.vue')).toContain('role="group"')
+    expect(readWeb('components/planner/PlannerSchematicMap.vue')).not.toContain('role="img"')
+
+    // Hidden JSON import file input carries accessible aria-label
+    expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('aria-label="Nhập tệp lịch trình JSON"')
+
+    // Stop card heading follows h2 -> h3 order (no skipped h3 -> h4)
+    expect(readWeb('components/planner/PlannerSmartStopCard.vue')).toContain('<h3 class="ps-serif">')
+    expect(readWeb('components/planner/PlannerSmartStopCard.vue')).not.toContain('<h4 class="ps-serif">')
+
+    // Contrast fixes: sticky phone CTA, peak month strip, lunar calendar cells, Mekong water badge
+    const detailCss = readWeb('assets/css/detail.css')
+    expect(detailCss).toMatch(/\.sticky-cta-bar\s+\.scta-phone[\s\S]*?color:\s*var\(--color-on-action\)/)
+    expect(detailCss).toContain('background: var(--harvest-700);')
+    expect(detailCss).toContain('.dark .ms-cell.on.peak { background: var(--color-material-amber); color: var(--color-on-action); border-color: var(--color-material-amber); }')
+
+    const lvn = readWeb('pages/lich-van-nien.vue')
+    expect(lvn).toContain('.lvn-cell.is-today .lvn-lunar { color: var(--ink-secondary); }')
+    expect(lvn).toContain('.lvn-cell.is-full .lvn-lunar { color: var(--harvest-700);')
+
+    const mwb = readWeb('components/MekongWaterBadge.vue')
+    expect(mwb).not.toMatch(/\.mwb-lunar\s*\{[^}]*opacity:\s*0\.85/)
+    expect(mwb).not.toMatch(/\.mwb-sublabel\s*\{[^}]*opacity:\s*0\.75/)
+  })
 })

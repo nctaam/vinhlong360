@@ -843,11 +843,13 @@ useHead(() => ({
 .lvn-cell:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .lvn-cell.is-weekend .lvn-num { color: var(--ink-secondary); }
 .lvn-cell.is-today { background: rgba(var(--color-action-rgb), .1); }
+.lvn-cell.is-today .lvn-lunar { color: var(--ink-secondary); }
 .lvn-cell.is-selected { box-shadow: inset 0 0 0 2px var(--color-action); }
 .lvn-num { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--ink); }
 .lvn-lunar { font-size: var(--text-2xs); color: var(--ink-tertiary); }
 .lvn-cell.is-first .lvn-lunar { color: var(--error); font-weight: var(--weight-semibold); }
-.lvn-cell.is-full .lvn-lunar { color: var(--color-material-amber); font-weight: var(--weight-semibold); }
+.lvn-cell.is-full .lvn-lunar { color: var(--harvest-700); font-weight: var(--weight-semibold); }
+.dark .lvn-cell.is-full .lvn-lunar { color: var(--color-material-amber); }
 .lvn-cell.is-first .lvn-lunar::before { content: '•'; margin-inline-end: 1px; }
 .lvn-cell.is-full .lvn-lunar::before { content: '◯'; margin-inline-end: var(--space-half, 2px); font-size: var(--text-2xs, 11px); }
 
@@ -856,7 +858,8 @@ useHead(() => ({
   margin: var(--space-2) 0 0; font-size: var(--text-2xs); color: var(--ink-tertiary);
 }
 .lvn-key-first { color: var(--error); }
-.lvn-key-full { color: var(--color-material-amber); }
+.lvn-key-full { color: var(--harvest-700); }
+.dark .lvn-key-full { color: var(--color-material-amber); }
 .lvn-key-today {
   display: inline-block; width: 10px; height: 10px; vertical-align: -1px;
   background: rgba(var(--color-action-rgb), .35);

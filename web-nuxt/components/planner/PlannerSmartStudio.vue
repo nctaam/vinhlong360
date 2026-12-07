@@ -184,7 +184,7 @@
               <IconLine :name="act[0]" aria-hidden="true" /> {{ act[1] }}
             </button>
           </div>
-          <input ref="importFileEl" type="file" accept="application/json,.json" class="sr-only" @change="onImportFile" />
+          <input ref="importFileEl" type="file" accept="application/json,.json" class="sr-only" aria-label="Nhập tệp lịch trình JSON" @change="onImportFile" />
         </div>
       </div>
     </div>

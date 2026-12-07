@@ -8,7 +8,7 @@
       <span class="ps-score ps-pill">{{ score }}% khớp</span>
     </div>
 
-    <svg viewBox="0 0 360 185" class="schematic-svg ps-w100" role="img" :aria-label="`Sơ đồ ${stops.length} điểm dừng`">
+    <svg viewBox="0 0 360 185" class="schematic-svg ps-w100" role="group" :aria-label="`Sơ đồ ${stops.length} điểm dừng`">
       <path d="M 0 112 Q 95 96, 180 118 T 360 104" fill="none" stroke="var(--color-material-river)" stroke-opacity="0.22" stroke-width="14" stroke-linecap="round" />
       <text x="16" y="138" class="river-lbl">SÔNG CỔ CHIÊN · HÀM LUÔNG</text>
 

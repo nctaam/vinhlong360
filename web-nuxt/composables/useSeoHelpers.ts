@@ -2713,6 +2713,7 @@ export function buildCuisineCatalogSchemaGraph(options: CuisineCatalogSchemaOpti
 export function buildMapPageSchemaGraph(options: {
   totalPins?: number
   description?: string
+  spatialBox?: string
 } = {}): Record<string, any> {
   const pageUrl = canonicalUrl('/ban-do')
   const desc = options.description || `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
@@ -2731,7 +2732,7 @@ export function buildMapPageSchemaGraph(options: {
     spatialCoverage: {
       '@type': 'Place',
       name: PROVINCE_FULL_NAME,
-      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
+      geo: { '@type': 'GeoShape', box: options.spatialBox || SPATIAL_BOX },
     },
     speakable: buildSpeakableSpecification(['.catalog-hero h1', '.catalog-hero p', '.dateline-eyebrow']),
   }
@@ -2764,6 +2765,7 @@ export function buildMapPageSchemaGraph(options: {
 export function buildCommunityPageSchemaGraph(options: {
   title?: string
   description?: string
+  speakableSelectors?: string[]
 } = {}): Record<string, any> {
   const pageUrl = canonicalUrl('/cong-dong')
   const title = options.title || `Cộng đồng ${BRAND_NAME}`
@@ -2784,7 +2786,7 @@ export function buildCommunityPageSchemaGraph(options: {
       name: PROVINCE_FULL_NAME,
       geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
     },
-    speakable: buildSpeakableSpecification(['h1', '.threads-layout h2']),
+    speakable: buildSpeakableSpecification(options.speakableSelectors || ['h1', '.threads-layout h2']),
   }
 
   return buildUnifiedSchemaGraph([
@@ -2801,11 +2803,23 @@ export function buildSearchPageSchemaGraph(options: {
   query?: string
   title?: string
   description?: string
+  searchActionTarget?: { '@type': 'EntryPoint'; urlTemplate: string }
 } = {}): Record<string, any> {
   const pageUrl = canonicalUrl('/tim-kiem')
   const q = (options.query || '').trim()
   const title = options.title || (q ? `"${q}" — Tìm kiếm — ${BRAND_NAME}` : `Tìm kiếm — ${BRAND_NAME}`)
   const desc = options.description || `Tra cứu điểm tham quan, di tích, ẩm thực, lưu trú, đặc sản OCOP và ${PROVINCE_CONFIG.identity.wardCount} xã, phường tỉnh ${PROVINCE_NAME}.`
+
+  const websiteNode = options.searchActionTarget
+    ? {
+        ...buildWebSiteSchema(),
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: options.searchActionTarget,
+          'query-input': 'required name=search_term_string',
+        },
+      }
+    : buildWebSiteSchema()
 
   const searchPageNode: Record<string, any> = {
     '@type': 'SearchResultsPage',
@@ -2826,7 +2840,7 @@ export function buildSearchPageSchemaGraph(options: {
   }
 
   return buildUnifiedSchemaGraph([
-    buildWebSiteSchema(),
+    websiteNode,
     buildOrganizationSchema(),
     searchPageNode,
   ])

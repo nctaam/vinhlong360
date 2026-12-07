@@ -717,8 +717,18 @@ watch(
   { flush: 'post' },
 )
 
-// SSR: throw 404 so the server responds with proper status code.
+// SSR: throw 404 (or 301 redirect when an archived duplicate points to a canonical entity).
 // Client-side: show error state in-page (fetchError ref drives the template).
+const archivedCanonicalRedirectId = computed(() => {
+  const err = fetchError.value as { data?: { canonical_id?: unknown } } | null
+  const raw = err?.data?.canonical_id
+  return typeof raw === 'string' && raw.trim() && raw.trim() !== id.value ? raw.trim() : ''
+})
+
+if (archivedCanonicalRedirectId.value) {
+  await navigateTo(entityPath(archivedCanonicalRedirectId.value), { redirectCode: 301, replace: true })
+}
+
 const detailFetchResolution = computed<DetailFetchResolution | null>(() => (
   fetchError.value ? resolveDetailFetchError(fetchError.value) : null
 ))

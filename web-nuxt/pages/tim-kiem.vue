@@ -586,35 +586,12 @@ useHead(() => {
       key: 'site-website-jsonld',
       type: 'application/ld+json',
       innerHTML: safeJsonLd({
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            ...buildWebSiteSchema(),
-            potentialAction: {
-              '@type': 'SearchAction',
-              target: { '@type': 'EntryPoint', urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}' },
-              'query-input': 'required name=search_term_string',
-            },
-          },
-          buildOrganizationSchema(),
-          {
-            '@type': 'SearchResultsPage',
-            '@id': `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: searchTitle.value,
-            description: searchDesc.value,
-            inLanguage: 'vi-VN',
-            isPartOf: { '@id': `${SITE_URL}/#website` },
-            publisher: { '@id': `${SITE_URL}/#organization` },
-            breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-            spatialCoverage: {
-              '@type': 'Place',
-              name: PROVINCE_CONFIG.identity.provinceFullName,
-              geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
-            },
-            speakable: buildSpeakableSpecification(['.search-hero h1', '.search-lead']),
-          },
-        ],
+        ...buildSearchPageSchemaGraph({
+          query: q.value,
+          title: searchTitle.value,
+          description: searchDesc.value,
+          searchActionTarget: { '@type': 'EntryPoint', urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}' },
+        }),
       }),
     }],
   }

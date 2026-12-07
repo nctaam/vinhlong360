@@ -290,9 +290,9 @@
   font-weight: var(--weight-bold);
 }
 .ms-cell.on.peak {
-  background: var(--color-material-amber);
-  color: var(--ink-900);
-  border-color: var(--color-material-amber);
+  background: var(--harvest-700);
+  color: var(--text-on-dark);
+  border-color: var(--harvest-700);
   font-weight: var(--weight-extrabold);
 }
 .ms-legend { display: flex; gap: var(--space-2); align-items: center; color: var(--muted); font-size: var(--text-xs); margin-top: var(--space-2); }
@@ -453,6 +453,7 @@
 .dark .dc-ocop-chip { color: var(--amber-100); background: linear-gradient(135deg, color-mix(in srgb, var(--color-material-amber) 85%, transparent), color-mix(in srgb, var(--color-material-amber) 65%, transparent)); }
 .dark .ms-cell { background: rgba(var(--white-rgb), .05); border-color: rgba(var(--white-rgb), .08); }
 .dark .ms-cell.on { background: rgba(var(--color-brand-rgb), .15); }
+.dark .ms-cell.on.peak { background: var(--color-material-amber); color: var(--color-on-action); border-color: var(--color-material-amber); }
 
 /* ── Sticky CTA bar (mobile only — Zalo/Gọi always visible, thumb zone) ── */
 .sticky-cta-bar {
@@ -519,7 +520,7 @@
   }
   .sticky-cta-bar .scta-phone {
     background: var(--color-action);
-    color: var(--text-on-dark);
+    color: var(--color-on-action);
     box-shadow: 0 2px 8px rgba(var(--color-action-rgb), .3), inset 0 1px 0 rgba(var(--white-rgb), .16);
   }
   .sticky-cta-bar .scta-phone:hover { background: var(--color-action-hover); transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--color-action-rgb), .38), inset 0 1px 0 rgba(var(--white-rgb), .2); }

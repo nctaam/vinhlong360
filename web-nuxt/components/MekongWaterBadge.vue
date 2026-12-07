@@ -312,12 +312,10 @@ const ariaLabelText = computed(() => {
 
 .mwb-lunar {
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
 }
 
 .mwb-sublabel {
   font-size: var(--text-2xs, 0.6875rem);
-  opacity: 0.75;
 }
 
 /* ── States: Mekong Terroir Palette ── */

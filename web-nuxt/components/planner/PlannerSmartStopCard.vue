@@ -47,9 +47,9 @@
             <span v-if="stop.pinned" class="ps-chip is-pin">Đã ghim</span>
             <span v-if="isLate" class="ps-chip is-late">Quá 22:00</span>
           </div>
-          <h4 class="ps-serif">
+          <h3 class="ps-serif">
             <NuxtLink :to="`/dia-diem/${stop.id}`">{{ stop.name }}</NuxtLink>
-          </h4>
+          </h3>
           <p class="ps-muted">
             {{ typeLabel }}<template v-if="stop.place_name"> · {{ stop.place_name }}</template>
             <template v-if="stop.openingHours"> · {{ stop.openingHours }}</template>

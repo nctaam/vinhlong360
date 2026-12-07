@@ -829,28 +829,11 @@ useHead(() => {
       key: 'site-website-jsonld',
       type: 'application/ld+json',
       innerHTML: safeJsonLd({
-        '@context': 'https://schema.org',
-        '@graph': [
-          buildWebSiteSchema(),
-          buildOrganizationSchema(),
-          {
-            '@type': 'CollectionPage',
-            '@id': `${pageUrl}#collection`,
-            name: communityTitle.value,
-            description: communityDesc.value,
-            url: pageUrl,
-            inLanguage: 'vi-VN',
-            isPartOf: { '@id': `${SITE_URL}/#website` },
-            publisher: { '@id': `${SITE_URL}/#organization` },
-            breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-            spatialCoverage: {
-              '@type': 'Place',
-              name: PROVINCE_CONFIG.identity.provinceFullName,
-              geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
-            },
-            speakable: buildSpeakableSpecification(['h1', '.threads-layout h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
-          },
-        ],
+        ...buildCommunityPageSchemaGraph({
+          title: communityTitle.value,
+          description: communityDesc.value,
+          speakableSelectors: ['h1', '.threads-layout h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek'],
+        }),
       }),
     }],
   }

@@ -1015,6 +1015,18 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(detail).toContain('canonicalTargetId')
       expect(detail).not.toContain('robots:')
     })
+
+    it('Stage 14: eliminates dead-code schema duplication across secondary routes & adds 301 archived duplicate redirect on /dia-diem/[id]', () => {
+      // Secondary routes call shared @graph builders instead of hand-coding duplicate schemas
+      expect(doc('pages/ban-do.vue')).toContain('buildMapPageSchemaGraph(')
+      expect(doc('pages/cong-dong.vue')).toContain('buildCommunityPageSchemaGraph(')
+      expect(doc('pages/tim-kiem.vue')).toContain('buildSearchPageSchemaGraph(')
+
+      // /dia-diem/[id] redirects archived duplicates with HTTP 301 to their canonical entity
+      const detail = doc('pages/dia-diem/[id].vue')
+      expect(detail).toContain('archivedCanonicalRedirectId')
+      expect(detail).toContain('redirectCode: 301')
+    })
   })
 })
 
