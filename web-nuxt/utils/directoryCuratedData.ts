@@ -95,7 +95,7 @@ export const craftArtisans: GazetteerEntry[] = [
     name: 'Quán Bún Nước Lèo Hương Trà (Đặc sản Khmer)',
     lead: 'Bếp gia truyền Bún nước lèo Hương Trà',
     locality: 'Phường Trà Vinh, tỉnh Vĩnh Long',
-    address: '260 Phạm Ngũ Lão, Phường Trà Vinh (Phường 1, TP. Trà Vinh trước 07/2025)',
+    address: '260 Phạm Ngũ Lão, Phường Trà Vinh, tỉnh Vĩnh Long (Phường 1 cũ)',
     phone: '0294 3851 188',
     notes: 'Địa chỉ bún nước lèo nấu từ mắm bò hóc và củ ngải bún lâu đời của người Khmer khi đến Trà Vinh.',
     tag: 'Bún nước lèo Trà Vinh',

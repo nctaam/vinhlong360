@@ -390,8 +390,8 @@
     "defaultSshKey": "~/.ssh/vinhlong_vps"
   },
   "dataHashes": {
-    "dataJsonSha256": "0f06d815966aadfae2b3192dbbd2cf59cd268eda3969c8d1203ed3fc08352cdd",
-    "dbSha256": "6c8a7ec3d35173d610081f498d30dcfa4e321c8b7e002e347cd1a822467f1d08"
+    "dataJsonSha256": "62c468e5ea7b33e3960994297d0940c0c0cb82b29372fa07e9f202e334fe0fc0",
+    "dbSha256": "68924a5ab837a403754f76086a56d0e2ec8021f51287b4ca9de931824031052f"
   },
   "map": {
     "center": [
