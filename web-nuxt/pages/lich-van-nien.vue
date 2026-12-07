@@ -646,20 +646,37 @@ function goToConverted(which: 'solar' | 'lunar') {
   void focusSelected()
 }
 
+const lvnTitle = computed(() => pc('seo_title', 'Lịch vạn niên — âm lịch, can chi, tiết khí | vinhlong360'))
+const lvnDesc = computed(() => pc('seo_description', 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí.'))
+
 const lvnSchema = computed(() => {
   const pageUrl = canonicalUrl('/lich-van-nien')
+  const webpageNode = {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: lvnTitle.value,
+    description: lvnDesc.value,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#app` },
+    speakable: buildSpeakableSpecification(['.lvn-head h1', '.lvn-lede', '.lvn-today', '.lvn-scope h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+  }
   const appNode = {
     '@type': 'WebApplication',
     '@id': `${pageUrl}#app`,
-    name: pc('seo_title', 'Lịch vạn niên — âm lịch, can chi, tiết khí | vinhlong360'),
-    description: pc('seo_description', 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí.'),
+    name: lvnTitle.value,
+    description: lvnDesc.value,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
+    inLanguage: 'vi-VN',
     url: pageUrl,
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    speakable: buildSpeakableSpecification(['.lvn-lede', '.lvn-today', 'h1', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
   }
-
   const faqItems: FaqItem[] = [
     {
       q: 'Lịch vạn niên trên VinhLong360 được tính toán theo quy chuẩn nào?',
@@ -679,6 +696,7 @@ const lvnSchema = computed(() => {
   return buildUnifiedSchemaGraph([
     buildWebSiteSchema(),
     buildOrganizationSchema(),
+    webpageNode,
     appNode,
     faqNode,
   ])
@@ -686,16 +704,20 @@ const lvnSchema = computed(() => {
 
 // --- SEO -------------------------------------------------------------------
 useSeoMeta({
-  title: () => pc('seo_title', 'Lịch vạn niên — âm lịch, can chi, tiết khí | vinhlong360'),
-  description: () => pc('seo_description'),
-  ogTitle: () => pc('og_title'),
-  ogDescription: () => pc('og_description'),
+  ogType: 'website',
+  title: () => lvnTitle.value,
+  description: () => lvnDesc.value,
+  ogTitle: () => pc('og_title', lvnTitle.value),
+  ogDescription: () => pc('og_description', lvnDesc.value),
+  ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/lich-van-nien'),
   twitterCard: 'summary_large_image',
 })
 useHead(() => ({
+  meta: buildGeoMetaTags(),
   link: [{ rel: 'canonical', href: canonicalUrl('/lich-van-nien') }],
   script: [{
+    key: 'site-website-jsonld',
     type: 'application/ld+json',
     innerHTML: safeJsonLd(lvnSchema.value),
   }],

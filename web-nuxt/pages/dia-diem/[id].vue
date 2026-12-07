@@ -994,6 +994,13 @@ const seoDesc = computed(() => {
 
 const heroImageMeta = computed(() => buildImageMeta(heroDescriptor.value))
 
+const canonicalTargetId = computed(() => {
+  const e = entity.value
+  if (!e) return ''
+  const raw = e.attributes?.canonical_id || e.attributes?.duplicate_of
+  return typeof raw === 'string' && raw.trim() && raw.trim() !== e.id ? raw.trim() : e.id
+})
+
 useSeoMeta({
   ogType: 'article',
   title: () => entity.value ? `${entity.value.name} — ${typeMeta.value.label} — vinhlong360` : 'Địa điểm — vinhlong360',
@@ -1050,7 +1057,7 @@ const jsonLdScripts = computed<Array<{ key?: string; type: 'application/ld+json'
 
 useHead({
   meta: () => entityGeoMeta.value,
-  link: [{ rel: 'canonical', href: () => entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem') }],
+  link: [{ rel: 'canonical', href: () => canonicalTargetId.value ? entityDetailUrl(canonicalTargetId.value) : canonicalUrl('/dia-diem') }],
   script: jsonLdScripts,
 })
 </script>

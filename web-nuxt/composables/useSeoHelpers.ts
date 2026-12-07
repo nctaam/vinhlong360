@@ -2706,3 +2706,320 @@ export function buildCuisineCatalogSchemaGraph(options: CuisineCatalogSchemaOpti
     faqNode,
   ])
 }
+
+/**
+ * Interactive Map Hub Knowledge Graph (/ban-do)
+ */
+export function buildMapPageSchemaGraph(options: {
+  totalPins?: number
+  description?: string
+} = {}): Record<string, any> {
+  const pageUrl = canonicalUrl('/ban-do')
+  const desc = options.description || `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+
+  const webpageNode: Record<string, any> = {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `Bản đồ du lịch ${PROVINCE_NAME} — ${BRAND_NAME}`,
+    description: desc,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#app` },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
+    },
+    speakable: buildSpeakableSpecification(['.catalog-hero h1', '.catalog-hero p', '.dateline-eyebrow']),
+  }
+
+  const appNode: Record<string, any> = {
+    '@type': 'WebApplication',
+    '@id': `${pageUrl}#app`,
+    name: `Bản đồ tương tác ${PROVINCE_CONFIG.identity.wardCount} xã, phường ${PROVINCE_NAME}`,
+    description: desc,
+    url: pageUrl,
+    inLanguage: 'vi-VN',
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    ...(options.totalPins ? { featureList: `Tra cứu ${options.totalPins} địa điểm có tọa độ GPS và địa chỉ đối chiếu` } : {}),
+  }
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    webpageNode,
+    appNode,
+  ])
+}
+
+/**
+ * Community Almanac Feed Knowledge Graph (/cong-dong)
+ */
+export function buildCommunityPageSchemaGraph(options: {
+  title?: string
+  description?: string
+} = {}): Record<string, any> {
+  const pageUrl = canonicalUrl('/cong-dong')
+  const title = options.title || `Cộng đồng ${BRAND_NAME}`
+  const desc = options.description || `Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+
+  const collectionNode: Record<string, any> = {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#collection`,
+    url: pageUrl,
+    name: title,
+    description: desc,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
+    },
+    speakable: buildSpeakableSpecification(['h1', '.threads-layout h2']),
+  }
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    collectionNode,
+  ])
+}
+
+/**
+ * Search Hub Knowledge Graph (/tim-kiem)
+ */
+export function buildSearchPageSchemaGraph(options: {
+  query?: string
+  title?: string
+  description?: string
+} = {}): Record<string, any> {
+  const pageUrl = canonicalUrl('/tim-kiem')
+  const q = (options.query || '').trim()
+  const title = options.title || (q ? `"${q}" — Tìm kiếm — ${BRAND_NAME}` : `Tìm kiếm — ${BRAND_NAME}`)
+  const desc = options.description || `Tra cứu điểm tham quan, di tích, ẩm thực, lưu trú, đặc sản OCOP và ${PROVINCE_CONFIG.identity.wardCount} xã, phường tỉnh ${PROVINCE_NAME}.`
+
+  const searchPageNode: Record<string, any> = {
+    '@type': 'SearchResultsPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description: desc,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
+    },
+    speakable: buildSpeakableSpecification(['.search-hero h1', '.search-lead']),
+  }
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    searchPageNode,
+  ])
+}
+
+/**
+ * Lunar Calendar Utility Knowledge Graph (/lich-van-nien)
+ */
+export function buildLunarCalendarSchemaGraph(options: {
+  title: string
+  description: string
+  yearMin: number
+  yearMax: number
+}): Record<string, any> {
+  const pageUrl = canonicalUrl('/lich-van-nien')
+  const webpageNode: Record<string, any> = {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: options.title,
+    description: options.description,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#app` },
+    speakable: buildSpeakableSpecification(['.lvn-head h1', '.lvn-lede', '.lvn-today', '.lvn-scope h2']),
+  }
+
+  const appNode: Record<string, any> = {
+    '@type': 'WebApplication',
+    '@id': `${pageUrl}#app`,
+    name: options.title,
+    description: options.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    inLanguage: 'vi-VN',
+    url: pageUrl,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+  }
+
+  const faqItems: FaqItem[] = [
+    {
+      q: `Lịch vạn niên trên ${BRAND_DISPLAY} được tính toán theo quy chuẩn nào?`,
+      a: 'Trang áp dụng thuật toán thiên văn Jean Meeus kết hợp công thức chuyển đổi âm lịch Việt Nam chính xác của Hồ Ngọc Đức, quy đổi theo múi giờ UTC+7 tiêu chuẩn quốc gia.',
+    },
+    {
+      q: 'Hệ thống hỗ trợ tra cứu âm lịch và tiết khí trong khoảng thời gian nào?',
+      a: `Bảng lịch hỗ trợ tra cứu đầy đủ can chi ngày tháng năm, tiết khí và tháng nhuận từ năm ${options.yearMin} đến năm ${options.yearMax}.`,
+    },
+    {
+      q: 'Trang có hiển thị xem ngày tốt xấu, giờ hoàng đạo hay bói toán không?',
+      a: `Không. ${BRAND_DISPLAY} chỉ hiển thị dữ liệu lịch pháp và thiên văn học kiểm chứng được, không cung cấp các yếu tố bói toán hay ngày hoàng đạo dân gian.`,
+    },
+  ]
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    webpageNode,
+    appNode,
+    buildFaqPageSchema(faqItems, `${pageUrl}#faq`),
+  ])
+}
+
+/**
+ * Regional Area Hub Knowledge Graph (/khu-vuc/[area])
+ */
+export function buildAreaHubSchemaGraph(options: {
+  areaKey: string
+  areaName: string
+  blurb: string
+  entities?: Array<{ id: string; name: string }>
+  image?: Record<string, any> | null
+  faqs?: FaqItem[]
+  coords?: [number, number] | null
+}): Record<string, any> {
+  const pageUrl = canonicalUrl(`/khu-vuc/${options.areaKey}`)
+  const adminNode: Record<string, any> = {
+    '@type': 'AdministrativeArea',
+    '@id': `${pageUrl}#adminarea`,
+    name: options.areaName,
+    description: options.blurb,
+    url: pageUrl,
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: PROVINCE_FULL_NAME,
+      '@id': `${SITE_URL}/#province`,
+    },
+    ...(options.coords
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: options.coords[0],
+            longitude: options.coords[1],
+          },
+        }
+      : {}),
+    ...(options.image ? { image: options.image } : {}),
+  }
+
+  const pageNode: Record<string, any> = {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#webpage`,
+    name: `Khu vực ${options.areaName} — ${BRAND_NAME}`,
+    description: options.blurb,
+    url: pageUrl,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#adminarea` },
+    speakable: buildSpeakableSpecification(['.catalog-hero-inner h1', '.catalog-hero-inner p', '.page-article h2', '.page-article p']),
+  }
+
+  const items = options.entities || []
+  const itemListNode = items.length
+    ? {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#items`,
+        name: `Khu vực ${options.areaName}`,
+        description: options.blurb,
+        numberOfItems: items.length,
+        itemListElement: items.slice(0, 30).map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.name,
+          url: `${SITE_URL}${entityPath(e.id)}`,
+        })),
+      }
+    : null
+
+  const faqNode = options.faqs?.length ? buildFaqPageSchema(options.faqs, `${pageUrl}#faq`) : null
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    adminNode,
+    pageNode,
+    itemListNode,
+    faqNode,
+  ])
+}
+
+/**
+ * Itinerary Catalog Hub Knowledge Graph (/lich-trinh)
+ */
+export function buildItineraryCatalogSchemaGraph(options: {
+  items?: Array<{ id?: string; title?: string; name?: string }>
+} = {}): Record<string, any> {
+  const pageUrl = canonicalUrl('/lich-trinh')
+  const items = options.items || []
+  const desc = `Tuyến tham quan ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}) được thiết kế sẵn.`
+
+  const collectionNode: Record<string, any> = {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#collection`,
+    url: pageUrl,
+    name: `Lịch trình gợi ý — ${BRAND_NAME}`,
+    description: desc,
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: { '@id': `${pageUrl}#items` },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: PROVINCE_FULL_NAME,
+      geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
+    },
+    speakable: buildSpeakableSpecification(['.day-arc-title', '.cat-itinerary p', '.page-article h2', '.page-article p']),
+  }
+
+  const itemListNode = {
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#items`,
+    name: `Lịch trình du lịch ${PROVINCE_NAME}`,
+    description: desc,
+    numberOfItems: items.length,
+    itemListElement: items.slice(0, 24).map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.title || item.name || `Lịch trình ${index + 1}`,
+      url: item.id ? canonicalUrl(`/lich-trinh/${encodeURIComponent(String(item.id))}`) : undefined,
+    })),
+  }
+
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    collectionNode,
+    itemListNode,
+  ])
+}

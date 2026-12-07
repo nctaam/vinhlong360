@@ -395,7 +395,7 @@ const plannerSchema = computed(() => ({
   applicationCategory: 'TravelApplication',
   operatingSystem: 'All',
   description: 'Công cụ lập kế hoạch và tối ưu lộ trình du lịch tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
-  publisher: { '@type': 'Organization', name: 'vinhlong360', url: 'https://vinhlong360.vn' },
+  publisher: { '@type': 'Organization', name: 'vinhlong360', url: SITE_URL },
 }))
 
 useSeoMeta({

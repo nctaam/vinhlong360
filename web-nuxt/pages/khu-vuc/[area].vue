@@ -167,7 +167,7 @@ const areaTint = { '--AREA-rgb': getProvinceAreaRgb(areaKey) }
 
 const [{ data, error: fetchError }, { data: placesData }] = await Promise.all([
   useAsyncData(`area-${areaKey}`, () =>
-    apiFetch<{ entities?: Entity[] }>(`/api/entities?area=${areaKey}&limit=200`)
+    apiFetch<{ entities?: Entity[] }>(`/api/entities?area=${areaKey}&limit=250`)
   ),
   useAsyncData(`area-wards-${areaKey}`, () =>
     apiFetch<Entity[]>('/api/places').catch(() => [])
@@ -283,8 +283,13 @@ const breadcrumbItems = computed(() => [
 ])
 
 if (areaMeta) {
+  const areaCfg = PROVINCE_CONFIG.areas.items.find(item => item.slug === areaKey)
+  const areaCoords: [number, number] | null = areaCfg && typeof areaCfg.lat === 'number' && typeof areaCfg.lon === 'number'
+    ? [areaCfg.lat, areaCfg.lon]
+    : null
+
   useSeoMeta({
-    ogType: 'article',
+    ogType: 'website',
     title: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
     description: areaMeta.blurb,
     ogTitle: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
@@ -300,6 +305,24 @@ if (areaMeta) {
   useHead(() => {
     const pageUrl = canonicalUrl(`/khu-vuc/${areaKey}`)
     const repImage = descriptorToImageObject(featuredImageDescriptor.value)
+    const digestEntries = areaAeoDigest.value.entries
+    const digestSummary = digestEntries.map(entry => `${entry.heading}: ${entry.text}`).join(' ')
+
+    const faqItems: FaqItem[] = [
+      {
+        q: `Khu vực ${areaMeta.name} có những nét văn hóa và địa danh nào tiêu biểu?`,
+        a: digestSummary || `Khu vực ${areaMeta.name} nổi bật với hệ sinh thái sông nước, các di tích lịch sử - văn hóa địa phương và các làng nghề truyền thống gắn liền với ${PROVINCE_CONFIG.identity.terroirBasin}.`,
+      },
+      {
+        q: `Làm thế nào để di chuyển đến và khám phá ${areaMeta.name}?`,
+        a: `Du khách có thể tiếp cận ${areaMeta.name} bằng đường bộ qua các trục quốc lộ hoặc trải nghiệm các tuyến đò ngang, phà sông kết nối giữa các cù lao và ${wards.value.length || ''} xã, phường trong khu vực.`,
+      },
+      {
+        q: `Đặc sản và sản phẩm OCOP nổi bật của ${areaMeta.name} gồm những gì?`,
+        a: `Tại ${areaMeta.name}, du khách có thể thưởng thức trái cây đặc sản theo mùa, nông thủy sản tươi ngon và tìm mua sản phẩm thủ công truyền thống, sản phẩm OCOP 3–5 sao của địa phương.`,
+      },
+    ]
+
     const graphNodes: any[] = [
       buildWebSiteSchema(),
       buildOrganizationSchema(),
@@ -314,17 +337,29 @@ if (areaMeta) {
           name: PROVINCE_CONFIG.identity.provinceFullName,
           '@id': `${SITE_URL}/#province`,
         },
+        ...(areaCoords
+          ? {
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: areaCoords[0],
+                longitude: areaCoords[1],
+              },
+            }
+          : {}),
         ...(repImage ? { image: repImage } : {}),
       },
       {
-        '@type': 'WebPage',
+        '@type': 'CollectionPage',
         '@id': `${pageUrl}#webpage`,
         name: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
         description: areaMeta.blurb,
         url: pageUrl,
+        inLanguage: 'vi-VN',
         isPartOf: { '@id': `${SITE_URL}/#website` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         mainEntity: { '@id': `${pageUrl}#adminarea` },
-        speakable: buildSpeakableSpecification(['.catalog-hero-inner h1', '.catalog-lead', '.area-stats', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+        speakable: buildSpeakableSpecification(['.catalog-hero-inner h1', '.catalog-hero-inner p', '.page-article h2', '.page-article p']),
       },
     ]
 
@@ -344,27 +379,15 @@ if (areaMeta) {
       })
     }
 
-    const faqItems: FaqItem[] = [
-      {
-        q: `Khu vực ${areaMeta.name} có những nét văn hóa và địa danh nào tiêu biểu?`,
-        a: `Khu vực ${areaMeta.name} nổi bật với hệ sinh thái sông nước, các di tích lịch sử - văn hóa địa phương và các làng nghề truyền thống gắn liền với ${PROVINCE_CONFIG.identity.terroirBasin}.`,
-      },
-      {
-        q: `Làm thế nào để di chuyển đến và khám phá ${areaMeta.name}?`,
-        a: `Du khách có thể dễ dàng tiếp cận ${areaMeta.name} bằng đường bộ thông qua các trục quốc lộ hoặc trải nghiệm các tuyến đò ngang, phà sông kết nối giữa các cù lao và xã/phường.`,
-      },
-      {
-        q: `Đặc sản và sản phẩm OCOP nổi bật của ${areaMeta.name} gồm những gì?`,
-        a: `Tại ${areaMeta.name}, du khách có thể ăn các loại trái cây đặc sản quen thuộc, nông thủy sản tươi ngon và tìm mua sản phẩm thủ công truyền thống của người dân địa phương.`,
-      },
-    ]
     const faqNode = buildFaqPageSchema(faqItems, `${pageUrl}#faq`)
     if (faqNode) graphNodes.push(faqNode)
 
     return {
+      meta: buildGeoMetaTags(areaCoords, areaMeta.name),
       link: [{ rel: 'canonical', href: pageUrl }],
       script: [
         {
+          key: 'site-website-jsonld',
           type: 'application/ld+json',
           innerHTML: safeJsonLd({
             '@context': 'https://schema.org',

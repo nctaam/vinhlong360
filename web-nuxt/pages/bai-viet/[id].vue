@@ -618,15 +618,15 @@ useHead({
           '@type': 'Review',
           headline: p.display_name || 'Bài viết',
           description: (p.content || '').substring(0, 160),
-          url: `https://vinhlong360.vn${postPath(postId.value)}`,
+          url: canonicalUrl(postPath(postId.value)),
           datePublished: p.created_at,
           dateModified: p.updated_at || p.created_at,
           author: {
             '@type': 'Person',
             name: p.display_name || 'Người dùng',
-            ...(p.user_id ? { url: `https://vinhlong360.vn${userPath(p.user_id)}` } : {}),
+            ...(p.user_id ? { url: canonicalUrl(userPath(p.user_id)) } : {}),
           },
-          publisher: { '@type': 'Organization', name: 'vinhlong360', url: 'https://vinhlong360.vn' },
+          publisher: { '@type': 'Organization', name: 'vinhlong360', url: SITE_URL },
           ...(p.rating ? { reviewRating: { '@type': 'Rating', ratingValue: p.rating, bestRating: 5 } } : {}),
         }),
       })

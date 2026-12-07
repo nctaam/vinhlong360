@@ -522,4 +522,19 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // AvatarPlaceholder.vue uses clean LF line endings (no CRLF regression)
     expect(readWeb('components/AvatarPlaceholder.vue')).not.toContain('\r\n')
   })
+
+  it('Stage 13: removes inline layout styles on /ban-do and /lich-trinh, wires areaAeoDigest into live FAQ, and enforces LF on /lich-van-nien', () => {
+    const mapPage = readWeb('pages/ban-do.vue')
+    expect(mapPage).toContain('class="search-state-notice map-route-notice"')
+    expect(mapPage).not.toContain('style="display:flex;flex-wrap:wrap;justify-content:space-between')
+
+    const itinIndex = readWeb('pages/lich-trinh/index.vue')
+    expect(itinIndex).toContain('class="card planner-boot-fallback"')
+    expect(itinIndex).not.toContain('style="padding: var(--space-6); text-align: center; color: var(--muted)"')
+
+    const areaPage = readWeb('pages/khu-vuc/[area].vue')
+    expect(areaPage).toContain('areaAeoDigest.value.entries')
+
+    expect(readWeb('pages/lich-van-nien.vue')).not.toContain('\r\n')
+  })
 })

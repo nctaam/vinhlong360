@@ -25,9 +25,9 @@
     </p>
 
     <ClientOnly>
-      <div v-if="routeStopsIds.length" class="search-state-notice" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-2)" role="region" aria-label="Đang xem tuyến lịch trình">
+      <div v-if="routeStopsIds.length" class="search-state-notice map-route-notice" role="region" aria-label="Đang xem tuyến lịch trình">
         <span><strong>{{ routePlanTitle }}</strong> ({{ mapResults.length }} điểm theo thứ tự)</span>
-        <span style="display:flex;gap:var(--space-2)">
+        <span class="map-route-notice-actions">
           <NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="arrow-left" aria-hidden="true" /> Quay lại lịch trình</NuxtLink>
           <button type="button" class="btn btn-sm btn-ghost" @click="clearRouteStops">Xem toàn bộ bản đồ</button>
         </span>
@@ -424,36 +424,82 @@ await mapAsyncData
 
 useReveal()
 
+const mapPageDesc = `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+
 useSeoMeta({
+  ogType: 'website',
   title: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.provinceName} — ${PROVINCE_CONFIG.identity.brandName}`,
-  description: `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`,
+  description: mapPageDesc,
   ogTitle: `Bản đồ du lịch — ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: 'Khám phá vị trí và đối chiếu địa chỉ trên danh sách luôn khả dụng.',
+  ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/ban-do'),
   twitterCard: 'summary_large_image',
 })
 
-useHead({
-  link: [{ rel: 'canonical', href: canonicalUrl('/ban-do') }],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: safeJsonLd({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.brandName}`,
-      description: 'Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú và làng nghề.',
-      url: canonicalUrl('/ban-do'),
-      spatialCoverage: {
-        '@type': 'Place',
-        name: `${PROVINCE_CONFIG.identity.provinceFullName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate})`,
-        geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
-      },
-    }),
-  }],
+useHead(() => {
+  const pageUrl = canonicalUrl('/ban-do')
+  return {
+    meta: buildGeoMetaTags(),
+    link: [{ rel: 'canonical', href: pageUrl }],
+    script: [{
+      key: 'site-website-jsonld',
+      type: 'application/ld+json',
+      innerHTML: safeJsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildWebSiteSchema(),
+          buildOrganizationSchema(),
+          {
+            '@type': 'WebPage',
+            '@id': `${pageUrl}#webpage`,
+            name: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.provinceName} — ${PROVINCE_CONFIG.identity.brandName}`,
+            description: mapPageDesc,
+            url: pageUrl,
+            inLanguage: 'vi-VN',
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+            mainEntity: { '@id': `${pageUrl}#app` },
+            spatialCoverage: {
+              '@type': 'Place',
+              name: `${PROVINCE_CONFIG.identity.provinceFullName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate})`,
+              geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
+            },
+            speakable: buildSpeakableSpecification(['.catalog-hero h1', '.catalog-hero p', '.dateline-eyebrow']),
+          },
+          {
+            '@type': 'WebApplication',
+            '@id': `${pageUrl}#app`,
+            name: `Bản đồ tương tác ${PROVINCE_CONFIG.identity.wardCount} xã, phường ${PROVINCE_CONFIG.identity.provinceName}`,
+            description: mapPageDesc,
+            url: pageUrl,
+            inLanguage: 'vi-VN',
+            applicationCategory: 'TravelApplication',
+            operatingSystem: 'All',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            ...(mapPins.value.length ? { featureList: `Tra cứu ${mapPins.value.length} địa điểm có tọa độ GPS và địa chỉ đối chiếu` } : {}),
+          },
+        ],
+      }),
+    }],
+  }
 })
 </script>
 
 <style scoped>
+.map-route-notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.map-route-notice-actions {
+  display: flex;
+  gap: var(--space-2);
+}
 .map-hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
 .map-hero-inner .dateline-eyebrow {
   display: block;

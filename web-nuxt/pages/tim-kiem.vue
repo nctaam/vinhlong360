@@ -269,6 +269,7 @@ import { describeEntityPlaceholder } from '~/utils/imageDescriptors'
 import { normalizeCoords } from '~/composables/useCoords'
 import { viewportTileBounds } from '~/utils/publicStateUrl'
 import { resolveFreshnessStatus } from '~/utils/regionalColor'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 useReveal()
 const { f: pc } = usePageContent('tim_kiem')
 const { recentItems } = useRecentlyViewed()
@@ -558,31 +559,65 @@ onBeforeUnmount(() => {
 
 await searchAsyncData
 
+const searchTitle = computed(() => q.value.trim()
+  ? `"${q.value.trim()}" — Tìm kiếm — ${PROVINCE_CONFIG.identity.brandName}`
+  : pc('seo_title', `Tìm kiếm — ${PROVINCE_CONFIG.identity.brandName}`))
+const searchDesc = computed(() => q.value.trim()
+  ? `Kết quả tìm kiếm cho "${q.value.trim()}" trên ${PROVINCE_CONFIG.identity.brandName}.`
+  : pc('seo_description', `Tra cứu điểm tham quan, di tích, ẩm thực, lưu trú, đặc sản OCOP và ${PROVINCE_CONFIG.identity.wardCount} xã, phường tỉnh ${PROVINCE_CONFIG.identity.provinceName}.`))
+
 useSeoMeta({
-  title: () => q.value.trim() ? `"${q.value.trim()}" — Tìm kiếm — vinhlong360` : pc('seo_title'),
-  description: () => q.value.trim() ? `Kết quả tìm kiếm cho "${q.value.trim()}" trên vinhlong360.` : pc('seo_description'),
-  ogTitle: () => q.value.trim() ? `"${q.value.trim()}" — vinhlong360` : pc('og_title'),
-  ogDescription: () => pc('og_description'),
+  ogType: 'website',
+  title: () => searchTitle.value,
+  description: () => searchDesc.value,
+  ogTitle: () => q.value.trim() ? `"${q.value.trim()}" — ${PROVINCE_CONFIG.identity.brandName}` : pc('og_title', searchTitle.value),
+  ogDescription: () => pc('og_description', searchDesc.value),
+  ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/tim-kiem'),
   twitterCard: 'summary_large_image',
   robots: () => q.value.trim() ? 'noindex, follow' : 'index, follow',
 })
-useHead({
-  link: [{ rel: 'canonical', href: canonicalUrl('/tim-kiem') }],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: safeJsonLd({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'vinhlong360',
-      url: 'https://vinhlong360.vn',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}' },
-        'query-input': 'required name=search_term_string',
-      },
-    }),
-  }],
+useHead(() => {
+  const pageUrl = canonicalUrl('/tim-kiem')
+  return {
+    meta: buildGeoMetaTags(),
+    link: [{ rel: 'canonical', href: pageUrl }],
+    script: [{
+      key: 'site-website-jsonld',
+      type: 'application/ld+json',
+      innerHTML: safeJsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            ...buildWebSiteSchema(),
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: { '@type': 'EntryPoint', urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}' },
+              'query-input': 'required name=search_term_string',
+            },
+          },
+          buildOrganizationSchema(),
+          {
+            '@type': 'SearchResultsPage',
+            '@id': `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: searchTitle.value,
+            description: searchDesc.value,
+            inLanguage: 'vi-VN',
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+            spatialCoverage: {
+              '@type': 'Place',
+              name: PROVINCE_CONFIG.identity.provinceFullName,
+              geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
+            },
+            speakable: buildSpeakableSpecification(['.search-hero h1', '.search-lead']),
+          },
+        ],
+      }),
+    }],
+  }
 })
 </script>
 

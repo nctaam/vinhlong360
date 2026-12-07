@@ -80,7 +80,7 @@
       <ClientOnly>
         <PlannerSmartStudio ref="smartStudioRef" @saved-count="savedSmartCount = $event" />
         <template #fallback>
-          <div class="card" style="padding: var(--space-6); text-align: center; color: var(--muted)">Đang khởi tạo trình lập lịch trình thông minh…</div>
+          <div class="card planner-boot-fallback">Đang khởi tạo trình lập lịch trình thông minh…</div>
         </template>
       </ClientOnly>
     </section>
@@ -355,41 +355,52 @@ const emptyMessage = computed(() => {
 const itineraryCollectionSchema = computed(() => {
   const pageUrl = canonicalUrl('/lich-trinh')
   const total = filtered.value.length
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Lịch trình gợi ý — vinhlong360',
-    description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được thiết kế sẵn.',
-    url: pageUrl,
-    inLanguage: 'vi',
-    speakable: buildSpeakableSpecification(['.day-arc-title', '.cat-itinerary p', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: total,
-      itemListElement: (filtered.value || []).slice(0, 24).map((item: any, index: number) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: item.title || item.name || `Lịch trình ${index + 1}`,
-        url: item.id ? canonicalUrl(`/lich-trinh/${encodeURIComponent(String(item.id))}`) : undefined,
-      })),
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#collection`,
+      name: 'Lịch trình gợi ý — vinhlong360',
+      description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được thiết kế sẵn.',
+      url: pageUrl,
+      inLanguage: 'vi-VN',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: buildSpeakableSpecification(['.day-arc-title', '.cat-itinerary p', '.page-article h2', '.page-article p', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+      mainEntity: {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#items`,
+        numberOfItems: total,
+        itemListElement: (filtered.value || []).slice(0, 24).map((item: any, index: number) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.title || item.name || `Lịch trình ${index + 1}`,
+          url: item.id ? canonicalUrl(`/lich-trinh/${encodeURIComponent(String(item.id))}`) : undefined,
+        })),
+      },
     },
-  }
+  ])
 })
 
 useSeoMeta({
+  ogType: 'website',
   title: 'Lịch trình — vinhlong360',
   description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được thiết kế sẵn — chỉ cần chọn và đi. Hoặc tự tạo lịch trình cá nhân theo sở thích.',
   ogTitle: 'Lịch trình — vinhlong360',
   ogDescription: 'Tuyến tham quan Vĩnh Long được thiết kế sẵn — chỉ cần chọn và đi.',
-  ogImage: '/icons/icon-512.png',
+  ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/lich-trinh'),
   twitterCard: 'summary_large_image',
 })
 
 useHead(() => ({
+  meta: buildGeoMetaTags(),
   link: [{ rel: 'canonical', href: canonicalUrl('/lich-trinh') }],
   script: [
     {
+      key: 'site-website-jsonld',
       type: 'application/ld+json',
       innerHTML: safeJsonLd(itineraryCollectionSchema.value),
     },
@@ -398,6 +409,11 @@ useHead(() => ({
 </script>
 
 <style scoped>
+.planner-boot-fallback {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--muted);
+}
 /* ══════════════════════════════════════════════════════════════════════
    Day-arc strip — signature moment (§10). Dawn→noon→dusk gradient with 4
    fixed time-of-day marks, sitting under the masthead as an ambient thesis

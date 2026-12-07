@@ -243,6 +243,7 @@
 import type { Post } from '~/types'
 import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { describePostPreviewRows } from '~/utils/imageDescriptors'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 import {
   COMMUNITY_POST_TYPES as postTypes,
   COMMUNITY_FEED_TABS as feedTabs,
@@ -803,28 +804,56 @@ onUnmounted(() => {
   document.removeEventListener('click', onClickOutsideMention)
 })
 
+const communityDesc = computed(() =>
+  pc('seo_description', `Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho ${PROVINCE_CONFIG.identity.provinceFullName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`)
+)
+const communityTitle = computed(() => pc('seo_title', `Cộng đồng — ${PROVINCE_CONFIG.identity.brandName}`))
+
 useSeoMeta({
-  title: () => pc('seo_title'),
-  description: () => pc('seo_description'),
-  ogTitle: () => pc('og_title'),
-  ogDescription: () => pc('og_description'),
+  ogType: 'website',
+  title: () => communityTitle.value,
+  description: () => communityDesc.value,
+  ogTitle: () => pc('og_title', communityTitle.value),
+  ogDescription: () => pc('og_description', communityDesc.value),
+  ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/cong-dong'),
   twitterCard: 'summary_large_image',
 })
 
-useHead({
-  link: [{ rel: 'canonical', href: canonicalUrl('/cong-dong') }],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: safeJsonLd({
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: 'Cộng đồng vinhlong360',
-      description: 'Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-      url: canonicalUrl('/cong-dong'),
-      speakable: buildSpeakableSpecification(['h1', '.threads-layout h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
-    }),
-  }],
+useHead(() => {
+  const pageUrl = canonicalUrl('/cong-dong')
+  return {
+    meta: buildGeoMetaTags(),
+    link: [{ rel: 'canonical', href: pageUrl }],
+    script: [{
+      key: 'site-website-jsonld',
+      type: 'application/ld+json',
+      innerHTML: safeJsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildWebSiteSchema(),
+          buildOrganizationSchema(),
+          {
+            '@type': 'CollectionPage',
+            '@id': `${pageUrl}#collection`,
+            name: communityTitle.value,
+            description: communityDesc.value,
+            url: pageUrl,
+            inLanguage: 'vi-VN',
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+            spatialCoverage: {
+              '@type': 'Place',
+              name: PROVINCE_CONFIG.identity.provinceFullName,
+              geo: { '@type': 'GeoShape', box: PROVINCE_CONFIG.bounds.spatialBox },
+            },
+            speakable: buildSpeakableSpecification(['h1', '.threads-layout h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+          },
+        ],
+      }),
+    }],
+  }
 })
 </script>
 

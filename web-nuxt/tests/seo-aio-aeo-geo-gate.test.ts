@@ -34,6 +34,12 @@ import {
   CUISINE_CATALOG_FAQS,
   buildSeasonalitySchemaGraph,
   buildContemporaryEventSchemaGraph,
+  buildMapPageSchemaGraph,
+  buildCommunityPageSchemaGraph,
+  buildSearchPageSchemaGraph,
+  buildLunarCalendarSchemaGraph,
+  buildAreaHubSchemaGraph,
+  buildItineraryCatalogSchemaGraph,
   safeJsonLd,
   SITE_URL,
 } from '../composables/useSeoHelpers'
@@ -937,6 +943,77 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(leHoi).toContain('sông Long Bình')
       expect(leHoi).toContain("key: 'site-website-jsonld'")
       expect(leHoi).toContain('omitGraphBreadcrumb(')
+    })
+
+    it('Stage 13: modernizes secondary routes (/ban-do, /cong-dong, /tim-kiem, /lich-van-nien, /khu-vuc/[area], /lich-trinh) with unified @graph, GEO meta, live speakable selectors & duplicate canonical handling', () => {
+      // 1. Unified @graph builders output valid Schema.org graphs with vi-VN & #breadcrumb link
+      const mapGraph = buildMapPageSchemaGraph({ totalPins: 320 })
+      expect(mapGraph['@graph'].some((n: any) => n['@type'] === 'WebApplication' && n.offers?.price === '0')).toBe(true)
+      expect(mapGraph['@graph'].some((n: any) => n['@type'] === 'WebPage' && n.inLanguage === 'vi-VN' && n.breadcrumb?.['@id'] === `${SITE_URL}/ban-do#breadcrumb`)).toBe(true)
+
+      const communityGraph = buildCommunityPageSchemaGraph()
+      const commPage = communityGraph['@graph'].find((n: any) => n['@type'] === 'CollectionPage')
+      expect(commPage.inLanguage).toBe('vi-VN')
+      expect(commPage.speakable.cssSelector).not.toContain('.catalog-aeo-plaque__title')
+
+      const searchGraph = buildSearchPageSchemaGraph({ query: 'cù lao an bình' })
+      expect(searchGraph['@graph'].some((n: any) => n['@type'] === 'SearchResultsPage' && n.inLanguage === 'vi-VN')).toBe(true)
+
+      const lvnGraph = buildLunarCalendarSchemaGraph({
+        title: 'Lịch vạn niên',
+        description: 'Tra cứu âm lịch',
+        yearMin: 1968,
+        yearMax: 2100,
+      })
+      expect(lvnGraph['@graph'].some((n: any) => n['@type'] === 'WebApplication' && n.offers?.price === '0' && n.inLanguage === 'vi-VN')).toBe(true)
+      expect(lvnGraph['@graph'].some((n: any) => n['@type'] === 'FAQPage')).toBe(true)
+
+      const areaGraph = buildAreaHubSchemaGraph({
+        areaKey: 'vinh-long',
+        areaName: 'Vĩnh Long',
+        blurb: 'Khu vực Vĩnh Long',
+        entities: [{ id: 'chua-tien-chau-tien-chau-tu', name: 'Chùa Tiên Châu' }],
+        coords: [10.2537, 105.9722],
+      })
+      const areaPageNode = areaGraph['@graph'].find((n: any) => n['@type'] === 'CollectionPage')
+      expect(areaPageNode.inLanguage).toBe('vi-VN')
+      expect(areaPageNode.speakable.cssSelector).not.toContain('.catalog-lead')
+      expect(areaPageNode.speakable.cssSelector).not.toContain('.catalog-aeo-plaque__title')
+      const adminNode = areaGraph['@graph'].find((n: any) => n['@type'] === 'AdministrativeArea')
+      expect(adminNode.geo?.latitude).toBe(10.2537)
+
+      const itinGraph = buildItineraryCatalogSchemaGraph({ items: [{ id: 'tour-1', title: '1 ngày Vĩnh Long' }] })
+      const itinPageNode = itinGraph['@graph'].find((n: any) => n['@type'] === 'CollectionPage')
+      expect(itinPageNode.inLanguage).toBe('vi-VN')
+      expect(itinPageNode.speakable.cssSelector).not.toContain('.catalog-aeo-plaque__title')
+
+      // 2. All 6 secondary routes wire site-website-jsonld dedup key & GEO meta tags
+      for (const rel of [
+        'pages/ban-do.vue',
+        'pages/cong-dong.vue',
+        'pages/tim-kiem.vue',
+        'pages/lich-van-nien.vue',
+        'pages/khu-vuc/[area].vue',
+        'pages/lich-trinh/index.vue',
+      ]) {
+        const src = doc(rel)
+        expect(src, `${rel} should deduplicate global WebSite JSON-LD`).toContain("key: 'site-website-jsonld'")
+        expect(src, `${rel} should emit GEO meta tags`).toContain('buildGeoMetaTags(')
+      }
+      expect(doc('pages/khu-vuc/[area].vue')).not.toContain('.catalog-aeo-plaque__')
+      expect(doc('pages/khu-vuc/[area].vue')).not.toContain('.catalog-lead')
+
+      // 3. No hardcoded vinhlong360.vn on planner/post-detail or relative ogImage on secondary routes
+      expect(doc('pages/tao-lich-trinh.vue')).not.toContain("'https://vinhlong360.vn'")
+      expect(doc('pages/bai-viet/[id].vue')).not.toContain('https://vinhlong360.vn')
+      expect(doc('pages/lich-trinh/index.vue')).not.toContain("ogImage: '/icons/icon-512.png'")
+      expect(doc('pages/khu-vuc/[area].vue')).toContain("ogType: 'website'")
+      expect(doc('pages/khu-vuc/[area].vue')).toContain('limit=250')
+
+      // 4. Duplicate entity canonicalization on /dia-diem/[id] (while preserving centralized launch-head robots authority)
+      const detail = doc('pages/dia-diem/[id].vue')
+      expect(detail).toContain('canonicalTargetId')
+      expect(detail).not.toContain('robots:')
     })
   })
 })
