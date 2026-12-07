@@ -58,7 +58,7 @@ def _entity_is_public(conn, entity_id: str) -> bool:
     row = db._fetchone(conn, f"""
         SELECT 1 FROM entities
         WHERE id = {ph}
-          AND COALESCE(status, '') != 'provisional'
+          AND COALESCE(status, '') NOT IN ('provisional', 'archived', 'deleted')
           AND (verified IS NULL OR verified != 0)
     """, (entity_id,))
     return bool(row)
@@ -99,7 +99,7 @@ def _fetch_public_entity_ids(conn, entity_ids: list[str]) -> set[str]:
     rows = db._fetchall(conn, f"""
         SELECT id FROM entities
         WHERE id IN ({placeholders})
-          AND COALESCE(status, '') != 'provisional'
+          AND COALESCE(status, '') NOT IN ('provisional', 'archived', 'deleted')
           AND (verified IS NULL OR verified != 0)
     """, tuple(unique_ids))
     return {str(dict(r).get("id")) for r in rows if dict(r).get("id")}

@@ -896,7 +896,7 @@ def _apply_public_type_override(entity: dict) -> dict:
 
 
 def _append_public_only(conditions: list, params: list | None = None, ph: str | None = None) -> None:
-    conditions.append("(e.status IS NULL OR e.status != 'provisional')")
+    conditions.append("(e.status IS NULL OR e.status NOT IN ('provisional', 'archived', 'deleted'))")
     conditions.append("(e.verified IS NULL OR e.verified != 0)")
     if params is not None and ph and _PUBLIC_EXCLUDED_IDS:
         placeholders = ", ".join([ph] * len(_PUBLIC_EXCLUDED_IDS))

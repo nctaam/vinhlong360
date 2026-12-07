@@ -468,7 +468,7 @@ def _load_user_signal_entities(
                 SELECT e.* FROM saved_entities s
                 JOIN entities e ON e.id = s.entity_id
                 WHERE s.user_id = {ph}::uuid
-                  AND COALESCE(e.status, '') != 'provisional'
+                  AND COALESCE(e.status, '') NOT IN ('provisional', 'archived', 'deleted')
                   AND (e.verified IS NULL OR e.verified != 0)
                   {saved_cutoff}
                 ORDER BY s.created_at DESC
@@ -478,7 +478,7 @@ def _load_user_signal_entities(
                 SELECT e.* FROM user_visits v
                 JOIN entities e ON e.id = v.entity_id
                 WHERE v.user_id = {ph}::uuid
-                  AND COALESCE(e.status, '') != 'provisional'
+                  AND COALESCE(e.status, '') NOT IN ('provisional', 'archived', 'deleted')
                   AND (e.verified IS NULL OR e.verified != 0)
                   {visit_cutoff}
                 ORDER BY v.created_at DESC

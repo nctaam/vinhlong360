@@ -593,11 +593,24 @@ async def entity_types(response: Response):
         with db._conn() as conn:
             rows = db._fetchall(conn,
                 "SELECT id, type FROM entities e"
-                " WHERE (e.status IS NULL OR e.status != 'provisional')"
+                " WHERE (e.status IS NULL OR e.status NOT IN ('provisional', 'archived', 'deleted'))"
                 " AND (e.verified IS NULL OR e.verified != 0)", ())
         return _count_public_entity_types(rows)
     result = await asyncio.to_thread(_query)
     return {"types": result, "total": sum(t["count"] for t in result)}
+
+
+def _archived_canonical_target(entity_id: str) -> str | None:
+    raw = db.get_entity(entity_id)
+    if not raw or raw.get("status") != "archived":
+        return None
+    attrs = raw.get("attributes") if isinstance(raw.get("attributes"), dict) else {}
+    target = attrs.get("canonical_id") or attrs.get("duplicate_of")
+    if isinstance(target, str) and target.strip() and target.strip() != entity_id:
+        resolved = target.strip()
+        if _get_public_entity(resolved):
+            return resolved
+    return None
 
 
 @router.get("/entities/{entity_id}", response_model=EntityDetailResponse,
@@ -610,14 +623,15 @@ async def get_entity(
     """Trả chi tiết một entity công khai kèm quan hệ, quality, source_freshness và practical_facts.
 
     relationship_total giữ tổng quan hệ thật từ DB (trước khi lọc công khai).
-    Entity không tồn tại hoặc không công khai → 404.
+    Entity không tồn tại hoặc không công khai → 404 (đính kèm canonical_id nếu là bản ghi lưu trữ hợp nhất).
     """
     validate_path_id(entity_id, "entity_id")
 
     def _query():
         e = _get_public_entity(entity_id)
         if not e:
-            return None
+            canonical_id = _archived_canonical_target(entity_id)
+            return ("archived", canonical_id) if canonical_id else None
         e["index_policy"] = asdict(_entity_detail_index_policy(e))
         rels, rel_total = db.get_relationships(entity_id, limit=relationship_limit, return_total=True)
         rels = _filter_public_relationships(rels)
@@ -635,6 +649,8 @@ async def get_entity(
     entity = await asyncio.to_thread(_query)
     if not entity:
         return _err(404, "not_found")
+    if isinstance(entity, tuple) and entity[0] == "archived":
+        return _err(404, "not_found", canonical_id=entity[1])
     return entity
 
 

@@ -56,6 +56,8 @@ def test_err_dung_khoa_detail_khong_phai_error():
 def test_is_public_chi_nhan_entity_da_publish():
     assert entity_read._is_public({"id": "a", "verified": True}) is True
     assert entity_read._is_public({"id": "b", "verified": False}) is False
+    assert entity_read._is_public({"id": "c", "status": "archived", "verified": True}) is False
+    assert entity_read._is_public({"id": "d", "status": "deleted", "verified": True}) is False
 
 
 def test_cache_place_co_khoa_va_co_tran():

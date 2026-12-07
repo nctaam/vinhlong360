@@ -10,14 +10,14 @@ Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **
 
 ## Toàn Văn Dữ Liệu Máy Đọc (Full Documentation)
 
-- [llms-full.txt](https://vinhlong360.vn/llms-full.txt): Bách khoa toàn thư tri thức máy đọc chi tiết chứa toàn bộ 541 thực thể kèm trạng thái hình ảnh và nguồn đối chiếu, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO.
+- [llms-full.txt](https://vinhlong360.vn/llms-full.txt): Bách khoa toàn thư tri thức máy đọc chi tiết chứa toàn bộ 539 thực thể kèm trạng thái hình ảnh và nguồn đối chiếu, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO.
 - [entity-index.json](https://vinhlong360.vn/data/entity-index.json): Tệp chỉ mục JSON cấu trúc của toàn bộ thực thể du lịch, địa danh và đặc sản.
 - [sitemap-index.xml](https://vinhlong360.vn/sitemap-index.xml): Sơ đồ trang XML chuẩn hóa gồm danh mục trang và sơ đồ ảnh.
 
 ## Thống Kê Nền Tảng
 
-- **Tổng số thực thể dữ liệu**: 541 điểm đến, di tích, ẩm thực, làng nghề, nhân vật, sản phẩm.
-- **Thực thể có ảnh tư liệu ghi nguồn kiểm chứng**: 533 thực thể (trong đó 3 thực thể có đầy đủ hồ sơ quyền và đường dẫn truy vết).
+- **Tổng số thực thể dữ liệu**: 539 điểm đến, di tích, ẩm thực, làng nghề, nhân vật, sản phẩm.
+- **Thực thể có ảnh tư liệu ghi nguồn kiểm chứng**: 531 thực thể (trong đó 3 thực thể có đầy đủ hồ sơ quyền và đường dẫn truy vết).
 - **Minh họa AI**: 0 thực thể; **minh họa đồ họa**: 0 thực thể.
 - **Lộ trình du lịch liên vùng gợi ý**: 32 tuyến chuyên đề (1–3 ngày).
 - **Đơn vị hành chính cấp cơ sở**: 124 xã/phường.
@@ -27,11 +27,11 @@ Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **
 - `place`: 125 thực thể
 - `history`: 89 thực thể
 - `product`: 69 thực thể
-- `attraction`: 63 thực thể
+- `attraction`: 62 thực thể
 - `nature`: 43 thực thể
 - `craft_village`: 36 thực thể
 - `dish`: 32 thực thể
-- `accommodation`: 27 thực thể
+- `accommodation`: 26 thực thể
 - `person`: 21 thực thể
 - `event`: 15 thực thể
 - `experience`: 12 thực thể

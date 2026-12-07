@@ -575,11 +575,15 @@ def _apply_ground_truth_overlay(e: dict) -> dict:
     return _repair_corrupted_prose(e)
 
 
+_NON_PUBLIC_STATUSES = frozenset({"provisional", "archived", "deleted"})
+
+
 def _is_public(e: dict) -> bool:
     """Entity được hiển thị công khai (listing/homepage): loại entity provisional /
-    chưa kiểm chứng (auto-learned) và các ID nằm trong PUBLISHED_V1_EXCLUSIONS."""
+    archived / deleted / chưa kiểm chứng (auto-learned) và các ID nằm trong
+    PUBLISHED_V1_EXCLUSIONS."""
     return (
-        e.get("status") != "provisional"
+        e.get("status") not in _NON_PUBLIC_STATUSES
         and e.get("verified") not in (False, 0)
         and e.get("id") not in PUBLISHED_V1_EXCLUSIONS
     )

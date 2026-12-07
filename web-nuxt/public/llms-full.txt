@@ -7,7 +7,7 @@
 - 124 đơn vị hành chính trực thuộc gồm phường và xã theo danh mục hiện hành.
 - Cấp huyện đã bãi bỏ; mọi tên gọi địa bàn cũ chỉ mang giá trị lịch sử và chỉ dẫn vùng văn hóa địa phương.
 
-## 2. Danh Mục 541 Thực Thể Và Trạng Thái Hình Ảnh
+## 2. Danh Mục 539 Thực Thể Và Trạng Thái Hình Ảnh
 
 Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng chứng truy vết đã có trong dữ liệu ứng viên; không suy diễn nguồn, tác giả hay giấy phép còn thiếu.
 
@@ -210,7 +210,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Cồn Chim](https://vinhlong360.vn/dia-diem/con-chim)
 - **Mã ID**: `con-chim` | **Phân loại**: `nature` | **Địa bàn**: xa-hoa-minh | **Tọa độ**: [9.9167, 106.4274]
-- **Địa chỉ**: Cồn Chim, Xã Hòa Minh, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:00 - 17:30 hàng ngày (cần đặt trước với ban quản lý du lịch cộng đồng) | **Chi phí/Giá**: Vé tham quan trọn gói hoạt động thực tế cộng đồng 220.000 - 350.000 đ/người (bao gồm hướng dẫn viên bản địa và 5 món ăn dân dã) | **Thời điểm gợi ý**: sáng sớm
+- **Địa chỉ**: Cồn Chim, Xã Hòa Minh, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:00 - 17:30 hàng ngày (cần đặt trước với ban quản lý du lịch cộng đồng) | **Chi phí/Giá**: Vé tham quan trọn gói hoạt động thực tế cộng đồng 220.000 - 350.000 đ/người (bao gồm hướng dẫn viên địa phương và 5 món ăn dân dã) | **Thời điểm gợi ý**: sáng sớm
 - **Nguồn đối chiếu**: https://www.sggp.org.vn/tra-vinh-du-lich-cong-dong-con-chim-duoc-nhan-giai-thuong-du-lich-asean-2025-post780369.html ; https://tuoitre.vn/5-diem-den-du-lich-nong-thon-viet-nam-tot-nhat-2026-100261127163615188.htm ; https://thanhnien.vn/check-in-mien-tay-he-ve-dan-da-thuan-tu-nhien-noi-con-chim-cuoi-dong-co-chien-185968071.htm
 - **Ảnh tư liệu ghi nguồn**: Hữu Huệ · Cổng TTĐT Trà Vinh (Bản quyền thuộc tác giả và Cổng TTĐT Trà Vinh)
 - **Tóm lược**: Cồn sinh thái trên sông Hậu thuộc tỉnh Vĩnh Long, nơi hệ sinh thái rừng ngập mặn và sông nước còn giữ nét hoang sơ.
@@ -1891,13 +1891,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Ảnh tư liệu ghi nguồn**: Huỳnh Biển · Báo Vĩnh Long (Tư liệu báo chí / Báo Vĩnh Long)
 - **Tóm lược**: Ngôi đình thần Long Hồ bước ra từ nửa đầu thế kỷ XIX với dáng vẻ của một chứng nhân lịch sử: mái ngói cổ rêu phong, sân gạch rộng dưới bóng cây đa già và tấm sắc phong năm 1852 còn vẹn nguyên trong hòm gỗ quý.
 
-#### [Chùa KompongNigrodha](https://vinhlong360.vn/dia-diem/chua-kompongnigrodha)
-- **Mã ID**: `chua-kompongnigrodha` | **Phân loại**: `attraction` | **Địa bàn**: xa-chau-thanh | **Tọa độ**: [9.8877, 106.3451]
-- **Địa chỉ**: Khóm 4 (ấp Tầm Phương), Xã Châu Thành, tỉnh Vĩnh Long | **Chi phí/Giá**: Miễn phí
-- **Nguồn đối chiếu**: https://travinh.baovinhlong.vn/van-hoa-the-thao/cong-bo-va-don-nhan-bang-xep-hang-di-tich-chua-kompong-chray-46760.html ; https://baovinhlong.com.vn/phong-su-ky-su/202508/doc-dao-chua-kompong-chray-d011555/ ; https://chauthanh.vinhlong.gov.vn/xem-chi-tiet-tin-tuc/id/316758
-- **Ảnh tư liệu ghi nguồn**: Quang Thuần · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Kompong Nigrodha (Kompongnikroth) là tên gọi Pali khác của Chùa Kompong Chrây (Chùa Hang) tại Xã Châu Thành, tỉnh Vĩnh Long — ngôi chùa Khmer khởi dựng năm 1637, xếp hạng Di tích lịch sử cấp tỉnh tháng 6/2025.
-
 #### [Cốm dẹp Trà Vinh](https://vinhlong360.vn/dia-diem/com-dep-tra-vinh)
 - **Mã ID**: `com-dep-tra-vinh` | **Phân loại**: `product` | **Địa bàn**: xa-nhi-truong | **Tọa độ**: [9.7726, 106.3746]
 - **Địa chỉ**: Ấp Ba So, Xã Nhị Trường, tỉnh Vĩnh Long | **Chi phí/Giá**: 30.000–80.000 đ/túi 500g | **OCOP**: 3 sao | **Thời điểm gợi ý**: Mùa thu hoạch lúa nếp (tháng 9-11 âm lịch), đặc biệt dịp lễ Ok Om Bok
@@ -3118,13 +3111,6 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu Cổng TTĐT Du lịch Vĩnh Long · Cổng TTĐT Du lịch Vĩnh Long (Trích dẫn tư liệu báo chí chính thống — Cổng TTĐT Du lịch Vĩnh Long)
 - **Nguồn truy vết**: https://vinhlongtourist.vn/vi/thegrandhotelvinhlong
 - **Tóm lược**: Khách sạn boutique tại 67F Võ Văn Kiệt, Phường Long Châu, mở lễ tân 24/24 cùng quầy minibar 24/7 và hạng phòng có ban công gần khu ăn uống trung tâm Vĩnh Long.
-
-#### [Coco Home](https://vinhlong360.vn/dia-diem/coco-home)
-- **Mã ID**: `coco-home` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2714, 105.9872]
-- **Địa chỉ**: Số 203A/12, ấp Hòa Quí, Xã An Bình (Cù lao An Bình), tỉnh Vĩnh Long | **Giờ mở cửa**: 07:00–18:00 hằng ngày (nhận khách lưu trú theo đặt phòng) | **Chi phí/Giá**: Từ 150.000 đ/khách (phòng quạt tập thể nhóm 10 người; vé tham quan khu cốm kẹo 5.000 đ/khách; phòng riêng liên hệ cơ sở)
-- **Nguồn đối chiếu**: https://cocohomevinhlong.vn/ ; https://vinhlongtourist.vn/vi/cch ; https://baovinhlong.com.vn/xa-hoi/du-lich/202312/cong-nhan-nha-dua-cocohome-3178506/
-- **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Nhà dừa CocoHome tại số 203A/12 ấp Hòa Quí, Xã An Bình (Cù lao An Bình), dựng từ hơn 4.000 cây dừa trên 80 năm tuổi, mở cửa cuối năm 2019 và là Điểm du lịch cấp tỉnh đầu tiên của Vĩnh Long (2021).
 
 #### [Khu tưởng niệm Cố Chủ tịch HĐBT Phạm Hùng](https://vinhlong360.vn/dia-diem/khu-tuong-niem-co-chu-tich-hdbt-pham-hung)
 - **Mã ID**: `khu-tuong-niem-co-chu-tich-hdbt-pham-hung` | **Phân loại**: `history` | **Địa bàn**: p-long-ho | **Tọa độ**: [10.1834, 105.9985]

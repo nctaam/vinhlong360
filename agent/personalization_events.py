@@ -218,7 +218,7 @@ def _canonical_area_id(entity: Mapping[str, Any]) -> str | None:
 
 
 def _is_public_entity(entity: Mapping[str, Any]) -> bool:
-    return entity.get("status") != "provisional" and entity.get("verified") not in (
+    return entity.get("status") not in ("provisional", "archived", "deleted") and entity.get("verified") not in (
         False,
         0,
     )

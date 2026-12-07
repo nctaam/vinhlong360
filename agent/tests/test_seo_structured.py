@@ -602,6 +602,11 @@ def test_listing_visible_provisional():
     assert seo._is_listing_visible({"status": "provisional"}) is False
 
 
+def test_listing_visible_archived_and_deleted():
+    assert seo._is_listing_visible({"status": "archived", "verified": True}) is False
+    assert seo._is_listing_visible({"status": "deleted", "verified": True}) is False
+
+
 def test_listing_visible_unverified():
     assert seo._is_listing_visible({"verified": False}) is False
 

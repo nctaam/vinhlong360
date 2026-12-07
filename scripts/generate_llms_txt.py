@@ -423,10 +423,18 @@ def build_llms_full_txt(entities, itineraries, verified_entities, wards, cfg=Non
     return "\n".join(lines)
 
 
+_NON_PUBLIC_STATUSES = frozenset({"provisional", "archived", "deleted"})
+
+
 def generate_llms(data_path: Path, output_dir: Path) -> dict[str, Path]:
     cfg = load_province_config()
     data = load_data(Path(data_path))
-    entities = [e for e in data.get("entities", []) if e.get("id") != "prov-1"]
+    entities = [
+        e for e in data.get("entities", [])
+        if e.get("id") != "prov-1"
+        and e.get("status") not in _NON_PUBLIC_STATUSES
+        and e.get("verified") not in (False, 0)
+    ]
     itineraries = data.get("itineraries", [])
 
     verified_entities = [e for e in entities if sourced_photo_evidence(e.get("attributes") or {}) is not None]

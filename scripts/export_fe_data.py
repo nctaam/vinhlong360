@@ -76,8 +76,21 @@ def get_place_name(entities: list, place_id: str) -> str:
     return ""
 
 
+_NON_PUBLIC_STATUSES = frozenset({"provisional", "archived", "deleted"})
+
+
+def _is_exportable_content(entity: dict) -> bool:
+    if entity.get("type") == "place":
+        return False
+    if entity.get("status") in _NON_PUBLIC_STATUSES:
+        return False
+    if entity.get("verified") in (False, 0):
+        return False
+    return True
+
+
 def export_entity_index(entities: list, places: dict, output_dir: Path | None = None):
-    content_entities = [e for e in entities if e.get("type") != "place"]
+    content_entities = [e for e in entities if _is_exportable_content(e)]
 
     items = []
     for e in content_entities:
@@ -111,7 +124,7 @@ def export_entity_index(entities: list, places: dict, output_dir: Path | None = 
 def export_areas(entities: list, output_dir: Path | None = None):
     area_counts = {}
     for e in entities:
-        if e.get("type") == "place":
+        if not _is_exportable_content(e):
             continue
         area = e.get("area", "") or "unknown"
         area_counts[area] = area_counts.get(area, 0) + 1
@@ -135,7 +148,7 @@ def export_areas(entities: list, output_dir: Path | None = None):
 def export_types(entities: list, output_dir: Path | None = None):
     type_counts = {}
     for e in entities:
-        if e.get("type") == "place":
+        if not _is_exportable_content(e):
             continue
         etype = e.get("type", "unknown")
         type_counts[etype] = type_counts.get(etype, 0) + 1

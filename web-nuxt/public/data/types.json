@@ -15,7 +15,7 @@
     "type": "attraction",
     "label": "Tham quan",
     "emoji": "📸",
-    "count": 63
+    "count": 62
   },
   {
     "type": "nature",
@@ -39,7 +39,7 @@
     "type": "accommodation",
     "label": "Lưu trú",
     "emoji": "🏨",
-    "count": 27
+    "count": 26
   },
   {
     "type": "person",

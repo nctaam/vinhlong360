@@ -1419,9 +1419,9 @@ def entity_jsonld(entity_id: str):
 
 def _is_listing_visible(entity: dict[str, Any]) -> bool:
     """An entity is listable in public collection schema unless it is explicitly
-    provisional or explicitly marked verified=False (Track-H: only surface
-    moderated public entities)."""
-    if entity.get("status") == "provisional":
+    provisional/archived/deleted or explicitly marked verified=False (Track-H:
+    only surface moderated public entities)."""
+    if entity.get("status") in ("provisional", "archived", "deleted"):
         return False
     if entity.get("verified") is False:
         return False
