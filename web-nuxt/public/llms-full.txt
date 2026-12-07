@@ -264,7 +264,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Nhà Thờ Đức Mỹ Chợ Cua, Xã Nhị Long, tỉnh Vĩnh Long | **Giờ mở cửa**: 06:00 - 18:00 các ngày trong tuần (chủ nhật có thánh lễ) | **Chi phí/Giá**: Miễn phí vào viếng
 - **Nguồn đối chiếu**: https://giaophanvinhlong.net/Ho-Dao-Duc-My.html ; https://nhomthangtienducmy.violet.vn/entry/show/entry_id/6036623 ; http://ubdkcgvn.org.vn/vi/guong-dien-hinh/tu-giong-lon-den-bai-xan-o81E01CE1.html
 - **Ảnh tư liệu ghi nguồn**: Quốc Khởi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Nhà thờ Công giáo ven sông Cổ Chiên tại xã Đức Mỹ, Càng Long — thuộc Giáo phận Vĩnh Long, Họ đạo Đức Mỹ với khoảng 1.440 giáo dân. Xây lại năm 2002, mở rộng năm 2010.
+- **Tóm lược**: Nhà thờ Công giáo ven sông Cổ Chiên tại Xã Nhị Long, tỉnh Vĩnh Long (xã Đức Mỹ, Càng Long trước 07/2025) — thuộc Giáo phận Vĩnh Long, Họ đạo Đức Mỹ với khoảng 1.440 giáo dân. Xây lại năm 2002, mở rộng năm 2010.
 
 #### [Nước mắm rươi Long Vinh](https://vinhlong360.vn/dia-diem/nuoc-mam-ruoi-long-vinh)
 - **Mã ID**: `nuoc-mam-ruoi-long-vinh` | **Phân loại**: `product` | **Địa bàn**: xa-long-vinh | **Tọa độ**: [9.5801, 106.3598]
@@ -347,7 +347,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Rừng đước Long Khánh](https://vinhlong360.vn/dia-diem/rung-duoc-long-khanh)
 - **Mã ID**: `rung-duoc-long-khanh` | **Phân loại**: `nature` | **Địa bàn**: xa-long-thanh | **Tọa độ**: [9.6380, 106.4920]
-- **Địa chỉ**: Rừng đước Long Khánh, Xã Long Thành, tỉnh Vĩnh Long | **Giờ mở cửa**: Không tìm được giờ mở cửa chính thức — khu rừng tự nhiên, có thể tham quan quanh năm | **Chi phí/Giá**: Không tìm được thông tin giá vé chính thức từ các nguồn tìm kiếm | **Thời điểm gợi ý**: Mùa mưa tháng 5–11 cây cối phát triển tươi tốt, động vật hoang dã xuất hiện nhiều hơn; có thể tham quan quanh năm
+- **Địa chỉ**: Rừng đước Long Khánh, Xã Long Thành, tỉnh Vĩnh Long | **Giờ mở cửa**: Khu rừng tự nhiên, tham quan ban ngày quanh năm | **Thời điểm gợi ý**: Mùa mưa tháng 5–11 cây cối phát triển tươi tốt, động vật hoang dã xuất hiện nhiều hơn; có thể tham quan quanh năm
 - **Nguồn đối chiếu**: https://tepbac.com/tin-tuc/full/kham-pha-rung-ngap-man-duyen-hai-tra-vinh-5488.html ; https://theleader.vn/bau-vat-cua-du-lich-tra-vinh-d20687.html
 - **Ảnh tư liệu ghi nguồn**: Hoàng Vũ · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
 - **Tóm lược**: Khu sinh thái rừng ngập mặn rộng gần 700ha tại xã Long Khánh, vùng Duyên Hải (trước 7-2025) — một trong những khu rừng đước nguyên sinh đặc trưng của Nam Bộ.
@@ -1601,7 +1601,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Phú Khương, Xã Tân Xuân, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://nhandan.vn/khoi-cong-khu-di-tich-lich-su-van-hoa-cach-mang-bung-lac-dia-va-khoi-dong-ton-tao-dinh-phu-le-post874633.html ; https://phuongnam.vanhoavaphattrien.vn/ben-trethem-ba-di-tich-lich-su-van-hoa-cap-tinh-a2350.html
 - **Ảnh tư liệu ghi nguồn**: Thành Châu · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Căn cứ cách mạng 153 ha tại ấp Phú Khương, xã Phú Lễ, Ba Tri — vùng đất trũng hiểm trở làm căn cứ địa từ khi có Đảng ở Ba Tri (1930).
+- **Tóm lược**: Căn cứ cách mạng 153 ha tại ấp Phú Khương, Xã Tân Xuân, tỉnh Vĩnh Long (xã Phú Lễ, Ba Tri trước 07/2025) — vùng đất trũng hiểm trở làm căn cứ địa từ khi có Đảng ở Ba Tri (1930).
 
 #### [Bún nước lèo Trà Vinh](https://vinhlong360.vn/dia-diem/bun-nuoc-leo-tra-vinh)
 - **Mã ID**: `bun-nuoc-leo-tra-vinh` | **Phân loại**: `dish` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9288, 106.3427]
@@ -1629,7 +1629,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Cồn Ốc, Xã Phước Long, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:30 - 17:00
 - **Nguồn đối chiếu**: https://langngheviet.com.vn/lang-nghe-dan-gio-cong-dua-hung-phong-giong-trom-ben-tre-bao-ton-gia-tri-nghe-truyen-thong-19372.html ; https://vietnamtourism.gov.vn/post/29348
 - **Ảnh tư liệu ghi nguồn**: Thành Châu · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: 1 kg cọng dừa ra 10-12 chiếc giỏ — hơn 500 hộ trên Cồn Ốc (Hưng Phong, Giồng Trôm) giữ nghề đan giỏ từ năm 1992.
+- **Tóm lược**: 1 kg cọng dừa ra 10-12 chiếc giỏ — hơn 500 hộ trên Cồn Ốc, Xã Phước Long, tỉnh Vĩnh Long (xã Hưng Phong, Giồng Trôm trước 07/2025) giữ nghề đan giỏ từ năm 1992.
 
 #### [Kẹo dừa Bến Tre](https://vinhlong360.vn/dia-diem/keo-dua-ben-tre)
 - **Mã ID**: `keo-dua-ben-tre` | **Phân loại**: `product` | **Địa bàn**: p-ben-tre | **Tọa độ**: [10.2415, 106.3759]
@@ -1795,7 +1795,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Cồn Ốc, Xã Phước Long, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:00 - 18:00 hàng ngày | **Chi phí/Giá**: Miễn phí tham quan cảnh quan cồn; vé phà Hưng Phong 3.000 - 5.000 đ/lượt | **Thời điểm gợi ý**: tháng 11–4
 - **Nguồn đối chiếu**: https://www.sggp.org.vn/vua-dua-xu-cu-lao-post197246.html ; https://tuoitre.vn/ben-tre-khanh-thanh-pha-hung-phong-316878.htm ; https://tuoitre.vn/nhung-vuon-dua-50-trieu-59753.htm
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Cồn nổi lớn nhất sông Hàm Luông — 647 ha trải dài 8,3 km thuộc xã Hưng Phong, Giồng Trôm — nơi vườn dừa ông Đỗ Thành Thưởng giữ hơn 20 giống dừa khác nhau.
+- **Tóm lược**: Cồn nổi lớn nhất sông Hàm Luông — 647 ha trải dài 8,3 km thuộc Xã Phước Long, tỉnh Vĩnh Long (xã Hưng Phong, Giồng Trôm trước 07/2025) — nơi vườn dừa ông Đỗ Thành Thưởng giữ hơn 20 giống dừa khác nhau.
 
 #### [Cồn Tiên](https://vinhlong360.vn/dia-diem/con-tien)
 - **Mã ID**: `con-tien` | **Phân loại**: `nature` | **Địa bàn**: xa-tan-phu | **Tọa độ**: [10.2894, 106.1828]
@@ -2223,7 +2223,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Sơn Châu, Xã Phú Phụng, tỉnh Vĩnh Long | **Chi phí/Giá**: Có phí (liên hệ)
 - **Nguồn đối chiếu**: https://dongkhoi.baovinhlong.vn/-danh-thuc-tiem-nang-du-lich-27022015-a33348.html ; https://tuoitre.vn/kham-pha-vuong-quoc-trai-cay-hoa-kieng-mua-tet-585978.htm ; https://dulichvn.org.vn/index.php/item/32373
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Khu sinh thái dã ngoại 20.000 m² tại ấp Sơn Châu, xã Sơn Định, Chợ Lách — vườn sầu riêng, bưởi da xanh, chôm chôm, nhà sàn kiểu nhà rong, đờn ca tài tử.
+- **Tóm lược**: Khu sinh thái dã ngoại 20.000 m² tại ấp Sơn Châu, Xã Phú Phụng, tỉnh Vĩnh Long (xã Sơn Định, Chợ Lách trước 07/2025) — vườn sầu riêng, bưởi da xanh, chôm chôm, nhà sàn kiểu nhà rong, đờn ca tài tử.
 
 #### [Mứt me Cái Vồn](https://vinhlong360.vn/dia-diem/mut-me-cai-von)
 - **Mã ID**: `mut-me-cai-von` | **Phân loại**: `dish` | **Địa bàn**: p-cai-von | **Tọa độ**: [10.0654, 105.8073]
@@ -2611,7 +2611,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Bánh tráng nem Cù Lao Mây, Xã Lục Sĩ Thành, tỉnh Vĩnh Long | **Chi phí/Giá**: 25.000 – 45.000 VNĐ/xấp (50 bánh) | **OCOP**: 3 sao
 - **Nguồn đối chiếu**: https://www.vietnamplus.vn/vinh-long-lam-moi-thuong-hieu-banh-trang-cu-lao-may-tram-nam-tuoi-post1094009.vnp ; https://vinhlongtourist.vn/vi/detailnews/?t=banh-trang-cu-lao-may&id=news_11392 ; https://nhandan.vn/lang-nghe-banh-trang-cu-lao-may-post792060.html
 - **Ảnh tư liệu ghi nguồn**: Hồng Hạnh · Báo Vĩnh Long (Tư liệu báo chí / Báo Vĩnh Long)
-- **Tóm lược**: Bánh tráng nem Cù Lao Mây — làng nghề hơn 100 năm tuổi tại xã Lục Sỹ Thành, Trà Ôn — tráng bằng hơi nước 10 giây, dẻo mỏng đặc trưng.
+- **Tóm lược**: Bánh tráng nem Cù Lao Mây — làng nghề hơn 100 năm tuổi tại Xã Lục Sĩ Thành, tỉnh Vĩnh Long (vùng Trà Ôn trước 07/2025) — tráng bằng hơi nước 10 giây, dẻo mỏng đặc trưng.
 
 #### [Cơm dừa sấy Bến Tre](https://vinhlong360.vn/dia-diem/com-dua-say-ben-tre)
 - **Mã ID**: `com-dua-say-ben-tre` | **Phân loại**: `product` | **Địa bàn**: p-an-hoi | **Tọa độ**: [10.2112, 106.3735]
@@ -2684,7 +2684,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Đường Nguyễn Đình Chiểu, Phường An Hội, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://giacngo.vn/ben-tre-dung-hoat-dong-9-ban-tri-su-ghpgvn-huyen-thanh-pho-va-trao-quyet-dinh-tru-tri-chua-vien-minh-post76374.html ; https://baovinhlong.com.vn/thoi-su/202605/tham-chuc-mung-cac-co-so-phat-giao-nhan-dai-le-phat-dan-nam-2026-c651f23/
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Dựng năm 1874 trên nền miếu thờ Quan Công, chùa Viên Minh rộng 3.358 m² giữa phường An Hội. Đây là một trong các ngôi chùa Bắc tông lâu đời nhất Bến Tre — bên trong còn giữ hai pho tượng Phật Di Đà và Thích Ca cốt bằng nan tre.
+- **Tóm lược**: Dựng năm 1874 trên nền miếu thờ Quan Công, chùa Viên Minh rộng 3.358 m² giữa phường An Hội. Đây là một trong các ngôi chùa Bắc tông lâu đời của vùng Bến Tre cũ — bên trong còn giữ hai pho tượng Phật Di Đà và Thích Ca cốt bằng nan tre.
 
 #### [Chùa Pháp Tam](https://vinhlong360.vn/dia-diem/chua-phap-tam)
 - **Mã ID**: `chua-phap-tam` | **Phân loại**: `history` | **Địa bàn**: p-phu-khuong | **Tọa độ**: [10.2523, 106.3720]
@@ -2712,7 +2712,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Phú Khương, Xã Tân Xuân, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:00–17:00 hàng ngày
 - **Nguồn đối chiếu**: https://www.vietnamplus.vn/kham-pha-kien-truc-doc-dao-cua-dinh-phu-le-gan-200-nam-tuoi-o-ben-tre-post968285.vnp ; https://nhandan.vn/khoi-cong-khu-di-tich-lich-su-van-hoa-cach-mang-bung-lac-dia-va-khoi-dong-ton-tao-dinh-phu-le-post874633.html ; https://thvl.vn/diem-den-van-hoa-doc-dao-kien-truc-nghe-thuat-dinh-phu-le.html
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Vua Minh Mạng cho phép lập đình năm 1826, vua Tự Đức sắc phong Thành hoàng Bổn cảnh năm 1852 — đình Phú Lễ ở vùng Ba Tri (trước 7-2025) Đây là một trong các ngôi đình gỗ sơn son thếp vàng còn nguyên vẹn nhất Bến Tre, di tích cấp quốc gia từ 1993.
+- **Tóm lược**: Vua Minh Mạng cho phép lập đình năm 1826, vua Tự Đức sắc phong Thành hoàng Bổn cảnh năm 1852 — đình Phú Lễ tại Xã Tân Xuân, tỉnh Vĩnh Long (xã Phú Lễ, vùng Ba Tri trước 07/2025). Đây là một trong các ngôi đình gỗ sơn son thếp vàng còn nguyên vẹn nhất vùng Bến Tre, di tích cấp quốc gia từ 1993.
 
 #### [Khu di tích mộ và đền thờ Phan Thanh Giản](https://vinhlong360.vn/dia-diem/khu-di-tich-mo-va-den-tho-phan-thanh-gian)
 - **Mã ID**: `khu-di-tich-mo-va-den-tho-phan-thanh-gian` | **Phân loại**: `history` | **Địa bàn**: xa-bao-thanh | **Tọa độ**: [10.0639, 106.6711]
@@ -2735,14 +2735,14 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Đường Lê Lợi, Phường Trà Vinh, tỉnh Vĩnh Long | **Giờ mở cửa**: 06:00 - 18:00
 - **Nguồn đối chiếu**: https://baocantho.com.vn/chua-ong-met-a12649.html ; https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/chua-ong-met-di-tich-cap-quoc-gia-o-tinh-tra-vinh-1143505.vov
 - **Ảnh tư liệu ghi nguồn**: Huỳnh Phúc Hậu · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Tương truyền có từ năm 642, chùa Ông Mẹt — Bodhisálaràja — là cổ tự lâu đời nhất Trà Vinh, nằm trên đường Lê Lợi giữa lòng thành phố.
+- **Tóm lược**: Tương truyền có từ năm 642, chùa Ông Mẹt — Bodhisálaràja — là cổ tự lâu đời nhất Trà Vinh, nằm trên đường Lê Lợi, Phường Trà Vinh, tỉnh Vĩnh Long.
 
 #### [Chùa Lò Gạch](https://vinhlong360.vn/dia-diem/chua-lo-gach)
 - **Mã ID**: `chua-lo-gach` | **Phân loại**: `history` | **Địa bàn**: xa-song-loc | **Tọa độ**: [9.8871, 106.2743]
 - **Địa chỉ**: Ấp Ba Se A, Xã Song Lộc, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://dantocphattrien.vietnamnet.vn/bo-luy-chua-lo-gach-di-tich-khao-co-doc-dao-o-tra-vinh-1610684111522.htm ; https://www.vietnamplus.vn/cong-bo-ket-qua-khao-co-hoc-khu-di-tich-chua-lo-gach-o-tra-vinh-post437257.vnp ; https://baochinhphu.vn/phat-hien-them-nhieu-dau-tich-van-hoa-oc-eo-tai-tra-vinh-102218405.htm
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Lá vàng khắc hình voi từ thế kỷ 8–9 nằm dưới nền ngôi chùa — năm 2008 thợ đào móng ở chùa Lò Gạch (Padumavansa Kompong Thmo) tình cờ phát hiện di vật hậu Óc Eo tại xã Lương Hòa, Châu Thành, Trà Vinh. Bờ lũy gạch 20 × 14 m quanh di tích là công trình phòng thủ lớn nhất từng tìm thấy ở Tây Nam Bộ, được công nhận Di tích Khảo cổ cấp Quốc gia năm 2017.
+- **Tóm lược**: Lá vàng khắc hình voi từ thế kỷ 8–9 nằm dưới nền ngôi chùa — năm 2008 thợ đào móng ở chùa Lò Gạch (Padumavansa Kompong Thmo) tình cờ phát hiện di vật hậu Óc Eo tại Xã Song Lộc, tỉnh Vĩnh Long (xã Lương Hòa, Châu Thành, Trà Vinh trước 07/2025). Bờ lũy gạch 20 × 14 m quanh di tích là công trình phòng thủ lớn nhất từng tìm thấy ở Tây Nam Bộ, được công nhận Di tích Khảo cổ cấp Quốc gia năm 2017.
 
 #### [Đình Long Đức](https://vinhlong360.vn/dia-diem/dinh-long-duc)
 - **Mã ID**: `dinh-long-duc` | **Phân loại**: `history` | **Địa bàn**: p-tra-vinh | **Tọa độ**: [9.9344, 106.3408]
@@ -2962,7 +2962,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Khu lưu niệm Trương Vĩnh Ký, Xã Vĩnh Thành, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://tuoitre.vn/khanh-thanh-tuong-dong-truong-vinh-ky-tai-ben-tre-414451.htm ; https://thanhnien.vn/khanh-thanh-tuong-truong-vinh-ky-185106601.htm
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Khu lưu niệm Petrus Trương Vĩnh Ký tại xã Vĩnh Thành, Chợ Lách — quê hương của nhà bác học thông thạo 26 ngôn ngữ. Thuộc Làng Văn hóa du lịch Chợ Lách.
+- **Tóm lược**: Khu lưu niệm Petrus Trương Vĩnh Ký tại Xã Vĩnh Thành, tỉnh Vĩnh Long (vùng Chợ Lách trước 07/2025) — quê hương của nhà bác học thông thạo 26 ngôn ngữ. Thuộc Làng Văn hóa du lịch Chợ Lách.
 
 #### [Tượng đài Chiến thắng Mậu Thân (Công viên Mậu Thân)](https://vinhlong360.vn/dia-diem/tuong-dai-chien-thang-mau-than-vinh-long)
 - **Mã ID**: `tuong-dai-chien-thang-mau-than-vinh-long` | **Phân loại**: `history` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2340, 105.9645]
@@ -3095,14 +3095,14 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Xã An Bình, tỉnh Vĩnh Long | **Chi phí/Giá**: 50.000-90.000 đ/kg tại vườn
 - **Nguồn đối chiếu**: https://vinhlongtourist.vn/vi/detailnews/?t=mua-mang-cut-da-ve-tren-dat-vinh-long&id=news_11312 ; https://baovinhlong.com.vn/kinh-te/nong-nghiep/202305/thu-nhap-gan-300-trieu-dong-tu-100-goc-mang-cut-3166926/
 - **Ảnh tư liệu ghi nguồn**: Ngọc Trảng · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Măng cụt vườn cù lao An Bình, xã Bình Hòa Phước, Long Hồ — vỏ tím sẫm mỏng, múi trắng ngọt thanh, mùa chín tháng 6-8 dương lịch.
+- **Tóm lược**: Măng cụt vườn cù lao An Bình, Xã An Bình, tỉnh Vĩnh Long (xã Bình Hòa Phước, Long Hồ trước 07/2025) — vỏ tím sẫm mỏng, múi trắng ngọt thanh, mùa chín tháng 6-8 dương lịch.
 
 #### [Di chỉ khảo cổ học Thành Mới](https://vinhlong360.vn/dia-diem/di-chi-khao-co-hoc-thanh-moi)
 - **Mã ID**: `di-chi-khao-co-hoc-thanh-moi` | **Phân loại**: `history` | **Địa bàn**: xa-trung-hiep | **Tọa độ**: [10.1107, 106.1231]
 - **Địa chỉ**: Di chỉ khảo cổ học Thành Mới, Xã Trung Hiệp, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://thvl.vn/di-chi-khao-co-hoc-thanh-moi.html ; https://thanhnien.vn/thanh-moi-vang-la-xuat-hien-sau-moi-con-mua-1851481830.htm ; https://baovinhlong.com.vn/van-hoa-giai-tri/201910/nhung-tang-tram-tich-van-hoa-o-vinh-long-ky-2-nhung-van-de-moi-tu-lop-tram-tich-co-2971264/index.htm
 - **Ảnh tư liệu ghi nguồn**: Thanh Đức · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Mảnh gốm, công cụ đá và cấu trúc nền móng niên đại thế kỷ I đến VI sau Công nguyên — di chỉ Thành Mới ở xã Trung Hiệp, Vũng Liêm Đây là một trong các dấu vết văn hóa Óc Eo hiếm hoi trên đất Vĩnh Long.
+- **Tóm lược**: Mảnh gốm, công cụ đá và cấu trúc nền móng niên đại thế kỷ I đến VI sau Công nguyên — di chỉ Thành Mới tại Xã Trung Hiệp, tỉnh Vĩnh Long (vùng Vũng Liêm trước 07/2025). Đây là một trong các dấu vết văn hóa Óc Eo hiếm hoi trên đất Vĩnh Long.
 
 #### [Nghĩa Trủng miếu](https://vinhlong360.vn/dia-diem/nghia-trung-mieu)
 - **Mã ID**: `nghia-trung-mieu` | **Phân loại**: `history` | **Địa bàn**: p-phuoc-hau | **Tọa độ**: [10.2224, 105.9634]
@@ -3160,7 +3160,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Nguồn đối chiếu**: https://www.sggp.org.vn/tram-nam-huong-com-ba-so-post233217.html ; https://baovinhlong.com.vn/giai-tri/am-thuc/201611/lang-com-dep-ba-so-2757504/ ; https://tuoitre.vn/com-dep-thom-ngay-le-cung-trang-580147.htm
 - **Ảnh tư liệu ghi nguồn**: Ảnh tư liệu SGGP · Báo Sài Gòn Giải Phóng (Trích dẫn tư liệu báo chí chính thống — Báo Sài Gòn Giải Phóng)
 - **Nguồn truy vết**: https://www.sggp.org.vn/tram-nam-huong-com-ba-so-post233217.html
-- **Tóm lược**: Rằm tháng 10 âm lịch, tiếng chày giã nếp rộn ràng khắp ấp Ba So, xã Nhị Trường, Cầu Ngang — hơn 50 hộ Khmer rang nếp non trong nồi đất rồi giã nhanh trong hai phút cho hạt dẹp mỏng, thoảng mùi khói và hương lúa mới. Cốm dẹp là lễ vật cúng thần Mặt Trăng trong lễ Ok Om Bok, nghề truyền hơn trăm năm từ cha sang con.
+- **Tóm lược**: Rằm tháng 10 âm lịch, tiếng chày giã nếp rộn ràng khắp ấp Ba So, Xã Nhị Trường, tỉnh Vĩnh Long (vùng Cầu Ngang trước 07/2025) — hơn 50 hộ Khmer rang nếp non trong nồi đất rồi giã nhanh trong hai phút cho hạt dẹp mỏng, thoảng mùi khói và hương lúa mới. Cốm dẹp là lễ vật cúng thần Mặt Trăng trong lễ Ok Om Bok, nghề truyền hơn trăm năm từ cha sang con.
 
 #### [Chùa Giác Linh](https://vinhlong360.vn/dia-diem/chua-giac-linh)
 - **Mã ID**: `chua-giac-linh` | **Phân loại**: `history` | **Địa bàn**: xa-my-long | **Tọa độ**: [9.8184, 106.4562]
@@ -3253,7 +3253,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Long Hòa 2, Xã Phú Thuận, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://dantocmiennui.baotintuc.vn/ben-tre-co-dinh-lang-thu-5-duoc-cong-nhan-di-tich-kien-truc-nghe-thuat-cap-quoc-gia-post140148.html ; https://baovanhoa.vn/van-hoa/xep-hang-dinh-long-phung-la-di-tich-kien-truc-nghe-thuat-cap-quoc-gia-244577.html
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Dựng từ năm 1833 bằng cây lá, Đình Long Phụng ở ấp Long Hòa 2 (xã Long Định, Bình Đại) vẫn giữ hai sắc phong vua Tự Đức ban năm 1852 — ngôi đình thứ năm của Bến Tre nhận danh hiệu Di tích Kiến trúc Nghệ thuật cấp quốc gia (6/2018).
+- **Tóm lược**: Dựng từ năm 1833 bằng cây lá, Đình Long Phụng ở ấp Long Hòa 2, Xã Phú Thuận, tỉnh Vĩnh Long (xã Long Định, Bình Đại trước 07/2025) vẫn giữ hai sắc phong vua Tự Đức ban năm 1852 — ngôi đình thứ năm của Bến Tre nhận danh hiệu Di tích Kiến trúc Nghệ thuật cấp quốc gia (6/2018).
 
 #### [Đình Vang Quới](https://vinhlong360.vn/dia-diem/dinh-vang-quoi)
 - **Mã ID**: `dinh-vang-quoi` | **Phân loại**: `history` | **Địa bàn**: xa-loc-thuan | **Tọa độ**: [10.2356, 106.5743]
@@ -3309,7 +3309,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Rừng ngập mặn Thạnh Phong, Xã Thạnh Phong, tỉnh Vĩnh Long | **Chi phí/Giá**: Miễn phí
 - **Nguồn đối chiếu**: https://nbca.gov.vn/khu-bao-ve-canh-quan-thanh-phu-ben-tre-2/ ; https://bvhttdl.gov.vn/ben-tre-tiem-nang-phat-trien-du-lich-duoi-tan-rung-20230518081454929.htm
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Khu rừng ngập mặn ven biển tại xã Thạnh Phong, Thạnh Phú — thuộc Khu bảo vệ cảnh quan Thạnh Phú (2.584 ha), nơi trú ngụ của 152 loài chim và 88 loài thực vật.
+- **Tóm lược**: Khu rừng ngập mặn ven biển tại Xã Thạnh Phong, tỉnh Vĩnh Long (vùng Thạnh Phú trước 07/2025) — thuộc Khu bảo vệ cảnh quan Thạnh Phú (2.584 ha), nơi trú ngụ của 152 loài chim và 88 loài thực vật.
 
 #### [Bộ salon tre OCOP Trì Cảnh](https://vinhlong360.vn/dia-diem/bo-salon-tre-ocop-tri-canh)
 - **Mã ID**: `bo-salon-tre-ocop-tri-canh` | **Phân loại**: `product` | **Địa bàn**: xa-ham-giang | **Tọa độ**: [9.6578, 106.2652]
@@ -3840,7 +3840,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 ### [Thư giãn và tái tạo sức khỏe 2 ngày](https://vinhlong360.vn/lich-trinh/wellness-2-ngay)
 - **Mã lộ trình**: `wellness-2-ngay` | **Thời lượng**: 2 ngày | **Số điểm dừng**: 4
-- **Mô tả hành trình**: 2 ngày wellness phục hồi sức khỏe: tập yoga đón bình minh trên sàn gỗ bờ sông Cổ Chiên, ăn các món chay thực dưỡng, ngâm chân thảo dược sả gừng, chèo xuồng tịnh dưỡng và tắm mát bên dòng sông Cổ Chiên trong lành.
+- **Mô tả hành trình**: 2 ngày thư giãn và phục hồi sức khỏe: tập yoga đón bình minh trên sàn gỗ bờ sông Cổ Chiên, ăn các món chay thực dưỡng, ngâm chân thảo dược sả gừng, chèo xuồng tịnh dưỡng và tắm mát bên dòng sông Cổ Chiên trong lành.
 - **Các điểm dừng tiêu biểu**:  → Cù lao An Bình →  → 
 
 ### [Tuyến đạp xe cù lao An Bình 1 ngày](https://vinhlong360.vn/lich-trinh/dap-xe-1-ngay)
