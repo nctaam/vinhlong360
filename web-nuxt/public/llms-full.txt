@@ -1650,7 +1650,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Giồng Thanh Bạch, Phường Trà Ôn (xã Thiện Mỹ trước đây), tỉnh Vĩnh Long | **Giờ mở cửa**: 7:00–17:00 | **Chi phí/Giá**: Miễn phí
 - **Nguồn đối chiếu**: https://baovinhlong.com.vn/multimedia/202502/dac-sac-le-hoi-lang-ong-tien-quan-thong-che-dieu-bat-1dc30aa/ ; https://baovinhlong.com.vn/the-thao/201402/tra-on-be-mac-hoi-thao-le-hoi-lang-ong-thong-che-dieu-bat-2553028/ ; https://baovinhlong.com.vn/the-thao/201402/tra-on-khai-mac-giai-the-thao-le-hoi-lang-ong-thong-che-dieu-bat-2553029/
 - **Ảnh tư liệu ghi nguồn**: Thành Duy · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn diễn ra vào mùng 3–4 tháng Giêng âm lịch tại ấp Giồng Thanh Bạch, xã Thiện Mỹ, được công nhận Di sản phi vật thể quốc gia.
+- **Tóm lược**: Lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn diễn ra vào mùng 3–4 tháng Giêng âm lịch tại ấp Giồng Thanh Bạch, Phường Trà Ôn (xã Thiện Mỹ trước 07/2025), được công nhận Di sản phi vật thể quốc gia.
 
 #### [Đi chợ nổi Trà Ôn lúc rạng sáng](https://vinhlong360.vn/dia-diem/cho-noi-tra-on)
 - **Mã ID**: `cho-noi-tra-on` | **Phân loại**: `experience` | **Địa bàn**: xa-luc-si-thanh | **Tọa độ**: [10.0040, 105.9440]
@@ -1734,11 +1734,11 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: 700.000 cá thể chim trú ngụ trên 67 ha rừng ven sông Ba Lai — sân chim Vàm Hồ ở Ba Tri là khu bảo tồn loài-sinh cảnh lớn nhất Bến Tre, với hơn 120 loài gồm cò trắng, vạc xám, cồng cộc, diệc xám, quắm trắng.
 
 #### [Nhà dừa CocoHome](https://vinhlong360.vn/dia-diem/nha-dua-cocohome)
-- **Mã ID**: `nha-dua-cocohome` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2713, 105.9871]
-- **Địa chỉ**: 203A/12 ấp Hòa Quí, Xã An Bình, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:30 - 17:30 (Mở cửa tham quan và ẩm thực hàng ngày) | **Chi phí/Giá**: Liên hệ trực tiếp cơ sở để biết giá vé và giá phòng theo mùa.
-- **Nguồn đối chiếu**: https://vinhlongtourist.vn/vi/cch ; https://cocohomevinhlong.vn/
+- **Mã ID**: `nha-dua-cocohome` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2714, 105.9872]
+- **Địa chỉ**: 203A/12 ấp Hòa Quí, Xã An Bình, tỉnh Vĩnh Long | **Giờ mở cửa**: 07:30 - 17:30 (Mở cửa tham quan và ẩm thực hàng ngày) | **Chi phí/Giá**: Từ 150.000 đ/khách (phòng tập thể nhóm; vé tham quan khu cốm kẹo 5.000 đ/khách; phòng riêng liên hệ cơ sở)
+- **Nguồn đối chiếu**: https://vinhlongtourist.vn/vi/cch ; https://cocohomevinhlong.vn/ ; https://baovinhlong.com.vn/xa-hoi/du-lich/202312/cong-nhan-nha-dua-cocohome-3178506/
 - **Ảnh tư liệu ghi nguồn**: Thành Châu · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
-- **Tóm lược**: Nhà dừa CocoHome tại số 203A/12 ấp Hòa Quí, Xã An Bình (Cù lao An Bình), tỉnh Vĩnh Long — công trình nhà ba gian làm từ hơn 4.000 cây dừa lão, mở cửa đón khách tham quan và trải nghiệm miệt vườn.
+- **Tóm lược**: Nhà dừa CocoHome tại số 203A/12 ấp Hòa Quí, Xã An Bình (Cù lao An Bình), tỉnh Vĩnh Long — công trình nhà ba gian làm từ hơn 4.000 cây dừa lão trên 80 năm tuổi, được công nhận Điểm du lịch cấp tỉnh đầu tiên của Vĩnh Long (QĐ 1397/QĐ-UBND, 2021).
 
 #### [Xã Hậu Lộc](https://vinhlong360.vn/dia-diem/xa-hau-loc)
 - **Mã ID**: `xa-hau-loc` | **Phân loại**: `place` | **Địa bàn**: xa-hau-loc | **Tọa độ**: [10.0619, 105.9481]
@@ -1814,7 +1814,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Chùa Hang (Kompong Chrây)](https://vinhlong360.vn/dia-diem/chua-hang-kompong-chray)
 - **Mã ID**: `chua-hang-kompong-chray` | **Phân loại**: `history` | **Địa bàn**: xa-chau-thanh | **Tọa độ**: [9.8877, 106.3451]
-- **Địa chỉ**: Chùa Hang (Kompong Chrây), Xã Châu Thành, tỉnh Vĩnh Long | **Giờ mở cửa**: 7:00–17:00 | **Chi phí/Giá**: Miễn phí | **Thời điểm gợi ý**: sáng sớm hoặc chiều mát
+- **Địa chỉ**: Khóm 4 (ấp Tầm Phương), Xã Châu Thành, tỉnh Vĩnh Long | **Giờ mở cửa**: 7:00–17:00 | **Chi phí/Giá**: Miễn phí | **Thời điểm gợi ý**: sáng sớm hoặc chiều mát
 - **Nguồn đối chiếu**: https://tuoitre.vn/tham-chua-hang-516400.htm ; https://baovinhlong.com.vn/phong-su-anh/202606/chum-anh-ngam-dan-co-trang-tao-hinh-song-dong-o-chua-hang-24a6cff/ ; https://plo.vn/chua-kompong-chray-ve-dep-kien-truc-khmer-va-net-tinh-lang-giua-long-tra-vinh-post830377.html
 - **Ảnh tư liệu ghi nguồn**: Hữu Huệ · Cổng TTĐT Trà Vinh (Tư liệu chính thống / Cổng TTĐT Trà Vinh)
 - **Nguồn truy vết**: https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_ch%C3%B9a_Hang_(Tr%C3%A0_Vinh).jpg
@@ -2065,7 +2065,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Số 70 đường Trần Phú, Phường Phước Hậu, tỉnh Vĩnh Long | **Giờ mở cửa**: 05:30–20:00 hàng ngày | **Chi phí/Giá**: Miễn phí
 - **Nguồn đối chiếu**: https://giacngo.vn/vinh-long-trang-nghiem-dai-le-phat-dan-phat-lich-2567-tai-chua-giac-thien-post67188.html ; https://giacngo.vn/vinh-long-ban-tri-su-ghpgvn-tinh-to-chuc-phien-hop-thuong-ky-tai-chua-giac-thien-post68987.html
 - **Ảnh tư liệu ghi nguồn**: Nguyễn Hải · Báo Vĩnh Long (Tư liệu báo chí / Báo Vĩnh Long)
-- **Tóm lược**: Ngôi cổ tự Bắc tông khởi dựng năm 1906 tại số 70 Trần Phú, Phường Phước Hậu — hiện là Văn phòng Ban Trị sự Giáo hội Phật giáo Việt Nam tỉnh Vĩnh Long.
+- **Tóm lược**: Ngôi chùa cổ Bắc tông khởi dựng năm 1906 tại số 70 Trần Phú, Phường Phước Hậu — hiện là Văn phòng Ban Trị sự Giáo hội Phật giáo Việt Nam tỉnh Vĩnh Long.
 
 #### [Bún Nước Lèo Cây Sung](https://vinhlong360.vn/dia-diem/bun-nuoc-leo-cay-sung-tra-vinh)
 - **Mã ID**: `bun-nuoc-leo-cay-sung-tra-vinh` | **Phân loại**: `restaurant` | **Địa bàn**: p-nguyet-hoa | **Tọa độ**: [9.9152, 106.3151]
@@ -2292,7 +2292,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Cơ sở Phật giáo tại ấp Rạch Mát, Xã Nhị Long (khu vực Càng Long, Trà Vinh trước tháng 7/2025), nơi Đại đức Thích Minh Trí trụ trì, an vị tôn tượng Tam thế Phật năm 2025 và thường xuyên vận động xây cầu nông thôn.
 
 #### [Vườn chôm chôm ông Chín Hoán](https://vinhlong360.vn/dia-diem/vuon-chom-chom-ong-chin-hoan)
-- **Mã ID**: `vuon-chom-chom-ong-chin-hoan` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2436, 105.9593]
+- **Mã ID**: `vuon-chom-chom-ong-chin-hoan` | **Phân loại**: `attraction` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2808, 105.9977]
 - **Địa chỉ**: Khu vực Bình Hòa Phước cũ, Xã An Bình (Cù lao An Bình), tỉnh Vĩnh Long | **Thời điểm gợi ý**: sáng sớm hoặc chiều mát
 - **Nguồn đối chiếu**: https://danviet.vn/miet-vuon-chin-do-chom-chom-ngot-mat-7777620137-d387655.html ; https://baovinhlong.com.vn/nhip-song-dong-bang/202511/trai-nghiem-miet-vuon-song-nuoc-o-cu-lao-an-binh-34a03cf/
 - **Ảnh tư liệu ghi nguồn**: Quang Thuần · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
@@ -2735,7 +2735,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Đường Lê Lợi, Phường Trà Vinh, tỉnh Vĩnh Long | **Giờ mở cửa**: 06:00 - 18:00
 - **Nguồn đối chiếu**: https://baocantho.com.vn/chua-ong-met-a12649.html ; https://vovworld.vn/vi-VN/viet-nam-dat-nuoc-con-nguoi/chua-ong-met-di-tich-cap-quoc-gia-o-tinh-tra-vinh-1143505.vov
 - **Ảnh tư liệu ghi nguồn**: Huỳnh Phúc Hậu · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Tương truyền có từ năm 642, chùa Ông Mẹt — Bodhisálaràja — là cổ tự lâu đời nhất Trà Vinh, nằm trên đường Lê Lợi, Phường Trà Vinh, tỉnh Vĩnh Long.
+- **Tóm lược**: Tương truyền có từ năm 642, chùa Ông Mẹt — Bodhisálaràja — là ngôi chùa cổ lâu đời nhất vùng Trà Vinh, nằm trên đường Lê Lợi, Phường Trà Vinh, tỉnh Vĩnh Long.
 
 #### [Chùa Lò Gạch](https://vinhlong360.vn/dia-diem/chua-lo-gach)
 - **Mã ID**: `chua-lo-gach` | **Phân loại**: `history` | **Địa bàn**: xa-song-loc | **Tọa độ**: [9.8871, 106.2743]
@@ -2798,14 +2798,14 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Mỹ Hưng, Phường Cái Vồn, tỉnh Vĩnh Long | **Chi phí/Giá**: Miễn phí
 - **Nguồn đối chiếu**: https://thvl.vn/chua-bo-de.html ; https://phatgiao.org.vn/tham-chua-bo-de-o-vinh-long-d31456.html
 - **Ảnh tư liệu ghi nguồn**: Trần Phước · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Cổ tự dựng từ giữa thế kỷ XIX tại ấp Mỹ Hưng (xã Mỹ Hòa cũ, nay thuộc Phường Cái Vồn), là nơi thành lập Chi bộ Đảng đầu tiên của xã Mỹ Hòa năm 1936 và được xếp hạng Di tích cấp tỉnh năm 2003.
+- **Tóm lược**: Ngôi chùa cổ dựng từ giữa thế kỷ XIX tại ấp Mỹ Hưng (xã Mỹ Hòa cũ, nay thuộc Phường Cái Vồn), là nơi thành lập Chi bộ Đảng đầu tiên của xã Mỹ Hòa năm 1936 và được xếp hạng Di tích cấp tỉnh năm 2003.
 
 #### [Chùa Long Khánh](https://vinhlong360.vn/dia-diem/chua-long-khanh)
 - **Mã ID**: `chua-long-khanh` | **Phân loại**: `history` | **Địa bàn**: p-thanh-duc | **Tọa độ**: [10.2438, 106.0044]
 - **Địa chỉ**: Số 28 đường 8/3, Phường Thanh Đức, tỉnh Vĩnh Long
 - **Nguồn đối chiếu**: https://thvl.vn/chua-long-khanh.html ; https://khonggianthuonghieu.vinhlong.gov.vn/vi/san-pham/chua-long-khanh-p10553
 - **Ảnh tư liệu ghi nguồn**: Thanh Hòa · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Chùa Long Khánh tại số 28 đường 8/3, phường Thanh Đức, tỉnh Vĩnh Long — ngôi cổ tự dựng từ giữa thế kỷ XIX và là cơ sở cách mạng hoạt động bí mật suốt giai đoạn 1943–1975, được xếp hạng Di tích lịch sử cách mạng cấp tỉnh năm 2003.
+- **Tóm lược**: Chùa Long Khánh tại số 28 đường 8/3, phường Thanh Đức, tỉnh Vĩnh Long — ngôi chùa cổ dựng từ giữa thế kỷ XIX và là cơ sở cách mạng hoạt động bí mật suốt giai đoạn 1943–1975, được xếp hạng Di tích lịch sử cách mạng cấp tỉnh năm 2003.
 
 #### [Chùa Toà Sen](https://vinhlong360.vn/dia-diem/chua-toa-sen)
 - **Mã ID**: `chua-toa-sen` | **Phân loại**: `history` | **Địa bàn**: p-dong-thanh | **Tọa độ**: [10.0363, 105.8510]
@@ -2930,11 +2930,11 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Tóm lược**: Bên bờ sông Long Hồ cách trung tâm Vĩnh Long chừng 3 km, đình Long Thanh (hiệu Long Thanh Miếu Vũ) thờ Thành hoàng bổn cảnh từ khoảng năm 1754, thuở năm họ Mai - Hồ - Mạc - Võ - Đoàn về lập thôn.
 
 #### [Chùa Tiên Châu (Tiên Châu Tự)](https://vinhlong360.vn/dia-diem/chua-tien-chau-tien-chau-tu)
-- **Mã ID**: `chua-tien-chau-tien-chau-tu` | **Phân loại**: `history` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2605, 105.9818]
+- **Mã ID**: `chua-tien-chau-tien-chau-tu` | **Phân loại**: `history` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2808, 105.9977]
 - **Địa chỉ**: Ấp Bình Lương, xã An Bình, tỉnh Vĩnh Long | **Giờ mở cửa**: 06:30 - 18:00 hàng ngày | **Chi phí/Giá**: Miễn phí viếng chùa | **Thời điểm gợi ý**: sáng sớm hoặc chiều mát
 - **Nguồn đối chiếu**: https://thanhnien.vn/chua-tien-chau-nhuom-mau-co-tich-185260118223712187.htm ; https://giacngo.vn/tien-chau-co-tu-va-truyen-thuyet-bai-tien-post11224.html ; https://giacngo.vn/chua-tien-chau-khanh-thanh-cong-tam-quan-va-phat-qua-cho-nguoi-ngheo-post5557.html
 - **Ảnh tư liệu ghi nguồn**: Hùng Phi · Báo Vĩnh Long (Tư liệu báo chí / Báo Vĩnh Long)
-- **Tóm lược**: Ngôi cổ tự gần 275 năm tuổi trên Cù Lao An Bình, khai sơn khoảng năm 1750 bởi Hòa thượng Giác Nguyên; xây dựng lại quy mô năm 1807 với 96 cột gỗ quý. Di tích Lịch sử - Văn hóa cấp Quốc gia (1994).
+- **Tóm lược**: Ngôi chùa cổ gần 275 năm tuổi trên Cù Lao An Bình, khai sơn khoảng năm 1750 bởi Hòa thượng Giác Nguyên; xây dựng lại quy mô năm 1807 với 96 cột gỗ quý. Di tích Lịch sử - Văn hóa cấp Quốc gia (1994).
 
 #### [Vùng Di sản đương đại Mang Thít (Vương quốc lò gạch)](https://vinhlong360.vn/dia-diem/vung-di-san-duong-dai-mang-thit-vuong-quoc-lo-gach)
 - **Mã ID**: `vung-di-san-duong-dai-mang-thit-vuong-quoc-lo-gach` | **Phân loại**: `history` | **Địa bàn**: xa-nhon-phu | **Tọa độ**: [10.2227, 106.0677]
@@ -2983,7 +2983,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Xã An Bình, Vĩnh Long | **Giờ mở cửa**: Nhận phòng 14:00 - Trả phòng 12:00 hàng ngày (lễ tân 24/7) | **Chi phí/Giá**: Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa. | **Thời điểm gợi ý**: Tháng 4 đến tháng 9 mùa hoa trái xanh tốt rộ chín trên khắp các miệt vườn cù lao
 - **Nguồn đối chiếu**: https://mekonglodge.com/vi/our-lodge.html ; https://csdl.vietnamtourism.gov.vn/cslt/?item=501
 - **Ảnh tư liệu ghi nguồn**: Bá Thi · Báo Vĩnh Long (Bản quyền thuộc tác giả và Báo Vĩnh Long)
-- **Tóm lược**: Khu nghỉ dưỡng bungalow sinh thái ở giữa miệt vườn cù lao An Bình, nổi bật với kiến trúc gần gũi thiên nhiên và phong cách phục vụ chu đáo.
+- **Tóm lược**: Khu nghỉ dưỡng bungalow sinh thái nằm bên bờ bắc sông Tiền (ngoài ranh tỉnh Vĩnh Long), thường đón khách lưu trú kết hợp đi tàu tham quan miệt vườn sang Cù lao An Bình, Vĩnh Long.
 
 #### [Ba Linh Homestay](https://vinhlong360.vn/dia-diem/ba-linh-homestay)
 - **Mã ID**: `ba-linh-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: xa-an-binh | **Tọa độ**: [10.2690, 105.9868]
@@ -3043,7 +3043,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 
 #### [Cocohut Homestay](https://vinhlong360.vn/dia-diem/cocohut-homestay)
 - **Mã ID**: `cocohut-homestay` | **Phân loại**: `accommodation` | **Địa bàn**: p-phu-tuc | **Tọa độ**: [10.2947, 106.3019]
-- **Địa chỉ**: Ấp Hòa Trung, xã Sơn Hòa cũ (khu vực Phường Phú Túc), tỉnh Vĩnh Long | **Giờ mở cửa**: Nhận phòng 14:00 - Trả phòng 11:30 hàng ngày | **Chi phí/Giá**: Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa. | **Thời điểm gợi ý**: Tháng 11 đến tháng 4 mùa nắng ráo trong trẻo hoặc dịp thu hoạch dừa rộ
+- **Địa chỉ**: Ấp Hòa Trung, Phường Phú Túc (xã Sơn Hòa trước 07/2025), tỉnh Vĩnh Long | **Giờ mở cửa**: Nhận phòng 14:00 - Trả phòng 11:30 hàng ngày | **Chi phí/Giá**: Liên hệ trực tiếp cơ sở để biết giá phòng theo mùa. | **Thời điểm gợi ý**: Tháng 11 đến tháng 4 mùa nắng ráo trong trẻo hoặc dịp thu hoạch dừa rộ
 - **Nguồn đối chiếu**: https://phutuc.vinhlong.gov.vn/Default.aspx?tabid=35785&ID=284579 ; https://vinhlong.gov.vn/du-khach-old/khach-san-nha-nghi
 - **Ảnh tư liệu ghi nguồn**: Hữu Hiệp · Báo Đồng Khởi (Bản quyền thuộc tác giả và Báo Đồng Khởi)
 - **Tóm lược**: Cơ sở lưu trú 6 phòng tại ấp Hòa Trung, phường Phú Túc (vùng Sơn Hòa – Tường Đa trước 7-2025), tỉnh Vĩnh Long, giữa vùng vườn dừa.
@@ -3167,7 +3167,7 @@ Thông tin hình ảnh dưới đây chỉ nêu loại minh họa hoặc bằng 
 - **Địa chỉ**: Ấp Nhứt A, Xã Mỹ Long, tỉnh Vĩnh Long (trước 07/2025: xã Mỹ Long Bắc, Cầu Ngang) | **Giờ mở cửa**: 06:00–17:00 hàng ngày
 - **Nguồn đối chiếu**: https://tinhdoanvinhlong.vn/2025/04/27/chua-giac-linh-chua-doi-di-tich-lich-su-va-van-hoa-tai-tra-vinh/ ; https://www.congluan.vn/chua-doi-ngoi-chua-mang-dam-dau-an-di-san-lich-su-va-nghe-thuat-kien-truc-khmer-nam-bo-post360049.html
 - **Ảnh tư liệu ghi nguồn**: Thanh Hòa · Báo Trà Vinh (Bản quyền thuộc tác giả và Báo Trà Vinh)
-- **Tóm lược**: Ngôi cổ tự khởi dựng năm 1871 trên giồng cát Xã Mỹ Long — nơi thành lập Chi bộ Đảng Mỹ Long đầu tiên năm 1930 và là nơi trú ngụ của hàng ngàn cá thể dơi quạ.
+- **Tóm lược**: Ngôi chùa cổ khởi dựng năm 1871 trên giồng cát Xã Mỹ Long — nơi thành lập Chi bộ Đảng Mỹ Long đầu tiên năm 1930 và là nơi trú ngụ của hàng ngàn cá thể dơi quạ.
 
 #### [Vườn Sầu Riêng Bảy Thảo](https://vinhlong360.vn/dia-diem/vuon-sau-rieng-bay-thao)
 - **Mã ID**: `vuon-sau-rieng-bay-thao` | **Phân loại**: `attraction` | **Địa bàn**: xa-vinh-thanh | **Tọa độ**: [10.2200, 106.1700]
