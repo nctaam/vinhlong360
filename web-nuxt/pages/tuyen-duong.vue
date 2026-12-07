@@ -823,6 +823,7 @@ useHead(() => {
   gap: var(--space-4);
   padding: var(--space-5);
   overflow-y: auto;
+  overscroll-behavior: contain;
   max-height: calc(90vh - 80px);
 }
 .route-preview-map-pane {

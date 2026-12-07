@@ -171,14 +171,14 @@ defineExpose({ open })
   width: min(540px, 90vw);
   background: var(--bg, var(--white));
   border: .5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-sheet);
   box-shadow: 0 20px 60px rgba(var(--black-rgb),.2);
   overflow: hidden;
 }
 .cmd-input { width: 100%; padding: 14px var(--space-5); border: none; outline: none; font-size: 1rem; background: transparent; color: var(--ink); }
 .cmd-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .cmd-input::placeholder { color: var(--muted); }
-.cmd-results { max-height: 360px; overflow-y: auto; border-top: .5px solid var(--line); }
+.cmd-results { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; border-top: .5px solid var(--line); }
 .cmd-item {
   position: relative;
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px var(--space-5); border: none; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--ink); transition: background .15s var(--ease-out);
@@ -204,14 +204,14 @@ defineExpose({ open })
 .cmd-empty-query { font-family: var(--font-editorial); line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; }
 .cmd-empty-hint { font-size: .75rem; line-height: var(--leading-snug); opacity: .6; }
 .cmd-footer { padding: var(--space-2) var(--space-5); border-top: .5px solid var(--line); font-size: .8rem; color: var(--muted); }
-.cmd-footer kbd { background: rgba(var(--black-rgb),.06); padding: 2px 6px; border-radius: 4px; font-family: inherit; font-size: .75rem; }
+.cmd-footer kbd { background: rgba(var(--black-rgb),.06); padding: 2px 6px; border-radius: var(--radius-control); font-family: inherit; font-size: .75rem; }
 .dark .cmd-footer kbd { background: rgba(var(--white-rgb),.08); }
 .cmd-fade-enter-active, .cmd-fade-leave-active { transition: opacity .15s; }
 .cmd-fade-enter-from, .cmd-fade-leave-to { opacity: 0; }
 /* dark overrides for .cmd-palette in dark-overrides.css */
 @media (max-width: 600px) {
   .cmd-overlay { padding-top: 0; align-items: flex-end; }
-  .cmd-palette { width: 100%; border-radius: 16px 16px 0 0; max-height: 85vh; }
+  .cmd-palette { width: 100%; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; max-height: 85vh; }
   .cmd-results { max-height: 50vh; }
   .cmd-footer { display: none; }
 }

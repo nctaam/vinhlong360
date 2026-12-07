@@ -13,7 +13,7 @@
           v-model="q"
           type="search"
           class="input"
-          placeholder="Tìm điểm tham quan, món ngon, làng nghề..."
+          placeholder="Tìm điểm tham quan, món ngon, làng nghề…"
           aria-label="Tìm điểm để thêm"
         />
         <div class="ps-row" role="group" aria-label="Lọc danh mục">

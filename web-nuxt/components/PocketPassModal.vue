@@ -426,6 +426,7 @@ onUnmounted(() => {
   border: 1.5px solid var(--alluvial-gold);
   border-radius: var(--radius-sheet);
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow-xl);
   display: flex;

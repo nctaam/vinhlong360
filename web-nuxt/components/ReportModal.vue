@@ -101,7 +101,7 @@ async function submit() {
 
 .rm-sheet {
   background: var(--card); width: 100%; max-width: 460px;
-  border-radius: 18px 18px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   padding: var(--space-6) var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -8px 40px rgba(var(--black-rgb),.18); position: relative;
   border: 1px solid var(--line); border-bottom: none;
@@ -111,7 +111,7 @@ async function submit() {
 }
 @media (min-width: 560px) {
   .rm-sheet {
-    border-radius: 18px;
+    border-radius: var(--radius-sheet);
     border-bottom: 1px solid var(--line);
     padding-bottom: var(--space-6);
     box-shadow: 0 12px 48px rgba(var(--black-rgb),.22);

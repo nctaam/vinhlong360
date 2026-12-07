@@ -48,7 +48,7 @@
             <span class="sf-label">Ảnh đại diện</span>
             <span class="sf-hint">JPEG, PNG hoặc WebP. Tối đa 12MB.</span>
             <button type="button" class="btn btn-ghost btn-sm" :disabled="uploadingAvatar" @click="($refs.avatarInput as HTMLInputElement)?.click()">
-              {{ uploadingAvatar ? 'Đang tải...' : 'Đổi ảnh' }}
+              {{ uploadingAvatar ? 'Đang tải…' : 'Đổi ảnh' }}
             </button>
           </div>
           <input ref="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Tải lên ảnh đại diện" @change="onAvatarChange" />
@@ -66,7 +66,7 @@
             <span class="sf-label">Ảnh bìa</span>
             <span class="sf-hint">Ảnh ngang, tỉ lệ 3:1. Tối đa 12MB.</span>
             <button type="button" class="btn btn-ghost btn-sm" :disabled="uploadingCover" @click="($refs.coverInput as HTMLInputElement)?.click()">
-              {{ uploadingCover ? 'Đang tải...' : 'Đổi ảnh bìa' }}
+              {{ uploadingCover ? 'Đang tải…' : 'Đổi ảnh bìa' }}
             </button>
           </div>
           <input ref="coverInput" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Tải lên ảnh bìa" @change="onCoverChange" />
@@ -148,7 +148,7 @@
           </label>
           <div class="sf-actions">
             <button type="submit" class="btn btn-primary" :disabled="savingPw">
-              {{ savingPw ? 'Đang lưu...' : (hasPassword ? 'Đổi mật khẩu' : 'Đặt mật khẩu') }}
+              {{ savingPw ? 'Đang lưu…' : (hasPassword ? 'Đổi mật khẩu' : 'Đặt mật khẩu') }}
             </button>
           </div>
         </form>
@@ -156,7 +156,7 @@
 
       <div class="settings-card card sediment-head">
         <h2>Xác thực 2 bước (2FA)</h2>
-        <div v-if="twoFALoading" class="sf-loading" role="status" aria-label="Đang tải trạng thái 2FA"><div class="spinner spinner-sm"></div> Đang tải...</div>
+        <div v-if="twoFALoading" class="sf-loading" role="status" aria-label="Đang tải trạng thái 2FA"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <template v-else-if="recoveryCodes.length">
           <p class="sf-hint">Lưu các mã khôi phục này ở nơi an toàn — mỗi mã dùng một lần khi mất thiết bị.</p>
           <ul class="recovery-list"><li v-for="c in recoveryCodes" :key="c"><code>{{ c }}</code></li></ul>

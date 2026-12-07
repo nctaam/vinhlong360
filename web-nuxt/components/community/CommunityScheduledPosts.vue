@@ -3,7 +3,7 @@
     <summary class="scheduled-summary"><IconLine name="calendar" /> Bài đã lên lịch ({{ posts.length }})</summary>
     <div class="scheduled-list">
       <div v-for="sp in posts" :key="sp.id" class="scheduled-item">
-        <p>{{ sp.content?.slice(0, 100) }}{{ (sp.content?.length || 0) > 100 ? '...' : '' }}</p>
+        <p>{{ sp.content?.slice(0, 100) }}{{ (sp.content?.length || 0) > 100 ? '…' : '' }}</p>
         <div class="scheduled-meta">
           <time :datetime="sp.scheduled_at">{{ new Date(sp.scheduled_at).toLocaleString('vi-VN') }}</time>
           <button type="button" class="btn btn-ghost btn-sm scheduled-cancel" @click="$emit('cancel', sp.id)">Hủy</button>

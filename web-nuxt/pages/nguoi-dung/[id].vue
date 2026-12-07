@@ -865,7 +865,7 @@ useHead(() => {
 .fm-close:hover { color: var(--ink); }
 .fm-close:active { transform: scale(.92); }
 .fm-close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.fm-body { overflow-y: auto; padding: var(--space-2); }
+.fm-body { overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2); }
 .fm-body:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .fm-loading { display: flex; justify-content: center; padding: var(--space-5); }
 .fm-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }

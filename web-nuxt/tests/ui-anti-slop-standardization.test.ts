@@ -444,4 +444,54 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const contrastScript = readWeb('scripts/check-tri-region-contrast.mjs')
     expect(contrastScript).toContain("'.btn-primary,.curated-filter-tab.active,[role=\"tab\"][aria-selected=\"true\"],[data-color-role=\"action-primary\"]', 'background', 'Highlight !important'")
   })
+
+  it('Stage 11: enforces Web Interface Guidelines scroll containment, explicit img dimensions, typographic ellipses, semantic sheet radii & post-merger directory hygiene', () => {
+    const baseCss = readWeb('assets/css/base.css')
+    expect(baseCss).toContain('[role="dialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-messages {')
+    expect(baseCss).toContain('overscroll-behavior: contain;')
+
+    for (const rel of [
+      'components/CommandPalette.vue',
+      'components/SearchDrawer.vue',
+      'components/PocketPassModal.vue',
+      'components/SourceTrustDrawer.vue',
+      'components/WhyThisDrawer.vue',
+      'components/planner/PlannerMobilePassModal.vue',
+      'components/planner/PlannerSmartStudio.vue',
+      'pages/tuyen-duong.vue',
+      'pages/nguoi-dung/[id].vue',
+    ]) {
+      expect(readWeb(rel), `${rel} should enforce overscroll-behavior: contain`).toContain('overscroll-behavior: contain')
+    }
+
+    // Semantic sheet radius unification (DESIGN.md §3.1)
+    const cmd = readWeb('components/CommandPalette.vue')
+    expect(cmd).toContain('border-radius: var(--radius-sheet);')
+    expect(cmd).not.toContain('border-radius: 16px')
+    const rm = readWeb('components/ReportModal.vue')
+    expect(rm).toContain('border-radius: var(--radius-sheet);')
+    expect(rm).not.toContain('border-radius: 18px')
+
+    // Explicit width/height on public non-lightbox images (CLS prevention)
+    expect(readWeb('components/AvatarPlaceholder.vue')).toContain('width="80"')
+    expect(readWeb('components/AvatarPlaceholder.vue')).toContain('height="80"')
+    expect(readWeb('components/FramedDossier.vue')).toContain('width="1200" height="750"')
+
+    // Typographic ellipsis "…" instead of ASCII "..." in public templates
+    for (const rel of [
+      'pages/cai-dat.vue',
+      'components/community/CommunityScheduledPosts.vue',
+      'components/planner/PlannerSmartStudio.vue',
+      'components/planner/PlannerStopPickerModal.vue',
+      'components/settings/SettingsPreferencesTab.vue',
+    ]) {
+      const tpl = readWeb(rel).split('</template>')[0] ?? ''
+      expect(tpl, `${rel} template should use typographic ellipsis …`).not.toContain('...')
+    }
+    expect(readWeb('pages/da-luu.vue')).toContain("activeLoading ? 'Đang đồng bộ…' : 'Đồng bộ'")
+
+    // Post-merger directory curated address hygiene
+    expect(readWeb('utils/directoryCuratedData.ts')).not.toContain('TP. Trà Vinh')
+    expect(readWeb('public/data/directory-curated.json')).not.toContain('TP. Trà Vinh')
+  })
 })

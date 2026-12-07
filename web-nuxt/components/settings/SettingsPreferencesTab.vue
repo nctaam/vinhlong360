@@ -49,7 +49,7 @@
       </button>
     </div>
     <p v-if="preferenceNotice" class="preference-notice" role="status" aria-live="polite">{{ preferenceNotice }}</p>
-    <div v-if="preferences.loading.value && !preferenceBusy" class="sf-loading" role="status" aria-label="Đang tải thiết lập đề xuất"><div class="spinner spinner-sm"></div> Đang tải thiết lập...</div>
+    <div v-if="preferences.loading.value && !preferenceBusy" class="sf-loading" role="status" aria-label="Đang tải thiết lập đề xuất"><div class="spinner spinner-sm"></div> Đang tải thiết lập…</div>
 
     <dl class="preference-summary">
       <div>
@@ -158,7 +158,7 @@
         aria-label="Đặt lại đề xuất"
         :disabled="preferenceMutationsDisabled"
         @click="resetPreferenceRecommendations"
-      >{{ preferenceBusy ? 'Đang xử lý...' : 'Đặt lại đề xuất' }}</button>
+      >{{ preferenceBusy ? 'Đang xử lý…' : 'Đặt lại đề xuất' }}</button>
     </div>
   </div>
 </template>

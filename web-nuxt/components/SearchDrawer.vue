@@ -494,6 +494,7 @@ onUnmounted(() => {
   flex-direction: column;
   box-shadow: var(--shadow-xl);
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 

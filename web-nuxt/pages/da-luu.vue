@@ -8,7 +8,7 @@
         <h1 class="saved-title">Đã lưu</h1>
       </div>
       <button v-if="isLoggedIn" type="button" class="btn btn-ghost btn-sm" :disabled="activeLoading" @click="refreshCurrentTab">
-        {{ activeLoading ? 'Đang đồng bộ...' : 'Đồng bộ' }}
+        {{ activeLoading ? 'Đang đồng bộ…' : 'Đồng bộ' }}
       </button>
       <button v-else type="button" class="btn btn-secondary btn-sm" @click="openAuth()">
         Đăng nhập để đồng bộ

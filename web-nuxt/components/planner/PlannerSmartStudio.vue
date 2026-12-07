@@ -37,7 +37,7 @@
 
         <button type="button" class="btn btn-primary" :disabled="loadingEntities" @click="generate(false)">
           <IconLine name="wand" aria-hidden="true" />
-          <span>{{ loadingEntities ? 'Đang tải...' : 'Tạo lịch trình' }}</span>
+          <span>{{ loadingEntities ? 'Đang tải…' : 'Tạo lịch trình' }}</span>
         </button>
       </div>
 
@@ -599,7 +599,7 @@ async function onImportFile(e: Event) {
 .ps-qr { width: min(360px, 100%); text-align: center; }
 .ps-qr img { margin: var(--space-3) auto; border-radius: var(--radius-control); border: 1px solid var(--color-border); }
 .ps-picker { width: min(640px, 100%); max-height: 85vh; }
-.ps-picker-res { overflow-y: auto; }
+.ps-picker-res { overflow-y: auto; overscroll-behavior: contain; }
 .ps-picker-row { display: flex; justify-content: space-between; align-items: center; }
 .transit-pill { display: inline-flex; align-items: center; gap: 6px; padding: var(--space-1) var(--space-3); margin: var(--space-2) 0 var(--space-2) var(--space-4); border-left: 2px solid var(--line); }
 .ps-stop.is-pinned, .ps-stop.is-highlighted { border-color: var(--color-brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-brand) 18%, transparent); }

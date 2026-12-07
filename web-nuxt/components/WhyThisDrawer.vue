@@ -123,6 +123,7 @@ useModalA11y(openState, drawerEl, { onClose: () => emit('close') })
   height: 100%;
   padding: var(--space-7) var(--space-6) var(--space-5);
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-left: 1px solid var(--line);
   color: var(--ink);
   background: var(--surface);

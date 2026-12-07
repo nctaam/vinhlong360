@@ -3,6 +3,8 @@
     v-if="src && !broken"
     :src="src"
     :alt="alt || ''"
+    width="80"
+    height="80"
     class="avatar-placeholder-img"
     loading="lazy"
     decoding="async"

@@ -127,7 +127,7 @@ async function copyOfflineText() {
 <style scoped>
 .planner-pass-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: center; justify-content: center; padding: var(--space-4); }
 .planner-pass-modal__backdrop { position: absolute; inset: 0; background: rgba(var(--black-rgb), 0.6); backdrop-filter: blur(4px); }
-.planner-pass-modal__sheet { position: relative; width: min(520px, 100%); max-height: 90vh; overflow-y: auto; border-radius: var(--radius-sheet); background: var(--color-canvas); border: 1px solid var(--color-border); box-shadow: var(--shadow-lg); padding: var(--space-5); }
+.planner-pass-modal__sheet { position: relative; width: min(520px, 100%); max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-sheet); background: var(--color-canvas); border: 1px solid var(--color-border); box-shadow: var(--shadow-lg); padding: var(--space-5); }
 .planner-pass-modal__head, .planner-pass-modal__meta, .planner-pass-modal__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .planner-pass-modal__head { align-items: flex-start; margin-bottom: var(--space-4); }
 .planner-pass-modal__badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-1); }
