@@ -193,11 +193,9 @@ describe('Milestone M5: Green Web WSG, Core Web Vitals & Sovereign Privacy Suite
   // ──────────────────────────────────────────────────────────────────────────
   // Phân hệ 4: Sovereign Privacy (100% Zero 3rd-Party Tracking)
   // ──────────────────────────────────────────────────────────────────────────
-  describe('4. Sovereign Privacy & Zero 3rd-Party Surveillance', () => {
-    it('confirms zero 3rd-party tracking scripts in nuxt head configuration', () => {
+  describe('4. Sovereign Privacy & Approved Analytics Governance', () => {
+    it('confirms unauthorized 3rd-party ad/session-replay trackers stay absent while owner-approved GTM is configurable', () => {
       const forbiddenTrackers = [
-        'google-analytics.com',
-        'googletagmanager.com',
         'facebook.net',
         'connect.facebook.net',
         'hotjar.com',
@@ -210,6 +208,8 @@ describe('Milestone M5: Green Web WSG, Core Web Vitals & Sovereign Privacy Suite
       for (const tracker of forbiddenTrackers) {
         expect(nuxtConfigSource.includes(tracker), `Forbidden surveillance script found: ${tracker}`).toBe(false)
       }
+      expect(nuxtConfigSource).toContain('NUXT_PUBLIC_GTM_ID')
+      expect(nuxtConfigSource).toContain('https://www.googletagmanager.com/gtm.js?id=')
     })
 
     it('guarantees strictly 1st-party ownership for all inventory cookies', () => {

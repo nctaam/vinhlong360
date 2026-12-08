@@ -20,6 +20,7 @@ const siteNoindex = process.env.NUXT_PUBLIC_SITE_NOINDEX !== 'false'
 const itineraryScheduleV2 = process.env.NUXT_PUBLIC_ITINERARY_SCHEDULE_V2 === '1'
 const publicTelemetryEnabled = process.env.NUXT_PUBLIC_TELEMETRY_ENABLED === '1'
 const publicTelemetryEndpoint = process.env.NUXT_PUBLIC_TELEMETRY_ENDPOINT || '/feedback/public-telemetry'
+const gtmId = (process.env.NUXT_PUBLIC_GTM_ID ?? 'GTM-NWXP8RCD').trim()
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
@@ -142,6 +143,7 @@ export default defineNuxtConfig({
         { rel: 'dns-prefetch', href: `//${provinceIdentity.domain}` },
         { rel: 'preconnect', href: 'https://images.weserv.nl' },
         { rel: 'dns-prefetch', href: 'https://maptiles.openmap.vn' },
+        ...(gtmId ? [{ rel: 'dns-prefetch' as const, href: 'https://www.googletagmanager.com' }] : []),
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'manifest', href: '/manifest.json' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
@@ -154,6 +156,19 @@ export default defineNuxtConfig({
         // (html.js .reveal { opacity:0 }) only ever hides content when JS is
         // present — no flash-of-hidden, and full visibility when JS is off/slow.
         { innerHTML: "document.documentElement.classList.add('js')", tagPosition: 'head' },
+        ...(gtmId ? [
+          {
+            key: 'gtm-loader',
+            src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
+            async: true,
+            tagPosition: 'head' as const,
+          },
+          {
+            key: 'gtm-datalayer',
+            innerHTML: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
+            tagPosition: 'head' as const,
+          },
+        ] : []),
         { innerHTML: "if('serviceWorker' in navigator&&location.protocol==='https:'&&!['localhost','127.0.0.1','::1'].includes(location.hostname)){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}", type: 'text/javascript' },
         {
           key: 'site-website-jsonld',
