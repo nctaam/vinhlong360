@@ -66,6 +66,8 @@
   --color-focus: var(--river-600);
   --color-success: var(--orchard-600);
   --color-warning: var(--harvest-700);
+  --accent-text: var(--harvest-700);
+  --on-secondary: var(--surface-white);
   --color-error: var(--coral-error);
   --color-source-official: var(--river-600);
   --color-source-verified: var(--orchard-600);
@@ -772,6 +774,8 @@
   --focus-double-ring: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring-outer);
   --color-success: var(--night-leaf);
   --color-warning: var(--night-amber);
+  --accent-text: var(--color-warning);
+  --on-secondary: var(--night-canvas);
   --color-error: var(--night-error);
   --color-source-official: var(--night-river);
   --color-source-verified: var(--night-leaf);
@@ -824,6 +828,8 @@
   --color-focus: var(--river-600);
   --color-success: var(--orchard-600);
   --color-warning: var(--harvest-700);
+  --accent-text: var(--harvest-700);
+  --on-secondary: var(--surface-white);
   --color-error: var(--coral-error);
   --color-source-official: var(--river-600);
   --color-source-verified: var(--orchard-600);
@@ -860,6 +866,8 @@
   --color-focus: var(--night-amber);
   --color-success: var(--night-leaf);
   --color-warning: var(--night-amber);
+  --accent-text: var(--color-warning);
+  --on-secondary: var(--night-canvas);
   --color-error: var(--night-error);
   --color-source-official: var(--night-river);
   --color-source-verified: var(--night-leaf);

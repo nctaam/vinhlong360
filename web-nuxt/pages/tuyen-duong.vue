@@ -130,7 +130,7 @@
       <EmptyState
         icon-name="route"
         title="Không tìm thấy tuyến"
-        message="Chưa có tuyến đường gợi ý cho khu vực này. Thử chọn khu vực khác nhé."
+        message="Chưa có tuyến đường gợi ý cho khu vực này. Vui lòng chọn khu vực khác."
       >
         <template #actions>
           <button type="button" class="btn btn-outline" @click="areaFilter = 'all'">Xem tất cả khu vực</button>

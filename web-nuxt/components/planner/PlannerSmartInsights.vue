@@ -72,10 +72,10 @@
       </div>
 
       <ul class="ps-list ps-grid2">
-        <li class="ps-row"><span class="lg-dot" style="background: var(--color-brand)" /> Tham quan <strong>{{ formatVnd(cost.sightseeing) }}</strong></li>
-        <li class="ps-row"><span class="lg-dot" style="background: var(--color-success)" /> Ẩm thực <strong>{{ formatVnd(cost.food) }}</strong></li>
-        <li class="ps-row"><span class="lg-dot" style="background: var(--color-material-amber)" /> Di chuyển <strong>{{ formatVnd(cost.transport) }}</strong></li>
-        <li v-if="cost.lodging" class="ps-row"><span class="lg-dot" style="background: var(--color-action)" /> Lưu trú <strong>{{ formatVnd(cost.lodging) }}</strong></li>
+        <li class="ps-row"><span class="lg-dot lg-dot--brand" aria-hidden="true" /> Tham quan <strong>{{ formatVnd(cost.sightseeing) }}</strong></li>
+        <li class="ps-row"><span class="lg-dot lg-dot--success" aria-hidden="true" /> Ẩm thực <strong>{{ formatVnd(cost.food) }}</strong></li>
+        <li class="ps-row"><span class="lg-dot lg-dot--amber" aria-hidden="true" /> Di chuyển <strong>{{ formatVnd(cost.transport) }}</strong></li>
+        <li v-if="cost.lodging" class="ps-row"><span class="lg-dot lg-dot--action" aria-hidden="true" /> Lưu trú <strong>{{ formatVnd(cost.lodging) }}</strong></li>
       </ul>
 
       <div v-if="timeBreakdown" class="ps-top ps-mt">
@@ -167,3 +167,13 @@ function togglePack(id: string) {
     : [...checkedIds.value, id]
 }
 </script>
+
+<style scoped>
+.lg-dot--brand { background: var(--color-brand); }
+.lg-dot--success { background: var(--color-success); }
+.lg-dot--amber { background: var(--color-material-amber); }
+.lg-dot--action { background: var(--color-action); }
+.ps-stats dd,
+.ps-tag,
+.ps-list strong { font-variant-numeric: tabular-nums; }
+</style>

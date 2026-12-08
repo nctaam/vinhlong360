@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Danh bạ hành chính</h1>
-        <p class="db-subtitle">Nhập cơ quan công vụ (UBND/công an/...) theo xã/phường. <strong>Bắt buộc khai nguồn chính thống.</strong></p>
+        <p class="db-subtitle">Nhập cơ quan công vụ (UBND/công an/…) theo xã/phường. <strong>Bắt buộc khai nguồn chính thống.</strong></p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loadingList" @click="loadFacilities"><span :class="{ 'refresh-spin': loadingList }"><IconLine name="rotate-cw" /></span> Làm mới</button>
     </div>
@@ -49,7 +49,7 @@
         </label>
         <label class="db-field db-field-full">
           <span class="db-field-label">Nguồn (URL chính thống) *</span>
-          <input v-model="f.sourceUrl" class="input" :class="{ 'db-input-error': formErrors.sourceUrl, 'db-input-ok': sourceUrlValid }" required placeholder="https://...gov.vn/..." aria-label="Nguồn URL chính thống" :aria-invalid="!!formErrors.sourceUrl" :aria-describedby="formErrors.sourceUrl ? 'db-err-url' : undefined" />
+          <input v-model="f.sourceUrl" class="input" :class="{ 'db-input-error': formErrors.sourceUrl, 'db-input-ok': sourceUrlValid }" required placeholder="https://…gov.vn/…" aria-label="Nguồn URL chính thống" :aria-invalid="!!formErrors.sourceUrl" :aria-describedby="formErrors.sourceUrl ? 'db-err-url' : undefined" />
           <span v-if="formErrors.sourceUrl" id="db-err-url" class="db-field-error" role="alert">{{ formErrors.sourceUrl }}</span>
           <span v-else-if="f.sourceUrl && !sourceUrlValid" class="db-field-hint">Nên là URL chính thống .gov.vn (bắt đầu bằng https://)</span>
         </label>

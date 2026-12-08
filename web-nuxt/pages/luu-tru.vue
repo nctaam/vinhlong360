@@ -7,7 +7,7 @@
       <div class="wake-hero-inner">
         <p class="wake-hero-eyebrow">TỈNH VĨNH LONG · LƯU TRÚ &amp; NGHỈ DƯỠNG VEN SÔNG</p>
         <h1 class="wake-hero-title">{{ pc('hero_title', 'Nơi lưu trú & Homestay ven sông') }}</h1>
-        <p class="wake-hero-sub">{{ pc('hero_subtitle', 'Danh bạ 164 homestay nhà vườn, ecolodge ven sông và khách sạn tiện nghi dọc sông Tiền và sông Cổ Chiên.') }}</p>
+        <p class="wake-hero-sub">{{ pc('hero_subtitle', 'Danh bạ homestay nhà vườn, khu nghỉ dưỡng sinh thái ven sông và khách sạn tại Vĩnh Long.') }}</p>
       </div>
       <div v-if="allEntities.length" class="wake-hero-stats">
         <div class="stat-item">
@@ -30,12 +30,12 @@
     <!-- Spotlight nổi bật -->
     <CatalogSpotlight :items="allEntities" color-recipe="tri-region-v1" />
 
-    <!-- Ba kiểu qua đêm — the decision tree made visible, replaces prose-only "loại hình lưu trú" -->
+    <!-- Các loại hình lưu trú — decision tiles -->
     <section class="block band reveal">
       <div class="sediment-head">
-        <h2>Ba kiểu qua đêm</h2>
+        <h2>Các loại hình lưu trú</h2>
       </div>
-      <p class="section-desc">Mỗi kiểu ở là một nhịp sống khác nhau — chọn theo cách bạn muốn mở mắt buổi sáng, không phải theo hạng sao.</p>
+      <p class="section-desc">Chọn nơi nghỉ phù hợp theo không gian và nhu cầu chuyến đi.</p>
       <div class="stay-triad">
         <article v-for="s in stayTypes" :key="s.key" class="stay-tile" :class="`stay-${s.key}`">
           <div class="stay-tile-media">
@@ -54,7 +54,7 @@
     <!-- Region windows — geography + morning-experience quick nav (replaces plain quick-picks) -->
     <section class="block band reveal">
       <div class="sediment-head">
-        <h2>Chọn thức dậy ở đâu</h2>
+        <h2>Chọn theo khu vực</h2>
       </div>
       <div class="region-windows" role="group" aria-label="Chọn nhanh theo khu vực">
         <button type="button"
@@ -135,7 +135,7 @@
       </div>
 
       <p class="result-meta" aria-live="polite">{{ filtered.length }} nơi lưu trú</p>
-      <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Rất tiếc, chưa tải được" message="Kết nối mạng đang chập chờn. Bạn thử tải lại một lần nữa nhé." hint="Nếu vẫn chưa được, thử lại sau ít phút giúp mình.">
+      <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại trang." hint="Nếu vẫn chưa tải được, vui lòng thử lại sau ít phút.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-accommodation')">Thử lại</button>
         </template>
@@ -144,7 +144,7 @@
       <div v-else-if="filtered.length" class="grid grid--asymmetric stay-grid">
         <EntityCard v-for="e in filtered" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
-      <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử đổi khu vực hoặc từ khóa khác xem sao nhé." hint="Bỏ bộ lọc khu vực để xem nơi ở khắp tỉnh — từ cù lao ven sông Tiền tới các xã ven biển.">
+      <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử chọn khu vực hoặc từ khóa khác." hint="Bỏ bộ lọc khu vực để xem nơi ở khắp tỉnh — từ cù lao ven sông Tiền tới các xã ven biển.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters(); scrollToGrid()"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/du-lich" class="btn btn-outline">Khám phá du lịch</NuxtLink>
@@ -182,7 +182,7 @@ function toggleAreaAndScroll(key: string) {
   scrollToGrid()
 }
 
-// "Ba kiểu qua đêm" — the decision tree visitors actually carry in their head,
+// Các loại hình lưu trú — story tiles extracted from existing editorial guidance.
 // made visible as story tiles instead of buried in prose (concept §3/§11).
 // Copy extracted from the page's own existing editorial paragraphs — no new
 // research, just re-formatted from paragraph to card, per concept feasibility note.

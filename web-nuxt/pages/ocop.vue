@@ -14,11 +14,10 @@
         <div>
           <p class="ledger-kicker">Chứng nhận quốc gia · Mỗi xã một sản phẩm</p>
           <h1>{{ pc('hero_title') }}</h1>
-          <p class="ledger-dek">{{ allOcop.length }} sản phẩm, từ 3 đến 5 sao — mỗi ngôi sao là một vòng kiểm định đã qua.</p>
+          <p class="ledger-dek">{{ allOcop.length }} sản phẩm đạt hạng từ 3 đến 5 sao theo bộ tiêu chí đánh giá OCOP.</p>
           <p>{{ pc('hero_subtitle') }}</p>
           <div class="hero-creds">
             <span class="hero-cred hero-cred-seal"><IconLine name="trophy" /> Chuẩn OCOP <em>Nhà nước</em></span>
-            <span v-if="allOcop.length" class="hero-cred"><IconLine name="chart" /> {{ allOcop.length }} sản phẩm</span>
           </div>
         </div>
       </div>
@@ -59,10 +58,10 @@
         <h2><IconLine name="star" /> Bậc 5 sao</h2>
         <button type="button" class="see-all" @click="starFilter = 5; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
       </div>
-      <p class="section-desc">Bậc cao nhất, hiếm nhất — sản phẩm đã chứng minh được cả chất lượng lẫn khả năng vươn xa.</p>
+      <p class="section-desc">Cấp quốc gia — sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
       <div class="honor-banner">
         <span class="honor-banner-icon" aria-hidden="true"><IconLine name="trophy" /></span>
-        <span class="honor-banner-text">Danh sách vinh dự</span>
+        <span class="honor-banner-text">Sản phẩm tiêu biểu cấp quốc gia</span>
       </div>
       <div class="scroll-row honor-roll" role="region" aria-label="Sản phẩm OCOP 5 sao" tabindex="0">
         <EntityCard v-for="e in fiveStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
@@ -74,7 +73,7 @@
         <h2>Bậc 4 sao</h2>
         <button type="button" class="see-all" @click="starFilter = 4; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
       </div>
-      <p class="section-desc">Chất lượng cao, bao bì chuyên nghiệp — đã có câu chuyện sản phẩm rõ ràng.</p>
+      <p class="section-desc">Cấp tỉnh — chất lượng ổn định, bao bì hoàn chỉnh và có nguồn gốc rõ ràng.</p>
       <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 4 sao" tabindex="0">
         <EntityCard v-for="e in fourStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
@@ -108,7 +107,7 @@
       />
 
       <h2 class="sediment-head">Hệ thống xếp hạng sao</h2>
-      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản — sản phẩm đạt tiêu chuẩn an toàn thực phẩm, có nhãn mác rõ ràng. <strong>4 sao</strong> yêu cầu chất lượng cao hơn, bao bì chuyên nghiệp, có câu chuyện sản phẩm và khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia — rất hiếm, dành cho sản phẩm xuất sắc có tiềm năng xuất khẩu.</p>
+      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản — sản phẩm đạt tiêu chuẩn an toàn thực phẩm, có nhãn mác rõ ràng. <strong>4 sao</strong> là cấp tỉnh — yêu cầu chất lượng ổn định hơn, bao bì hoàn chỉnh, nguồn gốc rõ ràng và có khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia, dành cho sản phẩm tiêu biểu có tiềm năng xuất khẩu.</p>
       <blockquote class="pull-quote">Khi bạn thấy nhãn OCOP trên sản phẩm, bạn biết sản phẩm đó đã qua quy trình đánh giá nghiêm ngặt, có nguồn gốc rõ ràng và chất lượng được kiểm chứng — không phải tự phong hay tự gắn nhãn.</blockquote>
 
       <h2 class="sediment-head">OCOP 3 vùng tỉnh Vĩnh Long hợp nhất</h2>
@@ -189,7 +188,7 @@
           <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
         </div>
       </div>
-      <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không thể tải sản phẩm OCOP" message="Mạng có thể đang chập chờn. Thử lại giúp mình nhé.">
+      <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không thể tải sản phẩm OCOP" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-ocop')"><IconLine name="repeat" aria-hidden="true" /> Thử lại</button>
         </template>

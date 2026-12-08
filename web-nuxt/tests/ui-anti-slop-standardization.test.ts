@@ -564,4 +564,117 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(mwb).not.toMatch(/\.mwb-lunar\s*\{[^}]*opacity:\s*0\.85/)
     expect(mwb).not.toMatch(/\.mwb-sublabel\s*\{[^}]*opacity:\s*0\.75/)
   })
+
+  it('Stage 15: removes remaining UI clutter/inline styles, enforces dvh/scale/tabular-nums/semantic radii/typographic ellipses & standard Vietnamese copy', () => {
+    // 1. Motion & viewport & typographic discipline
+    expect(readWeb('components/ToastContainer.vue')).toContain('transform: scale(0.85)')
+    expect(readWeb('components/ToastContainer.vue')).not.toContain('transform: scale(0)')
+
+    const shellCss = readWeb('assets/css/shell.css')
+    expect(shellCss).toContain('min-height: 100dvh;')
+
+    const baseCss = readWeb('assets/css/base.css')
+    expect(baseCss).toContain('border-radius: var(--radius-full);')
+    expect(baseCss).toContain('.stat-num, .ec-day, .type-count, .gazetteer-tab-badge, .podium-points, .bxh-points, .fc-count { font-variant-numeric: tabular-nums; }')
+
+    expect(readWeb('assets/css/events.css')).not.toContain('border-radius: 3px;')
+    expect(readWeb('pages/cai-dat.vue')).not.toContain('border-radius: 11px')
+    expect(readWeb('components/community/CommunitySchedulePicker.vue')).not.toContain('border-radius: 11px')
+
+    // 2. Zero static inline styles on homepage fallback & planner insights
+    const indexVue = readWeb('pages/index.vue')
+    expect(indexVue).not.toContain('style="min-height: 240px;"')
+    expect(indexVue).not.toContain('class="ac-neutral"')
+    expect(indexVue).toContain('home-community-fallback')
+    expect(indexVue).not.toContain('sắc hoa gốm đỏ')
+
+    const insights = readWeb('components/planner/PlannerSmartInsights.vue')
+    expect(insights).not.toContain('style="background:')
+    expect(insights).toContain('lg-dot--brand')
+    expect(insights).toContain('font-variant-numeric: tabular-nums;')
+
+    // 3. Remove duplicate OCOP hero count badge & hardcoded stay count/English loanwords
+    const ocop = readWeb('pages/ocop.vue')
+    expect(ocop).not.toContain('vòng kiểm định')
+    expect(ocop).not.toContain('khả năng vươn xa')
+    expect(ocop).not.toContain('câu chuyện sản phẩm rõ ràng')
+    expect(ocop).not.toContain('<IconLine name="chart" /> {{ allOcop.length }} sản phẩm')
+
+    const luuTru = readWeb('pages/luu-tru.vue')
+    expect(luuTru).not.toContain('Danh bạ 164')
+    expect(luuTru).not.toContain('ecolodge')
+    expect(luuTru).not.toContain('Ba kiểu qua đêm')
+    expect(luuTru).not.toContain('mở mắt buổi sáng')
+    expect(luuTru).not.toContain('Chọn thức dậy ở đâu')
+
+    // 4. Standard plain Vietnamese copy (no chatty slang / AI hype / calques)
+    expect(readWeb('pages/san-pham.vue')).not.toContain('ngon nhất, rẻ nhất')
+    expect(readWeb('pages/san-pham.vue')).not.toContain('xem sổ vàng')
+    expect(readWeb('pages/theo-mua.vue')).not.toContain('không nên bỏ lỡ')
+    expect(readWeb('pages/tao-lich-trinh.vue')).not.toContain('trong 1 chạm')
+    expect(readWeb('pages/lien-he.vue')).not.toContain('thẩm định 3 tầng')
+    expect(readWeb('pages/nguoi-dung/[id].vue')).not.toContain('Sổ hành trình thành viên')
+    expect(readWeb('pages/tai-khoan.vue')).not.toContain('Sức khỏe bảo mật')
+    expect(readWeb('error.vue')).not.toContain('nha.')
+    expect(readWeb('error.vue')).not.toContain('nhé!')
+    expect(readWeb('utils/routesContent.ts')).not.toContain('Mang dạ dày trống')
+    expect(readWeb('composables/useSeoHelpers.ts')).not.toContain('Sổ vàng sản phẩm OCOP')
+    expect(readRepo('config/province.config.json')).not.toContain('bờ biển phù sa')
+
+    // 5. Typographic ellipsis "…" instead of ASCII "..." across FULL root <template> (not truncated at nested </template>)
+    // (da-luu.vue entities & tai-khoan.vue activity strings are locked by user-collections-portfolio-craft.test.ts)
+    const extractFullTemplate = (src: string) => {
+      const scriptIdx = src.indexOf('\n<script')
+      const styleIdx = src.indexOf('\n<style')
+      const endIdx = scriptIdx !== -1 ? scriptIdx : (styleIdx !== -1 ? styleIdx : src.length)
+      return src.slice(0, endIdx)
+    }
+    for (const rel of [
+      'pages/cai-dat.vue',
+      'pages/danh-ba.vue',
+      'pages/nguoi-dung/[id].vue',
+      'pages/thong-bao.vue',
+      'pages/lich-trinh/[id].vue',
+      'pages/tao-lich-trinh.vue',
+      'components/planner/PlannerSmartStopCard.vue',
+      'components/admin/SettingsForm.vue',
+      'pages/admin/danh-ba.vue',
+    ]) {
+      const tpl = extractFullTemplate(readWeb(rel))
+      expect(tpl, `${rel} full template should not use ASCII "..."`).not.toContain('...')
+    }
+    expect(readWeb('pages/da-luu.vue')).toContain('Đang đồng bộ bài viết đã lưu…')
+    expect(readWeb('pages/da-luu.vue')).toContain('Đang đồng bộ lịch trình đã lưu…')
+    expect(readWeb('pages/tai-khoan.vue')).toContain("accountRefreshing ? 'Đang thử lại…' : 'Thử lại'")
+    expect(readWeb('pages/tai-khoan.vue')).toContain("activityLoadingMore ? 'Đang tải…' : 'Xem thêm hoạt động'")
+    expect(JSON.stringify(guideSections)).not.toContain('...')
+    expect(JSON.stringify(guideTroubleshooting)).not.toContain('...')
+    expect(readWeb('public/data/guide-content.json')).not.toContain('...')
+
+    // 6. Stage 15 review hardening: zero remaining public static inline styles, complete copy/heading consistency,
+    //    and real-Chrome WCAG 2.2 contrast/ARIA/touch-target/heading fixes
+    expect(extractFullTemplate(readWeb('components/planner/PlannerSmartStudio.vue'))).not.toMatch(/\sstyle="/)
+    expect(extractFullTemplate(readWeb('pages/huong-dan.vue'))).not.toMatch(/\sstyle="/)
+    expect(extractFullTemplate(readWeb('pages/nguoi-dung/[id].vue'))).not.toMatch(/\sstyle="/)
+    expect(ocop).not.toContain('câu chuyện sản phẩm')
+    expect(readWeb('pages/danh-ba.vue')).not.toContain('Chủ vườn Cây ăn trái')
+    expect(readWeb('pages/danh-ba.vue')).not.toContain('Bến tàu Vượt sông')
+
+    expect(readWeb('assets/css/components.css')).toContain('.btn-secondary { background: var(--color-success); color: var(--on-secondary); }')
+    expect(readWeb('assets/css/events.css')).toContain('.register-toggle-tab.is-active.tone-amber { color: var(--color-warning); }')
+    expect(readWeb('pages/kham-pha/[interest].vue')).toContain('.dark .interest-nav .chip.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }')
+    expect(readWeb('pages/lien-he.vue')).not.toContain('var(--mangthit-500)')
+    expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('var(--amber-500)')
+    expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('var(--amber-700)')
+    expect(readWeb('pages/theo-mua.vue')).toContain('.month-grid .quick-pick.active .quick-pick-count { color: var(--ink); }')
+    expect(readWeb('components/planner/PlannerSteps.vue')).not.toContain('role="button"')
+    expect(readWeb('components/planner/PlannerSteps.vue')).toContain('<button type="button" class="planner-step-btn"')
+    expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('min-height: var(--touch-min, 44px)')
+    expect(readWeb('components/planner/PlannerSmartStudio.vue')).not.toContain('min-height: 36px')
+    expect(readWeb('pages/da-luu.vue')).toContain('.sugg-clay { background: transparent;')
+    expect(readWeb('pages/da-luu.vue')).toContain('.sugg-leaf { background: transparent;')
+    expect(readWeb('pages/tai-khoan.vue')).toContain(':heading-level="1"')
+    expect(readWeb('error.vue')).toContain('.error-search-input:focus-visible')
+    expect(readWeb('error.vue')).toContain('color: var(--color-on-action);')
+  })
 })

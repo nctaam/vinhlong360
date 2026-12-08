@@ -164,7 +164,7 @@
           </div>
           <div v-if="postsLoading" class="saved-quiet-loading" role="status" aria-live="polite">
             <span class="spinner spinner-sm" aria-hidden="true"></span>
-            <span>Đang đồng bộ bài viết đã lưu...</span>
+            <span>Đang đồng bộ bài viết đã lưu…</span>
           </div>
           <div v-else-if="filteredPosts.length" class="saved-posts-list">
             <div v-for="post in filteredPosts" :key="post.id" class="saved-post card">
@@ -218,7 +218,7 @@
           </div>
           <div v-if="itinerariesLoading" class="saved-quiet-loading" role="status" aria-live="polite">
             <span class="spinner spinner-sm" aria-hidden="true"></span>
-            <span>Đang đồng bộ lịch trình đã lưu...</span>
+            <span>Đang đồng bộ lịch trình đã lưu…</span>
           </div>
           <div v-else-if="filteredItineraries.length" class="saved-posts-list">
             <div v-for="plan in filteredItineraries" :key="plan.id" class="saved-post card">
@@ -853,9 +853,9 @@ useHead(() => ({
   padding: 1px 6px;
   border-radius: var(--radius-pill, 999px);
 }
-.sugg-clay { background: var(--color-brand-surface); color: var(--color-brand); }
-.sugg-leaf { background: color-mix(in srgb, var(--color-material-leaf) 14%, transparent); color: var(--color-material-leaf); }
-.sugg-river { background: var(--color-action-surface); color: var(--color-action); }
+.sugg-clay { background: transparent; border: 1px solid color-mix(in srgb, var(--color-brand) 38%, transparent); color: var(--color-brand); }
+.sugg-leaf { background: transparent; border: 1px solid color-mix(in srgb, var(--color-success) 38%, transparent); color: var(--color-success); }
+.sugg-river { background: transparent; border: 1px solid color-mix(in srgb, var(--color-action) 38%, transparent); color: var(--color-action); }
 .saved-empty-actions {
   display: flex;
   gap: var(--space-3);

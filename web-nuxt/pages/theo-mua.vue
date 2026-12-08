@@ -80,7 +80,7 @@
       </div>
     </section>
 
-    <EmptyState v-if="fetchError" icon-name="alert-triangle" tone="error" title="Không thể tải dữ liệu" message="Mạng có thể đang chập chờn. Thử tải lại nhé.">
+    <EmptyState v-if="fetchError" icon-name="alert-triangle" tone="error" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại.">
       <template #actions>
         <button type="button" class="btn btn-outline" @click="refreshNuxtData('season-entities')">Thử lại</button>
       </template>
@@ -93,7 +93,7 @@
         <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
         <div>
           <strong>Cao điểm tháng {{ month }}</strong>
-          <p>Những mục chính vụ, thời điểm ngon nhất — không nên bỏ lỡ.</p>
+          <p>Các địa điểm và đặc sản đang vào mùa chính trong tháng.</p>
         </div>
       </div>
       <div class="scroll-row" role="region" aria-label="Cao điểm tháng này" tabindex="0">
@@ -455,7 +455,7 @@ useHead(() => {
 .month-grid .quick-pick.active {
   box-shadow: 0 2px 8px rgba(var(--color-action-rgb), .22), inset 0 1px 0 rgba(var(--white-rgb), .15);
 }
-.quick-pick-count { color: var(--muted); font-size: var(--text-xs); }
+.month-grid .quick-pick.active .quick-pick-count { color: var(--ink); }
 
 /* Peak items in the honor row read a touch more premium */
 .season-item.is-peak :deep(.card) { box-shadow: 0 0 0 1px rgba(var(--color-action-rgb), .18), var(--shadow-sm); }

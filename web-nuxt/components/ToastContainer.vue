@@ -71,7 +71,7 @@ function iconNameFor(type?: string) {
 .toast-icon .line-icon {
   font-size: var(--text-sm, 14px);
 }
-@keyframes toastIconPop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes toastIconPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .toast.success .toast-icon { background: rgba(var(--color-success-rgb), .12); color: var(--color-success); }
 .toast.error .toast-icon { background: rgba(var(--color-error-rgb), .12); color: var(--error); }
 .toast.warning .toast-icon { background: rgba(var(--color-warning-rgb), .12); color: var(--color-warning); }

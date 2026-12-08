@@ -213,7 +213,7 @@
           </div>
         </details>
 
-        <div class="tip-box" style="margin-top: var(--space-4);">
+        <div class="tip-box guide-troubleshoot-tip">
           <p class="tip-line"><IconLine name="bulb" class="callout-icon" aria-hidden="true" /> Nếu vẫn gặp sự cố, liên hệ qua trang <NuxtLink to="/lien-he">Liên hệ</NuxtLink> — mô tả lỗi, trình duyệt và thiết bị đang dùng.</p>
         </div>
       </section>
@@ -646,4 +646,5 @@ useHead({
   .topic-body { padding: 0 0 var(--space-3); }
   .subtopic { padding: var(--space-2) 0 var(--space-2) var(--space-3); }
 }
+.guide-troubleshoot-tip { margin-top: var(--space-4); }
 </style>

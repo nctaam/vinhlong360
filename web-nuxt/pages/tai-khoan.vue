@@ -8,7 +8,7 @@
         title="Tài khoản — Hồ sơ hành trình"
         message="Đăng nhập để xem bảng điều khiển tài khoản, lịch sử tương tác và cài đặt bảo mật."
         color-recipe="tri-region-v1"
-        :heading-level="2"
+        :heading-level="1"
       >
         <template #actions>
           <button type="button" class="btn btn-primary" @click="openAuth()">Đăng nhập</button>
@@ -73,7 +73,7 @@
       <div v-if="fetchIssue" class="cp-alert" role="status">
         <span>Chưa tải đủ dữ liệu tài khoản. Một vài chỉ số có thể đang tạm thời chưa chính xác.</span>
         <button type="button" class="btn btn-ghost btn-sm" :disabled="accountRefreshing" @click="loadAccountData">
-          {{ accountRefreshing ? 'Đang thử lại...' : 'Thử lại' }}
+          {{ accountRefreshing ? 'Đang thử lại…' : 'Thử lại' }}
         </button>
       </div>
 
@@ -109,7 +109,7 @@
         <article class="cp-panel">
           <div class="cp-panel-head">
             <span>
-              <strong>Sức khỏe bảo mật</strong>
+              <strong>Mức độ bảo mật</strong>
               <small>{{ securitySummary }}</small>
             </span>
             <NuxtLink to="/cai-dat#bao-mat" class="cp-mini-link">Kiểm tra</NuxtLink>
@@ -173,7 +173,7 @@
               </div>
             </template>
             <button v-if="activityHasMore" type="button" class="btn btn-ghost btn-sm cp-load-more" :disabled="activityLoadingMore" @click="loadMoreActivity">
-              {{ activityLoadingMore ? 'Đang tải...' : 'Xem thêm hoạt động' }}
+              {{ activityLoadingMore ? 'Đang tải…' : 'Xem thêm hoạt động' }}
             </button>
           </div>
           <div v-else class="cp-empty-state">
@@ -406,7 +406,7 @@ function actionLabel(a: ActivityItem) {
   }
   let label = types[a.action] || a.action
   if (a.content) {
-    const preview = a.content.length > 60 ? `${a.content.slice(0, 60)}...` : a.content
+    const preview = a.content.length > 60 ? `${a.content.slice(0, 60)}…` : a.content
     label += `: "${preview}"`
   }
   return label

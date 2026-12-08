@@ -169,7 +169,7 @@
 
       <p class="result-meta" aria-live="polite">{{ filtered.length }} lịch trình</p>
 
-      <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không tải được lịch trình" message="Có thể mạng đang chập chờn. Thử lại nhé.">
+      <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không tải được lịch trình" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('itineraries')">Thử lại</button>
         </template>

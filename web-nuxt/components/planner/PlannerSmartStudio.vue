@@ -354,7 +354,7 @@
         </div>
         <img :src="qrImageUrl" alt="Mã QR chia sẻ lịch trình" width="220" height="220" decoding="async" />
         <p class="ps-muted">Quét bằng camera điện thoại để mở trực tiếp lịch trình này.</p>
-        <div class="ps-row ps-mt" style="justify-content: center;">
+        <div class="ps-row ps-row--center ps-mt">
           <button type="button" class="btn btn-sm btn-primary" @click="copyShareLink">
             <IconLine name="share" aria-hidden="true" /> Sao chép link
           </button>
@@ -567,12 +567,13 @@ async function onImportFile(e: Event) {
 .ps-ctl.active, .ps-dur-pill.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
 .ps-ctl:disabled, .ps-stop.is-skipped { opacity: 0.45; }
 .ps-pill { border-radius: var(--radius-pill, 999px); }
-.ps-chip { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-2xs); padding: 3px var(--space-2); border-radius: var(--radius-pill, 999px); background: var(--bg-alt); border: 1px solid var(--line); color: var(--muted); }
+.ps-row--center { justify-content: center; }
+.ps-chip { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-2xs); font-variant-numeric: tabular-nums; padding: 3px var(--space-2); border-radius: var(--radius-pill, 999px); background: var(--bg-alt); border: 1px solid var(--line); color: var(--muted); }
 .ps-chip.is-time { background: color-mix(in srgb, var(--color-action) 12%, transparent); color: var(--color-action); font-weight: var(--weight-bold); border: 0; }
-.ps-chip.is-dur { cursor: pointer; min-height: 30px; color: inherit; border-color: var(--color-border); }
+.ps-chip.is-dur { cursor: pointer; min-height: var(--touch-min, 44px); padding: var(--space-1) var(--space-3); color: inherit; border-color: var(--color-border); }
 .ps-chip.is-pin { background: color-mix(in srgb, var(--color-brand) 14%, transparent); color: var(--color-brand); border: 0; }
 .ps-chip.is-late { background: color-mix(in srgb, var(--color-warning) 16%, transparent); color: var(--color-warning); border: 0; }
-.ps-score { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px var(--space-3); border: 1px solid color-mix(in srgb, var(--color-success) 35%, var(--color-border)); background: color-mix(in srgb, var(--color-success) 10%, transparent); color: var(--color-success); font-weight: var(--weight-bold); font-size: var(--text-xs); cursor: pointer; }
+.ps-score { display: inline-flex; align-items: center; gap: 4px; min-height: var(--touch-min, 44px); padding: 4px var(--space-3); border: 1px solid color-mix(in srgb, var(--color-success) 35%, var(--color-border)); background: color-mix(in srgb, var(--color-success) 10%, transparent); color: var(--color-success); font-weight: var(--weight-bold); font-size: var(--text-xs); font-variant-numeric: tabular-nums; cursor: pointer; }
 .ps-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: var(--z-dropdown); min-width: 245px; padding: var(--space-2); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; }
 .ps-menu.is-up { top: auto; bottom: calc(100% + 6px); min-width: 170px; padding: var(--space-1); }
 .ps-menu button, .ps-menu a { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 6px var(--space-3); border: 0; background: transparent; color: inherit; text-align: left; text-decoration: none; border-radius: var(--radius-control); font-size: var(--text-sm); cursor: pointer; }
@@ -607,7 +608,7 @@ async function onImportFile(e: Event) {
 .ps-stop-head { display: grid; grid-template-columns: auto 56px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
 .ps-ord { width: 28px; height: 28px; border-radius: var(--radius-control); background: var(--color-brand); color: var(--color-on-action); display: grid; place-items: center; font-size: var(--text-xs); font-weight: var(--weight-bold); }
 .ps-thumb { width: 56px; height: 56px; border-radius: var(--radius-control); object-fit: cover; }
-.ps-dur-pill { min-height: 36px; padding: 2px var(--space-2); border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-canvas); cursor: pointer; }
+.ps-dur-pill { min-height: var(--touch-min, 44px); padding: 2px var(--space-3); border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-canvas); font-variant-numeric: tabular-nums; cursor: pointer; }
 .ps-num-in { width: 120px; }
 .drag-grip-btn { cursor: grab; font-weight: var(--weight-bold); }
 .schematic-svg { height: auto; display: block; border-radius: var(--radius-control); background: var(--color-canvas); border: 1px solid var(--line); }

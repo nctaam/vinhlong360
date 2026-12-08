@@ -168,7 +168,7 @@
         <div v-if="routeResult" class="route-total">
           {{ formatDistance(routeResult.totalDistance) }} · {{ formatDuration(routeResult.totalDuration) }}
         </div>
-        <div v-if="routeLoading" class="route-total route-loading">Đang tính...</div>
+        <div v-if="routeLoading" class="route-total route-loading">Đang tính…</div>
         <div v-if="routeError && !routeLoading" class="route-total" role="status">Chưa tính được lộ trình. <button type="button" class="chip" @click="computeRoute">Thử lại</button></div>
         <div class="route-map-wrap">
           <div v-if="routeLoading" class="route-map-loading" role="status"><IconLine name="map" /> Đang vẽ lộ trình…</div>

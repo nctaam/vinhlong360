@@ -522,7 +522,7 @@ useHead(() => ({
 .dark .int-byline { color: var(--ink-tertiary) !important; }
 .dark .interest-nav .chip { background: var(--bg-alt); }
 .dark .interest-nav .chip:hover { border-color: rgba(var(--white-rgb),.15); }
-.dark .interest-nav .chip.active { background: rgba(var(--color-action-rgb), .12); border-color: var(--color-action); }
+.dark .interest-nav .chip.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
 .dark .result-meta { color: var(--ink-tertiary); }
 
 /* Reduced motion — drop every page-local transform/animation */

@@ -10,7 +10,7 @@
         <div>
           <p class="market-kicker">Phiên chợ · Tháng {{ currentMonth }}</p>
           <h1>{{ pc('hero_title') }}</h1>
-          <p class="market-dek">Tháng {{ currentMonth }}, {{ inSeasonCount }} loại đặc sản đang chính vụ — ngon nhất, rẻ nhất, đúng lúc.</p>
+          <p class="market-dek">Tháng {{ currentMonth }} có {{ inSeasonCount }} đặc sản đang vào chính vụ thu hoạch.</p>
           <p class="market-subtitle">{{ pc('hero_subtitle') }}</p>
         </div>
       </div>
@@ -57,7 +57,7 @@
       <NuxtLink to="/ocop" class="ocop-teaser-link">
         <span class="ocop-teaser-icon" aria-hidden="true"><IconLine name="star" /></span>
         <span class="ocop-teaser-copy">
-          Trong {{ allEntities.length }} đặc sản này, <strong>{{ ocopCount }} món</strong> đã có sao OCOP — xem sổ vàng
+          Trong {{ allEntities.length }} đặc sản, có <strong>{{ ocopCount }} sản phẩm</strong> đạt chứng nhận OCOP — xem danh sách OCOP
         </span>
         <IconLine name="arrow-right" class="ocop-teaser-arrow" aria-hidden="true" />
       </NuxtLink>
@@ -151,7 +151,7 @@
           <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
         </div>
       </div>
-      <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Thử tải lại nhé.">
+      <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Không thể kết nối máy chủ. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-products')"><IconLine name="repeat" aria-hidden="true" /> Thử lại</button>
         </template>

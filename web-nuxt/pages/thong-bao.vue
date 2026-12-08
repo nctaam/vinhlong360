@@ -31,7 +31,7 @@
 
       <div v-if="loading && !items.length" class="tb-quiet-loading" role="status" aria-live="polite">
         <span class="spinner spinner-sm" aria-hidden="true"></span>
-        <span>Đang kiểm tra hộp thư thông báo...</span>
+        <span>Đang kiểm tra hộp thư thông báo…</span>
       </div>
       <EmptyState v-else-if="fetchError && !items.length" icon-name="alert-triangle" tone="error" title="Không thể tải thông báo" message="Không kết nối được máy chủ. Kiểm tra mạng và thử lại.">
         <template #actions><button type="button" class="btn btn-outline btn-sm" @click="load">Thử lại</button></template>

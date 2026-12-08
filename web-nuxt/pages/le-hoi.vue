@@ -179,7 +179,7 @@
       <button type="button" :class="['toggle-btn', { active: view === 'calendar' }]" :aria-pressed="view === 'calendar'" @click="view = 'calendar'"><IconLine name="calendar" /> Lịch</button>
     </div>
 
-    <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không tải được lễ hội" message="Có thể mạng đang chập chờn. Thử lại nhé.">
+    <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không tải được lễ hội" message="Kết nối đang chậm. Vui lòng thử tải lại.">
       <template #actions>
         <button type="button" class="btn btn-outline" @click="refreshNuxtData('festivals')">Thử lại</button>
       </template>

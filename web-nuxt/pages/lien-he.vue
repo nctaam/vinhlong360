@@ -44,7 +44,7 @@
         </div>
         <h2>Sửa thông tin chưa đúng</h2>
         <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu — bạn theo dõi được từng bước và biết trước khi nào có cập nhật.</p>
-        <p class="card-ombudsman-desc">Mọi đề xuất đính chính di tích, vị trí bản đồ, tiện ích du lịch và sản phẩm OCOP đều được đối chiếu công tâm theo quy trình thẩm định 3 tầng.</p>
+        <p class="card-ombudsman-desc">Mọi đề xuất đính chính di tích, vị trí bản đồ, tiện ích du lịch và sản phẩm OCOP đều được kiểm tra nguồn trước khi cập nhật.</p>
         <div class="card-action correction-actions">
           <NuxtLink to="/yeu-cau/sua-thong-tin" class="btn btn-primary"><IconLine name="pencil" /> Gửi yêu cầu sửa thông tin</NuxtLink>
           <NuxtLink to="/yeu-cau/tra-cuu" class="btn btn-outline"><IconLine name="tag" /> Tra cứu tiến độ bằng mã biên nhận</NuxtLink>
@@ -258,7 +258,7 @@ useHead(() => ({
 }
 
 .card-correction--prominent {
-  border-block-start-color: var(--mangthit-500);
+  border-block-start-color: var(--color-brand);
   border-block-start-width: 2px;
   background: transparent;
   box-shadow: none;
@@ -282,11 +282,11 @@ useHead(() => ({
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--tracking-caps);
-  color: var(--mangthit-500);
-  background: color-mix(in srgb, var(--mangthit-500) 10%, transparent);
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill, 999px);
-  border: 1px solid color-mix(in srgb, var(--mangthit-500) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 24%, transparent);
 }
 
 .card-ombudsman-desc {

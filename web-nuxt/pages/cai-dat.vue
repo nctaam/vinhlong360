@@ -192,7 +192,7 @@
 
       <div class="settings-card card sediment-head">
         <h2>Phiên đăng nhập</h2>
-        <div v-if="sessionsLoading" class="sf-loading" role="status" aria-label="Đang tải phiên"><div class="spinner spinner-sm"></div> Đang tải...</div>
+        <div v-if="sessionsLoading" class="sf-loading" role="status" aria-label="Đang tải phiên"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <div v-else-if="sessions.length" class="sessions-list">
           <div v-for="s in sessions" :key="s.id" :class="['session-item', { current: s.is_current }]">
             <div class="session-info">
@@ -225,7 +225,7 @@
 
       <div class="settings-card card sediment-head">
         <h2>Lịch sử đăng nhập</h2>
-        <div v-if="loginHistoryLoading" class="sf-loading" role="status" aria-label="Đang tải lịch sử"><div class="spinner spinner-sm"></div> Đang tải...</div>
+        <div v-if="loginHistoryLoading" class="sf-loading" role="status" aria-label="Đang tải lịch sử"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <div v-else-if="loginHistory.length" class="sessions-list">
           <div v-for="h in loginHistory" :key="h.id" :class="['session-item', { 'login-fail': !h.success }]">
             <div class="session-info">
@@ -243,7 +243,7 @@
     <div v-if="activeTab === 'thong-bao'" id="panel-thong-bao" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-thong-bao">
       <h2>Tùy chọn thông báo</h2>
       <p class="sf-hint sf-hint-spaced">Chọn loại thông báo bạn muốn nhận.</p>
-      <div v-if="notifPrefsLoading" class="sf-loading" role="status" aria-label="Đang tải tùy chọn"><div class="spinner spinner-sm"></div> Đang tải...</div>
+      <div v-if="notifPrefsLoading" class="sf-loading" role="status" aria-label="Đang tải tùy chọn"><div class="spinner spinner-sm"></div> Đang tải…</div>
       <div v-else class="notif-prefs">
         <label v-for="np in NOTIF_TYPES" :key="np.key" class="notif-pref-item">
           <div class="notif-pref-info">
@@ -316,7 +316,7 @@
         <h3>Phạm vi hiển thị cộng đồng</h3>
       </div>
 
-      <div v-if="privacyLoading" class="sf-loading" role="status" aria-label="Đang tải cài đặt"><div class="spinner spinner-sm"></div> Đang tải...</div>
+      <div v-if="privacyLoading" class="sf-loading" role="status" aria-label="Đang tải cài đặt"><div class="spinner spinner-sm"></div> Đang tải…</div>
       <div v-else class="settings-form">
         <div class="sf-field">
           <span class="sf-label">Ai xem được hồ sơ?</span>
@@ -366,7 +366,7 @@
     <!-- Tab: Người chặn -->
     <div v-if="activeTab === 'chan'" id="panel-chan" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-chan">
       <h2>Người bị chặn</h2>
-      <div v-if="blockedLoading" class="sf-hint">Đang tải...</div>
+      <div v-if="blockedLoading" class="sf-hint">Đang tải…</div>
       <div v-else-if="blockedUsers.length" class="sessions-list">
         <div v-for="b in blockedUsers" :key="b.id" class="session-item">
           <div class="session-info">
@@ -382,7 +382,7 @@
     <div v-if="activeTab === 'tat-tieng'" id="panel-tat-tieng" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-tat-tieng">
       <h2>Người bị tắt tiếng</h2>
       <p class="sf-hint sf-hint-spaced">Bài viết và bình luận của người bị tắt tiếng sẽ ẩn khỏi bảng tin của bạn, nhưng họ vẫn có thể xem nội dung của bạn.</p>
-      <div v-if="mutedLoading" class="sf-loading" role="status"><div class="spinner spinner-sm"></div> Đang tải...</div>
+      <div v-if="mutedLoading" class="sf-loading" role="status"><div class="spinner spinner-sm"></div> Đang tải…</div>
       <div v-else-if="mutedUsers.length" class="sessions-list">
         <div v-for="m in mutedUsers" :key="m.id" class="session-item">
           <div class="session-info">
@@ -401,7 +401,7 @@
         Những bài bạn đã ẩn sẽ không xuất hiện trong bảng tin cộng đồng của bạn nữa.
         Đây là lựa chọn riêng của bạn — người khác vẫn thấy bài bình thường.
       </p>
-      <div v-if="hiddenLoading && !hiddenPosts.length" class="sf-loading" role="status"><div class="spinner spinner-sm"></div> Đang tải...</div>
+      <div v-if="hiddenLoading && !hiddenPosts.length" class="sf-loading" role="status"><div class="spinner spinner-sm"></div> Đang tải…</div>
       <div v-else-if="hiddenError && !hiddenPosts.length" class="sf-hint" role="alert">
         Không thể tải danh sách bài đã ẩn.
         <button type="button" class="btn btn-ghost btn-sm" @click="loadHiddenPosts(true)">Thử lại</button>
@@ -418,11 +418,11 @@
               data-post-action="unhide"
               :disabled="unhidingId === p.id"
               @click="unhideHiddenPost(p.id)"
-            >{{ unhidingId === p.id ? 'Đang bỏ ẩn...' : 'Bỏ ẩn' }}</button>
+            >{{ unhidingId === p.id ? 'Đang bỏ ẩn…' : 'Bỏ ẩn' }}</button>
           </div>
         </div>
         <button v-if="hiddenHasMore" type="button" class="btn btn-ghost btn-sm" :disabled="hiddenLoading" @click="loadHiddenPosts()">
-          {{ hiddenLoading ? 'Đang tải...' : 'Xem thêm' }}
+          {{ hiddenLoading ? 'Đang tải…' : 'Xem thêm' }}
         </button>
       </template>
       <p v-else class="sf-hint">Bạn chưa ẩn bài viết nào.</p>
@@ -436,7 +436,7 @@
         <h3>Xuất dữ liệu</h3>
         <p class="sf-hint">Tải toàn bộ dữ liệu tài khoản (hồ sơ, bài viết, bình luận, lưu, theo dõi) dưới dạng JSON.</p>
         <button type="button" class="btn btn-secondary" :disabled="exportLoading" @click="exportData">
-          {{ exportLoading ? 'Đang tạo...' : 'Tải dữ liệu' }}
+          {{ exportLoading ? 'Đang tạo…' : 'Tải dữ liệu' }}
         </button>
       </div>
 
@@ -479,7 +479,7 @@
           </div>
           <div class="delete-confirm-actions">
             <button type="button" class="btn btn-ghost" :disabled="deleteBusy" @click="deleteConfirmVisible = false">Giữ tài khoản</button>
-            <button type="button" class="btn btn-danger" data-action="confirm-delete-account" :disabled="deleteBusy" @click="deleteAccount">{{ deleteBusy ? 'Đang lên lịch...' : 'Lên lịch xóa' }}</button>
+            <button type="button" class="btn btn-danger" data-action="confirm-delete-account" :disabled="deleteBusy" @click="deleteAccount">{{ deleteBusy ? 'Đang lên lịch…' : 'Lên lịch xóa' }}</button>
           </div>
         </div>
         <p v-if="accountStatus" class="account-status" role="status" aria-live="polite">{{ accountStatus }}</p>
@@ -875,7 +875,7 @@ onUnmounted(() => {
 .notif-pref-icon { font-size: 1.25rem; flex-shrink: 0; }
 .notif-pref-info strong { display: block; font-size: var(--text-sm); }
 .notif-pref-info .sf-hint { display: block; margin-top: .1rem; }
-.toggle { appearance: none; width: 40px; min-width: 44px; height: 22px; background: var(--muted); border-radius: 11px; position: relative; cursor: pointer; transition: background .25s var(--ease-out); flex-shrink: 0; min-height: 44px; padding: 11px 0; box-sizing: content-box; margin: 0; }
+.toggle { appearance: none; width: 40px; min-width: 44px; height: 22px; background: var(--muted); border-radius: var(--radius-full); position: relative; cursor: pointer; transition: background .25s var(--ease-out); flex-shrink: 0; min-height: 44px; padding: 11px 0; box-sizing: content-box; margin: 0; }
 .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: var(--white, var(--white)); border-radius: 50%; transition: transform .25s var(--ease-out-expo); box-shadow: 0 1px 3px rgba(var(--black-rgb),.15); }
 .toggle:checked { background: var(--color-action); }
 .toggle:checked::after { transform: translateX(18px); }

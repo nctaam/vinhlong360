@@ -5,7 +5,7 @@
     <!-- Hero — Culinary Editorial -->
     <section class="wake-hero cat-dish" :aria-label="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`">
       <div class="wake-hero-inner">
-        <p class="wake-hero-eyebrow">{{ PROVINCE_CONFIG.identity.provinceFullName.toUpperCase() }} · ẨM THỰC ĐỊA PHƯƠNG &amp; ĐẶC SẢN MIỆT VƯỜN</p>
+        <p class="wake-hero-eyebrow">{{ PROVINCE_CONFIG.identity.provinceFullName.toUpperCase() }} · ẨM THỰC &amp; ĐẶC SẢN</p>
         <h1 class="wake-hero-title">Ẩm thực sông nước {{ PROVINCE_CONFIG.identity.provinceName }}</h1>
         <p class="wake-hero-sub">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
       </div>
@@ -116,7 +116,7 @@
       </div>
 
       <!-- Result States -->
-      <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu ẩm thực" message="Kết nối mạng đang chập chờn. Bạn thử tải lại một lần nữa nhé.">
+      <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu ẩm thực" message="Kết nối đang chậm. Vui lòng thử tải lại trang.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-cuisine')">Thử lại</button>
         </template>
@@ -135,7 +135,7 @@
           <EntityCard :entity="e" color-recipe="tri-region-v1" />
         </template>
       </div>
-      <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử thay đổi từ khóa hoặc phân loại món xem sao nhé.">
+      <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử đổi từ khóa hoặc chọn phân loại khác.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" /> Đặc sản & OCOP</NuxtLink>

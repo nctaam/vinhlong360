@@ -15,7 +15,7 @@
     </section>
 
     <!-- Guided flow indicator -->
-    <div class="smart-upgrade-callout" role="region" aria-label="Trình lập lịch trình tự động"><span>Muốn tự động gợi ý tuyến theo ngân sách, nhịp độ và con nước trong 1 chạm?</span><NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="wand" aria-hidden="true" /> Mở trình lập tự động</NuxtLink></div>
+    <div class="smart-upgrade-callout" role="region" aria-label="Trình lập lịch trình tự động"><span>Cần gợi ý nhanh tuyến đi theo ngân sách, nhịp độ và con nước?</span><NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="wand" aria-hidden="true" /> Mở trình lập tự động</NuxtLink></div>
 
     <PlannerSteps :stop-count="stops.length" :active-step="activeStep" @select-step="step => activeStep = step" />
 
@@ -78,7 +78,7 @@
             <EmptyState icon-name="heart" title="Chưa có điểm đã lưu" message="Nhấn hình trái tim ở các điểm đến để lưu lại, rồi quay lại đây thêm vào lịch trình." />
           </div>
           <div v-else-if="!pickerResults.length" class="premium-empty-state">
-            <EmptyState icon-name="search" title="Không tìm thấy" message="Thử từ khóa khác hoặc bỏ bộ lọc loại nhé.">
+            <EmptyState icon-name="search" title="Không tìm thấy" message="Thử từ khóa khác hoặc bỏ bộ lọc loại.">
               <template #actions>
                 <button type="button" class="btn btn-outline btn-sm" @click="resetPickerFilters">Xóa bộ lọc</button>
               </template>
@@ -121,7 +121,7 @@
           <div v-if="routeResult" class="route-total">
             {{ formatDistance(routeResult.totalDistance) }} · {{ formatDuration(routeResult.totalDuration) }}
           </div>
-          <div v-if="routeLoading" class="route-total route-loading">Đang tính...</div>
+          <div v-if="routeLoading" class="route-total route-loading">Đang tính…</div>
           <div v-else-if="routeError" class="route-total" role="status"><IconLine name="alert-triangle" aria-hidden="true" /> Chưa tính được lộ trình (thử lại sau)</div>
         </div>
         <p

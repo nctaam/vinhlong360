@@ -96,7 +96,7 @@
           type="text"
           class="input ps-w100"
           :value="stop.notes"
-          placeholder="Ghi chú riêng (đặt bàn, giờ hẹn, vé đò)..."
+          placeholder="Ghi chú riêng (đặt bàn, giờ hẹn, vé đò)…"
           aria-label="Ghi chú điểm dừng"
           @input="$emit('update-note', ($event.target as HTMLInputElement).value)"
         />

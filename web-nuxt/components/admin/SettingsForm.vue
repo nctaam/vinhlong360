@@ -62,7 +62,7 @@
       </template>
 
       <template v-else-if="field.input_type === 'url'">
-        <input :id="`sf-${field.key}`" type="url" v-model="localValues[field.key]" class="sf-input" placeholder="https://..." />
+        <input :id="`sf-${field.key}`" type="url" v-model="localValues[field.key]" class="sf-input" placeholder="https://…" />
         <img v-if="asString(localValues[field.key]) && isImageUrl(asString(localValues[field.key]))" :src="asString(localValues[field.key])" class="sf-url-preview" alt="Preview" loading="lazy" decoding="async" @error="(e: Event) => ((e.target as HTMLImageElement).style.opacity = '.15')" />
       </template>
 
@@ -74,7 +74,7 @@
     <div class="sf-actions" :class="{ 'sf-actions-dirty': isDirty && !saving }">
       <button type="submit" class="btn-primary sf-save" :disabled="saving">
         <span v-if="saving" class="sf-spinner" aria-hidden="true"></span>
-        {{ saving ? 'Đang lưu...' : (changedCount > 0 ? `Lưu ${changedCount} thay đổi` : 'Lưu thay đổi') }}
+        {{ saving ? 'Đang lưu…' : (changedCount > 0 ? `Lưu ${changedCount} thay đổi` : 'Lưu thay đổi') }}
       </button>
       <button type="button" v-if="!hideReset" class="btn-outline sf-reset" :disabled="saving" @click="onReset">
         Đặt lại mặc định

@@ -241,10 +241,10 @@
         </EmptyState>
       </section>
       <template #fallback>
-        <section class="block reveal" aria-hidden="true" data-home-section="community" style="min-height: 240px;">
+        <section class="block reveal home-community-fallback" aria-hidden="true" data-home-section="community">
           <div class="section-head">
             <div class="sh-text">
-              <h2>Từ <em class="ac-neutral">cộng đồng</em></h2>
+              <h2>Từ <em class="editorial-italic-accent">cộng đồng</em></h2>
               <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
             </div>
           </div>
@@ -299,7 +299,7 @@ const seasonalFruitHighlight = computed(() => {
   } else if (month >= 9 && month <= 11) {
     return 'Mùa bưởi Năm Roi Bình Minh & cá linh non mùa nước nổi'
   }
-  return 'Mùa cam sành ngọt Tam Bình & sắc hoa gốm đỏ Mang Thít'
+  return 'Mùa cam sành ngọt Tam Bình & làng gốm đỏ Mang Thít'
 })
 
 const { favorites } = useFavorites()
@@ -653,6 +653,8 @@ useHead({
 @media (prefers-reduced-transparency: reduce) {
   .home .hero-search { backdrop-filter: none; background: rgba(var(--black-rgb),.35); }
 }
+
+.home-community-fallback { min-height: 240px; }
 
 </style>
 <style src="~/assets/css/home-nocturne.css"></style>

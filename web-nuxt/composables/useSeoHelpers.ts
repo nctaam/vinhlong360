@@ -2045,7 +2045,7 @@ export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#items`,
-    name: `Sổ vàng sản phẩm OCOP ${PROVINCE_NAME}`,
+    name: `Danh sách sản phẩm OCOP ${PROVINCE_NAME}`,
     description: 'Danh mục sản phẩm nông nghiệp và làng nghề đạt chuẩn OCOP từ 3 đến 5 sao.',
     numberOfItems: total,
     itemListElement: itemListElements,

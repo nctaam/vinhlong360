@@ -107,7 +107,7 @@
     <section class="block gazetteer-nav-block reveal">
       <div class="section-head gazetteer-head">
         <p class="gazetteer-kicker">Danh bạ Vĩnh Long</p>
-        <h2 class="sediment-head">Tra cứu Danh bạ Địa phương</h2>
+        <h2 class="sediment-head">Tra cứu danh bạ địa phương</h2>
         <p class="gazetteer-dek">
           Thông tin liên hệ của nghệ nhân làng nghề, chủ vườn nông sản, đầu mối giao thông đường thủy và 124 cơ quan hành chính xã, phường.
         </p>
@@ -143,7 +143,7 @@
       aria-label="Nghệ nhân & Làng nghề truyền thống"
     >
       <div class="gazetteer-panel-header">
-        <h3 class="gazetteer-panel-title">Di sản, Làng nghề &amp; Ẩm thực Lâu đời</h3>
+        <h3 class="gazetteer-panel-title">Di sản, làng nghề và ẩm thực lâu đời</h3>
         <p class="gazetteer-panel-dek">
           Hồ sơ liên lạc của các di tích lịch sử - văn hóa cấp quốc gia, nghệ nhân làng nghề gốm Mang Thít (gốm đỏ) và các cơ sở ẩm thực truyền thống hoạt động lâu năm tại địa phương.
         </p>
@@ -193,7 +193,7 @@
       aria-label="Chủ vườn & Cây ăn trái địa phương"
     >
       <div class="gazetteer-panel-header">
-        <h3 class="gazetteer-panel-title">Chủ vườn Cây ăn trái &amp; Chỉ dẫn Địa lý Mekong</h3>
+        <h3 class="gazetteer-panel-title">Chủ vườn cây ăn trái và chỉ dẫn địa lý</h3>
         <p class="gazetteer-panel-dek">
           Danh mục vườn bưởi Năm Roi Hoàng Gia, sầu riêng Ri6, chôm chôm cù lao và vựa cam sành sông Mang Thít.
         </p>
@@ -243,7 +243,7 @@
       aria-label="Bến phà & Bến tàu du lịch"
     >
       <div class="gazetteer-panel-header">
-        <h3 class="gazetteer-panel-title">Bến phà &amp; Bến tàu Vượt sông Cổ Chiên</h3>
+        <h3 class="gazetteer-panel-title">Bến phà và bến tàu vượt sông Cổ Chiên</h3>
         <p class="gazetteer-panel-dek">
           Đầu mối bến bãi giao thông thủy nội địa, bến đò, phà An Bình vượt sông và bến tàu trên tuyến sông Tiền.
         </p>
@@ -348,7 +348,7 @@
         </p>
         <div v-if="loading && !facilitiesError" class="fac-loading" role="status" aria-label="Đang tải dữ liệu" aria-busy="true">
           <div class="spinner"></div>
-          <span>Đang tải danh bạ cơ quan...</span>
+          <span>Đang tải danh bạ cơ quan…</span>
         </div>
         <ul v-else-if="facilities.length" class="fac-list">
           <li v-for="f in facilities" :key="f.id" class="fac">
@@ -471,7 +471,7 @@ const selectedWard = computed(() => {
 
 const statusAnnouncement = computed(() => {
   if (!wardId.value) return 'Vui lòng chọn xã hoặc phường để xem danh bạ'
-  if (loading.value) return 'Đang tải danh bạ cơ quan...'
+  if (loading.value) return 'Đang tải danh bạ cơ quan…'
   if (facilitiesError.value) return 'Lỗi khi tải danh bạ. Vui lòng thử lại.'
   if (!facilities.value.length) return `Chưa có danh bạ cơ quan cho ${selectedWard.value?.name || 'xã/phường đã chọn'}.`
   return `Đã tìm thấy ${facilities.value.length} cơ quan hành chính tại ${selectedWard.value?.name || 'xã/phường đã chọn'}.`

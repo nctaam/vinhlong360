@@ -138,7 +138,7 @@
 .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 16px rgba(var(--color-action-rgb), .35); }
 .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 6px rgba(var(--black-rgb), .25); }
 
-.btn-secondary { background: var(--color-success); color: var(--text-on-dark); }
+.btn-secondary { background: var(--color-success); color: var(--on-secondary); }
 .btn-secondary:hover:not(:disabled) { opacity: .9; box-shadow: var(--shadow-sm); }
 
 .btn-outline {

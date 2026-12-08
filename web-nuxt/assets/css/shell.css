@@ -6,6 +6,7 @@
 /* ── Public context and header ── */
 .public-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--color-canvas);
 }
 
@@ -1479,6 +1480,7 @@ html[data-reduced-motion="true"] .public-shell-catalog-button .line-icon {
 /* ── AdminCP workstream shell ── */
 .admin-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);

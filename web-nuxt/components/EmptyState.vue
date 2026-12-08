@@ -49,7 +49,7 @@ const props = withDefaults(defineProps<{
   title?: string
   hint?: string
   tone?: 'empty' | 'error'
-  headingLevel?: 2 | 3 | 4
+  headingLevel?: 1 | 2 | 3 | 4
   colorRecipe?: 'tri-region-v1'
 }>(), { headingLevel: 2, tone: 'empty' })
 

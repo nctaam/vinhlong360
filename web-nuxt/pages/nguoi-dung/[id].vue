@@ -17,7 +17,7 @@
       </div>
 
       <div class="profile-info">
-        <p class="profile-eyebrow">Sổ hành trình thành viên</p>
+        <p class="profile-eyebrow">Hồ sơ thành viên</p>
         <div class="profile-name-row">
           <h1 class="profile-name">{{ profile.display_name || profile.phone || 'Người dùng' }}</h1>
           <button type="button"
@@ -211,7 +211,7 @@
 
         <!-- Danh sách (collections, self only, client-only — dữ liệu từ server) -->
         <ClientOnly v-else-if="tab === 'collections' && isSelf">
-          <div v-if="collectionsLoading" class="collections-loading" role="status" aria-label="Đang tải"><div class="spinner spinner-sm"></div> Đang tải...</div>
+          <div v-if="collectionsLoading" class="collections-loading" role="status" aria-label="Đang tải"><div class="spinner spinner-sm"></div> Đang tải…</div>
           <template v-else>
             <div class="collections-header">
               <button type="button" class="btn btn-primary btn-sm" @click="showCreateCollection = true">+ Tạo danh sách</button>
@@ -256,7 +256,7 @@
                     </label>
                     <div class="sf-actions">
                       <button type="button" class="btn btn-ghost" @click="closeCreateCollection">Hủy</button>
-                      <button type="submit" class="btn btn-primary" :disabled="creatingCollection || !newCollectionName.trim()">{{ creatingCollection ? 'Đang tạo...' : 'Tạo' }}</button>
+                      <button type="submit" class="btn btn-primary" :disabled="creatingCollection || !newCollectionName.trim()">{{ creatingCollection ? 'Đang tạo…' : 'Tạo' }}</button>
                     </div>
                   </form>
                 </div>
@@ -297,7 +297,7 @@
           </div>
           <EmptyState v-else icon-name="calendar" title="Chưa có hoạt động" message="Hoạt động sẽ hiện khi người dùng tương tác trên cộng đồng." />
           <div v-if="timelineLoading && timelineItems.length" class="profile-loading" role="status"><div class="spinner"></div></div>
-          <div ref="timelineSentinel" style="height:1px" />
+          <div ref="timelineSentinel" class="timeline-sentinel" aria-hidden="true" />
         </template>
 
         <template v-else>
@@ -1021,6 +1021,7 @@ useHead(() => {
 .tl-preview { margin: var(--space-1) 0 0; color: var(--muted); font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tl-time { font-size: 0.8125rem; color: var(--muted); }
 .tl-rating { margin-left: var(--space-1); }
+.timeline-sentinel { height: 1px; }
 
 /* Bản đồ nhiệt hoạt động (365 ngày, kiểu GitHub) */
 .heatmap-section { margin: var(--space-3) 0; }

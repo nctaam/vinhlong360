@@ -156,9 +156,9 @@ onMounted(() => {
 
 const message = computed(() => {
   const code = props.error?.statusCode
-  if (code === 404) return 'Trang bạn tìm kiếm hiện không còn ở địa chỉ này. Bạn thử tìm kiếm lại hoặc quay về trang chủ nhé!'
-  if (code === 403) return 'Bạn chưa có quyền vào đây. Liên hệ hỗ trợ nếu cần nha.'
-  return 'Có lỗi gì đó trên máy chủ. Chúng tôi đang sửa chữa, bạn thử lại trong giây lát nhé!'
+  if (code === 404) return 'Trang bạn tìm kiếm hiện không còn ở địa chỉ này. Vui lòng tìm kiếm lại hoặc quay về trang chủ.'
+  if (code === 403) return 'Bạn chưa có quyền truy cập trang này. Vui lòng liên hệ hỗ trợ nếu cần cấp quyền.'
+  return 'Hệ thống đang gặp sự cố tạm thời. Vui lòng thử tải lại trang sau ít phút.'
 })
 
 function handleError() {
@@ -268,6 +268,11 @@ useSeoMeta({
   border-color: var(--alluvial-gold);
 }
 
+.error-search-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .error-search-btn {
   min-width: 44px;
   min-height: 44px;
@@ -277,7 +282,7 @@ useSeoMeta({
   gap: 4px;
   padding: 0 var(--space-fib-3);
   background: var(--color-action);
-  color: var(--sand-50);
+  color: var(--color-on-action);
   border: none;
   border-radius: var(--radius-control);
   font-weight: var(--weight-title-sm);

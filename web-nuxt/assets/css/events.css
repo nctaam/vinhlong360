@@ -314,7 +314,7 @@
   box-shadow: var(--shadow-xs);
 }
 .register-toggle-tab.is-active.tone-leaf { color: var(--color-success); }
-.register-toggle-tab.is-active.tone-amber { color: var(--color-material-amber); }
+.register-toggle-tab.is-active.tone-amber { color: var(--color-warning); }
 .register-toggle-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .dark .register-toggle { background: rgba(var(--white-rgb), .05); }
 .dark .register-toggle-tab.is-active { background: var(--card); }
@@ -680,7 +680,7 @@
   padding: var(--space-1);
   background: var(--date-badge-bg);
   color: var(--date-badge-ink);
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   border: 1px solid color-mix(in srgb, var(--color-success) 35%, transparent);
   box-shadow: var(--shadow-xs);
   white-space: nowrap;

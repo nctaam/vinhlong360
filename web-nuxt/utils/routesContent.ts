@@ -101,7 +101,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
       { name: 'Kẹo dừa Bến Tre (cũ)', note: 'Nếm + mua về làm quà' },
       { name: 'Bún nước lèo Trà Vinh (cũ)', note: 'Hương vị nước lèo Khmer đặc trưng' },
     ],
-    tips: 'Đi vào cuối tuần để trải nghiệm chợ phiên. Mang dạ dày trống!',
+    tips: 'Nên đi vào cuối tuần để ghé chợ phiên và khởi hành sớm để thử được nhiều món.',
   },
   {
     id: 'vong-mua-nuoc-noi',

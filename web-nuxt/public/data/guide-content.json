@@ -23,14 +23,14 @@
               "desc": "Khi nhấn Enter, trang kết quả hiển thị đầy đủ các nhóm nội dung và bộ lọc.",
               "steps": [
                 "Kết quả được chia theo danh mục: Địa điểm, Sản phẩm, Bài viết cộng đồng, Người dùng",
-                "Dùng nút lọc phía trên để thu hẹp theo loại hình (du lịch, ẩm thực, lưu trú, OCOP...)",
+                "Dùng nút lọc phía trên để thu hẹp theo loại hình (du lịch, ẩm thực, lưu trú, OCOP…)",
                 "Dùng bộ lọc khu vực (3 vùng trước 7-2025: Vĩnh Long, Bến Tre, Trà Vinh) để giới hạn theo vùng",
                 "Mỗi kết quả hiển thị kèm ảnh, tên, loại hình và mùa vụ (nếu có)"
               ]
             },
             {
               "title": "Tìm kiếm nhanh trên trang chủ",
-              "desc": "Trang chủ có các lối tắt nhanh (Du lịch, Ẩm thực, Lưu trú, Bản đồ...) — nhấn vào để xem ngay theo chủ đề mà không cần gõ."
+              "desc": "Trang chủ có các lối tắt nhanh (Du lịch, Ẩm thực, Lưu trú, Bản đồ…) — nhấn vào để xem ngay theo chủ đề mà không cần gõ."
             },
             {
               "title": "Gợi ý tra cứu mở rộng",
@@ -616,7 +616,7 @@
             },
             {
               "title": "Huy hiệu thành tích",
-              "desc": "Huy hiệu đặc biệt cho thành tựu: Nhà đánh giá (25+ đánh giá), Nhiếp ảnh gia (20+ ảnh), Hướng dẫn viên (5+ câu trả lời hay)..."
+              "desc": "Huy hiệu đặc biệt cho thành tựu: Nhà đánh giá (25+ đánh giá), Nhiếp ảnh gia (20+ ảnh), Hướng dẫn viên (5+ câu trả lời hay)…"
             }
           ],
           "link": "/huong-dan-thanh-vien",
@@ -630,7 +630,7 @@
         },
         {
           "q": "Có xóa được bài đã đăng không?",
-          "a": "Có. Nhấn nút tùy chọn (...) trên bài viết của mình → \"Xóa\". Bài đã xóa không thể khôi phục."
+          "a": "Có. Nhấn nút tùy chọn (…) trên bài viết của mình → \"Xóa\". Bài đã xóa không thể khôi phục."
         },
         {
           "q": "Tại sao điểm không tăng khi đăng nhiều?",

@@ -215,10 +215,10 @@ useHead(() => ({
   background: transparent; padding: 0; border-radius: 0; white-space: nowrap;
 }
 
-.level-1 { --level-color: var(--color-material-leaf); }
-.level-2 { --level-color: var(--color-material-river); }
-.level-3 { --level-color: var(--amber-500); }
-.level-4 { --level-color: var(--amber-700); }
+.level-1 { --level-color: var(--color-success); }
+.level-2 { --level-color: var(--color-action); }
+.level-3 { --level-color: var(--color-warning); }
+.level-4 { --level-color: var(--color-brand); }
 
 /* Points table */
 .points-table-wrap { overflow-x: auto; margin-bottom: var(--space-4); }
@@ -291,10 +291,6 @@ useHead(() => ({
 /* Dark */
 .dark .guide-hero { background: transparent; border-block-end-color: var(--line); }
 .dark .guide-note { background: transparent; }
-.dark .level-1 { --level-color: var(--color-material-leaf); }
-.dark .level-2 { --level-color: var(--color-material-amber); }
-.dark .level-3 { --level-color: var(--color-material-river); }
-.dark .level-4 { --level-color: color-mix(in oklab, var(--amber-700) 70%, white); }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {

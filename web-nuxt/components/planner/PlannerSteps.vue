@@ -1,15 +1,21 @@
 <template>
   <ol class="planner-steps" aria-label="Các bước tạo lịch trình">
-    <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 1, done: currentStep > 1 || stopCount > 0 }]" role="button" tabindex="0" @click="$emit('select-step', 1)" @keydown.enter="$emit('select-step', 1)" @keydown.space.prevent="$emit('select-step', 1)">
-      <span class="step-dot">1</span><span class="step-label">Chọn điểm</span>
+    <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 1, done: currentStep > 1 || stopCount > 0 }]">
+      <button type="button" class="planner-step-btn" :aria-current="currentStep === 1 ? 'step' : undefined" @click="$emit('select-step', 1)" @keydown.space.prevent="$emit('select-step', 1)">
+        <span class="step-dot" aria-hidden="true">1</span><span class="step-label">Chọn điểm</span>
+      </button>
     </li>
     <li class="planner-step-sep" aria-hidden="true"></li>
-    <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 2, done: currentStep > 2 || stopCount >= 2 }]" role="button" tabindex="0" @click="$emit('select-step', 2)" @keydown.enter="$emit('select-step', 2)" @keydown.space.prevent="$emit('select-step', 2)">
-      <span class="step-dot">2</span><span class="step-label">Sắp xếp</span>
+    <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 2, done: currentStep > 2 || stopCount >= 2 }]">
+      <button type="button" class="planner-step-btn" :aria-current="currentStep === 2 ? 'step' : undefined" @click="$emit('select-step', 2)" @keydown.space.prevent="$emit('select-step', 2)">
+        <span class="step-dot" aria-hidden="true">2</span><span class="step-label">Sắp xếp</span>
+      </button>
     </li>
     <li class="planner-step-sep" aria-hidden="true"></li>
-    <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 3, done: currentStep === 3 && stopCount >= 2 }]" role="button" tabindex="0" @click="$emit('select-step', 3)" @keydown.enter="$emit('select-step', 3)" @keydown.space.prevent="$emit('select-step', 3)">
-      <span class="step-dot">3</span><span class="step-label">Xem & lưu</span>
+    <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 3, done: currentStep === 3 && stopCount >= 2 }]">
+      <button type="button" class="planner-step-btn" :aria-current="currentStep === 3 ? 'step' : undefined" @click="$emit('select-step', 3)" @keydown.space.prevent="$emit('select-step', 3)">
+        <span class="step-dot" aria-hidden="true">3</span><span class="step-label">Xem &amp; lưu</span>
+      </button>
     </li>
   </ol>
 </template>
@@ -36,19 +42,24 @@ const currentStep = computed(() => props.activeStep || (props.stopCount >= 2 ? 3
   flex-wrap: wrap;
 }
 .planner-step {
+  display: inline-flex; align-items: center;
+  color: var(--muted); font-size: var(--text-sm);
+}
+.planner-step-btn {
   display: inline-flex; align-items: center; gap: var(--space-2);
   min-height: 44px; padding: var(--space-1) var(--space-2);
+  border: 0; background: transparent; color: inherit; font: inherit;
   border-radius: var(--radius-pill, 999px);
-  color: var(--muted); font-size: var(--text-sm);
   cursor: pointer;
   transition: color .2s cubic-bezier(0.16, 1, 0.3, 1), transform .16s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.planner-step:active { transform: scale(0.98); }
-.planner-step:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.planner-step-btn:active { transform: scale(0.98); }
+.planner-step-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .planner-step .step-dot {
   width: 26px; height: 26px; border-radius: var(--radius-pill, 999px);
   display: inline-flex; align-items: center; justify-content: center;
   font-size: var(--text-xs); font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
   background: var(--bg-alt); color: var(--muted);
   border: .5px solid var(--line);
   transition: background .3s var(--ease-out), color .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out-expo), transform .35s var(--ease-out-expo);
@@ -60,8 +71,8 @@ const currentStep = computed(() => props.activeStep || (props.stopCount >= 2 ? 3
 .planner-step-sep { flex: 1 1 18px; min-width: 18px; max-width: 48px; height: 2px; border-radius: var(--radius-pill, 999px); background: var(--line); }
 
 @media (prefers-reduced-motion: reduce) {
-  .planner-step,
-  .planner-step:active,
+  .planner-step-btn,
+  .planner-step-btn:active,
   .planner-step .step-dot,
   .planner-step.active .step-dot { transition: none; transform: none; }
 }

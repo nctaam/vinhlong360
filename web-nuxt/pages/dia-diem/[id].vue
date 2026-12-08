@@ -498,7 +498,7 @@
 
   </section>
   <section v-else-if="detailFetchResolution?.kind === 'not_found'" class="page">
-    <EmptyState title="Không tìm thấy địa điểm này" message="Có thể nội dung đã được di chuyển hoặc đường dẫn chưa đúng. Bạn thử khám phá các điểm đến khác nhé.">
+    <EmptyState title="Không tìm thấy địa điểm này" message="Nội dung có thể đã được di chuyển hoặc đường dẫn chưa đúng. Vui lòng tìm kiếm lại hoặc khám phá các điểm đến khác.">
       <template #actions>
         <NuxtLink to="/du-lich" class="btn btn-primary">Khám phá điểm đến</NuxtLink>
         <button type="button" class="btn btn-ghost" @click="goBack">Quay lại</button>

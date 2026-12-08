@@ -72,14 +72,14 @@ export const guideSections: GuideSection[] = [
             desc: 'Khi nhấn Enter, trang kết quả hiển thị đầy đủ các nhóm nội dung và bộ lọc.',
             steps: [
               'Kết quả được chia theo danh mục: Địa điểm, Sản phẩm, Bài viết cộng đồng, Người dùng',
-              'Dùng nút lọc phía trên để thu hẹp theo loại hình (du lịch, ẩm thực, lưu trú, OCOP...)',
+              'Dùng nút lọc phía trên để thu hẹp theo loại hình (du lịch, ẩm thực, lưu trú, OCOP…)',
               'Dùng bộ lọc khu vực (3 vùng trước 7-2025: Vĩnh Long, Bến Tre, Trà Vinh) để giới hạn theo vùng',
               'Mỗi kết quả hiển thị kèm ảnh, tên, loại hình và mùa vụ (nếu có)',
             ],
           },
           {
             title: 'Tìm kiếm nhanh trên trang chủ',
-            desc: 'Trang chủ có các lối tắt nhanh (Du lịch, Ẩm thực, Lưu trú, Bản đồ...) — nhấn vào để xem ngay theo chủ đề mà không cần gõ.',
+            desc: 'Trang chủ có các lối tắt nhanh (Du lịch, Ẩm thực, Lưu trú, Bản đồ…) — nhấn vào để xem ngay theo chủ đề mà không cần gõ.',
           },
           {
             title: 'Gợi ý tra cứu mở rộng',
@@ -425,14 +425,14 @@ export const guideSections: GuideSection[] = [
         subtopics: [
           { title: 'Bảng xếp hạng (/bang-xep-hang)', desc: 'Top thành viên theo điểm danh tiếng. Top 3 được vinh danh huy chương vàng (hạng Nhất) / bạc (hạng Nhì) / đồng (hạng Ba). Nhấn vào tên để xem hồ sơ.' },
           { title: 'Bốn cấp bậc', desc: 'Cấp 1: Người mới (0-19 điểm), Cấp 2: Người đóng góp (20-79), Cấp 3: Đóng góp tích cực (80-199), Cấp 4: Đại sứ (200+). Cấp hiện bên cạnh tên trên mọi bài viết.' },
-          { title: 'Huy hiệu thành tích', desc: 'Huy hiệu đặc biệt cho thành tựu: Nhà đánh giá (25+ đánh giá), Nhiếp ảnh gia (20+ ảnh), Hướng dẫn viên (5+ câu trả lời hay)...' },
+          { title: 'Huy hiệu thành tích', desc: 'Huy hiệu đặc biệt cho thành tựu: Nhà đánh giá (25+ đánh giá), Nhiếp ảnh gia (20+ ảnh), Hướng dẫn viên (5+ câu trả lời hay)…' },
         ],
         link: '/huong-dan-thanh-vien', linkLabel: 'Xem chi tiết cấp bậc & điểm',
       },
     ],
     faqs: [
       { q: 'Bài viết có bị kiểm duyệt không?', a: 'Có. Hệ thống tự động lọc nội dung vi phạm (tin rác, quảng cáo, ngôn ngữ không phù hợp). Ban quản trị cũng xem xét bài được báo cáo. Bài vi phạm có thể bị ẩn.' },
-      { q: 'Có xóa được bài đã đăng không?', a: 'Có. Nhấn nút tùy chọn (...) trên bài viết của mình → "Xóa". Bài đã xóa không thể khôi phục.' },
+      { q: 'Có xóa được bài đã đăng không?', a: 'Có. Nhấn nút tùy chọn (…) trên bài viết của mình → "Xóa". Bài đã xóa không thể khôi phục.' },
       { q: 'Tại sao điểm không tăng khi đăng nhiều?', a: 'Điểm giảm dần theo số lượng cùng loại để khuyến khích chất lượng. Để tăng nhanh: đa dạng hóa hoạt động như viết đánh giá, đăng ảnh, khám phá địa điểm mới và trả lời câu hỏi.' },
       { q: 'Làm sao chặn người dùng gây phiền?', a: 'Vào trang hồ sơ người đó → nhấn "Chặn". Người bị chặn không xem được bài bạn, không bình luận, không theo dõi. Bạn cũng sẽ không thấy bài của họ.' },
       { q: 'Bao lâu thì lên cấp "Đại sứ"?', a: 'Cần 200 điểm. Nếu đa dạng đóng góp (đánh giá + chia sẻ + ảnh + khám phá), trung bình 2-3 tháng hoạt động thường xuyên.' },
