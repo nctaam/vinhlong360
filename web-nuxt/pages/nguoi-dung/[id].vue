@@ -823,7 +823,7 @@ useHead(() => {
 
 /* Modal follower/following */
 .fm-overlay { position: fixed; inset: 0; z-index: var(--z-modal-high); background: rgba(var(--black-rgb),.45); display: flex; align-items: center; justify-content: center; padding: var(--space-4); }
-.fm-dialog { background: var(--card); border-radius: var(--radius-sheet); width: 100%; max-width: 420px; max-height: 80vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
+.fm-dialog { background: var(--card); border-radius: var(--radius-sheet); width: 100%; max-width: 420px; max-height: 80vh; max-height: 80dvh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
 .fm-head { display: flex; align-items: center; justify-content: space-between; border-bottom: .5px solid var(--line); padding-right: var(--space-2); }
 .fm-tabs { display: flex; }
 .fm-tab {

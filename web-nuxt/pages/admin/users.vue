@@ -2,7 +2,7 @@
   <div>
     <div class="admin-head-row">
       <div>
-        <h1>Quản lý Users</h1>
+        <h1>Quản lý người dùng</h1>
         <p class="usr-subtitle">{{ subtitle }}</p>
       </div>
       <div class="usr-head-actions">
@@ -16,16 +16,16 @@
     </div>
 
     <div class="admin-toolbar">
-      <input v-model="search" class="input" placeholder="Tìm user (SĐT, tên)…" aria-label="Tìm user" @input="debounceFetch" />
-      <select v-model="roleFilter" class="usr-filter-select" aria-label="Lọc theo role">
-        <option value="all">Tất cả role</option>
+      <input v-model="search" class="input" placeholder="Tìm người dùng (SĐT, tên)…" aria-label="Tìm người dùng" @input="debounceFetch" />
+      <select v-model="roleFilter" class="usr-filter-select" aria-label="Lọc theo vai trò">
+        <option value="all">Tất cả vai trò</option>
         <option value="user">user</option>
         <option value="moderator">moderator</option>
         <option value="admin">admin</option>
       </select>
     </div>
 
-    <div v-if="!loading && users.length" class="usr-rolecounts" aria-label="Số lượng user theo role">
+    <div v-if="!loading && users.length" class="usr-rolecounts" role="group" aria-label="Số lượng người dùng theo vai trò">
       <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'user' }" @click="roleFilter = roleFilter === 'user' ? 'all' : 'user'">
         user <span class="usr-rolecount-n">{{ roleCounts.user }}</span>
       </button>
@@ -37,11 +37,11 @@
       </button>
     </div>
 
-    <div v-if="loading" class="admin-table-wrap" role="region" tabindex="0" aria-busy="true" aria-label="Đang tải danh sách user">
+    <div v-if="loading" class="admin-table-wrap" role="region" tabindex="0" aria-busy="true" aria-label="Đang tải danh sách người dùng">
       <table class="admin-table" aria-label="Danh sách người dùng">
         <thead>
           <tr>
-            <th scope="col">User</th><th scope="col">SĐT</th><th scope="col">Role</th><th scope="col">Trạng thái</th><th scope="col">Ngày tạo</th><th scope="col">Thao tác</th>
+            <th scope="col">Người dùng</th><th scope="col">SĐT</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Ngày tạo</th><th scope="col">Thao tác</th>
           </tr>
         </thead>
         <tbody>
@@ -58,13 +58,13 @@
           <tr>
             <th scope="col">
               <button type="button" class="usr-sort-th" :class="sortIndicatorClass('display_name')" :aria-sort="ariaSort('display_name')" @click="toggleSort('display_name')">
-                User <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('display_name') }}</span>
+                Người dùng <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('display_name') }}</span>
               </button>
             </th>
             <th scope="col">SĐT</th>
             <th scope="col">
               <button type="button" class="usr-sort-th" :class="sortIndicatorClass('role')" :aria-sort="ariaSort('role')" @click="toggleSort('role')">
-                Role <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('role') }}</span>
+                Vai trò <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('role') }}</span>
               </button>
             </th>
             <th scope="col">
@@ -91,7 +91,7 @@
             </td>
             <td class="admin-td-muted">{{ u.phone }}</td>
             <td>
-              <select :value="u.role" class="usr-role-select" :disabled="acting === u.id" :aria-label="`Chọn role cho ${u.display_name || u.phone}`" @change="requestRoleChange(u.id, ($event.target as HTMLSelectElement).value)">
+              <select :value="u.role" class="usr-role-select" :disabled="acting === u.id" :aria-label="`Chọn vai trò cho ${u.display_name || u.phone}`" @change="requestRoleChange(u.id, ($event.target as HTMLSelectElement).value)">
                 <option value="user">user</option>
                 <option value="moderator">moderator</option>
                 <option value="admin">admin</option>
@@ -112,14 +112,14 @@
           </tr>
           <tr v-if="confirmingId === u.id" class="usr-confirm-row">
             <td colspan="6">
-              <div class="usr-confirm" role="alertdialog" :aria-label="confirmAction === 'role' ? 'Xác nhận đổi role' : confirmAction === 'ban' ? 'Xác nhận cấm user' : 'Xác nhận mở cấm user'">
+              <div class="usr-confirm" role="alertdialog" :aria-label="confirmAction === 'role' ? 'Xác nhận đổi vai trò' : confirmAction === 'ban' ? 'Xác nhận cấm người dùng' : 'Xác nhận mở cấm người dùng'">
                 <span class="usr-confirm-icon" aria-hidden="true">
                   <IconLine v-if="confirmAction === 'ban'" name="alert-triangle" />
                   <IconLine v-else-if="confirmAction === 'role'" name="shield" />
                   <IconLine v-else name="check" />
                 </span>
                 <span class="usr-confirm-text">
-                  <template v-if="confirmAction === 'role'">Đổi role <strong>{{ u.display_name || u.phone }}</strong> thành <strong>{{ confirmRoleValue }}</strong>?</template>
+                  <template v-if="confirmAction === 'role'">Đổi vai trò <strong>{{ u.display_name || u.phone }}</strong> thành <strong>{{ confirmRoleValue }}</strong>?</template>
                   <template v-else>{{ confirmAction === 'ban' ? 'Cấm' : 'Mở cấm' }} <strong>{{ u.display_name || u.phone }}</strong>?</template>
                 </span>
                 <div class="usr-confirm-actions">

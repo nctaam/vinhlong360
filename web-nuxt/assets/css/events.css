@@ -83,24 +83,32 @@
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+.lunar-ribbon-tick::after {
+  content: "";
   width: 10px;
   height: 10px;
   border-radius: var(--radius-pill, 999px);
   background: var(--card);
   border: 2px solid var(--color-brand);
-  cursor: pointer;
-  padding: 0;
   transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* Mobile audit: the visible dot measured 10×44 at 375px (height comes from the
-   ribbon's align-items: center stretch; width is the literal 10px dot) — an
-   interactive <button> (@click navigates), so it needs a real ≥44px tap area.
-   Can't just grow the element itself: several ticks sit close together on the
-   same thin ribbon track, positioned by lunar-day percentage, so enlarging the
-   visible box would make adjacent ticks visually collide/overlap. Instead grow
-   an invisible ::before hit-area centered on the same point — same fix pattern
-   as .ring-notch's separate hit-target in theo-mua.vue. Transparent, so it adds
-   tap area without changing what's painted. */
+/* Real 24×24 interactive box satisfies WCAG 2.2 SC 2.5.8 target-size, while
+   ::before expands the invisible touch area to 44×44 without enlarging the
+   10px visual dot rendered on ::after. */
 .lunar-ribbon-tick::before {
   content: "";
   position: absolute;
@@ -111,13 +119,13 @@
   transform: translate(-50%, -50%);
   pointer-events: auto;
 }
-.lunar-ribbon-tick:hover,
-.lunar-ribbon-tick:focus-visible {
-  transform: translate(-50%, -50%) scale(1.35);
+.lunar-ribbon-tick:hover::after,
+.lunar-ribbon-tick:focus-visible::after {
+  transform: scale(1.35);
   box-shadow: 0 2px 8px rgba(var(--black-rgb), 0.2);
 }
-.lunar-ribbon-tick:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.dark .lunar-ribbon-tick { background: var(--bg-alt); }
+.lunar-ribbon-tick:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.dark .lunar-ribbon-tick::after { background: var(--bg-alt); }
 
 /* Tooltip card revealed on hover/focus of a ribbon tick — information-scent device */
 .lunar-ribbon-tip {
@@ -202,7 +210,7 @@
   color: var(--color-success);
   white-space: nowrap;
 }
-.register-su-kien .now-banner-countdown { color: var(--color-material-amber); }
+.register-su-kien .now-banner-countdown { color: var(--color-warning); }
 
 /* ── Ceremonial ledger (vertical, full-width rows) replaces the horizontal scroll-row ── */
 .ledger {
@@ -254,8 +262,8 @@
   white-space: nowrap;
 }
 .ledger-status.is-now { color: var(--color-success); }
-.ledger-status.is-soon { color: var(--color-material-amber); }
-.register-su-kien .ledger-status.is-now { color: var(--color-material-amber); }
+.ledger-status.is-soon { color: var(--color-warning); }
+.register-su-kien .ledger-status.is-now { color: var(--color-warning); }
 .ledger-name {
   flex: 2;
   min-width: 0;

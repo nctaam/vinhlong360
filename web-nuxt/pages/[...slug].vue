@@ -47,7 +47,7 @@ function onSearch() {
 
 const discoveryLinks = [
   { label: 'Điểm đến', to: '/dia-diem', icon: 'compass' },
-  { label: 'Ẩm thực', to: '/san-pham', icon: 'bowl' },
+  { label: 'Ẩm thực', to: '/am-thuc', icon: 'bowl' },
   { label: 'Sự kiện', to: '/su-kien', icon: 'calendar' },
   { label: 'OCOP', to: '/ocop', icon: 'gift' },
 ]
@@ -59,6 +59,7 @@ const discoveryLinks = [
   align-items: center;
   justify-content: center;
   min-height: 70vh;
+  min-height: 70dvh;
   padding: var(--space-8) var(--space-5);
   text-align: center;
 }

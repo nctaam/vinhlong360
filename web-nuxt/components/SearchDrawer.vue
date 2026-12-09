@@ -139,7 +139,7 @@
             <div class="search-drawer-results-head">
               <span class="results-count-text">
                 {{ displayedSuggestions.length > 0
-                   ? `Gợi ý địa điểm đối chiếu (${displayedSuggestions.length})`
+                   ? `Gợi ý địa điểm (${displayedSuggestions.length})`
                    : 'Không tìm thấy kết quả phù hợp (0)' }}
               </span>
               <button
@@ -194,7 +194,7 @@
               <h4 class="empty-state-title">Chưa tìm thấy di sản hay tọa độ phù hợp</h4>
               <p class="empty-state-desc">
                 <template v-if="searchQuery.trim()">
-                  Không tìm thấy kết quả phù hợp với từ khóa <em>"{{ searchQuery.trim() }}"</em> theo tiêu chí lọc hiện tại.
+                  Không tìm thấy kết quả phù hợp với từ khóa <em>“{{ searchQuery.trim() }}”</em> theo tiêu chí lọc hiện tại.
                 </template>
                 <template v-else>
                   Không có điểm đến nào thỏa mãn đồng thời các bộ lọc Khu vực, Mùa vụ và Con nước đã chọn.

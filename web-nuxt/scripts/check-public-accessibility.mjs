@@ -523,13 +523,20 @@ async function run() {
     cdp?.close()
     await stopChild(chrome?.child)
     await stopChild(preview)
-    for (let attempt = 0; attempt < 5; attempt += 1) {
+    for (let attempt = 0; attempt < 8; attempt += 1) {
       try {
         await rm(profileDir, { recursive: true, force: true })
         break
       } catch (error) {
-        if (attempt === 4) throw error
-        await new Promise(resolveWait => setTimeout(resolveWait, 200))
+        const transientWinLock = error && ['EBUSY', 'EPERM', 'ENOTEMPTY'].includes(error.code)
+        if (attempt === 7) {
+          if (transientWinLock) {
+            process.stderr.write(`Warning: skipped locked temp profile cleanup (${error.code}): ${profileDir}\n`)
+            break
+          }
+          throw error
+        }
+        await new Promise(resolveWait => setTimeout(resolveWait, 250))
       }
     }
   }

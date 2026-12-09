@@ -43,16 +43,15 @@
         </svg>
         <span class="lunar-ribbon-label">Trăng <strong>{{ todayLunar.day }}/30</strong></span>
         <div class="lunar-ribbon-track">
-          <button
+          <NuxtLink
             v-for="tick in ribbonTicks" :key="tick.id"
-            type="button"
+            :to="entityPath(tick.id)"
             class="lunar-ribbon-tick"
             :style="{ left: tick.pct + '%' }"
-            @click="navigateTo(entityPath(tick.id))"
           >
             <span class="lunar-ribbon-tip"><strong>{{ tick.name }}</strong>{{ tick.hook }}</span>
             <span class="sr-only">{{ tick.name }}</span>
-          </button>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -108,7 +107,7 @@
 
     <!-- Register toggle: ancestral (lễ hội, here) vs contemporary (sự kiện) — leaf ↔ amber -->
     <section class="block reveal">
-      <div class="register-toggle" role="group" aria-label="Chọn sổ lễ hội">
+      <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
         <!-- aria-current, KHÔNG phải aria-pressed: đây là link điều hướng
              (<a>), mà aria-pressed chỉ hợp lệ với role="button" — axe bắt
              critical `aria-allowed-attr` (2026-08-05). -->
@@ -527,9 +526,10 @@ const liveNow = computed(() => {
   }) || null
 })
 
-/** Lunar-ribbon ticks: next 3 upcoming festivals positioned by lunar day-of-month (1–30). */
+/** Lunar-ribbon ticks: next 3 upcoming festivals positioned by lunar day-of-month (1–30),
+ *  spaced by >= 22% so 24×24 interactive targets never collide even on 375px viewports. */
 const ribbonTicks = computed(() => {
-  return upcoming.value.slice(0, 3).map((e: Entity) => {
+  const raw = upcoming.value.slice(0, 3).map((e: Entity) => {
     const ds = eventStart(e)
     let lunarPos = todayLunar.day
     if (ds) {
@@ -541,9 +541,22 @@ const ribbonTicks = computed(() => {
       id: e.id,
       name: e.name,
       hook: e.summary ? truncateText(e.summary, 70) : (e.place_name || ''),
-      pct: Math.min(97, Math.max(3, (lunarPos / 30) * 100)),
+      pct: Math.min(92, Math.max(8, (lunarPos / 30) * 100)),
     }
-  })
+  }).sort((a, b) => a.pct - b.pct)
+
+  const MIN_GAP = 22
+  for (let i = 1; i < raw.length; i++) {
+    if (raw[i]!.pct - raw[i - 1]!.pct < MIN_GAP) {
+      raw[i]!.pct = Math.min(92, raw[i - 1]!.pct + MIN_GAP)
+    }
+  }
+  for (let i = raw.length - 2; i >= 0; i--) {
+    if (raw[i + 1]!.pct - raw[i]!.pct < MIN_GAP) {
+      raw[i]!.pct = Math.max(8, raw[i + 1]!.pct - MIN_GAP)
+    }
+  }
+  return raw
 })
 
 /** Off-season mini-preview: next 3 festivals by name when nothing is upcoming — replaces a dead-end apology. */
@@ -620,9 +633,11 @@ useHead(() => {
 <style>
 .lehoi-badge {
   background: var(--color-brand);
+  --date-badge-ink: var(--on-secondary);
+  color: var(--on-secondary);
 }
-/* Không cần bản .dark riêng: --color-brand đã đậm ở cả hai chế độ nên chữ
-   trắng đạt 10.12:1, và ranh giới do vòng viền ở .dark .event-date-badge lo. */
+/* Dùng --on-secondary cho chữ trên nền --color-brand ở cả hai chế độ:
+   sáng (đạt 6.44:1) và tối (đạt 6.38:1), bảo đảm tương phản WCAG AA trên cả hai nền. */
 .lehoi-dot {
   background: var(--color-brand);
 }

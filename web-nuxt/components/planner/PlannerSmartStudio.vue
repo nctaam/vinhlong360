@@ -253,7 +253,7 @@
         <PlannerRiverTransitWarning :stops="planStopsForMap" />
 
         <div v-if="!visibleStops.length" class="studio-empty">
-          <p>Chưa có điểm dừng nào trong lịch trình. Nhấn "Chọn thêm điểm" hoặc "Tạo lịch trình" để bắt đầu.</p>
+          <p>Chưa có điểm dừng nào trong lịch trình. Nhấn “Chọn thêm điểm” hoặc “Tạo lịch trình” để bắt đầu.</p>
         </div>
 
         <div v-else class="ps-col ps-g0">
@@ -599,7 +599,7 @@ async function onImportFile(e: Event) {
 .ps-swap { display: block; max-width: 210px; padding: var(--space-2) var(--space-3); text-align: left; min-width: 0; }
 .ps-qr { width: min(360px, 100%); text-align: center; }
 .ps-qr img { margin: var(--space-3) auto; border-radius: var(--radius-control); border: 1px solid var(--color-border); }
-.ps-picker { width: min(640px, 100%); max-height: 85vh; }
+.ps-picker { width: min(640px, 100%); max-height: 85vh; max-height: 85dvh; }
 .ps-picker-res { overflow-y: auto; overscroll-behavior: contain; }
 .ps-picker-row { display: flex; justify-content: space-between; align-items: center; }
 .transit-pill { display: inline-flex; align-items: center; gap: 6px; padding: var(--space-1) var(--space-3); margin: var(--space-2) 0 var(--space-2) var(--space-4); border-left: 2px solid var(--line); }

@@ -12,7 +12,7 @@
     >
       <VernacularGlyph name="field-compass" :size="16" aria-hidden="true" />
       <span class="display-settings-trigger-text sr-only-md-down">Trợ năng</span>
-      <span v-if="hasActiveMode" class="display-settings-counter" aria-label="Số chế độ đang bật">
+      <span v-if="hasActiveMode" class="display-settings-counter" aria-hidden="true">
         {{ activeCount }}
       </span>
       <IconLine name="chevron-down" class="display-settings-caret" :class="{ 'is-rotated': isOpen }" aria-hidden="true" />
@@ -120,13 +120,6 @@
               </span>
             </button>
           </div>
-        </div>
-
-        <div class="display-settings-footer">
-          <IconLine name="info" class="display-settings-footer-icon" aria-hidden="true" />
-          <span class="display-settings-footer-text">
-            Nhấn Esc để đóng · Phím tắt Alt+E / Alt+S có hiệu lực toàn trang
-          </span>
         </div>
       </div>
     </Transition>

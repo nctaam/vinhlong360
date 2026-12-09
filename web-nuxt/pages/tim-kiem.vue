@@ -25,7 +25,7 @@
               </li>
               <li id="sug-search-all" class="sug-item sug-all" role="option" :aria-selected="sugIdx === suggestions.length" :class="{ active: sugIdx === suggestions.length }" @mousedown.prevent="doSearch">
                 <span class="sug-icon" aria-hidden="true"><IconLine name="search" /></span>
-                <span class="sug-all-label">Tìm tất cả „{{ searchInput.trim() }}"</span>
+                <span class="sug-all-label">Tìm tất cả “{{ searchInput.trim() }}”</span>
                 <IconLine name="arrow-right" class="sug-all-arrow" aria-hidden="true" />
               </li>
             </ul>
@@ -83,7 +83,7 @@
     <PageState v-else-if="q" :state="searchSurfaceState" :retry="refreshSearch">
       <!-- Địa điểm / sản phẩm -->
       <template v-if="results.length">
-        <h2 class="sr-only">Kết quả tìm kiếm cho "{{ q }}"</h2>
+        <h2 class="sr-only">Kết quả tìm kiếm cho “{{ q }}”</h2>
         <p class="result-strap" aria-live="polite">
           <span class="result-strap-query">„{{ q }}"</span> — {{ resultStrapLine }}
         </p>

@@ -139,8 +139,8 @@ onUnmounted(() => stopPolling())
 .notif-loading-text { font-size: var(--text-xs); color: var(--muted); margin-top: var(--space-1); }
 /* dark overrides for .notif-retry in dark-overrides.css */
 @media (max-width: 600px) {
-  .notif-dropdown { max-height: 60vh; overscroll-behavior: contain; }
-  .notif-list { max-height: calc(60vh - 80px); overflow-y: auto; overscroll-behavior: contain; }
+  .notif-dropdown { max-height: 60vh; max-height: 60dvh; overscroll-behavior: contain; }
+  .notif-list { max-height: calc(60vh - 80px); max-height: calc(60dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }
 }
 @media (prefers-reduced-motion: reduce) {
   .notif-retry { transition: none; }

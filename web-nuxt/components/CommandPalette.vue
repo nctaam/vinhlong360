@@ -41,7 +41,7 @@
           <span class="cmd-hint">{{ item.hint }}</span>
         </button>
         <div v-if="!results.length && query" class="cmd-empty" role="status">
-          <span class="cmd-empty-query">Không tìm thấy "{{ query }}"</span>
+          <span class="cmd-empty-query">Không tìm thấy “{{ query }}”</span>
           <span class="cmd-empty-hint">Thử: {{ emptySuggestions }}…</span>
         </div>
       </div>
@@ -202,7 +202,7 @@ defineExpose({ open })
 .cmd-hint { font-size: .72rem; line-height: var(--leading-snug); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted); }
 .cmd-empty { padding: var(--space-5); text-align: center; color: var(--muted); font-size: .9rem; display: flex; flex-direction: column; gap: 6px; }
 .cmd-empty-query { font-family: var(--font-editorial); line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; }
-.cmd-empty-hint { font-size: .75rem; line-height: var(--leading-snug); opacity: .6; }
+.cmd-empty-hint { font-size: .75rem; line-height: var(--leading-snug); color: var(--muted); }
 .cmd-footer { padding: var(--space-2) var(--space-5); border-top: .5px solid var(--line); font-size: .8rem; color: var(--muted); }
 .cmd-footer kbd { background: rgba(var(--black-rgb),.06); padding: 2px 6px; border-radius: var(--radius-control); font-family: inherit; font-size: .75rem; }
 .dark .cmd-footer kbd { background: rgba(var(--white-rgb),.08); }
@@ -211,8 +211,8 @@ defineExpose({ open })
 /* dark overrides for .cmd-palette in dark-overrides.css */
 @media (max-width: 600px) {
   .cmd-overlay { padding-top: 0; align-items: flex-end; }
-  .cmd-palette { width: 100%; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; max-height: 85vh; }
-  .cmd-results { max-height: 50vh; }
+  .cmd-palette { width: 100%; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; max-height: 85vh; max-height: 85dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .cmd-results { max-height: 50vh; max-height: 50dvh; }
   .cmd-footer { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

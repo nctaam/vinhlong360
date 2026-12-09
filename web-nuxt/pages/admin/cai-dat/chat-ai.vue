@@ -14,7 +14,7 @@
     <Transition name="cs-fade">
       <div v-if="!loading" class="cs-form-wrap">
         <section class="cs-section">
-          <h2 class="cs-section-title"><IconLine name="message" /> Chat widget</h2>
+          <h2 class="cs-section-title"><IconLine name="message" /> Khung trò chuyện</h2>
           <AdminSettingsForm :category="'chat'" :fields="chatFields" @saved="reload" />
         </section>
         <section class="cs-section">

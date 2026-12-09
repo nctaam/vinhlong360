@@ -92,13 +92,12 @@
       </article>
 
       <!-- 38% Open Architectural Hairline Index (4 rows, zero dark scrims, zero pills) -->
-      <div class="home-curated-satellites" role="list" aria-label="Chỉ mục di sản nổi bật">
+      <div class="home-curated-satellites">
         <article
           v-for="(item, idx) in activeSatellites"
           :key="item.id"
           class="home-curated-satellite"
           data-curated-satellite
-          role="listitem"
         >
           <NuxtLink :to="item.to" class="home-curated-satellite__thumb-wrap" tabindex="-1" aria-hidden="true">
             <img

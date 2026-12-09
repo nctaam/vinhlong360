@@ -37,6 +37,7 @@
           <input
             v-model="q"
             type="search"
+            enterkeyhint="search"
             class="search-input"
             placeholder="Tìm bún nước lèo, bánh xèo, cá linh, đặc sản…"
             aria-label="Tìm kiếm món ăn"
@@ -126,7 +127,6 @@
       <div
         v-else-if="filtered.length"
         :class="viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric cuisine-grid'"
-        aria-label="Danh sách món ẩm thực"
       >
         <template v-for="(e, i) in visible" :key="e.id">
           <div v-if="i > 0 && i % 9 === 0" class="cuisine-divider reveal" role="presentation" aria-hidden="true">

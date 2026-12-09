@@ -65,7 +65,7 @@
           @click="toggleAreaAndScroll(key as string)"
         >
           <div class="rw-head">
-            <img :src="regionThumb(key as string)" :alt="meta.name" class="rw-thumb" loading="lazy" decoding="async" width="48" height="48" />
+            <img :src="regionThumb(key as string)" alt="" class="rw-thumb" loading="lazy" decoding="async" width="48" height="48" />
             <span class="rw-motif" :class="`rw-${key}`" aria-hidden="true"><IconLine :name="meta.icon || 'pin'" /></span>
           </div>
           <span class="rw-name">{{ meta.name }}</span>
@@ -122,7 +122,7 @@
           <span class="afl-heading">Đang lọc:</span>
           <div class="afl-chips">
             <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: "{{ q.trim() }}"</span>
+              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
               <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <span v-if="areaFilter !== 'all'" class="afl-chip">

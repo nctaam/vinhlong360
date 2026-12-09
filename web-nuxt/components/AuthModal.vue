@@ -4,7 +4,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" ref="modalEl">
       <div class="modal-head modal-head-editorial">
         <div class="modal-head-text">
-          <span class="modal-eyebrow">{{ PROVINCE_CONFIG.identity.brandDisplayName }} · Sổ tay lịch trình</span>
+          <span class="modal-eyebrow">{{ PROVINCE_CONFIG.identity.brandDisplayName }} · Tài khoản</span>
           <h2 id="auth-modal-title">{{ modalTitle }}</h2>
         </div>
         <button type="button" class="modal-close" aria-label="Đóng" @click="close"><IconLine name="x" /></button>
@@ -81,6 +81,7 @@
               class="input"
               type="text"
               autocomplete="username"
+              spellcheck="false"
               aria-label="Tên người dùng (username)"
               placeholder="nguyenvana"
               maxlength="30"
@@ -233,6 +234,7 @@
                 inputmode="numeric"
                 maxlength="6"
                 autocomplete="one-time-code"
+                spellcheck="false"
                 aria-label="Mã xác thực 2 bước"
                 placeholder="123456"
                 @keyup.enter="verifyTwoFactorCode"
@@ -250,6 +252,7 @@
                 :aria-describedby="error && step === 'twofactor' ? 'auth-err-2fa' : undefined"
                 type="text"
                 autocomplete="off"
+                spellcheck="false"
                 aria-label="Mã khôi phục"
                 placeholder="Mã khôi phục"
                 @keyup.enter="verifyTwoFactorCode"
@@ -662,7 +665,8 @@ function onOtpPaste(e: ClipboardEvent) {
 @media (max-width: 600px) {
   .otp-step .input { font-size: var(--text-base, 16px); }
 }
-.otp-step h3 { outline: none; }
+.otp-step h3:focus:not(:focus-visible) { outline: none; }
+.otp-step h3:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 @media (forced-colors: active) {
   .consent-checkbox { outline: 1px solid ButtonText; }
 }

@@ -183,6 +183,7 @@ useSeoMeta({
 <style scoped>
 .error-page {
   min-height: 80vh;
+  min-height: 80dvh;
   display: flex;
   align-items: center;
   justify-content: center;

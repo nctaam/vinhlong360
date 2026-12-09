@@ -16,9 +16,6 @@
           <h1>{{ pc('hero_title') }}</h1>
           <p class="ledger-dek">{{ allOcop.length }} sản phẩm đạt hạng từ 3 đến 5 sao theo bộ tiêu chí đánh giá OCOP.</p>
           <p>{{ pc('hero_subtitle') }}</p>
-          <div class="hero-creds">
-            <span class="hero-cred hero-cred-seal"><IconLine name="trophy" /> Chuẩn OCOP <em>Nhà nước</em></span>
-          </div>
         </div>
       </div>
       <div v-if="allOcop.length" class="catalog-stats ledger-stats">
@@ -43,7 +40,7 @@
         :aria-pressed="starFilter === s.stars"
         @click="starFilter = starFilter === s.stars ? 0 : s.stars; scrollToGrid()"
       >
-        <span class="quick-pick-icon" :aria-label="`Hạng ${s.stars} sao`"><IconLine v-for="n in s.stars" :key="n" name="star" /></span>
+        <span class="quick-pick-icon" aria-hidden="true"><IconLine v-for="n in s.stars" :key="n" name="star" /></span>
         <span class="quick-pick-label">{{ s.stars }} sao</span>
         <span class="quick-pick-count">{{ s.count }} sản phẩm</span>
       </button>
@@ -59,10 +56,6 @@
         <button type="button" class="see-all" @click="starFilter = 5; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
       </div>
       <p class="section-desc">Cấp quốc gia — sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
-      <div class="honor-banner">
-        <span class="honor-banner-icon" aria-hidden="true"><IconLine name="trophy" /></span>
-        <span class="honor-banner-text">Sản phẩm tiêu biểu cấp quốc gia</span>
-      </div>
       <div class="scroll-row honor-roll" role="region" aria-label="Sản phẩm OCOP 5 sao" tabindex="0">
         <EntityCard v-for="e in fiveStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
@@ -161,7 +154,7 @@
           <span class="afl-heading">Đang lọc:</span>
           <div class="afl-chips">
             <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: "{{ q.trim() }}"</span>
+              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
               <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <span v-if="starFilterStr !== '0'" class="afl-chip">
@@ -443,52 +436,6 @@ useHead(() => {
 </script>
 
 <style scoped>
-/* Hero provenance / trust signals (OCOP official seal credibility) */
-.hero-creds {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-6);
-  font-size: var(--text-xs);
-  padding: var(--space-4) 0 0;
-  margin-top: var(--space-4);
-  border-top: .5px solid var(--line);
-}
-.hero-cred {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--muted);
-  font-weight: var(--weight-medium);
-}
-.hero-cred-seal {
-  font-weight: var(--weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  color: var(--color-brand);
-}
-.hero-cred-seal em { font-style: normal; color: var(--muted); text-transform: none; letter-spacing: 0; }
-
-/* Honor roll banner above the 5-star carousel — Open Left-Rule Editorial Plaque */
-.honor-banner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) 0 var(--space-3) var(--space-4);
-  margin-bottom: var(--space-4);
-  border: 0;
-  border-inline-start: 2px solid var(--color-brand);
-  border-radius: 0;
-  background: transparent;
-}
-.honor-banner-icon { font-size: 1.25rem; }
-.honor-banner-text {
-  font-family: var(--font-editorial);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-sm);
-  color: var(--color-brand);
-  letter-spacing: var(--tracking-tight);
-}
 /* Curated-collection lift + glow for honor-roll cards */
 .honor-roll :deep(.card:hover) {
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(var(--color-brand-rgb), .2);
@@ -515,10 +462,6 @@ useHead(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .honor-roll :deep(.card:hover) { transform: none; }
-}
-
-@media (max-width: 640px) {
-  .hero-creds { gap: var(--space-4); }
 }
 
 .controls {
@@ -645,6 +588,7 @@ useHead(() => {
   border: 1px solid var(--border-liquid-glass, var(--line));
   border-radius: var(--radius-pill, 999px);
   background: var(--card);
+  color: var(--ink);
   cursor: pointer;
   font-size: var(--text-xs);
   box-shadow: var(--shadow-xs);

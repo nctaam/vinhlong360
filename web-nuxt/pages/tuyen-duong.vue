@@ -71,11 +71,10 @@
     <div v-if="filtered.length" class="route-grid">
       <article v-for="r in filtered" :key="r.id" class="route-card" :class="`area-${r.area}`" :aria-label="r.name + ' — ' + r.duration">
         <div :class="['route-header', `area-${r.area}`]">
-          <img :src="routeCover(r)" :alt="r.name" class="route-thumb" width="64" height="64" loading="lazy" decoding="async" />
+          <img :src="routeCover(r)" alt="" class="route-thumb" width="64" height="64" loading="lazy" decoding="async" />
           <span class="route-emoji" aria-hidden="true"><IconLine :name="routeIcon(r)" /></span>
           <div>
             <h2 class="route-name">{{ r.name }}</h2>
-            <span class="route-meta">{{ r.duration }} · {{ r.distance }}</span>
           </div>
         </div>
         <div class="route-body">
@@ -118,7 +117,6 @@
             <button type="button" class="btn btn-ghost btn-sm route-preview-btn" @click="openRoutePreview(r)">
               <IconLine name="map" /> Bản đồ lộ trình
             </button>
-            <NuxtLink to="/ban-do" no-prefetch class="btn btn-ghost btn-sm"><IconLine name="compass" /> Xem bản đồ</NuxtLink>
             <NuxtLink to="/lien-he" class="btn btn-ghost btn-sm route-contact-cta"><IconLine name="phone" /> Hỏi HTX/homestay dọc tuyến</NuxtLink>
           </div>
         </div>
@@ -172,7 +170,7 @@
           aria-modal="true"
           :aria-labelledby="'route-preview-title-' + previewRoute.id"
         >
-          <header class="route-preview-header" :class="`area-${previewRoute.area}`">
+          <div class="route-preview-header" :class="`area-${previewRoute.area}`">
             <div class="route-preview-header-copy">
               <span class="route-preview-kicker">
                 {{ AREA_META[previewRoute.area]?.name || 'Lộ trình khám phá' }} · {{ previewRoute.duration }} · {{ previewRoute.distance }}
@@ -189,7 +187,7 @@
             >
               <IconLine name="x" aria-hidden="true" />
             </button>
-          </header>
+          </div>
 
           <div class="route-preview-body">
             <!-- Map Waypoint Canvas -->
@@ -199,7 +197,7 @@
                   viewBox="0 0 600 320"
                   class="route-map-svg"
                   preserveAspectRatio="xMidYMid meet"
-                  role="img"
+                  role="group"
                   aria-label="Sơ đồ không gian các điểm dừng"
                 >
                   <defs>
@@ -294,19 +292,21 @@
                 <li
                   v-for="(stop, idx) in previewRoute.stops"
                   :key="idx"
-                  class="preview-rail-item"
-                  :class="{ 'is-selected': selectedStopIndex === idx }"
-                  tabindex="0"
-                  role="button"
-                  @click="selectedStopIndex = idx"
-                  @keydown.enter="selectedStopIndex = idx"
-                  @keydown.space.prevent="selectedStopIndex = idx"
+                  class="preview-rail-li"
                 >
-                  <span class="preview-rail-badge">{{ idx + 1 }}</span>
-                  <div class="preview-rail-meta">
-                    <strong>{{ stop.name }}</strong>
-                    <span v-if="stop.note">{{ stop.note }}</span>
-                  </div>
+                  <button
+                    type="button"
+                    class="preview-rail-item"
+                    :class="{ 'is-selected': selectedStopIndex === idx }"
+                    :aria-pressed="selectedStopIndex === idx"
+                    @click="selectedStopIndex = idx"
+                  >
+                    <span class="preview-rail-badge">{{ idx + 1 }}</span>
+                    <span class="preview-rail-meta">
+                      <strong>{{ stop.name }}</strong>
+                      <span v-if="stop.note">{{ stop.note }}</span>
+                    </span>
+                  </button>
                 </li>
               </ol>
               <div class="route-preview-dialog-actions">
@@ -513,16 +513,12 @@ useHead(() => {
 .route-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover, var(--shadow-lg)); border-color: color-mix(in srgb, var(--alluvial-gold) 45%, var(--border-liquid-glass)); }
 .route-header { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-5) var(--space-6); background: color-mix(in srgb, var(--bg-warm) 65%, transparent); color: var(--ink); border-block-start: 3px solid var(--color-action); border-block-end: 1px solid var(--line); transition: background-color .3s var(--ease-out); }
 .route-header::after { content: "TUYẾN " counter(route-dossier, decimal-leading-zero); margin-inline-start: auto; font-family: var(--font-editorial); font-style: italic; font-weight: 400; font-size: var(--text-sm); letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
-.route-header h3 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.24; letter-spacing: var(--tracking-tight); color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
-.route-meta { font-size: var(--text-sm); color: var(--muted); }
+.route-header .route-name { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.24; letter-spacing: var(--tracking-tight); color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
 .route-thumb { width: 64px; height: 64px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); box-shadow: var(--shadow-xs); }
 .route-emoji { font-size: var(--text-2xl); display: inline-flex; align-items: center; justify-content: center; color: var(--color-action); }
 .chip-area-icon { margin-right: .25rem; font-size: .95em; }
 .route-header.area-vinh-long { border-block-start-color: var(--cat-experience); }
-.route-header.area-ben-tre {
-  border-block-start-color: var(--cat-product);
-  color: var(--mekong-ink);
-}
+.route-header.area-ben-tre { border-block-start-color: var(--cat-product); }
 .route-header.area-tra-vinh { border-block-start-color: var(--cat-attraction); }
 .route-header.area-lien-vung { border-image: linear-gradient(90deg, var(--color-material-river), var(--color-material-amber) 55%, var(--color-material-clay)) 1; }
 /* Route name — editorial italic for the poetic ones, small but distinctive
@@ -746,6 +742,7 @@ useHead(() => {
   width: 100%;
   max-width: 920px;
   max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -825,6 +822,7 @@ useHead(() => {
   overflow-y: auto;
   overscroll-behavior: contain;
   max-height: calc(90vh - 80px);
+  max-height: calc(90dvh - 80px);
 }
 .route-preview-map-pane {
   display: flex;
@@ -966,12 +964,21 @@ useHead(() => {
   border-block-start: 1px solid var(--line);
   max-height: 280px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.preview-rail-li {
+  display: block;
 }
 .preview-rail-item {
+  width: 100%;
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-2);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   border: 0;
   border-block-end: 1px solid var(--line);
   border-inline-start: 2px solid transparent;
@@ -979,7 +986,6 @@ useHead(() => {
   cursor: pointer;
   min-height: 44px;
   transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
 }
 .preview-rail-item:hover {
   background: var(--overlay-subtle);
@@ -1055,6 +1061,7 @@ useHead(() => {
   }
   .route-preview-dialog {
     max-height: 95vh;
+    max-height: 95dvh;
   }
 }
 

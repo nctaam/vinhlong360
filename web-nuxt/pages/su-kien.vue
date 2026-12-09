@@ -43,16 +43,15 @@
         </svg>
         <span class="lunar-ribbon-label">Trăng <strong>{{ todayLunar.day }}/30</strong></span>
         <div class="lunar-ribbon-track">
-          <button
+          <NuxtLink
             v-for="tick in ribbonTicks" :key="tick.id"
-            type="button"
+            :to="entityPath(tick.id)"
             class="lunar-ribbon-tick"
             :style="{ left: tick.pct + '%' }"
-            @click="navigateTo(entityPath(tick.id))"
           >
             <span class="lunar-ribbon-tip"><strong>{{ tick.name }}</strong>{{ tick.hook }}</span>
             <span class="sr-only">{{ tick.name }}</span>
-          </button>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -62,7 +61,7 @@
 
     <!-- Register toggle: contemporary (sự kiện, here) vs ancestral (lễ hội) — amber ↔ leaf -->
     <section class="block reveal">
-      <div class="register-toggle" role="group" aria-label="Chọn sổ lễ hội">
+      <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
         <!-- aria-current, KHÔNG phải aria-pressed — xem ghi chú ở le-hoi.vue. -->
         <NuxtLink to="/le-hoi" class="register-toggle-tab tone-leaf"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
         <NuxtLink to="/su-kien" class="register-toggle-tab is-active tone-amber" aria-current="page"><IconLine name="megaphone" /> Sự kiện &amp; hội chợ</NuxtLink>
@@ -107,7 +106,7 @@
     <!-- Interstitial -->
     <CatalogInterstitial
       v-if="allEvents.length"
-      fact="Mỗi sự kiện đều có nút tải .ics — thêm vào Google Calendar hoặc Apple Calendar chỉ một chạm."
+      fact="Mỗi sự kiện đều có nút tải lịch (.ics) để thêm nhanh vào Google Calendar hoặc Apple Calendar."
       icon-name="calendar"
       variant="accent"
       :links="[
@@ -464,9 +463,10 @@ const liveNow = computed(() => {
   }) || null
 })
 
-/** Lunar-ribbon ticks: next 3 upcoming entries positioned by lunar day-of-month (1–30). */
+/** Lunar-ribbon ticks: next 3 upcoming entries positioned by lunar day-of-month (1–30),
+ *  spaced by >= 22% so 24×24 interactive targets never collide even on 375px viewports. */
 const ribbonTicks = computed(() => {
-  return upcoming.value.slice(0, 3).map((e: Entity) => {
+  const raw = upcoming.value.slice(0, 3).map((e: Entity) => {
     const ds = eventStart(e)
     let lunarPos = todayLunar.day
     if (ds) {
@@ -478,9 +478,22 @@ const ribbonTicks = computed(() => {
       id: e.id,
       name: e.name,
       hook: e.summary ? truncateText(e.summary, 70) : (e.place_name || ''),
-      pct: Math.min(97, Math.max(3, (lunarPos / 30) * 100)),
+      pct: Math.min(92, Math.max(8, (lunarPos / 30) * 100)),
     }
-  })
+  }).sort((a, b) => a.pct - b.pct)
+
+  const MIN_GAP = 22
+  for (let i = 1; i < raw.length; i++) {
+    if (raw[i]!.pct - raw[i - 1]!.pct < MIN_GAP) {
+      raw[i]!.pct = Math.min(92, raw[i - 1]!.pct + MIN_GAP)
+    }
+  }
+  for (let i = raw.length - 2; i >= 0; i--) {
+    if (raw[i + 1]!.pct - raw[i]!.pct < MIN_GAP) {
+      raw[i]!.pct = Math.max(8, raw[i + 1]!.pct - MIN_GAP)
+    }
+  }
+  return raw
 })
 
 /**

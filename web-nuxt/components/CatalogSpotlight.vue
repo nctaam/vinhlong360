@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <div v-if="satellites.length" class="cspot-satellites" aria-label="Gợi ý cùng chuyên mục">
+      <div v-if="satellites.length" class="cspot-satellites" role="group" aria-label="Gợi ý cùng chuyên mục">
         <NuxtLink
           v-for="sat in satellites"
           :key="sat.id"

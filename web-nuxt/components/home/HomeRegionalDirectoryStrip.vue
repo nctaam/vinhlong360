@@ -2,10 +2,6 @@
   <section class="home-regional-strip block reveal" aria-labelledby="home-regional-strip-title" data-material-accent="neutral">
     <div class="home-regional-strip__head section-head">
       <div class="sh-text">
-        <span class="home-regional-strip__eyebrow" data-color-role="brand">
-          <IconLine name="compass" aria-hidden="true" />
-          <span>Khu vực &amp; Tiện ích</span>
-        </span>
         <h2 id="home-regional-strip-title">Ba khu vực &amp; tiện ích tra cứu nhanh</h2>
         <p class="sh-sub">Tra cứu theo 124 xã, phường cùng bản đồ, danh bạ và lịch vạn niên.</p>
       </div>
@@ -96,7 +92,7 @@ const CIVIC_UTILITIES = [
   },
   {
     label: 'Lịch vạn niên & mùa vụ',
-    note: 'Đối chiếu ngày âm dương, thủy triều & mùa trái',
+    note: 'Đối chiếu ngày âm dương, thủy triều & mùa trái cây',
     to: '/lich-van-nien',
     icon: 'calendar',
   },
@@ -109,18 +105,6 @@ const CIVIC_UTILITIES = [
   margin-inline: auto;
   padding-inline: var(--space-5);
   padding-block: clamp(var(--space-6), 4vw, var(--space-10));
-}
-
-.home-regional-strip__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-brand);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  margin-block-end: var(--space-2);
 }
 
 .home-regional-strip__grid {

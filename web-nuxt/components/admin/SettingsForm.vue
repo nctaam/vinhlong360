@@ -63,7 +63,7 @@
 
       <template v-else-if="field.input_type === 'url'">
         <input :id="`sf-${field.key}`" type="url" v-model="localValues[field.key]" class="sf-input" placeholder="https://…" />
-        <img v-if="asString(localValues[field.key]) && isImageUrl(asString(localValues[field.key]))" :src="asString(localValues[field.key])" class="sf-url-preview" alt="Preview" loading="lazy" decoding="async" @error="(e: Event) => ((e.target as HTMLImageElement).style.opacity = '.15')" />
+        <img v-if="asString(localValues[field.key]) && isImageUrl(asString(localValues[field.key]))" :src="asString(localValues[field.key])" class="sf-url-preview" alt="Ảnh xem trước" width="120" height="80" loading="lazy" decoding="async" @error="(e: Event) => ((e.target as HTMLImageElement).style.opacity = '.15')" />
       </template>
 
       <template v-else>
@@ -89,7 +89,7 @@
       <div v-for="h in history" :key="h.id" class="sf-history-row">
         <span class="sf-history-main">{{ h.setting_key }} · {{ historyActionLabel(h.action) }}</span>
         <time class="sf-history-time" :datetime="h.created_at">{{ formatDate(h.created_at) }}</time>
-        <button type="button" class="btn-outline sf-history-rollback" :disabled="saving" @click="rollbackHistory(h.id)">Rollback</button>
+        <button type="button" class="btn-outline sf-history-rollback" :disabled="saving" @click="rollbackHistory(h.id)">Khôi phục</button>
       </div>
     </div>
   </form>
@@ -450,7 +450,7 @@ const formatDate = formatDateVN
 
 /* ── URL preview ── */
 .sf-url-preview {
-  max-width: 220px; max-height: 130px; border-radius: 10px; margin-top: var(--space-3);
+  max-width: 220px; max-height: 130px; height: auto; border-radius: var(--radius-surface); margin-top: var(--space-3);
   border: .5px solid var(--line); object-fit: cover;
   transition: opacity .3s var(--ease-soft);
 }

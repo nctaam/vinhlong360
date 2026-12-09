@@ -129,7 +129,7 @@
           <span class="afl-heading">Đang lọc:</span>
           <div class="afl-chips">
             <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: "{{ q.trim() }}"</span>
+              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
               <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <span v-if="seasonFilter !== 'all' && seasonFilter !== String(currentMonth)" class="afl-chip">

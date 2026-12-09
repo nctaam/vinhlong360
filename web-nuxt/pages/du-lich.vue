@@ -82,7 +82,7 @@
           <span class="afl-heading">Đang lọc:</span>
           <div class="afl-chips">
             <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: "{{ q.trim() }}"</span>
+              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
               <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
             </span>
             <span v-if="typeFilter !== 'all'" class="afl-chip">
@@ -164,7 +164,7 @@
         <p>Nguồn và độ mới</p>
         <h2 id="catalog-evidence-title">Đọc bằng chứng trước khi quyết định</h2>
       </header>
-      <p>Những dòng dưới đây phản ánh đúng metadata nguồn hiện có; dữ liệu thiếu bằng chứng sẽ giữ nhãn chưa rõ thay vì được nâng cấp thành xác minh.</p>
+      <p>Những dòng dưới đây phản ánh đúng thông tin nguồn hiện có; dữ liệu thiếu bằng chứng sẽ giữ nhãn chưa rõ thay vì được nâng cấp thành xác minh.</p>
       <!-- ul/li: <article> có vai trò ngầm là article, ARIA-in-HTML không cho nó
            nhận listitem. Dùng thẻ đúng thì khỏi cần khai role nào. -->
       <ul v-if="evidenceEntities.length" class="catalog-evidence__list">

@@ -98,6 +98,8 @@
           :alt="previewDescriptor.alt"
           :aria-describedby="mediaPreviewDisclosureId"
           class="media-preview-img"
+          width="800"
+          height="600"
           loading="lazy"
           decoding="async"
           @error="(event: Event) => ((event.target as HTMLImageElement).style.opacity = '.15')"
@@ -261,13 +263,13 @@ onMounted(fetchMedia)
   100% { background-position: 200px 0; }
 }
 .media-skeleton-img {
-  aspect-ratio: 4/3; border-radius: 10px;
+  aspect-ratio: 4/3; border-radius: var(--radius-surface);
   background: linear-gradient(90deg, rgba(var(--black-rgb),.06) 25%, rgba(var(--black-rgb),.1) 50%, rgba(var(--black-rgb),.06) 75%);
   background-size: 400px 100%;
   animation: media-shimmer 1.4s ease infinite;
 }
 .media-skeleton-line {
-  display: block; height: 10px; border-radius: 4px; margin-top: 6px;
+  display: block; height: 10px; border-radius: calc(var(--radius-control) / 2); margin-top: 6px;
   background: linear-gradient(90deg, rgba(var(--black-rgb),.06) 25%, rgba(var(--black-rgb),.1) 50%, rgba(var(--black-rgb),.06) 75%);
   background-size: 400px 100%;
   animation: media-shimmer 1.4s ease infinite;
@@ -279,7 +281,7 @@ onMounted(fetchMedia)
 }
 .media-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); }
 .media-tab {
-  padding: 7px 14px; border-radius: 100px; border: .5px solid var(--line);
+  padding: 7px 14px; border-radius: var(--radius-full); border: .5px solid var(--line);
   background: var(--bg); color: var(--muted); font-size: .82rem; font-weight: 500; cursor: pointer;
   transition: background .2s, color .2s;
 }
@@ -292,7 +294,7 @@ onMounted(fetchMedia)
   gap: var(--space-3);
 }
 .media-card {
-  background: var(--card, var(--bg)); border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card, var(--bg)); border: 1px solid var(--line); border-radius: var(--radius-surface);
   overflow: hidden; cursor: pointer; transition: box-shadow .2s, transform .15s;
   padding: 0; font: inherit; text-align: left; color: inherit;
 }
@@ -303,7 +305,7 @@ onMounted(fetchMedia)
 .media-placeholder,
 .media-preview-placeholder { display: grid; place-items: center; width: 100%; min-height: 100%; color: var(--muted); font-size: 2rem; }
 .media-dup-badge {
-  position: absolute; top: 6px; right: 6px; padding: 2px 8px; border-radius: 100px;
+  position: absolute; top: 6px; right: 6px; padding: 2px 8px; border-radius: var(--radius-full);
   background: rgba(var(--warning-rgb),.9); color: var(--text-on-dark, var(--white)); font-size: .7rem; font-weight: 700;
 }
 .media-card-info { padding: var(--space-2) 10px; display: flex; flex-direction: column; gap: 2px; }
@@ -314,10 +316,10 @@ onMounted(fetchMedia)
 
 
 .media-preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
-.media-preview-img { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 8px; background: var(--bg-alt); margin-bottom: var(--space-3); }
+.media-preview-img { width: 100%; height: auto; max-height: 60vh; max-height: 60dvh; object-fit: contain; border-radius: var(--radius-control); background: var(--bg-alt); margin-bottom: var(--space-3); }
 .media-preview-meta { font-size: .85rem; line-height: 1.8; }
 .media-preview-url { word-break: break-all; }
-.media-preview-url code { font-size: .75rem; background: var(--bg-alt); padding: 2px 6px; border-radius: 4px; }
+.media-preview-url code { font-size: .75rem; background: var(--bg-alt); padding: 2px 6px; border-radius: calc(var(--radius-control) / 2); }
 .media-preview-actions { display: flex; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: .5px solid var(--line); }
 
 .stat-card.status-warn {

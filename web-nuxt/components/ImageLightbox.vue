@@ -148,6 +148,8 @@ onUnmounted(() => {
             class="lb-img"
             :style="dragStyle"
             :key="`image-${index}`"
+            width="1200"
+            height="800"
             loading="eager"
             decoding="async"
             @error="($event.target as HTMLImageElement).style.opacity = '0.3'"
@@ -201,6 +203,7 @@ onUnmounted(() => {
 .lb-placeholder {
   width: min(90vw, 960px);
   height: min(70vh, 640px);
+  height: min(70dvh, 640px);
   display: grid;
   place-items: center;
   border-radius: var(--radius-surface);

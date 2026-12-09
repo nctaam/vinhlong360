@@ -380,6 +380,7 @@ function submit() {
             type="text"
             inputmode="numeric"
             autocomplete="one-time-code"
+            spellcheck="false"
             maxlength="16"
             :disabled="verificationBusy || !verificationReceipt"
           >

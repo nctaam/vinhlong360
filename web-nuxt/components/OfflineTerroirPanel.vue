@@ -64,7 +64,7 @@
               <span class="tide-flow-badge">{{ tide.waterFlowLabel }} ({{ tide.waterLevelMeters }}m)</span>
             </div>
             <p class="tide-wisdom">
-              <em>"{{ tide.folkWisdom }}"</em>
+              <em>“{{ tide.folkWisdom }}”</em>
             </p>
             <p class="tide-desc">
               {{ tide.waterFlowDesc }}
@@ -218,6 +218,7 @@ function dismissModal() {
   max-width: 600px;
   width: 95%;
   max-height: 85vh;
+  max-height: 85dvh;
   z-index: var(--z-modal);
   box-shadow: var(--shadow-xl);
   overflow-y: auto;

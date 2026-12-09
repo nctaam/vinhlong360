@@ -2,7 +2,7 @@
   <section class="almanac-masthead" :aria-label="`Cộng đồng ${PROVINCE_CONFIG.identity.brandName}`">
     <p class="almanac-eyebrow">
       <span v-if="hasFreshPost" class="almanac-pulse" aria-hidden="true"></span>
-      CỘNG ĐỒNG · SỔ TAY {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }} HÔM NAY · {{ todayLabel }}
+      CỘNG ĐỒNG {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }} · {{ todayLabel }}
     </p>
     <h1 class="almanac-title">{{ title }}</h1>
     <p v-if="stats" class="almanac-stats">

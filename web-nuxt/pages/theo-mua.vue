@@ -92,7 +92,7 @@
       <div class="seasonal-banner peak-banner">
         <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
         <div>
-          <strong>Cao điểm tháng {{ month }}</strong>
+          <h2 class="seasonal-banner-title">Cao điểm tháng {{ month }}</h2>
           <p>Các địa điểm và đặc sản đang vào mùa chính trong tháng.</p>
         </div>
       </div>
@@ -161,7 +161,7 @@
 
       <div class="sediment-head"><h2>Mùa nước nổi — trải nghiệm theo mùa</h2></div>
       <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về những đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
-      <p>Đi xuồng giữa đồng nước mênh mông, hái bông điên điển nở vàng hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — và chỉ ở xứ ngập nước này.</p>
+      <p>Đi xuồng giữa đồng nước mênh mông, hái bông điên điển nở vàng hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — đặc trưng của vùng đồng bằng sông nước.</p>
 
       <!-- declutter-2 A2: interstitial inline vào mạch bài (đặt đúng ngữ cảnh mùa-nước-nổi) -->
       <CatalogInterstitial
@@ -172,7 +172,7 @@
       />
 
       <div class="sediment-head"><h2>Mười hai tháng, một nhịp sông</h2></div>
-      <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem tháng nào có gì — vệt sáng đánh dấu tháng {{ month }}, tháng bạn đang đứng trên vòng quay này.</p>
+      <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem đặc sản và lễ hội từng tháng — tháng {{ month }} đang được đánh dấu nổi bật.</p>
 
       <!-- NEW: season timeline — turns the closing almanac summary into a
            visual instrument that echoes the ring's logic in linear form

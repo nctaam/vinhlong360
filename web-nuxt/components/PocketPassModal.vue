@@ -151,11 +151,11 @@
               <div class="emergency-box-header">
                 <IconLine name="phone" class="emergency-box-icon" aria-hidden="true" />
                 <div class="emergency-box-title-group">
-                  <h4 id="pocket-emergency-heading" class="emergency-box-title">
+                  <h3 id="pocket-emergency-heading" class="emergency-box-title">
                     {{ primaryFieldSupportHeadline }}
-                  </h4>
+                  </h3>
                   <p class="emergency-box-subtitle">
-                    Đầu mối cứu hộ khẩn cấp trực tiếp (Chạm số để thực hiện cuộc gọi)
+                    Đường dây hỗ trợ khẩn cấp — chạm vào số để gọi.
                   </p>
                 </div>
               </div>
@@ -388,6 +388,7 @@ onUnmounted(() => {
   width: 100%;
   max-width: 460px;
   max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
 }

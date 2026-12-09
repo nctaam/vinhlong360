@@ -103,7 +103,7 @@
 
         <label class="sf-field">
           <span class="sf-label">Email</span>
-          <input v-model="email" type="email" class="sf-input" aria-label="Địa chỉ email" maxlength="200" placeholder="email@example.com" autocomplete="email" />
+          <input v-model="email" type="email" class="sf-input" aria-label="Địa chỉ email" maxlength="200" placeholder="email@example.com" autocomplete="email" spellcheck="false" />
         </label>
 
         <label class="sf-field">
@@ -170,7 +170,7 @@
           <p class="sf-hint"><IconLine name="check" aria-hidden="true" /> Đã bật. Còn {{ twoFA.recovery_remaining }} mã khôi phục.</p>
           <label class="sf-field">
             <span class="sf-label">Nhập mã để tắt 2FA</span>
-            <input v-model="disableCode" type="text" inputmode="numeric" autocomplete="one-time-code" class="sf-input" placeholder="Mã 6 số hoặc mã khôi phục" aria-label="Mã 6 số hoặc mã khôi phục" />
+            <input v-model="disableCode" type="text" autocomplete="one-time-code" spellcheck="false" class="sf-input" placeholder="Mã 6 số hoặc mã khôi phục" aria-label="Mã 6 số hoặc mã khôi phục" />
           </label>
           <button type="button" class="btn btn-danger-text btn-sm" :disabled="securityBusy" @click="withBusy(() => disable2FA())">Tắt xác thực 2 bước</button>
         </template>
@@ -180,7 +180,7 @@
           <p class="sf-hint">Hoặc nhập khoá thủ công: <code>{{ setupData.secret }}</code></p>
           <label class="sf-field">
             <span class="sf-label">Mã xác nhận</span>
-            <input v-model="setupCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" class="sf-input" aria-label="Mã xác nhận 6 chữ số" />
+            <input v-model="setupCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" spellcheck="false" class="sf-input" aria-label="Mã xác nhận 6 chữ số" />
           </label>
           <button type="button" class="btn btn-primary btn-sm" :disabled="securityBusy" @click="withBusy(() => confirm2FASetup())">Xác nhận &amp; bật</button>
         </template>

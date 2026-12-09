@@ -79,7 +79,7 @@
               <span class="qs-num">3</span>
               <div>
                 <strong>Tạo lịch trình</strong>
-                <p>Vào <NuxtLink to="/tao-lich-trinh">Tạo lịch trình</NuxtLink> → chọn điểm dừng từ tab "Đã lưu" → sắp xếp → xem bản đồ tuyến → lưu.</p>
+                <p>Vào <NuxtLink to="/tao-lich-trinh">Tạo lịch trình</NuxtLink> → chọn điểm dừng từ mục “Đã lưu” → sắp xếp → xem bản đồ tuyến → lưu.</p>
               </div>
             </div>
           </li>
@@ -88,7 +88,7 @@
               <span class="qs-num">4</span>
               <div>
                 <strong>Đăng ký tài khoản</strong>
-                <p>Nhấn "Đăng nhập" → nhập SĐT → nhận OTP → xong. Mở khoá: viết bài, đánh giá, theo dõi, đồng bộ yêu thích lên cloud.</p>
+                <p>Nhấn “Đăng nhập” → nhập số điện thoại → nhập mã OTP → hoàn tất. Sau khi đăng nhập, bạn có thể viết bài, đánh giá, theo dõi và đồng bộ danh sách đã lưu giữa các thiết bị.</p>
               </div>
             </div>
           </li>

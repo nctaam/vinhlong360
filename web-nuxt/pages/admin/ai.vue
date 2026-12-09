@@ -158,11 +158,12 @@
 
     <!-- Subsystems -->
     <div class="ai-section">
-      <h2 class="admin-section-title">Subsystems</h2>
+      <h2 class="admin-section-title">Phân hệ hoạt động</h2>
       <div class="ai-subsys-grid">
-        <div v-for="(val, key) in subsystems" :key="key" class="ai-subsys" :class="val ? 'ai-subsys-on' : 'ai-subsys-off'" :title="`${key}: ${val ? 'online' : 'offline'}`" :aria-label="`${key}: ${val ? 'online' : 'offline'}`">
-          <span class="ai-subsys-dot"></span>
+        <div v-for="(val, key) in subsystems" :key="key" class="ai-subsys" :class="val ? 'ai-subsys-on' : 'ai-subsys-off'" :title="`${key}: ${val ? 'đang hoạt động' : 'ngừng hoạt động'}`">
+          <span class="ai-subsys-dot" aria-hidden="true"></span>
           <span>{{ key }}</span>
+          <span class="sr-only"> — {{ val ? 'đang hoạt động' : 'ngừng hoạt động' }}</span>
         </div>
       </div>
     </div>
@@ -175,9 +176,10 @@
           <span class="ai-metric-val">{{ cost.llm?.available ? '$' + (cost.llm.total_cost_usd || 0).toFixed(4) : '—' }}</span>
           <span class="ai-metric-lbl">LLM tích lũy</span>
         </div>
-        <div class="ai-metric" :class="{ 'ai-near-cap': agentNearCap }" :aria-label="agentNearCap ? 'Budget near capacity' : undefined">
+        <div class="ai-metric" :class="{ 'ai-near-cap': agentNearCap }" :title="agentNearCap ? 'Ngân sách sắp chạm hạn mức ngày' : undefined">
           <span class="ai-metric-val">{{ cost.agent_budget?.enabled ? `${cost.agent_budget.used_today}/${cost.agent_budget.cap_per_day}` : 'TẮT' }}</span>
           <span class="ai-metric-lbl">Agent LLM hôm nay</span>
+          <span v-if="agentNearCap" class="sr-only"> (ngân sách sắp chạm hạn mức ngày)</span>
         </div>
       </div>
       <p class="ai-cost-note">

@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Thống kê & Phân tích</h1>
-        <p class="tk-subtitle">User hỏi gì, bot bí ở đâu, chi phí LLM</p>
+        <p class="tk-subtitle">Người dùng hỏi gì, dữ liệu còn thiếu ở đâu và chi phí vận hành AI</p>
       </div>
       <div class="tk-head-actions">
         <button type="button" class="btn btn-outline btn-sm" :disabled="loading || !data.popular" @click="exportCSV"><IconLine name="download" /> Xuất CSV</button>
@@ -43,7 +43,7 @@
           <div class="stat-value">{{ data.summary?.total_queries ?? '—' }}</div>
           <div class="stat-label">Tổng truy vấn</div>
         </div>
-        <svg v-if="sparkPoints.length > 1" class="tk-spark" viewBox="0 0 80 24" preserveAspectRatio="none" role="img" aria-label="Xu hướng entity 30 ngày"><title>Trend</title><polyline :points="sparkPoints" fill="none" stroke="rgb(var(--blue-rgb))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg v-if="sparkPoints.length > 1" class="tk-spark" viewBox="0 0 80 24" preserveAspectRatio="none" role="img" aria-label="Xu hướng truy vấn 30 ngày"><title>Xu hướng 30 ngày</title><polyline :points="sparkPoints" fill="none" stroke="rgb(var(--blue-rgb))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </div>
       <div class="stat-card">
         <div class="stat-icon si-purple"><IconLine name="bulb" /></div>
@@ -56,7 +56,7 @@
         <div class="stat-icon si-orange"><IconLine name="chart" /></div>
         <div class="tk-stat-body">
           <div class="stat-value">{{ (data.gaps || []).length }}</div>
-          <div class="stat-label">Knowledge gaps</div>
+          <div class="stat-label">Khoảng trống dữ liệu</div>
         </div>
       </div>
       <div class="stat-card">
@@ -96,7 +96,7 @@
 
       <section class="tk-panel">
         <div class="tk-panel-head">
-          <h3>Bot bí (cần bổ sung KB)</h3>
+          <h3>Chưa có dữ liệu trả lời</h3>
           <span class="tk-count-badge tk-count-warn" v-if="(data.gaps || []).length">{{ (data.gaps || []).length }}</span>
         </div>
         <ol v-if="(data.gaps || []).length" class="tk-list">
@@ -105,8 +105,8 @@
             <span class="tk-rank">{{ i + 1 }}</span>
             <span class="tk-query">{{ label(it) }}</span>
             <span class="tk-hits">{{ count(it) }}</span>
-            <NuxtLink :to="`/admin/entities?q=${encodeURIComponent(String(label(it)))}`" class="tk-gap-action" title="Tìm entity"><IconLine name="search" /></NuxtLink>
-            <NuxtLink to="/admin/entities?create=1" class="tk-gap-action" title="Tạo entity"><IconLine name="plus" /></NuxtLink>
+            <NuxtLink :to="`/admin/entities?q=${encodeURIComponent(String(label(it)))}`" class="tk-gap-action" title="Tìm mục dữ liệu" aria-label="Tìm mục dữ liệu"><IconLine name="search" aria-hidden="true" /></NuxtLink>
+            <NuxtLink to="/admin/entities?create=1" class="tk-gap-action" title="Tạo mục dữ liệu mới" aria-label="Tạo mục dữ liệu mới"><IconLine name="plus" aria-hidden="true" /></NuxtLink>
           </li>
         </ol>
         <div v-else class="tk-empty tk-empty-ok">
@@ -117,7 +117,7 @@
 
       <section class="tk-panel">
         <div class="tk-panel-head">
-          <h3>Entity được xem nhiều</h3>
+          <h3>Mục dữ liệu được xem nhiều</h3>
           <span class="tk-count-badge" v-if="(data.top_entities || []).length">{{ (data.top_entities || []).length }}</span>
         </div>
         <ol v-if="(data.top_entities || []).length" class="tk-list">
@@ -130,7 +130,7 @@
         </ol>
         <div v-else class="tk-empty">
           <span class="tk-empty-icon"><IconLine name="pin" /></span>
-          <span>Chưa có dữ liệu xem entity.</span>
+          <span>Chưa có dữ liệu lượt xem.</span>
         </div>
       </section>
     </div>
