@@ -9,7 +9,7 @@
       <div v-if="open" class="notif-dropdown notif-dropdown-editorial" role="region" aria-label="Thông báo" @keydown="onDropdownKeydown">
         <div class="notif-header">
           <div class="notif-header-text">
-            <span class="notif-eyebrow">Sổ tay của bạn</span>
+            <span class="notif-eyebrow">Tài khoản của bạn</span>
             <strong class="notif-title">Thông báo</strong>
           </div>
           <button type="button" v-if="unreadCount > 0" class="notif-mark-read" @click="doMarkRead">Đọc tất cả</button>

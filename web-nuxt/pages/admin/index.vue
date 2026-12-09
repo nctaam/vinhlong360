@@ -14,13 +14,13 @@
     <div v-if="loadError && !loading" class="dash-error-state" role="alert">
       <IconLine class="dash-error-icon" name="alert-triangle" />
       <div class="dash-error-body">
-        <strong>Không thể tải dữ liệu dashboard</strong>
+        <strong>Không thể tải dữ liệu bảng điều khiển</strong>
         <p>Kiểm tra kết nối mạng hoặc trạng thái backend.</p>
         <button type="button" class="btn btn-outline btn-sm" @click="fetchDashboard">Thử lại</button>
       </div>
     </div>
 
-    <div v-if="loading" class="admin-loading" role="status" aria-label="Đang tải dashboard"><div class="spinner"></div></div>
+    <div v-if="loading" class="admin-loading" role="status" aria-label="Đang tải bảng điều khiển"><div class="spinner"></div></div>
     <template v-else-if="!loadError">
     <div class="dash-loaded" aria-live="polite">
 
@@ -112,7 +112,7 @@
       <div class="dash-ops-head">
         <div>
           <strong>Ops cockpit</strong>
-          <p>Release, queue, quality budget và rollback readiness</p>
+          <p>Phát hành, hàng đợi, ngưỡng chất lượng và khả năng hoàn tác</p>
         </div>
         <span :class="['dash-ops-status', ops.status === 'ok' ? 'ok' : 'attention']">{{ ops.status || 'attention' }}</span>
       </div>
@@ -159,7 +159,7 @@
       v-if="adminOpsActions.length"
       :actions="adminOpsActions"
       title="Ưu tiên vận hành"
-      subtitle="Xếp hạng theo health, release gate, rollback readiness và hàng đợi cần xử lý."
+      subtitle="Xếp hạng theo trạng thái hệ thống, cổng phát hành, khả năng hoàn tác và hàng đợi cần xử lý."
       aria-label="Hành động ưu tiên cho AdminCP"
       compact
     />

@@ -114,9 +114,9 @@
             <tr v-if="!filteredReports.length">
               <td colspan="8" class="admin-empty-row">
                 <div class="admin-empty-state">
-                  <div class="admin-empty-state-icon">{{ reports.length ? '\u{1F50D}' : '\u{1F4CB}' }}</div>
+                  <div class="admin-empty-state-icon" aria-hidden="true"><IconLine :name="reports.length ? 'search' : 'file-text'" /></div>
                   <div class="admin-empty-state-text">{{ reports.length ? 'Không có báo cáo khớp bộ lọc.' : 'Không có báo cáo nào.' }}</div>
-                  <div class="admin-empty-state-hint">{{ reports.length ? 'Thử đổi hoặc xoá bộ lọc trạng thái / đối tượng.' : 'Mọi báo cáo đã được xử lý. Tốt lắm!' }}</div>
+                  <div class="admin-empty-state-hint">{{ reports.length ? 'Thử đổi hoặc xóa bộ lọc trạng thái / đối tượng.' : 'Mọi báo cáo đã được xử lý.' }}</div>
                 </div>
               </td>
             </tr>

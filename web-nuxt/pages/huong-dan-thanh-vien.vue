@@ -5,7 +5,7 @@
     <header class="guide-hero">
       <span class="guide-hero-icon" aria-hidden="true"><IconLine name="award" /></span>
       <div>
-        <p class="dateline-eyebrow">SỔ TAY CỘNG ĐỒNG · CẤP BẬC &amp; HUY HIỆU</p>
+        <p class="dateline-eyebrow">CỘNG ĐỒNG · CẤP BẬC &amp; HUY HIỆU</p>
         <h1>Hướng dẫn thành viên</h1>
         <p>Tìm hiểu hệ thống cấp bậc, điểm danh tiếng và huy hiệu trên vinhlong360.</p>
       </div>

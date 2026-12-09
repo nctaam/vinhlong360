@@ -276,6 +276,8 @@
    0,0,1) nên mọi quy tắc theo lớp — kể cả quy tắc ngay trên — đều
    thắng nó. Dưới 16px thì iOS Safari tự phóng to khi chạm vào ô và
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
+.ent-upload-label { cursor: pointer; margin: 0; }
+
 @media (pointer: coarse) {
   .ent-inline-input { font-size: max(16px, .85rem); }
   .ent-inline-select { font-size: max(16px, .78rem); }

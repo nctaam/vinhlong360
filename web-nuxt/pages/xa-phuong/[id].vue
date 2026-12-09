@@ -1,6 +1,6 @@
 <template>
   <section v-if="wardFetchResolution?.kind === 'not_found'" class="page" data-color-system="tri-region-v1">
-    <EmptyState title="Không tìm thấy xã/phường" message="Có thể đơn vị hành chính đã được sắp xếp lại hoặc đường dẫn chưa đúng.">
+    <EmptyState :heading-level="1" title="Không tìm thấy xã/phường" message="Có thể đơn vị hành chính đã được sắp xếp lại hoặc đường dẫn chưa đúng.">
       <template #actions>
         <NuxtLink to="/danh-ba" class="btn btn-primary">Danh bạ hành chính</NuxtLink>
         <button type="button" class="btn btn-ghost" @click="goBack">Quay lại</button>
@@ -9,7 +9,7 @@
   </section>
 
   <section v-else-if="wardFetchResolution?.kind === 'hidden'" class="page" data-color-system="tri-region-v1">
-    <EmptyState title="Nội dung chưa công khai" message="Đơn vị này hiện không có trên bề mặt công khai.">
+    <EmptyState :heading-level="1" title="Nội dung chưa công khai" message="Đơn vị này hiện không có trên bề mặt công khai.">
       <template #actions>
         <button type="button" class="btn btn-primary" @click="goBack">Quay lại</button>
         <NuxtLink to="/danh-ba" class="btn btn-ghost">Danh bạ hành chính</NuxtLink>
@@ -18,6 +18,7 @@
   </section>
 
   <section v-else-if="wardFetchResolution?.kind === 'error'" class="page ward-recovery-page" data-color-system="tri-region-v1">
+    <h1 class="sr-only">Không thể tải trang xã/phường</h1>
     <PageState
       :state="{ kind: 'error', retry: { label: 'Thử lại' } }"
       title="Không thể tải trang"

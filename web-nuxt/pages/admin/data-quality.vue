@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Chất lượng dữ liệu</h1>
-        <p class="admin-muted" style="margin-top: var(--space-1)">Kiểm duyệt candidate GPT-5.5 theo chính sách evidence-only trước khi cập nhật dữ liệu public.</p>
+        <p class="admin-muted dq-subtitle">Kiểm duyệt đề xuất cập nhật theo chính sách đối chiếu nguồn trước khi xuất bản dữ liệu công khai.</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="refreshAll(true)">
         <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
@@ -62,9 +62,9 @@
     <JourneyActionRail
       v-if="dataQualityQueueActions.length"
       :actions="dataQualityQueueActions"
-      title="Ưu tiên quality queue"
-      subtitle="Xử lý theo evidence, review load và lỗ hổng dữ liệu đang ảnh hưởng tới public trust."
-      aria-label="Hành động ưu tiên trong quality queue"
+      title="Ưu tiên hàng đợi chất lượng"
+      subtitle="Xử lý theo nguồn xác minh, khối lượng duyệt và lỗ hổng dữ liệu ảnh hưởng đến độ tin cậy."
+      aria-label="Hành động ưu tiên trong hàng đợi chất lượng"
       compact
     />
 
@@ -83,22 +83,22 @@
         <option value="reject">Reject</option>
         <option value="">Tất cả bucket</option>
       </select>
-      <span class="admin-help" data-tip="Auto = đủ evidence, apply an toàn. Duyệt = cần admin kiểm tra. Loại = evidence yếu hoặc trùng." tabindex="0" role="img" aria-label="Giải thích bucket">?</span>
+      <span class="admin-help" data-tip="Tự động = đủ nguồn đối chiếu, áp dụng an toàn. Cần duyệt = cần quản trị viên kiểm tra. Loại = nguồn yếu hoặc trùng." tabindex="0" role="img" aria-label="Giải thích nhóm">?</span>
       <label v-if="pageAutoApplyIds.length" class="dq-select-all">
         <input
           type="checkbox"
           :checked="allPageAutoSelected"
-          :aria-label="`Chọn tất cả ${pageAutoApplyIds.length} candidate auto-apply trên trang`"
+          :aria-label="`Chọn tất cả ${pageAutoApplyIds.length} đề xuất tự động áp dụng trên trang`"
           @change="toggleSelectAllAuto(($event.target as HTMLInputElement).checked)"
         />
-        Chọn tất cả auto-apply
+        Chọn tất cả mục tự động áp dụng
       </label>
-      <span v-if="pageAutoApplyIds.length" class="dq-ready-hint">{{ pageAutoApplyIds.length }} sẵn sàng apply</span>
+      <span v-if="pageAutoApplyIds.length" class="dq-ready-hint">{{ pageAutoApplyIds.length }} sẵn sàng áp dụng</span>
       <button type="button" class="btn btn-outline" :disabled="!autoApplyIds.length || applying" @click="dryRunSelected">
-        Dry-run selected
+        Chạy thử mục đã chọn
       </button>
       <button type="button" class="btn btn-primary" :disabled="!autoApplyIds.length || applying" @click="applySelected">
-        Apply selected
+        Áp dụng mục đã chọn
         <span v-if="autoApplyIds.length" class="dq-btn-count">{{ autoApplyIds.length }}</span>
       </button>
     </div>
@@ -106,20 +106,20 @@
     <div v-if="applyResult" class="dq-apply-result" :class="{ 'dq-apply-result--warn': Number(applyResult.skipped_count) > 0 && !Number(applyResult.applied_count) }" role="status">
       <div class="dq-apply-result-head">
         <span class="dq-apply-result-icon" aria-hidden="true"><IconLine :name="Number(applyResult.skipped_count) > 0 && !Number(applyResult.applied_count) ? 'alert-triangle' : 'check'" /></span>
-        <strong>{{ applyResult.dry_run ? 'Dry-run hoàn tất' : 'Apply hoàn tất' }}</strong>
+        <strong>{{ applyResult.dry_run ? 'Chạy thử hoàn tất' : 'Áp dụng hoàn tất' }}</strong>
       </div>
       <div class="dq-apply-result-stats">
         <span class="dq-apply-result-stat"><b>{{ applyResult.applied_count }}</b> áp dụng</span>
         <span class="dq-apply-result-stat"><b>{{ applyResult.skipped_count }}</b> bỏ qua</span>
       </div>
       <div v-if="applyResult.batch_id" class="dq-apply-result-meta">
-        Batch: <code class="dq-mono">{{ applyResult.batch_id }}</code>
-        <button type="button" class="dq-copy-btn" :aria-label="`Sao chép batch ${applyResult.batch_id}`" @click="copyBatch(String(applyResult.batch_id))">{{ copiedBatch ? 'Đã chép' : 'Sao chép' }}</button>
+        Mã lô: <code class="dq-mono">{{ applyResult.batch_id }}</code>
+        <button type="button" class="dq-copy-btn" :aria-label="`Sao chép mã lô ${applyResult.batch_id}`" @click="copyBatch(String(applyResult.batch_id))">{{ copiedBatch ? 'Đã chép' : 'Sao chép' }}</button>
       </div>
-      <div v-if="applyResult.backup" class="dq-apply-result-meta">Backup: <code class="dq-mono">{{ applyResult.backup }}</code></div>
+      <div v-if="applyResult.backup" class="dq-apply-result-meta">Bản sao lưu: <code class="dq-mono">{{ applyResult.backup }}</code></div>
     </div>
 
-    <div v-if="loading && !candidates.length" class="dq-skeleton" role="status" aria-label="Đang tải danh sách candidate">
+    <div v-if="loading && !candidates.length" class="dq-skeleton" role="status" aria-label="Đang tải danh sách đề xuất">
       <div v-for="i in 6" :key="i" class="dq-skel-row"><div class="skel skel-check"></div><div class="skel skel-sev"></div><div class="skel skel-entity"></div><div class="skel skel-field"></div><div class="skel skel-value"></div></div>
     </div>
     <div class="admin-table-wrap dq-table-wrap quality-diff-inspector" role="region" tabindex="0" aria-label="Bảng kiểm tra chất lượng dữ liệu">
@@ -144,7 +144,7 @@
                 v-model="selectedIds"
                 type="checkbox"
                 :value="c.candidate_id"
-                aria-label="Chọn candidate"
+                aria-label="Chọn đề xuất"
               />
             </td>
             <td>
@@ -172,7 +172,7 @@
             <td class="dq-actions-cell">
               <span v-if="c.decision" class="dq-decision-badge" :class="`dq-decision-${c.decision}`">{{ decisionLabel(c.decision) }}</span>
               <div v-if="c.bucket !== 'auto_apply'" class="dq-row-actions">
-                <button type="button" class="btn btn-success btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'approve')">Duyệt & apply</button>
+                <button type="button" class="btn btn-success btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'approve')">Duyệt &amp; áp dụng</button>
                 <button type="button" class="btn btn-outline btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'defer')">Hoãn</button>
                 <button type="button" class="btn btn-danger btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'reject')">Loại</button>
               </div>
@@ -183,7 +183,7 @@
               <div class="admin-empty-state">
                 <div class="admin-empty-state-icon" aria-hidden="true"><IconLine :name="hasActiveFilters ? 'search' : 'check'" /></div>
                 <div class="admin-empty-state-text">{{ hasActiveFilters ? 'Không có vấn đề' : 'Chất lượng dữ liệu tốt' }}</div>
-                <div class="admin-empty-state-hint">{{ hasActiveFilters ? 'Dữ liệu hiện tại đáp ứng tiêu chí lọc.' : 'Không còn candidate nào chờ kiểm duyệt.' }}</div>
+                <div class="admin-empty-state-hint">{{ hasActiveFilters ? 'Dữ liệu hiện tại đáp ứng tiêu chí lọc.' : 'Không còn đề xuất nào chờ kiểm duyệt.' }}</div>
               </div>
             </td>
           </tr>
@@ -196,34 +196,34 @@
 
     <nav class="admin-pagination" role="navigation" aria-label="Phân trang">
       <button type="button" :disabled="offset === 0 || loading" @click="prevPage">Trước</button>
-      <span class="dq-page-info">{{ total ? `Hiển thị ${offset + 1}–${Math.min(offset + limit, total)} / ${total} candidate` : '0 candidate' }}</span>
+      <span class="dq-page-info">{{ total ? `Hiển thị ${offset + 1}–${Math.min(offset + limit, total)} / ${total} đề xuất` : '0 đề xuất' }}</span>
       <button type="button" :disabled="offset + limit >= total || loading" @click="nextPage">Sau</button>
     </nav>
 
     <section class="dq-history">
       <div class="dq-section-head">
         <div>
-          <h2>Lịch sử apply</h2>
-          <p>Batch đã ghi vào dữ liệu public, kèm diff và backup để rollback khi cần.</p>
+          <h2>Lịch sử áp dụng</h2>
+          <p>Các lô thay đổi đã ghi vào dữ liệu hệ thống, kèm chi tiết đối chiếu và bản sao lưu để hoàn tác khi cần.</p>
         </div>
         <button type="button" class="btn btn-outline btn-sm" :disabled="historyLoading" @click="fetchHistory">Tải lại</button>
       </div>
       <div v-if="historyLoading" class="dq-history-empty">Đang tải lịch sử…</div>
-      <div v-else-if="!history.length" class="dq-history-empty">Chưa có batch nào được apply.</div>
+      <div v-else-if="!history.length" class="dq-history-empty">Chưa có lô thay đổi nào được áp dụng.</div>
       <div v-else class="dq-history-list">
         <article v-for="h in history" :key="h.batch_id" class="dq-history-card" :class="h.record_type === 'rollback' ? 'dq-history-card--rollback' : 'dq-history-card--apply'">
           <div class="dq-history-card-head">
             <div>
-              <span class="dq-status-badge" :class="h.record_type === 'rollback' ? 'dq-sev-warning' : 'dq-sev-success'">{{ h.record_type === 'rollback' ? 'Đã rollback' : 'Đã apply' }}</span>
-              <strong>{{ h.record_type === 'rollback' ? 'Rollback' : 'Apply' }} {{ h.batch_id }}</strong>
-              <time v-if="h.applied_at || h.rolled_back_at" :datetime="h.applied_at || h.rolled_back_at"><small>{{ h.applied_at || h.rolled_back_at }}</small></time><small v-else>unknown time</small>
+              <span class="dq-status-badge" :class="h.record_type === 'rollback' ? 'dq-sev-warning' : 'dq-sev-success'">{{ h.record_type === 'rollback' ? 'Đã hoàn tác' : 'Đã áp dụng' }}</span>
+              <strong>{{ h.record_type === 'rollback' ? 'Hoàn tác' : 'Áp dụng' }} {{ h.batch_id }}</strong>
+              <time v-if="h.applied_at || h.rolled_back_at" :datetime="h.applied_at || h.rolled_back_at"><small>{{ h.applied_at || h.rolled_back_at }}</small></time><small v-else>chưa rõ thời điểm</small>
             </div>
             <button type="button"
               v-if="h.record_type === 'apply'"
               class="btn btn-outline btn-sm danger"
               :disabled="!!rollingBack"
               @click="rollbackBatch(h.batch_id)"
-            >{{ rollingBack === h.batch_id ? 'Đang rollback…' : 'Rollback' }}</button>
+            >{{ rollingBack === h.batch_id ? 'Đang hoàn tác…' : 'Hoàn tác' }}</button>
           </div>
           <p class="dq-history-meta">
             {{ h.applied_count || h.restored_changes || 0 }} thay đổi
@@ -258,13 +258,13 @@
       </div>
       <div v-if="decisionHistory.length" class="dq-decision-history">
         <div class="dq-subsection-head">
-          <h3>Quyết định review gần đây</h3>
+          <h3>Quyết định duyệt gần đây</h3>
           <small>{{ decisionHistory.length }} quyết định mới nhất</small>
         </div>
         <article v-for="d in decisionHistory" :key="d.batch_id" class="dq-decision-card">
           <div class="dq-decision-card-head">
             <span class="dq-decision-badge" :class="`dq-decision-${d.decision}`">{{ decisionLabel(d.decision) }}</span>
-            <strong>{{ (d.candidate_ids || []).length }} candidate</strong>
+            <strong>{{ (d.candidate_ids || []).length }} đề xuất</strong>
             <time v-if="d.decided_at" :datetime="d.decided_at">{{ d.decided_at }}</time>
           </div>
           <p class="dq-decision-meta">
@@ -522,7 +522,7 @@ async function fetchCandidates(reset = false, refresh = false) {
     total.value = res.total || 0
     selectedIds.value = selectedIds.value.filter((id) => candidates.value.some((c) => c.candidate_id === id))
   } catch (e: unknown) {
-    showToast(getErrorDetail(e, 'Không thể tải review queue'), 'error')
+    showToast(getErrorDetail(e, 'Không thể tải danh sách chờ duyệt'), 'error')
   }
   loading.value = false
 }
@@ -545,7 +545,7 @@ async function fetchHistory() {
     history.value = res.history || []
     decisionHistory.value = res.decisions || []
   } catch (e: unknown) {
-    showToast(getErrorDetail(e, 'Không thể tải lịch sử apply'), 'error')
+    showToast(getErrorDetail(e, 'Không thể tải lịch sử áp dụng'), 'error')
   }
   historyLoading.value = false
 }
@@ -559,10 +559,10 @@ async function runApply(dryRun: boolean) {
       headers: authHeaders(),
       body: { candidate_ids: autoApplyIds.value, dry_run: dryRun },
     })
-    showToast(dryRun ? 'Dry-run hoàn tất' : 'Đã apply candidate được chọn', 'success')
+    showToast(dryRun ? 'Chạy thử hoàn tất' : 'Đã áp dụng các đề xuất được chọn', 'success')
     if (!dryRun) await refreshAll(true)
   } catch (e: unknown) {
-    showToast(getErrorDetail(e, 'Không thể apply candidate'), 'error')
+    showToast(getErrorDetail(e, 'Không thể áp dụng đề xuất'), 'error')
   } finally {
     applying.value = false
   }
@@ -586,14 +586,14 @@ async function applySelected() {
   const n = autoApplyIds.value.length
   if (!n) return
   const msg = [
-    `Áp dụng ${n} candidate evidence-only vào dữ liệu hệ thống.`,
+    `Áp dụng ${n} đề xuất đã đối chiếu nguồn vào dữ liệu hệ thống.`,
     '',
-    'Theo field:',
+    'Theo trường dữ liệu:',
     applyFieldBreakdown(),
     '',
-    'Hệ thống sẽ ghi snapshot theo batch để có thể rollback từ lịch sử apply nếu cần.',
+    'Hệ thống sẽ ghi bản sao lưu theo lô để có thể hoàn tác từ lịch sử áp dụng nếu cần.',
     '',
-    `Xác nhận apply ${n} candidate?`,
+    `Xác nhận áp dụng ${n} đề xuất?`,
   ].join('\n')
   if (!await confirmDialog(msg, { danger: true })) return
   await runApply(false)
@@ -601,11 +601,11 @@ async function applySelected() {
 
 async function decideCandidate(c: DataQualityCandidate, decision: 'approve' | 'reject' | 'defer') {
   if (decisionBusy.value) return
-  const labels = { approve: 'duyệt và apply', reject: 'loại', defer: 'hoãn' }
+  const labels = { approve: 'duyệt và áp dụng', reject: 'loại', defer: 'hoãn' }
   const danger = decision === 'approve' || decision === 'reject'
   const msg = decision === 'approve'
-    ? `Duyệt và apply candidate ${c.candidate_id} vào dữ liệu hệ thống?`
-    : `Xác nhận ${labels[decision]} candidate ${c.candidate_id}?`
+    ? `Duyệt và áp dụng đề xuất ${c.candidate_id} vào dữ liệu hệ thống?`
+    : `Xác nhận ${labels[decision]} đề xuất ${c.candidate_id}?`
   if (!await confirmDialog(msg, { danger })) return
   decisionBusy.value = c.candidate_id
   try {
@@ -625,7 +625,7 @@ async function decideCandidate(c: DataQualityCandidate, decision: 'approve' | 'r
       selectedIds.value = selectedIds.value.filter((id) => id !== c.candidate_id)
       total.value = Math.max(0, total.value - 1)
     }
-    showToast(decision === 'approve' ? 'Đã duyệt và apply candidate' : `Đã ${labels[decision]} candidate`, 'success')
+    showToast(decision === 'approve' ? 'Đã duyệt và áp dụng đề xuất' : `Đã ${labels[decision]} đề xuất`, 'success')
     await Promise.all([fetchSummary(decision === 'approve'), fetchHistory()])
   } catch (e: unknown) {
     showToast(getErrorDetail(e, 'Không thể ghi quyết định'), 'error')
@@ -639,12 +639,12 @@ async function rollbackBatch(batchId: string) {
   const rec = history.value.find((h) => h.batch_id === batchId)
   const changed = rec ? (rec.applied_count || rec.restored_changes || 0) : 0
   const msg = [
-    `Rollback batch ${batchId}.`,
+    `Hoàn tác lô ${batchId}.`,
     changed ? `Số thay đổi sẽ được khôi phục: ${changed}.` : '',
     '',
-    'Dữ liệu hiện tại sẽ được backup TRƯỚC khi khôi phục từ snapshot của batch này.',
+    'Dữ liệu hiện tại sẽ được sao lưu trước khi khôi phục từ bản lưu của lô này.',
     '',
-    'Xác nhận rollback?',
+    'Xác nhận hoàn tác?',
   ].filter(Boolean).join('\n')
   if (!await confirmDialog(msg, { danger: true })) return
   rollingBack.value = batchId
@@ -653,10 +653,10 @@ async function rollbackBatch(batchId: string) {
       method: 'POST',
       headers: authHeaders(),
     })
-    showToast('Đã rollback batch', 'success')
+    showToast('Đã hoàn tác lô thay đổi', 'success')
     await refreshAll(true)
   } catch (e: unknown) {
-    showToast(getErrorDetail(e, 'Không thể rollback batch'), 'error')
+    showToast(getErrorDetail(e, 'Không thể hoàn tác lô thay đổi'), 'error')
   }
   rollingBack.value = ''
 }
@@ -816,5 +816,7 @@ onMounted(() => refreshAll())
 .skel-entity { width: 120px; }
 .skel-field { width: 70px; }
 .skel-value { flex: 1; max-width: 200px; }
+.dq-subtitle { margin-top: var(--space-1); }
+.dq-stats .stat-value { font-variant-numeric: tabular-nums; }
 @keyframes dqSkelPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
 </style>

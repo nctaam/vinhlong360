@@ -107,6 +107,7 @@
       </div>
 
       <!-- Result meta and view mode toggle -->
+      <h2 class="sr-only">Danh sách món ngon và đặc sản</h2>
       <div class="result-bar">
         <p class="result-meta" aria-live="polite">{{ filtered.length }} món ngon & đặc sản</p>
         <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
@@ -125,7 +126,6 @@
       <div
         v-else-if="filtered.length"
         :class="viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric cuisine-grid'"
-        role="list"
         aria-label="Danh sách món ẩm thực"
       >
         <template v-for="(e, i) in visible" :key="e.id">

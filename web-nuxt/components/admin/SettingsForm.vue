@@ -343,15 +343,15 @@ async function loadHistory() {
 }
 
 async function rollbackHistory(id: string) {
-  if (!await confirmDialog('Rollback cài đặt này về snapshot trước đó?', { danger: true })) return
+  if (!await confirmDialog('Hoàn tác cài đặt này về bản lưu trước đó?', { danger: true })) return
   saving.value = true
   try {
     await $fetch(`/admin-api/site-settings-history/${id}/rollback`, { method: 'POST', headers: authHeaders() })
-    showToast('Đã rollback cài đặt', 'success')
+    showToast('Đã hoàn tác cài đặt', 'success')
     await loadHistory()
     emit('saved')
   } catch (e: unknown) {
-    showToast(extractErrorMessage(e, 'Không thể rollback'), 'error')
+    showToast(extractErrorMessage(e, 'Không thể hoàn tác'), 'error')
   } finally {
     saving.value = false
   }

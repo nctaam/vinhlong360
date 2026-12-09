@@ -104,7 +104,7 @@
       />
     </div>
     <p v-else-if="fetchFailed" class="empty review-error">Không thể tải đánh giá. <button type="button" class="btn btn-outline btn-sm review-retry-btn" @click="fetchFailed = false; fetchReviews()">Thử lại</button></p>
-    <p v-else-if="!loading" class="empty review-empty">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+    <p v-else-if="!loading" class="empty review-empty">Chưa có đánh giá nào cho địa điểm này.</p>
 
     <!-- Auto-load more on scroll -->
     <div v-if="hasMore" ref="sentinel" class="review-sentinel">

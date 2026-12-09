@@ -183,7 +183,7 @@ useHead({
           @click="copyShareLink"
         >
           <IconLine :name="copied ? 'check' : 'share'" class="sp-btn-icon" />
-          <span>{{ copied ? 'Đã sao chép liên kết!' : 'Chia sẻ lịch trình' }}</span>
+          <span>{{ copied ? 'Đã sao chép liên kết' : 'Chia sẻ lịch trình' }}</span>
         </button>
         <NuxtLink :to="{ path: '/tao-lich-trinh', query: { title: plan?.title } }" class="btn btn-primary sp-btn-create">
           <IconLine name="plus" class="sp-btn-icon" />
@@ -199,7 +199,7 @@ useHead({
     </div>
 
     <SkeletonList v-else-if="status === 'pending'" :count="4" />
-    <EmptyState v-else icon-name="map" title="Không tìm thấy lịch trình" message="Lịch trình này không tồn tại hoặc chưa được công khai.">
+    <EmptyState v-else :heading-level="1" icon-name="map" title="Không tìm thấy lịch trình" message="Lịch trình này không tồn tại hoặc chưa được công khai.">
       <template #actions>
         <NuxtLink to="/lich-trinh" class="btn btn-outline">Xem lịch trình gợi ý</NuxtLink>
       </template>

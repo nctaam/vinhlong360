@@ -30,7 +30,7 @@
           <IconLine name="shield" aria-hidden="true" />
           <span>Hỗ trợ khẩn cấp 24/7</span>
         </div>
-        <h2 id="dir-emergency-title" class="sediment-head">Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7</h2>
+        <h2 id="dir-emergency-title" class="sediment-head">Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7</h2>
         <p class="dir-emergency-dek">
           Đầu mối cứu hộ đường thủy, cấp cứu y tế, an ninh trật tự và hỗ trợ du khách luôn túc trực phục vụ người dân và khách tham quan.
         </p>
@@ -430,7 +430,7 @@ watch(selectedArea, () => {
 
 const wardGroups = computed(() => {
   const grouped: Record<string, Entity[]> = {}
-  for (const p of (places.value || [])) {
+  for (const p of (Array.isArray(places.value) ? places.value : [])) {
     const area = isCurrentProvinceArea(p.area) ? PROVINCE_CANONICAL_AREA_SLUG : p.area
     if (!p.level || !ADMIN_LEVELS.includes(p.level) || !area || !AREA_META[area]) continue
     if (!grouped[area]) grouped[area] = []

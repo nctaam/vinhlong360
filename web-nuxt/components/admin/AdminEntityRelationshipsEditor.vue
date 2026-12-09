@@ -6,7 +6,7 @@
       <button type="button" class="btn-danger btn-sm" @click="$emit('remove-rel', r)">Xóa</button>
     </div>
     <div class="admin-inline-add">
-      <select v-model="newRel.type" class="input" aria-label="Loại quan hệ" style="flex:0 0 130px">
+      <select v-model="newRel.type" class="input rel-type-select" aria-label="Loại quan hệ">
         <option v-for="t in relTypes" :key="t" :value="t">{{ t }}</option>
       </select>
       <input v-model="newRel.to_id" class="input" placeholder="ID entity đích" aria-label="ID entity đích" @keyup.enter="$emit('add-rel')" />
@@ -15,7 +15,7 @@
     <details class="bulk-rel-details">
       <summary class="btn btn-ghost btn-sm">Thêm hàng loạt…</summary>
       <div class="bulk-rel-inner">
-        <select v-model="bulkModel.type" class="input" aria-label="Loại quan hệ hàng loạt" style="max-width:160px">
+        <select v-model="bulkModel.type" class="input rel-bulk-type-select" aria-label="Loại quan hệ hàng loạt">
           <option v-for="t in relTypes" :key="t" :value="t">{{ t }}</option>
         </select>
         <textarea v-model="bulkModel.ids" class="input" placeholder="Mỗi dòng 1 entity ID đích" rows="3" aria-label="Danh sách entity ID đích"></textarea>
@@ -63,3 +63,8 @@ const bulkModel = computed({
   },
 })
 </script>
+
+<style scoped>
+.rel-type-select { flex: 0 0 130px; }
+.rel-bulk-type-select { max-width: 160px; }
+</style>

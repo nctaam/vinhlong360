@@ -677,4 +677,82 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('error.vue')).toContain('.error-search-input:focus-visible')
     expect(readWeb('error.vue')).toContain('color: var(--color-on-action);')
   })
+
+  it('Stage 16: closes live-backend real-Chrome WCAG 2.2 defects (ARIA list, heading order, target-size, content-visibility theme/rect bugs), eliminates all 9 admin inline styles & standardizes plain Vietnamese', () => {
+    const extractFullTemplate = (src: string) => {
+      const scriptIdx = src.indexOf('\n<script')
+      const styleIdx = src.indexOf('\n<style')
+      const endIdx = scriptIdx !== -1 ? scriptIdx : (styleIdx !== -1 ? styleIdx : src.length)
+      return src.slice(0, endIdx)
+    }
+
+    // 1. Live-backend WCAG 2.2 fixes: ARIA list children, H1->H2->H3 order, not-found H1s, touch targets, focus-visible
+    const amThuc = readWeb('pages/am-thuc.vue')
+    expect(amThuc).not.toContain('role="list"')
+    expect(amThuc).toContain('<h2 class="sr-only">Danh sách món ngon và đặc sản</h2>')
+
+    const placesIndex = readWeb('pages/dia-diem/index.vue')
+    expect(placesIndex).not.toContain('role="list"')
+
+    for (const rel of [
+      'pages/xa-phuong/[id].vue',
+      'pages/dia-diem/[id].vue',
+      'pages/lich-trinh/[id].vue',
+      'pages/lich-trinh-chia-se/[id].vue',
+      'pages/nguoi-dung/[id].vue',
+    ]) {
+      expect(readWeb(rel), `${rel} should render h1 on not-found/error EmptyState`).toContain(':heading-level="1"')
+    }
+
+    // Prevent content-visibility: auto from leaving stale theme colors on footer or obscuring mobile touch targets
+    expect(readWeb('assets/css/base.css')).not.toMatch(/\.site-footer\s*\{[^}]*content-visibility:\s*auto/)
+    expect(readWeb('assets/css/cards.css')).not.toContain('content-visibility: auto')
+    expect(readWeb('assets/css/detail.css')).not.toContain('.detail-main > :nth-child(n+8) { content-visibility: auto;')
+
+    // Touch targets & focus-visible & dvh progressive enhancement
+    expect(readWeb('components/home/HomeCuratedShowcase.vue')).toContain('min-height: 28px;')
+    expect(readWeb('assets/css/catalog.css')).toContain('.map-result-row__title { min-height: 44px; }')
+    expect(readWeb('components/SearchDrawer.vue')).toContain('.search-drawer-input:focus-visible')
+    expect(readWeb('pages/tuyen-duong.vue')).toContain('.route-waypoint-pin:focus-visible')
+    expect(readWeb('assets/css/components.css')).toContain('max-height: min(90dvh, calc(100dvh - 40px));')
+    expect(readWeb('components/ReportModal.vue')).toContain('max-height: min(90dvh, calc(100dvh - 40px));')
+    expect(readWeb('layouts/admin.vue')).toContain('min-height: 100dvh;')
+    expect(readWeb('pages/huong-dan.vue')).toContain('max-height: calc(100dvh - 88px);')
+
+    // 2. Zero static inline styles across all admin pages & components
+    for (const rel of [
+      'pages/admin/ai.vue',
+      'pages/admin/data-quality.vue',
+      'pages/admin/entities.vue',
+      'pages/admin/lich-trinh.vue',
+      'pages/admin/media.vue',
+      'components/admin/AdminEntityRelationshipsEditor.vue',
+    ]) {
+      expect(extractFullTemplate(readWeb(rel)), `${rel} should not have static inline style="..."`).not.toMatch(/\sstyle="/)
+    }
+    expect(readWeb('components/admin/AdminEntityRelationshipsEditor.vue')).not.toContain('\r\n')
+
+    // 3. Plain standard Vietnamese copy (anti-slop, zero English jargon & exclamation clichés)
+    const settings = readWeb('pages/cai-dat.vue')
+    expect(settings).not.toContain('Xóa cache thiết bị')
+    expect(settings).not.toContain('không gắn tracker')
+    expect(settings).not.toContain('không SDK quảng cáo')
+    expect(settings).toContain('Xóa bộ nhớ đệm thiết bị')
+
+    expect(readWeb('pages/huong-dan.vue')).not.toContain('lightbox/chat')
+    expect(readWeb('pages/tuyen-duong.vue')).not.toContain('xem offline khi đi')
+    expect(readWeb('components/community/CommunityFeedEmptyStates.vue')).not.toContain('biểu tượng bookmark')
+    expect(readWeb('components/community/CommunityFeedEmptyStates.vue')).not.toContain('Hãy là người đầu tiên chia sẻ!')
+    expect(readWeb('components/EntityReviews.vue')).not.toContain('Hãy là người đầu tiên!')
+    expect(readWeb('components/PersonalizeSetupSheet.vue')).not.toContain('Token vị trí đã cũ')
+    expect(readWeb('components/NotificationBell.vue')).not.toContain('Sổ tay của bạn')
+    expect(readWeb('components/UserMenu.vue')).not.toContain('Sổ tay của bạn')
+    expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('SỔ TAY CỘNG ĐỒNG')
+    expect(readWeb('pages/tao-lich-trinh.vue')).not.toContain('Sổ tay hành trình')
+    expect(readWeb('components/AISearchAssist.vue')).not.toContain('Sổ tay tìm kiếm')
+    expect(readWeb('utils/guideContent.ts')).not.toContain('sổ tay hỏi đáp')
+    expect(readWeb('public/data/guide-content.json')).not.toContain('sổ tay hỏi đáp')
+    expect(readWeb('pages/admin/data-quality.vue')).not.toContain('evidence-only')
+    expect(readWeb('pages/admin/media.vue')).not.toContain('thiếu credit')
+  })
 })

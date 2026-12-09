@@ -615,6 +615,10 @@ function onImgFallback(e: Event) {
 }
 
 .home-curated-satellite__title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding-block: 2px;
   color: var(--color-text);
   text-decoration: none;
   transition: color 0.2s ease;

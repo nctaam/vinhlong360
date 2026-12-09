@@ -135,7 +135,7 @@
         <div v-else-if="!comments.length && !loading" class="comment-empty">
           <span class="comment-empty-halo"><span class="comment-empty-icon" aria-hidden="true"><IconLine name="message" /></span></span>
           <p>Chưa có bình luận nào.</p>
-          <p class="comment-empty-hint">{{ isLoggedIn ? 'Hãy là người đầu tiên trả lời!' : 'Đăng nhập để bình luận.' }}</p>
+          <p class="comment-empty-hint">{{ isLoggedIn ? 'Chưa có phản hồi nào cho bài viết này.' : 'Đăng nhập để bình luận.' }}</p>
         </div>
         <div v-if="loading" class="feed-loading" role="status" aria-label="Đang tải bình luận"><div class="spinner"></div></div>
       </div>

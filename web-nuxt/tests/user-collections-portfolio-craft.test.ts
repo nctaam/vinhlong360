@@ -52,7 +52,7 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
     it('F3-5: establishes calm editorial typography and non-distracting notifications on pages/thong-bao.vue', () => {
       const src = doc('pages/thong-bao.vue')
       expect(src).toContain('dateline-eyebrow')
-      expect(src).toContain('HỘP THƯ · SỔ TAY CỦA BẠN')
+      expect(src).toContain('HỘP THƯ · TÀI KHOẢN CỦA BẠN')
       expect(src).toContain('var(--font-editorial)')
       expect(src).toContain('tb-dot')
       expect(src).toContain('tb-dismiss')
@@ -65,12 +65,12 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
     it('B3-1: enforces quiet loading state (saved-quiet-loading) without jarring skeleton layout shift', () => {
       const srcSaved = doc('pages/da-luu.vue')
       expect(srcSaved).toContain('saved-quiet-loading')
-      expect(srcSaved).toContain('Đang đồng bộ địa điểm đã lưu...')
+      expect(srcSaved).toContain('Đang đồng bộ địa điểm đã lưu…')
       expect(srcSaved).not.toContain('<SkeletonGrid')
 
       const srcAccount = doc('pages/tai-khoan.vue')
       expect(srcAccount).toContain('cp-quiet-loading')
-      expect(srcAccount).toContain('Đang đồng bộ hoạt động gần đây...')
+      expect(srcAccount).toContain('Đang đồng bộ hoạt động gần đây…')
     })
 
     it('B3-2: adheres to design system semantic radii tokens across user pages', () => {

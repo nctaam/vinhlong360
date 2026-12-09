@@ -3,7 +3,7 @@
     <div>
       <p class="report-kicker">Báo sai dữ liệu</p>
       <h2>{{ reportEntity?.name || reportEntityId }}</h2>
-      <p>{{ isLoggedIn ? 'Mô tả ngắn điểm sai để admin kiểm tra.' : 'Đăng nhập để gửi báo cáo.' }}</p>
+      <p>{{ isLoggedIn ? 'Mô tả ngắn điểm sai để quản trị viên kiểm tra.' : 'Đăng nhập để gửi báo cáo.' }}</p>
     </div>
     <div v-if="isLoggedIn" class="report-form-inline">
       <div class="report-reasons">
@@ -84,7 +84,7 @@ async function submitEntityReport() {
         reason: reportReason.value.trim(),
       },
     })
-    showToast('Đã gửi báo cáo. Cảm ơn bạn!', 'success')
+    showToast('Đã gửi báo cáo. Cảm ơn bạn.', 'success')
     reportReason.value = ''
     const nextQuery = { ...route.query }
     delete nextQuery.report

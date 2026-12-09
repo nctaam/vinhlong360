@@ -444,7 +444,6 @@ html.js .reveal { opacity: 0; transform: translateY(30px) scale(.985); }
 
 /* ── Footer ── */
 .site-footer {
-  content-visibility: auto; contain-intrinsic-size: auto 400px;
   background: var(--bg-warm);
   background-image: linear-gradient(to bottom, rgba(var(--color-action-rgb), .03) 0%, transparent 40%);
   border-top: .5px solid var(--line);
@@ -1113,8 +1112,8 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
 }
-html:not([data-theme]), html[data-theme="nocturne"] { color-scheme: dark; }
-html[data-theme="parchment"] { color-scheme: light; }
+html:not([data-theme]):not(.light), html[data-theme="nocturne"] { color-scheme: dark; }
+html.light, html[data-theme="parchment"] { color-scheme: light; }
 
 /* Sàn 16px cho ô nhập trên thiết bị cảm ứng. Khối sàn chung ở
    base.css dùng bộ chọn TRẦN (input/select/textarea, độ đặc hiệu

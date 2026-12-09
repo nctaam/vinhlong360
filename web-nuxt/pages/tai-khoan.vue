@@ -153,7 +153,7 @@
           </div>
           <div v-if="activityLoading" class="cp-quiet-loading" role="status" aria-live="polite">
             <span class="spinner spinner-sm" aria-hidden="true"></span>
-            <span>Đang đồng bộ hoạt động gần đây...</span>
+            <span>Đang đồng bộ hoạt động gần đây…</span>
           </div>
           <div v-else-if="activity.length" class="cp-activity-list">
             <template v-for="a in activity" :key="`${a.action}-${a.ref_id}-${a.created_at}`">
@@ -459,7 +459,7 @@ useHead(() => ({
 .cp-status-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
 .cp-pill { display: inline-flex; align-items: center; min-height: 28px; padding: .2rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-pill, 999px); font-size: .78rem; color: var(--muted); background: var(--bg-alt); }
 .cp-pill.ok { color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 35%, var(--color-border)); }
-.cp-pill.warn { color: var(--danger); border-color: rgba(var(--danger-rgb), .25); }
+.cp-pill.warn { background: var(--card); color: var(--danger); border-color: rgba(var(--danger-rgb), .3); }
 .cp-hero-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
 .cp-score {
   width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center;

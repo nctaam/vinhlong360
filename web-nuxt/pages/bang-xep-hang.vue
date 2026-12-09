@@ -2,7 +2,7 @@
   <section class="page bxh-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Cộng đồng', to: '/cong-dong' }, { label: 'Bảng xếp hạng' }]" :json-ld="true" />
     <header class="bxh-head">
-      <p class="bxh-eyebrow">Sổ vàng cộng đồng</p>
+      <p class="bxh-eyebrow">Bảng xếp hạng cộng đồng</p>
       <h1 class="bxh-h1">Thành viên tích cực</h1>
       <p>Xếp hạng theo điểm danh tiếng — đánh giá, bài viết, ảnh và lượt theo dõi. <NuxtLink to="/huong-dan-thanh-vien" class="bxh-guide-link">Cách tính điểm?</NuxtLink></p>
     </header>
@@ -65,7 +65,7 @@
     <EmptyState
       v-else-if="!leaders.length"
       icon-name="trophy" title="Chưa có dữ liệu xếp hạng"
-      message="Hãy chia sẻ và đánh giá để trở thành thành viên tích cực đầu tiên!"
+      message="Chia sẻ và đánh giá địa điểm để xuất hiện trong bảng xếp hạng."
     >
       <template #actions>
         <NuxtLink to="/cong-dong" class="btn btn-primary btn-sm">Tham gia cộng đồng</NuxtLink>
@@ -74,7 +74,7 @@
 
     <template v-else>
       <!-- Bục vinh danh — top 3, biên tập chứ không phải leaderboard game hoá -->
-      <ol v-if="podium.length" class="bxh-podium podium-pedestal" :style="{ '--podium-count': podium.length }" aria-label="Top 3 thành viên tích cực nhất">
+      <ol v-if="podium.length" class="bxh-podium podium-pedestal" :style="{ '--podium-count': podium.length }" aria-label="Ba thành viên tích cực nhất">
         <li v-for="m in podium" :key="m.id" class="podium-card reveal" :class="`podium-${m.rank}`">
           <NuxtLink :to="userPath(m.username || m.id)" class="podium-link">
             <span class="podium-rank" aria-hidden="true">{{ m.rank }}</span>

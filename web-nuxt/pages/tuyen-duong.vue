@@ -74,7 +74,7 @@
           <img :src="routeCover(r)" :alt="r.name" class="route-thumb" width="64" height="64" loading="lazy" decoding="async" />
           <span class="route-emoji" aria-hidden="true"><IconLine :name="routeIcon(r)" /></span>
           <div>
-            <h3 class="route-name">{{ r.name }}</h3>
+            <h2 class="route-name">{{ r.name }}</h2>
             <span class="route-meta">{{ r.duration }} · {{ r.distance }}</span>
           </div>
         </div>
@@ -146,7 +146,7 @@
 
       <!-- declutter-2 A2: interstitial inline vào mạch bài -->
       <CatalogInterstitial
-        fact="Mỗi tuyến ghi rõ khoảng cách, thời gian và điểm dừng — tải về hoặc lưu vào tài khoản để xem offline khi đi."
+        fact="Mỗi tuyến ghi rõ khoảng cách, thời gian và điểm dừng — tải về hoặc lưu vào tài khoản để xem ngoại tuyến khi đi."
         icon-name="route"
         :links="[
           { to: '/lich-trinh', label: 'Lịch trình gợi ý' },
@@ -853,6 +853,10 @@ useHead(() => {
   cursor: pointer;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   outline: none;
+}
+.route-waypoint-pin:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 .waypoint-circle {
   fill: var(--card);

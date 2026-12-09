@@ -3,7 +3,7 @@
 .dark .control-label { color: rgba(var(--white-rgb), .55); }
 .search-row { display: flex; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-sheet); background: var(--bg-alt); transition: border-color .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo), background .35s var(--ease-out-expo); }
 .search-row:focus-within { border-color: var(--color-action); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .1); background: var(--card); }
-.search-row input[type=search] { flex: 1 1 260px; padding: var(--space-3) var(--space-4); border: .5px solid transparent; border-radius: var(--radius-control); font-size: var(--text-base); background: transparent; transition: border-color .25s var(--ease-out), box-shadow .25s, background .25s; }
+.search-row input[type=search] { flex: 1 1 260px; padding: var(--space-3) var(--space-4); border: .5px solid transparent; border-radius: var(--radius-control); font-size: var(--text-base); background: transparent; color: var(--ink); transition: border-color .25s var(--ease-out), box-shadow .25s, background .25s; }
 .search-row input[type=search]:focus { outline: none; border-color: transparent; background: transparent; box-shadow: none; }
 /* a11y: keyboard users still get a visible ring on the field itself
    (mouse :focus stays clean; container :focus-within highlight is preserved) */
@@ -1132,7 +1132,10 @@
   overflow-wrap: break-word;
 }
 .map-result-row__title {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-block: 2px;
   color: var(--ink);
   font-family: var(--font-editorial);
   font-size: var(--text-lg);
@@ -1141,6 +1144,9 @@
   text-decoration: none;
   overflow-wrap: break-word;
   text-wrap: pretty;
+}
+@media (max-width: 768px) {
+  .map-result-row__title { min-height: 44px; }
 }
 .map-result-row__title:hover { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
 .map-result-row__address {

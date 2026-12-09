@@ -81,7 +81,7 @@
         </div>
         <div v-if="entitiesLoading" class="saved-quiet-loading" role="status" aria-live="polite">
           <span class="spinner spinner-sm" aria-hidden="true"></span>
-          <span>Đang đồng bộ địa điểm đã lưu...</span>
+          <span>Đang đồng bộ địa điểm đã lưu…</span>
         </div>
         <div v-else-if="filteredEntities.length" class="saved-grid">
           <SavedEntityCard v-for="item in filteredEntities" :key="item.id" :item="item">

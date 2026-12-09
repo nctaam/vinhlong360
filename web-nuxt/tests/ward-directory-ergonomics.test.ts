@@ -134,7 +134,7 @@ describe('WardTerroirDigest & 24/7 Emergency Directory Ergonomics (Moc 127)', ()
     it('renders 24/7 tourism rescue section with vital contact hotlines', () => {
       const src = readPage('pages/danh-ba.vue')
       expect(src).toContain('data-dir-emergency')
-      expect(src).toContain('Cứu hộ Du lịch &amp; Hotline Khẩn cấp 24/7')
+      expect(src).toContain('Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7')
       expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
       expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThanOrEqual(3)
       for (const h of PROVINCE_EMERGENCY_HOTLINES) {

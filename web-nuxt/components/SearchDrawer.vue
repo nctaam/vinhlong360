@@ -613,6 +613,11 @@ onUnmounted(() => {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--alluvial-gold) 20%, transparent);
 }
 
+.search-drawer-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .search-drawer-clear-btn {
   position: absolute;
   right: 4px;

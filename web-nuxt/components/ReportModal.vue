@@ -80,7 +80,7 @@ async function submit() {
       method: 'POST',
       body: { target_type: modal.value.targetType, target_id: modal.value.targetId, reason: combined.value },
     })
-    showToast('Đã gửi báo cáo. Cảm ơn bạn!', 'success')
+    showToast('Đã gửi báo cáo. Cảm ơn bạn.', 'success')
     close()
   } catch (e: unknown) {
     const err = e as { data?: { detail?: string; message?: string } }
@@ -107,7 +107,7 @@ async function submit() {
   border: 1px solid var(--line); border-bottom: none;
   /* Flex column + capped height: middle scrolls, actions stay reachable. */
   display: flex; flex-direction: column;
-  max-height: min(90vh, calc(100vh - 40px)); overflow: hidden;
+  max-height: min(90vh, calc(100vh - 40px)); max-height: min(90dvh, calc(100dvh - 40px)); overflow: hidden;
 }
 @media (min-width: 560px) {
   .rm-sheet {

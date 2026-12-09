@@ -12,7 +12,7 @@
     </div>
     <template v-else>
       <div class="ai-search-header sediment-head">
-        <span class="ai-search-header-text"><span class="ai-search-h3">Gợi ý nhanh</span><span class="ai-label">Sổ tay tìm kiếm</span></span>
+        <span class="ai-search-header-text"><span class="ai-search-h3">Gợi ý nhanh</span><span class="ai-label">Tóm tắt tìm kiếm</span></span>
         <button type="button" class="ai-toggle-btn" :aria-expanded="expanded" @click="expanded = !expanded">{{ expanded ? 'Thu gọn' : 'Xem thêm' }}</button>
       </div>
       <div v-if="expanded" class="ai-search-body editorial-body" v-html="formatReply(aiReply)"></div>

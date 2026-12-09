@@ -271,7 +271,7 @@
 
         <!-- Step: Done -->
         <div v-else class="otp-step otp-done">
-          <h3 tabindex="-1" class="step-label">{{ isNewAccount ? 'Đăng ký thành công!' : 'Đăng nhập thành công!' }}</h3>
+          <h3 tabindex="-1" class="step-label">{{ isNewAccount ? 'Đăng ký thành công.' : 'Đăng nhập thành công.' }}</h3>
           <p>Chào mừng bạn đến với {{ PROVINCE_CONFIG.identity.brandName }}.</p>
           <button type="button" class="btn btn-primary btn-full" @click="close">Đóng</button>
         </div>

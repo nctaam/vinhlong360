@@ -111,7 +111,7 @@
       <blockquote class="pull-quote">Khi bạn thấy nhãn OCOP trên sản phẩm, bạn biết sản phẩm đó đã qua quy trình đánh giá nghiêm ngặt, có nguồn gốc rõ ràng và chất lượng được kiểm chứng — không phải tự phong hay tự gắn nhãn.</blockquote>
 
       <h2 class="sediment-head">OCOP 3 vùng tỉnh Vĩnh Long hợp nhất</h2>
-      <p>Ba vùng đất của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025) thuộc top đầu cả nước về số lượng sản phẩm OCOP, nhờ nguồn nguyên liệu nông nghiệp đa dạng. Khu vực Bến Tre (trước 7-2025) dẫn đầu với các sản phẩm từ dừa: dầu dừa nguyên chất, kẹo dừa, thạch dừa, mỹ phẩm từ dừa. Vùng Vĩnh Long nổi bật với bưởi Năm Roi, cam sành Tam Bình, gạch gốm Mang Thít. Khu vực Trà Vinh (trước 7-2025) đóng góp các đặc sản Khmer như bánh tét lá cẩm, dừa sáp và mắm prohok.</p>
+      <p>Ba vùng đất của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025) thuộc nhóm dẫn đầu cả nước về số lượng sản phẩm OCOP, nhờ nguồn nguyên liệu nông nghiệp đa dạng. Khu vực Bến Tre (trước 7-2025) dẫn đầu với các sản phẩm từ dừa: dầu dừa nguyên chất, kẹo dừa, thạch dừa, mỹ phẩm từ dừa. Vùng Vĩnh Long nổi bật với bưởi Năm Roi, cam sành Tam Bình, gạch gốm Mang Thít. Khu vực Trà Vinh (trước 7-2025) đóng góp các đặc sản Khmer như bánh tét lá cẩm, dừa sáp và mắm prohok.</p>
     </section>
 
     <!-- Divider -->

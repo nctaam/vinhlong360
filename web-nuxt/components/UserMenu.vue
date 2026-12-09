@@ -6,7 +6,7 @@
     </button>
     <Transition name="menu-pop">
     <div v-if="open" ref="menuRef" class="dropdown-menu show menu-editorial" role="menu" @keydown="onMenuKeydown">
-      <span class="menu-eyebrow">Sổ tay của bạn</span>
+      <span class="menu-eyebrow">Tài khoản của bạn</span>
       <NuxtLink to="/tai-khoan" class="dropdown-item" role="menuitem" @click="open = false">
         <IconLine name="user" class="menu-icon" /> Tài khoản
       </NuxtLink>

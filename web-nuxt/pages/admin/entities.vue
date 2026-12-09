@@ -332,7 +332,7 @@
               <button type="button" class="btn btn-secondary btn-sm" :disabled="!newImage.trim()" @click="addImage">Thêm ảnh</button>
             </div>
             <div class="admin-inline-add">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0">
+              <label class="btn btn-outline btn-sm ent-upload-label">
                 <template v-if="uploadingImg">Đang tải &amp; tối ưu…</template>
                 <template v-else><IconLine name="camera" /> Tải ảnh AI biên tập (tự nén WebP)</template>
                 <input type="file" accept="image/*" class="sr-only" :disabled="uploadingImg" @change="uploadImageFile" aria-label="Tải ảnh AI biên tập (tự nén WebP)" />

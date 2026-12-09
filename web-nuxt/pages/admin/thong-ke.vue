@@ -111,7 +111,7 @@
         </ol>
         <div v-else class="tk-empty tk-empty-ok">
           <span class="tk-empty-icon"><IconLine name="check-circle" /></span>
-          <span>Không có gap — tốt!</span>
+          <span>Không có khoảng trống dữ liệu.</span>
         </div>
       </section>
 

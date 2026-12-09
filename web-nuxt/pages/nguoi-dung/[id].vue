@@ -345,13 +345,13 @@
       </div>
     </div>
 
-    <EmptyState v-else-if="profileFetchFailed" icon-name="alert-triangle" tone="error" title="Không thể tải trang" message="Lỗi kết nối. Vui lòng thử lại.">
+    <EmptyState v-else-if="profileFetchFailed" :heading-level="1" icon-name="alert-triangle" tone="error" title="Không thể tải trang" message="Lỗi kết nối. Vui lòng thử lại.">
       <template #actions>
         <button type="button" class="btn btn-outline btn-sm" @click="refreshProfile()">Thử lại</button>
       </template>
     </EmptyState>
-    <EmptyState v-else-if="profileNotFound" icon-name="user" title="Không tìm thấy người dùng" message="Hồ sơ này không tồn tại hoặc đã được đổi tên." />
-    <EmptyState v-else icon-name="user" title="Không tìm thấy người dùng" message="Hồ sơ này không tồn tại hoặc đã được chuyển sang chế độ riêng tư." />
+    <EmptyState v-else-if="profileNotFound" :heading-level="1" icon-name="user" title="Không tìm thấy người dùng" message="Hồ sơ này không tồn tại hoặc đã được đổi tên." />
+    <EmptyState v-else :heading-level="1" icon-name="user" title="Không tìm thấy người dùng" message="Hồ sơ này không tồn tại hoặc đã được chuyển sang chế độ riêng tư." />
 
     <!-- Modal danh sách theo dõi -->
     <Teleport to="body">

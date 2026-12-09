@@ -104,7 +104,7 @@
                 <div><strong>{{ resolvedLocation.region_label || 'Khu vực gần bạn' }}</strong><p>Độ chính xác: {{ accuracyLabel(resolvedLocation.location_accuracy) }}.</p></div>
               </div>
               <p v-else-if="locationState === 'denied'" class="setup-status" role="status"><IconLine name="alert-triangle" aria-hidden="true" /> Quyền vị trí bị từ chối. Bạn vẫn có thể dùng khu vực thủ công.</p>
-              <p v-else-if="locationState === 'stale'" class="setup-status" role="status"><IconLine name="alert-triangle" aria-hidden="true" /> Token vị trí đã cũ. Vui lòng xác định lại khu vực trước khi tiếp tục.</p>
+              <p v-else-if="locationState === 'stale'" class="setup-status" role="status"><IconLine name="alert-triangle" aria-hidden="true" /> Phiên xác nhận vị trí đã hết hạn. Vui lòng xác định lại khu vực trước khi tiếp tục.</p>
               <p v-else class="setup-status" role="status"><IconLine name="alert-triangle" aria-hidden="true" /> Chưa xác định được khu vực. Bạn có thể thiết lập sau.</p>
             </div>
           </div>

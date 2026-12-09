@@ -498,7 +498,7 @@
 
   </section>
   <section v-else-if="detailFetchResolution?.kind === 'not_found'" class="page">
-    <EmptyState title="Không tìm thấy địa điểm này" message="Nội dung có thể đã được di chuyển hoặc đường dẫn chưa đúng. Vui lòng tìm kiếm lại hoặc khám phá các điểm đến khác.">
+    <EmptyState :heading-level="1" title="Không tìm thấy địa điểm này" message="Nội dung có thể đã được di chuyển hoặc đường dẫn chưa đúng. Vui lòng tìm kiếm lại hoặc khám phá các điểm đến khác.">
       <template #actions>
         <NuxtLink to="/du-lich" class="btn btn-primary">Khám phá điểm đến</NuxtLink>
         <button type="button" class="btn btn-ghost" @click="goBack">Quay lại</button>
@@ -506,7 +506,7 @@
     </EmptyState>
   </section>
   <section v-else-if="detailFetchResolution?.kind === 'hidden'" class="page">
-    <EmptyState title="Nội dung chưa công khai" message="Nội dung này hiện không có trên bề mặt công khai. Bạn có thể quay lại kết quả trước đó hoặc khám phá nội dung khác.">
+    <EmptyState :heading-level="1" title="Nội dung chưa công khai" message="Nội dung này hiện không có trên bề mặt công khai. Bạn có thể quay lại kết quả trước đó hoặc khám phá nội dung khác.">
       <template #actions>
         <button type="button" class="btn btn-primary" @click="goBack">Quay lại</button>
         <NuxtLink to="/du-lich" class="btn btn-ghost">Khám phá điểm đến</NuxtLink>
@@ -741,7 +741,7 @@ watch(() => entity.value?.id, () => trackCurrentEntity())
 
 const typeMeta = computed(() => {
   if (!entity.value) return { icon: 'pin', label: '', cat: 'place' }
-  return TYPE_META[entity.value.type] || { icon: 'pin', label: entity.value.type, cat: 'place' }
+  return TYPE_META[entity.value.type] || { icon: 'pin', label: entity.value.type || 'Địa điểm', cat: 'place' }
 })
 
 const detailMaterialAccent = computed(() => resolveRegionalAccent(entity.value?.type))

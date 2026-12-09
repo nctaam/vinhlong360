@@ -1,5 +1,5 @@
 <template>
-  <button type="button" class="share-btn" @click="share" :title="copied ? 'Đã sao chép!' : 'Chia sẻ'" :aria-label="copied ? 'Đã sao chép liên kết' : 'Chia sẻ liên kết'">
+  <button type="button" class="share-btn" @click="share" :title="copied ? 'Đã sao chép' : 'Chia sẻ'" :aria-label="copied ? 'Đã sao chép liên kết' : 'Chia sẻ liên kết'">
     <IconLine v-if="!copied" name="share" class="share-icon" aria-hidden="true" />
     <IconLine v-else name="check" class="share-icon" aria-hidden="true" />
     <span>{{ copied ? 'Đã sao chép' : 'Chia sẻ' }}</span>

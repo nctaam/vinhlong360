@@ -236,7 +236,7 @@ useSeoMeta({
 </script>
 
 <style>
-.admin-shell { display: flex; min-height: 100vh; }
+.admin-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
 .dense-workbench :is(button, [role="button"], input, select, textarea) {
   /* Dense visuals use tighter padding/rows; focusable controls retain a 44px
      keyboard target even when their content is visually compact. */

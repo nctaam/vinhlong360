@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Knowledge Agent</h1>
-        <p class="ai-subtitle">Giám sát LLM, cache, chi phí và subsystems</p>
+        <p class="ai-subtitle">Giám sát mô hình ngôn ngữ, bộ nhớ đệm, chi phí và các phân hệ</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="refreshing" @click="refreshAll"><span :class="{ 'refresh-spin': refreshing }"><IconLine name="rotate-cw" /></span> Làm mới</button>
     </div>
@@ -87,11 +87,11 @@
             <span class="ai-metric-lbl">Entries</span>
           </div>
           <div class="ai-metric">
-            <span class="ai-metric-val" style="color: var(--success)">{{ health.cache.hits || 0 }}</span>
+            <span class="ai-metric-val ai-metric-val--success">{{ health.cache.hits || 0 }}</span>
             <span class="ai-metric-lbl">Hits</span>
           </div>
           <div class="ai-metric">
-            <span class="ai-metric-val" style="color: var(--danger)">{{ health.cache.misses || 0 }}</span>
+            <span class="ai-metric-val ai-metric-val--danger">{{ health.cache.misses || 0 }}</span>
             <span class="ai-metric-lbl">Misses</span>
           </div>
         </div>
@@ -362,7 +362,7 @@ async function triage() {
 }
 
 async function reload() {
-  if (!await confirmDialog('Reload Knowledge Base? Hệ thống sẽ tải lại toàn bộ dữ liệu.', { danger: true })) return
+  if (!await confirmDialog('Tải lại cơ sở tri thức? Hệ thống sẽ nạp lại toàn bộ dữ liệu.', { danger: true })) return
   try {
     await $fetch('/reload', { method: 'POST', headers: authHeaders() })
     triggerResult.value = 'KB reloaded'
@@ -596,6 +596,9 @@ onMounted(() => { fetchHealth(); fetchCost() })
   .ai-metric:hover { transform: none; }
   .ai-near-cap { animation: none; border-left-color: var(--warning); }
 }
+
+.ai-metric-val--success { color: var(--success); font-variant-numeric: tabular-nums; }
+.ai-metric-val--danger { color: var(--danger); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 768px) {
   .ai-metrics { gap: var(--space-2); }

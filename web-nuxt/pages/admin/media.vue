@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Thư viện ảnh</h1>
-        <p class="media-subtitle">Tất cả hình ảnh từ các entity — lọc trùng lặp, thiếu credit</p>
+        <p class="media-subtitle">Tất cả hình ảnh từ các địa điểm — lọc ảnh trùng lặp và thiếu nguồn ảnh</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchMedia()">
         <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
@@ -22,7 +22,7 @@
       </div>
       <div class="stat-card" :class="{ 'status-warn': stats.missing_credit > 0 }">
         <div class="stat-value">{{ stats.missing_credit }}</div>
-        <div class="stat-label">Thiếu credit</div>
+        <div class="stat-label">Thiếu nguồn ảnh</div>
       </div>
     </div>
 
@@ -35,8 +35,8 @@
       <div v-for="n in 12" :key="n" class="media-card media-skeleton">
         <div class="media-img-wrap media-skeleton-img"></div>
         <div class="media-card-info">
-          <span class="media-skeleton-line" style="width: 70%"></span>
-          <span class="media-skeleton-line" style="width: 40%"></span>
+          <span class="media-skeleton-line media-skeleton-line--wide"></span>
+          <span class="media-skeleton-line media-skeleton-line--short"></span>
         </div>
       </div>
     </div>
@@ -67,14 +67,14 @@
             @error="onImgError"
           />
           <span v-else class="media-placeholder" aria-hidden="true"><IconLine name="image" /></span>
-          <span v-if="item.usage_count > 1" class="media-dup-badge" title="Dùng bởi nhiều entity">{{ item.usage_count }}x</span>
+          <span v-if="item.usage_count > 1" class="media-dup-badge" title="Dùng cho nhiều địa điểm">{{ item.usage_count }}x</span>
         </div>
         <div class="media-card-info">
           <span class="media-entity-name">{{ item.entity_name }}</span>
           <span class="media-entity-type">{{ item.entity_type }}</span>
           <ImageDisclosure :id="disclosureId" :descriptor="descriptor" presentation="short" />
           <span v-if="item.credit" class="media-credit">{{ item.credit }}</span>
-          <span v-else class="media-no-credit">Thiếu credit</span>
+          <span v-else class="media-no-credit">Thiếu nguồn ảnh</span>
         </div>
       </button>
     </div>
@@ -105,15 +105,15 @@
         <div v-else class="media-preview-placeholder" aria-hidden="true"><IconLine name="image" /></div>
         <ImageDisclosure v-if="previewDescriptor" :id="mediaPreviewDisclosureId" :descriptor="previewDescriptor" presentation="full" />
         <div class="media-preview-meta">
-          <div><strong>Entity:</strong> <NuxtLink :to="`/dia-diem/${previewItem.entity_id}`" target="_blank" rel="noopener">{{ previewItem.entity_name }}</NuxtLink> ({{ previewItem.entity_type }})</div>
-          <div><strong>Credit:</strong> {{ previewItem.credit || 'Không có' }}</div>
-          <div><strong>License:</strong> {{ previewItem.license || 'Không rõ' }}</div>
-          <div v-if="previewItem.usage_count > 1"><strong>Dùng bởi:</strong> {{ previewItem.usage_count }} entities</div>
+          <div><strong>Địa điểm:</strong> <NuxtLink :to="`/dia-diem/${previewItem.entity_id}`" target="_blank" rel="noopener">{{ previewItem.entity_name }}</NuxtLink> ({{ previewItem.entity_type }})</div>
+          <div><strong>Nguồn ảnh:</strong> {{ previewItem.credit || 'Không có' }}</div>
+          <div><strong>Giấy phép:</strong> {{ previewItem.license || 'Không rõ' }}</div>
+          <div v-if="previewItem.usage_count > 1"><strong>Dùng cho:</strong> {{ previewItem.usage_count }} địa điểm</div>
           <div class="media-preview-url"><strong>URL:</strong> <code>{{ previewDescriptor?.url || formatMediaValue(previewItem?.url) }}</code></div>
         </div>
         <div class="media-preview-actions">
-          <NuxtLink :to="`/admin/entities?q=${encodeURIComponent(previewItem.entity_id)}`" class="btn btn-outline btn-sm">Mở entity</NuxtLink>
-          <button type="button" class="btn btn-danger btn-sm" :disabled="removing" @click="removeFromEntity(previewItem)">{{ removing ? 'Đang xóa…' : 'Xóa khỏi entity' }}</button>
+          <NuxtLink :to="`/admin/entities?q=${encodeURIComponent(previewItem.entity_id)}`" class="btn btn-outline btn-sm">Mở địa điểm</NuxtLink>
+          <button type="button" class="btn btn-danger btn-sm" :disabled="removing" @click="removeFromEntity(previewItem)">{{ removing ? 'Đang xóa…' : 'Xóa khỏi địa điểm' }}</button>
         </div>
       </div>
     </div>
@@ -133,7 +133,7 @@ const { confirmDialog } = useConfirm()
 
 const FILTERS = [
   { key: 'all', label: 'Tất cả' },
-  { key: 'missing_credit', label: 'Thiếu credit' },
+  { key: 'missing_credit', label: 'Thiếu nguồn ảnh' },
   { key: 'duplicate', label: 'Trùng lặp' },
 ] as const
 
@@ -326,6 +326,8 @@ onMounted(fetchMedia)
 }
 .dark .media-card { background: var(--card); border-color: rgba(var(--white-rgb),.06); }
 .dark .media-tab { background: var(--card); border-color: rgba(var(--white-rgb),.06); }
+.media-skeleton-line--wide { width: 70%; }
+.media-skeleton-line--short { width: 40%; }
 @media (max-width: 640px) { .media-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .media-card:hover { transform: none; } .media-skeleton-img, .media-skeleton-line { animation: none; } }
 </style>

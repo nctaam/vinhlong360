@@ -3,7 +3,7 @@
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Thông báo' }]" :json-ld="true" />
     <header class="tb-head">
       <div class="tb-head-text">
-        <p class="dateline-eyebrow">HỘP THƯ · SỔ TAY CỦA BẠN</p>
+        <p class="dateline-eyebrow">HỘP THƯ · TÀI KHOẢN CỦA BẠN</p>
         <h1>Thông báo</h1>
       </div>
       <button v-if="isLoggedIn && items.some(n => !n.is_read)" type="button" class="btn btn-ghost btn-sm" @click="readAll">Đọc tất cả</button>

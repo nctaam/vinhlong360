@@ -47,7 +47,7 @@ export const DEFAULT_ONBOARDING: OnboardingContent = {
     { icon: 'calendar', title: 'Lịch trình gợi ý theo mùa', desc: 'Lộ trình chi tiết với bản đồ, đặc sản mùa nào, lễ hội sắp diễn ra.' },
     { icon: 'message', title: 'Hỏi đáp nhanh', desc: 'Đặt câu hỏi trực tiếp để gợi ý điểm đi và lịch trình nhanh chóng.' },
   ],
-  cta_primary_label: 'Khám phá ngay',
+  cta_primary_label: 'Bắt đầu xem',
   cta_primary_to: '/du-lich',
   cta_secondary_label: 'Để sau',
 }

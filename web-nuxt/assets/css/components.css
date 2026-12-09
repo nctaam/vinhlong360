@@ -225,6 +225,7 @@
      the body region scrolls internally instead (see .modal-body below). */
   display: flex; flex-direction: column;
   max-height: min(90vh, calc(100vh - 40px));
+  max-height: min(90dvh, calc(100dvh - 40px));
   overflow: hidden;
   animation: modalIn .4s var(--ease-out-expo);
   border: 1px solid var(--border-liquid-glass, var(--line));
@@ -705,7 +706,7 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
    forces it back to shrinkable, max-width:100vw is a hard backstop so the sheet can
    never exceed the viewport, and overflow-wrap guards any unbreakable token inside. */
 .onboarding-overlay { position: fixed; inset: 0; z-index: var(--z-modal-high); background: rgba(var(--black-rgb), .45); backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; padding: 0; }
-.onboarding-sheet { position: relative; width: 100%; min-width: 0; max-width: min(440px, 100vw); box-sizing: border-box; background: var(--card); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; padding: var(--space-6) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-xl); border: .5px solid var(--line); border-bottom: none; display: flex; flex-direction: column; max-height: min(85vh, calc(100vh - 60px)); overflow: hidden; overflow-wrap: break-word; }
+.onboarding-sheet { position: relative; width: 100%; min-width: 0; max-width: min(440px, 100vw); box-sizing: border-box; background: var(--card); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; padding: var(--space-6) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-xl); border: .5px solid var(--line); border-bottom: none; display: flex; flex-direction: column; max-height: min(85vh, calc(100vh - 60px)); max-height: min(85dvh, calc(100dvh - 60px)); overflow: hidden; overflow-wrap: break-word; }
 .sheet-close { position: absolute; top: var(--space-3); right: var(--space-3); background: var(--overlay-subtle, var(--bg-alt)); border: 0; outline: none; border-radius: var(--radius-pill, 999px); width: 36px; height: 36px; min-width: 36px; min-height: 36px; font-size: 1rem; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; transition: background .25s var(--ease-out), transform .3s var(--ease-out-expo), color .25s var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .sheet-close::before { content: ""; position: absolute; inset: -4px; min-width: 44px; min-height: 44px; }
 .sheet-close:hover { background: var(--line); color: var(--ink); }

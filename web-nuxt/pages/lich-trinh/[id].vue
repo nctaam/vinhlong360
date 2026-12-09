@@ -196,12 +196,13 @@
     <SkeletonList :count="4" />
   </div>
   <div v-else-if="fetchError" class="page" data-color-system="tri-region-v1">
-    <EmptyState icon-name="alert-triangle" tone="error" title="Không thể tải lịch trình" message="Lỗi kết nối. Vui lòng thử lại.">
+    <EmptyState :heading-level="1" icon-name="alert-triangle" tone="error" title="Không thể tải lịch trình" message="Lỗi kết nối. Vui lòng thử lại.">
       <template #actions><NuxtLink to="/lich-trinh" class="btn btn-outline btn-sm">Về danh sách</NuxtLink></template>
     </EmptyState>
   </div>
   <div v-else class="page" data-color-system="tri-region-v1">
     <EmptyState
+      :heading-level="1"
       icon-name="map"
       title="Không tìm thấy lịch trình"
       message="Lịch trình này không tồn tại hoặc đã được chuyển sang chế độ riêng tư."

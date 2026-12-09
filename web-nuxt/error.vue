@@ -396,7 +396,7 @@ useSeoMeta({
 
 .btn-primary {
   background: var(--color-action);
-  color: var(--sand-50);
+  color: var(--color-on-action);
   border: none;
 }
 

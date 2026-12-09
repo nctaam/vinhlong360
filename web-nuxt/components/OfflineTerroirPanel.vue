@@ -50,10 +50,10 @@
       <div v-if="expanded" class="offline-panel-body">
         <!-- Section 1: Astronomical Tide Almanac (Computed Offline) -->
         <section class="offline-section" aria-labelledby="offline-tide-heading">
-          <h3 id="offline-tide-heading" class="offline-section-title">
+          <h2 id="offline-tide-heading" class="offline-section-title">
             <VernacularGlyph name="barringtonia-flower" :size="16" accent="silt" />
             <span>Lịch con nước thủy triều (tính toán ngoại tuyến)</span>
-          </h3>
+          </h2>
 
           <div class="tide-almanac-card">
             <div class="tide-state-row">
@@ -74,10 +74,10 @@
 
         <!-- Section 2: Terroir Field Navigation Notes -->
         <section class="offline-section" aria-labelledby="offline-nav-heading">
-          <h3 id="offline-nav-heading" class="offline-section-title">
+          <h2 id="offline-nav-heading" class="offline-section-title">
             <IconLine name="compass" aria-hidden="true" />
             <span>Chỉ dẫn qua sông &amp; thông tin khẩn cấp</span>
-          </h3>
+          </h2>
 
           <div class="offline-nav-card">
             <p class="nav-coords-row">
@@ -94,10 +94,10 @@
 
         <!-- Section 3: 24/7 Emergency Rescue Contacts -->
         <section class="offline-section" aria-labelledby="offline-emergency-heading">
-          <h3 id="offline-emergency-heading" class="offline-section-title">
+          <h2 id="offline-emergency-heading" class="offline-section-title">
             <IconLine name="phone" aria-hidden="true" />
             <span>Số điện thoại cứu hộ đường thủy &amp; khẩn cấp</span>
-          </h3>
+          </h2>
 
           <div class="emergency-contacts-grid">
             <a
@@ -444,7 +444,7 @@ function dismissModal() {
   padding: 4px 8px;
   border-radius: var(--radius-control);
   background: var(--color-action);
-  color: var(--sand-50);
+  color: var(--color-on-action);
   font-size: var(--font-size-label);
   font-weight: var(--weight-bold);
   line-height: 1.35;

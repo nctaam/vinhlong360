@@ -10,7 +10,7 @@
 
     <div class="admin-toolbar">
       <button type="button" class="btn btn-primary" @click="openCreate">+ Tạo lịch trình</button>
-      <input v-model="searchText" class="input" style="max-width: 260px" placeholder="Tìm lịch trình…" aria-label="Tìm lịch trình" />
+      <input v-model="searchText" class="input lt-search-input" placeholder="Tìm lịch trình…" aria-label="Tìm lịch trình" />
     </div>
 
     <div v-if="loading" class="lt-skeleton" role="status" aria-label="Đang tải lịch trình">
@@ -659,5 +659,6 @@ tr:hover .lt-stops-badge { transform: scale(1.1); }
 .skel-area { width: 80px; }
 .skel-dur { width: 70px; }
 .skel-stops { width: 40px; }
+.lt-search-input { max-width: 260px; }
 @keyframes ltSkelPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
 </style>

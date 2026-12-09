@@ -1051,7 +1051,7 @@ describe('AdminCP P0 regressions', () => {
 
   it('data quality confirmation reflects DB rollback support', () => {
     const page = src('pages/admin/data-quality.vue')
-    expect(page).toContain('snapshot theo batch')
+    expect(page).toContain('bản sao lưu theo lô')
     expect(page).not.toContain('web/data.json')
     expect(page).not.toContain('KHÔNG thể hoàn tác tự động')
   })

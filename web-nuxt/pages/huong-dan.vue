@@ -191,7 +191,7 @@
       <section id="khac-phuc" class="guide-section reveal sediment-head">
         <h2><IconLine name="settings" class="gs-icon" aria-hidden="true" />Khắc phục sự cố</h2>
         <p class="section-intro">Gặp vấn đề khi sử dụng? Thử các giải pháp dưới đây trước khi liên hệ hỗ trợ.</p>
-        <p class="section-intro"><strong>Mẹo nhanh:</strong> phím <kbd>Esc</kbd> đóng lightbox/chat, phím <kbd>←</kbd> <kbd>→</kbd> (hoặc vuốt) chuyển ảnh, gõ <kbd>@</kbd> khi soạn bài để gắn thẻ người hoặc địa điểm.</p>
+        <p class="section-intro"><strong>Mẹo nhanh:</strong> phím <kbd>Esc</kbd> đóng trình xem ảnh hoặc khung hỏi đáp, phím <kbd>←</kbd> <kbd>→</kbd> (hoặc vuốt) chuyển ảnh, gõ <kbd>@</kbd> khi soạn bài để gắn thẻ người hoặc địa điểm.</p>
 
         <details v-for="issue in troubleshooting" :key="issue.title" class="guide-topic" open>
           <summary class="topic-summary">
@@ -363,7 +363,7 @@ useHead({
 
 /* Sidebar */
 .guide-sidebar { width: 240px; flex-shrink: 0; }
-.sidebar-inner { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; padding: var(--space-3) 0; }
+.sidebar-inner { position: sticky; top: 72px; max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) 0; }
 .sidebar-search { margin-bottom: var(--space-3); }
 .search-input {
   width: 100%; padding: var(--space-2) var(--space-3);

@@ -291,7 +291,7 @@
             <IconLine name="shield" aria-hidden="true" class="pcc-icon" />
             <strong>Không theo dõi người dùng</strong>
           </div>
-          <p class="sf-hint">100% không gắn tracker, không SDK quảng cáo bên thứ ba, không bán dữ liệu hành vi.</p>
+          <p class="sf-hint">Không gắn trình theo dõi, không nhúng mã quảng cáo bên thứ ba và không bán dữ liệu hành vi.</p>
           <span class="pcc-status"><IconLine name="check" aria-hidden="true" /> Tuyệt đối</span>
         </div>
         <div class="privacy-cert-card">
@@ -299,8 +299,8 @@
             <IconLine name="database" aria-hidden="true" class="pcc-icon" />
             <strong>Kiểm soát cục bộ</strong>
           </div>
-          <p class="sf-hint">Cấu hình cá nhân và nhật ký lưu tạm thời nằm trọn vẹn trên trình duyệt của bạn.</p>
-          <button type="button" class="btn btn-secondary btn-sm" @click="clearLocalData">Xóa cache thiết bị</button>
+          <p class="sf-hint">Cài đặt cá nhân và dữ liệu tạm được lưu trực tiếp trên trình duyệt của bạn.</p>
+          <button type="button" class="btn btn-secondary btn-sm" @click="clearLocalData">Xóa bộ nhớ đệm thiết bị</button>
         </div>
         <div class="privacy-cert-card">
           <div class="pcc-head">

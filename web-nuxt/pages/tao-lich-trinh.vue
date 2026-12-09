@@ -5,7 +5,7 @@
     <!-- Hero: chrome-only CE pass — masthead eyebrow + serif H1, builder/picker logic untouched -->
     <section class="catalog-hero cat-itinerary">
       <div class="catalog-hero-inner planner-hero-inner">
-        <span class="dateline-eyebrow">Sổ tay hành trình · 124 xã, phường tỉnh Vĩnh Long</span>
+        <span class="dateline-eyebrow">Lập lịch trình · 124 xã, phường tỉnh Vĩnh Long</span>
         <h1>Tạo lịch trình</h1>
         <p>Lập kế hoạch chuyến đi của bạn — chọn điểm đến, sắp xếp thứ tự và lưu lại.</p>
         <div class="planner-hero-water">

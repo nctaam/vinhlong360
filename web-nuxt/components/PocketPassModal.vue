@@ -235,8 +235,8 @@ const EMERGENCY_CONTACTS: EmergencyContact[] = PROVINCE_EMERGENCY_HOTLINES.map(h
 const primarySupportContact = EMERGENCY_CONTACTS.find(c => c.phone.includes('3822 188')) || EMERGENCY_CONTACTS[0]
 const primaryFieldNoteTitle = PROVINCE_CONFIG.offlineFieldNotes?.notes?.[0]?.title
 const primaryFieldSupportHeadline = primaryFieldNoteTitle
-  ? `Cứu hộ 24/7: ${primaryFieldNoteTitle} · Hotline ${primarySupportContact?.phone || '114'}`
-  : `Cứu hộ 24/7: ${primarySupportContact?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Hotline ${primarySupportContact?.phone || '114'}`
+  ? `Cứu hộ 24/7: ${primaryFieldNoteTitle} · Đường dây nóng ${primarySupportContact?.phone || '114'}`
+  : `Cứu hộ 24/7: ${primarySupportContact?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Đường dây nóng ${primarySupportContact?.phone || '114'}`
 
 const containerRef = ref<HTMLElement | null>(null)
 const closeBtnRef = ref<HTMLButtonElement | null>(null)
@@ -543,7 +543,7 @@ onUnmounted(() => {
   min-width: 28px;
   border-radius: var(--radius-pill, 999px);
   background: var(--color-material-clay);
-  color: var(--sand-50);
+  color: var(--color-on-action);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -772,7 +772,7 @@ onUnmounted(() => {
   justify-content: center;
   gap: var(--space-fib-1);
   background: var(--color-action);
-  color: var(--sand-50);
+  color: var(--color-on-action);
   border: none;
   border-radius: var(--radius-control);
   font-weight: var(--weight-title-sm);

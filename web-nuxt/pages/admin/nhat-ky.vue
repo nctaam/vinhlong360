@@ -2,8 +2,8 @@
   <div>
     <div class="admin-head-row">
       <div>
-        <h1>Nhật ký admin</h1>
-        <p class="audit-subtitle">Lịch sử thao tác quản trị (mutation)</p>
+        <h1>Nhật ký quản trị</h1>
+        <p class="audit-subtitle">Lịch sử thao tác quản trị hệ thống</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchLog">
         <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
