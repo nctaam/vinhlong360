@@ -456,7 +456,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .mod-kbd-hint { font-weight: 600; }
 .mod-kbd-legend kbd {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 22px; height: 22px; padding: 0 5px; border-radius: 4px;
+  min-width: 22px; height: 22px; padding: 0 5px; border-radius: calc(var(--radius-control) / 2);
   background: var(--bg-alt); border: 1px solid var(--line); font-size: .7rem;
   font-family: var(--font-mono); font-weight: 600;
 }
@@ -470,7 +470,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .mod-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
 .mod-tab {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
-  padding: 7px 14px; border-radius: 100px; border: .5px solid var(--line);
+  padding: 7px 14px; border-radius: var(--radius-full); border: .5px solid var(--line);
   background: var(--bg); color: var(--muted); font-size: .82rem; font-weight: 500; cursor: pointer;
   transition: background .2s, color .2s, border-color .2s, transform .15s var(--ease-soft);
 }
@@ -478,7 +478,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .mod-tab:active { transform: scale(.97); }
 .mod-tab.active { background: var(--color-action); color: var(--text-on-dark); border-color: var(--color-action); }
 .mod-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.mod-tab-count { font-size: .72rem; font-weight: 700; padding: 0 6px; border-radius: 100px; background: var(--line); color: var(--muted); }
+.mod-tab-count { font-size: .72rem; font-weight: 700; padding: 0 6px; border-radius: var(--radius-full); background: var(--line); color: var(--muted); }
 .mod-tab.active .mod-tab-count { background: rgba(var(--white-rgb),.2); color: var(--text-on-dark); }
 
 /* Urgency accent for queue cards with pending/flagged items (dashboard-at-a-glance) */
@@ -503,15 +503,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .mod-content-truncate { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mod-expand { display: inline-block; margin-top: var(--space-1); background: none; border: none; padding: 0; color: var(--color-action); font-size: .76rem; font-weight: 600; cursor: pointer; }
 .mod-expand:hover { text-decoration: underline; }
-.mod-expand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+.mod-expand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: calc(var(--radius-control) / 2); }
 
 /* Keyboard affordance: highlight the row whose action button is focused (mirrors tr:hover) */
 .admin-table tbody tr:focus-within td { background: rgba(var(--black-rgb),.04); }
 .dark .admin-table tbody tr:focus-within td { background: rgba(var(--white-rgb),.05); }
 
 /* ── Type + status badges ── */
-.mod-type-badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .72rem; font-weight: 600; background: rgba(var(--gray-rgb),.08); color: var(--muted); }
-.mod-badge { display: inline-block; padding: 2px 9px; border-radius: 100px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.mod-type-badge { display: inline-block; padding: 2px 8px; border-radius: var(--radius-full); font-size: .72rem; font-weight: 600; background: rgba(var(--gray-rgb),.08); color: var(--muted); }
+.mod-badge { display: inline-block; padding: 2px 9px; border-radius: var(--radius-full); font-size: .72rem; font-weight: 700; white-space: nowrap; }
 .mb-pending { background: rgba(var(--warning-rgb),.12); color: var(--warning); }
 .mb-flagged { background: rgba(var(--danger-rgb),.13); color: var(--error); }
 .mb-approved { background: rgba(var(--color-success-rgb),.12); color: var(--success); }
@@ -519,7 +519,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 /* ── Reject reason inline ── */
 .mod-reject-row td { background: rgba(var(--danger-rgb),.04); }
-.mod-reject-container { background: var(--bg); border: 1px solid rgba(var(--danger-rgb),.2); border-radius: 10px; padding: var(--space-3); margin: var(--space-2) 0; }
+.mod-reject-container { background: var(--bg); border: 1px solid rgba(var(--danger-rgb),.2); border-radius: var(--radius-control); padding: var(--space-3); margin: var(--space-2) 0; }
 .mod-reject-label { font-size: .8rem; font-weight: 600; color: var(--error); white-space: nowrap; flex-shrink: 0; }
 .mod-reject { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
 
@@ -527,13 +527,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .mod-btn-spin { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: admin-spin .6s linear infinite; }
 .mod-reason-presets { display: flex; flex-wrap: wrap; gap: var(--space-1); width: 100%; }
 .mod-reason-chip {
-  padding: var(--space-1) 10px; border-radius: 100px; border: .5px solid var(--line);
+  padding: var(--space-1) 10px; border-radius: var(--radius-full); border: .5px solid var(--line);
   background: var(--bg); font-size: .76rem; font-weight: 500; color: var(--muted);
   cursor: pointer; transition: background .15s, color .15s, border-color .15s;
 }
 .mod-reason-chip:hover { border-color: var(--error); color: var(--error); }
 .mod-reason-chip.active { background: rgba(var(--danger-rgb),.12); border-color: var(--error); color: var(--error); font-weight: 600; }
-.mod-reason-input { flex: 1; min-width: 200px; padding: 9px var(--space-3); border: .5px solid var(--line); border-radius: 10px; font-size: .85rem; background: var(--bg); color: var(--ink); min-height: 40px; }
+.mod-reason-input { flex: 1; min-width: 200px; padding: 9px var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-control); font-size: .85rem; background: var(--bg); color: var(--ink); min-height: 40px; }
 .mod-reason-input:focus { outline: none; border-color: var(--error); box-shadow: 0 0 0 3px rgba(var(--danger-rgb),.1); }
 .mod-reason-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .mod-batch-reason {
@@ -541,7 +541,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   min-width: 220px;
   padding: 8px 12px;
   border: .5px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--bg);
   color: var(--ink);
   font-size: .84rem;
@@ -552,11 +552,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   box-shadow: 0 0 0 3px rgba(var(--danger-rgb),.1);
 }
 .mod-batch-reason:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.btn-ghost-sm { background: none; border: none; color: var(--muted); font-size: .82rem; cursor: pointer; padding: var(--space-2) var(--space-3); border-radius: 8px; }
+.btn-ghost-sm { background: none; border: none; color: var(--muted); font-size: .82rem; cursor: pointer; padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); }
 .btn-ghost-sm:hover { background: var(--bg-alt); color: var(--ink); }
 
 .mod-empty-action {
-  background: none; border: .5px solid var(--line); border-radius: 8px;
+  background: none; border: .5px solid var(--line); border-radius: var(--radius-control);
   padding: 7px 14px; font-size: .82rem; font-weight: 500; color: var(--color-action);
   cursor: pointer; min-height: 44px;
   transition: border-color .25s, background .25s, transform .15s var(--ease-soft);
@@ -579,17 +579,17 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .mod-preview-body { white-space: pre-wrap; line-height: 1.7; margin-bottom: var(--space-4); }
 .mod-preview-images { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4); }
 .mod-preview-image { width: 200px; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.mod-preview-images img { width: 200px; max-width: 100%; max-height: 200px; border-radius: 8px; object-fit: cover; }
+.mod-preview-images img { width: 200px; max-width: 100%; max-height: 200px; border-radius: var(--radius-control); object-fit: cover; }
 .mod-preview-actions { display: flex; gap: var(--space-2); justify-content: flex-end; }
 .mod-notes-section { border-top: 1px solid var(--line); padding-top: var(--space-3); margin-bottom: var(--space-4); }
 .mod-notes-title { font-size: .82rem; display: block; margin-bottom: var(--space-2); }
 .mod-notes-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-2); }
-.mod-note-item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding: 6px 10px; background: var(--bg-alt); border-radius: 8px; font-size: .82rem; }
+.mod-note-item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding: 6px 10px; background: var(--bg-alt); border-radius: var(--radius-control); font-size: .82rem; }
 .mod-note-text { flex: 1; }
 .mod-note-time { font-size: .72rem; color: var(--muted); white-space: nowrap; }
 .mod-notes-empty { font-size: .78rem; color: var(--muted); font-style: italic; margin-bottom: var(--space-2); }
 .mod-note-add { display: flex; gap: var(--space-2); }
-.mod-note-input { flex: 1; padding: 7px 12px; border: .5px solid var(--line); border-radius: 8px; font-size: .82rem; background: var(--bg); color: var(--ink); }
+.mod-note-input { flex: 1; padding: 7px 12px; border: .5px solid var(--line); border-radius: var(--radius-control); font-size: .82rem; background: var(--bg); color: var(--ink); }
 .mod-note-input:focus { outline: none; border-color: var(--color-action); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb),.1); }
 .mod-note-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 

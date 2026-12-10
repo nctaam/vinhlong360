@@ -96,7 +96,7 @@ onMounted(reload)
 <style scoped>
 /* ── Skeleton ── */
 .cs-skeleton { max-width: 640px; display: flex; flex-direction: column; gap: 2px; }
-.cs-skel-item { height: 58px; border-radius: 12px; background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
+.cs-skel-item { height: 58px; border-radius: var(--radius-surface); background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
 @supports (animation-delay: calc(sibling-index() * 0.1s)) {
   .cs-skel-item { animation-delay: min(calc((sibling-index() - 1) * 0.1s), 0.3s); }
 }
@@ -111,7 +111,7 @@ onMounted(reload)
   margin-top: var(--space-4); border-top: .5px solid var(--line);
 }
 .sf-save {
-  padding: var(--space-3) var(--space-7); border-radius: 12px; font-weight: 600; font-size: .88rem;
+  padding: var(--space-3) var(--space-7); border-radius: var(--radius-surface); font-weight: 600; font-size: .88rem;
   background: var(--color-action); color: var(--text-on-dark); border: none; cursor: pointer;
   min-height: 44px;
   transition: transform .2s var(--ease-soft), box-shadow .2s;
@@ -121,7 +121,7 @@ onMounted(reload)
 .sf-save:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .sf-save:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .sf-reset {
-  padding: var(--space-3) var(--space-5); border-radius: 12px; font-size: .85rem; font-weight: 500;
+  padding: var(--space-3) var(--space-5); border-radius: var(--radius-surface); font-size: .85rem; font-weight: 500;
   background: transparent; border: .5px solid var(--line); color: var(--muted); cursor: pointer;
   min-height: 44px;
   transition: border-color .2s, color .2s, transform .15s var(--ease-soft);

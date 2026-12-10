@@ -88,7 +88,7 @@
           <IconLine name="menu" />
         </button>
         <nav class="admin-crumbs" aria-label="Đường dẫn">
-          <NuxtLink to="/admin" class="admin-crumb-root">AdminCP</NuxtLink>
+          <NuxtLink to="/admin" class="admin-crumb-root">Quản trị</NuxtLink>
           <template v-if="currentPageLabel">
             <span class="admin-crumb-sep" aria-hidden="true">&rsaquo;</span>
             <span class="admin-crumb-current" aria-current="page">{{ currentPageLabel }}</span>
@@ -274,7 +274,7 @@ useSeoMeta({
 }
 .admin-brand:hover { opacity: .8; }
 .admin-brand:active { opacity: .6; }
-.admin-brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
+.admin-brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: calc(var(--radius-control) / 2); }
 .admin-brand .logo { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
 .admin-brand .dot { color: var(--color-material-amber); }
 .admin-brand small {
@@ -289,7 +289,7 @@ useSeoMeta({
   cursor: pointer; padding: var(--space-1); font-size: 1rem;
   min-width: 44px; min-height: 44px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   transition: color .25s, background .25s, transform .35s var(--ease-soft);
 }
 .sidebar-toggle:hover { color: rgba(var(--white-rgb),.9); background: rgba(var(--white-rgb),.08); }
@@ -304,7 +304,7 @@ useSeoMeta({
 }
 .admin-nav::-webkit-scrollbar { width: 4px; }
 .admin-nav::-webkit-scrollbar-track { background: transparent; }
-.admin-nav::-webkit-scrollbar-thumb { background: rgba(var(--white-rgb),.08); border-radius: 2px; }
+.admin-nav::-webkit-scrollbar-thumb { background: rgba(var(--white-rgb),.08); border-radius: calc(var(--radius-control) / 4); }
 .admin-nav-group { margin-bottom: var(--space-2); }
 .admin-nav-group-label {
   display: block; font-size: var(--text-2xs); font-weight: 600;
@@ -314,7 +314,7 @@ useSeoMeta({
 }
 .admin-nav a {
   display: flex; align-items: center; gap: var(--space-3);
-  padding: var(--space-2) var(--space-3); border-radius: 8px;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-control);
   color: rgba(var(--white-rgb),.6); text-decoration: none;
   font-size: .85rem; font-weight: 500;
   min-height: 44px; position: relative;
@@ -335,7 +335,7 @@ useSeoMeta({
 .nav-text { white-space: nowrap; overflow: hidden; transition: opacity .2s; }
 .nav-badge {
   margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px;
-  border-radius: 10px; background: var(--error); color: var(--on-error);
+  border-radius: var(--radius-control); background: var(--error); color: var(--on-error);
   font-size: var(--text-2xs); font-weight: 700; display: flex; align-items: center; justify-content: center;
   line-height: 1; flex-shrink: 0;
 }
@@ -348,7 +348,7 @@ useSeoMeta({
 .collapsed .admin-nav a[title]:is(:hover, :focus-visible)::after {
   content: attr(title); position: absolute; left: calc(100% + 8px); top: 50%;
   transform: translateY(-50%); background: rgba(var(--black-rgb),.85); color: var(--text-on-dark);
-  padding: var(--space-1) 10px; border-radius: 6px; font-size: .75rem; font-weight: 600;
+  padding: var(--space-1) 10px; border-radius: var(--radius-control); font-size: .75rem; font-weight: 600;
   white-space: nowrap; z-index: var(--z-overlay); pointer-events: none;
   animation: tooltipIn .15s var(--ease-out);
 }
@@ -380,7 +380,7 @@ useSeoMeta({
 }
 .back-link:hover { color: rgba(var(--white-rgb),.85); transform: translateX(-2px); }
 .back-link:active { transform: translateX(0) scale(.95); transition-duration: .08s; }
-.back-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+.back-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: calc(var(--radius-control) / 2); }
 .dark-toggle {
   background: none; border: none; cursor: pointer; font-size: 1.1rem;
   padding: var(--space-1) var(--space-2); border-radius: var(--radius-control);
@@ -401,7 +401,7 @@ useSeoMeta({
 .admin-crumbs { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: .82rem; }
 .admin-crumb-root { color: var(--muted); text-decoration: none; font-weight: 600; transition: color .2s; }
 .admin-crumb-root:hover { color: var(--color-action); }
-.admin-crumb-root:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+.admin-crumb-root:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: calc(var(--radius-control) / 2); }
 .admin-crumb-sep { color: var(--muted); opacity: .5; }
 .admin-crumb-current { color: var(--ink); font-weight: 600; }
 
@@ -416,13 +416,13 @@ useSeoMeta({
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-8); }
 .stat-card {
   display: flex; align-items: center; gap: var(--space-4);
-  background: var(--bg); border-radius: 14px; padding: var(--space-5);
+  background: var(--bg); border-radius: var(--radius-surface); padding: var(--space-5);
   box-shadow: 0 1px 3px rgba(var(--black-rgb),.04); border: .5px solid var(--line);
   transition: transform .35s var(--ease-soft), box-shadow .35s var(--ease-standard), border-color .25s;
   position: relative; overflow: hidden;
 }
 .stat-icon {
-  width: 40px; height: 40px; border-radius: 10px;
+  width: 40px; height: 40px; border-radius: var(--radius-control);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.15rem; flex-shrink: 0;
   transition: transform .25s var(--ease-soft);
@@ -441,15 +441,16 @@ useSeoMeta({
 .cs-form-wrap { max-width: 640px; }
 .cs-skeleton { max-width: 640px; display: flex; flex-direction: column; gap: var(--space-5); }
 .cs-skel-row { display: flex; flex-direction: column; gap: var(--space-2); }
-.cs-skel-label { width: 120px; height: 14px; border-radius: 6px; background: var(--line); animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
-.cs-skel-input { width: 100%; height: 44px; border-radius: 10px; background: var(--line); opacity: .5; animation: cs-pulse 1.5s var(--ease-in-out) .15s infinite; }
+.cs-skel-label { width: 120px; height: 14px; border-radius: var(--radius-control); background: var(--line); animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
+.cs-skel-input { width: 100%; height: 44px; border-radius: var(--radius-control); background: var(--line); opacity: .5; animation: cs-pulse 1.5s var(--ease-in-out) .15s infinite; }
 @keyframes cs-pulse { 0%, 100% { opacity: .4; } 50% { opacity: .7; } }
 .cs-fade-enter-active { transition: opacity .3s var(--ease-soft), transform .3s var(--ease-soft); }
 .cs-fade-enter-from { opacity: 0; transform: translateY(6px); }
 .cs-hint { font-size: .82rem; color: var(--muted); margin-bottom: var(--space-4); max-width: 640px; }
 .cs-link { color: var(--color-action); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-block-size: 24px; }
+@media (pointer: coarse) { .cs-link { min-block-size: 44px; } }
 .cs-help { font-size: .84rem; color: var(--muted); margin-bottom: var(--space-5); max-width: 640px; line-height: var(--leading-relaxed); }
-.cs-help pre { background: var(--bg-alt); padding: var(--space-3); border-radius: 8px; overflow-x: auto; font-size: .8rem; margin: var(--space-2) 0; }
+.cs-help pre { background: var(--bg-alt); padding: var(--space-3); border-radius: var(--radius-control); overflow-x: auto; font-size: .8rem; margin: var(--space-2) 0; }
 
 /* ── Tables ── */
 /* overflow: auto + max-height, KHÔNG phải overflow-x một mình.
@@ -469,7 +470,7 @@ useSeoMeta({
   overflow: auto;
   max-height: var(--admin-table-max-h, calc(100dvh - 16rem));
   -webkit-overflow-scrolling: touch;
-  border-radius: 14px;
+  border-radius: var(--radius-surface);
   border: .5px solid var(--line);
 }
 .admin-table-wrap:focus-visible {
@@ -498,10 +499,10 @@ useSeoMeta({
 /* ── Actions ── */
 .admin-actions { display: flex; gap: var(--space-2); }
 .dense-workbench .admin-actions button {
-  padding: 6px var(--space-3); font-size: .8rem; border-radius: 8px;
+  padding: 6px var(--space-3); font-size: .8rem; border-radius: var(--radius-control);
   border: .5px solid var(--line); background: var(--bg); cursor: pointer;
   transition: background .25s, color .25s, border-color .25s, transform .35s var(--ease-soft), box-shadow .25s;
-  font-weight: 500; min-height: var(--admin-control-hit-area);
+  font-weight: 500; min-width: var(--admin-control-hit-area); min-height: var(--admin-control-hit-area);
   line-height: var(--admin-control-visual-height);
   padding-block: calc((var(--admin-control-hit-area) - var(--admin-control-visual-height)) / 2);
 }
@@ -517,7 +518,7 @@ useSeoMeta({
 .admin-pagination { display: flex; gap: var(--space-2); justify-content: center; margin-top: var(--space-4); }
 .dense-workbench .admin-pagination button {
   padding: var(--space-2) var(--space-4); border: .5px solid var(--line);
-  border-radius: 8px; background: var(--bg); cursor: pointer;
+  border-radius: var(--radius-control); background: var(--bg); cursor: pointer;
   font-size: .85rem; font-weight: 500; min-height: var(--admin-control-hit-area);
   line-height: var(--admin-control-visual-height);
   padding-block: calc((var(--admin-control-hit-area) - var(--admin-control-visual-height)) / 2);
@@ -539,7 +540,7 @@ useSeoMeta({
 @keyframes admin-spin { to { transform: rotate(360deg); } }
 
 .dense-workbench .admin-refresh {
-  background: none; border: .5px solid var(--line); border-radius: 8px;
+  background: none; border: .5px solid var(--line); border-radius: var(--radius-control);
   padding: var(--space-1) var(--space-3); cursor: pointer; font-size: .82rem;
   color: var(--muted); font-weight: 500; min-height: var(--admin-control-hit-area);
   line-height: var(--admin-control-visual-height);
@@ -588,7 +589,7 @@ useSeoMeta({
 .admin-type-stat .stat-value { font-size: 1.3rem; }
 .admin-triage-box {
   margin-top: var(--space-3); padding: var(--space-4); border: .5px solid var(--line);
-  border-radius: 10px; white-space: pre-wrap; font-size: .88rem;
+  border-radius: var(--radius-control); white-space: pre-wrap; font-size: .88rem;
   background: var(--bg); line-height: 1.6;
 }
 .admin-trigger-result { margin-top: var(--space-3); font-size: .88rem; color: var(--muted); }
@@ -718,7 +719,7 @@ useSeoMeta({
 }
 .admin-help::after {
   content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%;
-  transform: translateX(-50%); padding: 6px 10px; border-radius: 8px;
+  transform: translateX(-50%); padding: 6px 10px; border-radius: var(--radius-control);
   background: var(--ink); color: var(--text-on-dark); font-size: .72rem; font-weight: 400;
   pointer-events: none; opacity: 0; transition: opacity .15s;
   z-index: var(--z-sticky); max-width: 260px; white-space: normal; overflow-wrap: break-word; line-height: 1.4;

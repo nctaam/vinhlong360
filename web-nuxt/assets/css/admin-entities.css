@@ -24,16 +24,16 @@
   font-size: .72rem; font-weight: 600; line-height: 1.4; letter-spacing: .3px;
   text-transform: uppercase;
 }
-.type-badge[data-type="attraction"] { background: rgba(var(--color-action-rgb), .1); color: var(--success); }
-.type-badge[data-type="dish"] { background: rgba(var(--warning-rgb),.1); color: var(--warning); }
-.type-badge[data-type="product"] { background: rgba(var(--blue-rgb),.1); color: rgb(var(--blue-rgb)); }
-.type-badge[data-type="accommodation"] { background: rgba(var(--river-rgb), .1); color: var(--river-600); }
-.type-badge[data-type="nature"] { background: rgba(var(--sys-green-rgb), .1); color: rgb(var(--sys-green-rgb)); }
-.type-badge[data-type="experience"] { background: rgba(var(--warning-rgb),.1); color: var(--warning); }
-.type-badge[data-type="craft_village"] { background: rgba(var(--sys-brown-rgb), .1); color: rgb(var(--sys-brown-rgb)); }
-.type-badge[data-type="event"] { background: rgba(var(--danger-rgb),.1); color: var(--error); }
-.type-badge[data-type="drink"] { background: rgba(var(--teal-rgb),.1); color: rgb(var(--teal-rgb)); }
-.type-badge[data-type="place"] { background: rgba(var(--gray-rgb),.1); color: var(--muted); }
+.type-badge[data-type="attraction"] { background: rgba(var(--color-success-rgb), .12); color: var(--success); }
+.type-badge[data-type="dish"] { background: rgba(var(--warning-rgb),.12); color: var(--warning); }
+.type-badge[data-type="product"] { background: rgba(var(--color-action-rgb),.12); color: var(--color-action); }
+.type-badge[data-type="accommodation"] { background: rgba(var(--color-action-rgb), .12); color: var(--color-action); }
+.type-badge[data-type="nature"] { background: rgba(var(--color-success-rgb), .12); color: var(--success); }
+.type-badge[data-type="experience"] { background: rgba(var(--warning-rgb),.12); color: var(--warning); }
+.type-badge[data-type="craft_village"] { background: rgba(var(--color-brand-rgb), .12); color: var(--color-brand); }
+.type-badge[data-type="event"] { background: rgba(var(--danger-rgb),.12); color: var(--error); }
+.type-badge[data-type="drink"] { background: rgba(var(--color-action-rgb),.12); color: var(--color-action); }
+.type-badge[data-type="place"] { background: rgba(var(--gray-rgb),.12); color: var(--muted); }
 
 /* ── Selected row ── */
 .row-selected td { background: rgba(var(--blue-rgb),.04); transition: background .2s; }
@@ -154,7 +154,7 @@
 
 /* ── Row action buttons: consistent sizing + 44px touch + focus ── */
 .admin-actions { display: flex; gap: var(--space-1); align-items: center; }
-.admin-actions button { min-height: 44px; }
+.admin-actions button { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .admin-actions button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 @media (max-width: 768px) {
   .ent-typed-grid { grid-template-columns: 1fr; }
@@ -282,6 +282,8 @@
   .ent-inline-input { font-size: max(16px, .85rem); }
   .ent-inline-select { font-size: max(16px, .78rem); }
   .ent-kind-chip, .ent-bool-toggle, .ent-season-cell {
-    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
   }
+  .ent-sort-btn { min-width: 44px; min-height: 44px; justify-content: flex-start; }
+  .ent-search-clear { width: 44px; height: 44px; right: 0; }
 }

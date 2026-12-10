@@ -57,7 +57,7 @@ const expiresLabel = computed(() => props.stepUpExpiresAt
   display: grid;
   gap: 0.6rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 0.8rem 1rem;
 }
 .evidence-locked p,

@@ -35,7 +35,7 @@
         <div class="stat-icon si-purple" aria-hidden="true"><IconLine name="cpu" /></div>
         <div>
           <div class="stat-value ai-model-val">{{ health?.model || health?.llm_api || '—' }}</div>
-          <div class="stat-label">Mô hình / API</div>
+          <div class="stat-label">Mô hình AI</div>
         </div>
       </div>
       <div class="stat-card">
@@ -174,7 +174,7 @@
       <div class="ai-metrics" v-if="cost" aria-live="polite">
         <div class="ai-metric">
           <span class="ai-metric-val">{{ cost.llm?.available ? '$' + (cost.llm.total_cost_usd || 0).toFixed(4) : '—' }}</span>
-          <span class="ai-metric-lbl">LLM tích lũy</span>
+          <span class="ai-metric-lbl">Tổng chi phí AI</span>
         </div>
         <div class="ai-metric" :class="{ 'ai-near-cap': agentNearCap }" :title="agentNearCap ? 'Ngân sách sắp chạm hạn mức ngày' : undefined">
           <span class="ai-metric-val">{{ cost.agent_budget?.enabled ? `${cost.agent_budget.used_today}/${cost.agent_budget.cap_per_day}` : 'TẮT' }}</span>
@@ -354,7 +354,7 @@ async function triage() {
     const r = await $fetch<TriageResponse>('/admin-api/ai/triage', { method: 'POST', headers: authHeaders() })
     triageOut.value = r.ok
       ? `${r.suggestion}`
-      : `${r.note || 'LLM lỗi'}\n\n${r.context || ''}`
+      : `${r.note || 'Lỗi xử lý AI'}\n\n${r.context || ''}`
   } catch (e: unknown) {
     triageOut.value = 'Lỗi: ' + getErrorDetail(e, 'không gọi được')
   } finally {

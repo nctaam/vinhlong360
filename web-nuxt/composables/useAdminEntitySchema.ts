@@ -57,7 +57,7 @@ export function useAdminEntitySchema(options: UseAdminEntitySchemaOptions) {
       })
       entitySchemas.value = r.types || {}
     } catch {
-      showToast('Không tải được schema loại entity', 'warning')
+      showToast('Không tải được cấu trúc biểu mẫu', 'warning')
     }
   }
 

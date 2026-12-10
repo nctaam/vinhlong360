@@ -168,7 +168,7 @@ const leaseLabel = computed(() => {
 }
 .wb-conflict {
   border: 1px solid var(--color-error);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 0.6rem 0.8rem;
   display: grid;
   gap: 0.4rem;
@@ -199,7 +199,7 @@ const leaseLabel = computed(() => {
 }
 .wb-items li {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 0.55rem 0.75rem;
 }
 .wb-item-field {

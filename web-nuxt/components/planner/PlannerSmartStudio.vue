@@ -133,8 +133,9 @@
         </button>
 
         <!-- Map dropdown -->
-        <div class="ps-rel" @keydown.escape="mapMenuOpen = false">
+        <div class="ps-rel" @keydown.escape="mapMenuOpen = false; mapMenuBtnRef?.focus()">
           <button
+            ref="mapMenuBtnRef"
             type="button"
             class="btn btn-sm btn-outline"
             aria-haspopup="menu"
@@ -171,7 +172,7 @@
         </div>
 
         <!-- Export & share dropdown -->
-        <div class="ps-rel" @keydown.escape="exportMenuOpen = false">
+        <div class="ps-rel" @keydown.escape="exportMenuOpen = false; exportMenuBtnRef?.focus()">
           <button
             ref="exportMenuBtnRef"
             type="button"
@@ -481,6 +482,7 @@ const advancedOpen = ref(false)
 const exportMenuOpen = ref(false)
 const exportMenuBtnRef = ref<HTMLButtonElement | null>(null)
 const mapMenuOpen = ref(false)
+const mapMenuBtnRef = ref<HTMLButtonElement | null>(null)
 const offlineModalOpen = ref(false)
 const qrModalOpen = ref(false)
 const qrDialogRef = ref<HTMLElement | null>(null)

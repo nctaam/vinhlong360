@@ -262,7 +262,7 @@ onMounted(fetchData)
 
 /* ── Stat card icon ── */
 .tk-stat-body { flex: 1; min-width: 0; }
-.stat-icon { width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; }
+.stat-icon { width: 44px; height: 44px; border-radius: var(--radius-surface); font-size: 1.3rem; }
 
 /* ── Metric hierarchy (page-local override of shared .stat-card) ── */
 .stat-card .stat-value {
@@ -277,7 +277,7 @@ onMounted(fetchData)
 .tk-cost-scope {
   font-size: var(--text-2xs); font-weight: 700; line-height: 1;
   text-transform: uppercase; letter-spacing: .4px;
-  padding: 2px 6px; border-radius: 100px;
+  padding: 2px 6px; border-radius: var(--radius-full);
   background: rgba(var(--color-brand-rgb),.12); color: var(--color-brand);
   align-self: center;
 }
@@ -307,7 +307,7 @@ onMounted(fetchData)
   gap: var(--space-4);
 }
 .tk-panel {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   padding: var(--space-5); overflow: hidden;
   transition: transform .3s var(--ease-soft), box-shadow .3s, border-color .3s;
 }
@@ -322,7 +322,7 @@ onMounted(fetchData)
 .tk-count-badge {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 24px; height: 24px; padding: 0 8px;
-  border-radius: 100px; font-size: .72rem; font-weight: 700;
+  border-radius: var(--radius-full); font-size: .72rem; font-weight: 700;
   background: rgba(var(--blue-rgb),.1); color: var(--info);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -344,10 +344,10 @@ onMounted(fetchData)
   position: relative;
 }
 .tk-list li:last-child { border-bottom: none; }
-.tk-list li:hover { background: rgba(var(--black-rgb),.015); margin: 0 calc(var(--space-2) * -1); padding-left: var(--space-2); padding-right: var(--space-2); border-radius: 6px; }
+.tk-list li:hover { background: rgba(var(--black-rgb),.015); margin: 0 calc(var(--space-2) * -1); padding-left: var(--space-2); padding-right: var(--space-2); border-radius: var(--radius-control); }
 .tk-rank {
   position: relative;
-  width: 24px; height: 24px; border-radius: 7px;
+  width: 24px; height: 24px; border-radius: var(--radius-control);
   display: flex; align-items: center; justify-content: center;
   font-size: .72rem; font-weight: 700; flex-shrink: 0;
   background: var(--bg-alt); color: var(--muted);
@@ -370,7 +370,7 @@ onMounted(fetchData)
 /* ── Bar background in list items ── */
 .tk-bar-bg {
   position: absolute; left: 0; top: 0; bottom: 0;
-  border-radius: 6px; opacity: .07;
+  border-radius: var(--radius-control); opacity: .07;
   background: var(--info);
   animation: tk-bar-grow .5s var(--ease-standard) both;
   pointer-events: none;
@@ -416,11 +416,11 @@ onMounted(fetchData)
 /* ── Loading skeleton ── */
 .tk-skeleton .stat-grid { margin-bottom: var(--space-8); }
 .tk-sk-card {
-  height: 80px; border-radius: 14px; background: var(--line);
+  height: 80px; border-radius: var(--radius-surface); background: var(--line);
   opacity: .4; animation: tk-skeleton-pulse 1.4s var(--ease-in-out) infinite;
 }
 .tk-sk-panel {
-  height: 256px; border-radius: 14px; background: var(--line);
+  height: 256px; border-radius: var(--radius-surface); background: var(--line);
   opacity: .3; animation: tk-skeleton-pulse 1.4s var(--ease-in-out) infinite;
 }
 @keyframes tk-skeleton-pulse {
@@ -449,7 +449,7 @@ onMounted(fetchData)
 /* ── Date range chips ── */
 .tk-range-chips { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); flex-wrap: wrap; }
 .tk-chip {
-  padding: 6px 14px; border-radius: 100px; border: .5px solid var(--line);
+  padding: 6px 14px; border-radius: var(--radius-full); border: .5px solid var(--line);
   background: var(--bg); color: var(--muted); font-size: .82rem; font-weight: 500;
   cursor: pointer; transition: background .2s, color .2s, border-color .2s;
 }

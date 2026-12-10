@@ -168,7 +168,7 @@ function addChild(parentIdx: number) {
 .sl-items { display: flex; flex-direction: column; gap: 2px; }
 
 .sl-item {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 12px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   transition: box-shadow .3s var(--ease-soft), border-color .3s;
 }
 .sl-item:hover { box-shadow: 0 2px 12px rgba(var(--black-rgb),.05); }
@@ -182,7 +182,7 @@ function addChild(parentIdx: number) {
   background: none; border: none; padding: 0; font: inherit;
   color: var(--muted); font-size: .85rem; cursor: grab; user-select: none;
   min-width: 28px; width: 28px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
-  opacity: .5; border-radius: 6px;
+  opacity: .5; border-radius: var(--radius-control);
   transition: opacity .2s;
 }
 .sl-item:hover .sl-handle { opacity: 1; }
@@ -191,7 +191,7 @@ function addChild(parentIdx: number) {
 .sl-empty {
   text-align: center; padding: var(--space-5) var(--space-3);
   color: var(--muted); font-size: .85rem;
-  border: 1px dashed var(--line); border-radius: 12px; margin: 0;
+  border: 1px dashed var(--line); border-radius: var(--radius-surface); margin: 0;
 }
 
 .sl-item-content { flex: 1; min-width: 0; }
@@ -200,7 +200,7 @@ function addChild(parentIdx: number) {
 
 .sl-actions { display: flex; gap: var(--space-1); flex-shrink: 0; }
 .sl-btn {
-  min-width: 44px; min-height: 44px; border-radius: 8px;
+  min-width: 44px; min-height: 44px; border-radius: var(--radius-control);
   border: .5px solid var(--line); background: var(--bg);
   font-size: .72rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
   transition: background .2s var(--ease-soft), color .2s, transform .15s var(--ease-soft);
@@ -216,7 +216,7 @@ function addChild(parentIdx: number) {
 .sl-edit-group { display: flex; flex-direction: column; gap: var(--space-1); }
 .sl-edit-label { font-size: .72rem; font-weight: 500; color: var(--muted); text-transform: capitalize; }
 .sl-edit-input {
-  padding: var(--space-2) var(--space-3); border: .5px solid var(--line); border-radius: 10px;
+  padding: var(--space-2) var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-control);
   font-size: .85rem; background: var(--bg); color: var(--ink);
   min-height: 44px;
   transition: border-color .2s, box-shadow .2s;
@@ -241,7 +241,7 @@ function addChild(parentIdx: number) {
 .sl-child-bullet { color: var(--muted); font-size: 1.1rem; font-weight: 600; width: 12px; text-align: center; flex-shrink: 0; }
 .sl-child-input { flex: 1; }
 .sl-add-child {
-  align-self: flex-start; padding: var(--space-2) 14px; border-radius: 10px;
+  align-self: flex-start; padding: var(--space-2) 14px; border-radius: var(--radius-control);
   font-size: .8rem; font-weight: 500; color: var(--color-action);
   background: rgba(var(--color-action-rgb), .06); border: none; cursor: pointer;
   min-height: 44px;
@@ -252,7 +252,7 @@ function addChild(parentIdx: number) {
 .sl-add-child:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .sl-add {
-  padding: 14px; border-radius: 12px;
+  padding: 14px; border-radius: var(--radius-surface);
   border: 1.5px dashed var(--line); background: transparent;
   font-size: .88rem; font-weight: 500; color: var(--color-action);
   cursor: pointer; min-height: 44px;
@@ -299,5 +299,6 @@ function addChild(parentIdx: number) {
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
   .sl-edit-input { font-size: max(16px, .85rem); min-height: 44px; }
+  .sl-handle { min-width: 44px; width: 44px; }
 }
 </style>

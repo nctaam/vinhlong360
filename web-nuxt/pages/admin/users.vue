@@ -485,7 +485,7 @@ onMounted(() => fetchUsers())
 /* ── Role filter (toolbar) ── */
 .usr-filter-select {
   padding: 6px 10px; min-height: 44px; font-size: .85rem;
-  border: .5px solid var(--line); border-radius: 10px;
+  border: .5px solid var(--line); border-radius: var(--radius-control);
   background: var(--bg); color: var(--ink);
   cursor: pointer; transition: border-color .2s var(--ease-soft), box-shadow .2s;
 }
@@ -497,7 +497,7 @@ onMounted(() => fetchUsers())
   display: inline-flex; align-items: center; gap: var(--space-1);
   padding: 4px 6px; margin: -4px -6px;
   font: inherit; font-weight: inherit; color: inherit; text-align: left;
-  background: none; border: none; border-radius: 6px;
+  background: none; border: none; border-radius: var(--radius-control);
   cursor: pointer; white-space: nowrap;
   transition: background .2s var(--ease-soft), color .2s;
 }
@@ -527,7 +527,7 @@ onMounted(() => fetchUsers())
 /* ── Role select ── */
 .usr-role-select {
   padding: var(--space-1) var(--space-2); min-height: 44px; font-size: .78rem;
-  border: .5px solid var(--line); border-radius: 8px;
+  border: .5px solid var(--line); border-radius: var(--radius-control);
   background: var(--bg); color: var(--ink);
   cursor: pointer; transition: border-color .2s var(--ease-soft), box-shadow .2s;
 }
@@ -537,7 +537,7 @@ onMounted(() => fetchUsers())
 /* ── Status badges with dot ── */
 .usr-status {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 2px 10px; border-radius: 100px;
+  padding: 2px 10px; border-radius: var(--radius-full);
   font-size: .75rem; font-weight: 600;
   transition: background .2s;
 }
@@ -558,7 +558,7 @@ onMounted(() => fetchUsers())
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 12px; min-height: 44px;
   font-size: .78rem; font-weight: 500; color: var(--muted);
-  background: var(--bg); border: .5px solid var(--line); border-radius: 100px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-full);
   cursor: pointer;
   transition: border-color .2s var(--ease-soft), color .2s, background .2s;
 }
@@ -568,7 +568,7 @@ onMounted(() => fetchUsers())
 .usr-rolecount-n {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 18px; padding: 0 5px; height: 18px;
-  font-size: .7rem; font-weight: 700; border-radius: 100px;
+  font-size: .7rem; font-weight: 700; border-radius: var(--radius-full);
   background: var(--line); color: var(--ink);
 }
 .usr-rolecount.active .usr-rolecount-n { background: var(--color-action); color: var(--text-on-dark); }
@@ -583,7 +583,7 @@ onMounted(() => fetchUsers())
 .usr-confirm-text { font-size: .88rem; color: var(--ink); }
 .usr-confirm-actions { display: flex; gap: var(--space-2); margin-left: auto; }
 .usr-confirm-actions button {
-  padding: 6px var(--space-3); font-size: .8rem; border-radius: 8px;
+  padding: 6px var(--space-3); font-size: .8rem; border-radius: var(--radius-control);
   border: .5px solid var(--line); background: var(--bg); cursor: pointer;
   font-weight: 500; min-height: 44px;
   transition: background .25s, color .25s, border-color .25s, transform .35s var(--ease-soft), box-shadow .25s;
@@ -599,7 +599,7 @@ onMounted(() => fetchUsers())
 
 /* ── Loading skeleton rows ── */
 .usr-skeleton-line {
-  height: 16px; border-radius: 6px;
+  height: 16px; border-radius: var(--radius-control);
   background: linear-gradient(90deg, var(--line) 25%, rgba(var(--black-rgb),.03) 50%, var(--line) 75%);
   background-size: 200% 100%;
   animation: usr-skeleton-pulse 1.4s var(--ease-in-out) infinite;

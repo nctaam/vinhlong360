@@ -143,7 +143,7 @@ async function copyOfflineText() {
 .planner-pass-modal__head, .planner-pass-modal__meta, .planner-pass-modal__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .planner-pass-modal__head { align-items: flex-start; margin-bottom: var(--space-4); }
 .planner-pass-modal__badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-1); }
-.planner-pass-modal__pill { font-size: var(--text-2xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--mangthit-500, var(--color-material-clay)); }
+.planner-pass-modal__pill { font-size: var(--text-2xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-brand); }
 .planner-pass-modal__offline-pill { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-2xs); color: var(--color-material-river); background: color-mix(in srgb, var(--color-material-river) 10%, transparent); border-radius: var(--radius-pill, 999px); padding: 2px var(--space-2); }
 .planner-pass-modal__title { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); }
 .planner-pass-modal__close { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; width: 44px; height: 44px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--color-border); background: transparent; color: var(--color-text-muted); cursor: pointer; }
@@ -158,7 +158,7 @@ async function copyOfflineText() {
 .planner-pass-modal__label { display: block; font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-text-muted); }
 .planner-pass-modal__timeline { margin: 0 0 var(--space-4); padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
 .planner-pass-modal__stop { display: flex; align-items: flex-start; gap: var(--space-3); }
-.planner-pass-modal__step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--mangthit-500, var(--color-material-clay)); color: var(--white); font-size: var(--text-xs); font-weight: var(--weight-bold); flex: none; }
+.planner-pass-modal__step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-action); color: var(--color-on-action); border: 2px solid var(--mangthit-500, var(--color-material-clay)); font-size: var(--text-xs); font-weight: var(--weight-bold); flex: none; }
 .planner-pass-modal__stop-info { display: flex; flex-direction: column; gap: 2px; }
 .pass-stop-time { font-size: var(--text-2xs); font-weight: var(--weight-bold); color: var(--color-action); }
 .planner-pass-modal__stop-name { font-size: var(--text-sm); }

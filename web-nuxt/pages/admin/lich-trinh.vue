@@ -76,7 +76,7 @@
           <h2 id="lt-modal-title">{{ editing ? 'Sửa Lịch trình' : 'Tạo Lịch trình' }}</h2>
         </div>
         <div class="modal-body admin-form-col">
-          <input v-model="form.id" class="input" placeholder="ID (slug)" aria-label="ID (slug)" :disabled="!!editing" />
+          <input v-model="form.id" class="input" placeholder="Mã định danh (vd: vinh-long-1-ngay)" aria-label="Mã định danh" :disabled="!!editing" />
           <input v-model="form.name" class="input" placeholder="Tên lịch trình" aria-label="Tên lịch trình" />
           <select v-model="form.area" class="input" aria-label="Khu vực chính">
             <option value="">Chọn khu vực chính</option>
@@ -99,7 +99,7 @@
             </button>
           </div>
 
-          <textarea v-if="jsonMode" v-model="stopsJson" class="input admin-textarea admin-code" rows="8" aria-label="Stops dạng JSON"></textarea>
+          <textarea v-if="jsonMode" v-model="stopsJson" class="input admin-textarea admin-code" rows="8" aria-label="Danh sách điểm dừng (JSON)"></textarea>
 
           <template v-else>
             <div v-if="!stops.length" class="lt-stops-empty">
@@ -117,7 +117,7 @@
                 <div class="lt-stop-fields">
                   <div class="lt-stop-grid">
                     <input v-model="s.time" class="input lt-stop-input" placeholder="Thời điểm (VD: Sáng, Trưa)" aria-label="Thời điểm" />
-                    <input v-model="s.entityId" class="input lt-stop-input" placeholder="ID điểm đến (slug)" aria-label="ID điểm đến" list="lt-entity-list" @input="onEntityInput" />
+                    <input v-model="s.entityId" class="input lt-stop-input" placeholder="Mã điểm đến" aria-label="Mã điểm đến" list="lt-entity-list" @input="onEntityInput" />
                   </div>
                   <input v-model="s.name" class="input lt-stop-input" placeholder="Tên hiển thị (tùy chọn)" aria-label="Tên hiển thị" />
                   <input v-model="s.note" class="input lt-stop-input" placeholder="Ghi chú (tùy chọn)" aria-label="Ghi chú" />
@@ -349,7 +349,7 @@ function toggleJsonMode() {
       stops.value = rowsFromStops(JSON.parse(stopsJson.value))
       jsonMode.value = false
     } catch {
-      showToast('JSON stops không hợp lệ, không thể chuyển sang dạng danh sách', 'error')
+      showToast('Dữ liệu JSON điểm dừng không hợp lệ, không thể chuyển sang dạng danh sách', 'error')
     }
   } else {
     stopsJson.value = JSON.stringify(stops.value.map(fromStopRow), null, 2)
@@ -405,7 +405,7 @@ async function save() {
   if (!editing.value && !form.value.id?.trim()) { showToast('ID không được để trống', 'error'); return }
   let stopsPayload: unknown[]
   if (jsonMode.value) {
-    try { stopsPayload = JSON.parse(stopsJson.value) } catch { showToast('JSON stops không hợp lệ', 'error'); return }
+    try { stopsPayload = JSON.parse(stopsJson.value) } catch { showToast('Dữ liệu JSON điểm dừng không hợp lệ', 'error'); return }
   } else {
     stopsPayload = stops.value.map(fromStopRow)
   }
@@ -465,7 +465,7 @@ onUnmounted(() => { if (entitySearchTimer) clearTimeout(entitySearchTimer) })
 .lt-subtitle { font-size: .82rem; color: var(--muted); margin-top: 2px; }
 
 .lt-area-badge {
-  display: inline-block; padding: 2px 10px; border-radius: 100px;
+  display: inline-block; padding: 2px 10px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600; letter-spacing: .3px;
   background: rgba(var(--blue-rgb),.08); color: var(--info);
   transition: background .2s, transform .2s var(--ease-soft);
@@ -478,7 +478,7 @@ onUnmounted(() => { if (entitySearchTimer) clearTimeout(entitySearchTimer) })
 .lt-stops-badge {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 24px; height: 24px; padding: 0 6px;
-  border-radius: 8px; font-size: .78rem; font-weight: 700;
+  border-radius: var(--radius-control); font-size: .78rem; font-weight: 700;
   background: rgba(var(--color-brand-rgb),.08); color: var(--color-brand);
   transition: transform .2s var(--ease-soft);
 }
@@ -498,13 +498,13 @@ tr:hover .lt-stops-badge { transform: scale(1.1); }
 .lt-area-cell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .lt-coverage-badge {
   display: inline-flex; align-items: center; max-width: 220px;
-  padding: 2px 8px; border-radius: 8px; font-size: .7rem;
+  padding: 2px 8px; border-radius: var(--radius-control); font-size: .7rem;
   color: var(--muted); background: rgba(var(--color-brand-rgb), .06);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .lt-area-picker {
   border: 1px solid var(--border, rgba(var(--black-rgb),.12));
-  border-radius: 10px; padding: 10px 12px; margin: 0;
+  border-radius: var(--radius-control); padding: 10px 12px; margin: 0;
   display: flex; flex-wrap: wrap; gap: 8px 12px;
 }
 .lt-area-picker legend {
@@ -526,13 +526,13 @@ tr:hover .lt-stops-badge { transform: scale(1.1); }
 .lt-stops-count {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 22px; height: 22px; padding: 0 6px;
-  border-radius: 7px; font-size: .74rem; font-weight: 700;
+  border-radius: var(--radius-control); font-size: .74rem; font-weight: 700;
   background: rgba(var(--color-brand-rgb),.08); color: var(--color-brand);
 }
 .lt-mode-toggle {
   appearance: none; border: 1px solid var(--border, rgba(var(--black-rgb),.12));
   background: transparent; color: var(--muted);
-  font-size: .76rem; font-weight: 600; padding: 6px 10px; border-radius: 8px;
+  font-size: .76rem; font-weight: 600; padding: 6px 10px; border-radius: var(--radius-control);
   cursor: pointer; transition: background .2s, color .2s, border-color .2s;
 }
 .lt-mode-toggle:hover { background: rgba(var(--blue-rgb),.08); color: var(--info); border-color: rgba(var(--blue-rgb),.3); }
@@ -543,7 +543,7 @@ tr:hover .lt-stops-badge { transform: scale(1.1); }
   gap: var(--space-2);
   font-size: .82rem; color: var(--muted);
   padding: var(--space-4); text-align: center;
-  border: 1px dashed var(--border, rgba(var(--black-rgb),.14)); border-radius: 10px;
+  border: 1px dashed var(--border, rgba(var(--black-rgb),.14)); border-radius: var(--radius-control);
 }
 .lt-stops-empty-icon { font-size: 2rem; opacity: .4; line-height: 1; }
 
@@ -629,7 +629,7 @@ tr:hover .lt-stops-badge { transform: scale(1.1); }
 .lt-dirty-badge {
   margin-right: auto;
   display: inline-flex; align-items: center;
-  padding: var(--space-1) 10px; border-radius: 999px;
+  padding: var(--space-1) 10px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600; color: var(--color-action);
   background: rgba(var(--color-action-rgb),.1); border: .5px solid rgba(var(--color-action-rgb),.25);
 }
@@ -653,7 +653,7 @@ tr:hover .lt-stops-badge { transform: scale(1.1); }
 /* ── Skeleton loading ── */
 .lt-skeleton { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) 0; }
 .lt-skel-row { display: flex; gap: var(--space-3); padding: var(--space-2) 0; }
-.skel { height: 14px; border-radius: 6px; background: var(--line); animation: ltSkelPulse 1.2s ease-in-out infinite; }
+.skel { height: 14px; border-radius: var(--radius-control); background: var(--line); animation: ltSkelPulse 1.2s ease-in-out infinite; }
 .skel-id { width: 60px; }
 .skel-name { flex: 1; max-width: 200px; }
 .skel-area { width: 80px; }

@@ -93,8 +93,8 @@
       </div>
     </div>
     <template v-else>
-      <div class="admin-table-wrap" role="region" tabindex="0" aria-label="Bảng danh sách entity">
-      <table class="admin-table" aria-label="Danh sách entity">
+      <div class="admin-table-wrap" role="region" tabindex="0" aria-label="Bảng danh sách mục dữ liệu">
+      <table class="admin-table" aria-label="Danh sách mục dữ liệu">
         <thead>
           <tr>
             <th scope="col" class="admin-th-check"><input type="checkbox" :checked="allSelected" @change="toggleAll" aria-label="Chọn tất cả" /></th>
@@ -102,7 +102,7 @@
             <th scope="col" class="ent-sortable" :aria-sort="sortKey === 'name' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'"><button type="button" class="ent-sort-btn" @click="toggleSort('name')">Tên <span class="ent-sort-arrow" aria-hidden="true"><IconLine v-if="sortIcon('name')" :name="sortIcon('name')" /></span></button></th>
             <th scope="col" class="ent-sortable" :aria-sort="sortKey === 'type' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'"><button type="button" class="ent-sort-btn" @click="toggleSort('type')">Loại <span class="ent-sort-arrow" aria-hidden="true"><IconLine v-if="sortIcon('type')" :name="sortIcon('type')" /></span></button></th>
             <th scope="col" class="ent-sortable" :aria-sort="sortKey === 'place_name' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'"><button type="button" class="ent-sort-btn" @click="toggleSort('place_name')">Địa điểm <span class="ent-sort-arrow" aria-hidden="true"><IconLine v-if="sortIcon('place_name')" :name="sortIcon('place_name')" /></span></button></th>
-            <th scope="col">Place ID</th>
+            <th scope="col">Mã địa bàn</th>
             <th v-for="c in currentKind?.columns || []" :key="c.key" scope="col">{{ c.label }}</th>
             <th scope="col"><span title="Tóm tắt / Ảnh / Địa điểm">Chất lượng</span><span class="admin-help" data-tip="● xanh = có, ● đỏ = thiếu. Thứ tự: Tóm tắt · Ảnh · Địa điểm" tabindex="0" role="img" aria-label="Giải thích chất lượng">?</span></th>
             <th scope="col">Thao tác</th>
@@ -152,9 +152,9 @@
             <td class="admin-td-muted">{{ e.place_name || '—' }}</td>
             <td>
               <template v-if="inlineEdit.id === e.id && inlineEdit.field === 'placeId'">
-                <input v-model="inlineEdit.value" class="input ent-inline-input" :aria-label="`Sửa Place ID cho ${e.name}`" list="ent-places-list" @keyup.enter="saveInline(e)" @keyup.escape="inlineEdit.id = ''" @vue:mounted="(vn: any) => vn.el?.focus()" />
+                <input v-model="inlineEdit.value" class="input ent-inline-input" :aria-label="`Sửa mã địa bàn cho ${e.name}`" list="ent-places-list" @keyup.enter="saveInline(e)" @keyup.escape="inlineEdit.id = ''" @vue:mounted="(vn: any) => vn.el?.focus()" />
               </template>
-              <span v-else class="ent-inline-label" :title="`Nhấp đúp để sửa Place ID`" @dblclick="startInline(e, 'placeId', e.placeId || '')">{{ e.placeId || '—' }}</span>
+              <span v-else class="ent-inline-label" title="Nhấp đúp để sửa mã địa bàn" @dblclick="startInline(e, 'placeId', e.placeId || '')">{{ e.placeId || '—' }}</span>
             </td>
             <td v-for="c in currentKind?.columns || []" :key="c.key" class="ent-kind-cell">
               <button v-if="c.widget === 'bool'" type="button" class="ent-bool-toggle"
@@ -204,7 +204,7 @@
       <nav v-if="entities.length || page > 1" class="admin-pagination" role="navigation" aria-label="Phân trang">
         <button type="button" :disabled="page <= 1" @click="page--; fetchEntities()"><IconLine name="arrow-left" /> Trước</button>
         <span class="admin-page-info">
-          Trang {{ page }}<span v-if="totalEntities" class="ent-page-hint"> · {{ totalEntities }} entity</span><span v-if="entities.length < limit" class="ent-page-hint"> · trang cuối</span>
+          Trang {{ page }}<span v-if="totalEntities" class="ent-page-hint"> · {{ totalEntities }} mục</span><span v-if="entities.length < limit" class="ent-page-hint"> · trang cuối</span>
         </span>
         <button type="button" :disabled="entities.length < limit" @click="page++; fetchEntities()">Sau <IconLine name="arrow-right" /></button>
       </nav>
@@ -212,20 +212,20 @@
 
     <!-- Edit/Create Modal -->
     <Transition name="modal-fade">
-    <div v-if="showModal" ref="modalRef" class="modal-overlay show" role="dialog" aria-modal="true" :aria-label="editingEntity ? 'Sửa Entity' : 'Tạo Entity'" @click.self="showModal = false">
+    <div v-if="showModal" ref="modalRef" class="modal-overlay show" role="dialog" aria-modal="true" aria-labelledby="ent-modal-title" @click.self="showModal = false">
       <div class="modal admin-modal-md">
-        <h2>{{ editingEntity ? 'Sửa Entity' : 'Tạo Entity' }}</h2>
+        <h2 id="ent-modal-title">{{ editingEntity ? 'Sửa mục dữ liệu' : 'Tạo mục dữ liệu' }}</h2>
         <div class="admin-form-col">
           <fieldset class="ent-fieldset">
           <legend class="ent-fieldset-legend">Thông tin cơ bản</legend>
           <div class="ent-field">
-            <label class="form-label" for="ent-id">ID (slug)</label>
-            <input id="ent-id" v-model="form.id" class="input" :class="{ error: fieldErrors.id }" placeholder="ID (slug)" aria-label="ID (slug)" :disabled="!!editingEntity" :aria-invalid="!!fieldErrors.id" :aria-describedby="fieldErrors.id ? 'ent-id-err' : undefined" @input="clearFieldError('id')" />
+            <label class="form-label" for="ent-id">Mã định danh</label>
+            <input id="ent-id" v-model="form.id" class="input" :class="{ error: fieldErrors.id }" placeholder="Mã định danh (vd: van-thanh-mieu)" aria-label="Mã định danh" :disabled="!!editingEntity" :aria-invalid="!!fieldErrors.id" :aria-describedby="fieldErrors.id ? 'ent-id-err' : undefined" @input="clearFieldError('id')" />
             <span v-if="fieldErrors.id" id="ent-id-err" class="form-error" role="alert">{{ fieldErrors.id }}</span>
           </div>
           <div class="ent-field">
             <label class="form-label" for="ent-name">Tên</label>
-            <input id="ent-name" v-model="form.name" class="input" :class="{ error: fieldErrors.name }" placeholder="Tên" aria-label="Tên entity" :aria-invalid="!!fieldErrors.name" :aria-describedby="fieldErrors.name ? 'ent-name-err' : undefined" @input="clearFieldError('name'); checkDuplicate()" />
+            <input id="ent-name" v-model="form.name" class="input" :class="{ error: fieldErrors.name }" placeholder="Tên" aria-label="Tên mục dữ liệu" :aria-invalid="!!fieldErrors.name" :aria-describedby="fieldErrors.name ? 'ent-name-err' : undefined" @input="clearFieldError('name'); checkDuplicate()" />
             <span v-if="fieldErrors.name" id="ent-name-err" class="form-error" role="alert">{{ fieldErrors.name }}</span>
             <div v-if="duplicates.length && !editingEntity" class="ent-dup-warn" role="alert">
               <strong><IconLine name="alert-triangle" /> Có thể trùng:</strong>
@@ -234,14 +234,14 @@
           </div>
           <div class="ent-field">
             <label class="form-label" for="ent-type">Loại</label>
-            <select id="ent-type" v-model="form.type" class="input" aria-label="Loại entity" :disabled="!!editingEntity">
+            <select id="ent-type" v-model="form.type" class="input" aria-label="Loại mục dữ liệu" :disabled="!!editingEntity">
               <option v-for="t in kindTypes" :key="t" :value="t">{{ TYPE_META[t]?.label || t }}</option>
             </select>
             <span v-if="editingEntity" class="sf-help">Đổi loại: sửa nhanh ô "Loại" ngay trên bảng (an toàn cho thuộc tính).</span>
           </div>
           <div class="ent-field">
-            <label class="form-label" for="ent-place">Place ID (xã/phường)</label>
-            <input id="ent-place" v-model="form.placeId" class="input" placeholder="Place ID (xã/phường)" aria-label="Place ID" list="ent-places-list" />
+            <label class="form-label" for="ent-place">Mã địa bàn (xã/phường)</label>
+            <input id="ent-place" v-model="form.placeId" class="input" placeholder="Mã địa bàn (xã/phường)" aria-label="Mã địa bàn" list="ent-places-list" />
             <datalist id="ent-places-list">
               <option v-for="p in placesList" :key="p.id" :value="p.id">{{ p.name }} ({{ p.area || '' }})</option>
             </datalist>
@@ -726,7 +726,7 @@ async function fetchEntities(reset = false) {
     loadError.value = false
   } catch {
     loadError.value = true
-    showToast('Không thể tải danh sách entity', 'error')
+    showToast('Không thể tải danh sách mục dữ liệu', 'error')
   }
   loading.value = false
   searching.value = false

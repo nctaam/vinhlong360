@@ -1108,4 +1108,73 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/admin/AdminEntityKindOverview.vue')).not.toContain('}} entity<')
     expect(readWeb('components/admin/KindCompleteness.vue')).not.toContain('}} entity<')
   })
+
+  it('Stage 22: fixes real-Chrome WCAG 2.2 contrast in PlannerMobilePassModal & /admin/entities, dropdown Escape focus-restore, coarse-pointer >=44px admin links/buttons, and remaining admin plain Vietnamese & radius tokens', () => {
+    // 1. PlannerMobilePassModal WCAG 2.2 AA contrast (no low-contrast --mangthit-500 pill/step-num)
+    const passModal = readWeb('components/planner/PlannerMobilePassModal.vue')
+    expect(passModal).toContain('.planner-pass-modal__pill { font-size: var(--text-2xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-brand); }')
+    expect(passModal).toContain('background: var(--color-action); color: var(--color-on-action); border: 2px solid var(--mangthit-500')
+    expect(passModal).not.toContain('color: var(--mangthit-500')
+    expect(passModal).not.toContain('background: var(--mangthit-500')
+
+    // 2. PlannerSmartStudio dropdown Escape restores focus to trigger button
+    const studio = readWeb('components/planner/PlannerSmartStudio.vue')
+    expect(studio).toContain('ref="mapMenuBtnRef"')
+    expect(studio).toContain('@keydown.escape="mapMenuOpen = false; mapMenuBtnRef?.focus()"')
+    expect(studio).toContain('@keydown.escape="exportMenuOpen = false; exportMenuBtnRef?.focus()"')
+
+    // 3. /admin/entities WCAG 2.2 AA badge contrast + >=44x44 coarse-pointer controls
+    const entCss = readWeb('assets/css/admin-entities.css')
+    expect(entCss).not.toContain('color: rgb(var(--sys-green-rgb))')
+    expect(entCss).not.toContain('color: rgb(var(--sys-brown-rgb))')
+    expect(entCss).toContain('.admin-actions button { min-width: 44px; min-height: 44px;')
+    expect(entCss).toContain('.ent-sort-btn { min-width: 44px; min-height: 44px;')
+    expect(entCss).toContain('.ent-search-clear { width: 44px; height: 44px;')
+
+    // 4. /admin/data-quality & layouts/admin.vue coarse-pointer links/actions >=44px
+    const dq = readWeb('pages/admin/data-quality.vue')
+    expect(dq).toContain('.dq-row-actions .btn { min-width: 44px; min-height: 44px;')
+    expect(dq).toContain('.dq-table a { display: inline-flex; align-items: center; min-height: 44px; }')
+    expect(dq).not.toContain('border-radius: 999px')
+
+    const adminLayout = readWeb('layouts/admin.vue')
+    expect(adminLayout).not.toContain('>AdminCP<')
+    expect(adminLayout).toContain('>Quản trị<')
+    expect(adminLayout).toContain('@media (pointer: coarse) { .cs-link { min-block-size: 44px; } }')
+    expect(adminLayout).toContain('min-width: var(--admin-control-hit-area); min-height: var(--admin-control-hit-area);')
+    expect(readWeb('components/admin/SortableList.vue')).toContain('.sl-handle { min-width: 44px; width: 44px; }')
+
+    // 5. Remaining plain-Vietnamese & zero internal jargon across admin nav, pages, and schema composable
+    const adminNav = readWeb('utils/adminNavigation.ts')
+    expect(adminNav).not.toContain('Knowledge Agent')
+    expect(adminNav).toContain("label: 'Trợ lý tri thức AI'")
+    expect(adminNav).toContain("'/admin/ai': 'Trợ lý tri thức AI'")
+
+    const adminIndex = readWeb('pages/admin/index.vue')
+    expect(adminIndex).not.toContain('quality_budget --record-db')
+    expect(adminIndex).not.toContain('budget fail')
+    expect(adminIndex).not.toContain('Chưa có snapshot')
+    expect(adminIndex).not.toContain('<span>LLM:')
+
+    const entitiesPage = readWeb('pages/admin/entities.vue')
+    expect(entitiesPage).not.toContain('Bảng danh sách entity')
+    expect(entitiesPage).not.toContain('Sửa Entity')
+    expect(entitiesPage).not.toContain('Tạo Entity')
+    expect(entitiesPage).not.toContain('Place ID')
+    expect(entitiesPage).not.toContain('ID (slug)')
+    expect(entitiesPage).toContain('aria-labelledby="ent-modal-title"')
+
+    const dth = readWeb('pages/admin/duyet-tu-hoc.vue')
+    expect(dth).not.toContain('Export JSON (DB)')
+    expect(dth).not.toContain('data.json từ DB')
+    expect(dth).not.toContain('Số entity')
+    expect(dth).not.toContain('danh sách entity tự học')
+
+    expect(readWeb('pages/admin/chua-phan-loai.vue')).not.toContain('Đã gán ${ok} entity')
+    expect(readWeb('pages/admin/lich-trinh.vue')).not.toContain('Stops dạng JSON')
+    expect(readWeb('pages/admin/lich-trinh.vue')).not.toContain('JSON stops không hợp lệ')
+    expect(readWeb('pages/admin/ai.vue')).not.toContain('LLM tích lũy')
+    expect(readWeb('pages/admin/ai.vue')).not.toContain("'LLM lỗi'")
+    expect(readWeb('composables/useAdminEntitySchema.ts')).not.toContain('schema loại entity')
+  })
 })

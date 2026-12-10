@@ -99,7 +99,7 @@
       <div class="dash-health-metrics">
         <span>Thời gian chạy: <b>{{ formatUptime(health.uptime_seconds) }}</b></span>
         <span v-if="health.memory_mb">RAM: <b>{{ health.memory_mb }}MB</b></span>
-        <span>LLM: <b :class="health.llm_api === 'ok' ? '' : 'dash-health-warn'">{{ health.llm_api || 'chưa kiểm' }}</b></span>
+        <span>Trợ lý AI: <b :class="health.llm_api === 'ok' ? '' : 'dash-health-warn'">{{ health.llm_api || 'chưa kiểm' }}</b></span>
         <span v-if="health.data_quality">Dữ liệu: <b>{{ health.data_quality.coverage_pct }}%</b></span>
         <span v-if="stats.backup">Sao lưu: <b>{{ stats.backup.last }}</b> ({{ stats.backup.size_mb }}MB, {{ stats.backup.count }} bản)
           <button type="button" class="dash-backup-btn" :disabled="backupRunning" @click="triggerBackup">{{ backupRunning ? 'Đang chạy…' : 'Tạo bản sao lưu' }}</button>
@@ -387,21 +387,21 @@ function formatUptime(s: number): string {
 }
 
 function formatQualityTrend(trend?: DashboardOps['quality_trend']): string {
-  if (!trend?.available) return 'Chưa có snapshot'
+  if (!trend?.available) return 'Chưa có bản ghi'
   const score = trend.latest?.quality_score_avg?.value
   if (typeof score === 'number') return `${score.toFixed(1)}/100`
   const failures = trend.budget_failures?.length || 0
-  return failures ? `${failures} budget fail` : 'Đang theo dõi'
+  return failures ? `${failures} ngưỡng vượt mức` : 'Đang theo dõi'
 }
 
 function formatQualityTrendDetail(trend?: DashboardOps['quality_trend']): string {
-  if (!trend?.available) return 'Chạy quality_budget --record-db'
+  if (!trend?.available) return 'Chưa ghi nhận lần đo chất lượng'
   const delta = trend.delta_7d?.quality_score_avg
   const failures = trend.budget_failures?.length || 0
   const parts: string[] = []
   if (typeof delta === 'number') parts.push(`7 ngày ${delta >= 0 ? '+' : ''}${delta.toFixed(1)}`)
-  if (failures) parts.push(`${failures} budget cần xử lý`)
-  if (!parts.length && trend.sample_count) parts.push(`${trend.sample_count} snapshot 30 ngày`)
+  if (failures) parts.push(`${failures} ngưỡng cần xử lý`)
+  if (!parts.length && trend.sample_count) parts.push(`${trend.sample_count} bản ghi 30 ngày`)
   return parts.join(' · ') || 'Ổn định'
 }
 
@@ -534,7 +534,7 @@ onMounted(fetchDashboard)
 /* ── Full error state ── */
 .dash-error-state {
   display: flex; align-items: flex-start; gap: var(--space-4);
-  padding: var(--space-6); border-radius: 14px; margin-bottom: var(--space-6);
+  padding: var(--space-6); border-radius: var(--radius-surface); margin-bottom: var(--space-6);
   background: rgba(var(--danger-rgb),.06); border: .5px solid rgba(var(--danger-rgb),.2);
   color: var(--ink);
 }
@@ -555,14 +555,14 @@ onMounted(fetchDashboard)
 }
 .dash-stat-card {
   display: flex; align-items: center; gap: var(--space-4);
-  background: var(--bg); border-radius: 14px; padding: var(--space-5);
+  background: var(--bg); border-radius: var(--radius-surface); padding: var(--space-5);
   border: .5px solid var(--line);
   transition: transform .3s var(--ease-soft), box-shadow .3s, border-color .3s;
 }
 .dash-stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(var(--black-rgb),.06); }
 .dash-stat-card:active { transform: scale(.98); }
 .dash-stat-icon {
-  width: 44px; height: 44px; border-radius: 12px;
+  width: 44px; height: 44px; border-radius: var(--radius-surface);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; flex-shrink: 0;
   transition: transform .25s var(--ease-soft);
@@ -575,7 +575,7 @@ onMounted(fetchDashboard)
 /* ── Partial-degradation banner ── */
 .dash-degraded {
   display: flex; align-items: center; gap: var(--space-2);
-  padding: var(--space-3) var(--space-4); border-radius: 10px;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-control);
   margin-bottom: var(--space-5); font-size: .85rem; font-weight: 500;
   background: rgba(var(--warning-rgb),.1); color: var(--warning);
   border: .5px solid rgba(var(--warning-rgb),.2);
@@ -587,7 +587,7 @@ onMounted(fetchDashboard)
 .dash-alerts { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-8); }
 .dash-alert {
   display: flex; align-items: center; gap: var(--space-3);
-  padding: var(--space-3) var(--space-4); border-radius: 10px;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-control);
   text-decoration: none; font-size: .88rem; font-weight: 500;
   transition: transform .25s var(--ease-soft), opacity .2s;
 }
@@ -601,13 +601,13 @@ onMounted(fetchDashboard)
 .dash-alert-arrow { margin-left: auto; opacity: .5; }
 .dash-all-clear {
   display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4);
-  border-radius: 10px; margin-bottom: var(--space-8); font-size: .88rem; font-weight: 500;
+  border-radius: var(--radius-control); margin-bottom: var(--space-8); font-size: .88rem; font-weight: 500;
   background: rgba(var(--color-action-rgb),.08); color: var(--color-action); border: .5px solid rgba(var(--color-action-rgb),.15);
 }
 
 /* ── System health ── */
 .dash-health {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6);
 }
 .dash-health-header { display: flex; align-items: center; gap: var(--space-2); font-size: .88rem; }
@@ -622,7 +622,7 @@ onMounted(fetchDashboard)
 .dash-health-metrics b { color: var(--ink); font-weight: 600; }
 .dash-health-warn { color: rgb(var(--warning-rgb)) !important; }
 .dash-backup-btn {
-  display: inline-block; margin-left: var(--space-2); padding: 2px 10px; border-radius: 6px;
+  display: inline-block; margin-left: var(--space-2); padding: 2px 10px; border-radius: var(--radius-control);
   border: .5px solid var(--line); background: var(--bg); color: var(--color-brand);
   font-size: .72rem; font-weight: 600; cursor: pointer; transition: background .2s;
 }
@@ -632,7 +632,7 @@ onMounted(fetchDashboard)
 
 /* ── Entity completeness ── */
 .dash-completeness {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6);
 }
 .dash-comp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); font-size: .88rem; }
@@ -653,7 +653,7 @@ onMounted(fetchDashboard)
 .dash-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-3); }
 .dash-action {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
-  padding: var(--space-5) var(--space-3); border-radius: 14px;
+  padding: var(--space-5) var(--space-3); border-radius: var(--radius-surface);
   background: var(--bg); border: .5px solid var(--line);
   text-decoration: none; color: inherit; font-size: .85rem; font-weight: 500;
   transition: transform .3s var(--ease-soft), box-shadow .3s, border-color .3s;
@@ -669,7 +669,7 @@ onMounted(fetchDashboard)
   gap: var(--space-4); align-items: start;
 }
 .dash-chart-card {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   padding: var(--space-5);
   transition: box-shadow .25s;
 }
@@ -709,12 +709,12 @@ onMounted(fetchDashboard)
   text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .dash-bar-track {
-  height: 22px; border-radius: 6px;
+  height: 22px; border-radius: var(--radius-control);
   background: rgba(var(--gray-rgb),.06);
   overflow: hidden;
 }
 .dash-bar-fill {
-  height: 100%; border-radius: 6px;
+  height: 100%; border-radius: var(--radius-control);
   animation: dash-bar-grow .5s var(--ease-standard) both;
 }
 @keyframes dash-bar-grow { from { width: 0 !important; } }
@@ -780,14 +780,14 @@ onMounted(fetchDashboard)
 .activity-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .7rem; }
 .activity-time { color: var(--muted); font-size: .72rem; white-space: nowrap; }
 .dash-ops {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6);
 }
 .dash-ops-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
 .dash-ops-head strong { display: block; font-size: .92rem; }
 .dash-ops-head p { margin: 2px 0 0; color: var(--muted); font-size: .78rem; }
 .dash-ops-status {
-  padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700;
+  padding: 3px 9px; border-radius: var(--radius-full); font-size: .72rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .02em;
 }
 .dash-ops-status.ok { background: rgba(var(--color-success-rgb), .12); color: var(--color-success); }
@@ -795,7 +795,7 @@ onMounted(fetchDashboard)
 .dash-ops-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
 .dash-ops-cell {
   min-width: 0; display: flex; flex-direction: column; gap: 3px;
-  padding: var(--space-3); border: .5px solid var(--line); border-radius: 10px;
+  padding: var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-control);
   background: rgba(var(--gray-rgb),.06);
 }
 .dash-ops-cell b { font-size: .9rem; color: var(--ink); }

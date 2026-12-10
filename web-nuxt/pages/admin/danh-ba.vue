@@ -232,7 +232,7 @@ await placesAsyncData
 
 /* ── Form ── */
 .db-form {
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
   padding: var(--space-5); margin-bottom: var(--space-6);
   transition: box-shadow .3s var(--ease-soft), border-color .3s;
 }
@@ -287,7 +287,7 @@ await placesAsyncData
 .db-count-badge {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 24px; height: 24px; padding: 0 8px;
-  border-radius: 100px; font-size: .72rem; font-weight: 700;
+  border-radius: var(--radius-full); font-size: .72rem; font-weight: 700;
   background: rgba(var(--blue-rgb),.08); color: rgb(var(--blue-rgb));
 }
 .db-meta { display: block; color: var(--muted); margin-top: 2px; font-size: .78rem; }
@@ -295,7 +295,7 @@ await placesAsyncData
 /* ── Dirty / unsaved indicator (mirrors SettingsForm .sf-dirty-badge) ── */
 .sf-dirty-badge {
   display: inline-flex; align-items: center;
-  padding: var(--space-1) 10px; border-radius: 999px;
+  padding: var(--space-1) 10px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600; color: var(--color-action);
   background: rgba(var(--color-action-rgb),.1); border: .5px solid rgba(var(--color-action-rgb),.25);
 }

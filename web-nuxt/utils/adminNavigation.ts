@@ -75,7 +75,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: 'Hệ thống',
     items: [
       { id: 'provisional', label: 'Duyệt & công cụ', to: '/admin/duyet-tu-hoc', icon: 'flask', badge: 'provisional', scope: 'content.editor' },
-      { id: 'knowledge-agent', label: 'Knowledge Agent', to: '/admin/ai', icon: 'bot', scope: 'ops.deploy' },
+      { id: 'knowledge-agent', label: 'Trợ lý tri thức AI', to: '/admin/ai', icon: 'bot', scope: 'ops.deploy' },
       { id: 'audit-log', label: 'Nhật ký', to: '/admin/nhat-ky', icon: 'file-text', scope: 'security.admin' },
       { id: 'settings', label: 'Cài đặt trang', to: '/admin/cai-dat', icon: 'settings', scope: 'settings.admin', prefix: true },
     ],
@@ -94,7 +94,7 @@ export const ADMIN_PAGE_LABELS: Record<string, string> = {
   '/admin/users': 'Thành viên',
   '/admin/bao-cao': 'Báo cáo',
   '/admin/duyet-tu-hoc': 'Duyệt & công cụ',
-  '/admin/ai': 'Knowledge Agent',
+  '/admin/ai': 'Trợ lý tri thức AI',
   '/admin/nhat-ky': 'Nhật ký',
   '/admin/media': 'Thư viện ảnh',
   '/admin/cai-dat': 'Cài đặt trang',

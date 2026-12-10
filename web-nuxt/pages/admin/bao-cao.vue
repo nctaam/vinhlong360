@@ -435,14 +435,14 @@ onMounted(() => fetchAll())
 }
 .rpt-open-badge {
   display: inline-flex; align-items: center; padding: 2px 10px;
-  border-radius: 100px; font-size: .72rem; font-weight: 600;
+  border-radius: var(--radius-full); font-size: .72rem; font-weight: 600;
   background: rgba(var(--warning-rgb),.1); color: var(--warning);
 }
 
 /* ── Status badges ── */
 .status-pending, .status-resolved, .status-dismissed {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 2px 10px; border-radius: 100px;
+  padding: 2px 10px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600;
   transition: background .2s;
 }
@@ -466,7 +466,7 @@ onMounted(() => fetchAll())
 .rpt-chip {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--border); border-radius: 100px;
+  border: 1px solid var(--border); border-radius: var(--radius-full);
   background: var(--surface, var(--white)); color: var(--text);
   font-size: .78rem; font-weight: 500; cursor: pointer;
   transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease-soft);
@@ -489,7 +489,7 @@ onMounted(() => fetchAll())
 .rpt-chip-count {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 18px; height: 18px; padding: 0 5px;
-  border-radius: 100px; font-size: var(--text-2xs); font-weight: 600;
+  border-radius: var(--radius-full); font-size: var(--text-2xs); font-weight: 600;
   background: rgba(var(--black-rgb),.06); color: var(--muted);
 }
 .rpt-chip.active .rpt-chip-count { background: rgba(var(--white-rgb),.25); color: var(--text-on-dark); }
@@ -511,7 +511,7 @@ onMounted(() => fetchAll())
 /* make the primary bulk action more prominent than the secondary ones */
 .rpt-bulk-primary { font-weight: 600; box-shadow: 0 2px 8px rgba(var(--color-action-rgb),.18); }
 .rpt-bulk-clear {
-  min-height: 44px; padding: 6px 12px; border: none; border-radius: 8px;
+  min-height: 44px; padding: 6px 12px; border: none; border-radius: var(--radius-control);
   background: transparent; color: var(--muted); font-size: .78rem; cursor: pointer;
   transition: color .2s;
 }
@@ -533,7 +533,7 @@ onMounted(() => fetchAll())
   color: var(--color-action); font-size: .72rem; font-weight: 600; cursor: pointer;
 }
 .rpt-reason-toggle:hover { text-decoration: underline; }
-.rpt-reason-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+.rpt-reason-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: calc(var(--radius-control) / 2); }
 .rpt-reason-chevron { font-size: .8rem; line-height: 1; margin-left: 2px; }
 
 /* ── Pager ── */
@@ -544,7 +544,7 @@ onMounted(() => fetchAll())
 .rpt-pager-info { font-size: .76rem; color: var(--muted); }
 .rpt-loadmore {
   min-height: 44px; padding: 6px 18px;
-  border: 1px solid var(--border); border-radius: 100px;
+  border: 1px solid var(--border); border-radius: var(--radius-full);
   background: var(--surface, var(--white)); color: var(--text);
   font-size: .82rem; font-weight: 600; cursor: pointer;
   transition: background .2s, border-color .2s, transform .2s var(--ease-soft);
@@ -586,7 +586,7 @@ onMounted(() => fetchAll())
 /* ── Skeleton loading ── */
 .rpt-skeleton { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) 0; }
 .rpt-skel-row { display: flex; gap: var(--space-3); padding: var(--space-2) 0; }
-.skel { height: 14px; border-radius: 6px; background: var(--line); animation: rptSkelPulse 1.2s ease-in-out infinite; }
+.skel { height: 14px; border-radius: var(--radius-control); background: var(--line); animation: rptSkelPulse 1.2s ease-in-out infinite; }
 .skel-who { width: 100px; }
 .skel-type { width: 60px; }
 .skel-obj { width: 80px; }

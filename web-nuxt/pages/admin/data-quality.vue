@@ -703,11 +703,11 @@ onMounted(() => refreshAll())
 .dq-toolbar .input { flex: 0 0 170px; }
 .dq-select-all { display: inline-flex; align-items: center; gap: var(--space-2); font-size: .85rem; color: var(--ink); cursor: pointer; min-height: 44px; }
 .dq-select-all input { width: 18px; height: 18px; }
-.dq-ready-hint { font-size: .78rem; font-weight: 600; color: var(--color-brand); background: rgba(var(--color-brand-rgb),.1); padding: 2px 8px; border-radius: 999px; }
-.dq-btn-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 999px; background: rgba(var(--white-rgb),.25); font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dq-ready-hint { font-size: .78rem; font-weight: 600; color: var(--color-brand); background: rgba(var(--color-brand-rgb),.1); padding: 2px 8px; border-radius: var(--radius-full); }
+.dq-btn-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: var(--radius-full); background: rgba(var(--white-rgb),.25); font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Severity / status badges (derived from existing bucket / record_type data) */
-.dq-sev-badge, .dq-status-badge { display: inline-flex; align-items: center; justify-content: center; font-size: var(--text-2xs); font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.dq-sev-badge, .dq-status-badge { display: inline-flex; align-items: center; justify-content: center; font-size: var(--text-2xs); font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: var(--radius-full); white-space: nowrap; }
 .dq-sev-success { background: rgba(var(--color-success-rgb),.12); color: var(--success); }
 .dq-sev-warning { background: rgba(var(--warning-rgb),.14); color: var(--warning); }
 .dq-sev-error { background: var(--card); color: var(--error); border: 1px solid rgba(var(--danger-rgb),.38); }
@@ -722,7 +722,7 @@ onMounted(() => refreshAll())
 .dq-row-actions .btn { min-height: 32px; padding: 5px 8px; font-size: .72rem; line-height: 1.2; }
 .dq-decision-badge {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 2px 8px; border-radius: 999px; font-size: var(--text-2xs);
+  padding: 2px 8px; border-radius: var(--radius-full); font-size: var(--text-2xs);
   font-weight: 700; white-space: nowrap; border: .5px solid transparent;
 }
 .dq-decision-approve { background: rgba(var(--color-success-rgb),.12); color: var(--success); border-color: rgba(var(--color-success-rgb),.24); }
@@ -733,7 +733,7 @@ onMounted(() => refreshAll())
 .dq-apply-result { background: var(--bg-alt); border: .5px solid var(--color-brand); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); color: var(--ink); display: grid; gap: var(--space-2); }
 .dq-apply-result--warn { border-color: var(--warning); background: var(--warning-bg); }
 .dq-apply-result-head { display: flex; align-items: center; gap: var(--space-2); }
-.dq-apply-result-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(var(--color-success-rgb),.14); color: var(--success); font-size: .8rem; }
+.dq-apply-result-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-full); background: rgba(var(--color-success-rgb),.14); color: var(--success); font-size: .8rem; }
 .dq-apply-result--warn .dq-apply-result-icon { background: rgba(var(--warning-rgb),.16); color: var(--warning); }
 .dq-apply-result-head strong { font-size: .95rem; }
 .dq-apply-result-stats { display: flex; gap: var(--space-4); font-size: .85rem; color: var(--muted); }
@@ -815,7 +815,8 @@ onMounted(() => refreshAll())
 
 @media (pointer: coarse) {
   .dq-row-actions { gap: var(--space-2); }
-  .dq-row-actions .btn { min-height: 44px; padding: var(--space-2) var(--space-3); font-size: .82rem; }
+  .dq-row-actions .btn { min-width: 44px; min-height: 44px; padding: var(--space-2) var(--space-3); font-size: .82rem; }
+  .dq-table a { display: inline-flex; align-items: center; min-height: 44px; }
   .dq-toolbar .input { font-size: max(16px, .88rem); }
 }
 

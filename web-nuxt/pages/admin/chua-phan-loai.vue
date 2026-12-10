@@ -273,7 +273,7 @@ async function assignBulk() {
     bulkProgress.value = { done: ids.length, total: ids.length }
     const ok = res.assigned || 0
     const fail = res.errors?.length || 0
-    if (fail === 0) showToast(`Đã gán ${ok} entity`, 'success')
+    if (fail === 0) showToast(`Đã gán ${ok} mục dữ liệu`, 'success')
     else if (ok === 0) showToast(`Gán thất bại (${fail})`, 'error')
     else showToast(`Đã gán ${ok}, thất bại ${fail}`, 'warning')
   } catch (err: unknown) {
@@ -306,7 +306,7 @@ await placesAsyncData
 .admin-head-actions { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .cpl-progress-pill {
   display: inline-flex; align-items: center; padding: 3px 11px;
-  border-radius: 100px; font-size: .75rem; font-weight: 600;
+  border-radius: var(--radius-full); font-size: .75rem; font-weight: 600;
   background: rgba(var(--fill-gray-rgb), .1); color: var(--muted);
   white-space: nowrap;
 }
@@ -320,7 +320,7 @@ await placesAsyncData
 
 .cpl-total-badge {
   display: inline-flex; align-items: center; padding: 2px 10px;
-  border-radius: 100px; font-size: .75rem; font-weight: 600;
+  border-radius: var(--radius-full); font-size: .75rem; font-weight: 600;
   background: rgba(var(--warning-rgb),.08); color: var(--warning);
 }
 .cpl-filter-badge { background: rgba(var(--color-action-rgb),.08); color: var(--color-action); }
@@ -328,14 +328,14 @@ await placesAsyncData
 .cpl-summary { display: block; color: var(--muted); margin-top: 2px; font-size: .78rem; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .cpl-type-badge {
-  display: inline-block; padding: 2px 8px; border-radius: 100px;
+  display: inline-block; padding: 2px 8px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600;
   background: rgba(var(--gray-rgb),.08); color: var(--muted);
 }
 
 .cpl-place-select {
   max-width: 220px; padding: var(--space-1) var(--space-2); min-height: 44px;
-  font-size: .82rem; border: .5px solid var(--line); border-radius: 8px;
+  font-size: .82rem; border: .5px solid var(--line); border-radius: var(--radius-control);
   background: var(--bg); color: var(--ink); cursor: pointer;
   transition: border-color .2s var(--ease-soft), box-shadow .2s;
 }
@@ -348,7 +348,7 @@ await placesAsyncData
   margin-bottom: var(--space-3); padding: var(--space-2) var(--space-3);
   background: rgba(var(--color-action-rgb),.06);
   border: .5px solid rgba(var(--color-action-rgb),.2); border-top: 1px solid rgba(var(--color-action-rgb),.3);
-  border-radius: 12px;
+  border-radius: var(--radius-surface);
 }
 .cpl-bulk-count { font-size: .82rem; font-weight: 600; color: var(--color-action); }
 .cpl-bulk-clear { margin-left: auto; }
@@ -367,7 +367,7 @@ await placesAsyncData
   /* expand hit area to WCAG 2.5.5 (44px) without growing the visual box */
   padding: 13px; margin: -13px; box-sizing: content-box;
 }
-.cpl-checkbox:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 3px; }
+.cpl-checkbox:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: calc(var(--radius-control) / 2); }
 .cpl-row-selected { background: rgba(var(--color-action-rgb),.05); }
 
 /* ── Row density + scan-friendly hover (page-scoped; does not touch shared .admin-table rules) ── */
@@ -385,11 +385,11 @@ await placesAsyncData
   padding: var(--space-3); margin-top: var(--space-2);
 }
 .cpl-loadmore-track {
-  width: 100%; max-width: 360px; height: 4px; border-radius: 100px;
+  width: 100%; max-width: 360px; height: 4px; border-radius: var(--radius-full);
   background: rgba(var(--fill-gray-rgb), .16); overflow: hidden;
 }
 .cpl-loadmore-fill {
-  height: 100%; border-radius: 100px; background: var(--color-brand);
+  height: 100%; border-radius: var(--radius-full); background: var(--color-brand);
 }
 .cpl-loadmore-info { font-size: .8rem; color: var(--muted); }
 

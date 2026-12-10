@@ -117,7 +117,7 @@ function submit() {
 }
 .assisted-item {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 0.8rem 1rem;
   display: grid;
   gap: 0.6rem;

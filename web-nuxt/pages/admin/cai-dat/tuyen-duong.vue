@@ -63,13 +63,13 @@ onMounted(reload)
 .cs-form-wrap { max-width: 760px; }
 .cs-help {
   max-width: 760px; margin-bottom: var(--space-5); padding: var(--space-4);
-  background: rgba(var(--color-brand-rgb),.04); border: .5px solid var(--line); border-radius: 12px;
+  background: rgba(var(--color-brand-rgb),.04); border: .5px solid var(--line); border-radius: var(--radius-surface);
   font-size: .82rem; color: var(--muted); line-height: 1.6; overflow-wrap: break-word;
 }
 .cs-help p { margin: 0; }
 .cs-help code { font-family: var(--font-mono); font-size: .76rem; color: var(--color-brand); }
 .cs-skeleton { max-width: 760px; }
-.cs-skel-item { height: 280px; border-radius: 12px; background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
+.cs-skel-item { height: 280px; border-radius: var(--radius-surface); background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
 .dark .cs-help { background: rgba(var(--color-brand-rgb),.08); }
 @media (prefers-reduced-motion: reduce) {
   .cs-skel-item { animation: none; }

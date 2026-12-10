@@ -32,7 +32,7 @@ const pages = PAGE_MANIFEST_LIST
 .cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
 .cs-card {
   display: flex; align-items: center; gap: var(--space-4);
-  padding: var(--space-5); border-radius: 14px;
+  padding: var(--space-5); border-radius: var(--radius-surface);
   background: var(--bg); border: .5px solid var(--line);
   text-decoration: none; color: inherit; min-height: 80px;
   animation: cs-fade-in .4s var(--ease-soft) both; animation-delay: var(--stagger, 0ms);

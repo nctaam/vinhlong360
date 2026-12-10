@@ -138,8 +138,8 @@
         <button type="button" class="dth-tool-card" :disabled="exporting" @click="exportJson">
           <span v-if="exporting" class="dth-tool-spinner" aria-hidden="true"></span>
           <span v-else class="dth-tool-icon"><IconLine name="archive" /></span>
-          <span class="dth-tool-label">{{ exporting ? 'Đang xuất…' : 'Export JSON (DB)' }}</span>
-          <small>Tải data.json từ DB</small>
+          <span class="dth-tool-label">{{ exporting ? 'Đang xuất…' : 'Xuất bản sao JSON' }}</span>
+          <small>Tải tệp sao lưu dữ liệu (.json)</small>
         </button>
         <button type="button" class="dth-tool-card" :disabled="loadingSources" @click="loadSources">
           <span v-if="loadingSources" class="dth-tool-spinner" aria-hidden="true"></span>
@@ -152,11 +152,11 @@
       <div v-if="sources.length" class="dth-sources">
         <div class="admin-table-wrap" role="region" tabindex="0" aria-label="Bảng đề xuất tự học">
           <table class="admin-table" aria-label="Nguồn dữ liệu tự học">
-            <thead><tr><th scope="col">Nguồn</th><th scope="col">Số entity</th><th scope="col">URL mẫu</th></tr></thead>
+            <thead><tr><th scope="col">Nguồn</th><th scope="col">Số mục dữ liệu</th><th scope="col">URL mẫu</th></tr></thead>
             <tbody>
               <tr v-for="s in sources" :key="s.title">
                 <td><strong>{{ s.title }}</strong></td>
-                <td><span class="dth-source-count" :aria-label="`${s.count} entity`">{{ s.count }}</span></td>
+                <td><span class="dth-source-count" :aria-label="`${s.count} mục`">{{ s.count }}</span></td>
                 <td class="admin-td-muted"><small>{{ s.sample_url || '—' }}</small></td>
               </tr>
             </tbody>
@@ -234,7 +234,7 @@ async function loadProvisional(preserveCurrent = false) {
     provisional.value = r.provisional || []
   } catch {
     if (!preserveCurrent) loadError.value = true
-    showToast('Không thể tải danh sách entity tự học', 'error')
+    showToast('Không thể tải danh sách mục tự học', 'error')
   } finally {
     if (!preserveCurrent) loading.value = false
   }
@@ -359,13 +359,13 @@ onMounted(loadProvisional)
 .dth-count-badge {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 24px; height: 24px; padding: 0 8px;
-  border-radius: 100px; font-size: .72rem; font-weight: 700;
+  border-radius: var(--radius-full); font-size: .72rem; font-weight: 700;
 }
 .dth-count-warn { background: rgba(var(--warning-rgb),.1); color: var(--warning); }
 
 .dth-review-list { display: grid; gap: var(--space-4); }
 .dth-review-card {
-  padding: var(--space-4); border: .5px solid var(--line); border-radius: 14px;
+  padding: var(--space-4); border: .5px solid var(--line); border-radius: var(--radius-surface);
   background: var(--bg); box-shadow: 0 2px 10px rgba(var(--black-rgb),.03);
 }
 .dth-review-head {
@@ -381,7 +381,7 @@ onMounted(loadProvisional)
 .dth-review-section pre,
 .dth-snapshot pre,
 .dth-image-list pre {
-  margin: 0; padding: var(--space-3); border-radius: 10px;
+  margin: 0; padding: var(--space-3); border-radius: var(--radius-control);
   background: rgba(var(--gray-rgb),.06); color: var(--ink);
   font-family: var(--font-mono); font-size: .75rem; line-height: 1.55;
   white-space: pre-wrap; overflow-wrap: anywhere;
@@ -389,7 +389,7 @@ onMounted(loadProvisional)
 .dth-field-grid,
 .dth-inspection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .dth-field-grid { margin: var(--space-3) 0 0; }
-.dth-field-grid > div { min-width: 0; padding: var(--space-3); border-radius: 10px; background: rgba(var(--gray-rgb),.04); }
+.dth-field-grid > div { min-width: 0; padding: var(--space-3); border-radius: var(--radius-control); background: rgba(var(--gray-rgb),.04); }
 .dth-field-grid dt { font-size: .7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
 .dth-field-grid dd { margin: 4px 0 0; font-size: .82rem; color: var(--ink); overflow-wrap: anywhere; }
 .dth-image-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
@@ -401,7 +401,7 @@ onMounted(loadProvisional)
 .dth-snapshot pre { margin-top: var(--space-3); max-height: 480px; overflow: auto; }
 .dth-review-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
 .dth-type-badge {
-  display: inline-block; padding: 2px 8px; border-radius: 100px;
+  display: inline-block; padding: 2px 8px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600;
   background: rgba(var(--gray-rgb),.08); color: var(--muted);
 }
@@ -409,7 +409,7 @@ onMounted(loadProvisional)
 /* ── Confidence badge ── */
 .dth-conf-badge {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 40px; padding: 2px 8px; border-radius: 100px;
+  min-width: 40px; padding: 2px 8px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .dth-conf-high { background: rgba(var(--color-action-rgb),.1); color: var(--success); }
@@ -419,7 +419,7 @@ onMounted(loadProvisional)
 .dth-empty {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
   padding: var(--space-6); text-align: center;
-  background: var(--bg); border: .5px solid var(--line); border-radius: 14px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-surface);
 }
 .dth-empty-icon { font-size: 2rem; }
 .dth-empty p { margin: 0; font-weight: 500; color: var(--success); }
@@ -432,7 +432,7 @@ onMounted(loadProvisional)
 }
 .dth-tool-card {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
-  padding: var(--space-5) var(--space-4); border-radius: 14px;
+  padding: var(--space-5) var(--space-4); border-radius: var(--radius-surface);
   background: var(--bg); border: .5px solid var(--line);
   cursor: pointer; text-align: center;
   transition: transform .3s var(--ease-soft), box-shadow .3s, border-color .3s;
