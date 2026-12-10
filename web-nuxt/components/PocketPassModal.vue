@@ -9,8 +9,7 @@
         aria-labelledby="pocket-pass-title"
         aria-describedby="pocket-pass-desc"
         @click.self="closeModal"
-        @keydown.esc="closeModal"
-        @keydown="onKeydown"
+        @keydown.esc.stop="closeModal"
       >
         <div class="pocket-pass-backdrop" aria-hidden="true" @click="closeModal" />
 
@@ -189,7 +188,7 @@
                 @click="handlePrint"
               >
                 <IconLine name="printer" aria-hidden="true" />
-                <span>In hoặc Lưu Thẻ PDF</span>
+                <span>In hoặc lưu thẻ PDF</span>
               </button>
               <button
                 type="button"
@@ -207,7 +206,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
 import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES, PROVINCE_STORAGE_PREFIX } from '~/utils/provinceConfig'
 
 export interface PocketPassStop {
@@ -303,64 +302,7 @@ function handlePrint() {
   }
 }
 
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
-    event.stopPropagation()
-    closeModal()
-    return
-  }
-
-  // Focus trap confinement
-  if (event.key === 'Tab' && containerRef.value) {
-    const focusables = Array.from(
-      containerRef.value.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter(element => element.offsetParent !== null || element === (closeBtnRef.value as any))
-
-    if (focusables.length === 0) return
-
-    const firstElement = focusables[0]
-    const lastElement = focusables[focusables.length - 1]
-
-    if (!firstElement || !lastElement) return
-
-    if (event.shiftKey && document.activeElement === firstElement) {
-      event.preventDefault()
-      lastElement.focus()
-    } else if (!event.shiftKey && document.activeElement === lastElement) {
-      event.preventDefault()
-      firstElement.focus()
-    }
-  }
-}
-
-watch(isOpen, (open) => {
-  if (typeof document === 'undefined') return
-  if (open) {
-    document.body.style.overflow = 'hidden'
-    nextTick(() => {
-      closeBtnRef.value?.focus()
-    })
-  } else {
-    document.body.style.overflow = ''
-  }
-})
-
-onMounted(() => {
-  if (isOpen.value && typeof document !== 'undefined') {
-    document.body.style.overflow = 'hidden'
-    nextTick(() => {
-      closeBtnRef.value?.focus()
-    })
-  }
-})
-
-onUnmounted(() => {
-  if (typeof document !== 'undefined') {
-    document.body.style.overflow = ''
-  }
-})
+useModalA11y(isOpen, containerRef, { onClose: closeModal, inertBackground: true })
 </script>
 
 <style scoped>
@@ -866,6 +808,7 @@ onUnmounted(() => {
 
   .pocket-pass-container {
     max-height: 88vh;
+    max-height: 88dvh;
     padding-top: 48px;
   }
 

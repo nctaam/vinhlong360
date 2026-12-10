@@ -1,9 +1,9 @@
 <template>
-  <div v-if="open" class="ps-modal" role="dialog" aria-modal="true" aria-label="Chọn thêm điểm dừng" @click.self="$emit('close')">
+  <div v-if="open" ref="dialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-label="Chọn thêm điểm dừng" @click.self="emit('close')">
     <div class="ps-card ps-col ps-picker">
       <div class="ps-between">
         <h3 class="ps-serif">Chọn thêm điểm vào lịch trình</h3>
-        <button type="button" class="ps-ctl" aria-label="Đóng" @click="$emit('close')">
+        <button type="button" class="ps-ctl" aria-label="Đóng" @click="emit('close')">
           <IconLine name="x" aria-hidden="true" />
         </button>
       </div>
@@ -12,6 +12,7 @@
         <input
           v-model="q"
           type="search"
+          enterkeyhint="search"
           class="input"
           placeholder="Tìm điểm tham quan, món ngon, làng nghề…"
           aria-label="Tìm điểm để thêm"
@@ -23,6 +24,7 @@
             type="button"
             class="ps-ctl ps-pill"
             :class="{ active: category === cat.key }"
+            :aria-pressed="category === cat.key"
             @click="category = cat.key"
           >
             {{ cat.label }}
@@ -78,10 +80,14 @@ const props = defineProps<{
   stopCount: number
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'close'): void
   (e: 'select', entity: SmartEntityLite, insertIdx?: number): void
 }>()
+
+const dialogRef = ref<HTMLElement | null>(null)
+const isOpen = computed(() => props.open)
+useModalA11y(isOpen, dialogRef, { onClose: () => emit('close') })
 
 const CATEGORIES = [
   { key: 'all', label: 'Tất cả' },

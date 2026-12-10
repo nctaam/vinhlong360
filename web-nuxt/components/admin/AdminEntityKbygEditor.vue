@@ -1,6 +1,6 @@
 <template>
   <details class="ent-kbyg-details">
-    <summary class="admin-label ent-kbyg-summary"><IconLine name="briefcase" /> Biết trước khi đi (KBYG)</summary>
+    <summary class="admin-label ent-kbyg-summary"><IconLine name="briefcase" aria-hidden="true" /> Lưu ý trước khi đi</summary>
     <div class="ent-kbyg-fields">
       <div class="ent-field">
         <label class="form-label" for="kbyg-tips">Mẹo du lịch (mỗi dòng = 1 mẹo)</label>
@@ -25,7 +25,7 @@
         </select>
       </div>
       <div class="ent-field">
-        <label class="form-label" id="kbyg-amenities-label">Tiện ích</label>
+        <span class="form-label" id="kbyg-amenities-label">Tiện ích</span>
         <div class="kbyg-amenity-grid" role="group" aria-labelledby="kbyg-amenities-label">
           <label v-for="(meta, key) in amenityOptions" :key="key" class="kbyg-amenity-check">
             <input type="checkbox" :checked="amenities.includes(key)" @change="$emit('toggle-amenity', key)" />
@@ -34,7 +34,7 @@
         </div>
       </div>
       <div class="ent-field">
-        <label class="form-label" for="kbyg-checklist">Checklist chuẩn bị (mỗi dòng = 1 item, để trống = mặc định theo loại)</label>
+        <label class="form-label" for="kbyg-checklist">Danh sách đồ cần mang (mỗi dòng một mục, để trống để dùng mặc định theo loại)</label>
         <textarea id="kbyg-checklist" :value="checklist" class="input admin-textarea" rows="2" placeholder="VD: Kem chống nắng&#10;Tiền mặt&#10;Nón" @input="$emit('update:checklist', ($event.target as HTMLTextAreaElement).value)"></textarea>
       </div>
     </div>

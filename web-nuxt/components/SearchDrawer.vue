@@ -9,7 +9,7 @@
         aria-labelledby="search-drawer-title"
         aria-describedby="search-drawer-desc"
         @click.self="closeDrawer"
-        @keydown="onKeydown"
+        @keydown.esc.stop="closeDrawer"
       >
         <div class="search-drawer-scrim" aria-hidden="true" @click="closeDrawer" />
 
@@ -23,7 +23,7 @@
             <div class="search-drawer-title-group">
               <div class="search-drawer-eyebrow">
                 <VernacularGlyph name="mekong-boat-eye" :size="18" accent="silt" />
-                <span id="search-drawer-desc">Chỉ mục Điểm đến &amp; Khu vực</span>
+                <span id="search-drawer-desc">Chỉ mục điểm đến &amp; khu vực</span>
               </div>
               <h2 id="search-drawer-title" class="search-drawer-heading">
                 Tìm kiếm nhanh
@@ -230,7 +230,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import { isImeComposing } from '~/utils/ime'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
@@ -405,59 +405,13 @@ function executeSearch() {
   navigateTo(queryStr ? '/tim-kiem?' + queryStr : '/tim-kiem')
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') {
-    e.stopPropagation()
-    closeDrawer()
-    return
-  }
-
-  // Focus trap
-  if (e.key === 'Tab' && drawerRef.value) {
-    const focusables = Array.from(
-      drawerRef.value.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter(el => el.offsetParent !== null)
-
-    if (focusables.length === 0) return
-
-    const first = focusables[0]
-    const last = focusables[focusables.length - 1]
-
-    if (!first || !last) return
-
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault()
-      last.focus()
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault()
-      first.focus()
-    }
-  }
-}
+useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true })
 
 watch(isOpen, (open) => {
-  if (typeof document === 'undefined') return
-  if (open) {
-    document.body.style.overflow = 'hidden'
+  if (open && typeof document !== 'undefined') {
     nextTick(() => {
       inputRef.value?.focus()
     })
-  } else {
-    document.body.style.overflow = ''
-  }
-})
-
-onMounted(() => {
-  if (isOpen.value && typeof document !== 'undefined') {
-    document.body.style.overflow = 'hidden'
-  }
-})
-
-onUnmounted(() => {
-  if (typeof document !== 'undefined') {
-    document.body.style.overflow = ''
   }
 })
 </script>

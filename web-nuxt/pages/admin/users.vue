@@ -10,7 +10,7 @@
           <span aria-hidden="true"><IconLine name="download" /></span> Xuất CSV
         </button>
         <button type="button" class="admin-refresh" :disabled="loading" @click="fetchUsers()">
-          <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
+          <span :class="{ 'refresh-spin': loading }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới
         </button>
       </div>
     </div>
@@ -19,21 +19,21 @@
       <input v-model="search" class="input" placeholder="Tìm người dùng (SĐT, tên)…" aria-label="Tìm người dùng" @input="debounceFetch" />
       <select v-model="roleFilter" class="usr-filter-select" aria-label="Lọc theo vai trò">
         <option value="all">Tất cả vai trò</option>
-        <option value="user">user</option>
-        <option value="moderator">moderator</option>
-        <option value="admin">admin</option>
+        <option value="user">Thành viên</option>
+        <option value="moderator">Kiểm duyệt viên</option>
+        <option value="admin">Quản trị viên</option>
       </select>
     </div>
 
     <div v-if="!loading && users.length" class="usr-rolecounts" role="group" aria-label="Số lượng người dùng theo vai trò">
-      <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'user' }" @click="roleFilter = roleFilter === 'user' ? 'all' : 'user'">
-        user <span class="usr-rolecount-n">{{ roleCounts.user }}</span>
+      <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'user' }" :aria-pressed="roleFilter === 'user'" @click="roleFilter = roleFilter === 'user' ? 'all' : 'user'">
+        Thành viên <span class="usr-rolecount-n">{{ roleCounts.user }}</span>
       </button>
-      <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'moderator' }" @click="roleFilter = roleFilter === 'moderator' ? 'all' : 'moderator'">
-        moderator <span class="usr-rolecount-n">{{ roleCounts.moderator }}</span>
+      <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'moderator' }" :aria-pressed="roleFilter === 'moderator'" @click="roleFilter = roleFilter === 'moderator' ? 'all' : 'moderator'">
+        Kiểm duyệt viên <span class="usr-rolecount-n">{{ roleCounts.moderator }}</span>
       </button>
-      <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'admin' }" @click="roleFilter = roleFilter === 'admin' ? 'all' : 'admin'">
-        admin <span class="usr-rolecount-n">{{ roleCounts.admin }}</span>
+      <button type="button" class="usr-rolecount" :class="{ active: roleFilter === 'admin' }" :aria-pressed="roleFilter === 'admin'" @click="roleFilter = roleFilter === 'admin' ? 'all' : 'admin'">
+        Quản trị viên <span class="usr-rolecount-n">{{ roleCounts.admin }}</span>
       </button>
     </div>
 
@@ -154,7 +154,7 @@
     <Teleport to="body">
       <div v-if="detailUser" ref="drawerRef" class="ud-overlay" @click.self="detailUser = null">
         <div class="ud-drawer" role="dialog" aria-modal="true" :aria-label="`Chi tiết ${detailUser.display_name || detailUser.phone}`">
-          <header class="ud-head">
+          <div class="ud-head">
             <div class="ud-head-user">
               <div class="usr-avatar ud-avatar">{{ (detailUser.display_name || '?')[0] }}</div>
               <div>
@@ -162,12 +162,12 @@
                 <span class="ud-phone">{{ detailUser.phone }}</span>
               </div>
             </div>
-            <button type="button" class="ud-close" aria-label="Đóng" @click="detailUser = null"><IconLine name="x" /></button>
-          </header>
+            <button type="button" class="ud-close" aria-label="Đóng" @click="detailUser = null"><IconLine name="x" aria-hidden="true" /></button>
+          </div>
           <div class="ud-body">
             <div class="ud-meta">
               <div class="ud-meta-item">
-                <span class="ud-meta-label">Role</span>
+                <span class="ud-meta-label">Vai trò</span>
                 <span :class="['usr-status', detailUser.role === 'admin' ? 'usr-admin-role' : '']">{{ detailUser.role || 'user' }}</span>
               </div>
               <div class="ud-meta-item">

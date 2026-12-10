@@ -2,20 +2,20 @@
   <div>
     <div class="admin-head-row">
       <div>
-        <h1>Dashboard</h1>
+        <h1>Tổng quan quản trị</h1>
         <p class="dash-subtitle">Tổng quan hệ thống vinhlong360</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchDashboard">
-        <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
+        <span :class="{ 'refresh-spin': loading }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới
       </button>
     </div>
 
     <!-- Full error state when stats fetch fails entirely -->
     <div v-if="loadError && !loading" class="dash-error-state" role="alert">
-      <IconLine class="dash-error-icon" name="alert-triangle" />
+      <IconLine class="dash-error-icon" name="alert-triangle" aria-hidden="true" />
       <div class="dash-error-body">
         <strong>Không thể tải dữ liệu bảng điều khiển</strong>
-        <p>Kiểm tra kết nối mạng hoặc trạng thái backend.</p>
+        <p>Kiểm tra kết nối mạng hoặc trạng thái máy chủ.</p>
         <button type="button" class="btn btn-outline btn-sm" @click="fetchDashboard">Thử lại</button>
       </div>
     </div>
@@ -26,31 +26,31 @@
 
     <!-- Partial-degradation banner -->
     <div v-if="partialDegraded" class="dash-degraded" role="status">
-      <IconLine class="dash-degraded-icon" name="alert-triangle" />
-      <span>Chưa tải được: {{ degradedDetail }} — bấm "Làm mới" để thử lại.</span>
+      <IconLine class="dash-degraded-icon" name="alert-triangle" aria-hidden="true" />
+      <span>Chưa tải được: {{ degradedDetail }} — bấm “Làm mới” để thử lại.</span>
     </div>
 
     <!-- Primary stats -->
     <div class="dash-stats" role="group" aria-label="Thống kê tổng quan">
-      <div class="dash-stat-card admin-metric-card" role="group" aria-label="Entities">
+      <div class="dash-stat-card admin-metric-card" role="group" aria-label="Mục dữ liệu">
         <div class="dash-stat-icon si-green" aria-hidden="true"><IconLine name="database" /></div>
         <div class="dash-stat-body">
           <div class="dash-stat-value">{{ stats.total_entities || 0 }}<span v-if="stats.entities_week" class="dash-delta metric-trend-indicator">+{{ stats.entities_week }}</span></div>
-          <div class="dash-stat-label">Entities</div>
+          <div class="dash-stat-label">Mục dữ liệu</div>
         </div>
       </div>
       <div class="dash-stat-card admin-metric-card">
         <div class="dash-stat-icon si-blue" aria-hidden="true"><IconLine name="landmark" /></div>
         <div class="dash-stat-body">
           <div class="dash-stat-value">{{ stats.total_places || 0 }}</div>
-          <div class="dash-stat-label">Địa điểm HC</div>
+          <div class="dash-stat-label">Xã, phường</div>
         </div>
       </div>
       <div class="dash-stat-card admin-metric-card">
         <div class="dash-stat-icon si-purple" aria-hidden="true"><IconLine name="share" /></div>
         <div class="dash-stat-body">
           <div class="dash-stat-value">{{ formatNum(stats.total_relationships) }}</div>
-          <div class="dash-stat-label">Quan hệ</div>
+          <div class="dash-stat-label">Liên kết</div>
         </div>
       </div>
       <div class="dash-stat-card admin-metric-card">
@@ -64,7 +64,7 @@
         <div class="dash-stat-icon si-indigo" aria-hidden="true"><IconLine name="users" /></div>
         <div class="dash-stat-body">
           <div class="dash-stat-value">{{ formatNum(stats.total_users) }}<span v-if="stats.users_week" class="dash-delta metric-trend-indicator">+{{ stats.users_week }}</span></div>
-          <div class="dash-stat-label">Users</div>
+          <div class="dash-stat-label">Người dùng</div>
         </div>
       </div>
       <div v-if="stats.total_posts" class="dash-stat-card admin-metric-card">
@@ -82,75 +82,75 @@
         <span class="dash-alert-icon" aria-hidden="true"><IconLine :name="a.icon || 'alert-triangle'" /></span>
         <span class="dash-alert-num">{{ a.count }}</span>
         <span class="dash-alert-text">{{ a.label.replace(String(a.count) + ' ', '') }}</span>
-        <span class="dash-alert-arrow"><IconLine name="arrow-right" /></span>
+        <span class="dash-alert-arrow" aria-hidden="true"><IconLine name="arrow-right" /></span>
       </NuxtLink>
     </div>
     <div v-else-if="!loading" class="dash-all-clear">
-      <IconLine name="check" /> Không có mục nào cần xử lý
+      <IconLine name="check" aria-hidden="true" /> Không có mục nào cần xử lý
     </div>
 
     <!-- System health -->
     <div v-if="health" class="dash-health">
       <div class="dash-health-header">
-        <span :class="['dash-health-dot', health.status]"></span>
-        <strong>Hệ thống {{ health.status === 'ok' ? 'hoạt động tốt' : 'degraded' }}</strong>
+        <span :class="['dash-health-dot', health.status]" aria-hidden="true"></span>
+        <strong>Hệ thống {{ health.status === 'ok' ? 'hoạt động tốt' : 'hoạt động hạn chế' }}</strong>
         <span class="dash-health-ver">v{{ health.version }}</span>
       </div>
       <div class="dash-health-metrics">
-        <span>Uptime: <b>{{ formatUptime(health.uptime_seconds) }}</b></span>
+        <span>Thời gian chạy: <b>{{ formatUptime(health.uptime_seconds) }}</b></span>
         <span v-if="health.memory_mb">RAM: <b>{{ health.memory_mb }}MB</b></span>
         <span>LLM: <b :class="health.llm_api === 'ok' ? '' : 'dash-health-warn'">{{ health.llm_api || 'chưa kiểm' }}</b></span>
         <span v-if="health.data_quality">Dữ liệu: <b>{{ health.data_quality.coverage_pct }}%</b></span>
-        <span v-if="stats.backup">Backup: <b>{{ stats.backup.last }}</b> ({{ stats.backup.size_mb }}MB, {{ stats.backup.count }} bản)
-          <button type="button" class="dash-backup-btn" :disabled="backupRunning" @click="triggerBackup">{{ backupRunning ? 'Đang chạy…' : 'Tạo backup' }}</button>
+        <span v-if="stats.backup">Sao lưu: <b>{{ stats.backup.last }}</b> ({{ stats.backup.size_mb }}MB, {{ stats.backup.count }} bản)
+          <button type="button" class="dash-backup-btn" :disabled="backupRunning" @click="triggerBackup">{{ backupRunning ? 'Đang chạy…' : 'Tạo bản sao lưu' }}</button>
         </span>
       </div>
     </div>
 
-    <!-- Ops cockpit -->
-    <div v-if="ops" class="dash-ops" role="group" aria-label="Ops cockpit">
+    <!-- Bảng điều hành vận hành -->
+    <div v-if="ops" class="dash-ops" role="group" aria-label="Bảng điều hành vận hành">
       <div class="dash-ops-head">
         <div>
-          <strong>Ops cockpit</strong>
-          <p>Phát hành, hàng đợi, ngưỡng chất lượng và khả năng hoàn tác</p>
+          <strong>Bảng điều hành vận hành</strong>
+          <p>Phát hành, hàng đợi, ngưỡng chất lượng và khả năng khôi phục</p>
         </div>
-        <span :class="['dash-ops-status', ops.status === 'ok' ? 'ok' : 'attention']">{{ ops.status || 'attention' }}</span>
+        <span :class="['dash-ops-status', ops.status === 'ok' ? 'ok' : 'attention']">{{ ops.status === 'ok' ? 'Ổn định' : 'Cần chú ý' }}</span>
       </div>
       <div class="dash-ops-grid">
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Release gate</span>
-          <b>{{ ops.release?.gate_covers_backend_frontend_e2e ? 'OK' : 'Cần kiểm tra' }}</b>
-          <small>Migration: {{ ops.release?.latest_migration || 'n/a' }}</small>
+          <span class="dash-ops-label">Cổng phát hành</span>
+          <b>{{ ops.release?.gate_covers_backend_frontend_e2e ? 'Đạt chuẩn' : 'Cần kiểm tra' }}</b>
+          <small>Cập nhật dữ liệu: {{ ops.release?.latest_migration || 'chưa có' }}</small>
         </div>
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Deploy</span>
-          <b>{{ ops.release?.deploy_health_blocking ? 'Health-blocking' : 'Chưa khóa đủ' }}</b>
-          <small>{{ ops.release?.deploy_host_env_configured ? 'Host env đã đặt' : 'Thiếu VL360_DEPLOY_HOST' }}</small>
+          <span class="dash-ops-label">Triển khai</span>
+          <b>{{ ops.release?.deploy_health_blocking ? 'Khóa kiểm tra sức khỏe' : 'Chưa khóa đủ' }}</b>
+          <small>{{ ops.release?.deploy_host_env_configured ? 'Đã cấu hình máy chủ' : 'Thiếu VL360_DEPLOY_HOST' }}</small>
         </div>
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Queue backlog</span>
+          <span class="dash-ops-label">Hàng đợi tồn đọng</span>
           <b>{{ opsQueueTotal }}</b>
-          <small>Moderation {{ ops.queues?.moderation || 0 }} · DQ {{ ops.queues?.data_quality || 0 }}</small>
+          <small>Kiểm duyệt {{ ops.queues?.moderation || 0 }} · Chất lượng {{ ops.queues?.data_quality || 0 }}</small>
         </div>
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Rollback</span>
-          <b>{{ ops.rollback?.backup_ready ? 'Sẵn sàng' : 'Thiếu backup' }}</b>
+          <span class="dash-ops-label">Khôi phục</span>
+          <b>{{ ops.rollback?.backup_ready ? 'Sẵn sàng' : 'Thiếu bản sao lưu' }}</b>
           <small>{{ ops.rollback?.latest_backup || 'chưa có bản gần nhất' }}</small>
         </div>
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Schema</span>
-          <b>{{ ops.release?.schema_ok ? 'Đồng bộ' : 'Cần migrate' }}</b>
+          <span class="dash-ops-label">Lược đồ dữ liệu</span>
+          <b>{{ ops.release?.schema_ok ? 'Đồng bộ' : 'Cần cập nhật' }}</b>
           <small>v{{ ops.release?.schema_version || 0 }}/{{ ops.release?.required_schema_version || '?' }}</small>
         </div>
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Quality trend</span>
+          <span class="dash-ops-label">Xu hướng chất lượng</span>
           <b>{{ formatQualityTrend(ops.quality_trend) }}</b>
           <small>{{ formatQualityTrendDetail(ops.quality_trend) }}</small>
         </div>
         <div class="dash-ops-cell">
-          <span class="dash-ops-label">Write guards</span>
-          <b>{{ ops.shared_controls?.tables_ready ? 'DB-backed' : 'Fallback' }}</b>
-          <small>Rate {{ ops.shared_controls?.rate_limit_enabled ? 'on' : 'off' }} · Idem {{ ops.shared_controls?.idempotency_enabled ? 'on' : 'off' }}</small>
+          <span class="dash-ops-label">Bảo vệ ghi dữ liệu</span>
+          <b>{{ ops.shared_controls?.tables_ready ? 'Lưu trong CSDL' : 'Dự phòng' }}</b>
+          <small>Giới hạn {{ ops.shared_controls?.rate_limit_enabled ? 'bật' : 'tắt' }} · Chống trùng {{ ops.shared_controls?.idempotency_enabled ? 'bật' : 'tắt' }}</small>
         </div>
       </div>
     </div>
@@ -167,7 +167,7 @@
     <!-- Entity completeness -->
     <div v-if="stats.completeness" class="dash-completeness">
       <div class="dash-comp-header">
-        <strong>Chất lượng entity</strong>
+        <strong>Độ đầy đủ dữ liệu</strong>
         <span class="dash-comp-pct">{{ stats.completeness.pct }}%</span>
       </div>
       <div v-for="seg in completenessSegments" :key="seg.key" class="dash-comp-seg">
@@ -200,19 +200,19 @@
       <h2 class="admin-section-title">Thao tác nhanh</h2>
       <div class="dash-actions">
         <NuxtLink to="/admin/entities" class="dash-action">
-          <span class="dash-action-icon"><IconLine name="clipboard-list" /></span>
-          <span>Quản lý entities</span>
+          <span class="dash-action-icon" aria-hidden="true"><IconLine name="clipboard-list" /></span>
+          <span>Quản lý dữ liệu</span>
         </NuxtLink>
         <NuxtLink to="/admin/data-quality" class="dash-action">
-          <span class="dash-action-icon"><IconLine name="shield-check" /></span>
+          <span class="dash-action-icon" aria-hidden="true"><IconLine name="shield-check" /></span>
           <span>Kiểm tra dữ liệu</span>
         </NuxtLink>
         <NuxtLink to="/admin/kiem-duyet" class="dash-action">
-          <span class="dash-action-icon"><IconLine name="check-square" /></span>
+          <span class="dash-action-icon" aria-hidden="true"><IconLine name="check-square" /></span>
           <span>Kiểm duyệt</span>
         </NuxtLink>
         <NuxtLink to="/admin/ai" class="dash-action">
-          <span class="dash-action-icon"><IconLine name="cpu" /></span>
+          <span class="dash-action-icon" aria-hidden="true"><IconLine name="cpu" /></span>
           <span>Knowledge Agent</span>
         </NuxtLink>
       </div>
@@ -243,7 +243,7 @@
           </svg>
           <div class="dash-donut-center">
             <span class="dash-donut-total">{{ totalByType }}</span>
-            <span class="dash-donut-label">entities</span>
+            <span class="dash-donut-label">mục dữ liệu</span>
           </div>
           <div class="dash-donut-legend">
             <span v-for="(seg, i) in donutSegments" :key="i" class="dash-legend-item">
@@ -510,7 +510,7 @@ async function fetchDashboard() {
     degradedDetail.value = degradedParts.join(', ')
   } catch {
     loadError.value = true
-    showToast('Không thể tải dữ liệu dashboard', 'error')
+    showToast('Không thể tải dữ liệu bảng điều khiển', 'error')
   }
   loading.value = false
 }
@@ -519,9 +519,9 @@ async function triggerBackup() {
   backupRunning.value = true
   try {
     const r = await $fetch<{ success: boolean; backup_name: string; size_mb: number }>('/admin-api/backup-trigger', { method: 'POST', headers: authHeaders() })
-    showToast(`Backup thành công: ${r.backup_name} (${r.size_mb}MB)`, 'success')
+    showToast(`Sao lưu thành công: ${r.backup_name} (${r.size_mb}MB)`, 'success')
     await fetchDashboard()
-  } catch (e: unknown) { showToast(getErrorDetail(e, 'Backup thất bại'), 'error') }
+  } catch (e: unknown) { showToast(getErrorDetail(e, 'Sao lưu thất bại'), 'error') }
   backupRunning.value = false
 }
 
@@ -597,7 +597,7 @@ onMounted(fetchDashboard)
 .dash-alert.error { background: rgba(var(--danger-rgb),.1); color: var(--error); border: .5px solid rgba(var(--danger-rgb),.2); }
 .dash-alert.info { background: rgba(var(--blue-rgb),.08); color: rgb(var(--blue-rgb)); border: .5px solid rgba(var(--blue-rgb),.15); }
 .dash-alert-icon { font-size: 1.1rem; flex-shrink: 0; }
-.dash-alert-num { font-size: 1.3rem; font-weight: 800; min-width: 32px; }
+.dash-alert-num { font-size: 1.3rem; font-weight: 800; min-width: 32px; font-variant-numeric: tabular-nums; }
 .dash-alert-arrow { margin-left: auto; opacity: .5; }
 .dash-all-clear {
   display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4);

@@ -2,9 +2,9 @@
   <div>
     <div class="admin-head-row">
       <div>
-        <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
-        <h1>Footer</h1>
-        <p class="cs-subtitle">Cột footer, copyright, disclaimer</p>
+        <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" aria-hidden="true" /> Cài đặt</NuxtLink>
+        <h1>Chân trang</h1>
+        <p class="cs-subtitle">Cột chân trang, bản quyền và ghi chú miễn trừ</p>
       </div>
     </div>
 
@@ -17,14 +17,14 @@
         <AdminSettingsForm :category="'footer'" :fields="textFields" @saved="reload" />
 
         <div class="cs-section" v-if="footerColumns.length || !loading">
-          <h2 class="cs-section-title">Cột footer</h2>
+          <h2 class="cs-section-title">Cột chân trang</h2>
           <p class="cs-hint">Mỗi cột có tiêu đề và danh sách liên kết. Bấm nút sửa ở mỗi dòng để đổi tiêu đề và liên kết.</p>
 
           <AdminSortableList
             :items="footerColumns"
             label-field="title"
             :editable-fields="['title']"
-            add-label="Thêm cột footer"
+            add-label="Thêm cột chân trang"
             :new-item-template="{ title: 'Cột mới', links: [{ label: 'Liên kết mới', to: '/' }] }"
             @update:items="footerColumns = $event"
           >
@@ -36,14 +36,14 @@
 
           <div class="cs-save-row">
             <button type="button" class="btn-primary sf-save" :disabled="saving" @click="saveColumns">
-              {{ saving ? 'Đang lưu…' : 'Lưu cột footer' }}
+              {{ saving ? 'Đang lưu…' : 'Lưu cột chân trang' }}
             </button>
           </div>
         </div>
 
         <div class="cs-section">
           <h2 class="cs-section-title">Liên kết pháp lý (đáy trang)</h2>
-          <p class="cs-hint">Hàng liên kết nhỏ ở đáy footer (Bảo mật, Điều khoản, Liên hệ…).</p>
+          <p class="cs-hint">Hàng liên kết nhỏ ở đáy chân trang (Bảo mật, Điều khoản, Liên hệ…).</p>
           <AdminSortableList
             :items="legalLinks"
             label-field="label"
@@ -66,7 +66,7 @@
 
         <div class="cs-section">
           <h2 class="cs-section-title">Mạng xã hội</h2>
-          <p class="cs-hint">Hiện ở footer dưới slogan. Mỗi liên kết có emoji + tên + URL. Để trống = không hiện.</p>
+          <p class="cs-hint">Hiển thị ở chân trang dưới khẩu hiệu. Mỗi liên kết gồm biểu tượng, tên và đường dẫn (để trống để ẩn).</p>
           <AdminSortableList
             :items="socialLinks"
             label-field="label"
@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Footer — Admin' })
+useHead({ title: 'Chân trang — Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 
@@ -151,7 +151,7 @@ async function saveColumns() {
       headers: authHeaders(),
       body: { value: footerColumns.value },
     })
-    showToast('Đã lưu cột footer', 'success')
+    showToast('Đã lưu cột chân trang', 'success')
   } catch (e: unknown) { showToast(extractErrorMessage(e, 'Lỗi khi lưu'), 'error') }
   saving.value = false
 }
@@ -172,13 +172,13 @@ function onFooterKeydown(e: KeyboardEvent) {
 .cs-section-title { font-size: 1rem; font-weight: 600; margin-bottom: var(--space-3); }
 .sl-item-label { font-size: .88rem; font-weight: 500; }
 .sl-item-sub { display: block; font-size: .75rem; color: var(--muted); margin-top: 2px; }
-.cs-skel-item { height: 58px; border-radius: 12px; background: var(--line); opacity: .35; animation: cs-pulse 1.5s var(--ease-in-out) .2s infinite; }
+.cs-skel-item { height: 58px; border-radius: var(--radius-surface); background: var(--line); opacity: .35; animation: cs-pulse 1.5s var(--ease-in-out) .2s infinite; }
 .cs-save-row {
   display: flex; gap: var(--space-3); padding-top: var(--space-5);
   margin-top: var(--space-4); border-top: .5px solid var(--line);
 }
 .sf-save {
-  padding: var(--space-3) var(--space-7); border-radius: 12px; font-weight: 600; font-size: .88rem;
+  padding: var(--space-3) var(--space-7); border-radius: var(--radius-control); font-weight: 600; font-size: .88rem;
   background: var(--color-action); color: var(--text-on-dark); border: none; cursor: pointer;
   min-height: 44px;
   transition: transform .2s var(--ease-soft), box-shadow .2s;

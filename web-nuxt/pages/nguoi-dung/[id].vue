@@ -357,7 +357,7 @@
     <Teleport to="body">
       <div v-if="followModalOpen" class="fm-overlay" @click.self="followModalOpen = false" @keydown.escape="followModalOpen = false">
         <div class="fm-dialog" role="dialog" aria-modal="true" aria-label="Danh sách theo dõi" tabindex="-1" ref="followDialogEl">
-          <header class="fm-head">
+          <div class="fm-head">
             <div class="fm-tabs" role="tablist" aria-label="Danh sách theo dõi" @keydown="onFollowModalTabKeydown">
               <button
                 type="button"
@@ -380,8 +380,8 @@
                 @click="followModalTab = 'following'"
               >Đang theo dõi</button>
             </div>
-            <button type="button" class="fm-close" aria-label="Đóng" @click="followModalOpen = false"><IconLine name="x" /></button>
-          </header>
+            <button type="button" class="fm-close" aria-label="Đóng" @click="followModalOpen = false"><IconLine name="x" aria-hidden="true" /></button>
+          </div>
           <div
             class="fm-body"
             role="tabpanel"

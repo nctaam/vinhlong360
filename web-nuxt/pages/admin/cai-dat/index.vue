@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Cài đặt trang</h1>
-        <p class="cs-subtitle">Quản lý các yếu tố trên website mà không cần code</p>
+        <p class="cs-subtitle">Quản lý nội dung và hiển thị của website trực tiếp trên giao diện</p>
       </div>
     </div>
 
@@ -40,7 +40,9 @@
     </div>
 
     <!-- Kết quả tìm kiếm: danh sách phẳng -->
-    <div v-else-if="query" class="cs-grid">
+    <section v-else-if="query" aria-label="Kết quả tìm kiếm cài đặt">
+      <h2 class="sr-only">Kết quả tìm kiếm cài đặt</h2>
+      <div class="cs-grid">
       <NuxtLink
         v-for="(cat, i) in flatMatches"
         :key="cat.slug"
@@ -55,7 +57,8 @@
         </div>
         <span class="cs-arrow" aria-hidden="true">›</span>
       </NuxtLink>
-    </div>
+      </div>
+    </section>
 
     <!-- Mặc định: nhóm theo lĩnh vực -->
     <template v-else>
@@ -95,16 +98,16 @@ useHead({ title: 'Cài đặt — Admin' })
 interface Category { slug: string; icon: string; title: string; desc: string; group: string }
 
 const categories: Category[] = [
-  { slug: 'thuong-hieu', icon: 'wand', title: 'Thương hiệu', desc: 'Tên trang, slogan, ảnh OG', group: 'brand' },
-  { slug: 'seo', icon: 'search', title: 'SEO', desc: 'Tiêu đề, mô tả, theme color', group: 'brand' },
+  { slug: 'thuong-hieu', icon: 'wand', title: 'Thương hiệu', desc: 'Tên trang, khẩu hiệu, ảnh chia sẻ', group: 'brand' },
+  { slug: 'seo', icon: 'search', title: 'SEO', desc: 'Tiêu đề, mô tả, màu giao diện', group: 'brand' },
   { slug: 'giao-dien', icon: 'sliders', title: 'Giao diện', desc: 'Màu sắc tùy chỉnh', group: 'brand' },
-  { slug: 'dieu-huong', icon: 'compass', title: 'Điều hướng', desc: 'Menu chính (thêm/xoá/sắp xếp)', group: 'structure' },
-  { slug: 'footer', icon: 'clipboard-list', title: 'Footer', desc: 'Cột footer, copyright, disclaimer', group: 'structure' },
+  { slug: 'dieu-huong', icon: 'compass', title: 'Điều hướng', desc: 'Thanh điều hướng chính (thêm/xoá/sắp xếp)', group: 'structure' },
+  { slug: 'footer', icon: 'clipboard-list', title: 'Chân trang', desc: 'Cột chân trang, bản quyền, miễn trừ trách nhiệm', group: 'structure' },
   { slug: 'danh-muc', icon: 'tag', title: 'Danh mục', desc: 'Biểu tượng & nhãn loại, khu vực', group: 'structure' },
-  { slug: 'trang-chu', icon: 'home', title: 'Trang chủ', desc: 'Hero, pills, quick links, CTA', group: 'content' },
-  { slug: 'trang', icon: 'file-text', title: 'Nội dung trang', desc: 'Hero & SEO từng trang', group: 'content' },
-  { slug: 'thong-bao', icon: 'megaphone', title: 'Thông báo', desc: 'Banner trên đầu trang', group: 'content' },
-  { slug: 'chao-mung', icon: 'heart', title: 'Bảng chào mừng', desc: 'Onboarding khách lần đầu', group: 'content' },
+  { slug: 'trang-chu', icon: 'home', title: 'Trang chủ', desc: 'Đầu trang, thẻ gợi ý, lối tắt, nút hành động', group: 'content' },
+  { slug: 'trang', icon: 'file-text', title: 'Nội dung trang', desc: 'Đầu trang & SEO từng trang', group: 'content' },
+  { slug: 'thong-bao', icon: 'megaphone', title: 'Thông báo', desc: 'Thông báo trên đầu trang', group: 'content' },
+  { slug: 'chao-mung', icon: 'heart', title: 'Bảng chào mừng', desc: 'Hướng dẫn khách truy cập lần đầu', group: 'content' },
   { slug: 'tinh-nang', icon: 'sliders', title: 'Tính năng', desc: 'Bật/tắt khối nội dung', group: 'features' },
   { slug: 'tuyen-duong', icon: 'route', title: 'Tuyến đường', desc: 'Dữ liệu tuyến gợi ý', group: 'features' },
   { slug: 'chat-ai', icon: 'message', title: 'Chat & AI', desc: 'Tiêu đề, gợi ý, minh bạch AI', group: 'features' },
@@ -128,9 +131,9 @@ const groups = computed(() =>
 
 // Lối tắt: 3 tác vụ hay dùng nhất
 const quickLinks = [
-  { slug: 'trang-chu', icon: 'home', label: 'Sửa Hero trang chủ' },
+  { slug: 'trang-chu', icon: 'home', label: 'Sửa đầu trang chủ' },
   { slug: 'seo', icon: 'search', label: 'Mặc định SEO' },
-  { slug: 'dieu-huong', icon: 'compass', label: 'Menu điều hướng' },
+  { slug: 'dieu-huong', icon: 'compass', label: 'Thanh điều hướng' },
 ]
 
 // Tìm kiếm phía client (khớp tiêu đề + mô tả)
@@ -178,7 +181,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 .cs-chip {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; padding: 6px 14px; border-radius: 999px;
+  min-height: 44px; padding: 6px 14px; border-radius: var(--radius-full);
   background: var(--bg-alt, rgba(var(--black-rgb),.03)); border: .5px solid var(--line);
   color: inherit; text-decoration: none;
   font-size: .8rem; font-weight: 500; line-height: var(--leading-snug);
@@ -196,7 +199,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 .cs-search-input {
   width: 100%; min-height: 44px; padding: 10px 14px 10px 40px;
-  border-radius: 12px; border: .5px solid var(--line);
+  border-radius: var(--radius-surface); border: .5px solid var(--line);
   background: var(--bg); color: inherit; font-size: .9rem;
   transition: border-color .2s, box-shadow .2s;
 }
@@ -222,9 +225,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 .cs-group-icon { font-size: 1rem; }
 .cs-group-count {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-full);
   background: var(--bg-alt, rgba(var(--black-rgb),.05)); border: .5px solid var(--line);
   font-size: .7rem; font-weight: 600; letter-spacing: 0; color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .cs-grid {
@@ -233,7 +237,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 .cs-card {
   display: flex; align-items: center; gap: var(--space-4);
-  padding: var(--space-5); border-radius: 14px;
+  padding: var(--space-5); border-radius: var(--radius-surface);
   background: var(--bg); border: .5px solid var(--line);
   text-decoration: none; color: inherit; min-height: 80px;
   animation: cs-fade-in .4s var(--ease-soft) both;

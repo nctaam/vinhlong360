@@ -22,7 +22,7 @@
             @input="localValues[field.key] = ($event.target as HTMLInputElement).value" class="sf-color-picker" />
           <input type="text" :value="localValues[field.key]" class="sf-color-hex"
             placeholder="rgb(var(--black-rgb))" :aria-label="`${field.label} (mã hex)`" @input="localValues[field.key] = ($event.target as HTMLInputElement).value" />
-          <button v-if="localValues[field.key]" type="button" class="sf-color-clear" @click="localValues[field.key] = ''" title="Xoá (dùng mặc định)" aria-label="Xoá màu (dùng mặc định)"><IconLine name="x" /></button>
+          <button v-if="localValues[field.key]" type="button" class="sf-color-clear" @click="localValues[field.key] = ''" title="Xoá (dùng mặc định)" aria-label="Xoá màu (dùng mặc định)"><IconLine name="x" aria-hidden="true" /></button>
         </div>
       </template>
 
@@ -56,13 +56,13 @@
       </template>
 
       <template v-else-if="field.input_type === 'json' || field.input_type === 'repeater'">
-        <textarea :id="`sf-${field.key}`" v-model="jsonTexts[field.key]" rows="8" class="sf-textarea sf-json"
+        <textarea :id="`sf-${field.key}`" v-model="jsonTexts[field.key]" rows="8" spellcheck="false" class="sf-textarea sf-json"
           :class="{ 'sf-json-invalid': jsonErrors[field.key] }" @blur="validateJson(field.key)"></textarea>
         <small v-if="jsonErrors[field.key]" class="sf-json-error">{{ jsonErrors[field.key] }}</small>
       </template>
 
       <template v-else-if="field.input_type === 'url'">
-        <input :id="`sf-${field.key}`" type="url" v-model="localValues[field.key]" class="sf-input" placeholder="https://…" />
+        <input :id="`sf-${field.key}`" type="url" spellcheck="false" v-model="localValues[field.key]" class="sf-input" placeholder="https://…" />
         <img v-if="asString(localValues[field.key]) && isImageUrl(asString(localValues[field.key]))" :src="asString(localValues[field.key])" class="sf-url-preview" alt="Ảnh xem trước" width="120" height="80" loading="lazy" decoding="async" @error="(e: Event) => ((e.target as HTMLImageElement).style.opacity = '.15')" />
       </template>
 

@@ -151,7 +151,7 @@
         Cần <strong>mua sỉ nông sản theo mùa</strong> hoặc kết nối HTX / nhà vườn?
         Liên hệ trực tiếp cơ sở ở mỗi mục.
       </div>
-      <NuxtLink to="/lien-he" class="b2b-callout-link">Gửi yêu cầu <IconLine name="arrow-right" class="b2b-arrow" /></NuxtLink>
+      <NuxtLink to="/lien-he" class="b2b-callout-link">Gửi yêu cầu <IconLine name="arrow-right" class="b2b-arrow" aria-hidden="true" /></NuxtLink>
     </aside>
 
     <!-- Editorial -->
@@ -171,7 +171,7 @@
         :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/am-thuc', label: 'Ẩm thực địa phương' }]"
       />
 
-      <div class="sediment-head"><h2>Mười hai tháng, một nhịp sông</h2></div>
+      <div class="sediment-head"><h2>Lịch mùa vụ 12 tháng</h2></div>
       <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem đặc sản và lễ hội từng tháng — tháng {{ month }} đang được đánh dấu nổi bật.</p>
 
       <!-- NEW: season timeline — turns the closing almanac summary into a
@@ -745,7 +745,7 @@ useHead(() => {
 .timeline-caption { color: var(--muted); font-size: var(--text-sm); margin-top: calc(-1 * var(--space-2)); }
 .season-almanac-summary { margin-top: var(--space-4); }
 
-/* ── NEW: season timeline — "Mười hai tháng, một nhịp sông" (§1.3) ──
+/* ── Season timeline — Lịch mùa vụ 12 tháng (§1.3) ──
    A single horizontal bar spanning Jan→Dec, colored by quarter, with the
    current month as a live marker. Linear echo of the ring's logic — a
    second, calmer instrument (no looping motion of its own; the only

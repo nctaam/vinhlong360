@@ -988,7 +988,7 @@ await plannerAsyncData
 .optimize-route-btn { white-space: nowrap; }
 .stop-card-actions .btn-icon-sm { min-width: 44px; min-height: 44px; }
 @media (pointer: coarse) { .stop-card-actions .btn-icon-sm { min-width: 44px; min-height: 44px; } }
-.picker-list { max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.picker-list { max-height: 50vh; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .picker-list::-webkit-scrollbar { width: 6px; }
 .picker-list::-webkit-scrollbar-track { background: transparent; }
 .picker-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--radius-control); }

@@ -918,4 +918,108 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/admin/danh-ba.vue')).not.toContain('<h3 class="db-form-title">')
     expect(readWeb('pages/admin/cai-dat/trang/index.vue')).toContain('<h2>{{ p.title }}</h2>')
   })
+
+  it('Stage 20: unifies all remaining dialogs on useModalA11y/inert, closes dvh/focus-visible/dark-select/popover-motion/radius gaps, removes dead code & finishes admin plain Vietnamese', () => {
+    // 1. All remaining public & planner dialogs use shared useModalA11y (focus trap, Escape, scroll lock, inert where teleported)
+    const pocketPass = readWeb('components/PocketPassModal.vue')
+    expect(pocketPass).toContain('useModalA11y(isOpen, containerRef, { onClose: closeModal, inertBackground: true })')
+    expect(pocketPass).toContain('max-height: 88dvh;')
+    expect(pocketPass).toContain('In hoặc lưu thẻ PDF')
+
+    const searchDrawer = readWeb('components/SearchDrawer.vue')
+    expect(searchDrawer).toContain('useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true })')
+    expect(searchDrawer).toContain('Chỉ mục điểm đến &amp; khu vực')
+
+    const mobilePass = readWeb('components/planner/PlannerMobilePassModal.vue')
+    expect(mobilePass).toContain('useModalA11y(isOpen, modalRef, { onClose: close })')
+    expect(mobilePass).not.toContain('<header class="planner-pass-modal__head">')
+    expect(mobilePass).not.toContain('<footer class="planner-pass-modal__foot">')
+    expect(mobilePass).toContain('Đường dây nóng')
+    expect(mobilePass).not.toContain('· Hotline')
+
+    const stopPicker = readWeb('components/planner/PlannerStopPickerModal.vue')
+    expect(stopPicker).toContain("useModalA11y(isOpen, dialogRef, { onClose: () => emit('close') })")
+    expect(stopPicker).toContain(':aria-pressed="category === cat.key"')
+    expect(stopPicker).toContain('enterkeyhint="search"')
+
+    const studio = readWeb('components/planner/PlannerSmartStudio.vue')
+    expect(studio).toContain('useModalA11y(qrModalOpen, qrDialogRef, { onClose: () => { qrModalOpen.value = false } })')
+    expect(studio).not.toContain('Sao chép link')
+    expect(studio).toContain('Sao chép liên kết')
+    expect(studio).toContain('aria-haspopup="menu"')
+
+    const profile = readWeb('pages/nguoi-dung/[id].vue')
+    expect(profile).not.toContain('<header class="fm-head">')
+    expect(profile).toContain('<div class="fm-head">')
+
+    // 2. Web Interface Guidelines: native dark <select>, :focus-visible, dvh, popover origin/reduced-motion, semantic radius & dead code cleanup
+    const baseCss = readWeb('assets/css/base.css')
+    expect(baseCss).toContain('select option, select optgroup { background-color: var(--card); color: var(--ink); }')
+    expect(baseCss).toContain('max-height: min(85dvh, calc(100dvh - 140px));')
+    expect(baseCss).toContain('transform-origin: top right;')
+    expect(baseCss).toContain('transform-origin: bottom left;')
+    expect(baseCss).toContain('.thread-menu, .thread-repost-menu, .chat-panel-msgs .cmsg { animation: none; }')
+
+    expect(readWeb('assets/css/shell.css')).toContain('border-radius: calc(var(--radius-control) / 2);')
+    expect(readWeb('components/SourceTrustDrawer.vue')).toContain('max-height: min(88dvh, 760px);')
+    expect(readWeb('components/WhyThisDrawer.vue')).toContain('max-height: min(88dvh, 760px);')
+    expect(readWeb('pages/403.vue')).toContain('min-height: min(72dvh, 760px);')
+    expect(readWeb('pages/tao-lich-trinh.vue')).toContain('max-height: 50dvh;')
+    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('min-height: clamp(19rem, 44dvh, 30rem);')
+    expect(readWeb('pages/lich-trinh/[id].vue')).toContain('height: clamp(240px, 50dvh, 400px);')
+    expect(readWeb('pages/lich-trinh/[id].vue')).toContain('height: clamp(200px, 45dvh, 300px);')
+
+    const home = readWeb('pages/index.vue')
+    expect(home).not.toContain('function onImgError')
+    expect(home).not.toContain('Chào mừng trở lại!')
+
+    const seasonal = readWeb('pages/theo-mua.vue')
+    expect(seasonal).not.toContain('Mười hai tháng, một nhịp sông')
+    expect(seasonal).toContain('Lịch mùa vụ 12 tháng')
+
+    // 3. Admin WCAG 2.2 fixes (no dead href="#", valid heading order, valid label, no dialog <header>, spellcheck) & plain Vietnamese
+    const adminIndex = readWeb('pages/admin/index.vue')
+    expect(adminIndex).toContain('<h1>Tổng quan quản trị</h1>')
+    expect(adminIndex).not.toContain('Ops cockpit')
+    expect(adminIndex).not.toContain('bấm "Làm mới"')
+    expect(adminIndex).toContain('bấm “Làm mới”')
+
+    const dq = readWeb('pages/admin/data-quality.vue')
+    expect(dq).not.toContain("url.startsWith('http') ? url : '#'")
+    expect(dq).not.toContain('Entity public')
+    expect(dq).not.toContain('Queue cache:')
+    expect(dq).not.toContain('>Auto-apply<')
+
+    const ai = readWeb('pages/admin/ai.vue')
+    expect(ai).not.toContain('>Response Times<')
+    expect(ai).not.toContain('>Trigger Learn<')
+    expect(ai).not.toContain('>Reload KB<')
+
+    const settingsIndex = readWeb('pages/admin/cai-dat/index.vue')
+    expect(settingsIndex).toContain('<h2 class="sr-only">Kết quả tìm kiếm cài đặt</h2>')
+    expect(settingsIndex).not.toContain('mà không cần code')
+    expect(settingsIndex).not.toContain('\r\n')
+
+    const settingsFooter = readWeb('pages/admin/cai-dat/footer.vue')
+    expect(settingsFooter).toContain('<h1>Chân trang</h1>')
+    expect(settingsFooter).not.toContain('emoji + tên + URL')
+    expect(settingsFooter).not.toContain('\r\n')
+
+    const kbyg = readWeb('components/admin/AdminEntityKbygEditor.vue')
+    expect(kbyg).not.toContain('<label class="form-label" id="kbyg-amenities-label">')
+    expect(kbyg).toContain('<span class="form-label" id="kbyg-amenities-label">Tiện ích</span>')
+    expect(kbyg).not.toContain('(KBYG)')
+
+    const adminUsers = readWeb('pages/admin/users.vue')
+    expect(adminUsers).not.toContain('<header class="ud-head">')
+    expect(adminUsers).not.toContain('>Role<')
+    expect(adminUsers).toContain(':aria-pressed="roleFilter === \'user\'"')
+
+    const auditLog = readWeb('pages/admin/nhat-ky.vue')
+    expect(auditLog).toContain('<th scope="col">Đường dẫn</th>')
+    expect(auditLog).not.toContain('<th scope="col">Path</th>')
+
+    const settingsForm = readWeb('components/admin/SettingsForm.vue')
+    expect(settingsForm).toContain('type="url" spellcheck="false"')
+  })
 })

@@ -923,7 +923,7 @@ if (itinerary.value && !itinerary.value.error) {
   font-weight: var(--weight-semibold);
   margin-bottom: var(--space-3);
 }
-.route-map { height: clamp(240px, 50vh, 400px); border-radius: var(--radius-sheet); overflow: hidden; border: .5px solid var(--line); box-shadow: var(--shadow-sm); transition: box-shadow .35s var(--ease-out-expo); }
+.route-map { height: clamp(240px, 50vh, 400px); height: clamp(240px, 50dvh, 400px); border-radius: var(--radius-sheet); overflow: hidden; border: .5px solid var(--line); box-shadow: var(--shadow-sm); transition: box-shadow .35s var(--ease-out-expo); }
 .route-map-wrap { position: relative; }
 /* Designed loading placeholder: shimmer surface + gentle pulse */
 .route-map-loading {
@@ -936,7 +936,7 @@ if (itinerary.value && !itinerary.value.error) {
 }
 @keyframes routeMapShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 .route-map:hover { box-shadow: var(--shadow-md); }
-@media (max-width: 640px) { .route-map { height: clamp(200px, 45vh, 300px); } }
+@media (max-width: 640px) { .route-map { height: clamp(200px, 45vh, 300px); height: clamp(200px, 45dvh, 300px); } }
 
 /* Route loading shimmer */
 /* Nâng đáy opacity .6 → .82: ở .6 thì --muted trộn với nền tối tụt dưới ngưỡng

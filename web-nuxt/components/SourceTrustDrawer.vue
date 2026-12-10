@@ -266,7 +266,7 @@ useModalA11y(openState, drawerEl, { onClose: () => emit('close') })
 .trust-drawer-enter-from .trust-drawer, .trust-drawer-leave-to .trust-drawer { transform: translateX(24px); }
 @media (max-width: 640px) {
   .trust-overlay { align-items: flex-end; }
-  .trust-drawer { width: 100%; height: auto; max-height: min(88vh, 760px); padding: var(--space-6) var(--space-4) var(--space-4); border-left: 0; border-top: 1px solid var(--line); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; box-shadow: 0 -18px 44px rgba(var(--black-rgb), .2); }
+  .trust-drawer { width: 100%; height: auto; max-height: min(88vh, 760px); max-height: min(88dvh, 760px); padding: var(--space-6) var(--space-4) var(--space-4); border-left: 0; border-top: 1px solid var(--line); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; box-shadow: 0 -18px 44px rgba(var(--black-rgb), .2); }
   .trust-primary-wrap { bottom: calc(-1 * var(--space-4)); margin-right: calc(-1 * var(--space-4)); margin-bottom: calc(-1 * var(--space-4)); margin-left: calc(-1 * var(--space-4)); padding-right: var(--space-4); padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); padding-left: var(--space-4); }
   .trust-drawer-enter-from .trust-drawer, .trust-drawer-leave-to .trust-drawer { transform: translateY(24px); }
 }

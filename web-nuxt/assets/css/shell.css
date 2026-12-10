@@ -1796,7 +1796,7 @@ html[data-reduced-motion="true"] .public-shell-catalog-button .line-icon {
 .admin-command-trigger kbd {
   padding: 4px 6px;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: calc(var(--radius-control) / 2);
   background: var(--color-surface-subtle);
   color: var(--color-text-muted);
   font: 600 .66rem/1 var(--font-sans);

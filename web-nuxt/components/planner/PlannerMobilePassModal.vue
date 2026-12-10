@@ -1,6 +1,7 @@
 <template>
   <div
     v-if="open"
+    ref="modalRef"
     class="planner-pass-modal"
     role="dialog"
     aria-modal="true"
@@ -8,7 +9,7 @@
   >
     <div class="planner-pass-modal__backdrop" aria-hidden="true" @click="close" />
     <div class="planner-pass-modal__sheet">
-      <header class="planner-pass-modal__head">
+      <div class="planner-pass-modal__head">
         <div class="planner-pass-modal__brand">
           <div class="planner-pass-modal__badge-row">
             <span class="planner-pass-modal__pill">Thẻ lịch trình</span>
@@ -27,7 +28,7 @@
         >
           <IconLine name="x" aria-hidden="true" />
         </button>
-      </header>
+      </div>
 
       <div class="planner-pass-modal__card">
         <div class="planner-pass-modal__meta">
@@ -60,10 +61,10 @@
         </div>
       </div>
 
-      <footer class="planner-pass-modal__foot">
+      <div class="planner-pass-modal__foot">
         <button type="button" class="planner-pass-modal__btn-print" @click="copyOfflineText">
           <IconLine name="copy" aria-hidden="true" />
-          <span>{{ copied ? 'Đã chép địa chỉ' : 'Chép địa chỉ & SĐT' }}</span>
+          <span role="status" aria-live="polite">{{ copied ? 'Đã chép địa chỉ' : 'Chép địa chỉ & SĐT' }}</span>
         </button>
         <button type="button" class="planner-pass-modal__btn-print" @click="printPass">
           <IconLine name="printer" aria-hidden="true" />
@@ -72,20 +73,20 @@
         <button type="button" class="planner-pass-modal__btn-done" @click="close">
           <span>Xong</span>
         </button>
-      </footer>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '~/utils/provinceConfig'
 
 const supportHotline = PROVINCE_EMERGENCY_HOTLINES.find(h => h.phone.includes('3822 188')) || PROVINCE_EMERGENCY_HOTLINES[0]
 const supportNoteTitle = PROVINCE_CONFIG.offlineFieldNotes?.notes?.[0]?.title
 const supportHeadline = supportNoteTitle
-  ? `${supportNoteTitle} (24/7) · Hotline ${supportHotline?.phone || '114'}.`
-  : `${supportHotline?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Hotline ${supportHotline?.phone || '114'}.`
+  ? `${supportNoteTitle} (24/7) · Đường dây nóng ${supportHotline?.phone || '114'}.`
+  : `${supportHotline?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Đường dây nóng ${supportHotline?.phone || '114'}.`
 
 const props = defineProps<{
   open: boolean
@@ -97,11 +98,15 @@ const emit = defineEmits<{
   (e: 'update:open', val: boolean): void
 }>()
 
+const modalRef = ref<HTMLElement | null>(null)
+const isOpen = computed(() => props.open)
 const copied = ref(false)
 
 function close() {
   emit('update:open', false)
 }
+
+useModalA11y(isOpen, modalRef, { onClose: close })
 
 function printPass() {
   if (typeof window !== 'undefined') window.print()

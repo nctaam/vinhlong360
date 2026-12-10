@@ -5,7 +5,7 @@
         <h1>Knowledge Agent</h1>
         <p class="ai-subtitle">Giám sát mô hình ngôn ngữ, bộ nhớ đệm, chi phí và các phân hệ</p>
       </div>
-      <button type="button" class="admin-refresh" :disabled="refreshing" @click="refreshAll"><span :class="{ 'refresh-spin': refreshing }"><IconLine name="rotate-cw" /></span> Làm mới</button>
+      <button type="button" class="admin-refresh" :disabled="refreshing" @click="refreshAll"><span :class="{ 'refresh-spin': refreshing }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới</button>
     </div>
 
     <div v-if="!health && !healthError" class="admin-loading" role="status" aria-label="Đang tải trạng thái agent"><div class="spinner"></div></div>
@@ -18,42 +18,42 @@
     <!-- Health Status -->
     <div class="stat-grid">
       <div class="stat-card">
-        <div class="stat-icon" :style="{ background: statusBg, color: statusColor }"><IconLine name="zap" /></div>
+        <div class="stat-icon" :style="{ background: statusBg, color: statusColor }" aria-hidden="true"><IconLine name="zap" /></div>
         <div>
           <div class="stat-value" :style="{ color: statusColor }">{{ health?.status || '—' }}</div>
           <div class="stat-label">Trạng thái</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-blue"><IconLine name="send" /></div>
+        <div class="stat-icon si-blue" aria-hidden="true"><IconLine name="send" /></div>
         <div>
           <div class="stat-value">{{ health?.version || '—' }}</div>
           <div class="stat-label">Phiên bản</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-purple"><IconLine name="cpu" /></div>
+        <div class="stat-icon si-purple" aria-hidden="true"><IconLine name="cpu" /></div>
         <div>
           <div class="stat-value ai-model-val">{{ health?.model || health?.llm_api || '—' }}</div>
-          <div class="stat-label">Model / API</div>
+          <div class="stat-label">Mô hình / API</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-orange"><IconLine name="clock" /></div>
+        <div class="stat-icon si-orange" aria-hidden="true"><IconLine name="clock" /></div>
         <div>
           <div class="stat-value">{{ uptime }}</div>
-          <div class="stat-label">Uptime</div>
+          <div class="stat-label">Thời gian chạy</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-green"><IconLine name="globe" /></div>
+        <div class="stat-icon si-green" aria-hidden="true"><IconLine name="globe" /></div>
         <div>
           <div class="stat-value">{{ health?.entities || '—' }}</div>
-          <div class="stat-label">Entities (KB)</div>
+          <div class="stat-label">Mục tri thức</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-teal"><IconLine name="database" /></div>
+        <div class="stat-icon si-teal" aria-hidden="true"><IconLine name="database" /></div>
         <div>
           <div class="stat-value">{{ health?.memory_mb || '—' }} MB</div>
           <div class="stat-label">Bộ nhớ</div>
@@ -63,7 +63,7 @@
 
     <!-- Cache Stats -->
     <div v-if="health?.cache" class="ai-section">
-      <h2 class="admin-section-title">Cache</h2>
+      <h2 class="admin-section-title">Bộ nhớ đệm</h2>
       <div class="ai-cache-row">
         <div class="ai-ring-wrap">
           <svg class="ai-ring" viewBox="0 0 80 80" aria-hidden="true">
@@ -78,21 +78,21 @@
           </svg>
           <div class="ai-ring-center">
             <span class="ai-ring-val" :style="{ color: hitRate >= 70 ? 'var(--success)' : hitRate >= 40 ? 'var(--warning)' : 'var(--danger)' }">{{ hitRate }}%</span>
-            <span class="ai-ring-lbl">hit rate</span>
+            <span class="ai-ring-lbl">tỉ lệ trúng</span>
           </div>
         </div>
         <div class="ai-metrics ai-metrics-col">
           <div class="ai-metric">
             <span class="ai-metric-val">{{ health.cache.size || 0 }}</span>
-            <span class="ai-metric-lbl">Entries</span>
+            <span class="ai-metric-lbl">Mục lưu</span>
           </div>
           <div class="ai-metric">
             <span class="ai-metric-val ai-metric-val--success">{{ health.cache.hits || 0 }}</span>
-            <span class="ai-metric-lbl">Hits</span>
+            <span class="ai-metric-lbl">Trúng đệm</span>
           </div>
           <div class="ai-metric">
             <span class="ai-metric-val ai-metric-val--danger">{{ health.cache.misses || 0 }}</span>
-            <span class="ai-metric-lbl">Misses</span>
+            <span class="ai-metric-lbl">Trượt đệm</span>
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@
       <div class="ai-dq-row">
         <div class="ai-dq-bar-wrap">
           <div class="ai-dq-bar-label">
-            <span>Coverage</span>
+            <span>Độ phủ dữ liệu</span>
             <span class="ai-dq-bar-pct" :style="{ color: dataQualityCoverage >= 80 ? 'var(--success)' : 'var(--warning)' }">{{ dataQualityCoverage }}%</span>
           </div>
           <div class="ai-dq-track">
@@ -113,14 +113,14 @@
         </div>
         <div class="ai-metric">
           <span class="ai-metric-val">{{ missingSummary }}</span>
-          <span class="ai-metric-lbl">Thiếu summary</span>
+          <span class="ai-metric-lbl">Thiếu tóm tắt</span>
         </div>
       </div>
     </div>
 
     <!-- Response Times -->
     <div v-if="health?.response_times" class="ai-section">
-      <h2 class="admin-section-title">Response Times</h2>
+      <h2 class="admin-section-title">Thời gian phản hồi</h2>
       <div class="ai-metrics">
         <div class="ai-metric">
           <span class="ai-metric-val" :style="{ color: rtColor(health.response_times.avg_ms) }">
@@ -136,14 +136,14 @@
         </div>
         <div class="ai-metric">
           <span class="ai-metric-val">{{ health.response_times.total || 0 }}</span>
-          <span class="ai-metric-lbl">Tổng requests</span>
+          <span class="ai-metric-lbl">Tổng lượt gọi</span>
         </div>
       </div>
     </div>
 
     <!-- Errors -->
     <div v-if="health?.errors" class="ai-section">
-      <h2 class="admin-section-title">Errors</h2>
+      <h2 class="admin-section-title">Lỗi hệ thống</h2>
       <div class="ai-metrics">
         <div class="ai-metric">
           <span class="ai-metric-val" :style="{ color: (health.errors.total || 0) > 0 ? 'var(--danger)' : 'var(--success)' }">{{ health.errors.total || 0 }}</span>
@@ -183,7 +183,7 @@
         </div>
       </div>
       <p class="ai-cost-note">
-        <IconLine class="ai-cost-note-icon" name="info" />
+        <IconLine class="ai-cost-note-icon" name="info" aria-hidden="true" />
         <span>Agent tự động: <strong>{{ cost?.agent_budget?.enabled ? 'BẬT' : 'TẮT (mặc định)' }}</strong> —
         đổi qua .env AUTONOMOUS_AGENT_ENABLED + AUTONOMOUS_AGENT_MAX_CALLS_PER_DAY.</span>
       </p>
@@ -195,17 +195,17 @@
       <div class="ai-action-grid">
         <button type="button" class="ai-action-btn ai-action-primary" :disabled="triggerLoading" @click="triggerLearn">
           <span v-if="triggerLoading" class="ai-action-spinner" aria-hidden="true"></span>
-          <span v-else class="ai-action-icon"><IconLine name="cpu" /></span>
-          <span>{{ triggerLoading ? 'Đang chạy…' : 'Trigger Learn' }}</span>
+          <span v-else class="ai-action-icon" aria-hidden="true"><IconLine name="cpu" /></span>
+          <span>{{ triggerLoading ? 'Đang chạy…' : 'Chạy tự học' }}</span>
         </button>
         <button type="button" class="ai-action-btn ai-action-primary" :disabled="triageLoading" @click="triage">
           <span v-if="triageLoading" class="ai-action-spinner" aria-hidden="true"></span>
-          <span v-else class="ai-action-icon"><IconLine name="bot" /></span>
+          <span v-else class="ai-action-icon" aria-hidden="true"><IconLine name="bot" /></span>
           <span>{{ triageLoading ? 'Đang phân tích…' : 'Gợi ý ưu tiên' }}</span>
         </button>
         <button type="button" class="ai-action-btn ai-action-secondary" @click="reload">
-          <span class="ai-action-icon"><IconLine name="repeat" /></span>
-          <span>Reload KB</span>
+          <span class="ai-action-icon" aria-hidden="true"><IconLine name="repeat" /></span>
+          <span>Tải lại tri thức</span>
         </button>
       </div>
       <p v-if="triggerResult" class="ai-trigger-result" :class="{ 'ai-result-error': triggerResultIsError }" role="status" aria-live="polite">{{ triggerResult }}</p>

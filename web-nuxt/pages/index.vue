@@ -312,7 +312,7 @@ if (import.meta.client) {
     if (now && !prev && !greeted) {
       greeted = true
       const n = favorites.value.length
-      showToast(n ? `Chào mừng trở lại! Bạn có ${n} mục đã lưu.` : 'Chào mừng trở lại!', 'info')
+      showToast(n ? `Chào mừng trở lại. Bạn có ${n} mục đã lưu.` : 'Chào mừng trở lại.', 'info')
     }
   })
 }
@@ -534,12 +534,6 @@ onMounted(() => { if (homeError.value || !hasHomepageContent.value) refreshHome(
 await homeAsyncData
 function plannerAddPath(id: string | number) {
   return `/tao-lich-trinh?add=${encodeURIComponent(String(id))}`
-}
-
-function onImgError(e: Event | string) {
-  if (typeof e === 'string') return
-  const img = e.target as HTMLImageElement
-  img.style.display = 'none'
 }
 
 useSeoMeta({

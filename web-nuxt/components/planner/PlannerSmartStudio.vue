@@ -133,10 +133,11 @@
         </button>
 
         <!-- Map dropdown -->
-        <div class="ps-rel">
+        <div class="ps-rel" @keydown.escape="mapMenuOpen = false">
           <button
             type="button"
             class="btn btn-sm btn-outline"
+            aria-haspopup="menu"
             :aria-expanded="mapMenuOpen"
             @click="mapMenuOpen = !mapMenuOpen; exportMenuOpen = false; savedMenuOpen = false"
           >
@@ -170,10 +171,11 @@
         </div>
 
         <!-- Export & share dropdown -->
-        <div class="ps-rel">
+        <div class="ps-rel" @keydown.escape="exportMenuOpen = false">
           <button
             type="button"
             class="btn btn-sm btn-outline"
+            aria-haspopup="menu"
             :aria-expanded="exportMenuOpen"
             @click="exportMenuOpen = !exportMenuOpen; mapMenuOpen = false; savedMenuOpen = false"
           >
@@ -344,7 +346,7 @@
     />
 
     <!-- Lightweight Server-rendered QR Modal -->
-    <div v-if="qrModalOpen" class="ps-modal" role="dialog" aria-modal="true" aria-label="Chia sẻ mã QR" @click.self="qrModalOpen = false">
+    <div v-if="qrModalOpen" ref="qrDialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-label="Chia sẻ mã QR" @click.self="qrModalOpen = false">
       <div class="ps-card ps-qr">
         <div class="ps-between">
           <h3 class="ps-serif">Chia sẻ mã QR lịch trình</h3>
@@ -356,7 +358,7 @@
         <p class="ps-muted">Quét bằng camera điện thoại để mở trực tiếp lịch trình này.</p>
         <div class="ps-row ps-row--center ps-mt">
           <button type="button" class="btn btn-sm btn-primary" @click="copyShareLink">
-            <IconLine name="share" aria-hidden="true" /> Sao chép link
+            <IconLine name="share" aria-hidden="true" /> Sao chép liên kết
           </button>
           <button type="button" class="btn btn-sm btn-outline" @click="copyZaloText">
             <IconLine name="copy" aria-hidden="true" /> Chép gửi Zalo
@@ -479,6 +481,8 @@ const exportMenuOpen = ref(false)
 const mapMenuOpen = ref(false)
 const offlineModalOpen = ref(false)
 const qrModalOpen = ref(false)
+const qrDialogRef = ref<HTMLElement | null>(null)
+useModalA11y(qrModalOpen, qrDialogRef, { onClose: () => { qrModalOpen.value = false } })
 const focusedStopId = ref<string | null>(null)
 const dragIdx = ref<number | null>(null)
 const importFileEl = ref<HTMLInputElement | null>(null)
@@ -523,7 +527,7 @@ const exportMenuItems: Array<[string, string, () => unknown]> = [
   ['wifi', 'Xem khi mất mạng', () => { exportMenuOpen.value = false; offlineModalOpen.value = true }],
   ['share', 'Chia sẻ mã QR', () => { exportMenuOpen.value = false; qrModalOpen.value = true }],
   ['copy', 'Chép gửi Zalo / Messenger', () => runMenuAction(copyZaloText)],
-  ['share', 'Sao chép link chia sẻ', () => runMenuAction(copyShareLink)],
+  ['share', 'Sao chép liên kết chia sẻ', () => runMenuAction(copyShareLink)],
   ['plus', 'Tạo bản sao (Phương án B)', () => runMenuAction(() => saveCurrentPlan(true))],
   ['file-text', 'In / Xuất PDF', () => runMenuAction(() => typeof window !== 'undefined' && window.print())],
   ['calendar', 'Xuất lịch (.ics)', () => runMenuAction(exportIcs)],

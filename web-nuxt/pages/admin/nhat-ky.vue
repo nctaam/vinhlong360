@@ -6,14 +6,14 @@
         <p class="audit-subtitle">Lịch sử thao tác quản trị hệ thống</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchLog">
-        <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
+        <span :class="{ 'refresh-spin': loading }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới
       </button>
     </div>
 
     <div class="audit-filters">
-      <input v-model="search" class="input" placeholder="Tìm theo path hoặc actor…" aria-label="Tìm nhật ký" @input="applyFilter" />
-      <select v-model="methodFilter" class="input audit-select" aria-label="Lọc theo HTTP method" @change="applyFilterImmediate">
-        <option value="">Tất cả method</option>
+      <input v-model="search" class="input" placeholder="Tìm theo đường dẫn hoặc người thao tác…" aria-label="Tìm nhật ký" @input="applyFilter" />
+      <select v-model="methodFilter" class="input audit-select" aria-label="Lọc theo phương thức" @change="applyFilterImmediate">
+        <option value="">Tất cả phương thức</option>
         <option value="POST">POST</option>
         <option value="PUT">PUT</option>
         <option value="PATCH">PATCH</option>
@@ -21,7 +21,7 @@
       </select>
       <input v-model="dateFrom" type="date" class="input audit-date" aria-label="Từ ngày" @change="applyFilterImmediate" />
       <input v-model="dateTo" type="date" class="input audit-date" aria-label="Đến ngày" @change="applyFilterImmediate" />
-      <button type="button" class="btn btn-outline btn-sm" :disabled="!entries.length" @click="exportCSV">CSV</button>
+      <button type="button" class="btn btn-outline btn-sm" :disabled="!entries.length" @click="exportCSV">Xuất CSV</button>
     </div>
 
     <div v-if="loading" class="audit-skeleton" role="status" aria-label="Đang tải nhật ký">
@@ -39,9 +39,9 @@
           <thead>
             <tr>
               <th scope="col">Thời gian</th>
-              <th scope="col">Method</th>
-              <th scope="col">Path</th>
-              <th scope="col">Actor</th>
+              <th scope="col">Phương thức</th>
+              <th scope="col">Đường dẫn</th>
+              <th scope="col">Người thao tác</th>
               <th scope="col">IP</th>
             </tr>
           </thead>

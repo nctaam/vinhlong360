@@ -466,6 +466,7 @@ if (areaMeta) {
    Only the 3 regions that have an AI-gen image; strong scrim + white text keeps copy legible. ── */
 .cat-area-vinh-long, .cat-area-ben-tre, .cat-area-tra-vinh {
   min-height: clamp(19rem, 44vh, 30rem);
+  min-height: clamp(19rem, 44dvh, 30rem);
   display: flex; flex-direction: column; justify-content: flex-end;
   color: var(--white); border: none;
   background-image: var(--scrim-hero), var(--area-img);

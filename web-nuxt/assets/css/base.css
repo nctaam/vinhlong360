@@ -626,7 +626,7 @@ body.has-journey-bar .chat-fab {
   }
 }
 
-.chat-panel { position: fixed; bottom: calc(92px + env(safe-area-inset-bottom)); right: calc(24px + env(safe-area-inset-right)); z-index: var(--z-overlay); width: 400px; max-width: calc(100% - 32px); height: 520px; max-height: 85vh; max-height: min(85vh, calc(100dvh - 140px)); background: var(--glass-bg-heavy); backdrop-filter: var(--glass-heavy); -webkit-backdrop-filter: var(--glass-heavy); border: .5px solid rgba(var(--ink-rgb),.06); border-radius: var(--radius); box-shadow: var(--shadow-xl); display: flex; flex-direction: column; overflow: hidden; opacity: 0; transform: translateY(16px) scale(.95); transform-origin: bottom right; pointer-events: none; transition: opacity .25s var(--ease-out), transform .35s var(--ease-out-expo); }
+.chat-panel { position: fixed; bottom: calc(92px + env(safe-area-inset-bottom)); right: calc(24px + env(safe-area-inset-right)); z-index: var(--z-overlay); width: 400px; max-width: calc(100% - 32px); height: 520px; max-height: 85vh; max-height: min(85dvh, calc(100dvh - 140px)); background: var(--glass-bg-heavy); backdrop-filter: var(--glass-heavy); -webkit-backdrop-filter: var(--glass-heavy); border: .5px solid rgba(var(--ink-rgb),.06); border-radius: var(--radius); box-shadow: var(--shadow-xl); display: flex; flex-direction: column; overflow: hidden; opacity: 0; transform: translateY(16px) scale(.95); transform-origin: bottom right; pointer-events: none; transition: opacity .25s var(--ease-out), transform .35s var(--ease-out-expo); }
 .chat-panel:not(.show) { visibility: hidden; }
 .chat-panel.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 .chat-panel-head { background: var(--color-action); color: var(--color-on-action); padding: var(--space-3) var(--space-4); display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
@@ -697,8 +697,11 @@ a.thread-author:hover { color: var(--color-action); }
 .thread-more { background: none; border: none; padding: var(--space-1); cursor: pointer; color: var(--muted); border-radius: var(--radius-full); min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
 .thread-more:hover { background: var(--bg-alt); color: var(--ink); }
 .thread-more:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.thread-menu { position: absolute; right: 0; top: 48px; z-index: 10; background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-control); box-shadow: var(--shadow-md); padding: var(--space-1); min-width: 120px; animation: threadMenuIn .15s var(--ease-out); }
+.thread-menu { position: absolute; right: 0; top: 48px; z-index: 10; background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-control); box-shadow: var(--shadow-md); padding: var(--space-1); min-width: 120px; transform-origin: top right; animation: threadMenuIn .15s var(--ease-out); }
 @keyframes threadMenuIn { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .thread-menu, .thread-repost-menu, .chat-panel-msgs .cmsg { animation: none; }
+}
 .thread-menu button { display: block; width: 100%; text-align: left; background: none; border: none; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--ink); cursor: pointer; border-radius: var(--radius-control); min-height: 44px; transition: background .2s, color .2s; }
 .thread-menu button:hover { background: var(--bg-alt); }
 .thread-menu .menu-danger { color: var(--error); }
@@ -720,7 +723,7 @@ a.thread-author:hover { color: var(--color-action); }
 .thread-repost-embed { display: flex; flex-direction: column; gap: .2rem; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--bg-alt); text-decoration: none; color: var(--ink); min-width: 0; overflow-wrap: break-word; }
 .thread-repost-embed:hover { border-color: var(--color-action); }
 .thread-repost-wrap { position: relative; display: inline-flex; }
-.thread-repost-menu { position: absolute; left: 0; bottom: 48px; z-index: 10; background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-control); box-shadow: var(--shadow-md); padding: var(--space-1); min-width: 150px; animation: threadMenuIn .15s var(--ease-out); }
+.thread-repost-menu { position: absolute; left: 0; bottom: 48px; z-index: 10; background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-control); box-shadow: var(--shadow-md); padding: var(--space-1); min-width: 150px; transform-origin: bottom left; animation: threadMenuIn .15s var(--ease-out); }
 .thread-repost-menu button { display: block; width: 100%; text-align: left; background: none; border: none; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--ink); cursor: pointer; border-radius: var(--radius-control); min-height: 44px; transition: background .2s; }
 .thread-repost-menu button:hover { background: var(--bg-alt); }
 .thread-repost-menu button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
@@ -1115,6 +1118,7 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
 }
 html:not([data-theme]):not(.light), html[data-theme="nocturne"] { color-scheme: dark; }
 html.light, html[data-theme="parchment"] { color-scheme: light; }
+select option, select optgroup { background-color: var(--card); color: var(--ink); }
 
 /* Sàn 16px cho ô nhập trên thiết bị cảm ứng. Khối sàn chung ở
    base.css dùng bộ chọn TRẦN (input/select/textarea, độ đặc hiệu

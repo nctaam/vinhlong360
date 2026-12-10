@@ -6,48 +6,48 @@
         <p class="admin-muted dq-subtitle">Kiểm duyệt đề xuất cập nhật theo chính sách đối chiếu nguồn trước khi xuất bản dữ liệu công khai.</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="refreshAll(true)">
-        <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới
+        <span :class="{ 'refresh-spin': loading }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới
       </button>
     </div>
 
     <div v-if="summary" class="stat-grid dq-stats">
       <div class="stat-card">
-        <div class="stat-icon si-blue"><IconLine name="globe" /></div>
+        <div class="stat-icon si-blue" aria-hidden="true"><IconLine name="globe" /></div>
         <div>
           <div class="stat-value">{{ summary.data?.public_entities || 0 }}</div>
-          <div class="stat-label">Entity public</div>
+          <div class="stat-label">Mục công khai</div>
         </div>
       </div>
       <div class="stat-card warn">
-        <div class="stat-icon si-orange"><IconLine name="book" /></div>
+        <div class="stat-icon si-orange" aria-hidden="true"><IconLine name="book" /></div>
         <div>
           <div class="stat-value">{{ summary.data?.missing_source || 0 }}</div>
           <div class="stat-label">Thiếu nguồn</div>
         </div>
       </div>
       <div class="stat-card warn">
-        <div class="stat-icon si-orange"><IconLine name="pin" /></div>
+        <div class="stat-icon si-orange" aria-hidden="true"><IconLine name="pin" /></div>
         <div>
           <div class="stat-value">{{ summary.data?.missing_location || 0 }}</div>
           <div class="stat-label">Thiếu tọa độ</div>
         </div>
       </div>
       <div class="stat-card warn">
-        <div class="stat-icon si-orange"><IconLine name="landmark" /></div>
+        <div class="stat-icon si-orange" aria-hidden="true"><IconLine name="landmark" /></div>
         <div>
           <div class="stat-value">{{ summary.data?.missing_place_id_non_place || 0 }}</div>
-          <div class="stat-label">Thiếu placeId</div>
+          <div class="stat-label">Thiếu mã xã/phường</div>
         </div>
       </div>
       <div class="stat-card ok">
-        <div class="stat-icon si-green"><IconLine name="check-circle" /></div>
+        <div class="stat-icon si-green" aria-hidden="true"><IconLine name="check-circle" /></div>
         <div>
           <div class="stat-value">{{ summary.candidates?.auto_apply || 0 }}</div>
-          <div class="stat-label">Có thể auto-apply</div>
+          <div class="stat-label">Tự động áp dụng được</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-purple"><IconLine name="eye" /></div>
+        <div class="stat-icon si-purple" aria-hidden="true"><IconLine name="eye" /></div>
         <div>
           <div class="stat-value">{{ summary.candidates?.needs_review || 0 }}</div>
           <div class="stat-label">Cần duyệt</div>
@@ -56,7 +56,7 @@
     </div>
 
     <p v-if="summary?.cache?.exists" class="dq-cache-info">
-      Queue cache: {{ summary.cache.modified_at || 'unknown' }}
+      Bộ nhớ đệm hàng đợi: {{ summary.cache.modified_at || 'chưa rõ' }}
     </p>
 
     <JourneyActionRail
@@ -73,15 +73,15 @@
         <option value="">Tất cả loại</option>
         <option value="source">Nguồn</option>
         <option value="location">Tọa độ</option>
-        <option value="placeid">PlaceId</option>
-        <option value="accuracy">Accuracy</option>
-        <option value="relationship">Relationship</option>
+        <option value="placeid">Mã xã/phường</option>
+        <option value="accuracy">Độ chính xác</option>
+        <option value="relationship">Liên kết</option>
       </select>
       <select v-model="bucket" class="input" aria-label="Lọc theo trạng thái" @change="applyFilters">
         <option value="needs_review">Cần duyệt</option>
-        <option value="auto_apply">Auto-apply</option>
-        <option value="reject">Reject</option>
-        <option value="">Tất cả bucket</option>
+        <option value="auto_apply">Tự động áp dụng</option>
+        <option value="reject">Loại bỏ</option>
+        <option value="">Tất cả nhóm</option>
       </select>
       <span class="admin-help" data-tip="Tự động = đủ nguồn đối chiếu, áp dụng an toàn. Cần duyệt = cần quản trị viên kiểm tra. Loại = nguồn yếu hoặc trùng." tabindex="0" role="img" aria-label="Giải thích nhóm">?</span>
       <label v-if="pageAutoApplyIds.length" class="dq-select-all">
@@ -127,11 +127,11 @@
         <thead>
           <tr>
             <th scope="col" class="dq-th-checkbox"><span class="sr-only">Chọn</span></th>
-            <th scope="col" class="dq-th-sev">Mức<span class="admin-help" data-tip="Auto (xanh) = apply tự động. Duyệt (cam) = cần kiểm tra. Loại (đỏ) = bỏ qua." tabindex="0" role="img" aria-label="Giải thích mức">?</span></th>
-            <th scope="col">Entity</th>
-            <th scope="col">Field</th>
+            <th scope="col" class="dq-th-sev">Mức<span class="admin-help" data-tip="Tự động (xanh) = áp dụng tự động. Duyệt (cam) = cần kiểm tra. Loại (đỏ) = bỏ qua." tabindex="0" role="img" aria-label="Giải thích mức">?</span></th>
+            <th scope="col">Mục dữ liệu</th>
+            <th scope="col">Trường</th>
             <th scope="col">Đề xuất</th>
-            <th scope="col">Evidence</th>
+            <th scope="col">Nguồn chứng minh</th>
             <th scope="col">Lý do</th>
             <th scope="col">Quyết định</th>
           </tr>
@@ -157,14 +157,16 @@
             <td>{{ c.field }}</td>
             <td><code>{{ preview(c.suggested_value) }}</code></td>
             <td>
-              <a
-                v-for="url in (c.evidence_urls || []).slice(0, 2)"
-                :key="url"
-                :href="url.startsWith('http') ? url : '#'"
-                :title="url"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ host(url) }}</a>
+              <template v-for="url in (c.evidence_urls || []).slice(0, 2)" :key="url">
+                <a
+                  v-if="url.startsWith('http')"
+                  :href="url"
+                  :title="url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{ host(url) }}</a>
+                <span v-else :title="url">{{ host(url) }}</span>
+              </template>
               <span v-if="(c.evidence_urls || []).length > 2" class="dq-evidence-more" :title="(c.evidence_urls || []).slice(2).map((u: string) => host(u)).join(', ')">+{{ (c.evidence_urls || []).length - 2 }} nữa</span>
               <span v-if="!(c.evidence_urls || []).length">—</span>
             </td>

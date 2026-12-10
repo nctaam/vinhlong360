@@ -57,6 +57,7 @@ function openAllowedArea() {
 .access-denied-page {
   display: grid;
   min-height: min(72vh, 760px);
+  min-height: min(72dvh, 760px);
   padding: clamp(var(--space-8), 8vw, var(--space-16)) var(--page-gutter, var(--space-4));
   place-items: center;
   background: var(--bg);
