@@ -165,6 +165,7 @@
         @click.self="closeRoutePreview"
       >
         <div
+          ref="routePreviewDialog"
           class="route-preview-dialog"
           role="dialog"
           aria-modal="true"
@@ -423,6 +424,8 @@ function routeCover(r: RouteDef): string {
 }
 
 const previewRoute = ref<RouteDef | null>(null)
+const routePreviewDialog = ref<HTMLElement | null>(null)
+const isRoutePreviewOpen = computed(() => Boolean(previewRoute.value))
 const selectedStopIndex = ref(0)
 const currentPreviewStop = computed<RouteStop | null>(() => {
   if (!previewRoute.value || !previewRoute.value.stops) return null
@@ -437,6 +440,8 @@ function openRoutePreview(r: RouteDef) {
 function closeRoutePreview() {
   previewRoute.value = null
 }
+
+useModalA11y(isRoutePreviewOpen, routePreviewDialog, { onClose: closeRoutePreview, inertBackground: true })
 
 function stopCoords(index: number, total: number): [number, number] {
   if (total <= 1) return [300, 160]

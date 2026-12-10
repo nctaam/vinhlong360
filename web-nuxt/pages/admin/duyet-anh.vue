@@ -32,9 +32,9 @@
     </div>
     <template v-else>
       <!-- License legend: orient admins on which badges are safe to approve -->
-      <div v-if="queue.length" class="img-legend" aria-hidden="true">
-        <span class="img-legend-item"><span class="img-legend-dot img-legend-ok"></span> Giấy phép OK (CC0 / CC-BY / công cộng)</span>
-        <span class="img-legend-item"><span class="img-legend-dot img-legend-warn"></span> Không rõ — kiểm tra trước khi duyệt</span>
+      <div v-if="queue.length" class="img-legend">
+        <span class="img-legend-item"><span class="img-legend-dot img-legend-ok" aria-hidden="true"></span> Giấy phép OK (CC0 / CC-BY / công cộng)</span>
+        <span class="img-legend-item"><span class="img-legend-dot img-legend-warn" aria-hidden="true"></span> Không rõ — kiểm tra trước khi duyệt</span>
         <span class="admin-help" data-tip="% = độ khớp tên entity với tên ảnh Wikipedia. Dưới 60% thường sai — luôn xem ảnh gốc trước khi duyệt." tabindex="0" role="img" aria-label="Giải thích độ khớp">?</span>
       </div>
       <!-- Card grid: visual review needs the thumbnail front and centre -->
@@ -65,14 +65,12 @@
               <span
                 v-if="s.license" class="img-lic-badge" :class="{ 'lic-warn': !licenseLooksOk(s.license) }"
                 :title="licenseLooksOk(s.license) ? 'Giấy phép cho phép dùng (vẫn nên ghi nguồn nếu là CC-BY).' : 'Giấy phép chưa rõ — xác minh trước khi duyệt.'"
-                :aria-label="`Giấy phép ${s.license}${licenseLooksOk(s.license) ? ', cho phép dùng' : ', chưa rõ — cần xác minh'}`"
               >
                 {{ s.license }}
               </span>
               <span
                 v-else class="img-lic-badge lic-warn"
                 title="Không có thông tin giấy phép — không nên duyệt khi chưa xác minh nguồn."
-                aria-label="Không rõ giấy phép, cần xác minh nguồn"
               >không rõ giấy phép</span>
             </div>
             <div v-if="s.wp_title" class="img-detail">
@@ -333,7 +331,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .img-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .img-type-badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .7rem; font-weight: 600; background: rgba(var(--ink-rgb),.06); color: var(--muted); }
 .img-lic-badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .7rem; font-weight: 700; background: rgba(var(--color-action-rgb),.12); color: var(--color-success); }
-.img-lic-badge.lic-warn { background: rgba(var(--danger-rgb),.13); color: var(--error); }
+.img-lic-badge.lic-warn { background: var(--surface); border: 1px solid rgba(var(--danger-rgb),.38); color: var(--error); }
 .img-detail { font-size: .76rem; color: var(--muted); line-height: 1.4; }
 .img-detail-k { font-weight: 600; color: var(--ink); }
 .img-reject-note { color: var(--error); }

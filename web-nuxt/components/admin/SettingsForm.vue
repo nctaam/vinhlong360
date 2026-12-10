@@ -8,7 +8,7 @@
 
       <template v-if="field.input_type === 'toggle'">
         <label class="sf-toggle">
-          <input :id="`sf-${field.key}`" type="checkbox" :checked="!!localValues[field.key]"
+          <input :id="`sf-${field.key}`" type="checkbox" class="sr-only" :checked="!!localValues[field.key]"
             :aria-label="`${field.label}: ${localValues[field.key] ? 'Bật' : 'Tắt'}`"
             @change="localValues[field.key] = ($event.target as HTMLInputElement).checked" />
           <span class="sf-toggle-track"><span class="sf-toggle-thumb"></span></span>
@@ -429,7 +429,7 @@ const formatDate = formatDateVN
 
 /* ── Toggle ── */
 .sf-toggle { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; min-height: 44px; }
-.sf-toggle input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.sf-toggle input { position: absolute; width: 1px; height: 1px; min-block-size: 0; min-inline-size: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .sf-toggle input:focus-visible + .sf-toggle-track { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .sf-toggle-track {
   width: 51px; height: 31px; border-radius: 16px;

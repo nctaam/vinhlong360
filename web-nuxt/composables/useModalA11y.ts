@@ -22,7 +22,13 @@
  *   Đặt false cho panel KHÔNG phải modal — thứ nổi ở một góc, không backdrop,
  *   không chặn chuột. Khoá cuộn ở đó tạo ra trạng thái mâu thuẫn: trang vẫn
  *   bấm được bằng chuột nhưng không cuộn được.
+ * @param options.inertBackground cô lập gốc ứng dụng (`#__nuxt` gắn `inert`) khi
+ *   hộp thoại mở bên ngoài `#__nuxt` (ví dụ `<Teleport to="body">`), mặc định
+ *   theo `lockScroll`. Không áp dụng cho panel/drawer nằm bên trong `#__nuxt`.
  */
+const activeInertOwners = new Set<symbol>()
+let nuxtWasInertBeforeLock = false
+
 export function useModalA11y(
   isOpen: Ref<boolean>,
   modalRef: Ref<HTMLElement | any>,
@@ -34,12 +40,40 @@ export function useModalA11y(
     // đổi nữa. Hàm được gọi lại ở mỗi lần activate/deactivate.
     trapFocus?: boolean | (() => boolean)
     lockScroll?: boolean | (() => boolean)
+    inertBackground?: boolean | (() => boolean)
   } = {},
 ) {
-  const { onClose, trapFocus = true, lockScroll = true } = options
+  const { onClose, trapFocus = true, lockScroll = true, inertBackground = lockScroll } = options
   const wantsTrap = () => (typeof trapFocus === 'function' ? trapFocus() : trapFocus)
   const wantsLock = () => (typeof lockScroll === 'function' ? lockScroll() : lockScroll)
+  const wantsInert = () => (typeof inertBackground === 'function' ? inertBackground() : inertBackground)
+  const ownerId = Symbol('modal-a11y')
   let triggerEl: HTMLElement | null = null
+
+  function applyBackgroundInert() {
+    if (!import.meta.client || !wantsInert() || !isOpen.value) return
+    const nuxtRoot = document.getElementById('__nuxt') as (HTMLElement & { inert?: boolean }) | null
+    const modalEl = modalRef.value as HTMLElement | null
+    if (!nuxtRoot || !modalEl || nuxtRoot.contains(modalEl)) return
+    if (activeInertOwners.size === 0) {
+      nuxtWasInertBeforeLock = Boolean(nuxtRoot.inert || nuxtRoot.hasAttribute('inert'))
+    }
+    activeInertOwners.add(ownerId)
+    nuxtRoot.inert = true
+    nuxtRoot.setAttribute('inert', '')
+  }
+
+  function releaseBackgroundInert() {
+    if (!import.meta.client || !activeInertOwners.has(ownerId)) return
+    activeInertOwners.delete(ownerId)
+    if (activeInertOwners.size === 0) {
+      const nuxtRoot = document.getElementById('__nuxt') as (HTMLElement & { inert?: boolean }) | null
+      if (nuxtRoot && !nuxtWasInertBeforeLock) {
+        nuxtRoot.inert = false
+        nuxtRoot.removeAttribute('inert')
+      }
+    }
+  }
 
   const FOCUSABLE =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -88,6 +122,8 @@ export function useModalA11y(
     if (wantsLock()) document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', onKeydown)
     nextTick(() => {
+      if (!isOpen.value) return
+      applyBackgroundInert()
       if (modalRef.value && !modalRef.value.hasAttribute('tabindex')) {
         modalRef.value.setAttribute('tabindex', '-1')
       }
@@ -98,6 +134,8 @@ export function useModalA11y(
 
   function deactivate(restore = true) {
     if (!import.meta.client) return
+    // Gỡ inert TRƯỚC khi trả tiêu điểm vì trình duyệt từ chối focus() bên trong cây inert.
+    releaseBackgroundInert()
     // Điều kiện lockScroll phải bọc CẢ vế này, không chỉ vế activate. watch chạy
     // với immediate:true nên deactivate() nổ ngay lúc mount; ghi '' vô điều kiện
     // ở đây sẽ xoá trắng khoá cuộn mà một thành phần khác vừa đặt (panel nạp trễ

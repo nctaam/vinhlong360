@@ -85,7 +85,7 @@
               <td>{{ r.reporter_name || r.reporter_phone || '—' }}</td>
               <td>{{ r.target_type || r.ref_type || '—' }}</td>
               <td>
-                <NuxtLink v-if="targetLink(r)" :to="targetLink(r)" target="_blank" rel="noopener">{{ r.target_id || r.ref_id }}</NuxtLink>
+                <NuxtLink v-if="targetLink(r)" :to="targetLink(r)" target="_blank" rel="noopener" class="rpt-target-link">{{ r.target_id || r.ref_id }}</NuxtLink>
                 <span v-else>{{ r.target_id || r.ref_id || '—' }}</span>
               </td>
               <td class="rpt-reason-cell">
@@ -520,8 +520,9 @@ onMounted(() => fetchAll())
 
 /* ── Checkboxes / selected row ── */
 .rpt-th-check, .rpt-td-check { width: 36px; text-align: center; }
-.rpt-checkbox { width: 17px; height: 17px; cursor: pointer; accent-color: var(--color-action); padding: 13px; margin: -13px; box-sizing: content-box; }
+.rpt-checkbox { width: 24px; height: 24px; min-inline-size: 24px; cursor: pointer; accent-color: var(--color-action); }
 .rpt-checkbox:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.rpt-target-link { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 28px; min-block-size: 28px; padding-inline: var(--space-1); }
 .rpt-row-selected { background: rgba(var(--link-blue-rgb), .05); }
 
 /* ── Expandable reason ── */

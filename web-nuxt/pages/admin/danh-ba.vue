@@ -10,7 +10,7 @@
 
     <!-- Form -->
     <form class="db-form" @submit.prevent="create" @keydown.ctrl.enter.prevent="create" @keydown.meta.enter.prevent="create">
-      <h3 class="db-form-title">Thêm cơ quan mới</h3>
+      <h2 class="db-form-title">Thêm cơ quan mới</h2>
       <div class="db-form-grid">
         <label class="db-field">
           <span class="db-field-label">Tên cơ quan *</span>

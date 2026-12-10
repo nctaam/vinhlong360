@@ -56,24 +56,24 @@
       <table class="admin-table" aria-label="Danh sách người dùng">
         <thead>
           <tr>
-            <th scope="col">
-              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('display_name')" :aria-sort="ariaSort('display_name')" @click="toggleSort('display_name')">
+            <th scope="col" :aria-sort="ariaSort('display_name')">
+              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('display_name')" @click="toggleSort('display_name')">
                 Người dùng <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('display_name') }}</span>
               </button>
             </th>
             <th scope="col">SĐT</th>
-            <th scope="col">
-              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('role')" :aria-sort="ariaSort('role')" @click="toggleSort('role')">
+            <th scope="col" :aria-sort="ariaSort('role')">
+              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('role')" @click="toggleSort('role')">
                 Vai trò <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('role') }}</span>
               </button>
             </th>
-            <th scope="col">
-              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('is_banned')" :aria-sort="ariaSort('is_banned')" @click="toggleSort('is_banned')">
+            <th scope="col" :aria-sort="ariaSort('is_banned')">
+              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('is_banned')" @click="toggleSort('is_banned')">
                 Trạng thái <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('is_banned') }}</span>
               </button>
             </th>
-            <th scope="col">
-              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('created_at')" :aria-sort="ariaSort('created_at')" @click="toggleSort('created_at')">
+            <th scope="col" :aria-sort="ariaSort('created_at')">
+              <button type="button" class="usr-sort-th" :class="sortIndicatorClass('created_at')" @click="toggleSort('created_at')">
                 Ngày tạo <span class="usr-sort-arrow" aria-hidden="true">{{ sortArrow('created_at') }}</span>
               </button>
             </th>

@@ -88,3 +88,133 @@ describe('useModalA11y — option dạng hàm', () => {
     expect(document.body.style.overflow).toBe('')
   })
 })
+
+function teleportedHarness(open: ReturnType<typeof ref<boolean>>, options?: Parameters<typeof useModalA11y>[2]) {
+  return defineComponent({
+    setup() {
+      const el = ref<HTMLElement | null>(null)
+      const bodyEl = document.createElement('div')
+      bodyEl.setAttribute('tabindex', '-1')
+      const closeBtn = document.createElement('button')
+      closeBtn.textContent = 'Đóng'
+      bodyEl.appendChild(closeBtn)
+      document.body.appendChild(bodyEl)
+      el.value = bodyEl
+      useModalA11y(open as never, el as never, options)
+      return () => h('div', { id: 'in-tree-placeholder' })
+    },
+  })
+}
+
+describe('useModalA11y — cô lập nền inert (#__nuxt)', () => {
+  function setupNuxtRoot() {
+    document.getElementById('__nuxt')?.remove()
+    const nuxtRoot = document.createElement('div')
+    nuxtRoot.id = '__nuxt'
+    const trigger = document.createElement('button')
+    trigger.textContent = 'Mở modal'
+    nuxtRoot.appendChild(trigger)
+    document.body.appendChild(nuxtRoot)
+    return { nuxtRoot, trigger }
+  }
+
+  it('gắn inert lên #__nuxt khi mở modal teleport ngoài #__nuxt và gỡ inert + trả focus khi đóng', async () => {
+    const { nuxtRoot, trigger } = setupNuxtRoot()
+    trigger.focus()
+    expect(document.activeElement).toBe(trigger)
+
+    const open = ref(false)
+    await mountSuspended(teleportedHarness(open, { inertBackground: true }))
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(false)
+
+    open.value = true
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(true)
+    expect(nuxtRoot.inert).toBe(true)
+
+    open.value = false
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(false)
+    expect(nuxtRoot.inert).toBe(false)
+    expect(document.activeElement).toBe(trigger)
+    nuxtRoot.remove()
+  })
+
+  it('KHÔNG gắn inert lên #__nuxt khi modal nằm bên trong #__nuxt', async () => {
+    const { nuxtRoot } = setupNuxtRoot()
+    const open = ref(false)
+    const inTree = defineComponent({
+      setup() {
+        const el = ref<HTMLElement | null>(null)
+        const box = document.createElement('div')
+        box.appendChild(document.createElement('button'))
+        nuxtRoot.appendChild(box)
+        el.value = box
+        useModalA11y(open as never, el as never, { inertBackground: true })
+        return () => h('span')
+      },
+    })
+    await mountSuspended(inTree)
+    await nextTick()
+
+    open.value = true
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(false)
+    nuxtRoot.remove()
+  })
+
+  it('giữ #__nuxt inert khi mở 2 modal lồng nhau cho đến khi cả hai cùng đóng', async () => {
+    const { nuxtRoot } = setupNuxtRoot()
+    const open1 = ref(false)
+    const open2 = ref(false)
+    await mountSuspended(teleportedHarness(open1, { inertBackground: true }))
+    await mountSuspended(teleportedHarness(open2, { inertBackground: true }))
+    await nextTick()
+
+    open1.value = true
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(true)
+
+    open2.value = true
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(true)
+
+    open2.value = false
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(true)
+
+    open1.value = false
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(false)
+    nuxtRoot.remove()
+  })
+
+  it('lockScroll: false (mặc định inertBackground theo lockScroll) và inertBackground: false KHÔNG chạm #__nuxt', async () => {
+    const { nuxtRoot } = setupNuxtRoot()
+    const openNoLock = ref(false)
+    const openNoInert = ref(false)
+    await mountSuspended(teleportedHarness(openNoLock, { lockScroll: false }))
+    await mountSuspended(teleportedHarness(openNoInert, { inertBackground: false }))
+    await nextTick()
+
+    openNoLock.value = true
+    openNoInert.value = true
+    await nextTick()
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(false)
+
+    openNoLock.value = false
+    openNoInert.value = false
+    await nextTick()
+    expect(nuxtRoot.hasAttribute('inert')).toBe(false)
+    nuxtRoot.remove()
+  })
+})

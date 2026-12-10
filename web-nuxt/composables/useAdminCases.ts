@@ -112,7 +112,7 @@ export function useAdminCases(fetcher = apiFetch): AdminCasesApi {
     const page = await fetcher<{ items: AdminQueueItem[] }>(
       `/admin/cases${query}`, { credentials: 'include' },
     )
-    queue.value = page.items
+    queue.value = Array.isArray(page?.items) ? page.items : []
   }
 
   async function openCase(caseId: string): Promise<AdminCaseDetail> {

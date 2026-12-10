@@ -126,7 +126,7 @@
       <table class="admin-table dq-table" aria-label="Chất lượng dữ liệu">
         <thead>
           <tr>
-            <th scope="col" class="dq-th-checkbox"></th>
+            <th scope="col" class="dq-th-checkbox"><span class="sr-only">Chọn</span></th>
             <th scope="col" class="dq-th-sev">Mức<span class="admin-help" data-tip="Auto (xanh) = apply tự động. Duyệt (cam) = cần kiểm tra. Loại (đỏ) = bỏ qua." tabindex="0" role="img" aria-label="Giải thích mức">?</span></th>
             <th scope="col">Entity</th>
             <th scope="col">Field</th>

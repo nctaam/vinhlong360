@@ -10,7 +10,7 @@
 
     <div class="cs-help">
       <p>Chỉ điền những mục muốn đổi. Bỏ trống = giữ mặc định. Ví dụ ghi đè emoji món ăn:</p>
-      <pre>{ "dish": { "icon": "bowl", "label": "Ẩm thực" } }</pre>
+      <pre tabindex="0">{ "dish": { "icon": "bowl", "label": "Ẩm thực" } }</pre>
       <p class="cs-help-keys"><strong>Loại entity:</strong> experience, product, dish, craft_village, attraction, accommodation, nature, history, event, drink — mỗi loại có <code>emoji</code>, <code>label</code>.</p>
       <p class="cs-help-keys"><strong>Khu vực:</strong> vinh-long, ben-tre, tra-vinh — mỗi vùng có <code>name</code>, <code>emoji</code>, <code>blurb</code>.</p>
       <p class="cs-help-keys"><strong>Loại cơ quan (danh bạ):</strong> ubnd, cong_an, y_te, truong_hoc, buu_dien, tu_phap, khac — mỗi loại có <code>emoji</code>, <code>label</code>.</p>

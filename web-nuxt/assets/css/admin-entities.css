@@ -236,7 +236,7 @@
 
 /* ── Sortable columns ── */
 .ent-sortable { white-space: nowrap; }
-.ent-sort-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; user-select: none; }
+.ent-sort-btn { background: none; border: none; padding: 0 var(--space-1); min-inline-size: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 2px; font: inherit; color: inherit; cursor: pointer; user-select: none; }
 .ent-sort-btn:hover { color: var(--color-action); }
 .ent-sort-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 .ent-sort-arrow { display: inline-flex; align-items: center; font-size: .75rem; opacity: .75; margin-left: 3px; vertical-align: middle; }

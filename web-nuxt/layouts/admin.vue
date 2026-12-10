@@ -94,7 +94,7 @@
             <span class="admin-crumb-current" aria-current="page">{{ currentPageLabel }}</span>
           </template>
         </nav>
-        <div class="admin-workstream" aria-label="Nhóm công việc hiện tại">
+        <div class="admin-workstream">
           <span>Luồng việc</span>
           <strong>{{ currentWorkstreamLabel }}</strong>
         </div>
@@ -108,7 +108,7 @@
         <slot />
         <template #error="{ error, clearError }">
           <div class="admin-error-panel">
-            <h2>Trang gặp lỗi</h2>
+            <h1>Trang gặp lỗi</h1>
             <pre class="admin-error-detail">{{ error }}</pre>
             <div class="admin-error-actions">
               <button type="button" class="btn btn-primary" @click="clearError">Thử lại</button>
@@ -195,6 +195,8 @@ const currentWorkstreamLabel = computed(() => {
 const isDark = ref(false)
 function applyAdminColorScheme(dark: boolean) {
   document.documentElement.classList.toggle('dark', dark)
+  document.documentElement.classList.toggle('light', !dark)
+  document.documentElement.setAttribute('data-theme', dark ? 'nocturne' : 'parchment')
   const meta = document.querySelector('meta[name="color-scheme"]')
   if (meta) meta.setAttribute('content', dark ? 'dark' : 'light')
 }
@@ -245,6 +247,10 @@ useSeoMeta({
 .dense-workbench :is(input, select) {
   line-height: var(--admin-control-visual-height);
   padding-block: calc((var(--admin-control-hit-area) - var(--admin-control-visual-height)) / 2);
+}
+.dense-workbench input[type="checkbox"]:not(.sr-only) {
+  min-inline-size: 24px;
+  accent-color: var(--color-action);
 }
 
 /* ── Sidebar ── */
@@ -441,7 +447,7 @@ useSeoMeta({
 .cs-fade-enter-active { transition: opacity .3s var(--ease-soft), transform .3s var(--ease-soft); }
 .cs-fade-enter-from { opacity: 0; transform: translateY(6px); }
 .cs-hint { font-size: .82rem; color: var(--muted); margin-bottom: var(--space-4); max-width: 640px; }
-.cs-link { color: var(--color-action); }
+.cs-link { color: var(--color-action); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-block-size: 24px; }
 .cs-help { font-size: .84rem; color: var(--muted); margin-bottom: var(--space-5); max-width: 640px; line-height: var(--leading-relaxed); }
 .cs-help pre { background: var(--bg-alt); padding: var(--space-3); border-radius: 8px; overflow-x: auto; font-size: .8rem; margin: var(--space-2) 0; }
 
@@ -558,7 +564,7 @@ useSeoMeta({
 .admin-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-12); gap: var(--space-4); color: var(--muted); text-align: center; }
 .admin-empty-state-icon { font-size: 3rem; opacity: .4; line-height: 1; }
 .admin-empty-state-text { font-size: .9rem; }
-.admin-empty-state-hint { font-size: .8rem; color: rgba(var(--black-rgb),.3); }
+.admin-empty-state-hint { font-size: .8rem; color: var(--muted); }
 .admin-section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: var(--space-3); }
 .admin-section-block { margin-bottom: var(--space-6); }
 .admin-btn-group { display: flex; gap: var(--space-3); flex-wrap: wrap; }
@@ -604,12 +610,12 @@ useSeoMeta({
 
 /* ── Dark mode ── */
 .dark .admin-sidebar { background: var(--bg); border-right-color: rgba(var(--white-rgb),.08); }
-.dark .admin-nav-group-label { color: rgba(var(--white-rgb),.35); }
+.dark .admin-nav-group-label { color: var(--muted); }
 .dark .admin-nav a { color: rgba(var(--white-rgb),.65); }
 .dark .admin-nav a:hover { color: var(--ink); background: rgba(var(--white-rgb),.12); }
 .dark .admin-nav a.active { background: rgba(var(--white-rgb),.14); color: var(--ink); border: 1px solid color-mix(in srgb, var(--color-brand) 40%, transparent); }
 .dark .admin-table th { background: rgba(var(--white-rgb),.03); box-shadow: 0 2px 4px rgba(var(--black-rgb),.03); }
-.dark .admin-empty-state-hint { color: rgba(var(--white-rgb),.3); }
+.dark .admin-empty-state-hint { color: var(--muted); }
 .dark .admin-topbar { background: color-mix(in oklab, var(--bg) 85%, transparent); border-bottom-color: rgba(var(--white-rgb),.08); }
 .dark .admin-main { background: var(--bg); }
 .dark .stat-card { background: var(--card); border-color: rgba(var(--white-rgb),.06); }

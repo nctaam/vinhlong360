@@ -890,4 +890,32 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/admin/thong-ke.vue')).toContain('aria-label="Tạo mục dữ liệu mới"')
     expect(readWeb('pages/admin/cai-dat/chat-ai.vue')).not.toContain('Chat widget')
   })
+
+  it('Stage 19: isolates RoutePreviewModal with #__nuxt inert and fixes all real-Chrome authenticated /admin WCAG 2.2 defects', () => {
+    const tuyenDuong = readWeb('pages/tuyen-duong.vue')
+    expect(tuyenDuong).toContain('ref="routePreviewDialog"')
+    expect(tuyenDuong).toContain('useModalA11y(isRoutePreviewOpen, routePreviewDialog, { onClose: closeRoutePreview, inertBackground: true })')
+
+    const users = readWeb('pages/admin/users.vue')
+    expect(users).toContain('<th scope="col" :aria-sort="ariaSort(\'display_name\')">')
+    expect(users).not.toMatch(/<button[^>]*class="usr-sort-th"[^>]*:aria-sort=/)
+
+    const duyetAnh = readWeb('pages/admin/duyet-anh.vue')
+    expect(duyetAnh).toContain('<div v-if="queue.length" class="img-legend">')
+    expect(duyetAnh).not.toContain('<div v-if="queue.length" class="img-legend" aria-hidden="true">')
+    expect(duyetAnh).toContain('.img-lic-badge.lic-warn { background: var(--surface); border: 1px solid rgba(var(--danger-rgb),.38); color: var(--error); }')
+
+    const adminLayout = readWeb('layouts/admin.vue')
+    expect(adminLayout).toContain('<div class="admin-workstream">')
+    expect(adminLayout).not.toContain('<div class="admin-workstream" aria-label=')
+    expect(adminLayout).toContain('.admin-empty-state-hint { font-size: .8rem; color: var(--muted); }')
+    expect(adminLayout).toContain('.dark .admin-empty-state-hint { color: var(--muted); }')
+    expect(adminLayout).toContain('text-decoration: underline;')
+
+    const dq = readWeb('pages/admin/data-quality.vue')
+    expect(dq).toContain('<th scope="col" class="dq-th-checkbox"><span class="sr-only">Chọn</span></th>')
+    expect(readWeb('pages/admin/cai-dat/danh-muc.vue')).toContain('<pre tabindex="0">')
+    expect(readWeb('pages/admin/danh-ba.vue')).not.toContain('<h3 class="db-form-title">')
+    expect(readWeb('pages/admin/cai-dat/trang/index.vue')).toContain('<h2>{{ p.title }}</h2>')
+  })
 })

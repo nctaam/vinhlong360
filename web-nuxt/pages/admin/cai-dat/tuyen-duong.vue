@@ -58,7 +58,7 @@ onMounted(reload)
 </script>
 
 <style scoped>
-.cs-view { color: var(--color-action); text-decoration: none; margin-left: 6px; font-family: var(--font-mono); font-size: .78rem; line-height: 1.4; }
+.cs-view { color: var(--color-action); text-decoration: none; margin-left: 6px; font-family: var(--font-mono); font-size: .78rem; line-height: 1.4; display: inline-flex; align-items: center; gap: 4px; min-block-size: 28px; padding-block: 4px; }
 .cs-view:hover { text-decoration: underline; }
 .cs-form-wrap { max-width: 760px; }
 .cs-help {

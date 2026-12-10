@@ -181,7 +181,8 @@ function addChild(parentIdx: number) {
 .sl-handle {
   background: none; border: none; padding: 0; font: inherit;
   color: var(--muted); font-size: .85rem; cursor: grab; user-select: none;
-  width: 20px; text-align: center; opacity: .5; border-radius: 6px;
+  min-width: 28px; width: 28px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  opacity: .5; border-radius: 6px;
   transition: opacity .2s;
 }
 .sl-item:hover .sl-handle { opacity: 1; }
