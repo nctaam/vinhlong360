@@ -84,7 +84,7 @@ async function doLogout() {
 .auth-user-unread-dot {
   display: none;
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .auth-user-unread-dot {
     display: block;
     position: absolute;

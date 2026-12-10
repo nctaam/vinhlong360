@@ -146,7 +146,7 @@
           <tbody>
             <tr v-for="r in infoReports" :key="r.ts" :class="{ 'rpt-info-closed': (r.status || 'open') !== 'open' }">
               <td>{{ r.target_type }}</td>
-              <td><NuxtLink v-if="infoLink(r)" :to="infoLink(r)" target="_blank" rel="noopener">{{ r.target_id }}</NuxtLink><span v-else>{{ r.target_id }}</span></td>
+              <td><NuxtLink v-if="infoLink(r)" :to="infoLink(r)" target="_blank" rel="noopener" class="rpt-target-link">{{ r.target_id }}</NuxtLink><span v-else>{{ r.target_id }}</span></td>
               <td class="admin-td-truncate">{{ r.reason }}<br><small class="admin-muted">{{ r.detail }}</small></td>
               <td>{{ infoStatus(r.status) }}</td>
               <td class="admin-td-muted"><time :datetime="r.ts">{{ formatDate(r.ts) }}</time></td>
@@ -527,10 +527,12 @@ onMounted(() => fetchAll())
 .rpt-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-action); }
 .rpt-checkbox:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .rpt-target-link { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 28px; min-block-size: 28px; padding-inline: var(--space-1); }
+.admin-link { display: inline-flex; align-items: center; min-block-size: 24px; }
 .rpt-row-selected { background: rgba(var(--link-blue-rgb), .05); }
 .rpt-info-closed td { background: var(--bg-alt); color: var(--muted); }
 @media (pointer: coarse) {
   .rpt-target-link { min-inline-size: 44px; min-block-size: 44px; }
+  .admin-link { min-block-size: 44px; }
 }
 
 /* ── Expandable reason ── */

@@ -756,6 +756,14 @@ useSeoMeta({
   z-index: var(--z-sticky); max-width: 260px; white-space: normal; overflow-wrap: break-word; line-height: 1.4;
 }
 .admin-help:hover::after, .admin-help:focus::after { opacity: 1; }
+.admin-help:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .admin-help {
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    border: 13px solid transparent; background-clip: padding-box;
+    box-sizing: border-box; margin: -13px 0 -13px -9px;
+  }
+}
 
 .admin-error-panel {
   max-width: 600px; margin: 3rem auto; padding: 2rem;

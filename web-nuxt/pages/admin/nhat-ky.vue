@@ -149,7 +149,7 @@ onUnmounted(() => { if (searchTimer) clearTimeout(searchTimer) })
 .audit-method { font-weight: 700; font-size: .7rem; padding: 1px 6px; border-radius: var(--radius-control); text-transform: uppercase; }
 .audit-method.post { background: rgba(var(--sys-green-rgb), .15); color: var(--success); }
 .audit-method.put, .audit-method.patch { background: rgba(var(--warning-rgb),.15); color: var(--warning); }
-.audit-method.delete { background: rgba(var(--red-rgb),.15); color: var(--error); }
+.audit-method.delete { background: rgba(var(--red-rgb),.12); color: color-mix(in srgb, var(--error) 76%, var(--ink)); }
 .audit-ts { white-space: nowrap; font-size: .8rem; }
 .audit-path { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .audit-actor { font-weight: 500; }
@@ -157,7 +157,7 @@ onUnmounted(() => { if (searchTimer) clearTimeout(searchTimer) })
 
 .dark .audit-method.post { background: rgba(var(--sys-green-rgb), .2); }
 .dark .audit-method.put, .dark .audit-method.patch { background: rgba(var(--warning-rgb),.2); }
-.dark .audit-method.delete { background: rgba(var(--sys-red-rgb),.2); }
+.dark .audit-method.delete { background: rgba(var(--sys-red-rgb),.2); color: var(--error); }
 
 .audit-skeleton { display: flex; flex-direction: column; gap: var(--space-2); }
 .skel-row { display: flex; gap: var(--space-3); padding: var(--space-2) 0; }

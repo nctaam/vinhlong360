@@ -318,6 +318,10 @@ onMounted(fetchMedia)
 .media-preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
 .media-preview-img { width: 100%; height: auto; max-height: 60vh; max-height: 60dvh; object-fit: contain; border-radius: var(--radius-control); background: var(--bg-alt); margin-bottom: var(--space-3); }
 .media-preview-meta { font-size: .85rem; line-height: 1.8; }
+.media-preview-meta a { display: inline-flex; align-items: center; min-height: 24px; }
+@media (pointer: coarse) {
+  .media-preview-meta a { min-height: 44px; }
+}
 .media-preview-url { word-break: break-all; }
 .media-preview-url code { font-size: .75rem; background: var(--bg-alt); padding: 2px 6px; border-radius: calc(var(--radius-control) / 2); }
 .media-preview-actions { display: flex; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: .5px solid var(--line); }

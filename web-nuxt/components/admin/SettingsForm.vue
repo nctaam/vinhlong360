@@ -2,14 +2,14 @@
   <form class="sf" @submit.prevent="onSave">
     <div v-for="field in fields" :key="field.key" class="sf-field">
       <label :for="`sf-${field.key}`" class="sf-label">
-        {{ field.label }}
+        {{ field.label || field.key }}
         <small v-if="field.description" class="sf-desc">{{ field.description }}</small>
       </label>
 
       <template v-if="field.input_type === 'toggle'">
         <label class="sf-toggle">
           <input :id="`sf-${field.key}`" type="checkbox" class="sr-only" :checked="!!localValues[field.key]"
-            :aria-label="`${field.label}: ${localValues[field.key] ? 'Bật' : 'Tắt'}`"
+            :aria-label="`${field.label || field.key}: ${localValues[field.key] ? 'Bật' : 'Tắt'}`"
             @change="localValues[field.key] = ($event.target as HTMLInputElement).checked" />
           <span class="sf-toggle-track"><span class="sf-toggle-thumb"></span></span>
           <span class="sf-toggle-label">{{ localValues[field.key] ? 'Bật' : 'Tắt' }}</span>
@@ -21,7 +21,7 @@
           <input :id="`sf-${field.key}`" type="color" :value="localValues[field.key] || 'rgb(var(--black-rgb))'"
             @input="localValues[field.key] = ($event.target as HTMLInputElement).value" class="sf-color-picker" />
           <input type="text" :value="localValues[field.key]" class="sf-color-hex"
-            placeholder="rgb(var(--black-rgb))" :aria-label="`${field.label} (mã hex)`" @input="localValues[field.key] = ($event.target as HTMLInputElement).value" />
+            placeholder="rgb(var(--black-rgb))" :aria-label="`${field.label || field.key} (mã hex)`" @input="localValues[field.key] = ($event.target as HTMLInputElement).value" />
           <button v-if="localValues[field.key]" type="button" class="sf-color-clear" @click="localValues[field.key] = ''" title="Xoá (dùng mặc định)" aria-label="Xoá màu (dùng mặc định)"><IconLine name="x" aria-hidden="true" /></button>
         </div>
       </template>

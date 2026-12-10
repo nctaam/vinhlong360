@@ -337,6 +337,13 @@
   justify-content: center;
 }
 
+.public-shell-command-row .auth-user-name {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .header-divider {
   width: 1px;
   height: 18px;
@@ -507,6 +514,11 @@
   .theme-mode-control button,
   .display-settings-trigger {
     min-width: 44px;
+    min-height: 44px;
+  }
+
+  .public-shell-command-row .auth-btn {
+    height: 44px;
     min-height: 44px;
   }
 }
@@ -881,6 +893,14 @@
   }
 }
 
+@media (pointer: coarse), (max-width: 840px) {
+  .display-settings-trigger {
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* ── Unified Primary Inline Navigation (Desktop) ── */
 .public-shell-inline-nav {
   display: flex;
@@ -1178,7 +1198,8 @@ html[data-density="compact"] .public-bottom-nav-item {
     justify-content: center;
   }
 
-  .public-shell-command-row .auth-btn-label {
+  .public-shell-command-row .auth-btn-label,
+  .public-shell-command-row .auth-user-name {
     display: none;
   }
 
@@ -1198,7 +1219,7 @@ html[data-density="compact"] .public-bottom-nav-item {
      Thu khe tu 12px xuong 8px o <=400px de con 9.6px du, KHONG dong vao le hai
      ben (giu thang hang voi noi dung ben duoi).
      Man 320px van tran ~30px — cai do can quyet dinh thiet ke, ghi o ROADMAP. */
-  @media (max-width: 480px) {
+  @media (max-width: 520px) {
     .public-shell-command-row {
       gap: var(--space-2);
     }

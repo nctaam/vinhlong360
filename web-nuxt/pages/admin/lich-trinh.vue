@@ -112,7 +112,7 @@
                   <button type="button" class="lt-move" :disabled="i === 0" aria-label="Lên trên" title="Lên trên" @click="moveStop(i, -1)"><IconLine name="chevron-up" /></button>
                   <span class="lt-stop-num">{{ i + 1 }}</span>
                   <button type="button" class="lt-move" :disabled="i === stops.length - 1" aria-label="Xuống dưới" title="Xuống dưới" @click="moveStop(i, 1)"><IconLine name="chevron-down" /></button>
-                  <span class="lt-stop-status" :class="`lt-stop-status-${stopStatus(s).kind}`" :title="stopStatus(s).title" :aria-label="stopStatus(s).title"><IconLine :name="stopStatus(s).icon" /></span>
+                  <span class="lt-stop-status" :class="`lt-stop-status-${stopStatus(s).kind}`" role="img" :title="stopStatus(s).title" :aria-label="stopStatus(s).title"><IconLine :name="stopStatus(s).icon" aria-hidden="true" /></span>
                 </div>
                 <div class="lt-stop-fields">
                   <div class="lt-stop-grid">

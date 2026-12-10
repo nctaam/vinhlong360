@@ -157,18 +157,20 @@
             <td>{{ c.field }}</td>
             <td><code>{{ preview(c.suggested_value) }}</code></td>
             <td>
-              <template v-for="url in (c.evidence_urls || []).slice(0, 2)" :key="url">
-                <a
-                  v-if="isHttpUrl(url)"
-                  :href="url"
-                  :title="url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >{{ host(url) }}</a>
-                <span v-else :title="url">{{ host(url) }}</span>
-              </template>
-              <span v-if="(c.evidence_urls || []).length > 2" class="dq-evidence-more" :title="(c.evidence_urls || []).slice(2).map((u: string) => host(u)).join(', ')">+{{ (c.evidence_urls || []).length - 2 }} nữa</span>
-              <span v-if="!(c.evidence_urls || []).length">—</span>
+              <div class="dq-evidence-links">
+                <template v-for="url in (c.evidence_urls || []).slice(0, 2)" :key="url">
+                  <a
+                    v-if="isHttpUrl(url)"
+                    :href="url"
+                    :title="url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ host(url) }}</a>
+                  <span v-else :title="url">{{ host(url) }}</span>
+                </template>
+                <span v-if="(c.evidence_urls || []).length > 2" class="dq-evidence-more" :title="(c.evidence_urls || []).slice(2).map((u: string) => host(u)).join(', ')">+{{ (c.evidence_urls || []).length - 2 }} nữa</span>
+                <span v-if="!(c.evidence_urls || []).length">—</span>
+              </div>
             </td>
             <td>{{ c.reason || c.status || '—' }}</td>
             <td class="dq-actions-cell">
@@ -745,10 +747,12 @@ onMounted(() => refreshAll())
 .dq-copy-btn:hover { color: var(--color-action); border-color: var(--color-action); }
 .dq-copy-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .dq-table-wrap { margin-top: var(--space-3); }
+.dq-th-checkbox { width: 44px; padding: 0; text-align: center; }
 .dq-table td { vertical-align: top; }
 .dq-table td small { display: block; color: var(--muted); margin-top: 3px; }
 .dq-table code { white-space: pre-wrap; overflow-wrap: break-word; font-size: .78rem; }
-.dq-table a { display: block; color: var(--color-action); font-weight: 600; overflow-wrap: break-word; }
+.dq-table a { display: inline-flex; align-items: center; min-height: 24px; color: var(--color-action); font-weight: 600; overflow-wrap: break-word; }
+.dq-evidence-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .dq-empty-cell { padding: 0 !important; }
 .admin-pagination span { display: inline-flex; align-items: center; color: var(--muted); font-size: .88rem; }
 .dq-page-info { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
