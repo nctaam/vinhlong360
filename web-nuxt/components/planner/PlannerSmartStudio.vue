@@ -173,6 +173,7 @@
         <!-- Export & share dropdown -->
         <div class="ps-rel" @keydown.escape="exportMenuOpen = false">
           <button
+            ref="exportMenuBtnRef"
             type="button"
             class="btn btn-sm btn-outline"
             aria-haspopup="menu"
@@ -346,11 +347,11 @@
     />
 
     <!-- Lightweight Server-rendered QR Modal -->
-    <div v-if="qrModalOpen" ref="qrDialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-label="Chia sẻ mã QR" @click.self="qrModalOpen = false">
+    <div v-if="qrModalOpen" ref="qrDialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-qr-title" @click.self="qrModalOpen = false">
       <div class="ps-card ps-qr">
         <div class="ps-between">
-          <h3 class="ps-serif">Chia sẻ mã QR lịch trình</h3>
-          <button type="button" class="btn btn-sm btn-ghost" aria-label="Đóng" @click="qrModalOpen = false">
+          <h3 id="ps-qr-title" class="ps-serif">Chia sẻ mã QR lịch trình</h3>
+          <button type="button" class="btn btn-sm btn-ghost" aria-label="Đóng hộp thoại mã QR" @click="qrModalOpen = false">
             <IconLine name="x" aria-hidden="true" />
           </button>
         </div>
@@ -478,6 +479,7 @@ const ADV_SELECTORS = [
 const hubs = getSmartStartHubs()
 const advancedOpen = ref(false)
 const exportMenuOpen = ref(false)
+const exportMenuBtnRef = ref<HTMLButtonElement | null>(null)
 const mapMenuOpen = ref(false)
 const offlineModalOpen = ref(false)
 const qrModalOpen = ref(false)
@@ -524,8 +526,8 @@ function runMenuAction(fn: () => unknown) { exportMenuOpen.value = false; void f
 const exportMenuItems: Array<[string, string, () => unknown]> = [
   ['cloud-rain', 'Phương án trời mưa', () => runMenuAction(applyRain)],
   ['route', 'Tối ưu thứ tự đường đi', () => runMenuAction(optimizeOrder)],
-  ['wifi', 'Xem khi mất mạng', () => { exportMenuOpen.value = false; offlineModalOpen.value = true }],
-  ['share', 'Chia sẻ mã QR', () => { exportMenuOpen.value = false; qrModalOpen.value = true }],
+  ['wifi', 'Xem khi mất mạng', () => { exportMenuOpen.value = false; exportMenuBtnRef.value?.focus(); offlineModalOpen.value = true }],
+  ['share', 'Chia sẻ mã QR', () => { exportMenuOpen.value = false; exportMenuBtnRef.value?.focus(); qrModalOpen.value = true }],
   ['copy', 'Chép gửi Zalo / Messenger', () => runMenuAction(copyZaloText)],
   ['share', 'Sao chép liên kết chia sẻ', () => runMenuAction(copyShareLink)],
   ['plus', 'Tạo bản sao (Phương án B)', () => runMenuAction(() => saveCurrentPlan(true))],

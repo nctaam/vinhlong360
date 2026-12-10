@@ -1,9 +1,9 @@
 <template>
-  <div v-if="open" ref="dialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-label="Chọn thêm điểm dừng" @click.self="emit('close')">
+  <div v-if="open" ref="dialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-picker-title" @click.self="emit('close')">
     <div class="ps-card ps-col ps-picker">
       <div class="ps-between">
-        <h3 class="ps-serif">Chọn thêm điểm vào lịch trình</h3>
-        <button type="button" class="ps-ctl" aria-label="Đóng" @click="emit('close')">
+        <h3 id="ps-picker-title" class="ps-serif">Chọn thêm điểm vào lịch trình</h3>
+        <button type="button" class="ps-ctl" aria-label="Đóng hộp thoại chọn điểm dừng" @click="emit('close')">
           <IconLine name="x" aria-hidden="true" />
         </button>
       </div>

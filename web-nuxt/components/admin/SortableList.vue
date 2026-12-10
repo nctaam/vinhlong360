@@ -40,10 +40,10 @@
             <TransitionGroup name="sl-list" tag="div" class="sl-children-list">
               <div v-for="(child, ci) in item.children" :key="`child-${ci}-${child.label}`" class="sl-child-item">
                 <span class="sl-child-bullet" aria-hidden="true">›</span>
-                <input :value="child.label" placeholder="Label" class="sl-edit-input sl-child-input"
-                  :aria-label="`Label mục con ${indexLabel(ci)}`"
+                <input :value="child.label" placeholder="Nhãn hiển thị" class="sl-edit-input sl-child-input"
+                  :aria-label="`Nhãn mục con ${indexLabel(ci)}`"
                   @input="updateChild(i, indexNumber(ci), 'label', ($event.target as HTMLInputElement).value)" />
-                <input :value="child.to" placeholder="/path" class="sl-edit-input sl-child-input"
+                <input :value="child.to" placeholder="/duong-dan" class="sl-edit-input sl-child-input"
                   :aria-label="`Đường dẫn mục con ${indexLabel(ci)}`"
                   @input="updateChild(i, indexNumber(ci), 'to', ($event.target as HTMLInputElement).value)" />
                 <button type="button" class="sl-btn sl-btn-remove" @click="removeChild(i, indexNumber(ci))" aria-label="Xoá mục con"><IconLine name="x" /></button>
@@ -298,6 +298,6 @@ function addChild(parentIdx: number) {
    thắng nó. Dưới 16px thì iOS Safari tự phóng to khi chạm vào ô và
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
-  .sl-edit-input { font-size: max(16px, .85rem); }
+  .sl-edit-input { font-size: max(16px, .85rem); min-height: 44px; }
 }
 </style>

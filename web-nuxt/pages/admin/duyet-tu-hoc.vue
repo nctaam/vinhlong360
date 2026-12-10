@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Duyệt tự học & Tiện ích</h1>
-        <p class="dth-subtitle">Duyệt entity provisional và công cụ dữ liệu</p>
+        <p class="dth-subtitle">Duyệt mục dữ liệu tự học chờ xác nhận và công cụ dữ liệu</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="loadProvisional()"><span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới</button>
     </div>
@@ -11,22 +11,22 @@
     <!-- 1) Provisional review -->
     <div class="dth-section">
       <div class="dth-section-head">
-        <h2 class="admin-section-title">Entity tự học chờ duyệt</h2>
-        <span v-if="provisional.length" class="dth-count-badge dth-count-warn" role="status" :aria-label="`${provisional.length} entity chờ duyệt`">{{ provisional.length }}</span>
+        <h2 class="admin-section-title">Mục tự học chờ duyệt</h2>
+        <span v-if="provisional.length" class="dth-count-badge dth-count-warn" role="status" :aria-label="`${provisional.length} mục chờ duyệt`">{{ provisional.length }}</span>
       </div>
 
       <div v-if="loading" class="admin-loading" role="status" aria-label="Đang tải danh sách tự học"><div class="spinner"></div></div>
       <div v-else-if="loadError" class="admin-empty">
-        <p>Không tải được danh sách entity tự học.</p>
+        <p>Không tải được danh sách mục tự học.</p>
         <button type="button" class="btn btn-secondary" @click="loadProvisional()">Thử lại</button>
       </div>
       <template v-else>
         <div v-if="!provisional.length" class="dth-empty">
           <span class="dth-empty-icon"><IconLine name="check-circle" /></span>
-          <p>Tất cả entity tự học đã được duyệt.</p>
+          <p>Tất cả mục tự học đã được duyệt.</p>
           <small class="admin-muted">Quay lại kiểm tra sau, hoặc tải nguồn dữ liệu để xem thống kê.</small>
         </div>
-        <div v-else class="dth-review-list" aria-label="Entity tự học chờ duyệt">
+        <div v-else class="dth-review-list" aria-label="Mục tự học chờ duyệt">
           <article
             v-for="{ review: e, imageRows, placeholder } in provisionalRows"
             :key="e.id"
@@ -64,7 +64,7 @@
                 <dd>{{ e.entity.area || '—' }}</dd>
               </div>
               <div>
-                <dt>Place ID</dt>
+                <dt>Mã địa bàn</dt>
                 <dd>{{ e.entity.placeId || '—' }}</dd>
               </div>
               <div>

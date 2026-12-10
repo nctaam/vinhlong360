@@ -604,7 +604,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
    thắng nó. Dưới 16px thì iOS Safari tự phóng to khi chạm vào ô và
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
-  .mod-reason-input { font-size: max(16px, .85rem); }
-  .mod-note-input { font-size: max(16px, .82rem); }
+  .mod-tab { min-height: 44px; }
+  .mod-reason-input { font-size: max(16px, .85rem); min-height: 44px; }
+  .mod-note-input { font-size: max(16px, .82rem); min-height: 44px; }
 }
 </style>

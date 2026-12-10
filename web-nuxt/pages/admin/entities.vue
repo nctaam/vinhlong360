@@ -2,7 +2,7 @@
   <div>
     <div class="admin-head-row">
       <div>
-        <h1><IconLine v-if="currentKind" :name="currentKind.icon" aria-hidden="true" /> {{ currentKind ? currentKind.label : 'Quản lý Entities' }}</h1>
+        <h1><IconLine v-if="currentKind" :name="currentKind.icon" aria-hidden="true" /> {{ currentKind ? currentKind.label : 'Quản lý dữ liệu' }}</h1>
         <p class="ent-subtitle">{{ entities.length ? `${entities.length} kết quả` : '' }}</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchEntities()">
@@ -12,11 +12,11 @@
 
     <div class="admin-toolbar">
       <div class="ent-search-wrap">
-        <input v-model="search" class="input" placeholder="Tìm entity…" aria-label="Tìm entity" @input="debounceFetch" @keyup.escape="clearSearch" />
+        <input v-model="search" class="input" placeholder="Tìm mục dữ liệu…" aria-label="Tìm mục dữ liệu" @input="debounceFetch" @keyup.escape="clearSearch" />
         <button v-if="search" type="button" class="ent-search-clear" aria-label="Xóa tìm kiếm" @click="clearSearch"><IconLine name="x" /></button>
         <span v-if="searching" class="ent-searching" aria-live="polite">Đang tìm…</span>
       </div>
-      <select v-model="typeFilter" class="input admin-select-filter" aria-label="Lọc theo loại entity" @change="fetchEntities(true)">
+      <select v-model="typeFilter" class="input admin-select-filter" aria-label="Lọc theo loại dữ liệu" @change="fetchEntities(true)">
         <option value="">{{ currentKind ? `Cả nhóm ${currentKind.label}` : 'Tất cả loại' }}</option>
         <option v-for="t in kindTypes" :key="t" :value="t">{{ TYPE_META[t]?.label || t }}</option>
       </select>
@@ -24,8 +24,8 @@
         <IconLine v-if="orphansOnly" name="check" /> Mồ côi
       </button>
       <button type="button" class="btn btn-primary" @click="openCreate">+ Tạo mới</button>
-      <button type="button" class="btn btn-outline btn-sm" :title="`Tải JSON (${entities.length} entity trang này)`" @click="exportJSON"><IconLine name="download" /> JSON ({{ entities.length }})</button>
-      <button type="button" class="btn btn-outline btn-sm" :title="`Tải CSV (${entities.length} entity trang này)`" @click="exportCSV"><IconLine name="download" /> CSV ({{ entities.length }})</button>
+      <button type="button" class="btn btn-outline btn-sm" :title="`Tải JSON (${entities.length} mục trang này)`" @click="exportJSON"><IconLine name="download" /> JSON ({{ entities.length }})</button>
+      <button type="button" class="btn btn-outline btn-sm" :title="`Tải CSV (${entities.length} mục trang này)`" @click="exportCSV"><IconLine name="download" /> CSV ({{ entities.length }})</button>
     </div>
 
     <!-- Phase 2: tổng quan theo danh mục (7 nhóm chủ trên 17 type) -->
@@ -78,7 +78,7 @@
     </div>
 
     <div v-if="loadError && !loading" class="ent-error-banner" role="alert">
-      <span>Không thể tải danh sách entity.</span>
+      <span>Không thể tải danh sách dữ liệu.</span>
       <button type="button" class="btn btn-outline btn-sm" @click="fetchEntities()">Thử lại</button>
     </div>
 
@@ -391,7 +391,7 @@ import { useAdminEntityExport } from '~/composables/useAdminEntityExport'
 import { useAdminEntityValidation } from '~/composables/useAdminEntityValidation'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Quản lý Entity — Admin' })
+useHead({ title: 'Quản lý dữ liệu — Admin' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
@@ -846,15 +846,15 @@ async function saveEntity() {
     }
     if (editingEntity.value) {
       await $fetch(`/admin-api/entities/${form.value.id}`, { method: 'PUT', headers: authHeaders(), body })
-      showToast('Đã cập nhật entity', 'success')
+      showToast('Đã cập nhật mục dữ liệu', 'success')
     } else {
       await $fetch('/admin-api/entities', { method: 'POST', headers: authHeaders(), body })
-      showToast('Đã tạo entity mới', 'success')
+      showToast('Đã tạo mục dữ liệu mới', 'success')
     }
     showModal.value = false
     await fetchEntities()
   } catch (e: unknown) {
-    showToast(getErrorDetail(e, 'Lỗi khi lưu entity'), 'error')
+    showToast(getErrorDetail(e, 'Lỗi khi lưu mục dữ liệu'), 'error')
   }
   saving.value = false
 }
@@ -890,7 +890,7 @@ const {
 async function bulkDelete() {
   if (bulkBusy.value) return
   const ids = [...selected.value]
-  if (!ids.length || !await confirmDialog(`Xóa ${ids.length} entity đã chọn?`, { danger: true })) return
+  if (!ids.length || !await confirmDialog(`Xóa ${ids.length} mục dữ liệu đã chọn?`, { danger: true })) return
   await executeBulkDelete(ids)
 }
 

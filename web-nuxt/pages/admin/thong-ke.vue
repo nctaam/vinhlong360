@@ -241,13 +241,13 @@ async function fetchData() {
 }
 
 function exportCSV() {
-  const rows: string[][] = [['Danh mục', 'Truy vấn/Entity', 'Lượt']]
+  const rows: string[][] = [['Danh mục', 'Truy vấn/Mục dữ liệu', 'Lượt']]
   for (const it of data.value.popular || [])
     rows.push(['Phổ biến', String(label(it)), String(count(it))])
   for (const it of data.value.gaps || [])
-    rows.push(['Knowledge gap', String(label(it)), String(count(it))])
+    rows.push(['Khoảng trống dữ liệu', String(label(it)), String(count(it))])
   for (const it of data.value.top_entities || [])
-    rows.push(['Entity', String(label(it)), String(count(it))])
+    rows.push(['Mục dữ liệu', String(label(it)), String(count(it))])
   const csv = rows.map(r => r.map(c => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n')
   downloadBlob(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }), `analytics-${new Date().toISOString().slice(0, 10)}.csv`)
 }

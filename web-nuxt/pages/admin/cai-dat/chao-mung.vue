@@ -4,11 +4,11 @@
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
         <h1>Bảng chào mừng</h1>
-        <p class="cs-subtitle">Nội dung hiện cho khách lần đầu truy cập (onboarding)</p>
+        <p class="cs-subtitle">Nội dung hiện cho khách lần đầu truy cập</p>
       </div>
     </div>
 
-    <p class="cs-hint">Bật/tắt bảng này ở mục <NuxtLink to="/admin/cai-dat/tinh-nang" class="cs-link">Tính năng</NuxtLink> (cờ "Hướng dẫn lần đầu").</p>
+    <p class="cs-hint">Bật/tắt bảng này ở mục <NuxtLink to="/admin/cai-dat/tinh-nang" class="cs-link">Tính năng</NuxtLink> (mục “Hướng dẫn lần đầu”).</p>
 
     <div v-if="loading" class="cs-skeleton">
       <div class="cs-skel-row" v-for="n in 4" :key="n"><div class="cs-skel-label"></div><div class="cs-skel-input"></div></div>
@@ -32,13 +32,13 @@ const loading = ref(true)
 const value = ref<Record<string, any>>({})
 
 const fields = [
-  { key: 'emoji', label: 'Emoji', input_type: 'text' },
+  { key: 'emoji', label: 'Biểu tượng', input_type: 'text' },
   { key: 'title', label: 'Tiêu đề', input_type: 'text' },
   { key: 'intro', label: 'Mô tả ngắn', input_type: 'textarea' },
   {
     key: 'features', label: 'Điểm nổi bật', input_type: 'repeater', addLabel: 'Thêm điểm',
     itemSchema: [
-      { field: 'icon', label: 'Emoji', input_type: 'text' },
+      { field: 'icon', label: 'Biểu tượng', input_type: 'text' },
       { field: 'title', label: 'Tiêu đề', input_type: 'text' },
       { field: 'desc', label: 'Mô tả', input_type: 'textarea' },
     ],

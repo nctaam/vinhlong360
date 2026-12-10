@@ -281,4 +281,7 @@
 @media (pointer: coarse) {
   .ent-inline-input { font-size: max(16px, .85rem); }
   .ent-inline-select { font-size: max(16px, .78rem); }
+  .ent-kind-chip, .ent-bool-toggle, .ent-season-cell {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  }
 }

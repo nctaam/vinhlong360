@@ -367,7 +367,7 @@ const formatDate = formatDateVN
 .sf-desc { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
 .sf-input, .sf-textarea {
-  padding: 11px 14px; border: .5px solid var(--line); border-radius: 10px;
+  padding: 11px 14px; border: .5px solid var(--line); border-radius: var(--radius-control);
   font-size: .88rem; background: var(--bg); color: var(--ink);
   min-height: 44px; box-sizing: border-box;
   transition: border-color .2s var(--ease-soft), box-shadow .2s var(--ease-soft);
@@ -392,7 +392,7 @@ const formatDate = formatDateVN
 .sf-rep-field { display: flex; flex-direction: column; gap: var(--space-1); }
 .sf-rep-flabel { font-size: .72rem; font-weight: 500; line-height: 1.35; color: var(--muted); }
 .sf-rep-input {
-  padding: var(--space-2) var(--space-3); border: .5px solid var(--line); border-radius: 10px;
+  padding: var(--space-2) var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-control);
   font-size: .85rem; background: var(--bg); color: var(--ink); min-height: 38px;
   font-family: inherit; resize: vertical;
   transition: border-color .2s, box-shadow .2s;
@@ -404,14 +404,14 @@ const formatDate = formatDateVN
 /* ── Color ── */
 .sf-color-row { display: flex; align-items: center; gap: var(--space-3); }
 .sf-color-picker {
-  width: 44px; height: 44px; border: .5px solid var(--line); border-radius: 10px;
+  width: 44px; height: 44px; border: .5px solid var(--line); border-radius: var(--radius-control);
   padding: 2px; cursor: pointer; background: var(--bg);
   transition: box-shadow .2s;
 }
 .sf-color-picker:focus { outline: none; box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .18); }
 .sf-color-picker:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .sf-color-hex {
-  width: 110px; padding: 10px var(--space-3); border: .5px solid var(--line); border-radius: 10px;
+  width: 110px; padding: 10px var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-control);
   font-size: .85rem; font-family: var(--font-mono);
   min-height: 44px; box-sizing: border-box; background: var(--bg); color: var(--ink);
   transition: border-color .2s, box-shadow .2s;
@@ -419,7 +419,7 @@ const formatDate = formatDateVN
 .sf-color-hex:focus { outline: none; border-color: var(--color-action); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .18); }
 .sf-color-hex:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 .sf-color-clear {
-  padding: var(--space-2) 14px; border: .5px solid var(--line); border-radius: 10px; background: var(--bg);
+  padding: var(--space-2) 14px; border: .5px solid var(--line); border-radius: var(--radius-control); background: var(--bg);
   cursor: pointer; font-size: .78rem; color: var(--muted);
   min-height: 44px; display: flex; align-items: center;
   transition: background .2s, color .2s, border-color .2s, transform .15s var(--ease-soft);
@@ -432,7 +432,7 @@ const formatDate = formatDateVN
 .sf-toggle input { position: absolute; width: 1px; height: 1px; min-block-size: 0; min-inline-size: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .sf-toggle input:focus-visible + .sf-toggle-track { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .sf-toggle-track {
-  width: 51px; height: 31px; border-radius: 16px;
+  width: 51px; height: 31px; border-radius: var(--radius-full);
   background: rgba(var(--gray-rgb),.3); position: relative; flex-shrink: 0;
   transition: background .25s var(--ease-soft);
 }
@@ -462,7 +462,7 @@ const formatDate = formatDateVN
 }
 .sf-save {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  padding: var(--space-3) 28px; border-radius: 12px; font-weight: 600; font-size: .88rem;
+  padding: var(--space-3) 28px; border-radius: var(--radius-surface); font-weight: 600; font-size: .88rem;
   background: var(--color-action); color: var(--color-on-action); border: none; cursor: pointer;
   min-height: 44px;
   transition: transform .2s var(--ease-soft), opacity .2s, box-shadow .2s;
@@ -472,7 +472,7 @@ const formatDate = formatDateVN
 .sf-save:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .sf-save:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .sf-reset {
-  padding: var(--space-3) var(--space-5); border-radius: 12px; font-size: .85rem; font-weight: 500;
+  padding: var(--space-3) var(--space-5); border-radius: var(--radius-surface); font-size: .85rem; font-weight: 500;
   background: transparent; border: .5px solid var(--line); color: var(--muted); cursor: pointer;
   min-height: 44px;
   transition: border-color .2s, color .2s, transform .15s var(--ease-soft);
@@ -493,14 +493,14 @@ const formatDate = formatDateVN
 .sf-actions-dirty { border-top-color: var(--color-action); }
 .sf-dirty-badge {
   display: inline-flex; align-items: center; align-self: center;
-  padding: var(--space-1) 10px; border-radius: 999px;
+  padding: var(--space-1) 10px; border-radius: var(--radius-full);
   font-size: .72rem; font-weight: 600; line-height: 1.35; color: var(--color-action);
   background: rgba(var(--color-action-rgb), .1); border: .5px solid rgba(var(--color-action-rgb), .25);
 }
 .sf-history {
   display: grid; gap: var(--space-2);
   padding: var(--space-3); border: .5px solid var(--line);
-  border-radius: 10px; background: var(--bg-alt);
+  border-radius: var(--radius-control); background: var(--bg-alt);
 }
 .sf-history-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -514,7 +514,7 @@ const formatDate = formatDateVN
 }
 .sf-history-main { min-width: 0; font-size: .8rem; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: break-word; }
 .sf-history-time { font-size: .74rem; color: var(--muted); white-space: nowrap; }
-.sf-history-rollback { min-height: 34px; padding: 6px 10px; border-radius: 8px; font-size: .76rem; }
+.sf-history-rollback { min-height: 34px; padding: 6px 10px; border-radius: var(--radius-control); font-size: .76rem; }
 
 /* ── Dark ── */
 .dark .sf-input, .dark .sf-textarea { background: var(--card); border-color: rgba(var(--white-rgb),.08); }
@@ -549,6 +549,7 @@ const formatDate = formatDateVN
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
   .sf-input, .sf-textarea { font-size: max(16px, .88rem); }
-  .sf-rep-input { font-size: max(16px, .85rem); }
+  .sf-rep-input { font-size: max(16px, .85rem); min-height: 44px; }
+  .sf-history-rollback { min-height: 44px; padding: var(--space-2) var(--space-3); }
 }
 </style>

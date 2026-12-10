@@ -9,7 +9,7 @@
       <select v-model="newRel.type" class="input rel-type-select" aria-label="Loại quan hệ">
         <option v-for="t in relTypes" :key="t" :value="t">{{ t }}</option>
       </select>
-      <input v-model="newRel.to_id" class="input" placeholder="ID entity đích" aria-label="ID entity đích" @keyup.enter="$emit('add-rel')" />
+      <input v-model="newRel.to_id" class="input" placeholder="Mã mục dữ liệu đích" aria-label="Mã mục dữ liệu đích" @keyup.enter="$emit('add-rel')" />
       <button type="button" class="btn btn-secondary btn-sm" :disabled="!newRel.to_id.trim()" @click="$emit('add-rel')">Thêm</button>
     </div>
     <details class="bulk-rel-details">
@@ -18,7 +18,7 @@
         <select v-model="bulkModel.type" class="input rel-bulk-type-select" aria-label="Loại quan hệ hàng loạt">
           <option v-for="t in relTypes" :key="t" :value="t">{{ t }}</option>
         </select>
-        <textarea v-model="bulkModel.ids" class="input" placeholder="Mỗi dòng 1 entity ID đích" rows="3" aria-label="Danh sách entity ID đích"></textarea>
+        <textarea v-model="bulkModel.ids" class="input" placeholder="Mỗi dòng 1 mã mục đích" rows="3" aria-label="Danh sách mã mục đích"></textarea>
         <button type="button" class="btn btn-secondary btn-sm" :disabled="!bulkModel.ids.trim() || bulkRelSaving" @click="$emit('add-bulk-rels')">
           {{ bulkRelSaving ? 'Đang thêm…' : 'Thêm tất cả' }}
         </button>

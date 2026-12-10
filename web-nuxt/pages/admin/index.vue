@@ -160,7 +160,7 @@
       :actions="adminOpsActions"
       title="Ưu tiên vận hành"
       subtitle="Xếp hạng theo trạng thái hệ thống, cổng phát hành, khả năng hoàn tác và hàng đợi cần xử lý."
-      aria-label="Hành động ưu tiên cho AdminCP"
+      aria-label="Hành động ưu tiên quản trị"
       compact
     />
 
@@ -213,7 +213,7 @@
         </NuxtLink>
         <NuxtLink to="/admin/ai" class="dash-action">
           <span class="dash-action-icon" aria-hidden="true"><IconLine name="cpu" /></span>
-          <span>Knowledge Agent</span>
+          <span>Trợ lý tri thức AI</span>
         </NuxtLink>
       </div>
     </div>

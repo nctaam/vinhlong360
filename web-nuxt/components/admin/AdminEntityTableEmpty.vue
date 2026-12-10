@@ -8,7 +8,7 @@
           <button type="button" class="btn btn-outline btn-sm" @click="$emit('clear-search')">Xóa tìm kiếm</button>
         </template>
         <template v-else>
-          <span>Chưa có entity nào.</span>
+          <span>Chưa có mục dữ liệu nào.</span>
           <button type="button" class="btn btn-primary btn-sm" @click="$emit('open-create')">+ Tạo mới</button>
         </template>
       </div>

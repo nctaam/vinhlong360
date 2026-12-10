@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Chưa phân loại xã/phường</h1>
-        <p class="cpl-subtitle">Entity nội dung chưa gán xã. Gán đúng để xuất hiện ở trang xã/phường + danh mục khu vực.</p>
+        <p class="cpl-subtitle">Các mục nội dung chưa gán xã/phường. Gán đúng đơn vị hành chính để hiển thị trên trang xã/phường và danh mục khu vực.</p>
       </div>
       <div class="admin-head-actions">
         <span v-if="total" class="cpl-progress-pill" role="status" aria-label="Tiến độ phân loại">
@@ -24,7 +24,7 @@
       <span v-if="typeFilter || q" class="cpl-total-badge cpl-filter-badge">{{ filtered.length }} khớp bộ lọc</span>
     </div>
 
-    <div v-if="loading" class="admin-loading" role="status" aria-label="Đang tải entity chưa phân loại"><div class="spinner"></div></div>
+    <div v-if="loading" class="admin-loading" role="status" aria-label="Đang tải mục chưa phân loại"><div class="spinner"></div></div>
     <template v-else>
       <!-- Bulk action bar -->
       <div v-if="selectedIds.length" class="cpl-bulk-bar" role="region" aria-label="Gán hàng loạt">
@@ -36,14 +36,14 @@
           </optgroup>
         </select>
         <button type="button" class="btn btn-primary btn-sm cpl-bulk-apply" :disabled="!bulkPick || bulkBusy" @click="assignBulk">
-          {{ bulkBusy ? `Đang gán ${bulkProgress.done}/${bulkProgress.total}…` : `Gán ${selectedIds.length} entity` }}
+          {{ bulkBusy ? `Đang gán ${bulkProgress.done}/${bulkProgress.total}…` : `Gán ${selectedIds.length} mục` }}
           <span v-if="bulkBusy && bulkProgress.total" class="cpl-bulk-progress" :style="{ width: (bulkProgress.done / bulkProgress.total * 100) + '%' }" aria-hidden="true"></span>
         </button>
         <button type="button" class="btn btn-secondary btn-sm cpl-bulk-clear" :disabled="bulkBusy" @click="clearSelection">Bỏ chọn</button>
       </div>
 
-      <div v-if="items.length && filtered.length" class="admin-table-wrap cpl-table-wrap" role="region" tabindex="0" aria-label="Bảng entity chưa phân loại">
-        <table class="admin-table" aria-label="Entity chưa phân loại">
+      <div v-if="items.length && filtered.length" class="admin-table-wrap cpl-table-wrap" role="region" tabindex="0" aria-label="Bảng mục chưa phân loại">
+        <table class="admin-table" aria-label="Mục chưa phân loại">
           <thead>
             <tr>
               <th scope="col" class="cpl-check-col">
@@ -56,7 +56,7 @@
                   @change="togglePage"
                 />
               </th>
-              <th scope="col">Entity</th>
+              <th scope="col">Mục dữ liệu</th>
               <th scope="col">Loại</th>
               <th scope="col">Gán xã/phường</th>
               <th scope="col"><span class="sr-only">Thao tác</span></th>
@@ -108,13 +108,13 @@
       <div v-else-if="items.length && !filtered.length" class="admin-empty-state cpl-empty-miss">
         <div class="admin-empty-state-icon"><IconLine name="search" /></div>
         <div class="admin-empty-state-text">Không tìm thấy</div>
-        <div class="admin-empty-state-hint">Không có entity nào khớp bộ lọc. Thử bỏ bộ lọc hoặc tìm kiếm lại.</div>
+        <div class="admin-empty-state-hint">Không có mục nào khớp bộ lọc. Thử bỏ bộ lọc hoặc tìm kiếm lại.</div>
       </div>
 
       <div v-else class="admin-empty-state cpl-empty-done">
         <div class="admin-empty-state-icon"><IconLine name="check" /></div>
         <div class="admin-empty-state-text">Hoàn tất</div>
-        <div class="admin-empty-state-hint">Không có entity nào chưa phân loại. Quay lại danh sách entities để xem toàn bộ.</div>
+        <div class="admin-empty-state-hint">Không có mục nào chưa phân loại. Quay lại danh sách dữ liệu để xem toàn bộ.</div>
       </div>
     </template>
   </div>
@@ -430,6 +430,7 @@ await placesAsyncData
    thắng nó. Dưới 16px thì iOS Safari tự phóng to khi chạm vào ô và
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
-  .cpl-place-select { font-size: max(16px, .82rem); }
+  .cpl-place-select { font-size: max(16px, .82rem); min-height: 44px; }
+  .cpl-checkbox { width: 24px; height: 24px; }
 }
 </style>

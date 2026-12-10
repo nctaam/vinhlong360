@@ -813,6 +813,12 @@ onMounted(() => refreshAll())
   .dq-diff-item { grid-template-columns: 1fr; }
 }
 
+@media (pointer: coarse) {
+  .dq-row-actions { gap: var(--space-2); }
+  .dq-row-actions .btn { min-height: 44px; padding: var(--space-2) var(--space-3); font-size: .82rem; }
+  .dq-toolbar .input { font-size: max(16px, .88rem); }
+}
+
 /* ── Skeleton loading ── */
 .dq-skeleton { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) 0; }
 .dq-skel-row { display: flex; gap: var(--space-3); padding: var(--space-2) 0; }

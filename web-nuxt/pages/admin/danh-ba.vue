@@ -99,7 +99,7 @@
         <div v-else class="admin-empty-state">
           <span class="admin-empty-state-icon" aria-hidden="true"><IconLine name="landmark" /></span>
           <span class="admin-empty-state-text">Chưa có cơ quan nào</span>
-          <span class="admin-empty-state-hint">Thêm cơ quan đầu tiên từ form phía trên.</span>
+          <span class="admin-empty-state-hint">Thêm cơ quan đầu tiên từ biểu mẫu phía trên.</span>
         </div>
       </template>
     </div>

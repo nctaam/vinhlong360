@@ -4,8 +4,7 @@
       <div>
         <h1>Duyệt ảnh</h1>
         <p class="img-subtitle">
-          Ứng viên ảnh tồn đọng từ pipeline cũ — pipeline tự động đã DỪNG; ảnh mới phải tuân thủ provenance (CLAUDE.md §1.5).
-          Khớp tên tự động sai ~50% — chỉ ảnh được duyệt mới lên trang; kiểm quyền sử dụng, tác giả, nguồn, giấy phép và URL trước khi duyệt.
+          Ảnh chờ duyệt từ nguồn thu thập cũ (hệ thống tự động đã dừng). Chỉ ảnh được duyệt mới hiển thị trên trang — kiểm tra quyền sử dụng, tác giả, nguồn, giấy phép và liên kết gốc trước khi duyệt.
         </p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchQueue()">
@@ -35,7 +34,7 @@
       <div v-if="queue.length" class="img-legend">
         <span class="img-legend-item"><span class="img-legend-dot img-legend-ok" aria-hidden="true"></span> Giấy phép OK (CC0 / CC-BY / công cộng)</span>
         <span class="img-legend-item"><span class="img-legend-dot img-legend-warn" aria-hidden="true"></span> Không rõ — kiểm tra trước khi duyệt</span>
-        <span class="admin-help" data-tip="% = độ khớp tên entity với tên ảnh Wikipedia. Dưới 60% thường sai — luôn xem ảnh gốc trước khi duyệt." tabindex="0" role="img" aria-label="Giải thích độ khớp">?</span>
+        <span class="admin-help" data-tip="% = độ khớp tên mục dữ liệu với tên ảnh Wikipedia. Dưới 60% thường sai — luôn xem ảnh gốc trước khi duyệt." tabindex="0" role="img" aria-label="Giải thích độ khớp">?</span>
       </div>
       <!-- Card grid: visual review needs the thumbnail front and centre -->
       <div v-if="queue.length" class="img-grid">
@@ -83,7 +82,7 @@
               <a
                 v-if="s.entity_id" :href="`/admin/entities?id=${s.entity_id}`" target="_blank"
                 rel="noopener" class="img-entity-link"
-              >Xem entity <IconLine name="external-link" /></a>
+              >Xem mục dữ liệu <IconLine name="external-link" /></a>
               <a :href="s.candidate_url" target="_blank" rel="noopener nofollow" class="img-src-link">
                 Mở ảnh gốc <IconLine name="external-link" />
               </a>
@@ -227,7 +226,7 @@ async function approve(id: string) {
   acting.value = id
   try {
     await $fetch(`/admin-api/image-suggestions/${id}/approve`, { method: 'POST', headers: authHeaders() })
-    showToast('Đã duyệt và gắn ảnh vào entity', 'success')
+    showToast('Đã duyệt và gắn ảnh vào mục dữ liệu', 'success')
     await refresh()
   } catch (e: unknown) {
     showToast(getErrorDetail(e, 'Lỗi khi duyệt ảnh'), 'error')
@@ -401,6 +400,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
    thắng nó. Dưới 16px thì iOS Safari tự phóng to khi chạm vào ô và
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
-  .img-reason-input { font-size: max(16px, .85rem); }
+  .img-reason-input { font-size: max(16px, .85rem); min-height: 44px; }
+  .img-entity-link, .img-src-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 }
 </style>

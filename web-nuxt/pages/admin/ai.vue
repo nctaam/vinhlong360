@@ -2,15 +2,15 @@
   <div>
     <div class="admin-head-row">
       <div>
-        <h1>Knowledge Agent</h1>
+        <h1>Trợ lý tri thức AI</h1>
         <p class="ai-subtitle">Giám sát mô hình ngôn ngữ, bộ nhớ đệm, chi phí và các phân hệ</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="refreshing" @click="refreshAll"><span :class="{ 'refresh-spin': refreshing }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới</button>
     </div>
 
-    <div v-if="!health && !healthError" class="admin-loading" role="status" aria-label="Đang tải trạng thái agent"><div class="spinner"></div></div>
+    <div v-if="!health && !healthError" class="admin-loading" role="status" aria-label="Đang tải trạng thái trợ lý AI"><div class="spinner"></div></div>
     <div v-else-if="!health && healthError" class="admin-empty">
-      <p>Không kết nối được Knowledge Agent.</p>
+      <p>Không kết nối được trợ lý tri thức AI.</p>
       <button type="button" class="btn btn-secondary" @click="refreshAll">Thử lại</button>
     </div>
     <template v-else>
@@ -178,14 +178,13 @@
         </div>
         <div class="ai-metric" :class="{ 'ai-near-cap': agentNearCap }" :title="agentNearCap ? 'Ngân sách sắp chạm hạn mức ngày' : undefined">
           <span class="ai-metric-val">{{ cost.agent_budget?.enabled ? `${cost.agent_budget.used_today}/${cost.agent_budget.cap_per_day}` : 'TẮT' }}</span>
-          <span class="ai-metric-lbl">Agent LLM hôm nay</span>
+          <span class="ai-metric-lbl">Lượt gọi AI hôm nay</span>
           <span v-if="agentNearCap" class="sr-only"> (ngân sách sắp chạm hạn mức ngày)</span>
         </div>
       </div>
       <p class="ai-cost-note">
         <IconLine class="ai-cost-note-icon" name="info" aria-hidden="true" />
-        <span>Agent tự động: <strong>{{ cost?.agent_budget?.enabled ? 'BẬT' : 'TẮT (mặc định)' }}</strong> —
-        đổi qua .env AUTONOMOUS_AGENT_ENABLED + AUTONOMOUS_AGENT_MAX_CALLS_PER_DAY.</span>
+        <span>Tác vụ AI tự động: <strong>{{ cost?.agent_budget?.enabled ? 'BẬT' : 'TẮT (mặc định)' }}</strong> — cấu hình hạn mức ngày trong thiết lập máy chủ.</span>
       </p>
     </div>
 
@@ -414,7 +413,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
   position: relative;
   background: var(--card, var(--white));
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-surface);
   padding: var(--space-5);
   box-shadow: 0 1px 3px rgba(var(--black-rgb),.04);
 }
@@ -448,11 +447,11 @@ onMounted(() => { fetchHealth(); fetchCost() })
 }
 .ai-dq-bar-pct { font-weight: 800; font-size: .9rem; }
 .ai-dq-track {
-  height: 10px; border-radius: 5px;
+  height: 10px; border-radius: var(--radius-full);
   background: rgba(var(--gray-rgb),.08); overflow: hidden;
 }
 .ai-dq-fill {
-  height: 100%; border-radius: 5px;
+  height: 100%; border-radius: var(--radius-full);
   animation: ai-dq-grow .6s var(--ease-standard) both;
 }
 @keyframes ai-dq-grow { from { width: 0 !important; } }
@@ -464,7 +463,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
 .ai-metric {
   display: flex; flex-direction: column; gap: 2px;
   padding: var(--space-3) var(--space-4);
-  background: var(--bg); border: .5px solid var(--line); border-radius: 10px;
+  background: var(--bg); border: .5px solid var(--line); border-radius: var(--radius-control);
   min-width: 100px;
   transition: transform .2s;
 }
@@ -486,7 +485,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
 }
 .ai-subsys {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: var(--space-1) var(--space-3); border-radius: 100px;
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-full);
   font-size: .75rem; font-weight: 500;
 }
 .ai-subsys-dot {
@@ -505,7 +504,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
 .ai-action-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 44px;
-  padding: var(--space-4) var(--space-3); border-radius: 14px;
+  padding: var(--space-4) var(--space-3); border-radius: var(--radius-surface);
   background: var(--bg); border: .5px solid var(--line);
   cursor: pointer; font-size: .82rem; font-weight: 500; color: var(--ink);
   transition: transform .3s var(--ease-soft), box-shadow .3s, border-color .3s, background .3s;
@@ -540,7 +539,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
 /* ── Results ── */
 .ai-trigger-result {
   margin-top: var(--space-3); padding: var(--space-3) var(--space-4);
-  border-radius: 10px; font-size: .85rem;
+  border-radius: var(--radius-control); font-size: .85rem;
   background: rgba(var(--color-action-rgb),.06); border: .5px solid rgba(var(--color-action-rgb),.15);
   color: var(--color-success);
 }
@@ -550,7 +549,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
 .ai-triage-box {
   display: flex; align-items: flex-start; gap: var(--space-2);
   margin-top: var(--space-3); padding: var(--space-4);
-  border: 1px solid color-mix(in srgb, var(--color-success) 30%, var(--line)); border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-success) 30%, var(--line)); border-radius: var(--radius-surface);
   font-size: .85rem; line-height: 1.6;
   background: rgba(var(--color-action-rgb),.05);
 }
@@ -565,7 +564,7 @@ onMounted(() => { fetchHealth(); fetchCost() })
 .ai-cost-note {
   display: flex; align-items: flex-start; gap: var(--space-2);
   font-size: .78rem; color: var(--muted); margin-top: var(--space-3);
-  padding: var(--space-3) var(--space-4); border-radius: 10px;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-control);
   background: rgba(var(--warning-rgb),.04); border: 1px solid rgba(var(--warning-rgb),.2);
 }
 .ai-cost-note-icon { color: var(--warning); flex-shrink: 0; font-weight: 700; line-height: 1.4; }

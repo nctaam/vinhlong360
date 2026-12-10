@@ -2,7 +2,7 @@
   <details v-if="kindGroups.length" class="ent-kinds-panel">
     <summary class="ent-kinds-summary">
       <IconLine name="chart" /> Tổng quan theo danh mục
-      <span class="ent-kinds-total">{{ kindGrandTotal.toLocaleString('vi-VN') }} entity</span>
+      <span class="ent-kinds-total">{{ kindGrandTotal.toLocaleString('vi-VN') }} mục</span>
     </summary>
     <div class="ent-kinds-grid">
       <div v-for="k in kindGroups" :key="k.kind" class="ent-kind-card">
