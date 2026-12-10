@@ -19,7 +19,7 @@
           data-search-drawer
         >
           <!-- Drawer Header -->
-          <header class="search-drawer-header">
+          <div class="search-drawer-header">
             <div class="search-drawer-title-group">
               <div class="search-drawer-eyebrow">
                 <VernacularGlyph name="mekong-boat-eye" :size="18" accent="silt" />
@@ -33,7 +33,6 @@
             <div class="search-drawer-controls">
               <span class="search-drawer-kbd-hint" aria-hidden="true">ESC</span>
               <button
-                ref="closeBtnRef"
                 type="button"
                 class="search-drawer-close-btn"
                 aria-label="Đóng khay tìm kiếm"
@@ -42,7 +41,7 @@
                 <IconLine name="x" aria-hidden="true" />
               </button>
             </div>
-          </header>
+          </div>
 
           <!-- Omni Search Input Box -->
           <div class="search-drawer-input-wrap" role="search">
@@ -213,7 +212,7 @@
           </div>
 
           <!-- Bottom Action Dock -->
-          <footer class="search-drawer-footer">
+          <div class="search-drawer-footer">
             <button
               type="button"
               class="search-drawer-submit-btn"
@@ -222,7 +221,7 @@
               <IconLine name="search" aria-hidden="true" />
               <span>Xem kết quả toàn cảnh</span>
             </button>
-          </footer>
+          </div>
         </div>
       </div>
     </Transition>
@@ -230,7 +229,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed } from 'vue'
 import { isImeComposing } from '~/utils/ime'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
@@ -257,7 +256,6 @@ const activeTide = ref<'all' | 'rong' | 'kem' | 'lon' | 'rong_can'>('all')
 
 const drawerRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
-const closeBtnRef = ref<HTMLButtonElement | null>(null)
 
 const REGIONS = [
   { key: 'all' as const, label: `Toàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}` },
@@ -405,15 +403,7 @@ function executeSearch() {
   navigateTo(queryStr ? '/tim-kiem?' + queryStr : '/tim-kiem')
 }
 
-useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true })
-
-watch(isOpen, (open) => {
-  if (open && typeof document !== 'undefined') {
-    nextTick(() => {
-      inputRef.value?.focus()
-    })
-  }
-})
+useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, initialFocus: inputRef })
 </script>
 
 <style scoped>

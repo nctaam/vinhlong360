@@ -2,7 +2,7 @@
   <Teleport to="body">
     <Transition name="confirm-fade">
       <div v-if="state.open" class="confirm-overlay" role="presentation" @click.self="answer(false)">
-        <div class="confirm-box" role="alertdialog" aria-modal="true" :aria-label="state.title" aria-describedby="confirm-msg" @keydown.esc="answer(false)" @keydown.tab="trapFocus">
+        <div ref="boxRef" class="confirm-box" role="alertdialog" aria-modal="true" :aria-label="state.title" aria-describedby="confirm-msg" @keydown.esc.stop="answer(false)">
           <h2 class="confirm-title">{{ state.title }}</h2>
           <p id="confirm-msg" class="confirm-message">{{ state.message }}</p>
           <div class="confirm-actions">
@@ -17,34 +17,22 @@
 
 <script setup lang="ts">
 const { state, answer: rawAnswer } = useConfirm()
+const boxRef = ref<HTMLElement | null>(null)
 const cancelBtn = ref<HTMLButtonElement | null>(null)
-let previousFocus: HTMLElement | null = null
+const isOpen = computed(() => state.value.open)
 
 function answer(val: boolean) {
   rawAnswer(val)
-  nextTick(() => { previousFocus?.focus(); previousFocus = null })
 }
+
+useModalA11y(isOpen, boxRef, {
+  onClose: () => answer(false),
+  inertBackground: true,
+  initialFocus: cancelBtn,
+})
 
 onUnmounted(() => {
   if (state.value.open) rawAnswer(false)
-})
-
-function trapFocus(e: KeyboardEvent) {
-  const box = (e.currentTarget as HTMLElement)
-  const focusable = Array.from(box.querySelectorAll<HTMLElement>('button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-  if (!focusable.length) return
-  const first = focusable[0]
-  const last = focusable[focusable.length - 1]
-  if (!first || !last) return
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-}
-
-watch(() => state.value.open, async (open) => {
-  if (!import.meta.client || !open) return
-  previousFocus = document.activeElement as HTMLElement | null
-  await nextTick()
-  cancelBtn.value?.focus()
 })
 </script>
 

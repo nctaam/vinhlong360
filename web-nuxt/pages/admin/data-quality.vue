@@ -144,7 +144,7 @@
                 v-model="selectedIds"
                 type="checkbox"
                 :value="c.candidate_id"
-                aria-label="Chọn đề xuất"
+                :aria-label="`Chọn đề xuất ${c.entity_id} (${c.field})`"
               />
             </td>
             <td>
@@ -152,14 +152,13 @@
             </td>
             <td>
               <NuxtLink :to="`/dia-diem/${c.entity_id}`" target="_blank" rel="noopener">{{ c.entity_id }}</NuxtLink>
-              <small>{{ c.bucket }}</small>
             </td>
             <td>{{ c.field }}</td>
             <td><code>{{ preview(c.suggested_value) }}</code></td>
             <td>
               <template v-for="url in (c.evidence_urls || []).slice(0, 2)" :key="url">
                 <a
-                  v-if="url.startsWith('http')"
+                  v-if="isHttpUrl(url)"
                   :href="url"
                   :title="url"
                   target="_blank"
@@ -230,8 +229,8 @@
           <p class="dq-history-meta">
             {{ h.applied_count || h.restored_changes || 0 }} thay đổi
             <span v-if="h.skipped_count">· {{ h.skipped_count }} bỏ qua</span>
-            <span v-if="h.backup">· backup: {{ h.backup }}</span>
-            <span v-if="h.restored_from">· restored: {{ h.restored_from }}</span>
+            <span v-if="h.backup">· sao lưu: {{ h.backup }}</span>
+            <span v-if="h.restored_from">· khôi phục từ: {{ h.restored_from }}</span>
           </p>
           <div v-if="h.changes?.length" class="dq-diff-list">
             <div v-for="change in h.changes.slice(0, 4)" :key="change.candidate_id" class="dq-diff-item">
@@ -241,20 +240,20 @@
               </div>
               <code>{{ preview(change.before) }} → {{ preview(change.after) }}</code>
             </div>
-            <small v-if="h.changes.length > 4" class="dq-more">+{{ h.changes.length - 4 }} diff khác</small>
+            <small v-if="h.changes.length > 4" class="dq-more">+{{ h.changes.length - 4 }} thay đổi khác</small>
           </div>
           <div v-if="h.skipped?.length" class="dq-skipped-list">
-            <strong>Skipped cần rà soát</strong>
+            <strong>Mục bỏ qua cần rà soát</strong>
             <div v-for="item in h.skipped.slice(0, 5)" :key="item.candidate_id" class="dq-skipped-item">
               <NuxtLink v-if="item.entity_id" :to="`/dia-diem/${item.entity_id}`" target="_blank" rel="noopener" class="dq-skipped-entity">{{ item.entity_id }}</NuxtLink>
               <span v-else class="dq-skipped-entity">{{ item.candidate_id }}</span>
               <small>
-                {{ item.field || 'unknown' }}
-                <span class="dq-skipped-reason" :class="`dq-sev-${reasonSeverity(item.reason)}`">{{ item.reason || 'skipped' }}</span>
+                {{ item.field || 'chưa rõ' }}
+                <span class="dq-skipped-reason" :class="`dq-sev-${reasonSeverity(item.reason)}`">{{ item.reason || 'bỏ qua' }}</span>
                 <template v-if="item.duplicate_of"> · trùng {{ item.duplicate_of }}</template>
               </small>
             </div>
-            <small v-if="h.skipped.length > 5" class="dq-more">+{{ h.skipped.length - 5 }} skipped khác</small>
+            <small v-if="h.skipped.length > 5" class="dq-more">+{{ h.skipped.length - 5 }} mục bỏ qua khác</small>
           </div>
         </article>
       </div>
@@ -679,6 +678,10 @@ function preview(value: unknown) {
   return text.length > 180 ? `${text.slice(0, 180)}…` : text
 }
 
+function isHttpUrl(url: string) {
+  return /^https?:\/\//i.test(url.trim())
+}
+
 function host(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, '')
@@ -707,7 +710,7 @@ onMounted(() => refreshAll())
 .dq-sev-badge, .dq-status-badge { display: inline-flex; align-items: center; justify-content: center; font-size: var(--text-2xs); font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .dq-sev-success { background: rgba(var(--color-success-rgb),.12); color: var(--success); }
 .dq-sev-warning { background: rgba(var(--warning-rgb),.14); color: var(--warning); }
-.dq-sev-error { background: rgba(var(--danger-rgb),.12); color: var(--error); }
+.dq-sev-error { background: var(--card); color: var(--error); border: 1px solid rgba(var(--danger-rgb),.38); }
 .dq-sev-neutral { background: rgba(var(--gray-rgb),.14); color: var(--muted); }
 
 .dq-evidence-more { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--muted); cursor: help; }
@@ -737,7 +740,7 @@ onMounted(() => refreshAll())
 .dq-apply-result-stat b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .dq-apply-result-meta { display: flex; align-items: center; gap: var(--space-2); font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
 .dq-mono { font-family: var(--font-mono); font-size: .76rem; word-break: break-all; }
-.dq-copy-btn { font-size: .72rem; padding: 2px 8px; min-height: 44px; border: .5px solid var(--line); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.dq-copy-btn { font-size: .72rem; padding: 2px 8px; min-height: 44px; border: .5px solid var(--line); border-radius: var(--radius-control); background: transparent; color: var(--muted); cursor: pointer; }
 .dq-copy-btn:hover { color: var(--color-action); border-color: var(--color-action); }
 .dq-copy-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .dq-table-wrap { margin-top: var(--space-3); }
@@ -758,14 +761,14 @@ onMounted(() => refreshAll())
 .dq-subsection-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
 .dq-subsection-head h3 { margin: 0; font-size: .95rem; line-height: 1.3; }
 .dq-subsection-head small { color: var(--muted); }
-.dq-decision-card { padding: var(--space-3); border: .5px solid var(--line); border-radius: 10px; background: var(--bg-alt); }
+.dq-decision-card { padding: var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-surface); background: var(--bg-alt); }
 .dq-decision-card-head { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .dq-decision-card-head strong { font-size: .84rem; color: var(--ink); }
 .dq-decision-card-head time { margin-left: auto; color: var(--muted); font-size: .75rem; }
 .dq-decision-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; color: var(--muted); font-size: .78rem; }
 .dq-decision-note { margin: var(--space-2) 0 0; color: var(--ink); font-size: .82rem; line-height: 1.45; }
 .dq-history-card {
-  padding: var(--space-4); border: .5px solid var(--line); border-radius: 14px;
+  padding: var(--space-4); border: .5px solid var(--line); border-radius: var(--radius-surface);
   background: var(--card); box-shadow: var(--shadow-xs);
   transition: transform .25s var(--ease-soft), box-shadow .25s, border-color .25s;
 }
@@ -778,7 +781,7 @@ onMounted(() => refreshAll())
 .dq-history-card-head small, .dq-diff-item small, .dq-more { color: var(--muted); }
 .dq-history-meta { margin: var(--space-2) 0; color: var(--muted); font-size: .86rem; overflow-wrap: break-word; }
 .dq-diff-list { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
-.dq-diff-item { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: var(--space-3); align-items: start; padding: var(--space-2); background: var(--bg-alt); border-radius: 8px; transition: background .15s; }
+.dq-diff-item { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: var(--space-3); align-items: start; padding: var(--space-2); background: var(--bg-alt); border-radius: var(--radius-control); transition: background .15s; }
 .dq-diff-item:hover { background: rgba(var(--blue-rgb),.04); }
 .dq-diff-item code { white-space: pre-wrap; overflow-wrap: break-word; font-size: .76rem; }
 .dq-skipped-list { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-3); border: .5px solid var(--warning); border-radius: var(--radius-control); background: var(--warning-bg); }
@@ -786,11 +789,12 @@ onMounted(() => refreshAll())
 .dq-skipped-item { display: grid; gap: 2px; }
 .dq-skipped-item .dq-skipped-entity { font-weight: 700; overflow-wrap: break-word; color: var(--color-brand); }
 .dq-skipped-item small { color: var(--muted); overflow-wrap: break-word; }
-.dq-skipped-reason { display: inline-block; font-size: var(--text-2xs); font-weight: 600; padding: 1px 6px; border-radius: 999px; }
+.dq-skipped-reason { display: inline-block; font-size: var(--text-2xs); font-weight: 600; padding: 1px 6px; border-radius: var(--radius-full); background: var(--card); }
 .btn.danger { color: var(--error); border-color: var(--error); }
 
 @media (prefers-reduced-motion: reduce) {
   .dq-history-card:hover { transform: none; }
+  .dq-skeleton .skel { animation: none; }
 }
 
 .dark .dq-history-card:hover { box-shadow: 0 4px 16px rgba(var(--black-rgb),.3); }
@@ -812,7 +816,7 @@ onMounted(() => refreshAll())
 /* ── Skeleton loading ── */
 .dq-skeleton { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) 0; }
 .dq-skel-row { display: flex; gap: var(--space-3); padding: var(--space-2) 0; }
-.dq-skeleton .skel { height: 14px; border-radius: 6px; background: var(--line); animation: dqSkelPulse 1.2s ease-in-out infinite; }
+.dq-skeleton .skel { height: 14px; border-radius: var(--radius-control); background: var(--line); animation: dqSkelPulse 1.2s ease-in-out infinite; }
 .skel-check { width: 18px; }
 .skel-sev { width: 50px; }
 .skel-entity { width: 120px; }

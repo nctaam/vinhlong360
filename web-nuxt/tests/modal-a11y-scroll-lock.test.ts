@@ -218,3 +218,88 @@ describe('useModalA11y — cô lập nền inert (#__nuxt)', () => {
     nuxtRoot.remove()
   })
 })
+
+describe('useModalA11y — đa modal đồng thời, chồng lớp Escape & initialFocus', () => {
+  it('mount/unmount một modal đang đóng KHÔNG được xoá khoá cuộn của modal đang mở', async () => {
+    document.body.style.overflow = ''
+    const openA = ref(false)
+    const openB = ref(false)
+    const wA = await mountSuspended(harness(openA))
+    await nextTick()
+
+    openA.value = true
+    await nextTick()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    // Mount một modal thứ hai ở trạng thái đóng (immediate:true gọi deactivate)
+    const wB = await mountSuspended(harness(openB))
+    await nextTick()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    // Unmount modal đóng cũng không được xoá khoá cuộn của modal A
+    wB.unmount()
+    await nextTick()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    openA.value = false
+    await nextTick()
+    expect(document.body.style.overflow).toBe('')
+    wA.unmount()
+  })
+
+  it('modal chồng lớp: đóng modal trên vẫn giữ khoá cuộn, và phím Escape chỉ đóng modal trên cùng trước', async () => {
+    document.body.style.overflow = ''
+    const openA = ref(false)
+    const openB = ref(false)
+    const closedOrder: string[] = []
+
+    const wA = await mountSuspended(harness(openA, { onClose: () => { closedOrder.push('A'); openA.value = false } }))
+    const wB = await mountSuspended(harness(openB, { onClose: () => { closedOrder.push('B'); openB.value = false } }))
+    await nextTick()
+
+    openA.value = true
+    await nextTick()
+    openB.value = true
+    await nextTick()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick()
+    expect(closedOrder).toEqual(['B'])
+    expect(openB.value).toBe(false)
+    expect(openA.value).toBe(true)
+    expect(document.body.style.overflow).toBe('hidden')
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick()
+    expect(closedOrder).toEqual(['B', 'A'])
+    expect(openA.value).toBe(false)
+    expect(document.body.style.overflow).toBe('')
+
+    wA.unmount()
+    wB.unmount()
+  })
+
+  it('initialFocus đặt tiêu điểm vào phần tử chỉ định ngay cả khi mount ở trạng thái đã mở', async () => {
+    const open = ref(true)
+    let inputElRef: HTMLInputElement | null = null
+    const Comp = defineComponent({
+      setup() {
+        const rootEl = ref<HTMLElement | null>(null)
+        const targetInput = ref<HTMLInputElement | null>(null)
+        useModalA11y(open as never, rootEl as never, { initialFocus: targetInput })
+        return () => h('div', { ref: rootEl }, [
+          h('button', { class: 'first-btn' }, 'Đóng'),
+          h('input', { ref: (el: any) => { targetInput.value = el; inputElRef = el }, type: 'search' }),
+        ])
+      },
+    })
+
+    const w = await mountSuspended(Comp, { attachTo: document.body })
+    await nextTick()
+    await nextTick()
+    expect(inputElRef).not.toBeNull()
+    expect(document.activeElement).toBe(inputElRef)
+    w.unmount()
+  })
+})

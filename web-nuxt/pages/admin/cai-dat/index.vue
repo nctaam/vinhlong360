@@ -8,11 +8,11 @@
     </div>
 
     <!-- Quick links: tác vụ hay dùng -->
-    <div class="cs-quick-links settings-nav-rail" aria-label="Lối tắt tác vụ thường dùng">
+    <nav class="cs-quick-links settings-nav-rail" aria-label="Lối tắt tác vụ thường dùng">
       <NuxtLink v-for="q in quickLinks" :key="q.slug" :to="`/admin/cai-dat/${q.slug}`" class="cs-chip">
         <span aria-hidden="true"><IconLine :name="q.icon" /></span> {{ q.label }}
       </NuxtLink>
-    </div>
+    </nav>
 
     <!-- Tìm nhanh danh mục -->
     <div class="cs-search-row">

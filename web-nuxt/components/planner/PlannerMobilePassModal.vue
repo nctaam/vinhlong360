@@ -62,9 +62,10 @@
       </div>
 
       <div class="planner-pass-modal__foot">
+        <span class="sr-only" role="status" aria-live="polite">{{ copied ? 'Đã chép địa chỉ và số điện thoại.' : '' }}</span>
         <button type="button" class="planner-pass-modal__btn-print" @click="copyOfflineText">
           <IconLine name="copy" aria-hidden="true" />
-          <span role="status" aria-live="polite">{{ copied ? 'Đã chép địa chỉ' : 'Chép địa chỉ & SĐT' }}</span>
+          <span>{{ copied ? 'Đã chép địa chỉ' : 'Chép địa chỉ & SĐT' }}</span>
         </button>
         <button type="button" class="planner-pass-modal__btn-print" @click="printPass">
           <IconLine name="printer" aria-hidden="true" />
@@ -79,7 +80,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { PROVINCE_CONFIG, PROVINCE_EMERGENCY_HOTLINES } from '~/utils/provinceConfig'
 
 const supportHotline = PROVINCE_EMERGENCY_HOTLINES.find(h => h.phone.includes('3822 188')) || PROVINCE_EMERGENCY_HOTLINES[0]
@@ -101,6 +102,11 @@ const emit = defineEmits<{
 const modalRef = ref<HTMLElement | null>(null)
 const isOpen = computed(() => props.open)
 const copied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout> | null = null
+
+onBeforeUnmount(() => {
+  if (copiedTimer) clearTimeout(copiedTimer)
+})
 
 function close() {
   emit('update:open', false)
@@ -124,7 +130,8 @@ async function copyOfflineText() {
   try {
     await navigator.clipboard.writeText(lines.join('\n'))
     copied.value = true
-    setTimeout(() => { copied.value = false }, 2200)
+    if (copiedTimer) clearTimeout(copiedTimer)
+    copiedTimer = setTimeout(() => { copied.value = false }, 2200)
   } catch { /* ignore */ }
 }
 </script>

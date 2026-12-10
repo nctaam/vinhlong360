@@ -20,7 +20,6 @@
         >
           <!-- Close button -->
           <button
-            ref="closeBtnRef"
             type="button"
             class="pocket-pass-close-btn"
             aria-label="Đóng thẻ lịch trình"
@@ -238,7 +237,6 @@ const primaryFieldSupportHeadline = primaryFieldNoteTitle
   : `Cứu hộ 24/7: ${primarySupportContact?.name || PROVINCE_CONFIG.identity.brandDisplayName} · Đường dây nóng ${primarySupportContact?.phone || '114'}`
 
 const containerRef = ref<HTMLElement | null>(null)
-const closeBtnRef = ref<HTMLButtonElement | null>(null)
 
 const props = withDefaults(defineProps<{
   open?: boolean

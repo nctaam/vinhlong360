@@ -225,8 +225,8 @@
 
         <!-- Donut chart -->
         <div class="dash-chart-card dash-donut-wrap">
-          <svg class="dash-donut" viewBox="0 0 160 160" role="img" :aria-label="`Biểu đồ phân bố ${totalByType} entities theo loại`">
-            <title>Phân bố entity theo loại</title>
+          <svg class="dash-donut" viewBox="0 0 160 160" role="img" :aria-label="`Biểu đồ phân bổ ${totalByType} mục dữ liệu theo loại`">
+            <title>Phân bổ mục dữ liệu theo loại</title>
             <circle cx="80" cy="80" r="60" fill="none" stroke="var(--line)" stroke-width="20" opacity=".2" />
             <circle
               v-for="(seg, i) in donutSegments" :key="i"
@@ -255,7 +255,7 @@
         </div>
 
         <!-- Horizontal bar chart -->
-        <div class="dash-chart-card dash-bars-wrap" role="img" aria-label="Biểu đồ cột phân bố entity theo loại">
+        <div class="dash-chart-card dash-bars-wrap" role="img" aria-label="Biểu đồ cột phân bổ mục dữ liệu theo loại">
           <div v-for="(bar, i) in sortedBars" :key="bar.type" class="dash-bar-row">
             <span class="dash-bar-name">{{ bar.type }}</span>
             <div class="dash-bar-track">

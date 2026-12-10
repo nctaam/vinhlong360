@@ -92,9 +92,9 @@
             <td class="admin-td-muted">{{ u.phone }}</td>
             <td>
               <select :value="u.role" class="usr-role-select" :disabled="acting === u.id" :aria-label="`Chọn vai trò cho ${u.display_name || u.phone}`" @change="requestRoleChange(u.id, ($event.target as HTMLSelectElement).value)">
-                <option value="user">user</option>
-                <option value="moderator">moderator</option>
-                <option value="admin">admin</option>
+                <option value="user">Thành viên</option>
+                <option value="moderator">Kiểm duyệt viên</option>
+                <option value="admin">Quản trị viên</option>
               </select>
             </td>
             <td>
@@ -119,7 +119,7 @@
                   <IconLine v-else name="check" />
                 </span>
                 <span class="usr-confirm-text">
-                  <template v-if="confirmAction === 'role'">Đổi vai trò <strong>{{ u.display_name || u.phone }}</strong> thành <strong>{{ confirmRoleValue }}</strong>?</template>
+                  <template v-if="confirmAction === 'role'">Đổi vai trò <strong>{{ u.display_name || u.phone }}</strong> thành <strong>{{ roleLabel(confirmRoleValue) }}</strong>?</template>
                   <template v-else>{{ confirmAction === 'ban' ? 'Cấm' : 'Mở cấm' }} <strong>{{ u.display_name || u.phone }}</strong>?</template>
                 </span>
                 <div class="usr-confirm-actions">
@@ -133,9 +133,9 @@
           <tr v-if="!displayedUsers.length">
             <td colspan="6" class="admin-empty-row">
               <div class="admin-empty-state">
-                <div class="admin-empty-state-icon"><IconLine name="users" /></div>
-                <div class="admin-empty-state-text">{{ users.length ? 'Không có user khớp bộ lọc trên trang này.' : 'Không có user nào.' }}</div>
-                <div class="admin-empty-state-hint">{{ users.length ? 'Thử đổi bộ lọc role hoặc xoá từ khoá tìm kiếm.' : 'Dùng ô tìm kiếm theo SĐT hoặc tên để bắt đầu.' }}</div>
+                <div class="admin-empty-state-icon" aria-hidden="true"><IconLine name="users" /></div>
+                <div class="admin-empty-state-text">{{ users.length ? 'Không có người dùng khớp bộ lọc trên trang này.' : 'Chưa có người dùng nào.' }}</div>
+                <div class="admin-empty-state-hint">{{ users.length ? 'Thử đổi bộ lọc vai trò hoặc xóa từ khóa tìm kiếm.' : 'Dùng ô tìm kiếm theo SĐT hoặc tên để bắt đầu.' }}</div>
               </div>
             </td>
           </tr>
@@ -144,9 +144,9 @@
       </div>
 
       <nav class="admin-pagination" role="navigation" aria-label="Phân trang">
-        <button type="button" :disabled="page <= 1" @click="page--; fetchUsers()"><IconLine name="arrow-left" /> Trước</button>
+        <button type="button" :disabled="page <= 1" @click="page--; fetchUsers()"><IconLine name="arrow-left" aria-hidden="true" /> Trước</button>
         <span class="admin-page-info">Trang {{ page }}</span>
-        <button type="button" :disabled="!hasNextPage" @click="page++; fetchUsers()">Sau <IconLine name="arrow-right" /></button>
+        <button type="button" :disabled="!hasNextPage" @click="page++; fetchUsers()">Sau <IconLine name="arrow-right" aria-hidden="true" /></button>
       </nav>
     </template>
 
@@ -168,7 +168,7 @@
             <div class="ud-meta">
               <div class="ud-meta-item">
                 <span class="ud-meta-label">Vai trò</span>
-                <span :class="['usr-status', detailUser.role === 'admin' ? 'usr-admin-role' : '']">{{ detailUser.role || 'user' }}</span>
+                <span :class="['usr-status', detailUser.role === 'admin' ? 'usr-admin-role' : '']">{{ roleLabel(detailUser.role) }}</span>
               </div>
               <div class="ud-meta-item">
                 <span class="ud-meta-label">Trạng thái</span>
@@ -197,7 +197,7 @@
               <div v-if="detailPostsLoading" class="ud-loading" role="status" aria-label="Đang tải bài viết"><div class="spinner spinner-sm"></div></div>
               <div v-else-if="!detailPosts.length" class="ud-empty">Chưa có bài viết.</div>
               <div v-else class="ud-post-list">
-                <NuxtLink v-for="p in detailPosts" :key="p.id" :to="`/bai-viet/${p.id}`" class="ud-post" target="_blank" rel="noopener" title="Mở trong tab mới">
+                <NuxtLink v-for="p in detailPosts" :key="p.id" :to="`/bai-viet/${p.id}`" class="ud-post" target="_blank" rel="noopener" title="Mở trong thẻ mới">
                   <span class="ud-post-type" v-if="p.post_type">{{ p.post_type }}</span>
                   <span class="ud-post-content">{{ (p.content || '').slice(0, 120) }}</span>
                   <time class="ud-post-time" :datetime="p.created_at">{{ formatDate(p.created_at) }}</time>
@@ -260,7 +260,7 @@ function requestBan(id: string) {
 }
 function requestUnban(id: string) { confirmingId.value = id; confirmAction.value = 'unban' }
 function requestRoleChange(id: string, role: string) {
-  if (isSelf(id)) { showToast('Không thể đổi role chính mình', 'error'); return }
+  if (isSelf(id)) { showToast('Không thể đổi vai trò của chính mình', 'error'); return }
   const current = users.value.find(u => u.id === id)
   if (current?.role === role) return
   confirmingId.value = id; confirmAction.value = 'role'; confirmRoleValue.value = role
@@ -284,6 +284,10 @@ const sortKey = ref<SortKey>('created_at')
 const sortDir = ref<'asc' | 'desc'>('desc')
 
 const ROLE_ORDER: Record<string, number> = { user: 0, moderator: 1, admin: 2 }
+const ROLE_LABELS: Record<string, string> = { user: 'Thành viên', moderator: 'Kiểm duyệt viên', admin: 'Quản trị viên' }
+function roleLabel(role?: string | null) {
+  return ROLE_LABELS[role || 'user'] || role || 'Thành viên'
+}
 
 const displayedUsers = computed(() => {
   let list = users.value.slice()
@@ -325,7 +329,7 @@ const subtitle = computed(() => {
   const start = total ? (page.value - 1) * limit + 1 : 0
   const end = (page.value - 1) * limit + total
   const grandTotal = totalUsers.value || total
-  return `${start}-${end} / ${grandTotal} user`
+  return `${start}–${end} / ${grandTotal} người dùng`
 })
 
 const hasNextPage = computed(() => page.value * limit < totalUsers.value)

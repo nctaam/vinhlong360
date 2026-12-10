@@ -20,7 +20,7 @@
             <p>Chúng tôi chỉ hiển thị những tín hiệu khái quát dùng để sắp xếp gợi ý.</p>
           </header>
 
-          <div class="why-signal-stack" aria-label="Các lý do khái quát">
+          <div class="why-signal-stack" role="group" aria-label="Các lý do khái quát">
             <div v-for="(reason, index) in broadReasons" :key="reason" class="why-signal" :class="{ primary: index === 0 }">
               <span class="why-signal-icon" aria-hidden="true"><IconLine :name="index === 0 ? 'compass' : 'list'" /></span>
               <span>{{ reason }}</span>
@@ -41,7 +41,7 @@
 
           <p class="disclosure-privacy"><IconLine name="shield-check" aria-hidden="true" /> Không hiển thị điểm số, tuổi chính xác, truy vấn tìm kiếm, GPS, IP hoặc dữ liệu kỹ thuật.</p>
 
-          <div class="why-secondary-actions" aria-label="Điều khiển đề xuất">
+          <div class="why-secondary-actions" role="group" aria-label="Điều khiển đề xuất">
             <button type="button" data-action="reset" @click="emit('reset')">Làm mới đề xuất</button>
             <button type="button" data-action="disable-personalization" @click="emit('disable-personalization')">Tắt cá nhân hóa</button>
             <button v-if="showResetPriority && adaptiveReasonLabels.length" type="button" data-action="reset-priority" @click="emit('reset-priority')">Hiển thị mặc định</button>

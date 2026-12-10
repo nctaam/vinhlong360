@@ -3,31 +3,68 @@
  *
  * On open:
  *   - remembers the element that had focus (the trigger)
- *   - locks body scroll (document.body.style.overflow = 'hidden')
- *   - moves focus to the first focusable element inside the dialog
- *   - listens for keydown: Escape → close, Tab → trap focus within the dialog
- *     (including the close button), cycling first↔last.
+ *   - locks body scroll (ref-counted across stacked/concurrent modals)
+ *   - isolates `#__nuxt` with `inert` when teleported outside `#__nuxt` (ref-counted)
+ *   - moves focus to `initialFocus` (if provided) or the first focusable element inside the dialog
+ *   - listens for keydown on the topmost active modal only: Escape → close, Tab → trap focus
  * On close:
- *   - unlocks body scroll, removes the listener
+ *   - releases inert & scroll lock only when this owner held them and no other live owner remains
  *   - restores focus to the trigger element
  *
- * SSR-safe (all document access guarded) and cleans up on unmount. Replaces the
- * per-component ESC/focus handlers that previously duplicated this logic.
- *
- * @param isOpen     reactive open state (the modal's visible/open ref)
- * @param modalRef   template ref pointing at the dialog root element
- * @param options.onClose    called when the user requests close (Escape)
- * @param options.trapFocus  enable Tab focus-trapping (default true)
- * @param options.lockScroll khoá cuộn toàn trang khi mở (mặc định true).
- *   Đặt false cho panel KHÔNG phải modal — thứ nổi ở một góc, không backdrop,
- *   không chặn chuột. Khoá cuộn ở đó tạo ra trạng thái mâu thuẫn: trang vẫn
- *   bấm được bằng chuột nhưng không cuộn được.
- * @param options.inertBackground cô lập gốc ứng dụng (`#__nuxt` gắn `inert`) khi
- *   hộp thoại mở bên ngoài `#__nuxt` (ví dụ `<Teleport to="body">`), mặc định
- *   theo `lockScroll`. Không áp dụng cho panel/drawer nằm bên trong `#__nuxt`.
+ * SSR-safe (all document access guarded) and cleans up on unmount.
  */
-const activeInertOwners = new Set<symbol>()
+interface ActiveOwner {
+  id: symbol
+  getEl: () => HTMLElement | null
+  wasConnected: boolean
+}
+
+const activeInertOwners = new Map<symbol, ActiveOwner>()
+const activeScrollLockOwners = new Map<symbol, ActiveOwner>()
+const activeModalStack: ActiveOwner[] = []
 let nuxtWasInertBeforeLock = false
+let bodyOverflowBeforeLock = ''
+
+function syncOwnerConnected(owner: ActiveOwner) {
+  const el = owner.getEl()
+  if (el?.isConnected) owner.wasConnected = true
+}
+
+function pruneDetachedOwners(map: Map<symbol, ActiveOwner>, keepId?: symbol) {
+  for (const [id, owner] of map.entries()) {
+    if (id === keepId) continue
+    const el = owner.getEl()
+    if (el?.isConnected) {
+      owner.wasConnected = true
+    } else if (owner.wasConnected) {
+      map.delete(id)
+    }
+  }
+}
+
+function pruneDetachedStack(keepId?: symbol) {
+  for (let i = activeModalStack.length - 1; i >= 0; i--) {
+    const owner = activeModalStack[i]
+    if (!owner || owner.id === keepId) continue
+    const el = owner.getEl()
+    if (el?.isConnected) {
+      owner.wasConnected = true
+    } else if (owner.wasConnected) {
+      activeModalStack.splice(i, 1)
+    }
+  }
+}
+
+function pushStack(owner: ActiveOwner) {
+  const idx = activeModalStack.findIndex(o => o.id === owner.id)
+  if (idx !== -1) activeModalStack.splice(idx, 1)
+  activeModalStack.push(owner)
+}
+
+function removeFromStack(id: symbol) {
+  const idx = activeModalStack.findIndex(o => o.id === id)
+  if (idx !== -1) activeModalStack.splice(idx, 1)
+}
 
 export function useModalA11y(
   isOpen: Ref<boolean>,
@@ -41,24 +78,54 @@ export function useModalA11y(
     trapFocus?: boolean | (() => boolean)
     lockScroll?: boolean | (() => boolean)
     inertBackground?: boolean | (() => boolean)
+    initialFocus?: Ref<HTMLElement | null>
   } = {},
 ) {
-  const { onClose, trapFocus = true, lockScroll = true, inertBackground = lockScroll } = options
+  const { onClose, trapFocus = true, lockScroll = true, inertBackground = lockScroll, initialFocus } = options
   const wantsTrap = () => (typeof trapFocus === 'function' ? trapFocus() : trapFocus)
   const wantsLock = () => (typeof lockScroll === 'function' ? lockScroll() : lockScroll)
   const wantsInert = () => (typeof inertBackground === 'function' ? inertBackground() : inertBackground)
   const ownerId = Symbol('modal-a11y')
+  const ownerRecord: ActiveOwner = {
+    id: ownerId,
+    getEl: () => (modalRef.value as HTMLElement | null) ?? null,
+    wasConnected: false,
+  }
   let triggerEl: HTMLElement | null = null
+  let listenerAttached = false
+  let hasAppliedFocusForOpen = false
+
+  function acquireScrollLock() {
+    if (!import.meta.client || !wantsLock()) return
+    pruneDetachedOwners(activeScrollLockOwners, ownerId)
+    syncOwnerConnected(ownerRecord)
+    if (activeScrollLockOwners.size === 0) {
+      bodyOverflowBeforeLock = document.body.style.overflow
+    }
+    activeScrollLockOwners.set(ownerId, ownerRecord)
+    document.body.style.overflow = 'hidden'
+  }
+
+  function releaseScrollLock() {
+    if (!import.meta.client || !activeScrollLockOwners.has(ownerId)) return
+    activeScrollLockOwners.delete(ownerId)
+    pruneDetachedOwners(activeScrollLockOwners)
+    if (activeScrollLockOwners.size === 0) {
+      document.body.style.overflow = bodyOverflowBeforeLock
+    }
+  }
 
   function applyBackgroundInert() {
     if (!import.meta.client || !wantsInert() || !isOpen.value) return
     const nuxtRoot = document.getElementById('__nuxt') as (HTMLElement & { inert?: boolean }) | null
     const modalEl = modalRef.value as HTMLElement | null
     if (!nuxtRoot || !modalEl || nuxtRoot.contains(modalEl)) return
+    pruneDetachedOwners(activeInertOwners, ownerId)
+    syncOwnerConnected(ownerRecord)
     if (activeInertOwners.size === 0) {
       nuxtWasInertBeforeLock = Boolean(nuxtRoot.inert || nuxtRoot.hasAttribute('inert'))
     }
-    activeInertOwners.add(ownerId)
+    activeInertOwners.set(ownerId, ownerRecord)
     nuxtRoot.inert = true
     nuxtRoot.setAttribute('inert', '')
   }
@@ -66,6 +133,7 @@ export function useModalA11y(
   function releaseBackgroundInert() {
     if (!import.meta.client || !activeInertOwners.has(ownerId)) return
     activeInertOwners.delete(ownerId)
+    pruneDetachedOwners(activeInertOwners)
     if (activeInertOwners.size === 0) {
       const nuxtRoot = document.getElementById('__nuxt') as (HTMLElement & { inert?: boolean }) | null
       if (nuxtRoot && !nuxtWasInertBeforeLock) {
@@ -86,7 +154,14 @@ export function useModalA11y(
       .filter(el => el.offsetParent !== null || el === document.activeElement)
   }
 
+  function isTopmostModal(): boolean {
+    pruneDetachedStack(ownerId)
+    const top = activeModalStack[activeModalStack.length - 1]
+    return !top || top.id === ownerId
+  }
+
   function onKeydown(e: KeyboardEvent) {
+    if (!isTopmostModal()) return
     if (e.key === 'Escape') {
       e.stopPropagation()
       onClose?.()
@@ -116,45 +191,76 @@ export function useModalA11y(
     }
   }
 
+  function applyOpenDomEffects() {
+    if (!import.meta.client || !isOpen.value) return
+    const modalEl = modalRef.value as HTMLElement | null
+    if (!modalEl) return
+    syncOwnerConnected(ownerRecord)
+    applyBackgroundInert()
+    if (!modalEl.hasAttribute('tabindex')) {
+      modalEl.setAttribute('tabindex', '-1')
+    }
+    if (hasAppliedFocusForOpen) return
+    hasAppliedFocusForOpen = true
+    const preferred = initialFocus?.value
+    if (preferred && modalEl.contains(preferred) && typeof preferred.focus === 'function') {
+      preferred.focus()
+      return
+    }
+    const list = focusableEls()
+    ;(list[0] ?? modalEl)?.focus?.()
+  }
+
   function activate() {
     if (!import.meta.client) return
     triggerEl = document.activeElement as HTMLElement
-    if (wantsLock()) document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', onKeydown)
-    nextTick(() => {
-      if (!isOpen.value) return
-      applyBackgroundInert()
-      if (modalRef.value && !modalRef.value.hasAttribute('tabindex')) {
-        modalRef.value.setAttribute('tabindex', '-1')
-      }
-      const list = focusableEls()
-      ;(list[0] ?? modalRef.value)?.focus?.()
-    })
+    hasAppliedFocusForOpen = false
+    pushStack(ownerRecord)
+    acquireScrollLock()
+    if (!listenerAttached) {
+      document.addEventListener('keydown', onKeydown)
+      listenerAttached = true
+    }
+    nextTick(() => applyOpenDomEffects())
   }
 
   function deactivate(restore = true) {
     if (!import.meta.client) return
+    hasAppliedFocusForOpen = false
+    removeFromStack(ownerId)
     // Gỡ inert TRƯỚC khi trả tiêu điểm vì trình duyệt từ chối focus() bên trong cây inert.
     releaseBackgroundInert()
-    // Điều kiện lockScroll phải bọc CẢ vế này, không chỉ vế activate. watch chạy
-    // với immediate:true nên deactivate() nổ ngay lúc mount; ghi '' vô điều kiện
-    // ở đây sẽ xoá trắng khoá cuộn mà một thành phần khác vừa đặt (panel nạp trễ
-    // như LazyChatWidget là đúng trường hợp đó).
-    if (wantsLock()) document.body.style.overflow = ''
-    document.removeEventListener('keydown', onKeydown)
+    releaseScrollLock()
+    if (listenerAttached) {
+      document.removeEventListener('keydown', onKeydown)
+      listenerAttached = false
+    }
     if (restore && triggerEl) {
-      nextTick(() => triggerEl?.focus?.())
+      const target = triggerEl
+      triggerEl = null
+      nextTick(() => target?.focus?.())
+    } else {
+      triggerEl = null
     }
   }
 
   // immediate: a modal mounted already-open (v-if pattern) sets isOpen=true before
   // the watch is registered, so without immediate the open transition is missed
   // (no scroll-lock, no focus move). Firing immediately covers both mount patterns;
-  // for an always-mounted-closed modal the initial call is a harmless deactivate().
+  // for an always-mounted-closed modal the initial call is a harmless no-op.
   watch(isOpen, (open) => {
     if (open) activate()
     else deactivate()
   }, { immediate: true })
+
+  // Khi modal mount qua <Suspense>/<Teleport>/<Transition>, ref DOM có thể được
+  // gắn sau lượt nextTick đầu tiên; theo dõi modalRef ở flush:'post' bảo đảm
+  // inert và tiêu điểm ban đầu vẫn được áp dụng ngay khi phần tử xuất hiện.
+  watch(modalRef, (el) => {
+    if (el && isOpen.value) {
+      applyOpenDomEffects()
+    }
+  }, { flush: 'post' })
 
   onUnmounted(() => deactivate(false))
 }

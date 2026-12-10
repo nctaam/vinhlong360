@@ -923,17 +923,27 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 1. All remaining public & planner dialogs use shared useModalA11y (focus trap, Escape, scroll lock, inert where teleported)
     const pocketPass = readWeb('components/PocketPassModal.vue')
     expect(pocketPass).toContain('useModalA11y(isOpen, containerRef, { onClose: closeModal, inertBackground: true })')
+    expect(pocketPass).not.toContain('closeBtnRef')
     expect(pocketPass).toContain('max-height: 88dvh;')
     expect(pocketPass).toContain('In hoặc lưu thẻ PDF')
 
     const searchDrawer = readWeb('components/SearchDrawer.vue')
-    expect(searchDrawer).toContain('useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true })')
+    expect(searchDrawer).toContain('useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, initialFocus: inputRef })')
+    expect(searchDrawer).not.toContain('<header class="search-drawer-header">')
+    expect(searchDrawer).not.toContain('<footer class="search-drawer-footer">')
+    expect(searchDrawer).not.toContain('closeBtnRef')
     expect(searchDrawer).toContain('Chỉ mục điểm đến &amp; khu vực')
+
+    const confirmDialog = readWeb('components/ConfirmDialog.vue')
+    expect(confirmDialog).toContain('useModalA11y(isOpen, boxRef,')
+    expect(confirmDialog).toContain('inertBackground: true')
+    expect(confirmDialog).toContain('initialFocus: cancelBtn')
 
     const mobilePass = readWeb('components/planner/PlannerMobilePassModal.vue')
     expect(mobilePass).toContain('useModalA11y(isOpen, modalRef, { onClose: close })')
     expect(mobilePass).not.toContain('<header class="planner-pass-modal__head">')
     expect(mobilePass).not.toContain('<footer class="planner-pass-modal__foot">')
+    expect(mobilePass).toContain('<span class="sr-only" role="status" aria-live="polite">')
     expect(mobilePass).toContain('Đường dây nóng')
     expect(mobilePass).not.toContain('· Hotline')
 
@@ -985,10 +995,15 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(adminIndex).toContain('bấm “Làm mới”')
 
     const dq = readWeb('pages/admin/data-quality.vue')
-    expect(dq).not.toContain("url.startsWith('http') ? url : '#'")
+    expect(dq).not.toContain("url.startsWith('http')")
+    expect(dq).toContain('v-if="isHttpUrl(url)"')
     expect(dq).not.toContain('Entity public')
     expect(dq).not.toContain('Queue cache:')
     expect(dq).not.toContain('>Auto-apply<')
+    expect(dq).not.toContain('Skipped cần rà soát')
+    expect(dq).toContain('Mục bỏ qua cần rà soát')
+    expect(dq).toContain('.dq-sev-error { background: var(--card); color: var(--error);')
+    expect(dq).toContain('.dq-skeleton .skel { animation: none; }')
 
     const ai = readWeb('pages/admin/ai.vue')
     expect(ai).not.toContain('>Response Times<')
@@ -996,6 +1011,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(ai).not.toContain('>Reload KB<')
 
     const settingsIndex = readWeb('pages/admin/cai-dat/index.vue')
+    expect(settingsIndex).toContain('<nav class="cs-quick-links settings-nav-rail" aria-label="Lối tắt tác vụ thường dùng">')
     expect(settingsIndex).toContain('<h2 class="sr-only">Kết quả tìm kiếm cài đặt</h2>')
     expect(settingsIndex).not.toContain('mà không cần code')
     expect(settingsIndex).not.toContain('\r\n')
@@ -1013,7 +1029,16 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const adminUsers = readWeb('pages/admin/users.vue')
     expect(adminUsers).not.toContain('<header class="ud-head">')
     expect(adminUsers).not.toContain('>Role<')
+    expect(adminUsers).not.toContain('<option value="user">user</option>')
+    expect(adminUsers).not.toContain('Không có user nào.')
+    expect(adminUsers).toContain('roleLabel(detailUser.role)')
     expect(adminUsers).toContain(':aria-pressed="roleFilter === \'user\'"')
+
+    const whyThis = readWeb('components/WhyThisDrawer.vue')
+    expect(whyThis).toContain('<div class="why-signal-stack" role="group" aria-label="Các lý do khái quát">')
+    expect(whyThis).toContain('<div class="why-secondary-actions" role="group" aria-label="Điều khiển đề xuất">')
+
+    expect(readWeb('pages/tao-lich-trinh.vue')).not.toContain("import PlannerMobilePassModal from '~/components/planner/PlannerMobilePassModal.vue'")
 
     const auditLog = readWeb('pages/admin/nhat-ky.vue')
     expect(auditLog).toContain('<th scope="col">Đường dẫn</th>')

@@ -11,7 +11,7 @@
           :data-step="currentStep + 1"
         >
           <button type="button" class="sheet-close" aria-label="Đóng thiết lập" @click="skip">
-            <IconLine name="x" />
+            <IconLine name="x" aria-hidden="true" />
           </button>
 
           <div class="personalize-kicker">
