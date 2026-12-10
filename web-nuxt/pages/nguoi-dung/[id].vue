@@ -28,7 +28,7 @@
             @click="toggleFollow"
           >
             <span v-if="!followLoading">{{ isFollowing ? 'Đang theo dõi' : 'Theo dõi' }}</span>
-            <span v-else class="spinner spinner-sm" aria-label="Đang xử lý"></span>
+            <span v-else class="spinner spinner-sm" role="status" aria-label="Đang xử lý"></span>
           </button>
           <div v-if="isLoggedIn && !isSelf" class="profile-more-wrap" @keydown.escape="showMoreMenu = false">
             <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm" aria-haspopup="true" :aria-expanded="showMoreMenu" @click="showMoreMenu = !showMoreMenu"><IconLine name="more-horizontal" /></button>
@@ -44,7 +44,7 @@
             <IconLine name="share" />
           </button>
         </div>
-        <div class="profile-meta-row" aria-label="Thông tin nhanh">
+        <div class="profile-meta-row" role="group" aria-label="Thông tin nhanh">
           <span v-if="profileHandle" class="profile-handle">{{ profileHandle }}</span>
           <span :class="['profile-chip', profile.is_private ? 'is-private' : 'is-public']">
             {{ profile.is_private ? 'Hồ sơ riêng tư' : 'Hồ sơ công khai' }}

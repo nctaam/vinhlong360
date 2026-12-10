@@ -26,7 +26,7 @@
           <p>Tất cả mục tự học đã được duyệt.</p>
           <small class="admin-muted">Quay lại kiểm tra sau, hoặc tải nguồn dữ liệu để xem thống kê.</small>
         </div>
-        <div v-else class="dth-review-list" aria-label="Mục tự học chờ duyệt">
+        <div v-else class="dth-review-list" role="region" aria-label="Mục tự học chờ duyệt">
           <article
             v-for="{ review: e, imageRows, placeholder } in provisionalRows"
             :key="e.id"

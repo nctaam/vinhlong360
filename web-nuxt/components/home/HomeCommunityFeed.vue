@@ -57,8 +57,8 @@
               <p class="cm-content">{{ p.content }}</p>
             </NuxtLink>
             <div class="cm-meta">
-              <span v-if="p.likes" :aria-label="`${p.likes} lượt thích`"><IconLine name="heart" aria-hidden="true" /> {{ p.likes }}</span>
-              <span v-if="p.comments_count || p.comment_count" :aria-label="`${p.comments_count || p.comment_count} bình luận`"><IconLine name="message" aria-hidden="true" /> {{ p.comments_count || p.comment_count }}</span>
+              <span v-if="p.likes"><IconLine name="heart" aria-hidden="true" /> {{ p.likes }}<span class="sr-only"> lượt thích</span></span>
+              <span v-if="p.comments_count || p.comment_count"><IconLine name="message" aria-hidden="true" /> {{ p.comments_count || p.comment_count }}<span class="sr-only"> bình luận</span></span>
               <NuxtLink v-if="p.entity_name" :to="p.entity_id ? entityPath(p.entity_id) : '/du-lich'" class="cm-place" :aria-label="`Địa điểm: ${p.entity_name}`">
                 <IconLine name="pin" aria-hidden="true" /> {{ p.entity_name }}
               </NuxtLink>

@@ -37,7 +37,7 @@
         </li>
       </ul>
     </div>
-    <div class="planner-conflict-diff__actions" aria-label="Cách xử lý xung đột">
+    <div class="planner-conflict-diff__actions" role="group" aria-label="Cách xử lý xung đột">
       <button type="button" class="btn btn-sm btn-outline" data-conflict-local :disabled="saving" @click="$emit('choose', 'local')">Giữ bản cục bộ</button>
       <button type="button" class="btn btn-sm btn-ghost" data-conflict-server :disabled="saving" @click="$emit('choose', 'server')">Dùng bản máy chủ</button>
       <button type="button" class="btn btn-sm btn-ghost" data-conflict-manual :disabled="saving" @click="$emit('choose', 'manual')">So sánh thủ công</button>

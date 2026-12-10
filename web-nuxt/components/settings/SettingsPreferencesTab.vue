@@ -101,7 +101,7 @@
           <p>Những lựa chọn này được ưu tiên hơn tín hiệu suy đoán.</p>
         </div>
       </div>
-      <div v-if="preferenceView.explicit_interests.length" class="preference-chips" aria-label="Sở thích đã chọn">
+      <div v-if="preferenceView.explicit_interests.length" class="preference-chips" role="group" aria-label="Sở thích đã chọn">
         <span v-for="interest in preferenceView.explicit_interests" :key="interest" class="preference-chip">{{ preferenceInterestLabel(interest) }}</span>
       </div>
       <p v-else class="sf-hint">Chưa chọn sở thích chủ động.</p>

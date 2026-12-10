@@ -68,11 +68,11 @@
               </div>
             </div>
           </slot>
-          <span v-if="result.id === selectedId" class="map-result-row__selected" aria-label="Đang chọn">Đang chọn</span>
+          <span v-if="result.id === selectedId" class="map-result-row__selected">Đang chọn</span>
         </li>
       </ul>
 
-      <div class="map-list-surface__map-pane" aria-label="Bản đồ kết quả">
+      <div class="map-list-surface__map-pane" role="region" aria-label="Bản đồ kết quả">
         <button type="button" class="map-list-surface__mobile-close" aria-label="Đóng bản đồ và trở lại danh sách" @click="emit('panel-change', 'list')">
           <IconLine name="x" aria-hidden="true" /> Danh sách
         </button>

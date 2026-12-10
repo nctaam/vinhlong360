@@ -157,6 +157,9 @@ defineEmits<{
   transition: color .2s var(--ease-out);
 }
 .mention-link:hover { color: var(--color-action); }
+@media (pointer: coarse) {
+  .mention-link, .sidebar-more, .lb-row { min-height: 44px; align-items: center; }
+}
 .mention-count { flex-shrink: 0; font-size: var(--text-2xs); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .leaderboard-list { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: flex; flex-direction: column; gap: 0; border-block-start: .5px solid var(--line); }

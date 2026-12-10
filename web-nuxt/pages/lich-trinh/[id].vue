@@ -73,7 +73,7 @@
             <span class="pocket-pass-badge"><IconLine name="ticket" aria-hidden="true" /> Thẻ hành trình bỏ túi</span>
             <span class="pocket-pass-offline-tag"><IconLine name="wifi" aria-hidden="true" /> Hoạt động ngoại tuyến</span>
           </div>
-          <h3 class="pocket-pass-title">{{ itineraryTitle }}</h3>
+          <h2 class="pocket-pass-title">{{ itineraryTitle }}</h2>
           <p class="pocket-pass-subtitle">{{ itinerary.stops?.length || 0 }} chặng dừng chân · {{ PROVINCE_CONFIG.identity.provinceFullName }}</p>
         </div>
         <div class="pocket-pass-qr-wrap">

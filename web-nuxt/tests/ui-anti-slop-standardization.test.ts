@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readdirSync, readFileSync } from 'node:fs'
+import { relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { guideSections, guideTroubleshooting } from '../utils/guideContent'
 import { boatPiers, craftArtisans, orchardOwners } from '../utils/directoryCuratedData'
@@ -1252,5 +1252,35 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.ps-serif a\s*\{[\s\S]*?min-height:\s*44px;/)
     expect(readWeb('pages/huong-dan.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.see-also-link,\s*\.topic-link\s*\{\s*min-height:\s*44px;/)
     expect(readWeb('pages/lich-van-nien.vue')).toContain('.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px;')
+  })
+
+  it('Stage 25: fixes populated-SSR /lich-trinh heading-order, /cong-dong coarse targets, EntityReviews sr-only & eliminates all generic div/span aria-label repo-wide', () => {
+    expect(readWeb('pages/lich-trinh/[id].vue')).toContain('<h2 class="pocket-pass-title">{{ itineraryTitle }}</h2>')
+    expect(readWeb('components/community/CommunitySidebar.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.mention-link,\s*\.sidebar-more,\s*\.lb-row\s*\{\s*min-height:\s*44px;/)
+    expect(readWeb('components/EntityReviews.vue')).toContain('class="rf-image-input sr-only"')
+
+    const genericAriaPattern = /<(?:div|span)\b(?![^>]*\brole=)[^>]*\b:?aria-label=/
+    const genericAriaHits: string[] = []
+    const walkVueFiles = (dir: string, out: string[] = []): string[] => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name)
+        if (entry.isDirectory()) walkVueFiles(full, out)
+        else if (entry.name.endsWith('.vue')) out.push(full)
+      }
+      return out
+    }
+    for (const sub of ['pages', 'components', 'layouts']) {
+      for (const file of walkVueFiles(resolve(root, sub))) {
+        const tpl = readFileSync(file, 'utf8').split('</template>')[0] ?? ''
+        const lines = tpl.split(/\r?\n/)
+        lines.forEach((line, idx) => {
+          const clean = line.replace(/<!--.*?-->/g, '')
+          if (genericAriaPattern.test(clean)) {
+            genericAriaHits.push(`${relative(root, file).replace(/\\/g, '/')}:${idx + 1}`)
+          }
+        })
+      }
+    }
+    expect(genericAriaHits).toEqual([])
   })
 })

@@ -57,7 +57,7 @@
           <input
             type="file"
             accept="image/*"
-            class="rf-image-input"
+            class="rf-image-input sr-only"
             aria-label="Đính kèm hình ảnh đánh giá"
             :disabled="uploadingImage || formImages.length >= 4"
             @change="onPickImage"
@@ -388,7 +388,7 @@ onMounted(() => fetchReviews())
 .rf-image-add:hover { border-color: var(--muted); color: var(--ink); }
 .rf-image-add:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
 .rf-image-add.disabled { opacity: .55; cursor: not-allowed; }
-.rf-image-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.rf-image-input { position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .rf-error { font-size: var(--text-sm); color: var(--error); margin-top: var(--space-1); }
 
 .review-loading { display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--line); }
