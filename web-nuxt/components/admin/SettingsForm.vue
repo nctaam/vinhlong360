@@ -421,7 +421,7 @@ const formatDate = formatDateVN
 .sf-color-clear {
   padding: var(--space-2) 14px; border: .5px solid var(--line); border-radius: var(--radius-control); background: var(--bg);
   cursor: pointer; font-size: .78rem; color: var(--muted);
-  min-height: 44px; display: flex; align-items: center;
+  min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
   transition: background .2s, color .2s, border-color .2s, transform .15s var(--ease-soft);
 }
 .sf-color-clear:hover { background: rgba(var(--danger-rgb),.06); color: var(--danger); border-color: rgba(var(--danger-rgb),.2); }

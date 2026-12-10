@@ -46,15 +46,17 @@
         <table class="admin-table" aria-label="Mục chưa phân loại">
           <thead>
             <tr>
-              <th scope="col" class="cpl-check-col">
-                <input
-                  type="checkbox"
-                  class="cpl-checkbox"
-                  :checked="allPageSelected"
-                  :indeterminate.prop="somePageSelected && !allPageSelected"
-                  :aria-label="allPageSelected ? 'Bỏ chọn tất cả trên trang' : 'Chọn tất cả trên trang'"
-                  @change="togglePage"
-                />
+              <th scope="col" class="cpl-check-col admin-th-check">
+                <label class="admin-check-label">
+                  <input
+                    type="checkbox"
+                    class="cpl-checkbox"
+                    :checked="allPageSelected"
+                    :indeterminate.prop="somePageSelected && !allPageSelected"
+                    :aria-label="allPageSelected ? 'Bỏ chọn tất cả trên trang' : 'Chọn tất cả trên trang'"
+                    @change="togglePage"
+                  />
+                </label>
               </th>
               <th scope="col">Mục dữ liệu</th>
               <th scope="col">Loại</th>
@@ -64,15 +66,17 @@
           </thead>
           <tbody>
             <tr v-for="e in pageItems" :key="e.id" :class="{ 'cpl-row-selected': selected[e.id] }">
-              <td class="cpl-check-col">
-                <input
-                  type="checkbox"
-                  class="cpl-checkbox"
-                  :checked="!!selected[e.id]"
-                  :disabled="bulkBusy"
-                  :aria-label="`Chọn ${e.name}`"
-                  @change="toggleOne(e.id)"
-                />
+              <td class="cpl-check-col admin-td-check">
+                <label class="admin-check-label">
+                  <input
+                    type="checkbox"
+                    class="cpl-checkbox"
+                    :checked="!!selected[e.id]"
+                    :disabled="bulkBusy"
+                    :aria-label="`Chọn ${e.name}`"
+                    @change="toggleOne(e.id)"
+                  />
+                </label>
               </td>
               <td>
                 <strong>{{ e.name }}</strong>
@@ -183,19 +187,22 @@ const pageItems = computed(() => filtered.value.slice(0, visibleCount.value))
 const loadPct = computed(() => filtered.value.length ? Math.round((pageItems.value.length / filtered.value.length) * 100) : 0)
 
 // Semantic type→color mapping for badges (fallback to neutral gray).
-const TYPE_COLORS: Record<string, string> = {
-  'Điểm đến': 'rgb(var(--blue-rgb))', 'Du lịch': 'rgb(var(--blue-rgb))',
-  'Dịch vụ': 'rgb(var(--purple-rgb))',
-  'Ẩm thực': 'rgb(var(--color-warning-rgb))', 'Món ăn': 'rgb(var(--color-warning-rgb))', 'Đặc sản': 'rgb(var(--color-warning-rgb))',
-  'Sản phẩm': 'rgb(var(--sys-green-rgb))', 'OCOP': 'rgb(var(--sys-green-rgb))',
-  'Lưu trú': 'rgb(var(--blue-rgb))',
-  'Sự kiện': 'rgb(var(--sys-pink-rgb))', 'Lễ hội': 'rgb(var(--sys-pink-rgb))',
-  'Làng nghề': 'rgb(var(--sys-brown-rgb))',
+const TYPE_COLOR_TOKENS: Record<string, string> = {
+  'Điểm đến': 'var(--color-action)', 'Du lịch': 'var(--color-action)',
+  'Dịch vụ': 'var(--color-brand)',
+  'Ẩm thực': 'var(--color-warning)', 'Món ăn': 'var(--color-warning)', 'Đặc sản': 'var(--color-warning)',
+  'Sản phẩm': 'var(--color-success)', 'OCOP': 'var(--color-success)',
+  'Lưu trú': 'var(--color-action)',
+  'Sự kiện': 'var(--error)', 'Lễ hội': 'var(--error)',
+  'Làng nghề': 'var(--color-brand)',
 }
 function typeBadgeStyle(type?: string) {
-  const c = (type && TYPE_COLORS[type])
-  if (!c) return {}
-  return { background: c + '1f', color: c }
+  const token = type && TYPE_COLOR_TOKENS[type]
+  if (!token) return {}
+  return {
+    background: `color-mix(in srgb, ${token} 14%, transparent)`,
+    color: `color-mix(in srgb, ${token} 65%, var(--ink))`,
+  }
 }
 
 // Selection helpers (selection is tracked by id, survives pagination)
@@ -364,8 +371,6 @@ await placesAsyncData
 .cpl-check-col { width: 44px; text-align: center; }
 .cpl-checkbox {
   width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-action);
-  /* expand hit area to WCAG 2.5.5 (44px) without growing the visual box */
-  padding: 13px; margin: -13px; box-sizing: content-box;
 }
 .cpl-checkbox:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: calc(var(--radius-control) / 2); }
 .cpl-row-selected { background: rgba(var(--color-action-rgb),.05); }
@@ -431,6 +436,5 @@ await placesAsyncData
    không tự thu lại. max() giữ nguyên ý định cỡ chữ ở màn hình chuột. */
 @media (pointer: coarse) {
   .cpl-place-select { font-size: max(16px, .82rem); min-height: 44px; }
-  .cpl-checkbox { width: 24px; height: 24px; }
 }
 </style>

@@ -138,14 +138,15 @@
         </thead>
         <tbody>
           <tr v-for="c in candidates" :key="c.candidate_id">
-            <td>
-              <input
-                v-if="c.bucket === 'auto_apply'"
-                v-model="selectedIds"
-                type="checkbox"
-                :value="c.candidate_id"
-                :aria-label="`Chọn đề xuất ${c.entity_id} (${c.field})`"
-              />
+            <td class="admin-td-check">
+              <label v-if="c.bucket === 'auto_apply'" class="admin-check-label">
+                <input
+                  v-model="selectedIds"
+                  type="checkbox"
+                  :value="c.candidate_id"
+                  :aria-label="`Chọn đề xuất ${c.entity_id} (${c.field})`"
+                />
+              </label>
             </td>
             <td>
               <span class="dq-sev-badge" :class="`dq-sev-${bucketSeverity(c.bucket)}`" :title="bucketLabel(c.bucket)">{{ bucketLabel(c.bucket) }}</span>
@@ -817,6 +818,7 @@ onMounted(() => refreshAll())
   .dq-row-actions { gap: var(--space-2); }
   .dq-row-actions .btn { min-width: 44px; min-height: 44px; padding: var(--space-2) var(--space-3); font-size: .82rem; }
   .dq-table a { display: inline-flex; align-items: center; min-height: 44px; }
+  .dq-table a { min-width: 44px; }
   .dq-toolbar .input { font-size: max(16px, .88rem); }
 }
 

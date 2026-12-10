@@ -59,11 +59,13 @@
         <table class="admin-table" aria-label="Danh sách báo cáo vi phạm">
           <thead>
             <tr>
-              <th scope="col" class="rpt-th-check">
-                <input
-                  type="checkbox" class="rpt-checkbox" aria-label="Chọn tất cả (chờ xử lý) trên trang"
-                  :checked="allPageSelected" :indeterminate.prop="somePageSelected && !allPageSelected"
-                  :disabled="!pageSelectableIds.length" @change="toggleSelectAllPage($event)">
+              <th scope="col" class="rpt-th-check admin-th-check">
+                <label class="admin-check-label">
+                  <input
+                    type="checkbox" class="rpt-checkbox" aria-label="Chọn tất cả (chờ xử lý) trên trang"
+                    :checked="allPageSelected" :indeterminate.prop="somePageSelected && !allPageSelected"
+                    :disabled="!pageSelectableIds.length" @change="toggleSelectAllPage($event)">
+                </label>
               </th>
               <th scope="col">Người báo</th>
               <th scope="col">Loại</th>
@@ -76,11 +78,13 @@
           </thead>
           <tbody>
             <tr v-for="r in pagedReports" :key="r.id" :class="{ 'rpt-row-selected': selectedIds.has(r.id) }">
-              <td class="rpt-td-check">
-                <input
-                  v-if="r.status === 'pending'" type="checkbox" class="rpt-checkbox"
-                  :aria-label="`Chọn báo cáo ${r.id}`"
-                  :checked="selectedIds.has(r.id)" @change="toggleSelect(r.id)">
+              <td class="rpt-td-check admin-td-check">
+                <label v-if="r.status === 'pending'" class="admin-check-label">
+                  <input
+                    type="checkbox" class="rpt-checkbox"
+                    :aria-label="`Chọn báo cáo ${r.id}`"
+                    :checked="selectedIds.has(r.id)" @change="toggleSelect(r.id)">
+                </label>
               </td>
               <td>{{ r.reporter_name || r.reporter_phone || '—' }}</td>
               <td>{{ r.target_type || r.ref_type || '—' }}</td>
@@ -140,7 +144,7 @@
         <table class="admin-table" aria-label="Thông tin vi phạm">
           <thead><tr><th scope="col">Loại</th><th scope="col">Đối tượng</th><th scope="col">Lý do</th><th scope="col">Trạng thái</th><th scope="col">Ngày</th><th scope="col">Thao tác</th></tr></thead>
           <tbody>
-            <tr v-for="r in infoReports" :key="r.ts" :style="{ opacity: (r.status || 'open') === 'open' ? 1 : .5 }">
+            <tr v-for="r in infoReports" :key="r.ts" :class="{ 'rpt-info-closed': (r.status || 'open') !== 'open' }">
               <td>{{ r.target_type }}</td>
               <td><NuxtLink v-if="infoLink(r)" :to="infoLink(r)" target="_blank" rel="noopener">{{ r.target_id }}</NuxtLink><span v-else>{{ r.target_id }}</span></td>
               <td class="admin-td-truncate">{{ r.reason }}<br><small class="admin-muted">{{ r.detail }}</small></td>
@@ -519,11 +523,15 @@ onMounted(() => fetchAll())
 .rpt-bulk-clear:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ── Checkboxes / selected row ── */
-.rpt-th-check, .rpt-td-check { width: 36px; text-align: center; }
-.rpt-checkbox { width: 24px; height: 24px; min-inline-size: 24px; cursor: pointer; accent-color: var(--color-action); }
+.rpt-th-check, .rpt-td-check { width: 44px; text-align: center; }
+.rpt-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-action); }
 .rpt-checkbox:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .rpt-target-link { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 28px; min-block-size: 28px; padding-inline: var(--space-1); }
 .rpt-row-selected { background: rgba(var(--link-blue-rgb), .05); }
+.rpt-info-closed td { background: var(--bg-alt); color: var(--muted); }
+@media (pointer: coarse) {
+  .rpt-target-link { min-inline-size: 44px; min-block-size: 44px; }
+}
 
 /* ── Expandable reason ── */
 .rpt-reason-cell { max-width: 360px; }

@@ -457,6 +457,15 @@ onMounted(fetchData)
 .tk-chip.active { background: var(--color-action); color: var(--text-on-dark); border-color: var(--color-action); }
 .tk-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.tk-gap-action { text-decoration: none; font-size: .8rem; opacity: .4; transition: opacity .15s; margin-left: 2px; }
-.tk-gap-action:hover { opacity: 1; }
+.tk-gap-action {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; min-height: 28px; border-radius: var(--radius-control);
+  text-decoration: none; font-size: .85rem; color: var(--muted);
+  transition: color .15s, background .15s; margin-left: 2px;
+}
+.tk-gap-action:hover { color: var(--color-action); background: rgba(var(--color-action-rgb),.08); }
+.tk-gap-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .tk-gap-action { min-width: 44px; min-height: 44px; }
+}
 </style>

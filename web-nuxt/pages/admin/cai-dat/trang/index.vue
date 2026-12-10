@@ -9,7 +9,7 @@
     </div>
 
     <div class="cs-grid">
-      <NuxtLink v-for="(p, i) in pages" :key="p.slug" :to="`/admin/cai-dat/trang/${p.slug}`" class="cs-card" :style="{ '--stagger': `${i * 40}ms` }">
+      <NuxtLink v-for="(p, i) in pages" :key="p.slug" :to="`/admin/cai-dat/trang/${p.slug}`" class="cs-card" :style="{ '--stagger': `${Math.min(i, 4) * 30}ms` }">
         <span class="cs-icon" aria-hidden="true"><IconLine :name="p.icon" /></span>
         <div>
           <h2>{{ p.title }}</h2>

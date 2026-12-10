@@ -74,7 +74,7 @@
     <table class="admin-table" aria-label="Hàng đợi kiểm duyệt">
       <thead>
         <tr>
-          <th scope="col" class="admin-th-check"><input type="checkbox" :checked="allBatchSelected" @change="toggleBatchAll" aria-label="Chọn tất cả" /></th>
+          <th scope="col" class="admin-th-check"><label class="admin-check-label"><input type="checkbox" :checked="allBatchSelected" @change="toggleBatchAll" aria-label="Chọn tất cả" /></label></th>
           <th scope="col">Tác giả</th>
           <th scope="col">Nội dung</th>
           <th scope="col">Loại</th>
@@ -86,7 +86,7 @@
       <tbody>
         <template v-for="(p, idx) in queue" :key="p.id">
           <tr :class="{ 'mod-focused': idx === focusIdx }" @click="focusIdx = idx">
-            <td><input type="checkbox" :checked="batchSelected.has(p.id)" @change="toggleBatch(p.id)" :aria-label="`Chọn bài ${p.id}`" @click.stop /></td>
+            <td class="admin-td-check"><label class="admin-check-label" @click.stop><input type="checkbox" :checked="batchSelected.has(p.id)" @change="toggleBatch(p.id)" :aria-label="`Chọn bài ${p.id}`" /></label></td>
             <td>
               <div class="mod-author">
                 <div class="mod-author-avatar">{{ (p.display_name || p.author || '?')[0] }}</div>

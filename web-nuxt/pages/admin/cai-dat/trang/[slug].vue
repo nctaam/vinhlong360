@@ -83,6 +83,9 @@ onMounted(reload)
 <style scoped>
 .cs-view { color: var(--color-action); text-decoration: none; margin-left: 6px; font-family: var(--font-mono); font-size: .78rem; line-height: 1.4; display: inline-flex; align-items: center; gap: 4px; min-block-size: 28px; padding-block: 4px; }
 .cs-view:hover { text-decoration: underline; }
+@media (pointer: coarse) {
+  .cs-view { min-block-size: 44px; padding-inline: var(--space-1); }
+}
 .cs-missing { padding: var(--space-6); color: var(--muted); line-height: 1.6; overflow-wrap: break-word; }
 .cs-missing code { font-family: var(--font-mono); color: var(--color-brand); }
 </style>

@@ -1177,4 +1177,46 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/admin/ai.vue')).not.toContain("'LLM lỗi'")
     expect(readWeb('composables/useAdminEntitySchema.ts')).not.toContain('schema loại entity')
   })
+
+  it('Stage 23: fixes logged-in 360px/375px public topbar overflow, upgrades admin table checkboxes to 44x44px hit targets, and closes all remaining real-Chrome /admin/* WCAG 2.2 contrast & coarse-pointer defects', () => {
+    // 1. Public navbar logged-in 360px/375px overflow & >=44x44 touch targets
+    const shellCss = readWeb('assets/css/shell.css')
+    expect(shellCss).toMatch(/\.public-shell \.brand\s*\{[\s\S]*?min-height:\s*44px;/)
+    expect(shellCss).toMatch(/\.public-shell-command-row \.auth-user\s*\{[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/)
+    expect(shellCss).toMatch(/@media \(max-width: 480px\)\s*\{[\s\S]*?\.public-shell-command-row \.header-divider,[\s\S]*?\.public-shell-command-row \.display-settings-wrapper,[\s\S]*?\.public-shell-command-row \.notif-bell\s*\{\s*display:\s*none;/)
+
+    const userMenu = readWeb('components/UserMenu.vue')
+    expect(userMenu).toContain('auth-user-unread-dot')
+
+    // 2. Shared 44x44px admin table checkbox wrapper & light-mode .btn-danger contrast
+    const adminLayout = readWeb('layouts/admin.vue')
+    expect(adminLayout).toMatch(/\.admin-check-label\s*\{[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/)
+    expect(adminLayout).toContain('color: color-mix(in srgb, var(--error) 76%, var(--ink));')
+
+    for (const rel of [
+      'pages/admin/data-quality.vue',
+      'pages/admin/entities.vue',
+      'pages/admin/kiem-duyet.vue',
+      'pages/admin/chua-phan-loai.vue',
+      'pages/admin/bao-cao.vue',
+    ]) {
+      expect(readWeb(rel), `${rel} should wrap table checkboxes in .admin-check-label`).toContain('class="admin-check-label"')
+    }
+
+    // 3. Remaining real-Chrome /admin/* contrast & coarse-pointer >=44px fixes
+    const baoCao = readWeb('pages/admin/bao-cao.vue')
+    expect(baoCao).not.toContain('opacity: (r.status || \'open\') === \'open\' ? 1 : .5')
+    expect(baoCao).toContain('rpt-info-closed')
+    expect(baoCao).toContain('.rpt-target-link { min-inline-size: 44px; min-block-size: 44px; }')
+
+    const cpl = readWeb('pages/admin/chua-phan-loai.vue')
+    expect(cpl).not.toContain("background: c + '1f'")
+    expect(cpl).toContain('color-mix(in srgb, ${token} 65%, var(--ink))')
+
+    expect(readWeb('pages/admin/thong-ke.vue')).toContain('.tk-gap-action { min-width: 44px; min-height: 44px; }')
+    expect(readWeb('components/admin/SettingsForm.vue')).toContain('min-width: 44px; min-height: 44px;')
+    expect(readWeb('pages/admin/cai-dat/tuyen-duong.vue')).toContain('.cs-view { min-block-size: 44px;')
+    expect(readWeb('pages/admin/cai-dat/trang/[slug].vue')).toContain('.cs-view { min-block-size: 44px;')
+    expect(readWeb('pages/admin/data-quality.vue')).toContain('.dq-table a { min-width: 44px; }')
+  })
 })

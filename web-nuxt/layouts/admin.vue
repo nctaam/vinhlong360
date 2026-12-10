@@ -509,8 +509,12 @@ useSeoMeta({
 .admin-actions button:hover { background: var(--bg-alt); }
 .admin-actions button:active { transform: scale(.95); transition-duration: .08s; }
 .admin-actions button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.admin-actions .btn-danger { color: var(--error); border-color: var(--error); }
-.admin-actions .btn-danger:hover { background: var(--error); color: var(--on-error); box-shadow: 0 2px 8px rgba(var(--danger-rgb),.2); }
+.dense-workbench .admin-actions .btn-danger {
+  background: var(--card);
+  color: color-mix(in srgb, var(--error) 76%, var(--ink));
+  border-color: var(--error);
+}
+.dense-workbench .admin-actions .btn-danger:hover { background: var(--error); color: var(--on-error); box-shadow: 0 2px 8px rgba(var(--danger-rgb),.2); }
 .admin-actions .btn-success { color: var(--color-action); border-color: var(--color-action); }
 .admin-actions .btn-success:hover { background: var(--color-action); color: var(--color-on-action, var(--white)); box-shadow: 0 2px 8px rgba(var(--color-action-rgb),.2); }
 
@@ -583,7 +587,32 @@ useSeoMeta({
 .admin-page-info { padding: var(--space-2) var(--space-3); font-size: .85rem; color: var(--muted); }
 .admin-textarea { resize: vertical; }
 .admin-code { font-family: var(--font-mono); font-size: var(--text-xs); }
-.admin-th-check { width: 28px; }
+.admin-th-check,
+.admin-td-check { width: 44px; text-align: center; }
+.dense-workbench .admin-table th.admin-th-check,
+.dense-workbench .admin-table td.admin-td-check { width: 44px; padding: 0; text-align: center; }
+.admin-check-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.admin-check-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--color-action);
+}
+.admin-check-label input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 .admin-label { font-weight: 600; font-size: .88rem; }
 .admin-inline-add { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
 .admin-type-stat .stat-value { font-size: 1.3rem; }
@@ -627,6 +656,8 @@ useSeoMeta({
 .dark .admin-table-wrap { border-color: rgba(var(--white-rgb),.06); }
 .dark .admin-actions button { background: var(--card); border-color: rgba(var(--white-rgb),.08); color: var(--ink); }
 .dark .admin-actions button:hover { background: rgba(var(--white-rgb),.06); }
+.dark .dense-workbench .admin-actions .btn-danger { background: var(--card); color: var(--error); border-color: var(--error); }
+.dark .dense-workbench .admin-actions .btn-danger:hover { background: var(--error); color: var(--on-error); }
 .dark .admin-refresh { border-color: rgba(var(--white-rgb),.08); }
 .dark .admin-refresh:hover { border-color: var(--color-action); color: var(--color-action); }
 .dark .admin-pagination button { background: var(--card); border-color: rgba(var(--white-rgb),.08); color: var(--ink); }

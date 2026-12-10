@@ -1,7 +1,16 @@
 <template>
   <div class="dropdown">
-    <button type="button" ref="triggerRef" class="auth-user" @click="toggle" aria-haspopup="menu" :aria-expanded="open">
+    <button
+      type="button"
+      ref="triggerRef"
+      class="auth-user"
+      :aria-label="unreadCount > 0 ? `Tài khoản ${displayName || ''} (${unreadCount} thông báo chưa đọc)`.trim() : `Tài khoản ${displayName || ''}`.trim()"
+      @click="toggle"
+      aria-haspopup="menu"
+      :aria-expanded="open"
+    >
       <span class="avatar avatar-sm">{{ initial }}</span>
+      <span v-if="unreadCount > 0" class="auth-user-unread-dot" aria-hidden="true"></span>
       <span class="auth-user-name">{{ displayName }}</span>
     </button>
     <Transition name="menu-pop">
@@ -71,6 +80,23 @@ async function doLogout() {
   border-radius: var(--radius-full);
   margin-left: auto;
   line-height: 1.3;
+}
+.auth-user-unread-dot {
+  display: none;
+}
+@media (max-width: 480px) {
+  .auth-user-unread-dot {
+    display: block;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--error);
+    border: 1.5px solid var(--color-surface);
+    pointer-events: none;
+  }
 }
 /* ── Editorial reskin — masthead eyebrow + quiet icon rail + tri-province rule ── */
 .menu-editorial { padding-top: var(--space-1); }
