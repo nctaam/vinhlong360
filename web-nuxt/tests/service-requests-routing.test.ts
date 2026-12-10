@@ -65,9 +65,9 @@ describe('Service Requests, Access Control & Fallback Routing (Moc 134)', () => 
   })
 
   describe('Access Denied 403 Page (pages/403.vue)', () => {
-    it('integrates SystemSystemStatePanel with permission-denied kind', () => {
+    it('integrates SystemStatePanel with permission-denied kind', () => {
       const src = readPage('pages/403.vue')
-      expect(src).toContain('<SystemSystemStatePanel')
+      expect(src).toContain('<SystemStatePanel')
       expect(src).toContain('kind="permission-denied"')
       expect(src).toContain('data-color-system="tri-region-v1"')
     })

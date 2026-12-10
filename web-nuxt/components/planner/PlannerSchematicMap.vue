@@ -34,6 +34,7 @@
         @keydown.enter.prevent="pickNode(pt.id)"
         @keydown.space.prevent="pickNode(pt.id)"
       >
+        <circle :cx="pt.x" :cy="pt.y" r="27" fill="transparent" />
         <circle v-if="selectedId === pt.id" :cx="pt.x" :cy="pt.y" r="15" class="node-ring" />
         <circle :cx="pt.x" :cy="pt.y" r="11" :class="pt.isFood ? 'ps-green' : 'node-visit'" />
         <text :x="pt.x" :y="pt.y + 4" text-anchor="middle" class="node-num">{{ idx + 1 }}</text>

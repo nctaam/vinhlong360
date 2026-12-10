@@ -1,6 +1,6 @@
 <template>
   <div class="page access-denied-page" data-color-system="tri-region-v1">
-    <SystemSystemStatePanel
+    <SystemStatePanel
       kind="permission-denied"
       title="Bạn chưa có quyền truy cập"
       :description="description"

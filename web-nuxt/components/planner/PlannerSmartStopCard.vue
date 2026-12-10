@@ -71,7 +71,7 @@
         </button>
       </div>
 
-      <div v-if="swapOpen" class="ps-box" aria-label="Gợi ý thay thế">
+      <div v-if="swapOpen" class="ps-box" role="region" aria-label="Gợi ý thay thế">
         <div class="ps-between">
           <strong>Gợi ý thay thế gần đó</strong>
           <button type="button" class="btn btn-sm btn-ghost" @click="$emit('close-swap')">Đóng</button>

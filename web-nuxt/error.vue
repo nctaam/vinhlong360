@@ -1,5 +1,5 @@
 <template>
-  <div class="error-page" data-color-system="tri-region-v1">
+  <main class="error-page" data-color-system="tri-region-v1">
     <div class="error-content" role="alert">
       <!-- Mekong Cultural Visual: Bến Đò Lỡ Chuyến -->
       <div class="error-illust" aria-hidden="true">
@@ -109,11 +109,11 @@
       </ClientOnly>
 
       <!-- Technical Status at Footer -->
-      <footer class="error-technical-footer">
+      <div class="error-technical-footer">
         <span class="error-code-badge">Mã trạng thái: {{ error?.statusCode || 500 }}</span>
-      </footer>
+      </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">

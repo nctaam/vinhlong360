@@ -34,13 +34,16 @@ const promiseNote = computed(() => {
 
 // A review is an act on an answer. While items are still undecided there is no
 // answer to contest, so the action simply is not offered.
+const itemDecisions = computed(() => Array.isArray(props.status?.itemDecisions) ? props.status.itemDecisions : [])
+const itemPublicationStates = computed(() => Array.isArray(props.status?.itemPublicationStates) ? props.status.itemPublicationStates : [])
+
 const terminal = computed(() =>
-  props.status.itemDecisions.length > 0
-  && props.status.itemDecisions.every(decision => decision.dispositionFamily !== 'undetermined'),
+  itemDecisions.value.length > 0
+  && itemDecisions.value.every(decision => decision.dispositionFamily !== 'undetermined'),
 )
 
 const publicationByItem = computed(() => new Map(
-  props.status.itemPublicationStates.map(entry => [entry.itemId, entry.state] as const),
+  itemPublicationStates.value.map(entry => [entry.itemId, entry.state] as const),
 ))
 </script>
 
@@ -74,11 +77,11 @@ const publicationByItem = computed(() => new Map(
       </li>
     </ol>
 
-    <section v-if="status.itemDecisions.length" aria-labelledby="items-heading">
+    <section v-if="itemDecisions.length" aria-labelledby="items-heading">
       <h3 id="items-heading">Từng nội dung đã báo</h3>
       <div class="timeline-items">
         <DecisionPublicationState
-          v-for="decision in status.itemDecisions"
+          v-for="decision in itemDecisions"
           :key="decision.itemId"
           field-label="Nội dung đã báo"
           :outcome="decision.outcome"

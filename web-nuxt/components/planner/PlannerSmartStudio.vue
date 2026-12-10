@@ -561,6 +561,9 @@ async function onImportFile(e: Event) {
 .ps-w100, .schematic-svg { width: 100%; }
 .ps-rel { position: relative; }
 .ps-serif { margin: 0; font-family: var(--font-editorial); }
+@media (pointer: coarse) {
+  .ps-serif a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 .ps-ell { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ps-muted { font-size: var(--text-xs); color: var(--muted); margin: 0; }
 .ps-cap { font-size: var(--text-2xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted); }

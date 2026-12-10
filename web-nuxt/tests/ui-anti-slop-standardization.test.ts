@@ -1230,4 +1230,27 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/admin/data-quality.vue')).toContain('class="dq-evidence-links"')
     expect(readWeb('pages/admin/data-quality.vue')).toContain('.dq-table a { min-width: 44px; }')
   })
+
+  it('Stage 24: fixes blank /403 SystemStatePanel tag, JourneyBar/error.vue landmarks, CaseStatusTimeline crash guard & public coarse-pointer >=44px targets', () => {
+    const page403 = readWeb('pages/403.vue')
+    expect(page403).toContain('<SystemStatePanel')
+    expect(page403).not.toContain('<SystemSystemStatePanel')
+
+    const journeyBar = readWeb('components/JourneyBar.vue')
+    expect(journeyBar).toContain('<aside v-if="count > 0 && isVisibleOnPage" class="journey-bar" aria-label="Địa điểm đã lưu">')
+
+    const errPage = readWeb('error.vue')
+    expect(errPage).toContain('<main class="error-page" data-color-system="tri-region-v1">')
+    expect(errPage).toContain('<div class="error-technical-footer">')
+
+    const timeline = readWeb('components/cases/CaseStatusTimeline.vue')
+    expect(timeline).toContain('Array.isArray(props.status?.itemDecisions)')
+    expect(timeline).toContain('Array.isArray(props.status?.itemPublicationStates)')
+
+    expect(readWeb('components/planner/PlannerSchematicMap.vue')).toContain('r="27" fill="transparent"')
+    expect(readWeb('components/planner/PlannerSmartStopCard.vue')).toContain('class="ps-box" role="region" aria-label="Gợi ý thay thế"')
+    expect(readWeb('components/planner/PlannerSmartStudio.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.ps-serif a\s*\{[\s\S]*?min-height:\s*44px;/)
+    expect(readWeb('pages/huong-dan.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.see-also-link,\s*\.topic-link\s*\{\s*min-height:\s*44px;/)
+    expect(readWeb('pages/lich-van-nien.vue')).toContain('.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px;')
+  })
 })

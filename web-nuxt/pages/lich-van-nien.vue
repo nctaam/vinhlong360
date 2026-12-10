@@ -914,7 +914,7 @@ useHead(() => ({
 .lvn-form .lvn-h3 { margin-top: 0; }
 .lvn-inputs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .lvn-check { display: flex; align-items: center; gap: var(--space-1h); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
-.lvn-check input { width: 20px; height: 20px; cursor: pointer; }
+.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px; cursor: pointer; accent-color: var(--color-action); }
 .lvn-check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .lvn-out {
   display: block; width: 100%; padding: var(--space-2h) 0;

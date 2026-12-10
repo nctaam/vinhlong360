@@ -533,6 +533,9 @@ useHead({
 .see-also-link { color: var(--color-action); text-decoration: none; padding: 4px var(--space-2); min-height: 28px; display: inline-flex; align-items: center; background: rgba(var(--color-action-rgb), .06); border-radius: var(--radius-control); }
 .see-also-link:hover { text-decoration: underline; }
 .see-also-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .see-also-link, .topic-link { min-height: 44px; padding: var(--space-2) var(--space-3); }
+}
 
 .topic-link {
   display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-3);
