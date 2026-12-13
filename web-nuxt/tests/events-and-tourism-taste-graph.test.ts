@@ -89,7 +89,7 @@ describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema G
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()
       expect(collection.speakable.cssSelector).toContain('.atlas-hero-title')
-      expect(collection.speakable.cssSelector).toContain('.catalog-route-trace')
+      expect(collection.speakable.cssSelector).toContain('.atlas-hero-sub')
 
       // ItemList with TouristAttraction nodes
       const itemList = nodes.find(n => n['@type'] === 'ItemList')

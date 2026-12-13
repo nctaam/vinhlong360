@@ -10,16 +10,8 @@
           <SourceMark tier="official" />
         </div>
         <h1>{{ doc.title }}</h1>
-        <p class="bm-sub">Vĩnh Long không thiếu chỗ để đi. Cái thiếu là người kể cho bạn nghe vì sao nên ghé.</p>
+        <p class="bm-sub">Thông tin địa điểm, đặc sản, làng nghề và đời sống địa phương tại tỉnh Vĩnh Long.</p>
       </div>
-      <svg class="bm-motif" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
-        <path class="bm-river" d="M4 78 Q40 58 80 74 T156 66" fill="none" stroke-width="2" stroke-linecap="round" />
-        <path class="bm-river bm-river--2" d="M4 96 Q44 80 84 92 T156 86" fill="none" stroke-width="1.4" stroke-linecap="round" />
-        <path d="M56 68 q10-8 22 0 l-2 7 h-18 z" fill="none" stroke-width="1.6" stroke-linejoin="round" />
-        <circle cx="118" cy="40" r="2.4" />
-        <circle cx="130" cy="34" r="2.4" />
-        <circle cx="142" cy="40" r="2.4" />
-      </svg>
     </section>
 
     <p class="legal-updated">Cập nhật: {{ doc.updated_date }}</p>
@@ -77,11 +69,6 @@
         </div>
       </div>
     </article>
-
-    <!-- declutter-3 T8: province-band 3-glyph → sediment-divider (motif phù-sa giữ)
-         + 1 dòng narrative đắt nhất; 3 mệnh đề tỉnh đã có trong intro/sections. -->
-    <div class="sediment-divider" aria-hidden="true"></div>
-    <p class="merge-tagline reveal">Sáp nhập trên bản đồ. Chưa từng sáp nhập trong lòng người.</p>
 
     <!-- Closing band: About page should never dead-end. -->
     <section class="about-cta reveal">
@@ -159,12 +146,6 @@ useHead(() => ({
 
 <style src="~/assets/css/legal.css"></style>
 <style scoped>
-.bm-motif { width: clamp(84px, 9vw + 40px, 140px); height: auto; flex-shrink: 0; color: var(--clay-400); opacity: .85; }
-.bm-motif path, .bm-motif circle { stroke: currentColor; fill: none; }
-.bm-motif circle { fill: currentColor; stroke: none; }
-.bm-river { stroke-dasharray: 6 5; }
-.bm-river--2 { opacity: .6; }
-
 .legal-updated { color: var(--ink-tertiary); font-size: var(--text-sm); margin-bottom: var(--space-6); }
 .about-intro { margin-bottom: var(--space-8); }
 
@@ -217,24 +198,7 @@ useHead(() => ({
   transform: rotate(45deg);
 }
 
-/* ── declutter-3 T8: province-band → sediment-divider + merge-tagline ─
-   (divider rule copy từ cong-dong — pattern 3-hairline river→amber→clay;
-   .editors-infobox = trình bày compact cho khối Ban-biên-tập, nội dung giữ) */
-.sediment-divider {
-  position: relative; margin-top: var(--space-8); height: 7px;
-  background:
-    linear-gradient(90deg, transparent, var(--color-material-river) 26%, var(--color-material-river) 74%, transparent) top/100% 1px no-repeat,
-    linear-gradient(90deg, transparent, var(--color-material-amber) 30%, var(--color-material-amber) 70%, transparent) center/100% 1px no-repeat,
-    linear-gradient(90deg, transparent, var(--color-material-clay) 26%, var(--color-material-clay) 74%, transparent) bottom/100% 1.5px no-repeat;
-  opacity: .5;
-}
-.dark .sediment-divider { opacity: .62; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.merge-tagline {
-  font-family: var(--font-editorial); font-style: italic; font-weight: 500;
-  font-size: clamp(1.15rem, 1rem + .8vw, 1.5rem);
-  color: var(--ink); margin: var(--space-5) 0 var(--space-8); text-align: center; text-wrap: balance;
-}
 .editors-infobox {
   margin: var(--space-8) 0;
   padding: var(--space-6) 0;
@@ -290,10 +254,7 @@ useHead(() => ({
   .about-section { flex-direction: column; gap: var(--space-2); }
 }
 
-.dark .bm-motif { color: var(--clay-400); opacity: .7; }
-
 @media (prefers-reduced-motion: reduce) {
-  .bm-river, .bm-river--2 { animation: none; stroke-dasharray: none; }
   .about-cta .btn:active { transform: none; }
 }
 </style>

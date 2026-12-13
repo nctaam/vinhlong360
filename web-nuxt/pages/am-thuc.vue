@@ -128,12 +128,7 @@
         v-else-if="filtered.length"
         :class="viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric cuisine-grid'"
       >
-        <template v-for="(e, i) in visible" :key="e.id">
-          <div v-if="i > 0 && i % 9 === 0" class="cuisine-divider reveal" role="presentation" aria-hidden="true">
-            <span class="cuisine-divider-label">Gợi ý thêm · {{ dividerFact(i) }}</span>
-          </div>
-          <EntityCard :entity="e" color-recipe="tri-region-v1" />
-        </template>
+        <EntityCard v-for="e in visible" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
       <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử đổi từ khóa hoặc chọn phân loại khác.">
         <template #actions>
@@ -176,15 +171,9 @@
     <!-- Editorial Prose -->
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Nét riêng ẩm thực miệt vườn sông nước</h2></div>
-      <div class="editorial-body drop-cap">
+      <div class="editorial-body">
         <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) gắn liền với nguồn nguyên liệu theo mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
       </div>
-      <CatalogInterstitial
-        :fact="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} quy tụ nhiều món ngon và đặc sản truyền thống được tổng hợp và cập nhật thường xuyên.`"
-        icon-name="award"
-        variant="warm"
-        :links="[{ to: '/san-pham', label: 'Xem đặc sản OCOP' }, { to: '/theo-mua', label: 'Ẩm thực theo mùa' }]"
-      />
     </section>
 
     <!-- Visible FAQ matching FAQPage JSON-LD (AEO parity) -->
@@ -329,15 +318,6 @@ const loadMoreLabel = computed(() => {
   return `Xem thêm (${remaining} món còn lại)`
 })
 
-function dividerFact(index: number): string {
-  const seen = visible.value.slice(0, index)
-  const areasSeen = new Set(seen.map((e: any) => e.placeName || e.place_name).filter(Boolean))
-  const pool = Array.from(areasSeen)
-  const nth = Math.floor(index / 9)
-  if (pool.length) return pool[nth % pool.length] as string
-  return `${index} món đã lật qua`
-}
-
 const gridSection = ref<HTMLElement | null>(null)
 watch([typeFilter, q], () => {
   visibleCount.value = PAGE_SIZE
@@ -470,32 +450,6 @@ watch([typeFilter, q], () => {
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
   overflow-wrap: break-word;
-}
-
-.cuisine-divider {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: var(--space-3) 0;
-  padding: var(--space-2) 0;
-}
-
-.cuisine-divider::before,
-.cuisine-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--color-border);
-}
-
-.cuisine-divider-label {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-  padding: 0 var(--space-2);
 }
 
 .cuisine-more-icon {

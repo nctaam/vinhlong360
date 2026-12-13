@@ -14,7 +14,7 @@
       data-catalog-section="orientation"
     >
       <div class="atlas-hero-inner">
-        <p class="atlas-hero-eyebrow dateline-eyebrow">Danh mục địa điểm · Tỉnh Vĩnh Long thống nhất (124 xã, phường)</p>
+        <p class="atlas-hero-eyebrow dateline-eyebrow">Danh mục du lịch Vĩnh Long</p>
         <h1 class="atlas-hero-title">
           <span class="atlas-hero-line1">{{ pc('hero_title', 'Du lịch Vĩnh Long') }}</span>
           <Transition name="mode-fade" mode="out-in">
@@ -25,11 +25,6 @@
           <p class="atlas-hero-sub" :key="activeModeKey">{{ pc('hero_subtitle', activeMode.sub) }}</p>
         </Transition>
       </div>
-      <ol class="catalog-route-trace" data-route-trace="catalog-context" aria-label="Dòng địa bàn hiện tại">
-        <li data-route-node><span>Khu vực</span><strong>Vĩnh Long</strong></li>
-        <li data-route-node data-route-node-active><span>Cách tra cứu</span><strong>{{ activeMode.label }}</strong></li>
-        <li data-route-node><span>Thời điểm</span><strong>Tháng {{ currentMonthNumber }}</strong></li>
-      </ol>
     </section>
 
     <section class="catalog-filter-ledger block reveal" data-catalog-section="filters" aria-labelledby="catalog-filter-title">
@@ -162,9 +157,9 @@
     <section class="catalog-evidence block reveal" data-catalog-section="evidence" aria-labelledby="catalog-evidence-title">
       <header>
         <p>Nguồn và độ mới</p>
-        <h2 id="catalog-evidence-title">Đọc bằng chứng trước khi quyết định</h2>
+        <h2 id="catalog-evidence-title">Nguồn thông tin và ngày cập nhật</h2>
       </header>
-      <p>Những dòng dưới đây phản ánh đúng thông tin nguồn hiện có; dữ liệu thiếu bằng chứng sẽ giữ nhãn chưa rõ thay vì được nâng cấp thành xác minh.</p>
+      <p>Thông tin nguồn đối chiếu và thời điểm cập nhật gần nhất của từng địa điểm.</p>
       <!-- ul/li: <article> có vai trò ngầm là article, ARIA-in-HTML không cho nó
            nhận listitem. Dùng thẻ đúng thì khỏi cần khai role nào. -->
       <ul v-if="evidenceEntities.length" class="catalog-evidence__list">
@@ -196,8 +191,8 @@
 
     <section class="catalog-continuation block reveal" data-catalog-section="continuation" aria-labelledby="catalog-continuation-title">
       <div>
-        <p>Tiếp tục hành trình</p>
-        <h2 id="catalog-continuation-title">Mang lựa chọn sang bản đồ hoặc lịch trình</h2>
+        <p>Bước tiếp theo</p>
+        <h2 id="catalog-continuation-title">Xem trên bản đồ hoặc lập lịch trình</h2>
       </div>
       <nav aria-label="Bước tiếp theo">
         <NuxtLink to="/ban-do"><IconLine name="map" aria-hidden="true" /> Xem trên bản đồ</NuxtLink>

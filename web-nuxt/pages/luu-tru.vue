@@ -2,10 +2,10 @@
   <section class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Lưu trú' }]" :json-ld="true" />
 
-    <!-- Hero — Mekong Lodging Editorial -->
+    <!-- Hero — Lưu trú Vĩnh Long -->
     <section class="wake-hero cat-accommodation" aria-label="Lưu trú Vĩnh Long">
       <div class="wake-hero-inner">
-        <p class="wake-hero-eyebrow">TỈNH VĨNH LONG · LƯU TRÚ &amp; NGHỈ DƯỠNG VEN SÔNG</p>
+        <p class="wake-hero-eyebrow">TỈNH VĨNH LONG · LƯU TRÚ</p>
         <h1 class="wake-hero-title">{{ pc('hero_title', 'Nơi lưu trú & Homestay ven sông') }}</h1>
         <p class="wake-hero-sub">{{ pc('hero_subtitle', 'Danh bạ homestay nhà vườn, khu nghỉ dưỡng sinh thái ven sông và khách sạn tại Vĩnh Long.') }}</p>
       </div>
@@ -19,92 +19,9 @@
           <span class="stat-label">{{ a.name }}</span>
         </div>
       </div>
-      <ul v-if="typeCounts.length" class="catalog-type-breakdown" aria-label="Phân loại nơi lưu trú">
-        <li v-for="t in typeCounts" :key="t.label" class="type-pill">
-          <span class="type-count">{{ t.count }}</span>
-          <span class="type-name">{{ t.label }}</span>
-        </li>
-      </ul>
     </section>
 
-    <!-- Spotlight nổi bật -->
-    <CatalogSpotlight :items="allEntities" color-recipe="tri-region-v1" />
-
-    <!-- Các loại hình lưu trú — decision tiles -->
-    <section class="block band reveal">
-      <div class="sediment-head">
-        <h2>Các loại hình lưu trú</h2>
-      </div>
-      <p class="section-desc">Chọn nơi nghỉ phù hợp theo không gian và nhu cầu chuyến đi.</p>
-      <div class="stay-triad">
-        <article v-for="s in stayTypes" :key="s.key" class="stay-tile" :class="`stay-${s.key}`">
-          <div class="stay-tile-media">
-            <img :src="s.coverSrc" :alt="s.title" loading="lazy" decoding="async" width="360" height="225" />
-          </div>
-          <span class="stay-tile-motif" aria-hidden="true" v-html="s.motif"></span>
-          <p class="stay-tile-kicker">{{ s.kicker }}</p>
-          <h3 class="stay-tile-title">{{ s.title }}</h3>
-          <p class="stay-tile-body">{{ s.body }}</p>
-          <p class="stay-tile-persona">Phù hợp nếu bạn muốn {{ s.persona }}</p>
-          <p class="stay-tile-price">{{ s.price }}</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Region windows — geography + morning-experience quick nav (replaces plain quick-picks) -->
-    <section class="block band reveal">
-      <div class="sediment-head">
-        <h2>Chọn theo khu vực</h2>
-      </div>
-      <div class="region-windows" role="group" aria-label="Chọn nhanh theo khu vực">
-        <button type="button"
-          v-for="(meta, key) in CURRENT_AREA_META"
-          :key="key"
-          :class="['region-window', { active: areaFilter === key }]"
-          :aria-pressed="areaFilter === key"
-          @click="toggleAreaAndScroll(key as string)"
-        >
-          <div class="rw-head">
-            <img :src="regionThumb(key as string)" alt="" class="rw-thumb" loading="lazy" decoding="async" width="48" height="48" />
-            <span class="rw-motif" :class="`rw-${key}`" aria-hidden="true"><IconLine :name="meta.icon || 'pin'" /></span>
-          </div>
-          <span class="rw-name">{{ meta.name }}</span>
-          <span class="rw-count">{{ countByArea(key as string) }} chỗ ở</span>
-          <span class="rw-blurb">{{ meta.blurb }}</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Featured -->
-    <section v-if="featured.length" class="block band reveal">
-      <div class="sediment-head">
-        <h2>Nơi ở được yêu thích</h2>
-      </div>
-      <div class="scroll-row" role="region" tabindex="0" aria-label="Nơi ở được yêu thích">
-        <EntityCard v-for="e in featured" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <!-- Interstitial -->
-    <!-- Editorial (declutter-2 A2: interstitial inline vào mạch bài) -->
-    <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Ở đâu khi đi Vĩnh Long?</h2></div>
-      <div class="editorial-body drop-cap">
-        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nét sinh hoạt khác hẳn khách sạn thành phố. Đây là vùng homestay nhà vườn — khách nghỉ trong nhà gỗ giữa vườn trái cây, nghe tiếng chim buổi sáng bên rặng cây ăn trái. Nhiều cơ sở nằm trên cù lao, cần đi đò hoặc xuồng qua sông nên giữ được sự yên tĩnh riêng.</p>
-        <!-- declutter-3 T11: booking-note aside → inline vào mạch editorial (bỏ khung callout) -->
-        <p><strong>Tết Nguyên đán, lễ 30/4–1/5 và hè (tháng 6–8) là mùa cao điểm — nên đặt trước 1–2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay nhận nấu ăn và dẫn tham quan vườn.</p>
-      </div>
-
-      <!-- declutter-2 A2: interstitial luu-tru SUPPRESS — fact trùng gần nguyên văn
-           đoạn editorial ngay trên (duplication-test, như le-hoi). -->
-    </section>
-
-    <!-- Divider -->
-    <div class="catalog-divider">
-      <span class="catalog-divider-text">Duyệt tất cả</span>
-    </div>
-
-    <!-- Full filterable grid -->
+    <!-- Catalog-First: Search, filter & full grid directly under Hero -->
     <section ref="gridSection" class="block reveal">
       <div class="controls">
         <div class="search-row">
@@ -146,10 +63,50 @@
       </div>
       <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử chọn khu vực hoặc từ khóa khác." hint="Bỏ bộ lọc khu vực để xem nơi ở khắp tỉnh — từ cù lao ven sông Tiền tới các xã ven biển.">
         <template #actions>
-          <button type="button" class="btn btn-outline" @click="clearFilters(); scrollToGrid()"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
+          <button type="button" class="btn btn-outline" @click="clearFilters()"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/du-lich" class="btn btn-outline">Khám phá du lịch</NuxtLink>
         </template>
       </EmptyState>
+    </section>
+
+    <!-- Các loại hình lưu trú — editorial triad below grid -->
+    <section class="block band reveal">
+      <div class="sediment-head">
+        <h2>Các loại hình lưu trú</h2>
+      </div>
+      <p class="section-desc">Chọn nơi nghỉ phù hợp theo không gian và nhu cầu chuyến đi.</p>
+      <div class="stay-triad">
+        <article v-for="s in stayTypes" :key="s.key" class="stay-tile" :class="`stay-${s.key}`">
+          <div class="stay-tile-media">
+            <img :src="s.coverSrc" :alt="s.title" loading="lazy" decoding="async" width="360" height="225" />
+          </div>
+          <span class="stay-tile-motif" aria-hidden="true" v-html="s.motif"></span>
+          <p class="stay-tile-kicker">{{ s.kicker }}</p>
+          <h3 class="stay-tile-title">{{ s.title }}</h3>
+          <p class="stay-tile-body">{{ s.body }}</p>
+          <p class="stay-tile-persona">Phù hợp nếu bạn muốn {{ s.persona }}</p>
+          <p class="stay-tile-price">{{ s.price }}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section v-if="featured.length" class="block band reveal">
+      <div class="sediment-head">
+        <h2>Nơi ở được yêu thích</h2>
+      </div>
+      <div class="scroll-row" role="region" tabindex="0" aria-label="Nơi ở được yêu thích">
+        <EntityCard v-for="e in featured" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+      </div>
+    </section>
+
+    <!-- Editorial context -->
+    <section v-once class="page-article reveal">
+      <div class="sediment-head"><h2>Ở đâu khi đi Vĩnh Long?</h2></div>
+      <div class="editorial-body">
+        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nét sinh hoạt khác hẳn khách sạn thành phố. Đây là vùng homestay nhà vườn — khách nghỉ trong nhà gỗ giữa vườn trái cây, nghe tiếng chim buổi sáng bên rặng cây ăn trái. Nhiều cơ sở nằm trên cù lao, cần đi đò hoặc xuồng qua sông nên giữ được sự yên tĩnh riêng.</p>
+        <p><strong>Tết Nguyên đán, lễ 30/4–1/5 và hè (tháng 6–8) là mùa cao điểm — nên đặt trước 1–2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay nhận nấu ăn và dẫn tham quan vườn.</p>
+      </div>
     </section>
 
     <CatalogFaqAccordion
@@ -176,11 +133,6 @@ const q = ref('')
 const areaFilter = ref('all')
 const gridSection = ref<HTMLElement | null>(null)
 useFilterUrl({ vung: areaFilter }, { vung: 'all' })
-
-function toggleAreaAndScroll(key: string) {
-  areaFilter.value = areaFilter.value === key ? 'all' : key
-  scrollToGrid()
-}
 
 // Các loại hình lưu trú — story tiles extracted from existing editorial guidance.
 // made visible as story tiles instead of buried in prose (concept §3/§11).
@@ -223,16 +175,6 @@ const stayTypes = [
   },
 ]
 
-const REGION_THUMBS: Record<string, string> = {
-  'vinh-long': '/img/area-vinh-long.webp',
-  'ben-tre': '/img/area-ben-tre.webp',
-  'tra-vinh': '/img/area-tra-vinh.webp',
-  'lien-vung': '/img/spread/song-nuoc-640.webp',
-}
-function regionThumb(key: string): string {
-  return REGION_THUMBS[key] || '/img/area-vinh-long.webp'
-}
-
 const { data, error: fetchError } = await useAsyncData('catalog-accommodation', () =>
   apiFetch<{ entities: Entity[] }>('/api/entities?type=accommodation&limit=200')
 )
@@ -253,57 +195,17 @@ const areaCounts = computed(() =>
     .filter(item => item.count > 0)
 )
 
-function countByArea(key: string) {
-  return allEntities.value.filter((e: Entity) => entityMatchesAreaScope(e, key)).length
-}
-
 // FilterChips options for the grid's area filter (single-select, mirrors du-lich.vue's typeFilterOptions pattern)
 const areaFilterOptions = computed(() => [
   { key: 'all', label: 'Tất cả khu vực' },
   ...Object.entries(CURRENT_AREA_META).map(([key, meta]) => ({ key, label: meta.name })),
 ])
 
-// Data-driven accommodation type breakdown for hero confidence (no fabricated values):
-// prefer the accommodation_type attribute, fall back to inferring from the name.
-const TYPE_LABELS: Record<string, string> = {
-  'khách sạn': 'Khách sạn',
-  homestay: 'Homestay',
-  'nhà vườn': 'Nhà vườn',
-  resort: 'Resort',
-  'nhà nghỉ': 'Nhà nghỉ',
-}
-function entityTypeKey(e: Entity): string {
-  const raw = (e.attributes?.accommodation_type as string | undefined)?.toString().toLowerCase().trim()
-  if (raw && TYPE_LABELS[raw]) return raw
-  const n = (e.name || '').toLowerCase()
-  if (n.includes('homestay')) return 'homestay'
-  if (n.includes('khách sạn') || n.includes('hotel')) return 'khách sạn'
-  if (n.includes('nhà vườn')) return 'nhà vườn'
-  if (n.includes('resort')) return 'resort'
-  if (n.includes('nhà nghỉ')) return 'nhà nghỉ'
-  return ''
-}
-const typeCounts = computed(() => {
-  const counts: Record<string, number> = {}
-  for (const e of allEntities.value) {
-    const key = entityTypeKey(e)
-    if (key) counts[key] = (counts[key] || 0) + 1
-  }
-  return Object.entries(counts)
-    .map(([key, count]) => ({ label: TYPE_LABELS[key] || key, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 3)
-})
-
 const featured = computed(() => {
   return allEntities.value
     .filter((e: Entity) => e.images?.length)
     .slice(0, 6)
 })
-
-function scrollToGrid() {
-  nextTick(() => gridSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-}
 
 const activeFilterCount = computed(() => {
   let n = 0
@@ -374,39 +276,6 @@ useHead(() => {
 </script>
 
 <style scoped>
-/* Hero accommodation type breakdown — supply-by-category trust cue.
-   Data-driven from typeCounts; only renders when data is present. */
-.catalog-type-breakdown {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.type-pill {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill, 999px);
-  background: rgba(var(--color-action-rgb), .1);
-  border: .5px solid rgba(var(--color-action-rgb), .2);
-  font-size: var(--text-xs);
-  transition: background .25s cubic-bezier(0.16, 1, 0.3, 1), transform .25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.type-pill:hover { transform: translateY(-1px); background: rgba(var(--color-action-rgb), .16); }
-.type-count { font-weight: var(--weight-bold); color: var(--color-brand); }
-.type-name { color: var(--muted); font-weight: var(--weight-medium); }
-/* dark overrides for .type-pill in dark-overrides.css */
-
-@media (prefers-reduced-motion: reduce) {
-  .type-pill { transition: none; }
-  .type-pill:hover { transform: none; }
-}
-
 /* .wake-hero* shared in assets/css/catalog.css */
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -509,93 +378,4 @@ useHead(() => {
   .stay-tile { border-inline-start: 0; border-block-start: 1px solid var(--line); padding-inline: 0; }
   .stay-tile:first-child { border-block-start: 0; }
 }
-
-/* ══════════════════════════════════════════════════════════════════════
-   REGION WINDOWS — geography + morning-experience micro-nav
-   (upgrades the plain quick-pick button row into typographic tiles:
-   kicker + serif name + blurb, reads as magazine not app-chips)
-   ══════════════════════════════════════════════════════════════════════ */
-.region-windows {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-4);
-}
-.region-window {
-  position: relative;
-  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1);
-  text-align: left;
-  padding: var(--space-5); border-radius: var(--radius-sheet);
-  background: var(--card); border: 1px solid var(--border-liquid-glass, var(--line));
-  box-shadow: var(--shadow-card-ambient, var(--shadow-xs));
-  cursor: pointer; min-height: 44px;
-  transition: transform .3s var(--ease-out-expo), box-shadow .3s var(--ease-out-expo), border-color .2s var(--ease-out);
-}
-.region-window:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover, var(--shadow-md)); border-color: color-mix(in srgb, var(--alluvial-gold) 45%, var(--border-liquid-glass)); }
-.region-window:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
-.region-window:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-/* Active state = tri-province gradient underline (river→amber→clay), matching
-   FilterChips.vue's ::after treatment, instead of a flat single-tone border. */
-.region-window.active { border-color: transparent; background: rgba(var(--color-action-rgb), .06); }
-.region-window.active::after {
-  content: "";
-  position: absolute; left: var(--space-5); right: var(--space-5); bottom: 0;
-  height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
-}
-.dark .region-window.active::after {
-  background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%);
-}
-.rw-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: var(--space-3);
-  margin-bottom: var(--space-2);
-}
-.rw-thumb {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-control);
-  object-fit: cover;
-  border: 1px solid var(--line);
-  flex-shrink: 0;
-}
-.rw-motif {
-  font-size: 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-brand);
-  transition: transform .35s var(--ease-out-expo);
-}
-.rw-vinh-long { color: var(--color-material-clay); }
-.rw-ben-tre { color: var(--color-material-leaf); }
-.rw-tra-vinh { color: var(--color-material-amber); }
-.rw-lien-vung { color: var(--color-material-river); }
-.region-window:hover .rw-motif { transform: scale(1.12); }
-.rw-name {
-  font-family: var(--font-editorial); font-weight: 600;
-  font-size: var(--text-lg); line-height: 1.25; color: var(--ink);
-  overflow-wrap: break-word;
-}
-.rw-count {
-  font-size: var(--text-xs); font-weight: var(--weight-semibold);
-  color: var(--color-brand);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.rw-blurb {
-  margin-top: var(--space-2);
-  font-size: var(--text-xs); color: var(--muted); line-height: var(--leading-relaxed);
-  overflow-wrap: break-word;
-}
-.dark .region-window { background: var(--card); border-color: var(--line); }
-.dark .region-window.active { background: rgba(var(--color-action-rgb), .12); }
-@media (prefers-reduced-motion: reduce) {
-  .region-window:hover,
-  .region-window:active { transform: none; }
-  .region-window:hover .rw-motif { transform: none; }
-}
-
 </style>

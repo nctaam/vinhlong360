@@ -1,6 +1,6 @@
 # Hệ thống thiết kế vinhlong360
 
-> **Trạng thái:** `approved-design` - Minimalist Editorial v3.0 (cập nhật từ Adaptive Nocturne) đã chuẩn hóa ngày 2026-12-13.
+> **Trạng thái:** `approved-design` - Minimalist Editorial v3.1 (cập nhật từ v3.0) chuẩn hóa ngày 2026-12-13.
 > **Phạm vi:** toàn bộ public, tài khoản riêng tư và AdminCP.
 > **Nguồn thẩm quyền:** [`web-nuxt/DESIGN.md`](../../web-nuxt/DESIGN.md).
 
@@ -10,7 +10,7 @@
 
 Các quyết định bắt buộc:
 
-- **Thiết kế tối giản & rõ ràng** là hướng thị giác chính: loại bỏ chi tiết trang trí thừa, khung lặp và từ ngữ sáo rỗng.
+- **Thiết kế tối giản & Catalog-First IA:** Loại bỏ chi tiết trang trí thừa (`.wax-seal`, `.woven-texture`, `.almanac-progress`), hộp dẫn lặp (`<CatalogInterstitial>` trên trang đã có liên kết chéo) và từ ngữ sáo rỗng; mọi trang danh mục đặt **Hero gọn -> Tìm kiếm & bộ lọc -> Lưới kết quả** lên đầu trang, bài viết và FAQ đặt bên dưới.
 - **Parchment + Nocturne** là hai material mode trong cùng hệ; Nền sáng (`parchment`) là mặc định từ SSR, Nền tối (`nocturne`) là tùy chọn chủ động của người dùng, không tự đổi theo giờ.
 - **Mekong Ink & Clay** là palette; trust và status vẫn dùng semantic token
   riêng, không suy nghĩa nghiệp vụ từ màu thương hiệu.

@@ -2,18 +2,13 @@
   <div class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm', to: '/san-pham' }, { label: 'OCOP' }]" :json-ld="true" />
 
-    <!-- Hero — "Sổ vàng" (the ledger opens; calmer/formal, structurally distinct
-         from san-pham's market hero — kills the twin-collision, concept §2) -->
+    <!-- Hero — Sản phẩm OCOP Vĩnh Long -->
     <section class="catalog-hero cat-ocop ledger-hero">
       <div class="catalog-hero-inner">
-        <div class="wax-seal" :aria-label="`Hạng cao nhất: ${topStarTier} sao`" role="img">
-          <span class="wax-seal-notches" aria-hidden="true"></span>
-          <span class="wax-seal-star" aria-hidden="true"><IconLine name="star" />{{ topStarTier }}</span>
-        </div>
+        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="award" /></span>
         <div>
           <p class="ledger-kicker">Chứng nhận quốc gia · Mỗi xã một sản phẩm</p>
           <h1>{{ pc('hero_title') }}</h1>
-          <p class="ledger-dek">{{ allOcop.length }} sản phẩm đạt hạng từ 3 đến 5 sao theo bộ tiêu chí đánh giá OCOP.</p>
           <p>{{ pc('hero_subtitle') }}</p>
         </div>
       </div>
@@ -29,9 +24,7 @@
       </div>
     </section>
 
-    <!-- declutter-3 T9: CatalogSpotlight đã bỏ — 3 star-band honor-roll là "what's great"
-         signal đặc trưng của trang này. -->
-    <!-- Star-rank quick-jump — subordinate to the ledger bands below, not equal rank -->
+    <!-- Star-rank quick-jump -->
     <nav v-if="starStats.length" class="block reveal star-jump" aria-label="Nhảy nhanh tới hạng sao">
       <button type="button"
         v-for="s in starStats" :key="s.stars"
@@ -45,73 +38,7 @@
       </button>
     </nav>
 
-    <!-- Star-rank ledger — structural centerpiece (concept §3/§10): a descending
-         5→4→3 honor ledger that gets visually lighter/smaller as you scroll —
-         you feel the hierarchy of trust through layout weight before reading a
-         word. Bands reveal top-down staggered (5 first, 3 last). -->
-    <section v-if="fiveStarHighlights.length" class="block reveal ocop-band ocop-band--5" data-stagger="0">
-      <div class="section-head sediment-head">
-        <h2><IconLine name="star" /> Bậc 5 sao</h2>
-        <button type="button" class="see-all" @click="starFilter = 5; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
-      </div>
-      <p class="section-desc">Cấp quốc gia — sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
-      <div class="scroll-row honor-roll" role="region" aria-label="Sản phẩm OCOP 5 sao" tabindex="0">
-        <EntityCard v-for="e in fiveStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <section v-if="fourStarHighlights.length" class="block reveal ocop-band ocop-band--4" data-stagger="1">
-      <div class="section-head sediment-head">
-        <h2>Bậc 4 sao</h2>
-        <button type="button" class="see-all" @click="starFilter = 4; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
-      </div>
-      <p class="section-desc">Cấp tỉnh — chất lượng ổn định, bao bì hoàn chỉnh và có nguồn gốc rõ ràng.</p>
-      <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 4 sao" tabindex="0">
-        <EntityCard v-for="e in fourStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <section v-if="threeStarHighlights.length" class="block reveal ocop-band ocop-band--3" data-stagger="2">
-      <div class="section-head sediment-head">
-        <h2>Bậc 3 sao</h2>
-        <button type="button" class="see-all" @click="starFilter = 3; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
-      </div>
-      <p class="section-desc">Mức cơ bản — đạt tiêu chuẩn an toàn thực phẩm, nhãn mác rõ ràng.</p>
-      <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 3 sao" tabindex="0">
-        <EntityCard v-for="e in threeStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <!-- declutter-2 A5: region-picks đã bỏ — lớp discovery thứ 4 trùng FilterChips
-         khu-vực trong controls (nhà của 3 tầng filter sao/khu-vực/tháng). -->
-
-    <!-- Interstitial -->
-    <!-- Editorial — drop-cap + pull-quote (declutter-2 A2: interstitial inline vào mạch bài) -->
-    <section v-once class="page-article editorial-body reveal">
-      <h2 class="sediment-head">OCOP là gì?</h2>
-      <p>OCOP (One Commune One Product — Mỗi xã Một sản phẩm) là chương trình quốc gia nhằm phát triển kinh tế nông thôn thông qua việc nâng cao chất lượng và giá trị sản phẩm địa phương. Mỗi xã, phường xác định một hoặc vài sản phẩm thế mạnh, được hỗ trợ chuẩn hoá quy trình sản xuất, bao bì, truy xuất nguồn gốc và kết nối thị trường.</p>
-
-      <CatalogInterstitial
-        fact="Chương trình OCOP đã chứng nhận hàng trăm sản phẩm từ 3 vùng trước 7-2025 — mỗi sản phẩm đều qua đánh giá nghiêm ngặt về chất lượng và nguồn gốc."
-        icon-name="trophy"
-        variant="warm"
-        :links="[{ to: '/san-pham', label: 'Tất cả sản phẩm' }, { to: '/theo-mua', label: 'Theo mùa vụ' }]"
-      />
-
-      <h2 class="sediment-head">Hệ thống xếp hạng sao</h2>
-      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản — sản phẩm đạt tiêu chuẩn an toàn thực phẩm, có nhãn mác rõ ràng. <strong>4 sao</strong> là cấp tỉnh — yêu cầu chất lượng ổn định hơn, bao bì hoàn chỉnh, nguồn gốc rõ ràng và có khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia, dành cho sản phẩm tiêu biểu có tiềm năng xuất khẩu.</p>
-      <blockquote class="pull-quote">Khi bạn thấy nhãn OCOP trên sản phẩm, bạn biết sản phẩm đó đã qua quy trình đánh giá nghiêm ngặt, có nguồn gốc rõ ràng và chất lượng được kiểm chứng — không phải tự phong hay tự gắn nhãn.</blockquote>
-
-      <h2 class="sediment-head">OCOP 3 vùng tỉnh Vĩnh Long hợp nhất</h2>
-      <p>Ba vùng đất của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025) thuộc nhóm dẫn đầu cả nước về số lượng sản phẩm OCOP, nhờ nguồn nguyên liệu nông nghiệp đa dạng. Khu vực Bến Tre (trước 7-2025) dẫn đầu với các sản phẩm từ dừa: dầu dừa nguyên chất, kẹo dừa, thạch dừa, mỹ phẩm từ dừa. Vùng Vĩnh Long nổi bật với bưởi Năm Roi, cam sành Tam Bình, gạch gốm Mang Thít. Khu vực Trà Vinh (trước 7-2025) đóng góp các đặc sản Khmer như bánh tét lá cẩm, dừa sáp và mắm prohok.</p>
-    </section>
-
-    <!-- Divider -->
-    <div class="catalog-divider">
-      <span class="catalog-divider-text">Duyệt tất cả</span>
-    </div>
-
-    <!-- Full filterable grid -->
+    <!-- Catalog-First: Search, filter & full OCOP grid directly under Hero -->
     <section ref="gridSection" class="block reveal">
       <div class="controls">
         <div class="search-row">
@@ -204,6 +131,52 @@
       >
         Xem thêm ({{ filtered.length - visibleCount }} còn lại)
       </button>
+    </section>
+
+    <!-- Star-rank highlights below grid -->
+    <section v-if="fiveStarHighlights.length" class="block reveal ocop-band ocop-band--5" data-stagger="0">
+      <div class="section-head sediment-head">
+        <h2><IconLine name="star" /> Bậc 5 sao</h2>
+        <button type="button" class="see-all" @click="starFilter = 5; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
+      </div>
+      <p class="section-desc">Cấp quốc gia — sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
+      <div class="scroll-row honor-roll" role="region" aria-label="Sản phẩm OCOP 5 sao" tabindex="0">
+        <EntityCard v-for="e in fiveStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+      </div>
+    </section>
+
+    <section v-if="fourStarHighlights.length" class="block reveal ocop-band ocop-band--4" data-stagger="1">
+      <div class="section-head sediment-head">
+        <h2>Bậc 4 sao</h2>
+        <button type="button" class="see-all" @click="starFilter = 4; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
+      </div>
+      <p class="section-desc">Cấp tỉnh — chất lượng ổn định, bao bì hoàn chỉnh và có nguồn gốc rõ ràng.</p>
+      <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 4 sao" tabindex="0">
+        <EntityCard v-for="e in fourStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+      </div>
+    </section>
+
+    <section v-if="threeStarHighlights.length" class="block reveal ocop-band ocop-band--3" data-stagger="2">
+      <div class="section-head sediment-head">
+        <h2>Bậc 3 sao</h2>
+        <button type="button" class="see-all" @click="starFilter = 3; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
+      </div>
+      <p class="section-desc">Mức cơ bản — đạt tiêu chuẩn an toàn thực phẩm, nhãn mác rõ ràng.</p>
+      <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 3 sao" tabindex="0">
+        <EntityCard v-for="e in threeStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+      </div>
+    </section>
+
+    <!-- Editorial context below grid -->
+    <section v-once class="page-article editorial-body reveal">
+      <h2 class="sediment-head">OCOP là gì?</h2>
+      <p>OCOP (One Commune One Product — Mỗi xã Một sản phẩm) là chương trình quốc gia nhằm phát triển kinh tế nông thôn thông qua việc nâng cao chất lượng và giá trị sản phẩm địa phương. Mỗi xã, phường xác định một hoặc vài sản phẩm thế mạnh, được hỗ trợ chuẩn hoá quy trình sản xuất, bao bì, truy xuất nguồn gốc và kết nối thị trường.</p>
+
+      <h2 class="sediment-head">Hệ thống xếp hạng sao</h2>
+      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản — sản phẩm đạt tiêu chuẩn an toàn thực phẩm, có nhãn mác rõ ràng. <strong>4 sao</strong> là cấp tỉnh — yêu cầu chất lượng ổn định hơn, bao bì hoàn chỉnh, nguồn gốc rõ ràng và có khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia, dành cho sản phẩm tiêu biểu có tiềm năng xuất khẩu.</p>
+
+      <h2 class="sediment-head">OCOP 3 vùng tỉnh Vĩnh Long hợp nhất</h2>
+      <p>Ba vùng đất của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025) thuộc nhóm dẫn đầu cả nước về số lượng sản phẩm OCOP, nhờ nguồn nguyên liệu nông nghiệp đa dạng. Khu vực Bến Tre (trước 7-2025) dẫn đầu với các sản phẩm từ dừa: dầu dừa nguyên chất, kẹo dừa, thạch dừa, mỹ phẩm từ dừa. Vùng Vĩnh Long nổi bật với bưởi Năm Roi, cam sành Tam Bình, gạch gốm Mang Thít. Khu vực Trà Vinh (trước 7-2025) đóng góp các đặc sản Khmer như bánh tét lá cẩm, dừa sáp và mắm prohok.</p>
     </section>
 
     <!-- Cross-links -->
@@ -304,8 +277,7 @@ const threeStarHighlights = computed(() =>
   allOcop.value.filter(e => getStars(e) === 3).slice(0, 8)
 )
 
-// Wax-seal emblem shows the highest certified tier present in the ledger —
-// falls back to 5 (the program ceiling) if the dataset is still loading.
+// Highest certified star tier present in the dataset — falls back to 5 if still loading.
 const topStarTier = computed(() => starStats.value[0]?.stars || 5)
 
 function scrollToGrid() {
@@ -472,61 +444,12 @@ useHead(() => {
    assets/css/catalog.css (was identical across du-lich/ocop/san-pham). */
 
 /* ══════════════════════════════════════════════════════════════════════
-   "Sổ vàng OCOP" — signature moment: wax-seal emblem + descending 5→4→3
-   star-ledger bands that get visually lighter/smaller as you scroll.
-   Scoped to this page only; calmer/formal register than san-pham's market
-   hero — kills the "twin collision" (concept 06-products.md §2/§10).
+   OCOP catalog styles — scoped star-rank ledger bands (5→4→3)
    ══════════════════════════════════════════════════════════════════════ */
 
 .ledger-hero { position: relative; }
 
-/* Wax-seal emblem — pure CSS circular seal, no image asset. Radial-gradient
-   disc + notched clip-path edge + inset shadow for depth, showing the
-   highest certified tier present. One-time "stamp" settle on first paint. */
-.wax-seal {
-  position: relative;
-  flex-shrink: 0;
-  width: clamp(64px, 6vw + 40px, 84px);
-  height: clamp(64px, 6vw + 40px, 84px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 34% 30%, rgba(var(--clay-rgb), .95), rgba(var(--color-brand-rgb), .9) 72%);
-  clip-path: polygon(
-    50% 0%, 61% 7%, 74% 3%, 82% 13%, 95% 15%, 96% 28%, 100% 38%,
-    92% 48%, 100% 58%, 96% 68%, 95% 81%, 82% 83%, 74% 93%, 61% 89%,
-    50% 100%, 39% 89%, 26% 93%, 18% 83%, 5% 81%, 4% 68%, 0% 58%,
-    8% 48%, 0% 38%, 4% 28%, 5% 15%, 18% 13%, 26% 3%, 39% 7%
-  );
-  box-shadow: inset 0 2px 6px rgba(var(--black-rgb), .28), 0 4px 14px -6px rgba(var(--color-brand-rgb), .5);
-  animation: seal-stamp .4s var(--ease-out-expo) both;
-}
-.wax-seal-notches {
-  position: absolute;
-  inset: 6%;
-  border-radius: 50%;
-  border: 1px solid rgba(var(--white-rgb), .28);
-}
-.wax-seal-star {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-family: var(--font-editorial);
-  font-weight: 600;
-  font-size: clamp(1.1rem, .6vw + 1rem, 1.35rem);
-  color: var(--white);
-  text-shadow: 0 1px 3px rgba(var(--black-rgb), .35);
-  letter-spacing: -.01em;
-}
-@keyframes seal-stamp {
-  0% { transform: scale(.9); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-.dark .wax-seal { box-shadow: inset 0 2px 6px rgba(var(--black-rgb), .4), 0 4px 14px -6px rgba(var(--color-brand-rgb), .35); }
-
-/* Kicker / dek — calmer, more formal register than san-pham's market voice */
+/* Kicker */
 .catalog-hero-inner p.ledger-kicker {
   font-family: var(--font-sans);
   font-size: var(--text-2xs);
@@ -535,16 +458,6 @@ useHead(() => {
   letter-spacing: var(--tracking-caps);
   color: var(--color-brand);
   margin: 0 0 var(--space-2);
-}
-.catalog-hero-inner p.ledger-dek {
-  font-family: var(--font-editorial);
-  font-size: clamp(1rem, .94rem + .3vw, 1.1rem);
-  line-height: var(--leading-snug);
-  text-wrap: pretty;
-  overflow-wrap: break-word;
-  color: var(--ink);
-  max-width: 58ch;
-  margin: var(--space-2) 0 0;
 }
 
 /* Stats row — same sediment-tick visual language as san-pham's, applied
@@ -644,7 +557,6 @@ useHead(() => {
 .dark .star-filter-flash { box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .4); }
 
 @media (prefers-reduced-motion: reduce) {
-  .wax-seal { animation: none; }
   .ocop-band[data-stagger].reveal.revealed { animation-delay: 0s; }
   .star-filter-flash { animation: none; box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .3); }
 }

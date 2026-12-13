@@ -162,15 +162,14 @@
         <p><IconLine name="eye-off" /> Hồ sơ riêng tư — theo dõi để xem nội dung.</p>
       </div>
 
-      <!-- declutter-3 T6 (chủ duyệt 2026-07-06): heatmap collapse sau toggle — giữ
-           branding phù-sa "Bản đồ con nước" nguyên vẹn khi mở. -->
+      <!-- Lịch sử đóng góp theo ngày trong 1 năm qua -->
       <details v-if="!profile.is_private && heatmap.length" class="heatmap-section">
-        <summary class="heatmap-title heatmap-summary">Bản đồ con nước · {{ heatmapTotal }} đóng góp trong 1 năm qua</summary>
+        <summary class="heatmap-title heatmap-summary">Lịch sử đóng góp · {{ heatmapTotal }} đóng góp trong 1 năm qua</summary>
         <div class="heatmap-grid">
           <div v-for="(week, wi) in heatmapWeeks" :key="wi" class="hm-week">
             <span v-for="(cell, di) in week" :key="di"
                   class="hm-cell" :data-level="cell.level"
-                  :title="cell.count ? `Ngày ${cell.date}: ${cell.count} đóng góp — như con nước lớn` : `Ngày ${cell.date}: chưa có đóng góp`" />
+                  :title="cell.count ? `Ngày ${cell.date}: ${cell.count} đóng góp` : `Ngày ${cell.date}: chưa có đóng góp`" />
           </div>
         </div>
       </details>

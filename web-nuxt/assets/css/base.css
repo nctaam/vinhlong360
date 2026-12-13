@@ -859,8 +859,6 @@ a.thread-author:hover { color: var(--color-action); }
 
 /* ── Responsive: tablet (769–1024px) ── */
 @media (min-width: 769px) and (max-width: 1024px) {
-  /* Topbar: tighter spacing to prevent overflow */
-  .topbar-inner { gap: var(--space-3); padding: var(--space-3) var(--space-4); }
   .main-nav a { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
   .topbar-search input { min-width: 140px; }
 
@@ -921,10 +919,6 @@ a.thread-author:hover { color: var(--color-action); }
 }
 @media (max-width: 640px) {
   .topbar-search { display: none; }
-  /* Header row is now just brand + hamburger + auth-area. Tighten chrome so all three
-     fit ≤360px without overflowing — base was 20px gap + 20px pad + full-size logo/button,
-     which measured 427px wide at 375px and got clipped by body overflow-x:hidden. */
-  .topbar-inner { gap: var(--space-2); padding-inline: var(--space-3); }
   .brand .logo { font-size: 1.15rem; }
   /* Out-specify the base .auth-area/.auth-btn rules in components.css (loaded later,
      so an equal-specificity override here would lose on source order). */
@@ -980,7 +974,7 @@ a.thread-author:hover { color: var(--color-action); }
 .dark .csuggestions button:hover { background: var(--glass-medium); border-color: var(--color-action); }
 .dark .btn-icon-sm { background: var(--glass-light); }
 .dark .btn-icon-sm:hover { background: var(--glass-medium); }
-.dark img:not(.no-dim) { opacity: .92; }
+.dark img { opacity: .92; }
 .dark .footer-bottom { border-top-color: var(--glass-light); }
 .dark .footer-col a:hover { color: var(--ink); }
 .dark .nav-backdrop.show,
@@ -1023,7 +1017,7 @@ a.thread-author:hover { color: var(--color-action); }
      khi để quy tắc gốc dùng var(--muted) — vốn đã được nâng ngay trong khối này —
      cho 8.75. Chế độ tương phản cao không cần quy tắc riêng cho placeholder. */
   a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline-width: 3px; }
-  .card, .step-card, .route-card, .cross-card, .quick-pick, .interest-card, .route-preview { border-width: 1px; }
+  .card, .step-card, .route-card, .cross-card, .quick-pick, .route-preview { border-width: 1px; }
 }
 
 html[data-high-contrast="true"] {
@@ -1031,7 +1025,7 @@ html[data-high-contrast="true"] {
   --focus-outline: var(--color-focus);
 }
 
-html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-card, .quick-pick, .interest-card, .route-preview) {
+html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-card, .quick-pick, .route-preview) {
   border-width: 1px;
 }
 
@@ -1080,7 +1074,7 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
 @media print {
   body { background: var(--color-canvas); color: var(--color-text); }
   .topbar, .site-footer, .skip-link, .scroll-top, .chat-widget,
-  .hero-search, .hero-pills, .auth-area, .nav-toggle,
+  .hero-search, .auth-area, .nav-toggle,
   .admin-sidebar, .thread-actions, .scroll-row,
   .journey-bar, .notif-bell, .onboarding-sheet, .toast-container { display: none !important; }
   .page, .detail-cover, .card, .modal-overlay { box-shadow: none !important; border-color: var(--color-border) !important; }

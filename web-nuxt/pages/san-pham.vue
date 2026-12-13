@@ -2,15 +2,13 @@
   <div class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]" :json-ld="true" />
 
-    <!-- Hero — "Phiên chợ đang họp" (month-alive market masthead; signature moment) -->
+    <!-- Hero — Chợ phiên & Đặc sản Vĩnh Long -->
     <section class="catalog-hero cat-product market-hero" aria-label="Giới thiệu sản phẩm">
-      <div class="woven-texture" aria-hidden="true"></div>
       <div class="catalog-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="fruit" /></span>
         <div>
           <p class="market-kicker">Phiên chợ · Tháng {{ currentMonth }}</p>
           <h1>{{ pc('hero_title') }}</h1>
-          <p class="market-dek">Tháng {{ currentMonth }} có {{ inSeasonCount }} đặc sản đang vào chính vụ thu hoạch.</p>
           <p class="market-subtitle">{{ pc('hero_subtitle') }}</p>
         </div>
       </div>
@@ -30,68 +28,7 @@
       </div>
     </section>
 
-    <!-- declutter-3 T10: CatalogSpotlight đã bỏ — market-shelf mùa vụ thay vai khối tease
-         duy nhất trước grid (chốt spec-review). -->
-    <!-- Đang vào mùa — promoted above OCOP teaser: season is this page's spine -->
-    <section v-if="seasonalHighlights.length" class="block band reveal market-shelf">
-      <div class="seasonal-banner seasonal-banner-live">
-        <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
-        <div>
-          <!-- h2 chứ không phải strong: đây LÀ tiêu đề của khối, và khối này chứa
-               bốn thẻ sản phẩm mang h3. Dùng strong thì cây tiêu đề nhảy thẳng
-               h1 → h3 (axe heading-order, /san-pham cả hai chế độ màu) và người
-               điều hướng bằng heading không có mắt nào để dừng ở khối này.
-               Cỡ chữ và độ đậm giữ y hệt strong nên diện mạo không đổi. -->
-          <h2 class="seasonal-banner-title">Chợ phiên tháng này</h2>
-          <p>Trái cây và đặc sản đang vào vụ thu hoạch chính trong tháng.</p>
-        </div>
-        <span class="seasonal-banner-month" aria-hidden="true">Tháng {{ currentMonth }}</span>
-      </div>
-      <div class="scroll-row" role="region" aria-label="Đặc sản đang mùa" tabindex="0">
-        <EntityCard v-for="e in seasonalHighlights" :key="e.id" :entity="e" :season-filter="String(currentMonth)" class="market-card" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <!-- OCOP teaser — slim signpost outward to /ocop, not a competing deep-dive -->
-    <section v-if="ocopCount" class="block reveal ocop-teaser-strip">
-      <NuxtLink to="/ocop" class="ocop-teaser-link">
-        <span class="ocop-teaser-icon" aria-hidden="true"><IconLine name="star" /></span>
-        <span class="ocop-teaser-copy">
-          Trong {{ allEntities.length }} đặc sản, có <strong>{{ ocopCount }} sản phẩm</strong> đạt chứng nhận OCOP — xem danh sách OCOP
-        </span>
-        <IconLine name="arrow-right" class="ocop-teaser-arrow" aria-hidden="true" />
-      </NuxtLink>
-    </section>
-
-    <!-- Editorial — drop-cap (auto via .page-article) + pull-quote (concept §4).
-         declutter-2 A2 (pilot): interstitial thôi đứng section riêng — inline vào giữa
-         mạch editorial làm callout (props tĩnh, an toàn dưới v-once). -->
-    <section v-once class="page-article editorial-body reveal">
-      <h2 class="sediment-head">Đặc sản vùng sông nước</h2>
-      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long — miệt vườn nằm trọn giữa hai nhánh sông Tiền, sông Hậu — góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh đặc biệt, hay bánh tráng Mỹ Lồng giòn xốp nướng than.</p>
-      <blockquote class="pull-quote">Mỗi sản phẩm gắn liền với một vùng đất, một mùa vụ và quy trình làm nghề riêng.</blockquote>
-      <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm) — đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
-
-      <CatalogInterstitial
-        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025: Vĩnh Long, Bến Tre, Trà Vinh) thuộc nhóm các vựa trái cây lớn nhất đồng bằng, mỗi mùa có một hương vị riêng."
-        icon-name="fruit"
-        variant="accent"
-        :links="[{ to: '/theo-mua', label: 'Xem theo mùa' }, { to: '/ocop', label: 'Sản phẩm OCOP' }]"
-      />
-
-      <h2 class="sediment-head">Mua gì, tháng nào?</h2>
-      <p>Trái cây ở đây có tính mùa vụ rõ rệt. <strong>Tháng 5–7</strong> là mùa sầu riêng, măng cụt, chôm chôm — thời điểm trái ngon nhất và giá tốt nhất. <strong>Tháng 8–10</strong> là mùa bưởi và cam, cũng là lúc mùa nước nổi mang về cá linh, bông điên điển. <strong>Tháng 12–2</strong> là mùa dưa hấu, dưa lê phục vụ Tết Nguyên đán. Dừa và các sản phẩm từ dừa (kẹo, dầu, nước cốt) có quanh năm.</p>
-
-      <h2 class="sediment-head">Sản phẩm OCOP</h2>
-      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia — hiếm và rất uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và góp phần tăng thu nhập cho nông dân địa phương.</p>
-    </section>
-
-    <!-- Divider -->
-    <div class="catalog-divider">
-      <span class="catalog-divider-text">Duyệt tất cả</span>
-    </div>
-
-    <!-- Full filterable grid -->
+    <!-- Catalog-First: Search, filter & full product grid directly under Hero -->
     <section class="block reveal" aria-label="Duyệt tất cả sản phẩm">
       <div class="controls">
         <div class="search-row">
@@ -176,6 +113,45 @@
       >
         Xem thêm ({{ filtered.length - visibleCount }} còn lại)
       </button>
+    </section>
+
+    <!-- OCOP teaser — slim signpost outward to /ocop -->
+    <section v-if="ocopCount" class="block reveal ocop-teaser-strip">
+      <NuxtLink to="/ocop" class="ocop-teaser-link">
+        <span class="ocop-teaser-icon" aria-hidden="true"><IconLine name="star" /></span>
+        <span class="ocop-teaser-copy">
+          Trong {{ allEntities.length }} đặc sản, có <strong>{{ ocopCount }} sản phẩm</strong> đạt chứng nhận OCOP — xem danh sách OCOP
+        </span>
+        <IconLine name="arrow-right" class="ocop-teaser-arrow" aria-hidden="true" />
+      </NuxtLink>
+    </section>
+
+    <!-- Đang vào mùa — seasonal highlight rail below grid -->
+    <section v-if="seasonalHighlights.length" class="block band reveal market-shelf">
+      <div class="seasonal-banner seasonal-banner-live">
+        <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
+        <div>
+          <h2 class="seasonal-banner-title">Chợ phiên tháng này</h2>
+          <p>Trái cây và đặc sản đang vào vụ thu hoạch chính trong tháng.</p>
+        </div>
+        <span class="seasonal-banner-month" aria-hidden="true">Tháng {{ currentMonth }}</span>
+      </div>
+      <div class="scroll-row" role="region" aria-label="Đặc sản đang mùa" tabindex="0">
+        <EntityCard v-for="e in seasonalHighlights" :key="e.id" :entity="e" :season-filter="String(currentMonth)" class="market-card" color-recipe="tri-region-v1" />
+      </div>
+    </section>
+
+    <!-- Editorial context below grid -->
+    <section v-once class="page-article editorial-body reveal">
+      <h2 class="sediment-head">Đặc sản vùng sông nước</h2>
+      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long — miệt vườn nằm trọn giữa hai nhánh sông Tiền, sông Hậu — góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh đặc biệt, hay bánh tráng Mỹ Lồng giòn xốp nướng than.</p>
+      <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm) — đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
+
+      <h2 class="sediment-head">Mua gì, tháng nào?</h2>
+      <p>Trái cây ở đây có tính mùa vụ rõ rệt. <strong>Tháng 5–7</strong> là mùa sầu riêng, măng cụt, chôm chôm — thời điểm trái ngon nhất và giá tốt nhất. <strong>Tháng 8–10</strong> là mùa bưởi và cam, cũng là lúc mùa nước nổi mang về cá linh, bông điên điển. <strong>Tháng 12–2</strong> là mùa dưa hấu, dưa lê phục vụ Tết Nguyên đán. Dừa và các sản phẩm từ dừa (kẹo, dầu, nước cốt) có quanh năm.</p>
+
+      <h2 class="sediment-head">Sản phẩm OCOP</h2>
+      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia — hiếm và rất uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và góp phần tăng thu nhập cho nông dân địa phương.</p>
     </section>
 
     <CatalogFaqAccordion
@@ -395,22 +371,9 @@ useHead(() => {
    ocop.vue's calmer ledger register (concept 06-products.md §2/§10).
    ══════════════════════════════════════════════════════════════════════ */
 
-/* Woven cần xé/thúng basket motif — culturally specific hexagonal reed-weave,
-   NOT generic wicker clipart. Inline SVG tile, ~4% opacity, amber/leaf tones. */
 .market-hero { position: relative; }
-.woven-texture {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .05;
-  background-repeat: repeat;
-  background-size: 46px 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='40' viewBox='0 0 46 40'%3E%3Cg fill='none' stroke='%23C4872A' stroke-width='1.4'%3E%3Cpath d='M0 10 L11.5 3 L23 10 L23 24 L11.5 31 L0 24 Z'/%3E%3Cpath d='M23 10 L34.5 3 L46 10 L46 24 L34.5 31 L23 24 Z'/%3E%3Cpath d='M11.5 31 L23 38 L34.5 31'/%3E%3Cpath d='M11.5 -9 L23 -2 L34.5 -9'/%3E%3C/g%3E%3C/svg%3E");
-}
-.dark .woven-texture { opacity: .07; }
 
-/* Kicker / dek — editorial dateline voice, ties hero to the real calendar month */
+/* Kicker / subtitle */
 .catalog-hero-inner p.market-kicker {
   font-family: var(--font-sans);
   font-size: var(--text-2xs);
@@ -419,14 +382,6 @@ useHead(() => {
   letter-spacing: var(--tracking-caps);
   color: var(--color-brand);
   margin: 0 0 var(--space-2);
-}
-.catalog-hero-inner p.market-dek {
-  font-family: var(--font-editorial);
-  font-size: clamp(1rem, .94rem + .3vw, 1.1rem);
-  line-height: var(--leading-snug);
-  color: var(--ink);
-  max-width: 56ch;
-  margin: var(--space-2) 0 0;
 }
 .catalog-hero-inner p.market-subtitle { color: var(--muted); margin-top: var(--space-1); }
 

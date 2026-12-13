@@ -95,7 +95,7 @@ describe('Discovery Tri-Region color recipe', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('[data-route-node-active]').text()).toContain('Tất cả loại hình')
+    expect(wrapper.get('.atlas-hero-line2').text()).toContain('chỉ mục')
     expect(wrapper.find('.mode-pill[aria-pressed="true"]').exists()).toBe(false)
 
     const selected = wrapper.findAll('.mode-pill').find(button => button.text().includes('Trải nghiệm'))!
@@ -114,13 +114,13 @@ describe('Discovery Tri-Region color recipe', () => {
 
     await wrapper.get('[data-filter-key="dish"]').trigger('click')
     await nextTick()
-    expect(wrapper.get('[data-route-node-active]').text()).toContain('Ẩm thực')
+    expect(wrapper.get('.active-filter-ledger').text()).toContain('Ẩm thực')
     expect(wrapper.get('.mode-pill[aria-pressed="true"]').text()).toContain('Ẩm thực')
     expect(wrapper.get('[data-page-recipe="discovery"]').attributes('data-material-accent')).toBe('amber')
 
     await wrapper.get('[data-filter-key="accommodation"]').trigger('click')
     await nextTick()
-    expect(wrapper.get('[data-route-node-active]').text()).toContain('Lưu trú')
+    expect(wrapper.get('.active-filter-ledger').text()).toContain('Lưu trú')
     expect(wrapper.get('.mode-pill[aria-pressed="true"]').text()).toContain('Lưu trú')
     expect(wrapper.get('[data-page-recipe="discovery"]').attributes('data-material-accent')).toBe('river')
   })

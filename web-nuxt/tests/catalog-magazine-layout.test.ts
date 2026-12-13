@@ -99,10 +99,10 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
       // Verifies boilerplate plaque is removed for a calmer catalog layout
       expect(amThucVue).not.toContain('<CatalogAeoPlaque')
 
-      // Verifies asymmetric layout and flow dividers
+      // Verifies asymmetric layout without arbitrary mid-grid divider interruptions
       expect(amThucVue).toContain('grid--asymmetric')
       expect(amThucVue).toContain('cuisine-grid')
-      expect(amThucVue).toMatch(/cuisine-divider/)
+      expect(amThucVue).not.toContain('cuisine-divider')
 
       // Verifies tactile filter pills >= 44px
       expect(amThucVue).toContain('tactile-pill')

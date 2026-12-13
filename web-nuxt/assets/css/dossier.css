@@ -48,8 +48,7 @@
 
 .framed-dossier__summary,
 .framed-dossier__meta,
-.framed-dossier__disclosure,
-.dossier-line-item__label {
+.framed-dossier__disclosure {
   color: var(--color-text-muted);
 }
 
@@ -79,28 +78,9 @@
   min-height: 44px;
 }
 
-.framed-dossier :is(a, button):focus-visible,
-.dossier-line-item__value:focus-visible {
+.framed-dossier :is(a, button):focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
-}
-
-.dossier-line-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: baseline;
-  min-height: 44px;
-  padding-block: var(--space-2);
-  border-block-end: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: var(--text-base);
-}
-
-.dossier-line-item__value {
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-  text-align: end;
 }
 
 @media (min-width: 48rem) {
@@ -109,25 +89,12 @@
   }
 }
 
-@media (max-width: 47.999rem) {
-  .dossier-line-item {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
-
-  .dossier-line-item__value {
-    text-align: start;
-  }
-}
-
 @media (forced-colors: active) {
-  .framed-dossier,
-  .dossier-line-item {
+  .framed-dossier {
     border-color: CanvasText;
   }
 
-  .framed-dossier :is(a, button):focus-visible,
-  .dossier-line-item__value:focus-visible {
+  .framed-dossier :is(a, button):focus-visible {
     outline-color: Highlight;
   }
 }

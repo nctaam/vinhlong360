@@ -82,17 +82,6 @@
   color: var(--color-brand);
 }
 
-/* Living Tidal Border Accent (DESIGN.md §5.2 — Rồng / Chuyển / Kém) */
-.public-shell.tide-pulse-rong .public-shell-header {
-  border-block-end-color: color-mix(in srgb, var(--color-material-river) 38%, var(--color-border));
-}
-.public-shell.tide-pulse-chuyen .public-shell-header {
-  border-block-end-color: color-mix(in srgb, var(--color-material-amber) 34%, var(--color-border));
-}
-.public-shell.tide-pulse-kem .public-shell-header {
-  border-block-end-color: color-mix(in srgb, var(--color-material-clay) 32%, var(--color-border));
-}
-
 .public-shell .brand .tld {
   color: var(--color-text-muted);
   font-size: var(--text-xs);

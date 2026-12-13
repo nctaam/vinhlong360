@@ -12,8 +12,8 @@ describe('OCOP Ledger & AEO Plaque Visual Polish', () => {
     expect(catalogCss).toContain('catalog-aeo-plaque')
   })
 
-  it('retains scoped wax seal styling directly in pages/ocop.vue without homepage bloat', () => {
-    expect(ocopVue).toContain('.wax-seal')
+  it('keeps pages/ocop.vue and home-nocturne.css free of decorative wax seal and homepage tier bloat', () => {
+    expect(ocopVue).not.toContain('.wax-seal')
     expect(homeCss).not.toContain('.home-ocop__tier')
   })
 })

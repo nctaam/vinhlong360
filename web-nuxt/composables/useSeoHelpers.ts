@@ -2440,7 +2440,7 @@ export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOpti
     speakable: buildSpeakableSpecification([
       '.atlas-hero-title',
       '.atlas-hero-eyebrow',
-      '.catalog-route-trace',
+      '.atlas-hero-sub',
       '.catalog-filter-ledger__header',
       '.catalog-aeo-plaque__title',
       '.catalog-aeo-plaque__dek',

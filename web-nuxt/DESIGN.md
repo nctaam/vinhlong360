@@ -1,6 +1,6 @@
 ---
 name: VinhLong360 Minimalist Editorial & Local Guide Constitution
-version: "3.0"
+version: "3.1"
 project_id: "5074017185594308685"
 title: "VinhLong360 - Cổng thông tin Du lịch, Địa điểm & Sản phẩm Vĩnh Long"
 date: "2026-12-13"
@@ -55,9 +55,9 @@ radii:
   pill: 999px
 ---
 
-# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.0 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
+# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.1 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
 
-> **Phiên bản:** 3.0 (Cập nhật: 2026-12-13)  
+> **Phiên bản:** 3.1 (Cập nhật: 2026-12-13)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
 > **Định hướng:** Hiện đại, tối giản, rõ ràng theo hướng Tourism-First (ưu tiên tra cứu điểm đến, tìm kiếm nhanh, ẩm thực, OCOP, bản đồ và lịch trình).  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
@@ -66,7 +66,7 @@ radii:
 
 ## 1. Nguyên Tắc Thiết Kế Cốt Lõi
 
-1. **Rõ ràng trước, trang trí sau:** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Loại bỏ hoàn toàn tiêu đề nghiêng trang trí thừa, huy hiệu giả lập, nền hoa văn rườm rà và các khối dẫn trùng lặp.
+1. **Rõ ràng trước, trang trí sau (Catalog-First):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Trang danh mục luôn đưa phần tìm kiếm, bộ lọc và lưới kết quả lên ngay dưới Hero; nội dung giới thiệu, khối nổi bật phụ và hỏi đáp đặt bên dưới. Loại bỏ hoàn toàn tiêu đề nghiêng trang trí thừa, huy hiệu giả lập (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.almanac-route`), hộp dẫn giữa bài trùng lặp (`<CatalogInterstitial>` trên trang đã có liên kết chéo), dải ngắt giữa lưới (`.cuisine-divider`), dòng trạng thái lặp (`.catalog-route-trace`) và các khối lặp lại.
 2. **Tiếng Việt phổ thông chuẩn mực & Anti AI Slop:** Ngôn ngữ ngắn gọn, chính xác, tự nhiên như người địa phương sử dụng hằng ngày. Cấm từ sáo rỗng, sến súa, emoji thay thế icon điều hướng, gradient màu tím/cyan SaaS hoặc biểu tượng lấp lánh (sparkle).
 3. **Sụp đổ thanh lịch (CLAUDE §1.7):** Khi dữ liệu phụ trợ (thời tiết, cộng đồng, API ngoài) chưa sẵn sàng, giao diện thu gọn hoặc hiển thị trạng thái trung thực — tuyệt đối không bịa số liệu, không đánh giá giả.
 4. **Tính bất biến dữ liệu (B1, B6, B7):** Cơ sở dữ liệu sản xuất `agent/data/vinhlong360.db` và `web/data.json` luôn ở trạng thái chỉ đọc (read-only), giữ nguyên mã băm SHA-256.
@@ -127,7 +127,7 @@ Giới hạn đúng **2 họ chữ tiếng Việt chính** (tự host qua `@nuxt
 
 1. **Khung điều hướng (`layouts/default.vue`):** Thanh đầu trang gọn nhẹ, 1 hàng điều hướng chính trên desktop + thanh đáy trên mobile, tích hợp khay tìm kiếm (`SearchDrawer.vue`) và tùy chọn giao diện/trợ năng rõ ràng.
 2. **Trang chủ (`pages/index.vue`):** Hero gọn tập trung vào thanh tìm kiếm đa tiêu chí, lối tắt chuyên mục, một thẻ điểm đến tiêu điểm (`HomeFeatureDossier.vue`), khối giới thiệu tuyển chọn (`HomeCuratedShowcase.vue`), gợi ý chọn nhanh, lịch sự kiện/mùa vụ và cộng đồng.
-3. **Danh mục & Chi tiết (`du-lich`, `am-thuc`, `luu-tru`, `san-pham`, `dia-diem/[id]`, `bai-viet/[id]`):** Bộ lọc rõ ràng, thông tin đối chiếu nguồn tin minh bạch, hình ảnh đúng tỉ lệ (`CLS <= 0.1`).
+3. **Danh mục & Chi tiết (`du-lich`, `am-thuc`, `luu-tru`, `san-pham`, `ocop`, `dia-diem`, `dia-diem/[id]`, `bai-viet/[id]`):** Bố cục ưu tiên tra cứu (**Hero gọn → Thanh tìm kiếm & bộ lọc → Lưới kết quả**), phần giải thích ngữ cảnh, mục nổi bật phụ và FAQ đặt bên dưới lưới; đối chiếu nguồn tin minh bạch, hình ảnh đúng tỉ lệ (`CLS <= 0.1`).
 4. **Bản đồ & Lịch trình (`ban-do`, `tuyen-duong`, `tao-lich-trinh`, `lich-trinh/[id]`):** Bản đồ tràn khung nhìn cùng thanh công cụ dễ với tay, lịch trình hỗ trợ xem nhanh và in/tải thẻ hành trình (`PocketPassModal.vue`).
 5. **Trang lỗi (`error.vue`):** Thông báo trực tiếp nguyên nhân (`Không tìm thấy trang` / `Tạm thời không tải được trang`), một ô tìm kiếm nhanh (cho 404), một lưới 4 lối đi chính không trùng lặp, nút `Về trang chủ` duy nhất và tùy chọn xem thông tin ngoại tuyến (`OfflineTerroirPanel.vue`).
 6. **Hiệu năng & Cổng kiểm định:** Tổng CSS gzip duy trì gọn nhẹ dưới ngưỡng ngân sách (`bundle-budget.json`), đảm bảo 0 lỗi `typecheck`, `run_hard.py --all` sạch, `check-tri-region-color-debt.mjs` = 0 nợ, và `check:public-accessibility` đạt chuẩn không vi phạm.

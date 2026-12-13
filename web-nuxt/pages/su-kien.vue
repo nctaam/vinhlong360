@@ -103,18 +103,6 @@
       </button>
     </section>
 
-    <!-- Interstitial -->
-    <CatalogInterstitial
-      v-if="allEvents.length"
-      fact="Mỗi sự kiện đều có nút tải lịch (.ics) để thêm nhanh vào Google Calendar hoặc Apple Calendar."
-      icon-name="calendar"
-      variant="accent"
-      :links="[
-        { to: '/le-hoi', label: 'Lễ hội truyền thống' },
-        { to: '/lich-trinh', label: 'Lịch trình gợi ý' },
-      ]"
-    />
-
     <!-- Region quick-picks — blob shapes gesture at real geography without map tiles -->
     <section class="block band reveal">
       <div class="sediment-head">

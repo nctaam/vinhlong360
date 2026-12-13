@@ -776,11 +776,11 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(showcase).not.toContain('role="listitem"')
 
     expect(readWeb('components/shell/DisplaySettingsPopover.vue')).not.toContain('display-settings-footer')
-    expect(readWeb('pages/luu-tru.vue')).toContain('alt="" class="rw-thumb"')
+    expect(readWeb('pages/luu-tru.vue')).not.toContain('rw-thumb')
 
     // 2. Plain Vietnamese, anti-AI-slop & matching typographic quotes
     expect(readWeb('pages/du-lich.vue')).not.toContain('metadata nguồn')
-    expect(readWeb('pages/du-lich.vue')).toContain('thông tin nguồn')
+    expect(readWeb('pages/du-lich.vue')).toMatch(/thông tin nguồn/i)
     expect(readWeb('pages/am-thuc.vue')).toContain('enterkeyhint="search"')
     expect(readWeb('pages/su-kien.vue')).not.toContain('chỉ một chạm')
     expect(readWeb('pages/su-kien.vue')).not.toContain('Chọn sổ lễ hội')
@@ -1278,9 +1278,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(genericAriaHits).toEqual([])
   })
 
-  it('Stage 26: enforces DESIGN.md v3.0 Minimalist Light-First constitution, drops Fraunces, purges error.vue slop/duplicate CTAs, and prunes dead files/CSS', () => {
+  it('Stage 26: enforces DESIGN.md Minimalist Light-First constitution, drops Fraunces, purges error.vue slop/duplicate CTAs, and prunes dead files/CSS', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.0"')
     expect(designMd).toContain('default_mode: "parchment"')
     expect(designMd).not.toContain('Bến Đò Lỡ Chuyến')
     expect(designMd).not.toContain('dfii_score')
@@ -1311,5 +1310,60 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(homeCss).not.toContain('.home-ocop')
     expect(readWeb('assets/css/shell.css')).not.toContain('.public-context-bar')
     expect(readWeb('assets/css/components.css')).not.toContain('.why-this-control')
+  })
+
+  it('Stage 27: enforces DESIGN.md v3.1 Catalog-First architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.1"')
+    expect(designMd).toContain('Catalog-First')
+
+    // Catalog-First: search input must precede .page-article in source order on reordered catalogs
+    for (const relPath of [
+      'pages/luu-tru.vue',
+      'pages/san-pham.vue',
+      'pages/ocop.vue',
+      'pages/dia-diem/index.vue',
+    ]) {
+      const src = readWeb(relPath)
+      const searchIdx = src.indexOf('type="search"')
+      const articleIdx = src.indexOf('<section v-once class="page-article')
+      expect(searchIdx, `${relPath} missing search input`).toBeGreaterThan(-1)
+      expect(articleIdx, `${relPath} missing page-article`).toBeGreaterThan(-1)
+      expect(searchIdx, `${relPath} should place search/grid before page-article`).toBeLessThan(articleIdx)
+    }
+
+    // No redundant <CatalogInterstitial on catalog/route/seasonal/event pages
+    for (const relPath of [
+      'pages/am-thuc.vue',
+      'pages/san-pham.vue',
+      'pages/ocop.vue',
+      'pages/dia-diem/index.vue',
+      'pages/tuyen-duong.vue',
+      'pages/theo-mua.vue',
+      'pages/su-kien.vue',
+    ]) {
+      expect(readWeb(relPath), `${relPath} still contains CatalogInterstitial`).not.toContain('<CatalogInterstitial')
+    }
+
+    // No decorative overlays, seals, or clichés
+    expect(readWeb('pages/ocop.vue')).not.toContain('wax-seal')
+    expect(readWeb('pages/san-pham.vue')).not.toContain('woven-texture')
+    expect(readWeb('pages/dia-diem/index.vue')).not.toContain('almanac-progress')
+    expect(readWeb('pages/dia-diem/index.vue')).not.toContain('almanac-route')
+    expect(readWeb('pages/gioi-thieu.vue')).not.toContain('bm-motif')
+    expect(readWeb('pages/gioi-thieu.vue')).not.toContain('merge-tagline')
+    expect(readWeb('pages/du-lich.vue')).not.toContain('catalog-route-trace')
+    expect(readWeb('pages/du-lich.vue')).not.toContain('Đọc bằng chứng trước khi quyết định')
+    expect(readWeb('pages/du-lich.vue')).not.toContain('Mang lựa chọn sang bản đồ hoặc lịch trình')
+    expect(readWeb('pages/am-thuc.vue')).not.toContain('cuisine-divider')
+    expect(readWeb('pages/luu-tru.vue')).not.toContain('region-windows')
+    expect(readWeb('pages/nguoi-dung/[id].vue')).not.toContain('Bản đồ con nước')
+    expect(readWeb('pages/nguoi-dung/[id].vue')).not.toContain('như con nước lớn')
+
+    // Pruned dead CSS selectors must stay removed
+    expect(readWeb('assets/css/catalog.css')).not.toContain('.catalog-route-trace')
+    expect(readWeb('assets/css/dossier.css')).not.toContain('.dossier-line-item')
+    expect(readWeb('assets/css/shell.css')).not.toContain('.tide-pulse-rong')
+    expect(readWeb('assets/css/base.css')).not.toContain('.topbar-inner')
   })
 })

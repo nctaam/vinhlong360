@@ -163,14 +163,6 @@
       <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về những đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
       <p>Đi xuồng giữa vùng đồng nước, hái bông điên điển nở vàng hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — đặc trưng của vùng đồng bằng sông nước.</p>
 
-      <!-- declutter-2 A2: interstitial inline vào mạch bài (đặt đúng ngữ cảnh mùa-nước-nổi) -->
-      <CatalogInterstitial
-        fact="Mùa nước nổi (tháng 8–11) đem về cá linh, bông điên điển, bông súng — những đặc sản chỉ có vài tháng mỗi năm."
-        icon-name="sprout"
-        variant="accent"
-        :links="[{ to: '/san-pham', label: 'Xem đặc sản' }, { to: '/am-thuc', label: 'Ẩm thực địa phương' }]"
-      />
-
       <div class="sediment-head"><h2>Lịch mùa vụ 12 tháng</h2></div>
       <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem đặc sản và lễ hội từng tháng — tháng {{ month }} đang được đánh dấu nổi bật.</p>
 

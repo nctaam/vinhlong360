@@ -262,7 +262,7 @@ describe('Adaptive Nocturne public discovery composition', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('[data-route-node-active]').text()).toContain('Lưu trú')
+    expect(wrapper.get('.active-filter-ledger').text()).toContain('Lưu trú')
     expect(wrapper.get('.mode-pill[aria-pressed="true"]').text()).toContain('Lưu trú')
     expect(wrapper.get('[data-catalog-section="results"]').text()).toContain('Nhà vườn Cù Lao An Bình')
     expect(wrapper.get('[data-catalog-section="results"]').text()).not.toContain('Làng gốm Mang Thít')

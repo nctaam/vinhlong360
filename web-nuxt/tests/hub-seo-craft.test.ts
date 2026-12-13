@@ -550,8 +550,9 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(luuTru).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
     expect(luuTru).toContain("ogUrl: () => canonicalUrl('/luu-tru')")
     expect(luuTru).toContain("twitterCard: 'summary_large_image'")
-    expect(luuTru).toContain('<span class="rw-motif" :class="`rw-${key}`" aria-hidden="true"><IconLine :name="meta.icon || \'pin\'" /></span>')
-    expect(luuTru).not.toContain('<span class="rw-motif" :class="`rw-${key}`" aria-hidden="true">{{ meta.emoji }}</span>')
+    expect(luuTru).not.toContain('region-windows')
+    expect(luuTru).toContain('<FilterChips')
+    expect(luuTru).not.toContain('{{ meta.emoji }}')
 
     const suKien = doc('pages/su-kien.vue')
     expect(suKien).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)

@@ -1,13 +1,11 @@
 <template>
   <section class="page dd-page" data-color-system="tri-region-v1">
-    <span class="almanac-progress" aria-hidden="true"><span class="almanac-progress-fill" :style="isScrollCssDriven ? undefined : { transform: `scaleY(${scrollProgress})` }"></span></span>
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Địa điểm' }]" :json-ld="true" />
 
-    <!-- Almanac hero — bến đò signboard: horizon wash + hand-drawn route line -->
+    <!-- Hero -->
     <section class="catalog-hero cat-directory almanac-hero" aria-label="Danh bạ địa điểm">
-      <span class="almanac-route" aria-hidden="true"></span>
       <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon almanac-compass" aria-hidden="true" v-html="COMPASS_SVG"></span>
+        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="compass" /></span>
         <div>
           <h1>Danh bạ địa điểm</h1>
           <p>Tổng hợp điểm tham quan, đặc sản, làng nghề, lưu trú và di tích khắp tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025).</p>
@@ -29,69 +27,7 @@
       </div>
     </section>
 
-    <!-- Spotlight -->
-    <CatalogSpotlight :items="firstPage" color-recipe="tri-region-v1" />
-
-    <!-- Region discovery — SIGNATURE MOMENT: province stamps -->
-    <section class="block band reveal">
-      <div class="sediment-head section-head">
-        <h2>Tra cứu theo khu vực</h2>
-      </div>
-      <div class="province-stamps">
-        <button type="button"
-          v-for="(meta, key) in CURRENT_AREA_META" :key="key"
-          :class="['province-stamp', { active: areaFilter === key }]"
-          :style="{ '--stamp-rgb': STAMP_RGB[key as string] || 'var(--color-brand-rgb)' }"
-          :aria-pressed="areaFilter === key"
-          @click="pickArea(key as string)"
-        >
-          <span class="stamp-mark" aria-hidden="true"><IconLine :name="meta.icon" /></span>
-          <div class="stamp-title-row">
-            <span class="stamp-name">{{ meta.name }}</span>
-            <span v-if="meta.distance" class="stamp-distance">{{ meta.distance }}</span>
-          </div>
-          <span class="stamp-caption">{{ meta.blurb }}</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Type discovery -->
-    <section class="block reveal">
-      <div class="sediment-head section-head">
-        <h2>Duyệt theo loại hình</h2>
-      </div>
-      <div class="scroll-row" role="region" aria-label="Loại hình" tabindex="0">
-        <button type="button"
-          v-for="t in typeChips" :key="t.value"
-          :class="['dd-type-card', { active: typeFilter === t.value }]"
-          :aria-pressed="typeFilter === t.value"
-          @click="pickType(t.value)"
-        >
-          <span class="dd-type-icon"><IconLine :name="t.icon" /></span>
-          <span class="dd-type-label">{{ t.label }}</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Interstitial -->
-    <!-- Editorial (declutter-2 A2: interstitial inline vào mạch bài) -->
-    <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Danh mục toàn bộ điểm đến Vĩnh Long</h2></div>
-      <div class="editorial-body drop-cap">
-        <p>Danh bạ địa điểm tổng hợp điểm tham quan, hoạt động địa phương, đặc sản, lưu trú và di tích trên toàn tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025). Mỗi mục đều có thông tin thực tế: địa chỉ, số điện thoại, giờ mở cửa, giá tham khảo và mùa vụ phù hợp.</p>
-      </div>
-
-      <CatalogInterstitial
-        fact="Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) quy tụ nhiều điểm đến, đặc sản và làng nghề truyền thống, được cập nhật thường xuyên."
-        icon-name="chart"
-        variant="warm"
-        :links="[{ to: '/ban-do', label: 'Xem bản đồ' }, { to: '/du-lich', label: 'Du lịch sinh thái' }]"
-      />
-    </section>
-
-    <!-- Refine bar — search only. Area/type are already fully controllable via
-         the province-stamps + type-scroll-row above (signature pickers); this
-         bar no longer duplicates them with a second FilterChips pair. -->
+    <!-- Catalog-First: Search, area/type pickers & full grid directly under Hero -->
     <div ref="gridAnchor" class="dd-refine">
       <div class="dd-search">
         <svg class="dd-search-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -117,6 +53,45 @@
         <button type="button" class="dd-af-clear" @click="resetAll">Xóa tất cả</button>
       </div>
     </div>
+
+    <section class="block band reveal">
+      <div class="sediment-head section-head">
+        <h2>Tra cứu theo khu vực</h2>
+      </div>
+      <div class="province-stamps">
+        <button type="button"
+          v-for="(meta, key) in CURRENT_AREA_META" :key="key"
+          :class="['province-stamp', { active: areaFilter === key }]"
+          :style="{ '--stamp-rgb': STAMP_RGB[key as string] || 'var(--color-brand-rgb)' }"
+          :aria-pressed="areaFilter === key"
+          @click="pickArea(key as string)"
+        >
+          <span class="stamp-mark" aria-hidden="true"><IconLine :name="meta.icon" /></span>
+          <div class="stamp-title-row">
+            <span class="stamp-name">{{ meta.name }}</span>
+            <span v-if="meta.distance" class="stamp-distance">{{ meta.distance }}</span>
+          </div>
+          <span class="stamp-caption">{{ meta.blurb }}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="block reveal">
+      <div class="sediment-head section-head">
+        <h2>Duyệt theo loại hình</h2>
+      </div>
+      <div class="scroll-row" role="region" aria-label="Loại hình" tabindex="0">
+        <button type="button"
+          v-for="t in typeChips" :key="t.value"
+          :class="['dd-type-card', { active: typeFilter === t.value }]"
+          :aria-pressed="typeFilter === t.value"
+          @click="pickType(t.value)"
+        >
+          <span class="dd-type-icon"><IconLine :name="t.icon" /></span>
+          <span class="dd-type-label">{{ t.label }}</span>
+        </button>
+      </div>
+    </section>
 
     <p v-if="!pending && qApplied" class="dd-count" aria-live="polite">
       <strong>{{ total }}</strong> địa điểm cho “{{ qApplied }}”
@@ -163,16 +138,20 @@
         <IconLine v-if="!loadingMore" name="arrow-down" class="dd-more-icon" aria-hidden="true" />
       </button>
     </template>
+
+    <!-- Editorial context below results & pagination -->
+    <section v-once class="page-article reveal">
+      <div class="sediment-head"><h2>Danh mục toàn bộ điểm đến Vĩnh Long</h2></div>
+      <div class="editorial-body">
+        <p>Danh bạ địa điểm tổng hợp điểm tham quan, hoạt động địa phương, đặc sản, lưu trú và di tích trên toàn tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025). Mỗi mục được cập nhật thông tin địa chỉ, số điện thoại, giờ mở cửa, giá tham khảo và mùa vụ phù hợp.</p>
+      </div>
+    </section>
   </section>
 </template>
 
 <script setup lang="ts">
 import { TYPE_META, CARD_TYPES, AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
 useReveal()
-
-// Almanac hero glyph — a compass rose (editorial, single-colour) replacing the
-// bare pin emoji app-icon. Static markup only, no data dependency.
-const COMPASS_SVG = `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/><path d="M24 8 L28 22 L24 26 L20 22Z" fill="currentColor" stroke="none"/><path d="M24 40 L20 26 L24 22 L28 26Z" fill="none"/><path d="M24 6 L24 11" stroke-linecap="round"/><path d="M24 37 L24 42" stroke-linecap="round"/><path d="M6 24 L11 24" stroke-linecap="round"/><path d="M37 24 L42 24" stroke-linecap="round"/></svg>`
 
 // Province-stamp tint per area — reuses existing brand RGB tokens (no new colours).
 const STAMP_RGB: Record<string, string> = {
@@ -190,10 +169,6 @@ const gridAnchor = ref<HTMLElement | null>(null)
 function scrollToGrid() {
   gridAnchor.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-
-// Scroll-linked river-tick — desktop-only wayfinding cue in the page gutter,
-// reuses CSS Scroll-Driven Animations when supported and falls back to useScrollProgress().
-const { progress: scrollProgress, isCssDriven: isScrollCssDriven } = useScrollProgress({ cssDriven: true })
 
 const typeFilter = ref<string>(typeof route.query.type === 'string' ? route.query.type : 'all')
 const areaFilter = ref<string>(typeof route.query.area === 'string' ? route.query.area : 'all')
@@ -401,27 +376,7 @@ useHead(() => ({
 .dd-load-error { text-align: center; color: var(--danger); font-size: var(--text-sm); margin: var(--space-3) 0; }
 .dd-load-error .btn-text { color: var(--color-action); font-weight: var(--weight-semibold); background: none; border: none; cursor: pointer; text-decoration: underline; }
 
-/* ============================================================
-   ALMANAC HERO — bến đò signboard: horizon wash + hand-drawn
-   route line + compass glyph.
-   ============================================================ */
 .almanac-hero { isolation: isolate; }
-/* hand-drawn dashed route meandering behind the headline — decorative, static */
-.almanac-route {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
-  opacity: .16;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='900'%20height='220'%20viewBox='0%200%20900%20220'%20fill='none'%3E%3Cpath%20d='M-20%20150%20Q120%2060%20260%20120%20T520%2090%20T780%20140%20T1000%2080'%20stroke='%239C3D22'%20stroke-width='2'%20stroke-dasharray='2%2010'%20stroke-linecap='round'/%3E%3C/svg%3E");
-}
-.dark .almanac-route {
-  opacity: .14;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='900'%20height='220'%20viewBox='0%200%20900%20220'%20fill='none'%3E%3Cpath%20d='M-20%20150%20Q120%2060%20260%20120%20T520%2090%20T780%20140%20T1000%2080'%20stroke='%23D98A6F'%20stroke-width='2'%20stroke-dasharray='2%2010'%20stroke-linecap='round'/%3E%3C/svg%3E");
-}
-.almanac-compass { color: var(--color-material-clay); display: inline-flex; }
-.almanac-compass :deep(svg) { width: 2.2rem; height: 2.2rem; }
-.dark .almanac-compass { color: var(--color-brand); }
-@media (max-width: 640px) { .almanac-compass :deep(svg) { width: 1.7rem; height: 1.7rem; } }
-
 .almanac-stat { position: relative; }
 
 /* ============================================================
@@ -637,39 +592,6 @@ useHead(() => ({
 .grid-divider-label {
   font-family: var(--font-editorial); font-style: italic; font-size: var(--text-sm);
   color: var(--muted); white-space: nowrap; padding: 0 var(--space-2);
-}
-
-/* ============================================================
-   SCROLL-TICK — desktop-only wayfinding cue in the page gutter,
-   fills river→amber→clay as the visitor scrolls the almanac.
-   ============================================================ */
-.almanac-progress {
-  position: fixed; left: var(--space-2); top: 15vh; bottom: 15vh; width: 3px;
-  border-radius: var(--radius-pill, 999px); background: var(--line);
-  z-index: var(--z-floating); overflow: hidden; display: none;
-}
-.almanac-progress-fill {
-  position: absolute; inset: 0; transform-origin: top; transform: scaleY(0);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
-  transition: transform .1s linear;
-}
-@keyframes almanacProgressY {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .almanac-progress-fill {
-      transition: none;
-      animation: almanacProgressY linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-.dark .almanac-progress-fill { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
-@media (min-width: 1200px) { .almanac-progress { display: block; } }
-@media (prefers-reduced-motion: reduce) {
-  .almanac-progress { display: none; }
 }
 
 /* ============================================================
