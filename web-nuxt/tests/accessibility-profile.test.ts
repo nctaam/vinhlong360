@@ -43,13 +43,13 @@ describe('public accessibility profile', () => {
     expect(profile.textScale).toBe(2)
   })
 
-  it('keeps Nocturne unless the user explicitly selects Parchment', () => {
-    expect(resolveAccessibilityProfile({ theme: 'system', hour: 12 } as never).theme).toBe('nocturne')
-    expect(resolveAccessibilityProfile({ theme: 'parchment' }).theme).toBe('parchment')
+  it('keeps Light-first Parchment unless the user explicitly selects Nocturne', () => {
+    expect(resolveAccessibilityProfile({ theme: 'system', hour: 12 } as never).theme).toBe('parchment')
+    expect(resolveAccessibilityProfile({ theme: 'nocturne' }).theme).toBe('nocturne')
   })
 
   it('persists only user-selected theme, density and text scale', () => {
-    const colorMode = { preference: 'dark' }
+    const colorMode = { preference: 'light' }
     const accessibility = useAccessibilityProfile({
       storage: localStorage,
       root: document.documentElement,
@@ -58,7 +58,7 @@ describe('public accessibility profile', () => {
     })
 
     accessibility.setProfile({
-      theme: 'parchment',
+      theme: 'nocturne',
       density: 'compact',
       textScale: 2,
       reducedMotion: true,
@@ -67,12 +67,12 @@ describe('public accessibility profile', () => {
     })
 
     expect(readAccessibilityPreferences(localStorage)).toEqual({
-      theme: 'parchment',
+      theme: 'nocturne',
       density: 'compact',
       textScale: 2,
     })
-    expect(colorMode.preference).toBe('light')
-    expect(document.documentElement.dataset.theme).toBe('parchment')
+    expect(colorMode.preference).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('nocturne')
     expect(document.documentElement.dataset.density).toBe('compact')
     expect(document.documentElement.style.getPropertyValue('--a11y-text-scale')).toBe('2')
   })

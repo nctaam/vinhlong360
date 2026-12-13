@@ -87,7 +87,7 @@
       <section v-if="upcomingEventList.length || seasonalList.length" class="block reveal" aria-label="Lễ hội và mùa trái cây" data-material-accent="amber">
         <div class="section-head">
           <div class="sh-text">
-            <h2>Lễ hội &amp; <em class="editorial-italic-accent">mùa trái cây</em></h2>
+            <h2>Lễ hội &amp; mùa trái cây</h2>
             <p class="sh-sub">Lịch lễ hội sắp diễn ra và các loại trái cây đang vào mùa.</p>
           </div>
           <NuxtLink class="see-all" to="/su-kien">Xem trọn lịch hội</NuxtLink>
@@ -220,7 +220,7 @@
       >
         <div class="section-head">
           <div class="sh-text">
-            <h2>Từ <em class="editorial-italic-accent">cộng đồng</em></h2>
+            <h2>Từ cộng đồng</h2>
             <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
           </div>
           <NuxtLink class="see-all" to="/cong-dong">Xem tất cả bài viết <IconLine name="arrow-right" class="inline-arrow" aria-hidden="true" /></NuxtLink>
@@ -244,7 +244,7 @@
         <section class="block reveal home-community-fallback" aria-hidden="true" data-home-section="community">
           <div class="section-head">
             <div class="sh-text">
-              <h2>Từ <em class="editorial-italic-accent">cộng đồng</em></h2>
+              <h2>Từ cộng đồng</h2>
               <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
             </div>
           </div>
@@ -353,7 +353,7 @@ const seasonalTagline = computed(() => homeData.value?.seasonal_tagline || 'Đ�
 const heroSubtitle = computed(() => {
   const val = ss<string>('homepage.hero_subtitle', 'Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp')
   if (!val || val === 'Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp') {
-    return 'Di sản cù lao, làng gốm trăm năm và sản vật cây trái giữa đôi bờ Cổ Chiên.'
+    return 'Tra cứu điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình Vĩnh Long.'
   }
   return val
 })

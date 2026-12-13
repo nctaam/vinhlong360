@@ -361,7 +361,7 @@
      (Palatino/Iowan family — more character than Georgia) via a zero-download system stack,
      research-backed (modern-font-stacks). Vietnamese-safe: Palatino Linotype / Georgia /
      Noto Serif / Times all carry full VN diacritics, and browsers do per-glyph fallback. ── */
-  --font-editorial: 'Lora', 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif;
+  --font-editorial: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif;
   --font-optical-sizing-policy: normal;
   --typography-glyph-fixture: 'Ệ ộ Ẵ ữ Ề Ậ';
   /* Tactile grain (SVG fractalNoise, grayscale, tileable 120px) — the antidote to the
@@ -748,43 +748,43 @@
 
 /* ============================================================
    ADAPTIVE NOCTURNE — explicit public material modes
-   Default is Nocturne; Parchment is selected only by the user.
+   Default is Light-first Parchment; Nocturne is selected only by the user.
    ============================================================ */
 :root {
-  color-scheme: dark;
-  --theme-public-default: nocturne;
-  --color-canvas: var(--night-canvas);
-  --color-surface: var(--night-surface);
-  --color-surface-raised: var(--night-raised);
-  --color-text: var(--night-text);
-  --color-text-muted: var(--night-muted);
-  --color-border: color-mix(in srgb, var(--night-text) 18%, transparent);
-  --color-action-rgb: 125, 174, 186;
-  --color-brand-rgb: 199, 133, 117;
-  --color-success-rgb: 124, 164, 131;
-  --color-warning-rgb: 206, 167, 112;
-  --color-error-rgb: 223, 127, 120;
-  --color-action: var(--night-river);
-  --color-action-hover: var(--night-river-hover);
-  --color-on-action: var(--night-canvas);
-  --color-brand: var(--night-clay);
-  --color-focus: var(--night-amber);
+  color-scheme: light;
+  --theme-public-default: parchment;
+  --color-canvas: var(--alluvial-paper);
+  --color-surface: var(--surface-white);
+  --color-surface-raised: #FFFFFF;
+  --color-text: var(--mekong-ink);
+  --color-text-muted: var(--mekong-muted);
+  --color-border: var(--alluvial-line);
+  --color-action-rgb: 3, 90, 105;
+  --color-brand-rgb: 149, 64, 43;
+  --color-success-rgb: 37, 93, 52;
+  --color-warning-rgb: 126, 84, 3;
+  --color-error-rgb: 189, 65, 63;
+  --color-action: var(--river-600);
+  --color-action-hover: var(--river-700);
+  --color-on-action: var(--surface-white);
+  --color-brand: var(--mangthit-600);
+  --color-focus: var(--river-600);
   --focus-ring-inner: #ffffff;
-  --focus-ring-outer: var(--alluvial-gold, #c99446);
+  --focus-ring-outer: #035A69;
   --focus-double-ring: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring-outer);
-  --color-success: var(--night-leaf);
-  --color-warning: var(--night-amber);
-  --accent-text: var(--color-warning);
-  --on-secondary: var(--night-canvas);
-  --color-error: var(--night-error);
-  --color-source-official: var(--night-river);
-  --color-source-verified: var(--night-leaf);
-  --color-source-community: var(--night-muted);
-  --color-material-clay: var(--night-clay);
-  --color-material-leaf: var(--night-leaf);
-  --color-material-river: var(--night-river);
-  --color-material-amber: var(--night-amber);
-  --color-material-neutral: var(--night-muted);
+  --color-success: var(--orchard-600);
+  --color-warning: var(--harvest-700);
+  --accent-text: var(--harvest-700);
+  --on-secondary: var(--surface-white);
+  --color-error: var(--coral-error);
+  --color-source-official: var(--river-600);
+  --color-source-verified: var(--orchard-600);
+  --color-source-community: var(--mekong-muted);
+  --color-material-clay: var(--mangthit-600);
+  --color-material-leaf: var(--orchard-600);
+  --color-material-river: var(--river-600);
+  --color-material-amber: var(--harvest-600);
+  --color-material-neutral: var(--mekong-muted);
   --font-interface-heading: var(--font-sans);
   --font-body: var(--font-sans);
   --font-editorial-display: var(--font-editorial);
@@ -911,6 +911,7 @@
   --red-rgb: 255, 100, 90;
   --focus-ring: 0 0 0 3px rgba(196, 105, 78, .25);
   --focus-outline: var(--color-focus);
+  --focus-ring-outer: var(--night-amber);
   --overlay-dark: rgba(0,0,0,.40);
   --overlay-light: rgba(255,255,255,.14);
   --overlay-subtle: rgba(255,255,255,.08);

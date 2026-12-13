@@ -20,11 +20,11 @@ describe('Header Editorial De-clutter - Task 1: Compact Search Capsule', () => {
 })
 
 describe('Header Editorial De-clutter - Task 2: Seamless Editorial Navigation', () => {
-  it('unifies catalog button typography with nav links and removes heavy boxed container', () => {
+  it('uses clean inline nav links and prunes dead catalog-button CSS', () => {
     const css = readFileSync(resolve(__dirname, '../assets/css/shell.css'), 'utf8')
     expect(css).toMatch(/\.public-shell-inline-nav\s*\{[^}]*gap:\s*var\(--space-3\);/)
-    expect(css).toMatch(/\.public-shell-catalog-button\s*\{[^}]*background:\s*transparent;/)
-    expect(css).toContain('--radius-control-refined')
+    expect(css).not.toContain('.public-shell-catalog-button')
+    expect(css).toContain('--radius-control')
   })
 })
 

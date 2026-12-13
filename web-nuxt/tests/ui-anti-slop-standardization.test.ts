@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { guideSections, guideTroubleshooting } from '../utils/guideContent'
@@ -246,14 +246,14 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const indexVue = readWeb('pages/index.vue')
     expect(indexVue).not.toContain('AtmosphereMode')
     expect(indexVue).not.toContain('data-atmosphere')
-    expect(indexVue).not.toContain('<em class="editorial-italic-accent" aria-hidden="true">')
-    expect(indexVue).toContain('<h2>Lễ hội &amp; <em class="editorial-italic-accent">mùa trái cây</em></h2>')
+    expect(indexVue).not.toContain('editorial-italic-accent')
+    expect(indexVue).toContain('<h2>Lễ hội &amp; mùa trái cây</h2>')
 
     const settingsVue = readWeb('pages/cai-dat.vue')
     expect(settingsVue).not.toContain('Parchment sáng')
     expect(settingsVue).not.toContain('Nocturne mặc định')
-    expect(settingsVue).toContain('Nền sáng dễ đọc')
-    expect(settingsVue).toContain('Nền tối mặc định')
+    expect(settingsVue).toContain('Nền sáng mặc định')
+    expect(settingsVue).toContain('Nền tối')
     expect(settingsVue).toContain(':aria-pressed="colorMode === \'parchment\'"')
     expect(settingsVue).toContain(':aria-pressed="colorMode === \'nocturne\'"')
 
@@ -290,7 +290,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
 
     const themeControl = readWeb('components/shell/ThemeModeControl.vue')
-    expect(themeControl).toContain("label: 'Nền tối mặc định'")
+    expect(themeControl).toContain("label: 'Nền sáng mặc định'")
+    expect(themeControl).toContain("label: 'Nền tối'")
     expect(themeControl).not.toContain("label: 'Nocturne'")
 
     const leaderboard = readWeb('pages/bang-xep-hang.vue')
@@ -395,10 +396,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(saved).toContain('kênh Thầy Cai')
     expect(saved).toContain('phà An Bình')
 
-    const cont = readWeb('components/home/HomeContinuation.vue')
-    expect(cont).toContain('32 lịch trình gợi ý')
-    expect(cont).not.toContain('16 lịch trình thong dong')
-    expect(cont).not.toContain('thực địa')
+    expect(existsSync(resolve(root, 'components/home/HomeContinuation.vue'))).toBe(false)
 
     const showcase = readWeb('components/home/HomeCuratedShowcase.vue')
     expect(showcase).not.toContain('/ban-do?focus=')
@@ -431,12 +429,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(filterChips).toContain('.fc-chip.active { border: 2px solid Highlight; background: Highlight; color: HighlightText; }')
     expect(filterChips).toContain('.fc-chip.active .fc-count,')
 
-    const atmo = readWeb('components/home/HomeAtmosphereControl.vue')
-    expect(atmo).not.toContain('Vương quốc Gốm Mang Thít')
-    expect(atmo).not.toContain('Sunset')
-    expect(atmo).not.toContain('Dạ khúc')
-    expect(atmo).not.toContain('dát vàng')
-    expect(atmo).toContain('Làng nghề gốm đỏ Mang Thít')
+    expect(existsSync(resolve(root, 'components/home/HomeAtmosphereControl.vue'))).toBe(false)
+    expect(existsSync(resolve(root, 'assets/css/fonts.css'))).toBe(false)
 
     const a11yScript = readWeb('scripts/check-public-accessibility.mjs')
     expect(a11yScript).toContain('this.socket.onclose = () =>')
@@ -1282,5 +1276,40 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
       }
     }
     expect(genericAriaHits).toEqual([])
+  })
+
+  it('Stage 26: enforces DESIGN.md v3.0 Minimalist Light-First constitution, drops Fraunces, purges error.vue slop/duplicate CTAs, and prunes dead files/CSS', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.0"')
+    expect(designMd).toContain('default_mode: "parchment"')
+    expect(designMd).not.toContain('Bến Đò Lỡ Chuyến')
+    expect(designMd).not.toContain('dfii_score')
+
+    const nuxtCfg = readWeb('nuxt.config.ts')
+    expect(nuxtCfg).toContain("preference: 'light'")
+    expect(nuxtCfg).toContain("fallback: 'light'")
+    expect(nuxtCfg).not.toContain("name: 'Fraunces'")
+    expect(nuxtCfg).toContain('siteNoindex')
+    expect(nuxtCfg).toContain("GTM-NWXP8RCD")
+
+    const errPage = readWeb('error.vue')
+    expect(errPage).toContain('Không tìm thấy trang')
+    expect(errPage).toContain('Tạm thời không tải được trang')
+    expect(errPage).not.toContain('Bến Đò Lỡ Chuyến')
+    expect(errPage).not.toContain('Con Nước Tạm Đứng')
+    expect(errPage).not.toContain('Ký Sự Ẩm Thực')
+    expect(errPage).not.toContain('Chế độ Cứu hộ Ngoại tuyến')
+
+    expect(readWeb('pages/ocop.vue')).not.toContain('guilloche-texture')
+    expect(readWeb('pages/theo-mua.vue')).not.toContain('mênh mông')
+    expect(readWeb('pages/index.vue')).not.toContain('editorial-italic-accent')
+    expect(readWeb('layouts/default.vue')).not.toContain('applySolarThemeIfUnset')
+
+    const homeCss = readWeb('assets/css/home-nocturne.css')
+    expect(homeCss).not.toContain('.home-category-index')
+    expect(homeCss).not.toContain('.home-native-stories')
+    expect(homeCss).not.toContain('.home-ocop')
+    expect(readWeb('assets/css/shell.css')).not.toContain('.public-context-bar')
+    expect(readWeb('assets/css/components.css')).not.toContain('.why-this-control')
   })
 })

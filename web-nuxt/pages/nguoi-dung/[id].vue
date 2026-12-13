@@ -772,7 +772,7 @@ useHead(() => {
 .pm-danger { color: var(--danger); }
 .pm-danger:hover { background: rgba(var(--danger-rgb), .06); }
 .profile-info h1 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.24; letter-spacing: var(--tracking-tight); margin: 0; text-wrap: balance; overflow-wrap: break-word; }
-/* Tên riêng — serif (Fraunces), xứng đáng được "xưng danh" như tiêu đề địa điểm. */
+/* Tên riêng — serif (Lora), xứng đáng được "xưng danh" như tiêu đề địa điểm. */
 .profile-name { font-family: var(--font-editorial); font-weight: 600; }
 .profile-bio { color: var(--ink-secondary); font-size: var(--text-sm); line-height: var(--leading-relaxed); margin-top: var(--space-2); max-width: 640px; overflow-wrap: break-word; }
 /* Hairline phù-sa — river→amber→clay, thon 2 đầu. Ngăn khối "định danh" (tên,

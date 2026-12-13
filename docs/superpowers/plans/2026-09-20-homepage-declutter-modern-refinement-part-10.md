@@ -6,7 +6,7 @@
 
 **Goal:** Tiếp tục hoàn thiện trang chủ Vĩnh Long 360 theo hướng tinh gọn, hiện đại và loại bỏ chi tiết thừa trên Folio II, Folio III, Folio IV và phân đoạn khép lại Hành trình tiếp nối.
 
-**Architecture:** Tinh chỉnh trực tiếp các thẻ component (`HomeRiversideStays.vue`, `HomeCulinaryTrail.vue`, [CatalogAeoPlaque.vue](web-nuxt/components/CatalogAeoPlaque.vue), [index.vue](web-nuxt/pages/index.vue), [HomeContinuation.vue](web-nuxt/components/home/HomeContinuation.vue)), loại bỏ khối pill highlight ban công thừa, hiện đại hóa tương tác nút và cô đọng nhãn điều hướng.
+**Architecture:** Tinh chỉnh trực tiếp các thẻ component (`HomeRiversideStays.vue`, `HomeCulinaryTrail.vue`, [CatalogAeoPlaque.vue](web-nuxt/components/CatalogAeoPlaque.vue), [index.vue](web-nuxt/pages/index.vue), `web-nuxt/components/home/HomeContinuation.vue`), loại bỏ khối pill highlight ban công thừa, hiện đại hóa tương tác nút và cô đọng nhãn điều hướng.
 
 **Tech Stack:** Nuxt 3, Vue 3, Scoped CSS, Vitest, Happy-DOM, Python AST pre-commit checks.
 

@@ -280,14 +280,18 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
   // ──────────────────────────────────────────────────────────────────────────
   // Subsystem 5: error.vue
   // ──────────────────────────────────────────────────────────────────────────
-  describe('Subsystem 5: error.vue (Bến Đò Lỡ Chuyến Narrative & Safe-Haven Waypoints)', () => {
-    it('renders authentic cultural narrative, waypoints, and offline recovery option', () => {
+  describe('Subsystem 5: error.vue (Plain Vietnamese Recovery & Quick Navigation)', () => {
+    it('renders plain Vietnamese recovery, core links, and offline support trigger without AI slop', () => {
       const src = readSource('error.vue')
-      expect(src).toContain('Bến Đò Lỡ Chuyến')
-      expect(src).toContain('Dòng sông Cổ Chiên mênh mông')
-      expect(src).toContain('to="/ban-do"')
-      expect(src).toContain('to="/am-thuc"')
-      expect(src).toContain('to="/danh-ba"')
+      expect(src).toContain('Không tìm thấy trang')
+      expect(src).toContain('Tạm thời không tải được trang')
+      expect(src).not.toContain('Bến Đò Lỡ Chuyến')
+      expect(src).not.toContain('Con Nước Tạm Đứng')
+      expect(src).not.toContain('Ký Sự Ẩm Thực')
+      expect(src).toContain("to: '/du-lich'")
+      expect(src).toContain("to: '/am-thuc'")
+      expect(src).toContain("to: '/ban-do'")
+      expect(src).toContain("to: '/danh-ba'")
       expect(src).toContain('showOfflinePanel = true')
       expect(src).toContain("robots: 'noindex, nofollow'")
     })

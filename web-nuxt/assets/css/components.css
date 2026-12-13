@@ -22,13 +22,6 @@
   min-height: 44px;
 }
 
-.why-this-control {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.why-this-control__trigger,
-.why-this-control__reset,
 .page-state__action {
   min-width: 44px;
   min-height: 44px;
@@ -39,35 +32,6 @@
   font: inherit;
   font-weight: var(--weight-semibold);
   cursor: pointer;
-}
-
-.why-this-control__trigger {
-  display: inline-flex;
-  gap: var(--space-2);
-  align-items: center;
-  justify-content: center;
-  padding-inline: var(--space-3);
-}
-
-.why-this-control__content {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-inline-start: 2px solid var(--color-border);
-  background: var(--color-surface-subtle);
-  color: var(--color-text);
-}
-
-.why-this-control__reason {
-  margin: 0;
-}
-
-.why-this-control__signals {
-  margin: 0;
-  display: grid;
-  gap: var(--space-1);
-  padding-inline-start: var(--space-5);
-  color: var(--color-text-muted);
 }
 
 /* Wave 10: Open Architectural Page State Ledger */
@@ -113,7 +77,6 @@
   gap: var(--space-2);
 }
 
-.why-this-control :is(button, a):focus-visible,
 .page-state :is(button, a):focus-visible,
 .action-dock :is(button, a):focus-visible {
   outline: 2px solid var(--color-focus);

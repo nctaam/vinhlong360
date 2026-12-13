@@ -18,17 +18,17 @@
 
 <script setup lang="ts">
 const modes = [
-  { value: 'dark', label: 'Nền tối mặc định', description: 'Chế độ nền tối mặc định' },
-  { value: 'light', label: 'Nền sáng dễ đọc', description: 'Biến thể tăng khả năng đọc' },
+  { value: 'light', label: 'Nền sáng mặc định', description: 'Chế độ nền sáng mặc định' },
+  { value: 'dark', label: 'Nền tối', description: 'Chế độ nền tối dịu mắt' },
 ] as const
 
 type Mode = (typeof modes)[number]['value']
 const colorMode = useColorMode()
 const accessibility = useAccessibilityProfile({ colorMode, autoHydrate: false })
-const selectedMode = computed<Mode>(() => accessibility.profile.value.theme === 'parchment' ? 'light' : 'dark')
+const selectedMode = computed<Mode>(() => accessibility.profile.value.theme === 'nocturne' ? 'dark' : 'light')
 
 watch(() => colorMode.preference, (preference) => {
-  const nextTheme = preference === 'light' ? 'parchment' : 'nocturne'
+  const nextTheme = preference === 'dark' ? 'nocturne' : 'parchment'
   if (accessibility.profile.value.theme !== nextTheme) accessibility.setProfile({ theme: nextTheme })
 })
 

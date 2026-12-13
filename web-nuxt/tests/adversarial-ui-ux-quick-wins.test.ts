@@ -135,7 +135,8 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
 
     expect(wardDigest).toContain('.ward-terroir-digest__call-btn:focus-visible')
     expect(detailCss).toContain('.fact-link:focus-visible')
-    expect(detailCss).toContain('.claim-cta:focus-visible')
+    expect(detailCss).toContain('.fact-copy:focus-visible')
+    expect(detailCss).not.toContain('.claim-cta')
     expect(danhBa).not.toMatch(/transition:\s*all\b/)
     expect(danhBa).toContain('.gazetteer-tab:focus-visible')
     expect(detailVue).toContain('Đánh giá trung bình ${entity.attributes.rating} trên 5 sao')

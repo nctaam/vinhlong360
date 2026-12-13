@@ -5,11 +5,11 @@ import { describe, expect, it } from 'vitest'
 const root = resolve(import.meta.dirname, '../..')
 
 describe('approved public design authority', () => {
-  it('declares Adaptive Nocturne as the public visual authority', async () => {
+  it('declares Minimalist Editorial Light-First as the public visual authority', async () => {
     const master = await readFile(resolve(root, 'design-system/vinhlong360/MASTER.md'), 'utf8')
-    expect(master).toContain('Adaptive Nocturne System')
-    expect(master).toContain('Nocturne Heritage')
-    expect(master).toContain('Existing Stitch Screen Evolution')
+    expect(master).toContain('Minimalist Editorial System (Light-First Default)')
+    expect(master).toContain('Parchment + Nocturne')
+    expect(master).toContain('Lora')
     expect(master).not.toContain('draft-for-review')
   })
 

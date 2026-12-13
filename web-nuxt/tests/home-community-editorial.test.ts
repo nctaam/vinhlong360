@@ -29,11 +29,10 @@ describe('Community Feed Editorial Field Notes Craft', () => {
     expect(homeCss).toMatch(/\.home-community-dispatches\s+\.cm-card:focus-visible/)
   })
 
-  it('enforces tactile active scale and focus visible on community trending tags and seed cards', () => {
+  it('enforces tactile active scale and focus visible on community trending tags while orphaned seed card CSS is pruned', () => {
     expect(homeCss).toMatch(/\.tt-chip:active\s*\{[^}]*transform:\s*scale\(0\.96\)/)
     expect(homeCss).toMatch(/\.tt-chip:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
-    expect(homeCss).toMatch(/\.community-seed-card:active\s*\{[^}]*transform:\s*scale\(0\.98\)/)
-    expect(homeCss).toMatch(/\.community-seed-card:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+    expect(homeCss).not.toContain('.community-seed-card')
   })
 
   it('enforces WCAG 2.2 AAA accessibility and aria-hidden on decorative icons in HomeCommunityFeed', () => {

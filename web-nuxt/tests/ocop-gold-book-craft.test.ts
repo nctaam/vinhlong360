@@ -5,10 +5,10 @@ import { resolve } from 'node:path'
 describe('National OCOP Gold Book Craft & Security Texture', () => {
   const ocopVue = readFileSync(resolve(__dirname, '../pages/ocop.vue'), 'utf8')
 
-  it('incorporates guilloche security texture and wax seal for official certification', () => {
-    expect(ocopVue).toContain('guilloche-texture')
+  it('incorporates wax seal for official certification without decorative guilloche overlay', () => {
+    expect(ocopVue).not.toContain('guilloche-texture')
     expect(ocopVue).toContain('wax-seal')
-    expect(ocopVue).toContain('.guilloche-texture')
+    expect(ocopVue).not.toContain('.guilloche-texture')
     expect(ocopVue).toContain('.wax-seal')
   })
 

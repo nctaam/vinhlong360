@@ -5,9 +5,9 @@ import { resolve } from 'node:path'
 describe('Public Shell Polish', () => {
   const shellCss = readFileSync(resolve(__dirname, '../assets/css/shell.css'), 'utf8')
 
-  it('implements frosted glass backdrop and refined brand mark in shell.css', () => {
+  it('implements frosted glass backdrop and standard control radius in shell.css', () => {
     expect(shellCss).toContain('--glass-frosted-nav')
-    expect(shellCss).toContain('--radius-control-refined')
+    expect(shellCss).toContain('--radius-control')
   })
 
   it('equips desktop .public-shell-command-row .auth-btn with >= 44x44px touch target expansion', () => {

@@ -76,13 +76,13 @@ export function resolveAccessibilityProfile(input: Partial<AccessibilityProfile>
 }
 
 export function readAccessibilityPreferences(storage: AccessibilityStorage | null | undefined): AccessibilityPreferences {
-  if (!storage) return { theme: 'nocturne', density: 'comfortable', textScale: 1 }
+  if (!storage) return { theme: 'parchment', density: 'comfortable', textScale: 1 }
   try {
     const parsed = JSON.parse(storage.getItem(ACCESSIBILITY_STORAGE_KEY) || 'null')
     const value = isRecord(parsed) ? parsed : {}
     return { theme: theme(value.theme), density: density(value.density), textScale: textScale(value.textScale) }
   } catch {
-    return { theme: 'nocturne', density: 'comfortable', textScale: 1 }
+    return { theme: 'parchment', density: 'comfortable', textScale: 1 }
   }
 }
 

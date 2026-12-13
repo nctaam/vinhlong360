@@ -38,23 +38,15 @@ export default defineNuxtConfig({
 
   modules: ['@nuxt/fonts', '@nuxt/image', '@nuxtjs/color-mode'],
 
-  // Public theme is explicit: Nocturne by default, Parchment only by user choice.
-  colorMode: { classSuffix: '', preference: 'dark', fallback: 'dark', storageKey: `${provinceStoragePrefix}-color-mode` },
+  // Public theme is explicit: Light-first (parchment) by default, Dark (nocturne) only by user choice.
+  colorMode: { classSuffix: '', preference: 'light', fallback: 'light', storageKey: `${provinceStoragePrefix}-color-mode` },
 
-  // Self-host font (bỏ Google CDN) — giảm latency bên thứ 3 + CLS (font-metric optimization).
+  // Self-host font (bỏ Google CDN) — 2 họ chữ chuẩn (Be Vietnam Pro + Lora), bỏ Fraunces thừa.
   fonts: {
     defaults: { weights: [400, 500, 600, 700], subsets: ['vietnamese', 'latin', 'latin-ext'] },
-    // Fraunces khai TƯỜNG MINH. Trước đây nó chỉ lọt vào đây do @nuxt/fonts tự
-    // quét CSS và giải quyết mọi font-family lạ (qua --font-editorial) — một phụ
-    // thuộc ngầm, và nó tồn tại SONG SONG với bản tự-host ở assets/css/fonts.css.
-    // Kết quả đo trên trang thật: 66 khối @font-face cho riêng Fraunces (48 từ
-    // /_fonts/, 12 tự-host, 6 khối fallback-metric), khối THẮNG cascade là
-    // /_fonts/, trong khi hai file DUY NHẤT được preload lại là hai file tự-host
-    // thua cascade — 45,2 kB tải ở ưu tiên cao nhất rồi vứt.
     families: [
       { name: 'Be Vietnam Pro', provider: 'google' },
       { name: 'Lora', provider: 'google' },
-      { name: 'Fraunces', provider: 'google' },
     ],
   },
 
@@ -151,7 +143,7 @@ export default defineNuxtConfig({
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Full Knowledge Base', href: `${provinceSiteUrl}/llms-full.txt` },
       ],
       script: [
-        { innerHTML: `try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,t=p.theme==='parchment'?'parchment':'nocturne',m=t==='parchment'?'light':'dark',n=p.density==='compact'?'compact':'comfortable';localStorage.setItem('${provinceStoragePrefix}-color-mode',m);d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name="color-scheme"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('${provinceStoragePrefix}_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('${provinceStoragePrefix}_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('${provinceStoragePrefix}_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }`, tagPosition: 'head' },
+        { innerHTML: `try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,t=p.theme==='nocturne'?'nocturne':'parchment',m=t==='nocturne'?'dark':'light',n=p.density==='compact'?'compact':'comfortable';localStorage.setItem('${provinceStoragePrefix}-color-mode',m);d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name="color-scheme"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('${provinceStoragePrefix}_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('${provinceStoragePrefix}_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('${provinceStoragePrefix}_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }`, tagPosition: 'head' },
         // Add `js` to <html> BEFORE first paint so the JS-gated .reveal rule
         // (html.js .reveal { opacity:0 }) only ever hides content when JS is
         // present — no flash-of-hidden, and full visibility when JS is off/slow.

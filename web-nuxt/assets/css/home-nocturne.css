@@ -51,13 +51,13 @@
 /* ═══════════════════════════════════════════════════
    EDITORIAL TYPOGRAPHY: BALANCED HEADINGS & TABULAR NUMS
    ═══════════════════════════════════════════════════ */
-[data-home-pilot="nocturne-b1"] :is(h1, h2, h3, .section-head h2, .home-curated-lead__title, .home-culinary-card__title) {
+[data-home-pilot="nocturne-b1"] :is(h1, h2, h3, .section-head h2, .home-curated-lead__title) {
   text-wrap: balance;
   text-wrap: pretty;
   line-height: var(--leading-snug, 1.35);
 }
 
-[data-home-pilot="nocturne-b1"] :is(.home-feature-dossier__coords, [data-geo-coordinates], .home-culinary-card__price-badge, .home-culinary-card__coords, .home-stay-card__price, .home-stay-card__coords, .home-curated-satellite__coords, .home-curated-lead__badge, .catalog-aeo-plaque__entry-title, .home-continuation__link-title, .home-continuation__link-sub, .home-hotline-btn__num, .home-planner-stop__number, .home-planner-stop__time, .home-planner-tab-btn__badge, .see-all) {
+[data-home-pilot="nocturne-b1"] :is(.home-feature-dossier__coords, [data-geo-coordinates], .catalog-aeo-plaque__entry-title, .see-all) {
   font-variant-numeric: tabular-nums;
 }
 
@@ -95,16 +95,6 @@
 [data-home-pilot="nocturne-b1"] [data-home-section="recovery"] .btn:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-}
-
-
-
-[data-home-pilot="nocturne-b1"] .home-continuation__eyebrow {
-  color: var(--color-brand);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
 }
 
 [data-home-pilot="nocturne-b1"] .hero {
@@ -400,27 +390,7 @@
   margin-inline-start: auto;
 }
 
-[data-home-pilot="nocturne-b1"] .home-feature-dossier__stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding-inline: var(--space-2);
-  padding-block: 2px;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--color-brand);
-  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-brand) 28%, transparent);
-  border-radius: var(--radius-control);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.2s ease,
-              border-color 0.2s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-feature-dossier__coords,
-[data-home-pilot="nocturne-b1"] .home-curated-satellite__coords,
-[data-home-pilot="nocturne-b1"] .home-culinary-card__coords,
-[data-home-pilot="nocturne-b1"] .home-stay-card__coords {
+[data-home-pilot="nocturne-b1"] .home-feature-dossier__coords {
   display: none !important;
 }
 
@@ -493,9 +463,7 @@
   border-block-end: 1px solid color-mix(in srgb, var(--mangthit-600) 24%, var(--color-border));
 }
 
-[data-home-pilot="nocturne-b1"] .home-decision-ledger__intro > p:first-child,
-[data-home-pilot="nocturne-b1"] .home-category-index__header > p,
-[data-home-pilot="nocturne-b1"] .home-category-index__utility > p {
+[data-home-pilot="nocturne-b1"] .home-decision-ledger__intro > p:first-child {
   color: var(--color-action);
   font-family: var(--font-body);
   font-size: var(--text-xs);
@@ -580,76 +548,13 @@
   color: var(--tri-region-material-accent, var(--color-brand));
 }
 
-[data-home-pilot="nocturne-b1"] :is(
-  .home-decision-ledger__link,
-  .home-category-index__primary-link,
-  .home-category-index__utility-link
-)[data-material-accent] {
+[data-home-pilot="nocturne-b1"] .home-decision-ledger__link[data-material-accent] {
   border-inline-start: 2px solid var(--tri-region-material-accent);
 }
 
 [data-home-pilot="nocturne-b1"] .home-decision-ledger__eyebrow,
 [data-home-pilot="nocturne-b1"] .home-decision-ledger__text {
   color: var(--color-text-muted);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index {
-  container: home-categories / inline-size;
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--space-5);
-  padding-block: var(--space-10);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block-start: 1px solid var(--color-border);
-  border-inline-start: 1px solid var(--color-border);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary-link {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding: 0;
-  min-height: var(--touch-min);
-  overflow: hidden;
-  border-inline-end: 1px solid var(--color-border);
-  border-block-end: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--tri-region-material-accent) 4%, var(--color-surface));
-  color: var(--color-text);
-  text-decoration: none;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background var(--duration-fast) var(--ease-out), box-shadow 0.2s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__card {
-  border: 1px solid var(--border-liquid-glass, color-mix(in srgb, var(--mangthit-600) 18%, transparent));
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__card--lead {
-  grid-column: span 2;
-}
-
-[data-home-pilot="nocturne-b1"] .home-river-divider {
-  width: min(var(--maxw), calc(100% - var(--space-10)));
-  height: 1px;
-  margin-inline: auto;
-  margin-block: clamp(var(--space-8), 5vw, var(--space-12));
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--color-material-clay) 24%, var(--color-border)) 25%,
-    color-mix(in srgb, var(--color-brand) 32%, var(--color-border)) 50%,
-    color-mix(in srgb, var(--color-material-clay) 24%, var(--color-border)) 75%,
-    transparent 100%
-  );
-  border: 0;
-}
-
-[data-home-pilot="nocturne-b1"] :is(.home-category-index__card, .home-category-index__utility-link):active {
-  transform: scale(0.98);
 }
 
 [data-home-pilot="nocturne-b1"] .happening-rest {
@@ -816,9 +721,6 @@
   overflow-wrap: break-word;
 }
 
-/* .cm-card và .journey-action nhập đàn: nocturne làm phẳng trang chủ nhưng bỏ sót
-   hai cái này — đo được 20px còn đổ bóng, và 14px, nằm cùng màn hình với .fy-chip
-   8px và .event-mini 0px. Cùng là thẻ mà bốn kiểu bo góc. */
 [data-home-pilot="nocturne-b1"] .community-join,
 [data-home-pilot="nocturne-b1"] .cm-card,
 [data-home-pilot="nocturne-b1"] .journey-action {
@@ -826,46 +728,6 @@
   border-radius: var(--radius-control);
   background: var(--color-surface);
   box-shadow: none;
-}
-
-[data-home-pilot="nocturne-b1"] .fy-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--touch-min, 44px);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border-liquid-glass, var(--color-border));
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-  box-shadow: var(--shadow-card-ambient);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease,
-              box-shadow 0.2s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .fy-chip:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-brand);
-  box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.08);
-}
-
-[data-home-pilot="nocturne-b1"] .fy-thumb img {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-home-pilot="nocturne-b1"] .fy-chip:hover .fy-thumb img {
-  transform: scale(1.06);
-}
-
-[data-home-pilot="nocturne-b1"] .fy-chip:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .fy-chip:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 [data-home-pilot="nocturne-b1"] .event-mini:hover {
@@ -884,29 +746,8 @@
 [data-home-pilot="nocturne-b1"] .hero-search input[type="search"] {
   border-radius: calc(var(--radius-control) - 4px);
 }
-[data-home-pilot="nocturne-b1"] .home-continuation {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, .8fr);
-  gap: var(--space-8);
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--space-5);
-  padding-block: var(--space-8) var(--space-10);
-}
 
-[data-home-pilot="nocturne-b1"] .home-continuation h2 {
-  max-width: 28ch;
-  margin-block: var(--space-2) 0;
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-}
-
-/* Chữ ký tiêu đề mục — giống hệt `.home .section-head h2`: phông biên tập
-   cộng thanh dọc 4px màu thương hiệu. Trước đây chỉ 3/6 tiêu đề mục có chữ ký
-   này; ba cái còn lại dùng phông thân bài, không thanh — mắt không dựng được thứ
-   bậc. CỠ CHỮ GIỮ NGUYÊN theo tầm quan trọng từng mục (36/28/22px): biến thể
-   nhỏ `.h2-tight` là cố ý, ghi chú ở index.vue đã nói rõ. Chỉ thống nhất GIỌNG. */
-[data-home-pilot="nocturne-b1"] :is(.home-decision-ledger__intro h2, .home-category-index__header h2, #home-continuation-title) {
+[data-home-pilot="nocturne-b1"] .home-decision-ledger__intro h2 {
   font-family: var(--font-editorial);
   font-weight: 600;
   line-height: var(--leading-snug);
@@ -918,7 +759,7 @@
   overflow-wrap: break-word;
 }
 
-[data-home-pilot="nocturne-b1"] :is(.home-decision-ledger__intro h2, .home-category-index__header h2, #home-continuation-title)::before {
+[data-home-pilot="nocturne-b1"] .home-decision-ledger__intro h2::before {
   content: "";
   position: absolute;
   left: 0;
@@ -930,158 +771,9 @@
   background: var(--sediment-tick);
 }
 
-/* Chữ dẫn và chữ phụ thụt theo đúng 16px đó, nếu không chính việc thêm thanh
-   sẽ TẠO RA lệch mép mới — giống cách `.sh-sub` thụt để khớp với tiêu đề. */
-[data-home-pilot="nocturne-b1"] :is(.home-decision-ledger__intro > p, .home-category-index__header > p, .home-continuation__eyebrow, .home-continuation__lead-desc) {
+[data-home-pilot="nocturne-b1"] .home-decision-ledger__intro > p {
   padding-left: var(--space-4);
   margin-block: 0;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__lead-desc {
-  margin-block-start: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  max-width: 44ch;
-}
-
-/* Nhãn nhóm của khối tiện ích: KHÔNG thụt 16px vì nó không phải chữ dẫn cặp với h2,
-   nó đứng đầu một khối nav và căn theo nội dung của chính nó. Chỉ đưa lề về đúng
-   lưới 4pt: 13px (lề mặc định 1em của trình duyệt) → --space-3 = 12px. */
-[data-home-pilot="nocturne-b1"] .home-category-index__utility > p {
-  margin-block: var(--space-3);
-}
-
-
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links {
-  display: grid;
-  gap: var(--space-2);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 54px;
-  padding: var(--space-3) var(--space-4);
-  color: var(--color-text);
-  text-decoration: none;
-  background: var(--color-canvas);
-  border: 1px solid var(--border-liquid-glass, var(--color-border));
-  border-radius: var(--radius-control);
-  box-shadow: 0 1px 3px rgba(var(--black-rgb), 0.03);
-  transition: transform .2s, color .2s, background .2s, border-color .2s, box-shadow .2s;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a:hover {
-  color: var(--color-brand);
-  background: color-mix(in srgb, var(--mangthit-600) 6%, var(--color-surface));
-  border-color: color-mix(in srgb, var(--color-brand) 30%, var(--color-border));
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.06);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__link--featured {
-  background: var(--color-surface-raised);
-  border-left: 3px solid var(--alluvial-gold);
-  border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border));
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a .line-icon:first-child {
-  color: var(--color-brand);
-  flex-shrink: 0;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-control, 10px);
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(var(--black-rgb), 0.12);
-  border: 1px solid var(--border-liquid-glass, var(--color-border));
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a:hover .home-continuation__thumb {
-  transform: scale(1.06);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__thumb::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(var(--black-rgb), 0.38);
-  backdrop-filter: blur(1px);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__thumb .line-icon {
-  position: relative;
-  z-index: 1;
-  color: var(--white) !important;
-  font-size: 18px;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__thumb--dulich {
-  background-image: url('/img/cat-du-lich.webp');
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__thumb--bando {
-  background-image: url('/img/cat-ban-do.webp');
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__thumb--lichtrinh {
-  background-image: url('/img/cat-lich-trinh.webp');
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__link-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__link-title {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.3;
-  min-width: 0;
-  text-wrap: pretty;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__link-sub {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: 1.2;
-  min-width: 0;
-  text-wrap: pretty;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a .home-continuation__arrow {
-  margin-inline-start: auto;
-  color: var(--color-text-muted);
-  transition: transform .2s, color .2s;
-  flex-shrink: 0;
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a:hover .home-continuation__arrow {
-  transform: translateX(4px);
-  color: var(--color-brand);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-continuation__links a:focus-visible {
-  outline: 2px solid var(--color-focus);
 }
 
 @container home-lead (max-width: 52rem) {
@@ -1126,13 +818,8 @@
 
 @media (max-width: 64rem) {
   [data-home-pilot="nocturne-b1"] .hero-inner,
-  [data-home-pilot="nocturne-b1"] .home-decision-ledger,
-  [data-home-pilot="nocturne-b1"] .home-continuation {
+  [data-home-pilot="nocturne-b1"] .home-decision-ledger {
     grid-template-columns: 1fr;
-  }
-
-  [data-home-pilot="nocturne-b1"] .home-category-index__primary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1166,13 +853,6 @@
     align-self: center;
   }
 
-  [data-home-pilot="nocturne-b1"] .home-category-index__primary {
-    grid-template-columns: 1fr;
-  }
-
-  [data-home-pilot="nocturne-b1"] .home-continuation {
-    gap: var(--space-6);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1190,10 +870,7 @@
   [data-home-pilot="nocturne-b1"] :is(
     .home-feature-dossier,
     .home-decision-ledger__row,
-    .home-category-index__primary-link,
-    .home-category-index__utility-link,
-    .community-join,
-    .fy-chip
+    .community-join
   ) {
     border-color: CanvasText;
   }
@@ -1225,63 +902,6 @@
   border: 0;
   min-height: 0;
 }
-
-/* ═══════════════════════════════════════════════════════════════════
-   A3 — NÉN THỊ GIÁC MỤC LỤC (11 đơn vị → ~6 nhìn thấy)
-   ═══════════════════════════════════════════════════════════════════ */
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-}
-
-/* Hint của nhóm tiện ích thu vào phục vụ trình đọc màn hình: nhãn ngắn
-   («Lưu trú», «Lịch trình», «Bản đồ») đã tự nói đủ ở cỡ chip, còn câu
-   mô tả thì thành nhiễu. KHÔNG display:none — chữ phải còn cho trình
-   đọc và cho crawler. */
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link small {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   B2 — TIN CHÍNH ĐẶC SẢN (điểm dừng thị giác 2)
-   ═══════════════════════════════════════════════════════════════════
-   Nằm giữa hai dải --bg-alt (mục lục và tín hiệu) và giữ NỀN CANVAS —
-   chính nó là thứ tách hai dải đó ra, biến "một dải dài" thành nhịp
-   đặc–thở thật. Đây là lý do A1 để lại ghi chú "nhịp chưa hoàn chỉnh".
-
-   Ảnh là mảng màu lớn duy nhất dưới fold. Đặt trên canvas chứ không
-   trên dải: gradient/ảnh sản phẩm cùng họ giấy kem, sống nhờ chênh
-   lệch sắc độ; đặt lên nền có tint là tự cắt mất một bậc tương phản.
-
-   CSS ở ĐÂY chứ không phải <style scoped> của component: (1) bộ ba
-   file ngân sách màu đã có tên home-nocturne.css nên không phải chạm
-   file nào trong đó; (2) installHomepageStyles chỉ nạp CSS toàn cục +
-   style của index.vue, nên scoped style sẽ VÔ HÌNH với test thị giác. */
-
-/* Tinh giản CSS mồ côi: Giữ lại tactile micro-interaction theo hợp đồng kiểm thử thị giác */
-[data-home-pilot="nocturne-b1"] .home-product-lead__media:active {
-  transform: scale(0.99);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   C1 — NGÀY ÂM TRÊN HÀNG SỰ KIỆN
-   ═══════════════════════════════════════════════════════════════════
-   Lớp lịch âm là kho 441 lượt của dự án mà trang chủ trước nay chỉ đại
-   diện ở măng-sét. Đưa xuống hàng sự kiện thì "tín hiệu địa phương" nói
-   được bằng đúng thứ lịch mà lễ hội thật chạy theo.
-
-   Màu thương hiệu để phân biệt với dòng đếm ngược (amber) ngay bên
-   dưới — hai tín hiệu thời gian khác loại thì không được cùng màu. */
-
 
 /* ═══════════════════════════════════════════════════════════════════
    C2 — TIN DẪN CÓ ẢNH (luật 3 bậc)
@@ -1355,262 +975,11 @@
   [data-home-pilot="nocturne-b1"] .signal-lead-figure { display: none; }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   D1 — SỔ VÀNG OCOP (E-lite) · ĐIỂM DỪNG THỊ GIÁC 3
-   ═══════════════════════════════════════════════════════════════════
-   Kênh tri giác riêng: VIỀN DÀY. Hero giữ kênh "khối tối", tin chính đặc
-   sản giữ kênh "mảng màu". Ba kênh khác nhau thì nheo mắt đọc ra ba chỗ
-   dừng; ba khối cùng kênh thì chúng triệt tiêu nhau.
-
-   Nền là --canvas chứ KHÔNG phải --bg-alt: mục này nằm giữa hai dải
-   (tín hiệu ở trên, cộng đồng ở dưới) nên nó phải là chỗ "đặc" trong
-   nhịp dải–đặc–dải, không được hoà vào dải. */
-
-[data-home-pilot="nocturne-b1"] .home-ocop {
-  background: var(--color-canvas);
-  padding-block: var(--space-7);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__frame {
-  position: relative;
-  overflow: hidden;
-  max-inline-size: 46rem;         /* hẹp hơn --maxw: tờ chứng nhận, không
-                                     phải dải nội dung */
-  margin-inline: auto;
-  padding: var(--space-6) var(--space-5);
-  text-align: center;
-  border: 2px solid var(--color-border-strong, var(--color-border));
-  border-radius: var(--radius-sheet);
-  /* Halo — vòng thứ hai mảnh, cách ra một hơi. Đây là thứ làm "viền dày"
-     đọc thành TỜ CHỨNG NHẬN chứ không phải cái hộp. */
-  box-shadow: 0 0 0 1px var(--color-canvas), 0 0 0 4px var(--color-border), var(--shadow-card-ambient);
-  background: var(--color-surface);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__frame .guilloche-texture {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .045;
-  background-repeat: repeat;
-  background-size: 64px 64px;
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-material-clay, var(--color-brand)) 30%, transparent) 1px, transparent 0);
-}
-
-.dark [data-home-pilot="nocturne-b1"] .home-ocop__frame .guilloche-texture {
-  opacity: .06;
-}
-
-[data-home-pilot="nocturne-b1"] .wax-seal {
-  position: relative;
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--mangthit-600) 95%, transparent), color-mix(in srgb, var(--mangthit-700) 90%, transparent) 72%);
-  clip-path: polygon(
-    50% 0%, 61% 7%, 74% 3%, 82% 13%, 95% 15%, 96% 28%, 100% 38%,
-    92% 48%, 100% 58%, 96% 68%, 95% 81%, 82% 83%, 74% 93%, 61% 89%,
-    50% 100%, 39% 89%, 26% 93%, 18% 83%, 5% 81%, 4% 68%, 0% 58%,
-    8% 48%, 0% 38%, 4% 28%, 5% 15%, 18% 13%, 26% 3%, 39% 7%
-  );
-  box-shadow: inset 0 2px 6px rgba(var(--black-rgb), .28), 0 4px 14px -6px color-mix(in srgb, var(--mangthit-700) 50%, transparent);
-  animation: seal-stamp .4s var(--ease-out-expo) both;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__frame:hover .wax-seal {
-  transform: rotate(-3deg) scale(1.05);
-  box-shadow: inset 0 2px 6px rgba(var(--black-rgb), .28), 0 8px 20px -4px color-mix(in srgb, var(--mangthit-700) 65%, transparent);
-}
-
-[data-home-pilot="nocturne-b1"] .wax-seal-notches {
-  position: absolute;
-  inset: 6%;
-  border-radius: var(--radius-full);
-  border: 1px dashed rgba(var(--white-rgb), .4);
-}
-
-[data-home-pilot="nocturne-b1"] .wax-seal-star {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-editorial);
-  font-weight: var(--weight-bold);
-  font-size: var(--text-xs);
-  letter-spacing: .02em;
-  color: var(--surface-white);
-  text-shadow: 0 1px 3px rgba(var(--black-rgb), .35);
-}
-
-@keyframes seal-stamp {
-  0% { transform: scale(.9); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [data-home-pilot="nocturne-b1"] .wax-seal {
-    animation: none;
-  }
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__emblem-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-  width: 72px;
-  height: 72px;
-  margin: 0 auto var(--space-3);
-  padding: 0;
-  border-radius: var(--radius-full);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__dept {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-text-muted);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__title {
-  margin: 0 0 var(--space-4);
-  font-family: var(--font-editorial);
-  /* 2xl chứ không 3xl/4xl: tin chính đặc sản đang giữ con số cỡ lớn. Hai
-     khối cùng cỡ chữ lớn là hai trọng âm cạnh nhau, cùng yếu đi. */
-  font-size: var(--text-2xl);
-  line-height: var(--leading-snug);
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tiers {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-4) var(--space-6);
-  margin: 0 0 var(--space-4);
-  padding: 0;
-  list-style: none;
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tier {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-surface);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tier:hover {
-  transform: translateY(-2px);
-  background: color-mix(in srgb, var(--color-surface-raised) 70%, transparent);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__stars {
-  display: inline-flex;
-  gap: .1em;
-  color: var(--color-accent, var(--color-text));
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tier[data-tier="5"] .home-ocop__stars {
-  color: var(--color-material-amber);
-  filter: drop-shadow(0 1px 4px color-mix(in srgb, var(--color-material-amber) 40%, transparent));
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tier[data-tier="4"] .home-ocop__stars {
-  color: var(--color-material-amber);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tier[data-tier="3"] .home-ocop__stars {
-  color: var(--color-success);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__tier-label {
-  font-size: var(--text-2xs);
-  color: var(--color-text-muted);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__dek {
-  margin: 0 auto var(--space-5);
-  max-inline-size: 44ch;
-  font-family: var(--font-editorial);
-  color: var(--color-text);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-min);
-  gap: var(--space-2);
-  font-weight: var(--weight-bold);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__cta:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__cta:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
-  border-radius: var(--radius-control);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__cta:hover .home-ocop__arrow {
-  transform: translateX(2px);
-}
-
-[data-home-pilot="nocturne-b1"] .home-ocop__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 160ms var(--ease-out-expo);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-home-pilot="nocturne-b1"] .home-ocop__arrow,
   [data-home-pilot="nocturne-b1"] .home-decision-ledger__link,
-  [data-home-pilot="nocturne-b1"] .home-decision-ledger__arrow,
-  [data-home-pilot="nocturne-b1"] .home-category-index__primary-link .line-icon,
-  [data-home-pilot="nocturne-b1"] .home-category-index__utility-link .line-icon {
+  [data-home-pilot="nocturne-b1"] .home-decision-ledger__arrow {
     transform: none !important;
     transition: none !important;
-  }
-}
-
-/* Chế độ tối: viền là thứ DUY NHẤT dựng nên điểm dừng này, nên nó phải
-   sáng đủ để thấy. --color-border ở dark quá chìm cho vai trò đó. */
-.dark [data-home-pilot="nocturne-b1"] .home-ocop__frame {
-  border-color: var(--color-text-muted);
-  box-shadow: 0 0 0 1px var(--color-canvas), 0 0 0 4px var(--color-border), var(--shadow-card-ambient);
-}
-.dark [data-home-pilot="nocturne-b1"] .home-ocop__tier[data-tier="5"] .home-ocop__stars {
-  color: var(--night-amber);
-  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--night-amber) 50%, transparent));
-}
-.dark [data-home-pilot="nocturne-b1"] .home-ocop__tier[data-tier="4"] .home-ocop__stars {
-  color: var(--night-amber);
-}
-.dark [data-home-pilot="nocturne-b1"] .home-ocop__tier[data-tier="3"] .home-ocop__stars {
-  color: var(--night-leaf);
-}
-
-@media (max-width: 640px) {
-  [data-home-pilot="nocturne-b1"] .home-ocop__frame {
-    padding: var(--space-5) var(--space-4);
-  }
-  [data-home-pilot="nocturne-b1"] .home-ocop__tiers {
-    gap: var(--space-3) var(--space-4);
   }
 }
 
@@ -1700,20 +1069,8 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
   width: 4px; height: 1.05em; border-radius: var(--radius-full);
   background: var(--sediment-tick);
 }
-.home .section-head h2 em,
-.home .section-head h2 i,
-.home .editorial-italic-accent {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 600;
-  color: var(--color-brand);
-}
-.home .ac-clay  { color: var(--color-material-clay); }
-.home .ac-neutral { color: var(--color-material-neutral); }
 .home .section-head .sh-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .home .sh-sub { padding-left: var(--space-4); margin: 0; font-size: var(--text-sm); font-weight: var(--weight-normal); color: var(--muted); line-height: var(--leading-normal); max-width: 62ch; }
-.home .section-head-tight { margin-bottom: var(--space-3); }
-.home .section-head-tight h2.h2-tight { font-size: var(--text-lg); }
 
 .home .block + .block { position: relative; }
 .home .block + .block::before {
@@ -1847,58 +1204,6 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
 .community-join .btn { flex-shrink: 0; }
 @media (max-width: 480px) { .community-join { flex-direction: column; text-align: center; gap: var(--space-3); } }
 
-.community-seed-prompts {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--line);
-  width: min(100%, 720px);
-  margin-inline: auto;
-}
-.community-seed-label {
-  font-size: var(--text-xs);
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  font-weight: var(--weight-semibold);
-  margin-bottom: var(--space-3);
-  text-align: center;
-}
-.community-seed-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  text-align: left;
-}
-.community-seed-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: var(--text-xs);
-  transition: transform .18s var(--ease-out), border-color .18s var(--ease-out);
-}
-.community-seed-card:hover {
-  border-color: var(--color-action);
-  transform: translateY(-2px);
-}
-.community-seed-card strong {
-  color: var(--color-text);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-}
-.community-seed-card span {
-  color: var(--muted);
-  line-height: 1.35;
-}
-@media (max-width: 640px) {
-  .community-seed-grid { grid-template-columns: 1fr; }
-}
-
 /* ═══════════════════════════════════════════════════
    SKELETON + MISC
    ═══════════════════════════════════════════════════ */
@@ -1924,29 +1229,9 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
   .event-mini:hover { transform: none; }
   .cm-card:hover, .cm-card:active { transform: none; }
   .sk-heading { animation: none; }
-  .fy-chip:hover, .fy-chip:active { transform: none; }
   [data-home-pilot="nocturne-b1"] .hero-quick-link:hover .line-icon,
   [data-home-pilot="nocturne-b1"] .home-feature-dossier__action:hover .home-feature-dossier__action-arrow { transform: none; }
 }
-
-/* ═══════════════════════════════════════════════════
-   DÀNH CHO BẠN — CHIP CARDS & MEDIA
-   ═══════════════════════════════════════════════════ */
-.fy-chip { flex: 0 0 auto; width: 15rem; }
-.fy-media { flex: 0 0 60px; width: 60px; display: flex; flex-direction: column; gap: 2px; align-self: stretch; }
-.fy-thumb {
-  flex: 0 0 60px; width: 60px; height: 60px;
-  border-radius: var(--radius-control); overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--bg-alt);
-}
-.fy-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.fy-icon { width: 30px; height: 30px; opacity: .8; color: var(--muted); }
-.fy-icon svg { width: 100%; height: 100%; }
-.fy-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.fy-type { font-size: var(--text-xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: .04em; color: var(--color-material-clay); }
-.fy-name { font-size: var(--text-sm); font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dark .fy-thumb { background: rgba(var(--white-rgb),.06); }
 
 /* ═══════════════════════════════════════════════════
    CINEMATIC HERO BENCHMARK (STITCH P1.2 FIRST VIEWPORT)
@@ -1954,529 +1239,6 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
 [data-home-pilot="nocturne-b1"] .hero {
   position: relative;
   overflow: hidden;
-}
-
-/* ═══════════════════════════════════════════════════
-   BẢN ĐỊA KỂ CHUYỆN (THE SOUL OF THE MEKONG)
-   STITCH P1.2 SECTION 2 BENCHMARK
-   ═══════════════════════════════════════════════════ */
-[data-home-pilot="nocturne-b1"] .home-native-stories {
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--space-5);
-  padding-block: clamp(var(--space-8), 6vw, var(--space-14));
-}
-
-[data-home-pilot="nocturne-b1"] .home-native-stories__header {
-  text-align: center;
-  max-width: 48rem;
-  margin-inline: auto;
-  margin-block-end: clamp(var(--space-6), 4vw, var(--space-10));
-}
-
-[data-home-pilot="nocturne-b1"] .home-native-stories__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-brand);
-  margin-block-end: var(--space-2);
-}
-
-[data-home-pilot="nocturne-b1"] .home-native-stories__header h2 {
-  font-family: var(--font-editorial);
-  font-size: clamp(var(--text-2xl), 4.5vw, var(--text-4xl));
-  font-weight: var(--weight-bold);
-  color: var(--color-text);
-  line-height: 1.22;
-  letter-spacing: -.015em;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-[data-home-pilot="nocturne-b1"] .home-native-stories__lead {
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  color: var(--color-text-muted);
-  line-height: var(--leading-relaxed);
-  margin-block-start: var(--space-3);
-}
-
-[data-home-pilot="nocturne-b1"] .home-native-stories__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-  align-items: stretch;
-}
-
-@media (min-width: 768px) {
-  [data-home-pilot="nocturne-b1"] .home-native-stories__grid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: var(--radius-surface);
-  border: 1px solid var(--border-liquid-glass, color-mix(in srgb, var(--mangthit-600) 24%, transparent));
-  background: var(--color-surface);
-  text-decoration: none;
-  box-shadow: var(--shadow-card-ambient);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.25s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__quote {
-  margin: 0 0 var(--space-3);
-  padding-inline-start: var(--space-3);
-  border-inline-start: 2px solid var(--color-material-clay, var(--color-brand));
-  font-style: italic;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__quote-text {
-  font-family: var(--font-editorial);
-  font-size: clamp(var(--text-xs), 1.2vw, var(--text-sm));
-  line-height: var(--leading-relaxed);
-  color: var(--surface-white);
-  margin: 0 0 var(--space-1);
-  text-shadow: 0 1px 4px rgba(var(--black-rgb), 0.5);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__cite {
-  display: block;
-  font-family: var(--font-body);
-  font-size: var(--text-2xs);
-  font-style: normal;
-  color: color-mix(in srgb, var(--surface-white) 80%, transparent);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 16px 36px rgba(var(--black-rgb), 0.28), 0 0 20px rgba(var(--clay-rgb), 0.15);
-  border-color: color-mix(in srgb, var(--mangthit-600) 40%, transparent);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-  border-radius: var(--radius-surface);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card--primary {
-  min-height: 380px;
-}
-
-@media (min-width: 768px) {
-  [data-home-pilot="nocturne-b1"] .home-story-card--primary {
-    min-height: 480px;
-  }
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card--secondary {
-  min-height: 220px;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card:hover .home-story-card__img {
-  transform: scale(1.05);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(var(--black-rgb), 0.94) 0%,
-    rgba(var(--ink-rgb), 0.60) 40%,
-    rgba(var(--ink-rgb), 0.20) 70%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: clamp(var(--space-5), 4vw, var(--space-8));
-  color: var(--surface-white);
-  z-index: 1;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__content h3 {
-  font-family: var(--font-editorial);
-  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
-  font-weight: var(--weight-bold);
-  color: var(--surface-white);
-  line-height: var(--leading-snug);
-  margin-block-end: var(--space-2);
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  text-shadow: 0 2px 8px rgba(var(--black-rgb), 0.5);
-  transition: color 0.25s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card:hover .home-story-card__content h3 {
-  color: var(--night-clay);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-card__content p {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
-  color: rgba(var(--white-rgb), 0.90);
-  text-shadow: 0 1px 4px rgba(var(--black-rgb), 0.4);
-  max-width: 36rem;
-}
-
-[data-home-pilot="nocturne-b1"] .home-native-stories__side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: var(--space-6) var(--space-6);
-  border-radius: var(--radius-surface);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--border-liquid-glass, color-mix(in srgb, var(--mangthit-600) 24%, transparent));
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout:hover {
-  box-shadow: var(--shadow-card-hover);
-  border-color: color-mix(in srgb, var(--mangthit-600) 36%, transparent);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
-  color: var(--color-brand);
-  margin-block-end: var(--space-3);
-  font-size: 1.25rem;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout h4 {
-  font-family: var(--font-editorial);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-snug);
-  color: var(--color-text);
-  margin-block-end: var(--space-2);
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout p {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  line-height: var(--leading-relaxed);
-  margin-block-end: var(--space-4);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout__action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-action);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  text-decoration: none;
-  min-height: var(--touch-min);
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout__action:hover {
-  transform: translateX(4px);
-  color: var(--color-brand);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout__action:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-story-callout__action:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-control);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-home-pilot="nocturne-b1"] .home-story-card,
-  [data-home-pilot="nocturne-b1"] .home-story-card:hover,
-  [data-home-pilot="nocturne-b1"] .home-story-card:active,
-  [data-home-pilot="nocturne-b1"] .home-story-card__img,
-  [data-home-pilot="nocturne-b1"] .home-story-card:hover .home-story-card__img,
-  [data-home-pilot="nocturne-b1"] .home-story-callout,
-  [data-home-pilot="nocturne-b1"] .home-story-callout:hover,
-  [data-home-pilot="nocturne-b1"] .home-story-callout:active,
-  [data-home-pilot="nocturne-b1"] .home-story-callout__action:hover {
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ═══════════════════════════════════════════════════
-   FULL-BLEED CATEGORY CARDS (STITCH P1.2 BENCHMARK)
-   "Bạn muốn trải nghiệm điều gì hôm nay?"
-   ═══════════════════════════════════════════════════ */
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__card {
-  position: relative;
-  min-height: 240px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border-radius: var(--radius-surface);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__card--lead {
-  min-height: 270px;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__media {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__media-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(var(--black-rgb), 0.94) 0%,
-    rgba(var(--ink-rgb), 0.60) 45%,
-    rgba(var(--ink-rgb), 0.15) 75%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__meta {
-  position: relative;
-  z-index: 1;
-  margin-top: auto;
-  padding: var(--space-6) var(--space-5) var(--space-5);
-  color: var(--surface-white);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__card strong {
-  color: var(--surface-white);
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-shadow: 0 2px 8px rgba(var(--black-rgb), 0.6);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__card small {
-  color: rgba(var(--white-rgb), 0.88);
-  font-size: 0.875rem;
-  text-shadow: 0 1px 4px rgba(var(--black-rgb), 0.5);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__card .line-icon {
-  color: var(--night-clay);
-  filter: drop-shadow(0 2px 4px rgba(var(--black-rgb), 0.5));
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__count {
-  background: rgba(var(--white-rgb), 0.2);
-  backdrop-filter: blur(8px);
-  color: var(--surface-white);
-  border: 1px solid rgba(var(--white-rgb), 0.35);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill, 999px);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__arrow {
-  color: var(--surface-white);
-  background: rgba(var(--white-rgb), 0.18);
-  border: 1px solid rgba(var(--white-rgb), 0.35);
-  backdrop-filter: blur(6px);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary-link:hover {
-  box-shadow: 0 16px 36px rgba(var(--black-rgb), 0.35), 0 0 20px rgba(var(--clay-rgb), 0.2);
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--mangthit-600) 40%, transparent);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary-link:hover .home-category-index__media-img {
-  transform: scale(1.06);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary-link:hover .home-category-index__arrow {
-  transform: translateX(4px);
-  background: rgba(var(--white-rgb), 0.35);
-  color: var(--surface-white);
-  border-color: rgba(var(--white-rgb), 0.6);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary-link:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__primary-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-surface);
-}
-
-/* ═══════════════════════════════════════════════════
-
-   BALANCED 4-COLUMN DESKTOP CATEGORY ROW
-   Ensures zero awkward dangling cards on Row 2
-   ═══════════════════════════════════════════════════ */
-@media (min-width: 960px) {
-  [data-home-pilot="nocturne-b1"] .home-category-index__primary {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: var(--space-4) !important;
-    border: 0 !important;
-  }
-
-  [data-home-pilot="nocturne-b1"] .home-category-index__primary .home-category-index__card--lead {
-    grid-column: span 1 !important;
-  }
-}
-
-/* ═══════════════════════════════════════════════════
-   SLEEK TACTILE UTILITY PILLS
-   Replaces distorted circular blobs with crisp chips
-   ═══════════════════════════════════════════════════ */
-[data-home-pilot="nocturne-b1"] .home-category-index__utility {
-  margin-block-start: var(--space-6);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility > p {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-text-muted);
-  margin-block-end: var(--space-3);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill, 999px);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  min-height: 44px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-  border-color: color-mix(in srgb, var(--mangthit-600) 35%, transparent);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link:active {
-  transform: scale(0.98);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-control);
-}
-
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link strong {
-  font-size: var(--text-sm);
-  color: var(--color-text);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link .line-icon {
-  color: var(--color-brand);
-  font-size: 1.1rem;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link .home-category-index__count {
-  font-size: var(--text-xs);
-  padding: 1px 7px;
-  border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
-  color: var(--color-brand);
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link .home-category-index__arrow {
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-pill, 999px);
-  color: var(--color-text-muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-}
-
-[data-home-pilot="nocturne-b1"] .home-category-index__utility-link:hover .home-category-index__arrow {
-  transform: translateX(3px);
-  color: var(--color-brand);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -2571,16 +1333,6 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
   border-radius: var(--radius-pill, 9999px);
 }
 
-.community-seed-card:active {
-  transform: scale(0.98);
-}
-
-.community-seed-card:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-surface);
-}
-
 .home .hero-filter-pill {
   min-height: var(--touch-min, 44px);
   min-width: 44px;
@@ -2665,13 +1417,7 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
 /* ═══════════════════════════════════════════════════
    QUIET HERITAGE LUXURY: SECTION RHYTHM
    ═══════════════════════════════════════════════════ */
-[data-home-pilot="nocturne-b1"] :is(
-  .home-curated-showcase,
-  .home-culinary-trail,
-  .home-riverside-stays,
-  .home-travel-planner,
-  .home-native-stories
-) {
+[data-home-pilot="nocturne-b1"] .home-curated-showcase {
   padding-block: clamp(var(--space-8), 4.5vw, var(--space-12));
 }
 

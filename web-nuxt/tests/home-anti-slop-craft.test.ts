@@ -34,8 +34,10 @@ describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
     expect(homeCss).toContain('.hero-nearby')
   })
 
-  it('incorporates Mang Thit terracotta subtle borders on category cards', () => {
-    expect(homeCss).toMatch(/\.home-category-index__card\s*\{[^}]*border:[^;]*color-mix\(in srgb,\s*var\(--mangthit-/)
+  it('prunes orphaned category-index CSS and keeps clean Material Accent borders on decision ledger links', () => {
+    expect(homeCss).not.toContain('.home-category-index__card')
+    expect(homeCss).toContain('.home-decision-ledger__link')
+    expect(homeCss).toContain('var(--mangthit-')
   })
 
   it('strictly bans AI SaaS neon purple and cyan colors', () => {

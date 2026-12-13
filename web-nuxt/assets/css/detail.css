@@ -102,9 +102,6 @@
 /* Editorial feature opening: drop-cap on the lead's first letter */
 .detail-main .lead::first-letter { font-family: var(--font-editorial); font-weight: 700; float: left; font-size: 3.1em; line-height: 1.12; padding: .06em .12em 0 0; margin-top: 0; color: var(--color-brand); }
 
-.article-sourcemark-bar { display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); padding: var(--space-1) var(--space-3); background: var(--bg-alt); border: 1px solid var(--border-liquid-glass, var(--line)); border-radius: var(--radius-full); font-size: var(--text-xs); color: var(--ink-secondary, var(--color-text-muted)); line-height: var(--leading-normal); }
-.article-sourcemark-bar strong { color: var(--ink); font-weight: var(--weight-semibold); }
-
 /* Editorial Dossier: Dải tóm lược thực địa nhanh — warm subtle surface strip */
 .detail-at-a-glance {
   display: grid;
@@ -303,14 +300,6 @@
 
 /* Nearby CSS → components/NearbyEntities.vue (route-load, GĐ-HARDEN CWV — bỏ khỏi global entry.css) */
 
-/* ── Next Steps (contextual CTA — Open Hairline Ledger) ── */
-.next-steps { margin-top: var(--space-4); border-top: .5px solid var(--line); padding-top: var(--space-3); display: flex; flex-direction: column; gap: 0; }
-.ns-title { font-size: var(--text-sm); font-weight: var(--weight-bold); margin: 0 0 var(--space-1); color: var(--ink); }
-.ns-action { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2h, 10px) 0; border-radius: 0; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--ink); background: transparent; border: 0; border-block-end: .5px solid var(--line); cursor: pointer; transition: color .2s var(--ease-out), transform .25s var(--ease-out-expo); text-align: left; min-height: 44px; }
-.ns-action:hover { color: var(--color-action); background: transparent; transform: translateX(3px); box-shadow: none; }
-.ns-action:active { transform: translateX(1px) scale(.97); transition-duration: .08s; }
-.ns-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-
 /* ── Key Historical & Archival Facts — open numbered archival ledger ── */
 .detail-key-facts { margin-top: var(--space-6); padding-top: var(--space-5); border-top: .5px solid var(--line); }
 .key-facts-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; counter-reset: archival-fact; border-block-start: 1px solid var(--line); }
@@ -346,33 +335,6 @@
 .season-block { margin-top: var(--space-6); padding-top: var(--space-5); border-top: .5px solid var(--line); }
 .section-subtitle { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-snug); margin: 0 0 var(--space-2); text-wrap: balance; overflow-wrap: break-word; }
 
-/* ── Claim CTA (was inline style) ── */
-.claim-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: var(--space-3) var(--space-3);
-  margin-top: var(--space-2);
-  border: 1px solid var(--color-action);
-  border-radius: var(--radius-control);
-  background: rgba(var(--color-action-rgb), .08);
-  color: var(--color-action);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-sm);
-  min-height: 44px;
-  text-decoration: none;
-  transition: background .3s var(--ease-out), box-shadow .3s var(--ease-out);
-}
-.claim-cta:hover {
-  background: rgba(var(--color-action-rgb), .15);
-  box-shadow: var(--shadow-xs);
-}
-.claim-cta:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
 /* ── Relationship list (hover highlight is on the li above, no extra borders needed) ── */
 
 @media (prefers-reduced-motion: reduce) {  .dc-bg { transition: opacity .3s; filter: none; }
@@ -386,7 +348,7 @@
   .dc-thumb-btn:hover, .dc-thumb-btn.active { transform: none; }
   .ms-cell:hover { transform: none; }
   .ms-cell.on.peak { animation: none; }
-  .ns-action:hover, .key-fact-item:hover, .fs-item:hover, .detail-primary-action:hover { transform: none; }
+  .key-fact-item:hover, .fs-item:hover, .detail-primary-action:hover { transform: none; }
   .rel-list li:hover { transform: none; }
   .ocop-highlight:hover { transform: none; }
   .dc-photo-btn:hover, .dc-photo-btn:active { transform: none; }
@@ -577,8 +539,7 @@
   .desc-content { max-height: none !important; overflow: visible; }
   .desc-content::after { display: none; }
   .desc-toggle { display: none; }
-  .claim-cta { display: none; }
-  .next-steps, .quality-report { display: none; }
+  .quality-report { display: none; }
   .fact-copy { display: none; }
   .detail-cover { break-after: avoid; }
   .detail-cover .dc-inner { color: var(--color-text); text-shadow: none; }

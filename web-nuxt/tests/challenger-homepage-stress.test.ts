@@ -262,14 +262,15 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
     })
   })
 
-  describe('Adversarial Test 10: For-You Personalized Strip Ergonomics', () => {
-    it('enforces active tactile scale and double-ring focus indicator on for-you chips', () => {
-      expect(homeNocturneCss).toMatch(/\.fy-chip:active\s*\{[^}]*transform:\s*scale\(0\.98\)/)
-      expect(homeNocturneCss).toMatch(/\.fy-chip:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+  describe('Adversarial Test 10: Decision Ledger & Pruned For-You CSS Hygiene', () => {
+    it('enforces active tactile scale and focus indicator on decision links while dead fy-chip CSS stays pruned', () => {
+      expect(homeNocturneCss).not.toContain('.fy-chip')
+      expect(homeNocturneCss).toMatch(/\.home-decision-ledger__link:active\s*\{[^}]*transform:\s*scale\(0\.98\)/)
+      expect(homeNocturneCss).toMatch(/\.home-decision-ledger__link:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
     })
 
-    it('enforces subtle thumbnail zoom micro-motion on for-you chip hover', () => {
-      expect(homeNocturneCss).toMatch(/\.fy-chip:hover\s+\.fy-thumb\s+img\s*\{[^}]*transform:\s*scale\(1\.06\)/)
+    it('enforces subtle thumbnail zoom micro-motion on decision ledger hover', () => {
+      expect(homeNocturneCss).toMatch(/\.home-decision-ledger__link:hover\s+\.home-decision-ledger__thumb\s*\{[^}]*transform:\s*scale\(1\.08\)/)
     })
   })
 

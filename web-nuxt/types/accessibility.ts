@@ -14,7 +14,7 @@ export interface AccessibilityProfile {
 export type AccessibilityPreferences = Pick<AccessibilityProfile, 'theme' | 'density' | 'textScale'>
 
 export const DEFAULT_ACCESSIBILITY_PROFILE: AccessibilityProfile = Object.freeze({
-  theme: 'nocturne',
+  theme: 'parchment',
   density: 'comfortable',
   textScale: 1,
   reducedMotion: false,

@@ -595,7 +595,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     const errorPage = doc('error.vue')
     expect(errorPage).toContain("robots: 'noindex, nofollow'")
     expect(errorPage).toContain("twitterCard: 'summary_large_image'")
-    expect(errorPage).toContain('<IconLine v-if="l.icon" :name="l.icon" class="error-link-pill__icon" />')
+    expect(errorPage).toContain('<IconLine :name="link.icon" aria-hidden="true" />')
     expect(errorPage).not.toContain('🌿')
   })
 

@@ -137,12 +137,6 @@ h4 { font-size: var(--text-lg);  line-height: var(--lh-lg);  letter-spacing: var
 .topbar-search input:focus { outline: none; border-color: var(--color-action); box-shadow: var(--focus-ring), var(--shadow-sm); background: var(--bg); min-width: 240px; }
 .topbar-search input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 
-/* ── Theme toggle ── */
-.theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 6px; border: none; background: transparent; border-radius: var(--radius-full); cursor: pointer; font-size: 1.15rem; line-height: 1; transition: background .3s var(--ease-out); }
-.theme-toggle:hover { background: var(--nav-hover); }
-.theme-toggle:active { transform: scale(.88); transition-duration: .08s; }
-.theme-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-
 /* ── Hero ── */
 /* min-height reserves the hero box before the background image paints (CLS guard).
    Floor sits below natural content height at every breakpoint, so it never adds
@@ -196,9 +190,6 @@ h4 { font-size: var(--text-lg);  line-height: var(--lh-lg);  letter-spacing: var
 @media (max-width: 640px) {
   .page > .block { padding-inline: 0; }
 }
-.page-head { margin-bottom: var(--space-6); }
-.page-head h1 { margin: 0 0 var(--space-2); font-family: var(--font-editorial); font-size: clamp(1.75rem, 4.5vw, 2.4rem); font-weight: 600; line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); text-wrap: balance; overflow-wrap: break-word; }
-.page-head p { margin: 0; color: var(--muted); max-width: 720px; font-size: var(--text-lg); line-height: var(--leading-relaxed); }
 
 .empty { color: var(--muted); padding: var(--space-8) 0; text-align: center; font-size: var(--text-sm); }
 
@@ -995,7 +986,6 @@ a.thread-author:hover { color: var(--color-action); }
 .dark .nav-backdrop.show,
 .dark .nav-backdrop.closing { background: rgba(var(--black-rgb), .45); }
 .dark .main-nav a:hover { background: var(--glass-light); }
-.dark .theme-toggle:hover { background: var(--overlay-light); }
 .dark .hero-search { border-color: var(--glass-border); }
 .dark .hero-search:focus-within { border-color: var(--color-action); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .18); }
 .dark .profile-avatar-wrap { border-color: var(--card); box-shadow: 0 2px 12px rgba(var(--black-rgb), .3); }

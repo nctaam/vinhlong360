@@ -1,24 +1,20 @@
 # Hệ thống thiết kế vinhlong360
 
-> **Trạng thái:** `approved-design` - Adaptive Nocturne Heritage đã được chủ dự án chốt ngày 2026-07-31.
+> **Trạng thái:** `approved-design` - Minimalist Editorial v3.0 (cập nhật từ Adaptive Nocturne) đã chuẩn hóa ngày 2026-12-13.
 > **Phạm vi:** toàn bộ public, tài khoản riêng tư và AdminCP.
 > **Nguồn thẩm quyền:** [`web-nuxt/DESIGN.md`](../../web-nuxt/DESIGN.md).
 
 ## 1. Định hướng
 
-**Tên hệ public:** **Adaptive Nocturne System**, với **Nocturne Heritage** là
-visual direction chính.
+**Tên hệ public:** **Minimalist Editorial System (Light-First Default)**, với chế độ **Nền sáng (`parchment`)** mặc định và **Nền tối (`nocturne`)** chuyển chủ động.
 
 Các quyết định bắt buộc:
 
-- **Existing Stitch Screen Evolution** là nguồn thị giác: tiến hóa screen hiện
-  hữu thay vì thay bằng Hybrid P1.2 hoặc một concept độc lập.
-- **Nocturne + Parchment** là hai material mode trong cùng hệ; Nocturne mặc
-  định, Daylight Parchment là tùy chọn `Nền sáng dễ đọc`, không tự đổi theo giờ.
+- **Thiết kế tối giản & rõ ràng** là hướng thị giác chính: loại bỏ chi tiết trang trí thừa, khung lặp và từ ngữ sáo rỗng.
+- **Parchment + Nocturne** là hai material mode trong cùng hệ; Nền sáng (`parchment`) là mặc định từ SSR, Nền tối (`nocturne`) là tùy chọn chủ động của người dùng, không tự đổi theo giờ.
 - **Mekong Ink & Clay** là palette; trust và status vẫn dùng semantic token
   riêng, không suy nghĩa nghiệp vụ từ màu thương hiệu.
-- **Controlled Serif** dùng Fraunces có chủ đích cho editorial display; Be
-  Vietnam Pro tiếp tục phụ trách interface, body, form, table và data.
+- **Controlled Serif** dùng `Lora` có chủ đích cho editorial display và tiêu đề lớn; `Be Vietnam Pro` phụ trách interface, body, form, table và data (đã bỏ `Fraunces` để tinh gọn tải font).
 - **Framed Dossier** là composition public mặc định: hairline border, bất đối
   xứng có kiểm soát, row/split view và tối đa một media-led feature mỗi viewport.
 - **Grounded Local Light** là hướng ảnh mặc định; **Material Still Life** chỉ
@@ -139,16 +135,16 @@ Màu nguồn không đứng một mình:
 ### 5.1 Họ chữ
 
 - **UI/body:** `Be Vietnam Pro`, self-host, weight 400/500/600. Dùng cho navigation, form, card, bảng, body và AdminCP.
-- **Editorial display:** giữ `Fraunces` nhưng giới hạn ở feature title, pull quote và tên địa danh có tính kể chuyện. Không dùng cho mọi H2.
+- **Editorial display:** `Lora` dùng cho feature title, page title và bài viết; không dùng để ép nghiêng từng nửa tiêu đề hay chiếm UI chức năng.
 - **Data/ID:** `ui-monospace` cho ID, log và mã; số liệu dùng `font-variant-numeric: tabular-nums` để tránh thêm font tải xuống.
 
-Lý do giữ Fraunces: dự án đã có subset tiếng Việt và hình ảnh địa phương phù hợp. Để tránh công thức AI phổ biến “nền kem + serif + terracotta”, Fraunces không đi cùng nền kem/gradient mặc định và không chiếm UI chức năng.
+Lý do giữ bộ đôi `Be Vietnam Pro` + `Lora`: hiển thị dấu tiếng Việt chính xác ở mọi cỡ chữ và giữ tổng tải trọng font tối giản.
 
 ### 5.2 Vai trò chữ
 
 | Vai trò | Kích thước | Weight | Line-height | Họ chữ |
 |---|---|---|---|---|
-| Display editorial | `clamp(2.5rem, 5vw, 4.5rem)` | 600 | 1.12 trở lên | Fraunces |
+| Display editorial | `clamp(2.5rem, 5vw, 4.5rem)` | 600 | 1.12 trở lên | Lora |
 | Page title | `clamp(2rem, 3vw, 3rem)` | 600 | 1.2 | Be Vietnam Pro |
 | Section title | `clamp(1.375rem, 2vw, 2rem)` | 600 | 1.3 | Be Vietnam Pro |
 | Card/item title | `1rem-1.25rem` | 600 | 1.35 | Be Vietnam Pro |

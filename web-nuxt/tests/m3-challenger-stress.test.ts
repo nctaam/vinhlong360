@@ -427,8 +427,8 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
   // ──────────────────────────────────────────────────────────────────────────
   // Challenge 5: error.vue Boundary Rendering & Offline Recovery Action
   // ──────────────────────────────────────────────────────────────────────────
-  describe('Target 5: Error Boundary Rendering & Cultural Narrative Recovery', () => {
-    it('renders 404 Bến Đò Lỡ Chuyến page cleanly without throwing', () => {
+  describe('Target 5: Error Boundary Rendering & Plain Recovery Navigation', () => {
+    it('renders 404 Không tìm thấy trang cleanly without throwing', () => {
       const wrapper = mount(ErrorPage, {
         props: {
           error: {
@@ -448,13 +448,13 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
         },
       })
 
-      expect(wrapper.find('h1.error-heading').text()).toContain('Bến Đò Lỡ Chuyến')
+      expect(wrapper.find('h1.error-heading').text()).toContain('Không tìm thấy trang')
       expect(wrapper.find('.error-search').exists()).toBe(true)
       expect(wrapper.find('.safe-haven-grid').exists()).toBe(true)
       expect(wrapper.find('.error-technical-footer').text()).toContain('404')
     })
 
-    it('renders 500 Con Nước Tạm Đứng server error page cleanly without throwing', () => {
+    it('renders 500 Tạm thời không tải được trang cleanly without throwing', () => {
       const wrapper = mount(ErrorPage, {
         props: {
           error: {
@@ -474,7 +474,7 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
         },
       })
 
-      expect(wrapper.find('h1.error-heading').text()).toContain('Con Nước Tạm Đứng')
+      expect(wrapper.find('h1.error-heading').text()).toContain('Tạm thời không tải được trang')
       expect(wrapper.find('.safe-haven-grid').exists()).toBe(true)
       expect(wrapper.find('.error-technical-footer').text()).toContain('500')
     })

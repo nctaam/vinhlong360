@@ -1,105 +1,68 @@
 <template>
   <main class="error-page" data-color-system="tri-region-v1">
     <div class="error-content" role="alert">
-      <!-- Mekong Cultural Visual: Bến Đò Lỡ Chuyến -->
-      <div class="error-illust" aria-hidden="true">
-        <div class="illust-halo">
-          <VernacularGlyph name="three-plank-sampan" :size="64" accent="clay" />
-        </div>
+      <div class="error-code-pill" aria-hidden="true">
+        <span>HTTP {{ statusCode }}</span>
       </div>
 
-      <!-- Cultural Heritage Narrative -->
       <h1 class="error-heading">
-        {{ is404 ? 'Bến Đò Lỡ Chuyến — Không tìm thấy trang' : 'Con Nước Tạm Đứng — Tạm thời không tải được trang' }}
+        {{ is404 ? 'Không tìm thấy trang' : 'Tạm thời không tải được trang' }}
       </h1>
 
       <p class="error-msg">
-        {{ is404 ? 'Dòng sông Cổ Chiên mênh mông — đôi khi liên kết bạn tìm đã đổi địa chỉ hoặc không còn tồn tại. Bạn có thể tìm kiếm hoặc chọn các mục chính bên dưới.' : message }}
+        {{ is404 ? 'Trang bạn truy cập có thể đã đổi địa chỉ hoặc không còn tồn tại. Bạn có thể tìm kiếm lại hoặc chọn một chuyên mục bên dưới.' : message }}
       </p>
 
-      <!-- 404: Tìm kiếm nhanh & Lối rẽ về bến an toàn -->
-      <div v-if="is404" class="error-discovery">
-        <div class="error-search" role="search">
-          <input
-            v-model="q"
-            type="search"
-            class="error-search-input"
-            placeholder="Tìm di sản, món ngon, bến đò…"
-            aria-label="Tìm kiếm trên vinhlong360"
-            @keyup.enter="goSearch"
-          />
-          <button type="button" class="error-search-btn" @click="goSearch">
-            <IconLine name="search" aria-hidden="true" />
-            <span>Tìm</span>
-          </button>
-        </div>
-
-        <p class="error-discovery-label">Hoặc truy cập nhanh:</p>
-        <nav class="error-links" aria-label="Liên kết phổ biến">
-          <NuxtLink v-for="l in popularLinks" :key="l.to" :to="l.to" class="error-link-pill">
-            <IconLine v-if="l.icon" :name="l.icon" class="error-link-pill__icon" />
-            <span>{{ l.label }}</span>
-          </NuxtLink>
-        </nav>
-      </div>
-
-      <!-- 4 Safe Haven Waypoint Cards -->
-      <div class="safe-haven-grid">
-        <button type="button" class="safe-haven-card haven-primary" @click="handleError">
-          <IconLine name="home" aria-hidden="true" />
-          <div>
-            <strong>Về trang chủ</strong>
-            <small>Trang chủ Vĩnh Long 360</small>
-          </div>
+      <div v-if="is404" class="error-search" role="search">
+        <input
+          v-model="q"
+          type="search"
+          class="error-search-input"
+          placeholder="Tìm địa điểm, món ngon, đặc sản…"
+          aria-label="Tìm kiếm trên vinhlong360"
+          @keyup.enter="goSearch"
+        />
+        <button type="button" class="error-search-btn" @click="goSearch">
+          <IconLine name="search" aria-hidden="true" />
+          <span>Tìm</span>
         </button>
-
-        <NuxtLink to="/ban-do" class="safe-haven-card">
-          <IconLine name="map" aria-hidden="true" />
-          <div>
-            <strong>Bản đồ địa điểm</strong>
-            <small>Vị trí điểm đến &amp; bến đò</small>
-          </div>
-        </NuxtLink>
-
-        <NuxtLink to="/am-thuc" class="safe-haven-card">
-          <IconLine name="bowl" aria-hidden="true" />
-          <div>
-            <strong>Ký Sự Ẩm Thực</strong>
-            <small>Món ngon &amp; đặc sản miệt vườn</small>
-          </div>
-        </NuxtLink>
-
-        <NuxtLink to="/danh-ba" class="safe-haven-card">
-          <IconLine name="phone" aria-hidden="true" />
-          <div>
-            <strong>Danh bạ khẩn cấp</strong>
-            <small>Số điện thoại hỗ trợ &amp; y tế 24/7</small>
-          </div>
-        </NuxtLink>
       </div>
 
-      <!-- Actions & Offline Rescue Trigger -->
+      <nav class="safe-haven-grid" aria-label="Chuyên mục chính">
+        <NuxtLink
+          v-for="link in quickLinks"
+          :key="link.to"
+          :to="link.to"
+          class="safe-haven-card"
+        >
+          <IconLine :name="link.icon" aria-hidden="true" />
+          <div>
+            <strong>{{ link.title }}</strong>
+            <small>{{ link.subtitle }}</small>
+          </div>
+        </NuxtLink>
+      </nav>
+
       <div class="error-actions">
         <button type="button" class="btn btn-primary" @click="handleError">
           <IconLine name="home" aria-hidden="true" />
           <span>Về trang chủ</span>
         </button>
-        <button type="button" v-if="!is404" class="btn btn-outline" @click="retry">
+        <button v-if="!is404" type="button" class="btn btn-outline" @click="retry">
           <IconLine name="repeat" aria-hidden="true" />
           <span>Thử lại</span>
         </button>
         <button
           type="button"
           class="btn btn-offline-trigger"
-          aria-label="Kích hoạt bảng cứu hộ ngoại tuyến"
+          aria-label="Mở thông tin hỗ trợ ngoại tuyến"
           @click="showOfflinePanel = true"
         >
-          <VernacularGlyph name="three-plank-sampan" :size="18" accent="silt" />
-          <span>Chế độ Cứu hộ Ngoại tuyến</span>
+          <IconLine name="phone" aria-hidden="true" />
+          <span>Thông tin ngoại tuyến</span>
         </button>
       </div>
 
-      <!-- Offline Terroir Panel Modal Triggered when Requested -->
       <ClientOnly>
         <OfflineTerroirPanel
           v-model:open="showOfflinePanel"
@@ -108,9 +71,8 @@
         />
       </ClientOnly>
 
-      <!-- Technical Status at Footer -->
       <div class="error-technical-footer">
-        <span class="error-code-badge">Mã trạng thái: {{ error?.statusCode || 500 }}</span>
+        <span class="error-code-badge">Mã trạng thái: {{ statusCode }}</span>
       </div>
     </div>
   </main>
@@ -122,16 +84,17 @@ import { captureClientError, installGlobalErrorCapture } from '~/composables/use
 
 const props = defineProps<{ error: { statusCode?: number; message?: string; url?: string } }>()
 
+const statusCode = computed(() => props.error?.statusCode || 500)
 const is404 = computed(() => props.error?.statusCode === 404)
 const showOfflinePanel = ref(false)
 const q = ref('')
 
-const popularLinks = [
-  { label: 'Du lịch', to: '/du-lich', icon: 'compass' },
-  { label: 'Ẩm thực', to: '/am-thuc', icon: 'bowl' },
-  { label: 'Sự kiện', to: '/su-kien', icon: 'calendar' },
-  { label: 'OCOP', to: '/ocop', icon: 'gift' },
-]
+const quickLinks = [
+  { to: '/du-lich', icon: 'compass', title: 'Du lịch & Di sản', subtitle: 'Điểm tham quan, di tích và làng nghề' },
+  { to: '/am-thuc', icon: 'bowl', title: 'Ẩm thực địa phương', subtitle: 'Món ngon và đặc sản Vĩnh Long' },
+  { to: '/ban-do', icon: 'map', title: 'Bản đồ địa điểm', subtitle: 'Vị trí điểm đến và bến phà' },
+  { to: '/danh-ba', icon: 'phone', title: 'Danh bạ khẩn cấp', subtitle: 'Số điện thoại hỗ trợ và y tế 24/7' },
+] as const
 
 function goSearch() {
   const term = q.value.trim()
@@ -173,9 +136,9 @@ function retry() {
 }
 
 useSeoMeta({
-  title: `${props.error?.statusCode || 'Lỗi'} — vinhlong360`,
+  title: `${statusCode.value} — vinhlong360`,
   robots: 'noindex, nofollow',
-  ogTitle: `${props.error?.statusCode || 'Lỗi'} — vinhlong360`,
+  ogTitle: `${statusCode.value} — vinhlong360`,
   twitterCard: 'summary_large_image',
 })
 </script>
@@ -187,37 +150,33 @@ useSeoMeta({
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-fib-5) var(--space-fib-3);
+  padding: var(--space-8) var(--space-4);
   background: var(--color-canvas);
   color: var(--color-text);
 }
 
 .error-content {
   width: 100%;
-  max-width: 680px;
+  max-width: 660px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-fib-3);
+  gap: var(--space-4);
 }
 
-.error-illust {
-  display: flex;
+.error-code-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-}
-
-.illust-halo {
-  width: 110px;
-  height: 110px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill, 999px);
-  background: transparent;
-  border: 1px solid var(--alluvial-gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: none;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
 }
 
 .error-heading {
@@ -226,7 +185,7 @@ useSeoMeta({
   font-size: var(--font-size-headline);
   font-weight: var(--weight-title);
   color: var(--color-text);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .error-msg {
@@ -234,19 +193,12 @@ useSeoMeta({
   font-size: var(--font-size-body);
   color: var(--color-text-muted);
   line-height: 1.65;
-  max-width: 58ch;
-}
-
-.error-discovery {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-fib-2);
+  max-width: 56ch;
 }
 
 .error-search {
   display: flex;
-  gap: var(--space-fib-1);
+  gap: var(--space-2);
   width: 100%;
   max-width: 480px;
   margin-inline: auto;
@@ -254,8 +206,9 @@ useSeoMeta({
 
 .error-search-input {
   flex: 1;
+  min-width: 0;
   min-height: 44px;
-  padding: 0 var(--space-fib-3);
+  padding: 0 var(--space-4);
   font-family: var(--font-body, inherit);
   font-size: var(--font-size-body);
   color: var(--color-text);
@@ -266,10 +219,13 @@ useSeoMeta({
 }
 
 .error-search-input:focus {
-  border-color: var(--alluvial-gold);
+  border-color: var(--color-action);
 }
 
-.error-search-input:focus-visible {
+.error-search-input:focus-visible,
+.error-search-btn:focus-visible,
+.safe-haven-card:focus-visible,
+.btn:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -280,8 +236,8 @@ useSeoMeta({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 0 var(--space-fib-3);
+  gap: var(--space-1);
+  padding: 0 var(--space-4);
   background: var(--color-action);
   color: var(--color-on-action);
   border: none;
@@ -289,82 +245,40 @@ useSeoMeta({
   font-weight: var(--weight-title-sm);
   cursor: pointer;
 }
-.error-search-btn:focus-visible,
-.error-link-pill:focus-visible,
-.safe-haven-card:focus-visible,
-.btn:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.error-discovery-label {
-  margin: var(--space-fib-1) 0 0;
-  font-size: var(--font-size-caption);
-  color: var(--color-text-muted);
-}
-
-.error-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-fib-1);
-}
-
-.error-link-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 var(--space-fib-3);
-  background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: var(--font-size-caption);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.error-link-pill:hover {
-  background: var(--color-surface-raised);
-  border-color: var(--alluvial-gold);
-}
 
 .safe-haven-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0 var(--space-fib-3);
+  gap: var(--space-3);
   width: 100%;
-  margin: var(--space-fib-2) 0;
-  border-block-end: 1px solid var(--color-border);
+  margin: var(--space-2) 0;
 }
 
 .safe-haven-card {
   display: flex;
   align-items: center;
-  gap: var(--space-fib-2);
+  gap: var(--space-3);
   min-height: 52px;
-  padding: var(--space-fib-2) 0;
-  background: transparent;
-  border: 0;
-  border-block-start: 1px solid var(--color-border);
-  border-radius: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
   color: var(--color-text);
   text-decoration: none;
   text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .safe-haven-card:hover {
-  background: transparent;
-  border-block-start-color: var(--alluvial-gold);
+  background: var(--color-surface-raised);
+  border-color: var(--color-action);
 }
 
 .safe-haven-card strong {
   display: block;
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: var(--font-size-body);
+  font-weight: var(--weight-semibold);
 }
 
 .safe-haven-card small {
@@ -377,16 +291,16 @@ useSeoMeta({
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-fib-2);
+  gap: var(--space-3);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-fib-1);
+  gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-fib-4);
+  padding: 0 var(--space-5);
   border-radius: var(--radius-control);
   font-size: var(--font-size-body);
   font-weight: var(--weight-title-sm);
@@ -401,33 +315,31 @@ useSeoMeta({
   border: none;
 }
 
-.btn-outline {
+.btn-outline,
+.btn-offline-trigger {
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
 }
 
-.btn-offline-trigger {
-  background: var(--color-surface);
-  color: var(--color-material-clay);
-  border: 1.5px solid var(--alluvial-gold);
-}
-
+.btn-outline:hover,
 .btn-offline-trigger:hover {
   background: var(--color-surface-raised);
+  border-color: var(--color-action);
 }
 
 .error-technical-footer {
-  margin-top: var(--space-fib-3);
+  margin-top: var(--space-2);
   font-size: var(--font-size-label);
   color: var(--color-text-muted);
 }
 
 .error-code-badge {
-  font-family: monospace;
-  padding: 2px 6px;
+  font-family: var(--font-mono, monospace);
+  padding: 2px 8px;
   background: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
 }
 </style>

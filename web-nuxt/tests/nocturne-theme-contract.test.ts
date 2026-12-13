@@ -20,12 +20,13 @@ function readCssBlock(source: string, marker: string, fromIndex = 0) {
   throw new Error(`Missing closing brace: ${marker}`)
 }
 
-describe('Adaptive Nocturne theme contract', () => {
-  it('uses an explicit Nocturne default and normalizes the old automatic preference', async () => {
+describe('Light-first Parchment & explicit Nocturne theme contract', () => {
+  it('uses an explicit Light-first Parchment default and normalizes the old automatic preference', async () => {
     const nuxtConfig = await readFile(resolve(root, 'web-nuxt/nuxt.config.ts'), 'utf8')
-    expect(nuxtConfig).toContain("preference: 'dark'")
-    expect(nuxtConfig).toContain("fallback: 'dark'")
+    expect(nuxtConfig).toContain("preference: 'light'")
+    expect(nuxtConfig).toContain("fallback: 'light'")
     expect(nuxtConfig).not.toContain("preference: 'system'")
+    expect(nuxtConfig).not.toContain("name: 'Fraunces'")
     expect(nuxtConfig).toContain("localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')")
     expect(nuxtConfig).toContain("localStorage.setItem('${provinceStoragePrefix}-color-mode',m)")
     expect(nuxtConfig).toContain("d.classList.add(m)")
@@ -36,9 +37,10 @@ describe('Adaptive Nocturne theme contract', () => {
     const settingsPage = await readFile(resolve(root, 'web-nuxt/pages/cai-dat.vue'), 'utf8')
     expect(settingsPage).not.toContain("setColorMode('system')")
     expect(settingsPage).not.toContain('Chế độ "Hệ thống"')
+    expect(settingsPage).toContain('Nền sáng mặc định')
   })
 
-  it('defines semantic Nocturne, Parchment, typography, and dossier tokens', async () => {
+  it('defines semantic Parchment (default), Nocturne (dark), typography, and dossier tokens', async () => {
     const variables = await readFile(resolve(root, 'web-nuxt/assets/css/variables.css'), 'utf8')
     const adaptiveStart = variables.indexOf('ADAPTIVE NOCTURNE')
     const adaptiveRoot = readCssBlock(variables, ':root {', adaptiveStart)
@@ -47,12 +49,14 @@ describe('Adaptive Nocturne theme contract', () => {
     const finalOklch = variables.lastIndexOf('@supports (color: oklch(0% 0 0))')
     const darkOklch = readCssBlock(variables, '\n  .dark {', finalOklch)
 
-    expect(adaptiveRoot).toMatch(/--theme-public-default:\s*nocturne/)
+    expect(adaptiveRoot).toMatch(/--theme-public-default:\s*parchment/)
     expect(adaptiveRoot).toContain('--font-interface-heading')
     expect(adaptiveRoot).toContain('--font-body')
     expect(adaptiveRoot).toContain('--font-editorial-display')
     expect(adaptiveRoot).toContain('--framed-dossier-border')
-    expect(adaptiveRoot).toContain('color-scheme: dark')
+    expect(adaptiveRoot).toContain('color-scheme: light')
+    expect(adaptiveRoot).toMatch(/--color-source-verified:\s*var\(--orchard-600\)/)
+    expect(adaptiveRoot).toMatch(/--color-focus:\s*var\(--river-600\)/)
     expect(light).toMatch(/--theme-public-default:\s*parchment/)
     expect(light).toContain('color-scheme: light')
     expect(light).toMatch(/--color-source-verified:\s*var\(--orchard-600\)/)

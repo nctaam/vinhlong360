@@ -5,9 +5,9 @@ import { resolve } from 'node:path'
 describe('Home Decision Ledger and Category Index', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
-  it('contains category hover micro-lift and decision ledger active styles', () => {
+  it('contains decision ledger hover styles and prunes dead category-index shadows', () => {
     expect(homeCss).toContain('.home-decision-ledger__link:hover')
-    expect(homeCss).toContain('--shadow-card-hover')
+    expect(homeCss).not.toContain('--shadow-card-hover')
   })
 
   it('enforces haptic active feedback and spring snap transitions on interactive ledger elements', () => {

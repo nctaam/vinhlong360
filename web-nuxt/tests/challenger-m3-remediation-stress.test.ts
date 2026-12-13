@@ -232,15 +232,10 @@ describe('Empirical Challenger M3 Remediation Stress Suite', () => {
 
   // 4. error.vue Route Verification
   describe('4. error.vue Route Verification', () => {
-    it('verifies line 131 routes to /am-thuc in popularLinks', () => {
+    it('verifies /am-thuc quick link renders cleanly without duplicate home CTAs or slop', () => {
       const src = readSource('error.vue')
-      const lines = src.split('\n')
-
-      // Locate line 131 (1-indexed -> 130 0-indexed)
-      const line131 = lines[130] // 0-indexed
-      expect(line131).toContain("to: '/am-thuc'")
-      expect(line131).toContain("label: 'Ẩm thực'")
-      expect(line131).toContain("icon: 'bowl'")
+      expect(src).toContain("to: '/am-thuc', icon: 'bowl', title: 'Ẩm thực địa phương'")
+      expect(src).not.toContain('Ký Sự Ẩm Thực')
 
       // Also mount component and check rendered links
       const wrapper = mount(ErrorPage, {
@@ -262,9 +257,9 @@ describe('Empirical Challenger M3 Remediation Stress Suite', () => {
       })
 
       const amThucLinks = wrapper.findAll('a[href="/am-thuc"]')
-      expect(amThucLinks.length).toBeGreaterThanOrEqual(2)
-      expect(wrapper.text()).toContain('Ký Sự Ẩm Thực')
-      expect(wrapper.text()).toContain('Ẩm thực')
+      expect(amThucLinks.length).toBe(1)
+      expect(wrapper.text()).toContain('Ẩm thực địa phương')
+      expect(wrapper.findAll('button').filter(b => b.text().includes('Về trang chủ'))).toHaveLength(1)
     })
   })
 

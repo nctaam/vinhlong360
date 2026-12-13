@@ -7,8 +7,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
   const indexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
   const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
-  it('Task 1: Hero subtitle uses authentic poetic heritage phrasing without filler words', () => {
-    expect(indexVue).toContain('Di sản cù lao, làng gốm trăm năm và sản vật cây trái giữa đôi bờ Cổ Chiên.')
+  it('Task 1: Hero subtitle uses plain direct Vietnamese without flowery phrasing or filler words', () => {
+    expect(indexVue).toContain('Tra cứu điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình Vĩnh Long.')
+    expect(indexVue).not.toContain('Di sản cù lao, làng gốm trăm năm')
     expect(indexVue).not.toContain('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp cho chuyến về xứ cù lao Vĩnh Long hôm nay.')
     // Verify absence of banned voice words (R50.2)
     expect(indexVue).not.toMatch(/miền Tây|sông nước hữu tình|thiên đường|hidden gem|must-see|không thể bỏ lỡ|đắm chìm|hòa mình vào|điểm đến lý tưởng/)
@@ -46,13 +47,11 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(showcaseVue).toMatch(/\.home-curated-satellite__num\s*\{[^}]*font-variant-numeric:\s*tabular-nums/)
   })
 
-  it('Task 6: AEO plaque entry titles and continuation quantitative labels enforce tabular numerics', () => {
+  it('Task 6: AEO plaque entry titles enforce tabular numerics while orphaned continuation rules stay pruned', () => {
     const aeoVue = readFileSync(resolve(__dirname, '../components/CatalogAeoPlaque.vue'), 'utf8')
-    const contVue = readFileSync(resolve(__dirname, '../components/home/HomeContinuation.vue'), 'utf8')
     expect(aeoVue).toContain('catalog-aeo-plaque__entry-title')
-    expect(contVue).toContain('home-continuation__link-title')
     expect(nocturneCss).toMatch(/\.catalog-aeo-plaque__entry-title/)
-    expect(nocturneCss).toMatch(/\.home-continuation__link-title/)
+    expect(nocturneCss).not.toContain('.home-continuation__link-title')
   })
 
   it('Task 7: Curated satellite index renders open typographic rows without photographic scrim overlays', () => {
@@ -66,9 +65,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(dossierVue).toMatch(/home-feature-dossier__coords[\s\S]*?<IconLine\s+name="compass"/)
   })
 
-  it('Task 9: Hotline numbers and itinerary durations enforce tabular numerics while legacy product lead rules stay pruned', () => {
-    expect(nocturneCss).toMatch(/\.home-hotline-btn__num/)
-    expect(nocturneCss).toMatch(/\.home-continuation__link-sub/)
+  it('Task 9: Pruned orphaned hotline and product lead CSS rules keep home-nocturne.css lean', () => {
+    expect(nocturneCss).not.toContain('.home-hotline-btn__num')
+    expect(nocturneCss).not.toContain('.home-continuation__link-sub')
     // Verify orphaned product lead name is pruned from heading balance group
     expect(nocturneCss).not.toMatch(/:is\([^)]*\.home-product-lead__name[^)]*\)/)
   })
@@ -84,10 +83,8 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(dossierVue).toMatch(/home-feature-dossier__action[\s\S]*?Khám phá[\s\S]*?<IconLine\s+name="arrow-right"/)
   })
 
-  it('Task 13: Orphaned product lead layout rules pruned from home-nocturne.css while preserving required tactile scale', () => {
-    // Media active scale rule is required by home-layout-asymmetry.test.ts
-    expect(nocturneCss).toMatch(/\.home-product-lead__media:active\s*\{[\s\S]*?transform:\s*scale\(0\.99\)/)
-    // Orphaned matte and grid body rules should be pruned to maintain strict CSS headroom
+  it('Task 13: Orphaned product lead layout rules completely pruned from home-nocturne.css', () => {
+    expect(nocturneCss).not.toContain('.home-product-lead__media')
     expect(nocturneCss).not.toMatch(/\[data-home-pilot="nocturne-b1"\]\s+\.home-product-lead__matte\s*\{/)
   })
 
@@ -107,17 +104,16 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(aeoVue).toMatch(/\.catalog-aeo-plaque__cta\s*\{[^}]*border-radius:\s*var\(--radius-control\);/)
   })
 
-  it('Task 17: Folio V Continuation waypoints structured as tactile cards with unified control radius and featured accent', () => {
+  it('Task 17: Dead Folio V Continuation CSS rules pruned from home-nocturne.css', () => {
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(freshNocturneCss).toMatch(/\.home-continuation__links\s+a\s*\{[^}]*border-radius:\s*var\(--radius-control\);/)
-    expect(freshNocturneCss).toMatch(/\.home-continuation__links\s+a\s*\{[^}]*background:\s*var\(--color-canvas\);/)
-    expect(freshNocturneCss).toMatch(/\.home-continuation__link--featured\s*\{[^}]*border-left:\s*3px\s+solid\s+var\(--alluvial-gold/)
+    expect(freshNocturneCss).not.toContain('.home-continuation__links')
+    expect(freshNocturneCss).not.toContain('.home-continuation__link--featured')
   })
 
-  it('Task 18: Tabular numerics applied to itinerary stop numbers and schedule timings', () => {
+  it('Task 18: Dead itinerary planner-stop rules pruned from home-nocturne.css while active tabular-nums rules stay enforced', () => {
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(freshNocturneCss).toMatch(/\.home-planner-stop__number[\s\S]*?tabular-nums/)
-    expect(freshNocturneCss).toMatch(/\.home-planner-stop__time[\s\S]*?tabular-nums/)
+    expect(freshNocturneCss).not.toContain('.home-planner-stop__number')
+    expect(freshNocturneCss).toContain('font-variant-numeric: tabular-nums;')
   })
 
   it('Task 19: Curated showcase action buttons consistently animate directional arrows on hover', () => {
@@ -178,18 +174,13 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(showcaseVue).not.toContain('home-curated-lead__tip')
   })
 
-  it('Task 26: Folio IV and Closing decluttered: redundant AEO plaque and continuation footer removed from homepage', () => {
+  it('Task 26: Folio IV and Closing decluttered: redundant AEO plaque, HomeContinuation, and dead divider removed from homepage', () => {
     const indexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
-    const contVue = readFileSync(resolve(__dirname, '../components/home/HomeContinuation.vue'), 'utf8')
 
     // 3. Folio IV & Closing: duplicate AEO plaque and continuation block removed from homepage
     expect(indexVue).not.toContain('<CatalogAeoPlaque')
     expect(indexVue).not.toContain('<HomeContinuation')
     expect(indexVue).not.toContain('home-river-divider')
-
-    // 4. Closing component itself remains streamlined
-    expect(contVue).toContain('32 lịch trình gợi ý')
-    expect(contVue).not.toContain('16 lịch trình thong dong')
   })
 
   it('Task 27: Folio I and Hero decluttered: modernized satellite link, removed orphaned/redundant data fields, streamlined terroir chips label', () => {

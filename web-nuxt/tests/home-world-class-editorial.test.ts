@@ -28,13 +28,15 @@ describe('Homepage World-Class Editorial Benchmark & Anti-AI-Slop', () => {
     }
   })
 
-  it('formalizes Chapter 6.11 Homepage Masterpiece Constitution in DESIGN.md', () => {
+  it('formalizes Minimalist Editorial v3.0 Constitution in DESIGN.md', () => {
     const designMd = readFileSync(resolve(__dirname, '../DESIGN.md'), 'utf8')
-    expect(designMd).toContain('### 6.11. Hiến Pháp Trang Chủ Kiệt Tác Di Sản (Homepage Masterpiece Constitution)')
-    expect(designMd).toContain('Rijksmuseum')
-    expect(designMd).toContain('National Geographic')
-    expect(designMd).toContain('Visit Oslo')
-    expect(designMd).toContain('Monocle')
+    expect(designMd).toContain('version: "3.0"')
+    expect(designMd).toContain('Light-First Default')
+    expect(designMd).toContain('Tourism-First')
+    expect(designMd).toContain('Be Vietnam Pro')
+    expect(designMd).toContain('Lora')
+    expect(designMd).not.toContain('Một Thể Hữu Cơ Sống Duy Nhất')
+    expect(designMd).not.toContain('Bến Đò Lỡ Chuyến')
   })
 
   it('enforces balanced text wrapping and tabular numerals across homepage headings', () => {

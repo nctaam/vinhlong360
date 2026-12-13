@@ -5,7 +5,6 @@
     <!-- Hero — "Sổ vàng" (the ledger opens; calmer/formal, structurally distinct
          from san-pham's market hero — kills the twin-collision, concept §2) -->
     <section class="catalog-hero cat-ocop ledger-hero">
-      <div class="guilloche-texture" aria-hidden="true"></div>
       <div class="catalog-hero-inner">
         <div class="wax-seal" :aria-label="`Hạng cao nhất: ${topStarTier} sao`" role="img">
           <span class="wax-seal-notches" aria-hidden="true"></span>
@@ -479,20 +478,7 @@ useHead(() => {
    hero — kills the "twin collision" (concept 06-products.md §2/§10).
    ══════════════════════════════════════════════════════════════════════ */
 
-/* Guilloché texture — fine wavy-line certificate engraving, echoing "official
-   seal" WITHOUT a literal seal clipart. Inline SVG tile, ~4% opacity. */
 .ledger-hero { position: relative; }
-.guilloche-texture {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .045;
-  background-repeat: repeat;
-  background-size: 64px 64px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239C3D22' stroke-width='1'%3E%3Cpath d='M0 32 Q16 8 32 32 T64 32'/%3E%3Cpath d='M0 16 Q16 -8 32 16 T64 16'/%3E%3Cpath d='M0 48 Q16 24 32 48 T64 48'/%3E%3C/g%3E%3C/svg%3E");
-}
-.dark .guilloche-texture { opacity: .06; }
 
 /* Wax-seal emblem — pure CSS circular seal, no image asset. Radial-gradient
    disc + notched clip-path edge + inset shadow for depth, showing the
