@@ -18,7 +18,6 @@
         class="cover cover-img cover-generated cat-itinerary"
         :style="{ backgroundImage: placeholderBg }"
       >
-        <span class="cover-grain" aria-hidden="true"></span>
         <span class="cover-svg-icon" v-html="placeholderSvg" />
       </div>
       <div class="card-b">
@@ -193,13 +192,6 @@ const isMangThitHeritage = computed(() => {
   border-color: color-mix(in srgb, var(--mangthit-500) 40%, transparent);
 }
 
-/* grain overlay — turns the flat generated-placeholder gradient into an intentional
-   illustration instead of a bare gradient (anti-slop tell #1) */
-.cover-grain {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background-image: var(--grain); background-size: 120px 120px; opacity: .06;
-}
-.dark .cover-grain { opacity: .09; }
 .itinerary-card-link {
   display: flex;
   flex-direction: column;

@@ -4,7 +4,7 @@
       <span class="saved-entity-cover">
         <NuxtImg v-if="displayDescriptor.url && isRemoteUrl(displayDescriptor.url)" :src="displayDescriptor.url" :alt="displayDescriptor.alt" :aria-describedby="disclosureId" class="saved-entity-img" width="120" height="80" sizes="sm:100vw md:120px" loading="lazy" decoding="async" @error="imgError = true" />
         <img v-else-if="displayDescriptor.url" :src="displayDescriptor.url" :alt="displayDescriptor.alt" :aria-describedby="disclosureId" class="saved-entity-img" width="120" height="80" loading="lazy" decoding="async" @error="imgError = true" />
-        <span v-else class="saved-entity-img saved-entity-img-generated" aria-hidden="true"><span class="cover-grain"></span></span>
+        <span v-else class="saved-entity-img saved-entity-img-generated" aria-hidden="true"></span>
         <span class="saved-image-disclosure"><ImageDisclosure :id="disclosureId" :descriptor="displayDescriptor" presentation="short" /></span>
       </span>
       <div class="saved-entity-info">
@@ -86,9 +86,6 @@ const dateline = computed(() => {
 .saved-image-disclosure { position: absolute; inset: auto 2px 2px; display: flex; justify-content: flex-end; }
 .saved-image-disclosure :deep([data-image-disclosure]) { font-size: var(--text-2xs, 11px); padding: var(--space-half, 2px) var(--space-1, 4px); }
 .saved-entity-img-generated { position: relative; background: linear-gradient(160deg, rgba(var(--color-action-rgb), .14) 0%, var(--bg-alt) 70%); }
-.saved-entity-img-generated .cover-grain {
-  position: absolute; inset: 0; background-image: var(--grain); background-size: 120px 120px; opacity: .06;
-}
 .saved-entity-info { flex: 1; min-width: 0; }
 .saved-dateline {
   display: block; margin-bottom: 1px;

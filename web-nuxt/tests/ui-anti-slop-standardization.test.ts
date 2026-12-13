@@ -1368,7 +1368,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 28: enforces DESIGN.md v3.2 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.[23]"/)
+    expect(designMd).toMatch(/version:\s*"3\.[234]"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1411,7 +1411,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 29: enforces DESIGN.md v3.3 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.3"')
+    expect(designMd).toMatch(/version:\s*"3\.[34]"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1450,5 +1450,53 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const darkOverridesCss = readWeb('assets/css/dark-overrides.css')
     expect(darkOverridesCss).not.toContain('.type-pill')
     expect(darkOverridesCss).not.toContain('.type-name')
+  })
+
+  it('Stage 30: enforces DESIGN.md v3.4 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.4"')
+
+    const varsCss = readWeb('assets/css/variables.css')
+    expect(varsCss).not.toContain('--grain')
+    expect(varsCss).not.toContain('feTurbulence')
+
+    const collectFiles = (dir: string, ext: string, skipAdmin = false): string[] => {
+      const out: string[] = []
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name)
+        const rel = relative(root, full).replace(/\\/g, '/')
+        if (entry.isDirectory()) {
+          if (skipAdmin && rel === 'pages/admin') continue
+          out.push(...collectFiles(full, ext, skipAdmin))
+        } else if (entry.name.endsWith(ext)) {
+          out.push(rel)
+        }
+      }
+      return out
+    }
+
+    const targets = [
+      ...collectFiles(resolve(root, 'assets/css'), '.css'),
+      ...collectFiles(resolve(root, 'components'), '.vue'),
+      ...collectFiles(resolve(root, 'pages'), '.vue', true),
+    ]
+    expect(targets.length).toBeGreaterThan(80)
+    for (const relPath of targets) {
+      const src = readWeb(relPath)
+      expect(src, `${relPath} must not reference var(--grain)`).not.toContain('var(--grain)')
+      expect(src, `${relPath} must not contain cover-grain`).not.toContain('cover-grain')
+      expect(src, `${relPath} must not contain ehp-grain`).not.toContain('ehp-grain')
+      expect(src, `${relPath} must not contain pg-empty-grain`).not.toContain('pg-empty-grain')
+      expect(src, `${relPath} must not contain empty-illust-grain`).not.toContain('empty-illust-grain')
+    }
+
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).toContain('box-shadow: none;')
+    expect(catalogCss).not.toContain('0 12px 36px')
+    expect(catalogCss).not.toContain('0 16px 44px')
+
+    expect(readWeb('components/ward/WardTerroirDigest.vue')).not.toContain('giao thoa')
+    expect(readWeb('components/DetailAeoSummary.vue')).not.toContain('tận hưởng')
+    expect(readWeb('pages/dia-diem/[id].vue')).toMatch(/desc-toggle-icon[\s\S]*?<IconLine\s+name="chevron-down"/)
   })
 })

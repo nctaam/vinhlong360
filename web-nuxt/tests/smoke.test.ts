@@ -803,11 +803,11 @@ describe('UserCP regressions', () => {
     expect(src('components/PostCard.vue')).toContain('entityPath(post.entity_id)')
     expect(src('components/PostCard.vue')).toContain('userPath(post.username || post.user_id)')
     const entityCard = src('components/EntityCard.vue')
-    // Story Card (Wave 1 keystone): serif name, dateline eyebrow, tri-province rule, story teaser, grain
+    // Story Card (Minimalist Editorial v3.4): serif name, dateline eyebrow, clean placeholder
     expect(entityCard).toContain('entityStoryTeaser')
     expect(entityCard).toContain('class="card-rule"')
     expect(entityCard).toContain('card-dateline')
-    expect(entityCard).toContain('cover-grain')
+    expect(entityCard).not.toContain('cover-grain')
     expect(entityCard).toContain('font-family: var(--font-editorial)')
     expect(src('components/NotificationBell.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('notificationTargetPath(n)')

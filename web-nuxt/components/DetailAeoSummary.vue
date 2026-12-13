@@ -97,7 +97,7 @@ const TYPE_DEFAULTS: Record<string, { goldenHour: string; transit: string; durat
     goldenHour: '07:00 – 10:00 hoặc 15:30 – 17:30 (nắng dịu, thuận tiện chụp ảnh)',
     transit: 'Đường bộ thuận tiện cho xe máy và ô tô từ trung tâm phường/xã',
     durationCost: '60 – 90 phút · Tham quan tự do',
-    tip: 'Nên đi vào buổi sáng sớm để tận hưởng không gian thoáng đãng và ánh sáng đẹp.',
+    tip: 'Nên đi vào buổi sáng sớm để có không gian thoáng đãng và ánh sáng đẹp.',
   },
   nature: {
     goldenHour: '06:30 – 09:30 hoặc 16:00 – 17:30 (mát mẻ, nhiều chim và gió sông)',

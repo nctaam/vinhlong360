@@ -450,7 +450,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       },
       {
         title: 'Bánh tét Trà Cuôn & Bún nước lèo',
-        desc: 'Ẩm thực giao thoa Kinh – Khmer – Hoa đặc trưng của khu vực Trà Vinh cũ.',
+        desc: 'Ẩm thực kết hợp Kinh – Khmer – Hoa đặc trưng của khu vực Trà Vinh cũ.',
         badge: 'Đặc sản',
       },
       {

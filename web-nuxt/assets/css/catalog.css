@@ -110,7 +110,6 @@
   background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 42%, color-mix(in srgb, var(--color-surface) 68%, transparent) 100%), url('/img/spread/cu-lao-an-binh-1024.webp');
   background-size: cover;
   background-position: center right;
-  box-shadow: 0 12px 36px -8px rgba(var(--black-rgb), 0.06);
 }
 
 [data-page-recipe="discovery"] .atlas-hero-inner {
@@ -1849,7 +1848,6 @@
   background-color: var(--color-surface);
   background-size: cover;
   background-position: center right;
-  box-shadow: 0 12px 36px -8px rgba(var(--black-rgb), 0.06);
 }
 
 .wake-hero.cat-dish {
@@ -1912,20 +1910,20 @@
   padding-block: var(--space-6);
 }
 
-/* ── Cinematic & Quiet Luxury Hub Polish ── */
+/* ── Minimalist Flat Hub Hero Border (DESIGN.md v3.4: shadows reserved for floating layers) ── */
 .atlas-hero,
 .wake-hero,
 .catalog-hero {
-  border: 1px solid color-mix(in srgb, var(--harvest-600) 22%, var(--line));
-  box-shadow: 0 12px 36px -8px rgba(var(--black-rgb), 0.07);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--color-border, var(--line));
+  box-shadow: none;
+  transition: border-color 0.2s var(--ease-out);
 }
 
 .dark .atlas-hero,
 .dark .wake-hero,
 .dark .catalog-hero {
-  border: 1px solid color-mix(in srgb, var(--harvest-600) 28%, var(--line));
-  box-shadow: 0 16px 44px -10px rgba(var(--black-rgb), 0.4);
+  border: 1px solid var(--color-border, var(--line));
+  box-shadow: none;
 }
 
 /* Tactile haptic feedback on catalog controls */

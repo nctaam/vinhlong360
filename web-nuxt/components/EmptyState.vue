@@ -19,7 +19,6 @@
         </linearGradient>
       </defs>
       <circle cx="100" cy="70" r="50" fill="var(--bg-warm)" />
-      <rect class="empty-illust-grain" x="50" y="20" width="100" height="100" />
       <circle cx="100" cy="70" r="35" fill="var(--bg)" />
       <circle cx="90" cy="65" r="20" stroke="url(#empty-sediment)" stroke-width="3.5" fill="none" />
       <line x1="105" y1="80" x2="125" y2="100" :stroke="recipeDecorationColor || 'var(--color-material-clay)'" stroke-width="5" stroke-linecap="round" />
@@ -81,17 +80,6 @@ const recipeDecorationColor = computed(() => props.colorRecipe === 'tri-region-v
 }
 .dark .empty-rule { background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
 
-/* Grain tile behind the illustration's inner circle — turns the flat "no photo
-   yet" placeholder into an intentional sediment-wash illustration instead of a
-   bare flat-fill AI-gradient (anti-slop tell #1). Same --grain token as the
-   Story Card's .cover-grain. */
-.empty-illust-grain {
-  clip-path: circle(50px at 100px 70px);
-  fill: var(--grain);
-  opacity: .05;
-}
-.dark .empty-illust-grain { opacity: .08; }
-
 /* Optional contextual hint line below the message — used e.g. for region/star context on OCOP empty results. */
 .empty-hint { font-size: var(--text-sm); color: var(--muted); margin: var(--space-3) 0 var(--space-4); }
 .empty-icon { display: block; transition: transform .4s var(--ease-out-expo); }
@@ -123,7 +111,6 @@ const recipeDecorationColor = computed(() => props.colorRecipe === 'tri-region-v
 }
 @media (forced-colors: active) {
   .empty-illust circle, .empty-illust line { stroke: CanvasText; }
-  .empty-illust-grain { display: none; }
   .empty-rule { background: CanvasText; }
 }
 </style>

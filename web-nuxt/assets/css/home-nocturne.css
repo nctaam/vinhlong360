@@ -345,16 +345,6 @@
     linear-gradient(135deg, var(--color-surface-raised) 0%, color-mix(in srgb, var(--color-material-clay) 8%, var(--color-surface)) 100%);
 }
 
-[data-home-pilot="nocturne-b1"] .home-feature-dossier__media--empty::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--grain);
-  background-size: 140px 140px;
-  opacity: 0.12;
-  pointer-events: none;
-}
-
 [data-home-pilot="nocturne-b1"] .home-feature-dossier__media .image-disclosure {
   position: absolute;
   inset-inline-start: var(--space-3);
@@ -994,11 +984,6 @@
   display: flex; flex-direction: column; justify-content: flex-end;
   padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
   position: relative;
-}
-.home .hero::after {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: var(--grain); background-size: 120px 120px;
-  opacity: .05;
 }
 .home .hero-inner {
   position: relative; z-index: 1;

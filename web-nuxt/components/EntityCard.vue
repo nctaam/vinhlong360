@@ -12,7 +12,6 @@
         </NuxtLink>
       </template>
       <template v-else>
-        <span class="cover-grain" aria-hidden="true"></span>
         <NuxtLink :to="cardPath" class="card-cover-link" tabindex="-1" aria-hidden="true">
           <span class="cover-svg-icon" v-html="placeholderSvg" />
         </NuxtLink>
@@ -311,12 +310,6 @@ const ratingDisplay = computed(() => {
   display: none;
 }
 .card-teaser { color: var(--muted); overflow-wrap: break-word; text-wrap: pretty; }
-/* grain overlay turns the flat placeholder gradient into an intentional illustration */
-.cover-grain {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background-image: var(--grain); background-size: 120px 120px; opacity: .06;
-}
-.dark .cover-grain { opacity: .09; }
 .ca-icon { font-size: .7rem; opacity: .7; cursor: default; }
 .ca-more { font-size: var(--text-2xs); color: var(--muted); font-weight: 600; margin-left: 1px; }
 .card-rating { display: flex; align-items: center; gap: .25rem; font-size: .8rem; margin-top: .25rem; }

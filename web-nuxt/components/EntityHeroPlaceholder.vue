@@ -1,6 +1,5 @@
 <template>
   <div class="ehp" :class="`cat-${cat}`" :style="{ backgroundImage: bg }" :data-material-accent="resolvedMaterialAccent" role="img" :aria-label="descriptor?.alt || `Minh hoạ đồ hoạ ${label}`">
-    <span class="ehp-grain" aria-hidden="true"></span>
     <span class="ehp-wash" aria-hidden="true"></span>
     <span class="ehp-motif" aria-hidden="true" v-html="motif"></span>
     <span v-if="!descriptor" class="ehp-note">{{ disclosure }}</span>
@@ -37,9 +36,6 @@ const disclosure = computed(() => props.descriptor?.full_disclosure || aiDisclos
   position: relative; width: 100%; height: 100%; min-height: 100%;
   background-size: cover; background-position: center; overflow: hidden; isolation: isolate;
 }
-.ehp-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background-image: var(--grain); background-size: 140px 140px; opacity: .07; }
-.dark .ehp-grain { opacity: .1; }
 .ehp-wash { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(105deg, color-mix(in srgb, var(--tri-region-material-accent) 30%, transparent), transparent 54%, color-mix(in srgb, var(--tri-region-material-accent) 22%, transparent));
   mix-blend-mode: soft-light; }

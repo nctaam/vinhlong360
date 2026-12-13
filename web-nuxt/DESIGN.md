@@ -1,6 +1,6 @@
 ---
 name: VinhLong360 Minimalist Editorial & Local Guide Constitution
-version: "3.3"
+version: "3.4"
 project_id: "5074017185594308685"
 title: "VinhLong360 - Cổng thông tin Du lịch, Địa điểm & Sản phẩm Vĩnh Long"
 date: "2026-12-13"
@@ -55,9 +55,9 @@ radii:
   pill: 999px
 ---
 
-# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.3 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
+# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.4 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
 
-> **Phiên bản:** 3.3 (Cập nhật: 2026-12-13)  
+> **Phiên bản:** 3.4 (Cập nhật: 2026-12-13)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
 > **Định hướng:** Hiện đại, tối giản, rõ ràng theo hướng Tourism-First (ưu tiên tra cứu điểm đến, tìm kiếm nhanh, ẩm thực, OCOP, bản đồ và lịch trình).  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
@@ -106,7 +106,7 @@ Giới hạn đúng **2 họ chữ tiếng Việt chính** (tự host qua `@nuxt
   * `--radius-surface: 12px` (thẻ nội dung, bảng thông tin)
   * `--radius-sheet: 20px` (modal, drawer trượt)
   * `--radius-full: 9999px` / `--radius-pill: 999px` (avatar, huy hiệu tròn, pill trạng thái)
-- **Mặt phẳng & Đổ bóng:** Ưu tiên đường viền mảnh `1px solid var(--color-border)` để phân tách khối nội dung. Bóng đổ chỉ dùng cho lớp nổi như dropdown, popover, modal và thanh điều hướng cố định.
+- **Mặt phẳng & Đổ bóng:** Ưu tiên đường viền mảnh `1px solid var(--color-border)` để phân tách khối nội dung (`box-shadow: none;` trên `.atlas-hero`, `.wake-hero`, `.catalog-hero`). Bóng đổ chỉ dùng cho lớp nổi như dropdown, popover, modal và thanh điều hướng cố định. Cấm hoàn toàn lớp nhiễu hạt SVG giả lập (`feTurbulence` / `--grain`, `.cover-grain`, `.ehp-grain`, `.pg-empty-grain`, `.empty-illust-grain`) và đổ bóng trang trí trên Hero/thẻ phẳng.
 - **Bố cục trang chủ & danh mục:** Tỉ lệ phân cấp rõ ràng giữa tiêu điểm chính và danh sách phụ, ưu tiên lưới phản hồi theo ngữ cảnh nội dung, tránh dải thẻ 4 cột đồng loạt khô cứng hay lặp lại cùng một hành động ở nhiều vị trí liền kề.
 - **Chuyển động tiết chế:** Chuyển trạng thái nhẹ (`150ms–250ms`), nút bấm có phản hồi nhấn nhẹ (`scale(0.98)`), tuân thủ tuyệt đối `@media (prefers-reduced-motion: reduce)`.
 

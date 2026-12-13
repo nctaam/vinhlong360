@@ -384,16 +384,13 @@ useHead({
 .mobile-toc { display: none; }
 .mobile-toc-search { padding: var(--space-2) var(--space-3) var(--space-1); }
 
-/* Hero — brand-masthead treatment: river→clay wash, serif h1, SVG cẩm-nang
-   motif, unique to this page family (matches Giới thiệu/Liên hệ masthead). */
+/* Hero — brand-masthead treatment: river→clay wash, serif h1,
+   unique to this page family (matches Giới thiệu/Liên hệ masthead). */
 .guide-hero.brand-masthead {
   position: relative; overflow: clip; isolation: isolate;
   display: flex; align-items: center; gap: var(--space-6);
   padding: var(--space-7) var(--space-6); margin-bottom: var(--space-6);
-  background:
-    var(--grain),
-    linear-gradient(120deg, color-mix(in srgb, var(--color-material-river) 14%, transparent) 0%, var(--bg-warm) 55%, rgba(var(--color-brand-rgb), .14) 120%);
-  background-blend-mode: overlay, normal;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color-material-river) 14%, transparent) 0%, var(--bg-warm) 55%, rgba(var(--color-brand-rgb), .14) 120%);
   border-radius: var(--radius-sheet); border: .5px solid var(--line);
 }
 .bm-inner { flex: 1 1 auto; min-width: 0; max-width: var(--measure-read); }
@@ -587,9 +584,7 @@ useHead({
 
 /* Dark */
 .dark .guide-hero.brand-masthead {
-  background:
-    var(--grain),
-    linear-gradient(120deg, color-mix(in srgb, var(--river-legacy-dark) 10%, transparent) 0%, rgba(var(--white-rgb),.02) 55%, rgba(var(--color-brand-rgb), .1) 120%);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--river-legacy-dark) 10%, transparent) 0%, rgba(var(--white-rgb),.02) 55%, rgba(var(--color-brand-rgb), .1) 120%);
 }
 .dark .guide-topic, .dark .subtopic, .dark .tip-box, .dark .warn-box, .dark .dyk-box { background: transparent; }
 

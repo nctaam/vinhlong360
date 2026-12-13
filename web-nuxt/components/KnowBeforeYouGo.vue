@@ -198,10 +198,6 @@ const hasContent = computed(() =>
   border-radius: 0;
   overflow: hidden;
 }
-.kbyg::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: var(--grain); background-size: 120px 120px; opacity: .05;
-}
 .kbyg-head, .kbyg-badges, .kbyg-golden, .kbyg-tips, .kbyg-checklist { position: relative; z-index: 1; }
 .kbyg-head { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); }
 .kbyg-title {
