@@ -50,8 +50,9 @@ describe('R1: Mekong Expedition Itinerary Builder & Pocket Field Journal (Moc 13
       expect(vars).toMatch(/--mangthit-500:\s*#b95f38/)
 
       const itinCard = doc('components/ItineraryCard.vue')
-      expect(itinCard).toContain('card-rule')
-      expect(itinCard).toContain('--clay-600')
+      expect(itinCard).not.toContain('card-rule')
+      expect(itinCard).toContain('itinerary-heritage-badge')
+      expect(itinCard).toContain('--mangthit-500')
     })
 
     it('F1-5: provides pocket field pass export action with touch targets >= 44x44px', () => {

@@ -23,7 +23,6 @@
       <div class="card-b">
         <span class="card-dateline">{{ dateline }}</span>
         <h3 class="card-name">{{ itinerary.title || itinerary.name }}</h3>
-        <span class="card-rule" aria-hidden="true"></span>
         <div class="itinerary-badge-row">
           <span v-if="itinerary.duration" class="itinerary-duration-badge">{{ itinerary.duration }}</span>
           <span class="itinerary-stops-badge">{{ stopCount }} điểm dừng</span>
@@ -140,11 +139,6 @@ const isMangThitHeritage = computed(() => {
   font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
 }
-.card-rule {
-  display: block; width: 26px; height: 2px; border-radius: 2px; margin: 5px 0 6px;
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay, var(--clay-600)) 100%);
-}
-.dark .card-rule { background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
 .card-teaser { color: var(--muted); }
 
 .itinerary-badge-row {

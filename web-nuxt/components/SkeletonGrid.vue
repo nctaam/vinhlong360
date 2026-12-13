@@ -5,7 +5,6 @@
       <div class="sk-body">
         <div class="sk-line sk-type"></div>
         <div class="sk-line sk-title"></div>
-        <div class="sk-rule" aria-hidden="true"></div>
         <div class="sk-line sk-text"></div>
         <div class="sk-line sk-text short"></div>
         <div class="sk-badges">
@@ -46,11 +45,6 @@ withDefaults(defineProps<{ count?: number }>(), { count: 6 })
 .sk-line { border-radius: var(--radius-control); background: linear-gradient(90deg, var(--bg-warm) 25%, var(--line, var(--sand-300)) 50%, var(--bg-warm) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
 .sk-type { width: 80px; height: 10px; margin-bottom: 2px; }
 .sk-title { width: 70%; height: 18px; }
-/* Static tri-province rule — mirrors .card-rule exactly (river→amber→clay,
-   26×2px). This is the card's constant design signature, not unknown data,
-   so it doesn't shimmer like the text placeholders around it. */
-.sk-rule { width: 26px; height: 2px; border-radius: 2px; margin: 3px 0 4px; background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%); }
-.dark .sk-rule { background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
 .sk-text { width: 100%; height: 12px; }
 .sk-text.short { width: 50%; }
 /* Badge-cluster placeholders — mirror card's season/ocop badge row for better load anticipation. */
@@ -79,7 +73,5 @@ withDefaults(defineProps<{ count?: number }>(), { count: 6 })
 @media (forced-colors: active) {
   .skeleton-card { border: 1px solid CanvasText; }
   .sk-cover, .sk-line { background: Canvas; border: 1px solid GrayText; }
-  .sk-cover::after { display: none; }
-  .sk-rule { background: CanvasText; }
 }
 </style>

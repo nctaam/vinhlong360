@@ -1368,7 +1368,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 28: enforces DESIGN.md v3.2 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.[234]"/)
+    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1411,7 +1411,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 29: enforces DESIGN.md v3.3 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.[34]"/)
+    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1454,7 +1454,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 30: enforces DESIGN.md v3.4 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.4"')
+    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--grain')
@@ -1498,5 +1498,30 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/ward/WardTerroirDigest.vue')).not.toContain('giao thoa')
     expect(readWeb('components/DetailAeoSummary.vue')).not.toContain('tận hưởng')
     expect(readWeb('pages/dia-diem/[id].vue')).toMatch(/desc-toggle-icon[\s\S]*?<IconLine\s+name="chevron-down"/)
+  })
+
+  it('Stage 31: enforces DESIGN.md v3.5 crisp opaque surfaces, zero flat-surface glassmorphism, and single-accent card indicators', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.5"')
+
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).toMatch(/\.catalog-stats\s*\{[^}]*box-shadow:\s*none;/s)
+    expect(catalogCss).toMatch(/\.wake-hero-stats\s*\{[^}]*box-shadow:\s*none;/s)
+    expect(catalogCss).not.toContain('backdrop-filter: blur(14px)')
+
+    const nocturneCss = readWeb('assets/css/home-nocturne.css')
+    expect(nocturneCss).not.toContain('0 12px 28px')
+    expect(nocturneCss).toMatch(/\.hero-search\[data-color-role="action-primary"\]\s*\{[^}]*box-shadow:\s*none;[^}]*backdrop-filter:\s*none;/s)
+
+    expect(readWeb('components/ItineraryCard.vue')).not.toContain('card-rule')
+    expect(readWeb('components/SavedEntityCard.vue')).not.toContain('saved-card-rule')
+    expect(readWeb('components/SkeletonGrid.vue')).not.toContain('sk-rule')
+
+    const diaDiemVue = readWeb('pages/dia-diem/index.vue')
+    expect(diaDiemVue).not.toContain('backdrop-filter')
+    expect(diaDiemVue).toMatch(/\.dd-type-card::after\s*\{[^}]*background:\s*var\(--color-action\);/s)
+
+    expect(readWeb('pages/kham-pha/[interest].vue')).not.toContain('var(--color-material-river), var(--color-material-amber)')
+    expect(readWeb('pages/danh-ba.vue')).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
   })
 })

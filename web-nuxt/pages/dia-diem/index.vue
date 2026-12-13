@@ -471,11 +471,10 @@ useHead(() => ({
 .dd-type-card::after {
   content: ""; position: absolute; left: var(--space-4); right: var(--space-4); bottom: 6px;
   height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-material-river), var(--color-material-amber), var(--color-material-clay));
+  background: var(--color-action);
   transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out-expo);
 }
 .dd-type-card:hover::after, .dd-type-card:focus-visible::after, .dd-type-card.active::after { transform: scaleX(1); }
-.dark .dd-type-card::after { background: linear-gradient(90deg, var(--river-legacy-dark), var(--amber-500), var(--clay-400)); }
 @media (prefers-reduced-motion: reduce) {
   .dd-type-card::after { transition: none; }
 }
@@ -488,14 +487,13 @@ useHead(() => ({
    ============================================================ */
 .dd-refine {
   position: sticky; top: 78px; z-index: var(--z-sticky);
-  background: color-mix(in srgb, var(--color-surface) 86%, transparent); backdrop-filter: var(--glass-frosted-nav, saturate(1.8) blur(20px));
-  -webkit-backdrop-filter: var(--glass-frosted-nav, saturate(1.8) blur(20px));
-  border: 1px solid var(--border-liquid-glass, var(--line));
-  border-radius: var(--radius-sheet); box-shadow: var(--shadow-card-ambient, var(--shadow-sm));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, var(--line));
+  border-radius: var(--radius-surface); box-shadow: var(--shadow-sm);
   padding: var(--space-3) var(--space-4); margin-bottom: var(--space-6);
 }
 .dd-refine .dd-search { margin-bottom: 0; }
-.dark .dd-refine { background: color-mix(in srgb, var(--color-surface) 80%, transparent); border-color: var(--border-liquid-glass, var(--line)); }
+.dark .dd-refine { background: var(--color-surface); border-color: var(--color-border, var(--line)); }
 
 .dd-active-filters {
   display: flex;

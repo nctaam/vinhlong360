@@ -292,18 +292,17 @@
   align-self: stretch;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-surface-refined, var(--radius-surface));
-  box-shadow: var(--shadow-card-ambient);
+  box-shadow: none;
   overflow: hidden;
   background: var(--color-surface);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease;
 }
 
 [data-home-pilot="nocturne-b1"] .home-feature-dossier:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -6px rgba(var(--black-rgb), 0.12);
-  border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border));
+  box-shadow: none;
+  border-color: var(--color-brand);
 }
 
 [data-home-pilot="nocturne-b1"] .home-feature-dossier__media {
@@ -1231,16 +1230,16 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
    ═══════════════════════════════════════════════════ */
 .home-community-dispatches .cm-card {
   border-radius: var(--radius-surface);
-  border: 1px solid var(--border-liquid-glass, color-mix(in srgb, var(--mangthit-600) 22%, var(--color-border)));
+  border: 1px solid var(--color-border);
   background: var(--color-surface);
-  box-shadow: var(--shadow-card-ambient);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+  box-shadow: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 
 .home-community-dispatches .cm-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--mangthit-600) 55%, transparent);
-  box-shadow: 0 12px 28px rgba(var(--black-rgb), 0.25), 0 0 0 1px var(--border-liquid-glass);
+  transform: translateY(-2px);
+  border-color: var(--color-brand);
+  box-shadow: none;
 }
 
 .home-community-dispatches .cm-card:active {
@@ -1408,16 +1407,6 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
 
 [data-home-pilot="nocturne-b1"] [data-home-aeo-plaque] {
   margin-block: clamp(var(--space-4), 3vw, var(--space-8));
-}
-
-[data-home-pilot="nocturne-b1"] .home-feature-dossier:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--harvest-600) 40%, var(--color-border));
-  box-shadow: 0 12px 28px -8px rgba(var(--black-rgb), 0.12);
-}
-
-.dark [data-home-pilot="nocturne-b1"] .home-feature-dossier:hover {
-  box-shadow: 0 16px 36px -10px rgba(var(--black-rgb), 0.45);
 }
 
 /* Tactile haptic feedback on interactive links */

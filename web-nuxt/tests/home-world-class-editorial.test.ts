@@ -28,9 +28,9 @@ describe('Homepage World-Class Editorial Benchmark & Anti-AI-Slop', () => {
     }
   })
 
-  it('formalizes Minimalist Editorial v3.4 Constitution in DESIGN.md', () => {
+  it('formalizes Minimalist Editorial v3.5 Constitution in DESIGN.md', () => {
     const designMd = readFileSync(resolve(__dirname, '../DESIGN.md'), 'utf8')
-    expect(designMd).toContain('version: "3.4"')
+    expect(designMd).toContain('version: "3.5"')
     expect(designMd).toContain('Catalog-First')
     expect(designMd).toContain('Light-First Default')
     expect(designMd).toContain('Tourism-First')

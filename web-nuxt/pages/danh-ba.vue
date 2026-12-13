@@ -684,9 +684,8 @@ useHead(() => ({
 .fac { position: relative; overflow: hidden; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--space-4) 0 var(--space-4) var(--space-4); background: transparent; box-shadow: none; transition: background-color .25s var(--ease-out); }
 .fac::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-brand);
 }
-.dark .fac::before { background: linear-gradient(180deg, var(--night-river) 0%, var(--night-amber) 52%, var(--night-clay) 100%); }
 .fac:hover { background: var(--overlay-subtle); }
 .fac-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); margin-bottom: var(--space-2); }
 .fac strong { font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-base); line-height: 1.3; color: var(--ink); overflow-wrap: break-word; }

@@ -1,6 +1,6 @@
 # Hệ thống thiết kế vinhlong360
 
-> **Trạng thái:** `approved-design` - Minimalist Editorial v3.4 (cập nhật từ v3.3) chuẩn hóa ngày 2026-12-13.
+> **Trạng thái:** `approved-design` - Minimalist Editorial v3.5 (cập nhật từ v3.4) chuẩn hóa ngày 2026-12-13.
 > **Phạm vi:** toàn bộ public, tài khoản riêng tư và AdminCP.
 > **Nguồn thẩm quyền:** [`web-nuxt/DESIGN.md`](../../web-nuxt/DESIGN.md).
 
@@ -10,7 +10,7 @@
 
 Các quyết định bắt buộc:
 
-- **Thiết kế tối giản & Catalog-First IA:** Toàn bộ các hub công khai loại bỏ chi tiết trang trí thừa (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`, `.bm-motif`, `.wp-hero-motif`, `.int-halo-*`, `.empty-hint-halo`, `.int-grid-divider`, `.catalog-divider`), lớp nhiễu hạt SVG giả lập (`--grain`), bóng đổ trang trí trên Hero phẳng (`1px` viền mảnh không đổ bóng), spotlight/hộp dẫn lặp (`<CatalogSpotlight>`, `<CatalogInterstitial>`) và từ ngữ sáo rỗng; đặt **Hero gọn -> Tìm kiếm & bộ lọc -> Lưới kết quả** lên đầu trang, bài viết và FAQ đặt bên dưới.
+- **Thiết kế tối giản & Catalog-First IA:** Toàn bộ các hub công khai loại bỏ chi tiết trang trí thừa (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`, `.bm-motif`, `.wp-hero-motif`, `.int-halo-*`, `.empty-hint-halo`, `.int-grid-divider`, `.catalog-divider`), lớp nhiễu hạt SVG giả lập (`--grain`), glassmorphism/bóng đổ trên bề mặt phẳng (`1px` viền mảnh trên nền đục), vạch đa sắc 3 màu trang trí trên thẻ/tab, spotlight/hộp dẫn lặp (`<CatalogSpotlight>`, `<CatalogInterstitial>`) và từ ngữ sáo rỗng; đặt **Hero gọn -> Tìm kiếm & bộ lọc -> Lưới kết quả** lên đầu trang, bài viết và FAQ đặt bên dưới.
 - **Parchment + Nocturne** là hai material mode trong cùng hệ; Nền sáng (`parchment`) là mặc định từ SSR, Nền tối (`nocturne`) là tùy chọn chủ động của người dùng, không tự đổi theo giờ.
 - **Mekong Ink & Clay** là palette; trust và status vẫn dùng semantic token
   riêng, không suy nghĩa nghiệp vụ từ màu thương hiệu.

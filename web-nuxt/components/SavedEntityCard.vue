@@ -10,7 +10,6 @@
       <div class="saved-entity-info">
         <span v-if="dateline" class="saved-dateline">{{ dateline }}</span>
         <span class="saved-entity-name">{{ item.name }}</span>
-        <span class="saved-card-rule" aria-hidden="true"></span>
         <span v-if="item.place_name" class="saved-entity-place">{{ item.place_name }}</span>
       </div>
     </NuxtLink>
@@ -95,10 +94,6 @@ const dateline = computed(() => {
 .saved-entity-name {
   display: block; font-family: var(--font-editorial); font-weight: 600; letter-spacing: -.01em;
   font-size: .95rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.saved-card-rule {
-  display: block; width: 22px; height: 2px; border-radius: 2px; margin: 3px 0 3px;
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
 }
 .saved-entity-place { display: block; font-size: .78rem; line-height: 1.35; color: var(--ink-700); }
 
