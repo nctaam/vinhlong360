@@ -5,11 +5,10 @@
     <!-- Hero — "Một góc nhìn, một người kể": lens hero with per-interest halo shape -->
     <section class="catalog-hero cat-interest" :style="{ '--int-bg-image': `url('${interestCover}')` }">
       <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon int-hero-icon" :class="`int-halo-${haloShape}`" aria-hidden="true" v-html="interestIconSvg"></span>
+        <span class="catalog-hero-icon" aria-hidden="true"><IconLine :name="interestMeta.icon" /></span>
         <div>
           <h1>{{ interestMeta.label }}</h1>
           <p>{{ interestMeta.description }}</p>
-          <p class="int-byline">Biên tập theo mùa · Cập nhật {{ bylineMonth }}</p>
         </div>
       </div>
       <div v-if="interestItems.length" class="catalog-stats">
@@ -79,12 +78,7 @@
     </EmptyState>
     <SkeletonGrid v-else-if="!data" :count="6" />
     <div v-else-if="filtered.length" ref="gridEl" class="grid grid--asymmetric int-grid">
-      <template v-for="(e, i) in visible" :key="e.id">
-        <div v-if="i > 0 && i % 9 === 0" class="int-grid-divider reveal" role="presentation" aria-hidden="true">
-          <span class="int-grid-divider-label">{{ dividerFact(i) }}</span>
-        </div>
-        <EntityCard :entity="e" color-recipe="tri-region-v1" />
-      </template>
+      <EntityCard v-for="e in visible" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
     </div>
     <EmptyState
       v-else
@@ -132,7 +126,6 @@
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { AREA_META, CURRENT_AREA_META, INTEREST_META, TYPE_META } from '~/composables/useConstants'
-import { generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
 
 useReveal()
 
@@ -194,27 +187,6 @@ const INTEREST_COVER: Record<string, string> = {
   'mua-sam': '/img/cat-ocop.webp',
 }
 const interestCover = computed(() => INTEREST_COVER[interest] || '/img/hero.webp')
-
-// Lens hero icon — the interest's own motif glyph, reusing the same
-// generateCategoryIcon() system already powering EntityCard placeholders so
-// the interest icon and its cards' icons visually rhyme (no bare emoji).
-// Each interest borrows the glyph of its first mapped entity type.
-const interestIconSvg = computed(() => generateCategoryIcon(TYPE_META[resolvedInterestMeta.types[0] ?? '']?.cat || 'place'))
-
-// Per-interest halo shape — cheap CSS clip-path variant reinforcing "this lens
-// has its own shape": circle (thiên-nhiên), hex (làng-nghề), arch (văn-hoá)…
-const HALO_SHAPE: Record<string, string> = {
-  'am-thuc': 'circle',
-  'thien-nhien': 'circle',
-  'van-hoa': 'arch',
-  'lang-nghe': 'hex',
-  'mua-sam': 'diamond',
-}
-const haloShape = computed(() => HALO_SHAPE[interest] || 'circle')
-
-// Byline "cập nhật tháng N" — a real timestamp signal (not fabricated), reads
-// as "a human curated this" per concept §2.
-const bylineMonth = computed(() => `tháng ${new Date().getMonth() + 1}`)
 
 // KHÔNG có `pages/kham-pha/index.vue` — thư mục chỉ chứa `[interest].vue`. Mắt
 // giữa trước đây trỏ `/kham-pha/am-thuc`, tức một LÁ ANH-EM đội lốt tổ tiên; và
@@ -304,28 +276,11 @@ const PAGE_SIZE = 24
 const visibleCount = ref(PAGE_SIZE)
 const visible = computed(() => filtered.value.slice(0, visibleCount.value))
 
-// Load-more teaser — names the last-loaded item's own place as an honest
-// "kể cả…" hook (no fabricated next-item prediction; concept doc §6 MVP).
 const loadMoreLabel = computed(() => {
   const remaining = filtered.value.length - visibleCount.value
   if (remaining <= 0) return ''
-  const last = visible.value[visible.value.length - 1]
-  const teaseName = (last as any)?.placeName || (last as any)?.place_name || last?.name
-  if (teaseName) return `Xem thêm — còn ${remaining} mục nữa, kể cả gần ${teaseName}`
-  return `Xem thêm (${remaining} còn lại)`
+  return `Xem thêm (${remaining} mục còn lại)`
 })
-
-// Grid divider — every 9 cards, a typographic interruption naming a real place
-// already seen in the grid (no invented facts), so a long grid reads as a
-// curated chuyên mục, not an infinite dump.
-function dividerFact(index: number): string {
-  const seen = visible.value.slice(0, index)
-  const areasSeen = new Set(seen.map((e: any) => e.placeName || e.place_name).filter(Boolean))
-  const pool = Array.from(areasSeen)
-  const nth = Math.floor(index / 9)
-  if (pool.length) return pool[nth % pool.length] as string
-  return `${index} mục đã lật qua`
-}
 
 // Polish: smooth scroll the results into view when a filter changes, so the
 // user is not left staring at the controls panel after narrowing.
@@ -393,67 +348,6 @@ useHead(() => ({
   background-position: center;
 }
 
-/* animated interest icon: gentle scale + fade reveal on mount, with a soft
-   brand halo behind it so the emoji reads as a curated identity mark */
-.int-hero-icon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  animation: int-icon-reveal .6s var(--ease-out-expo) both;
-}
-.int-hero-icon::before {
-  content: "";
-  position: absolute;
-  inset: -28%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, rgba(var(--int-rgb, var(--color-brand-rgb)), .18), transparent 70%);
-  pointer-events: none;
-}
-@keyframes int-icon-reveal {
-  from { opacity: 0; transform: scale(.7) translateY(4px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
-}
-/* the motif glyph now lives in the icon slot (v-html svg) — size + tint it to
-   match the hero's visual weight, replacing the old bare-emoji font-size rule */
-.int-hero-icon :deep(svg) { width: 2.6rem; height: 2.6rem; color: rgba(var(--int-rgb, var(--color-brand-rgb)), .9); }
-@media (max-width: 640px) { .int-hero-icon :deep(svg) { width: 2rem; height: 2rem; } }
-
-/* Per-interest halo shape — the halo behind the icon (::before) takes a
-   different clip-path per lens, so each chuyên mục feels like its own shape.
-   CSS-only, no new markup beyond the existing ::before halo. */
-.int-halo-circle::before { border-radius: 50%; }
-.int-halo-hex::before {
-  border-radius: 0;
-  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%);
-}
-.int-halo-arch::before {
-  border-radius: 0;
-  clip-path: path('M 0 100 L 0 45 A 50 50 0 0 1 100 45 L 100 100 Z');
-}
-.int-halo-diamond::before {
-  border-radius: 0;
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-}
-
-/* Editorial byline — small caps, wide tracking, hairline rule before it —
-   signals "a human curated this," not a query result. */
-.int-byline {
-  margin: var(--space-3) 0 0 !important;
-  padding-top: var(--space-2);
-  border-top: .5px solid var(--line);
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--muted) !important;
-  max-width: none !important;
-}
-
-
 /* ============================================================
    SIGNATURE 3 — interest nav + premium segmented controls.
    (.controls panel styling is global; here we only refine the
@@ -494,23 +388,6 @@ useHead(() => ({
 .int-filmstrip-chip:hover::after, .int-filmstrip-chip:focus-visible::after, .int-filmstrip-chip.active::after { transform: scaleX(1); }
 .dark .int-filmstrip-chip::after { background: linear-gradient(90deg, var(--river-legacy-dark), var(--amber-500), var(--clay-400)); }
 
-/* ============================================================
-   GRID DIVIDER — typographic interruption every 9 cards in the
-   chuyên mục grid, naming a real place already seen (no invented facts).
-   ============================================================ */
-.int-grid-divider {
-  grid-column: 1 / -1;
-  display: flex; align-items: center; gap: var(--space-4);
-  margin: var(--space-2) 0; padding: var(--space-2) 0;
-}
-.int-grid-divider::before, .int-grid-divider::after { content: ''; flex: 1; height: .5px; background: var(--line); }
-.int-grid-divider-label {
-  font-family: var(--font-editorial); font-style: italic; font-size: var(--text-sm);
-  color: var(--muted); padding: 0 var(--space-2);
-  overflow-wrap: break-word; text-wrap: pretty;
-}
-
-/* Dark mode */
 .dark .catalog-hero.cat-interest {
   background-image:
     linear-gradient(98deg, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 54%, color-mix(in srgb, var(--bg) 68%, transparent) 100%),
@@ -519,7 +396,6 @@ useHead(() => ({
   background-size: cover;
   background-position: center;
 }
-.dark .int-byline { color: var(--ink-tertiary) !important; }
 .dark .interest-nav .chip { background: var(--bg-alt); }
 .dark .interest-nav .chip:hover { border-color: rgba(var(--white-rgb),.15); }
 .dark .interest-nav .chip.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
@@ -529,7 +405,6 @@ useHead(() => ({
 @media (prefers-reduced-motion: reduce) {
   .interest-nav .chip:hover { transform: none; }
   .interest-nav .chip:active { transform: none; }
-  .int-hero-icon { animation: none; }
   .int-filmstrip-chip { transition: none; }
   .int-filmstrip-chip::after { transition: none; }
   .catalog-more:hover .int-more-icon { transform: none; }

@@ -338,7 +338,7 @@
       <p class="dir-report-link"><NuxtLink to="/lien-he">Báo thông tin sai</NuxtLink>.</p>
 
       <div v-if="!wardId" class="empty-hint">
-        <span class="empty-hint-halo" aria-hidden="true"><span class="empty-hint-icon"><IconLine name="building" /></span></span>
+        <span class="empty-hint-icon" aria-hidden="true"><IconLine name="building" /></span>
         <h3 class="empty-hint-title">Chọn một xã/phường</h3>
         <p>Chọn khu vực rồi chọn xã/phường ở trên để xem danh bạ cơ quan hành chính.</p>
       </div>
@@ -667,9 +667,8 @@ useHead(() => ({
 
 <style scoped>
 .dir-page { max-width: 960px; margin-inline: auto; }
-.empty-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-4); color: var(--muted); text-align: center; background: radial-gradient(120% 100% at 50% 0%, rgba(var(--color-brand-rgb), .06), transparent 70%); border: .5px solid var(--line); border-radius: var(--radius-sheet); }
-.empty-hint-halo { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--color-brand-rgb), .14), rgba(var(--color-brand-rgb), .04) 70%); margin-bottom: var(--space-1); }
-.empty-hint-icon { font-size: 2.6rem; line-height: 1.2; }
+.empty-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-4); color: var(--muted); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-surface); }
+.empty-hint-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: var(--radius-surface); background: var(--bg-warm); color: var(--color-brand); font-size: 1.75rem; line-height: 1; margin-bottom: var(--space-1); }
 .empty-hint-title { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.3; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
 .empty-hint p { margin: 0; font-size: var(--text-sm); max-width: 38ch; }
 .ward-pick { display: flex; flex-direction: column; gap: var(--space-2); max-width: 420px; padding: var(--space-3) 0; border: 0; border-block: .5px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }

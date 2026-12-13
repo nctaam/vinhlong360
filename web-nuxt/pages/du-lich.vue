@@ -252,7 +252,7 @@ const heroModes: readonly DiscoveryMode[] = [
   { key: 'trai-nghiem', icon: 'compass', label: 'Trải nghiệm', line: 'Khám phá theo mùa nước, theo mùa trái, theo mùa lễ.', sub: 'Miệt vườn, cù lao và những hoạt động gắn với nhịp sống địa phương.', filterType: 'experience', accent: 'leaf' },
   { key: 'am-thuc', icon: 'bowl', label: 'Ẩm thực', line: 'Một tô bún nước lèo, một mẻ bánh xèo mới đổ.', sub: 'Chọn món ăn và địa chỉ có dữ liệu nguồn để tiếp tục khám phá.', filterType: 'dish', accent: 'amber' },
   { key: 'lang-nghe', icon: 'vase', label: 'Làng nghề', line: 'Theo dấu đất, lửa và những nghề còn được truyền lại.', sub: 'Gốm đỏ, chiếu lác và các không gian nghề có thể ghé thăm.', filterType: 'craft_village', accent: 'clay' },
-  { key: 'luu-tru', icon: 'home', label: 'Lưu trú', line: 'Tìm một điểm nghỉ phù hợp với nhịp hành trình.', sub: 'Nhà vườn, homestay và điểm nghỉ ven sông trong cùng danh mục tra cứu.', filterType: 'accommodation', accent: 'river' },
+  { key: 'luu-tru', icon: 'home', label: 'Lưu trú', line: 'Tìm chỗ nghỉ gần điểm tham quan và thuận tiện di chuyển.', sub: 'Nhà vườn, homestay và điểm nghỉ ven sông trong cùng danh mục tra cứu.', filterType: 'accommodation', accent: 'river' },
 ]
 const overviewMode: DiscoveryMode = {
   key: 'tat-ca',

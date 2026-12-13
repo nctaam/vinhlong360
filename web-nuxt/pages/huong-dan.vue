@@ -29,12 +29,6 @@
           <h1>Hướng dẫn sử dụng</h1>
           <p class="bm-sub">Cẩm nang đầy đủ mọi tính năng trên vinhlong360 — từ tìm kiếm, bản đồ, lịch trình đến cộng đồng và quản lý tài khoản.</p>
         </div>
-        <svg class="bm-motif" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <path d="M24 26h72v70a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4Z" fill="none" stroke-width="1.6" stroke-linejoin="round" />
-          <line x1="60" y1="26" x2="60" y2="100" stroke-width="1.4" />
-          <circle cx="60" cy="18" r="14" fill="none" stroke-width="1.4" />
-          <path d="M60 8v20M50 18h20M53 11l14 14M67 11 53 25" stroke-width="1" />
-        </svg>
       </header>
 
       <!-- Mobile TOC (declutter-3 T7: gộp search vào trong details — mobile 2 khối
@@ -416,8 +410,6 @@ useHead({
   color: var(--ink);
 }
 .bm-sub { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); max-width: 60ch; }
-.bm-motif { width: clamp(64px, 6vw + 36px, 104px); height: auto; flex-shrink: 0; color: var(--clay-400); opacity: .8; }
-.bm-motif path, .bm-motif line, .bm-motif circle { stroke: currentColor; fill: none; }
 
 /* Quickstart — open 5-chapter editorial ledger */
 .quickstart-steps { list-style: none; padding: 0; margin: 0 0 var(--space-4); border-block-start: 1px solid var(--line); }
@@ -599,7 +591,6 @@ useHead({
     var(--grain),
     linear-gradient(120deg, color-mix(in srgb, var(--river-legacy-dark) 10%, transparent) 0%, rgba(var(--white-rgb),.02) 55%, rgba(var(--color-brand-rgb), .1) 120%);
 }
-.dark .bm-motif { color: var(--clay-400); opacity: .65; }
 .dark .guide-topic, .dark .subtopic, .dark .tip-box, .dark .warn-box, .dark .dyk-box { background: transparent; }
 
 /* Reduced motion */
@@ -612,7 +603,6 @@ useHead({
   .guide-sidebar, .mobile-toc, .guide-support-line, .topic-chevron, .see-also { display: none; }
   .guide-layout { display: block; max-width: 100%; }
   .guide-hero.brand-masthead { background: none; border: none; padding: 0; }
-  .bm-motif { display: none; }
   .guide-topic { border: none; break-inside: avoid; }
   .guide-topic[open] > .topic-summary, .topic-summary { pointer-events: none; }
   .topic-body { display: block !important; }

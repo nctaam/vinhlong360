@@ -13,12 +13,6 @@
         <p class="bm-sub">{{ pc('hero_subtitle') }}</p>
         <p class="bm-sla"><span aria-hidden="true">●</span> Người thật đọc từng tin nhắn, không phải chatbot. Yêu cầu sửa thông tin có mã tra cứu và hạn cập nhật riêng.</p>
       </div>
-      <svg class="bm-motif" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <path d="M44 30c-10 6-16 18-14 30 2 13 12 22 25 24" fill="none" stroke-width="1.6" stroke-linecap="round" />
-        <rect x="52" y="20" width="28" height="50" rx="6" fill="none" stroke-width="1.6" />
-        <line x1="60" y1="60" x2="72" y2="60" stroke-width="1.6" stroke-linecap="round" />
-        <circle cx="66" cy="24" r="9" fill="none" stroke-width="1.4" />
-      </svg>
     </section>
 
     <blockquote class="pull-quote contact-quote">
@@ -144,8 +138,6 @@ useHead(() => ({
   color: var(--color-action); margin: 0;
 }
 .bm-sla span { color: var(--color-material-leaf); font-size: var(--text-2xs); }
-.bm-motif { width: clamp(80px, 8vw + 40px, 128px); height: auto; flex-shrink: 0; color: var(--clay-400); opacity: .85; }
-.bm-motif path, .bm-motif rect, .bm-motif line, .bm-motif circle { stroke: currentColor; fill: none; }
 
 .contact-quote {
   max-width: var(--measure-read);

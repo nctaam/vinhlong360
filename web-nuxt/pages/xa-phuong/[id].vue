@@ -42,7 +42,6 @@
 
     <!-- Hero -->
     <header class="wp-hero ward-header" data-detail-region="identity" :class="`area-${data.place.area}`">
-      <div class="wp-hero-motif" aria-hidden="true" v-html="heroMotif"></div>
       <div class="wp-hero-inner">
         <div class="wp-hero-eyebrow-row">
           <VernacularGlyph :name="terroirGlyphName" size="20" class="wp-hero-glyph" aria-hidden="true" />
@@ -488,13 +487,6 @@ if (import.meta.server && wardFetchResolution.value?.kind === 'not_found') {
   throw createError({ statusCode: 404, statusMessage: 'Không tìm thấy xã/phường' })
 }
 
-// Region-keyed decorative hero motif (inline SVG, no external/copyrighted assets)
-const MOTIFS: Record<string, string> = {
-  'vinh-long': '<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M0 60 Q25 45 50 60 T100 60 T150 60 T200 60" fill="none" stroke="var(--white)" stroke-width="2"/><path d="M0 75 Q25 60 50 75 T100 75 T150 75 T200 75" fill="none" stroke="var(--white)" stroke-width="2"/><path d="M0 45 Q25 30 50 45 T100 45 T150 45 T200 45" fill="none" stroke="var(--white)" stroke-width="2"/></svg>',
-  'ben-tre': '<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="var(--white)" stroke-width="2" stroke-linecap="round"><path d="M150 95 V40"/><path d="M150 42 Q120 30 95 36"/><path d="M150 42 Q180 30 200 38"/><path d="M150 45 Q125 48 105 62"/><path d="M150 45 Q178 50 195 64"/><path d="M150 40 Q150 22 152 8"/></g></svg>',
-  'tra-vinh': '<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="var(--white)" stroke-width="2"><ellipse cx="100" cy="60" rx="10" ry="26"/><ellipse cx="100" cy="60" rx="10" ry="26" transform="rotate(40 100 60)"/><ellipse cx="100" cy="60" rx="10" ry="26" transform="rotate(-40 100 60)"/><ellipse cx="100" cy="60" rx="10" ry="26" transform="rotate(75 100 60)"/><ellipse cx="100" cy="60" rx="10" ry="26" transform="rotate(-75 100 60)"/></g></svg>',
-}
-const heroMotif = computed(() => MOTIFS[data.value?.place?.area || ''] || MOTIFS['vinh-long'])
 const attrs = computed(() => data.value?.place?.attributes || {})
 const totalContent = computed(() => {
   const c = data.value?.counts || {}
@@ -770,13 +762,6 @@ useHead({
     radial-gradient(circle at 12% 0%, rgba(var(--white-rgb),.10), transparent 55%),
     linear-gradient(to bottom, transparent 0%, rgba(var(--black-rgb),.28) 100%);
 }
-/* Region-keyed decorative motif */
-.wp-hero-motif {
-  position: absolute; inset: 0; z-index: 0; opacity: .12; pointer-events: none;
-  overflow: hidden; mix-blend-mode: soft-light;
-}
-.wp-hero-motif :deep(svg) { width: 100%; height: 100%; display: block; }
-.dark .wp-hero-motif { opacity: .08; }
 .wp-hero-inner { position: relative; z-index: 1; }
 .wp-hero-eyebrow-row {
   display: flex;

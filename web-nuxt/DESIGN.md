@@ -1,6 +1,6 @@
 ---
 name: VinhLong360 Minimalist Editorial & Local Guide Constitution
-version: "3.2"
+version: "3.3"
 project_id: "5074017185594308685"
 title: "VinhLong360 - Cổng thông tin Du lịch, Địa điểm & Sản phẩm Vĩnh Long"
 date: "2026-12-13"
@@ -55,9 +55,9 @@ radii:
   pill: 999px
 ---
 
-# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.2 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
+# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.3 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
 
-> **Phiên bản:** 3.2 (Cập nhật: 2026-12-13)  
+> **Phiên bản:** 3.3 (Cập nhật: 2026-12-13)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
 > **Định hướng:** Hiện đại, tối giản, rõ ràng theo hướng Tourism-First (ưu tiên tra cứu điểm đến, tìm kiếm nhanh, ẩm thực, OCOP, bản đồ và lịch trình).  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
@@ -66,7 +66,7 @@ radii:
 
 ## 1. Nguyên Tắc Thiết Kế Cốt Lõi
 
-1. **Rõ ràng trước, trang trí sau (Catalog-First):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Trang danh mục luôn đưa phần tìm kiếm, bộ lọc và lưới kết quả lên ngay dưới Hero; nội dung giới thiệu, khối nổi bật phụ và hỏi đáp đặt bên dưới. Toàn bộ các trang công khai (`/du-lich`, `/am-thuc`, `/luu-tru`, `/san-pham`, `/ocop`, `/dia-diem`, `/le-hoi`, `/su-kien`, `/khu-vuc/[area]`, `/lich-trinh`, `/tuyen-duong`, `/theo-mua`) loại bỏ hoàn toàn `<CatalogSpotlight>`, `<CatalogInterstitial>`, `.catalog-divider`, tiêu đề nghiêng trang trí thừa, huy hiệu giả lập (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.almanac-route`), dải trang trí Hero không tương tác (`.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`), dải ngắt giữa lưới (`.cuisine-divider`), và dòng trạng thái lặp (`.catalog-route-trace`).
+1. **Rõ ràng trước, trang trí sau (Catalog-First):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Trang danh mục luôn đưa phần tìm kiếm, bộ lọc và lưới kết quả lên ngay dưới Hero; nội dung giới thiệu, khối nổi bật phụ và hỏi đáp đặt bên dưới. Toàn bộ các trang công khai (`/du-lich`, `/am-thuc`, `/luu-tru`, `/san-pham`, `/ocop`, `/dia-diem`, `/le-hoi`, `/su-kien`, `/khu-vuc/[area]`, `/kham-pha/[interest]`, `/xa-phuong/[id]`, `/lich-trinh`, `/tuyen-duong`, `/theo-mua`, `/huong-dan`, `/lien-he`, `/danh-ba`, `/tim-kiem`) loại bỏ hoàn toàn `<CatalogSpotlight>`, `<CatalogInterstitial>`, `.catalog-divider`, tiêu đề nghiêng trang trí thừa, huy hiệu giả lập (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.almanac-route`), dải và họa tiết SVG Hero không tương tác (`.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`, `.bm-motif`, `.wp-hero-motif`), hào quang icon cắt hình (`.int-halo-*`, `.empty-hint-halo`), dải ngắt giữa lưới (`.cuisine-divider`, `.int-grid-divider`), dấu ngoặc sai chuẩn (`„`) và dòng trạng thái lặp (`.catalog-route-trace`).
 2. **Tiếng Việt phổ thông chuẩn mực & Anti AI Slop:** Ngôn ngữ ngắn gọn, chính xác, tự nhiên như người địa phương sử dụng hằng ngày. Cấm từ sáo rỗng, sến súa, emoji thay thế icon điều hướng, gradient màu tím/cyan SaaS hoặc biểu tượng lấp lánh (sparkle).
 3. **Sụp đổ thanh lịch (CLAUDE §1.7):** Khi dữ liệu phụ trợ (thời tiết, cộng đồng, API ngoài) chưa sẵn sàng, giao diện thu gọn hoặc hiển thị trạng thái trung thực — tuyệt đối không bịa số liệu, không đánh giá giả.
 4. **Tính bất biến dữ liệu (B1, B6, B7):** Cơ sở dữ liệu sản xuất `agent/data/vinhlong360.db` và `web/data.json` luôn ở trạng thái chỉ đọc (read-only), giữ nguyên mã băm SHA-256.
@@ -127,7 +127,7 @@ Giới hạn đúng **2 họ chữ tiếng Việt chính** (tự host qua `@nuxt
 
 1. **Khung điều hướng (`layouts/default.vue`):** Thanh đầu trang gọn nhẹ, 1 hàng điều hướng chính trên desktop + thanh đáy trên mobile, tích hợp khay tìm kiếm (`SearchDrawer.vue`) và tùy chọn giao diện/trợ năng rõ ràng.
 2. **Trang chủ (`pages/index.vue`):** Hero gọn tập trung vào thanh tìm kiếm đa tiêu chí, lối tắt chuyên mục, một thẻ điểm đến tiêu điểm (`HomeFeatureDossier.vue`), khối giới thiệu tuyển chọn (`HomeCuratedShowcase.vue`), gợi ý chọn nhanh, lịch sự kiện/mùa vụ và cộng đồng.
-3. **Danh mục, Hub chuyên mục & Chi tiết (`du-lich`, `am-thuc`, `luu-tru`, `san-pham`, `ocop`, `dia-diem`, `le-hoi`, `su-kien`, `khu-vuc/[area]`, `lich-trinh`, `tuyen-duong`, `theo-mua`, `dia-diem/[id]`, `bai-viet/[id]`):** Bố cục ưu tiên tra cứu (**Hero gọn → Thanh tìm kiếm & bộ lọc → Lưới kết quả**), phần giải thích ngữ cảnh và FAQ đặt bên dưới lưới; không chèn spotlight/interstitial/divider/strip trang trí dư thừa; đối chiếu nguồn tin minh bạch, hình ảnh đúng tỉ lệ (`CLS <= 0.1`).
+3. **Danh mục, Hub chuyên mục & Chi tiết (`du-lich`, `am-thuc`, `luu-tru`, `san-pham`, `ocop`, `dia-diem`, `le-hoi`, `su-kien`, `khu-vuc/[area]`, `kham-pha/[interest]`, `xa-phuong/[id]`, `lich-trinh`, `tuyen-duong`, `theo-mua`, `dia-diem/[id]`, `bai-viet/[id]`):** Bố cục ưu tiên tra cứu (**Hero gọn → Thanh tìm kiếm & bộ lọc → Lưới kết quả**), phần giải thích ngữ cảnh và FAQ đặt bên dưới lưới; không chèn spotlight/interstitial/divider/strip/motif SVG trang trí dư thừa; đối chiếu nguồn tin minh bạch, hình ảnh đúng tỉ lệ (`CLS <= 0.1`).
 4. **Bản đồ & Lịch trình (`ban-do`, `tuyen-duong`, `tao-lich-trinh`, `lich-trinh/[id]`):** Bản đồ tràn khung nhìn cùng thanh công cụ dễ với tay, lịch trình hỗ trợ xem nhanh và in/tải thẻ hành trình (`PocketPassModal.vue`).
 5. **Trang lỗi (`error.vue`):** Thông báo trực tiếp nguyên nhân (`Không tìm thấy trang` / `Tạm thời không tải được trang`), một ô tìm kiếm nhanh (cho 404), một lưới 4 lối đi chính không trùng lặp, nút `Về trang chủ` duy nhất và tùy chọn xem thông tin ngoại tuyến (`OfflineTerroirPanel.vue`).
 6. **Hiệu năng & Cổng kiểm định:** Tổng CSS gzip duy trì gọn nhẹ dưới ngưỡng ngân sách (`bundle-budget.json`), đảm bảo 0 lỗi `typecheck`, `run_hard.py --all` sạch, `check-tri-region-color-debt.mjs` = 0 nợ, và `check:public-accessibility` đạt chuẩn không vi phạm.

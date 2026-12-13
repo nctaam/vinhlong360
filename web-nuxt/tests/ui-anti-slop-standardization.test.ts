@@ -1368,7 +1368,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 28: enforces DESIGN.md v3.2 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.2"')
+    expect(designMd).toMatch(/version:\s*"3\.[23]"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1407,5 +1407,48 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(catalogCss).toMatch(/\.afl-remove\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s)
     expect(catalogCss).toMatch(/\.afl-clear-all\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s)
     expect(readWeb('assets/css/events.css')).not.toContain('.etiquette-box')
+  })
+
+  it('Stage 29: enforces DESIGN.md v3.3 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.3"')
+
+    const collectPublicPages = (dir: string): string[] => {
+      const out: string[] = []
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name)
+        const rel = relative(root, full).replace(/\\/g, '/')
+        if (entry.isDirectory()) {
+          if (rel === 'pages/admin') continue
+          out.push(...collectPublicPages(full))
+        } else if (entry.name.endsWith('.vue')) {
+          out.push(rel)
+        }
+      }
+      return out
+    }
+
+    const publicPages = collectPublicPages(resolve(root, 'pages'))
+    expect(publicPages.length).toBeGreaterThan(20)
+    for (const relPath of publicPages) {
+      const src = readWeb(relPath)
+      expect(src, `${relPath} must not contain bm-motif`).not.toContain('bm-motif')
+      expect(src, `${relPath} must not contain wp-hero-motif`).not.toContain('wp-hero-motif')
+      expect(src, `${relPath} must not contain int-grid-divider`).not.toContain('int-grid-divider')
+      expect(src, `${relPath} must not contain int-halo-`).not.toContain('int-halo-')
+      expect(src, `${relPath} must not contain empty-hint-halo`).not.toContain('empty-hint-halo')
+      expect(src, `${relPath} must not contain non-Vietnamese opening quote „`).not.toContain('„')
+    }
+
+    expect(readWeb('pages/du-lich.vue')).not.toContain('nhịp hành trình')
+    expect(readWeb('pages/tao-lich-trinh.vue')).not.toContain('tạo hành trình')
+    expect(readWeb('pages/tim-kiem.vue')).toContain('“{{ q }}”')
+
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).not.toContain('.type-pill')
+    expect(catalogCss).not.toContain('.region-window')
+    const darkOverridesCss = readWeb('assets/css/dark-overrides.css')
+    expect(darkOverridesCss).not.toContain('.type-pill')
+    expect(darkOverridesCss).not.toContain('.type-name')
   })
 })

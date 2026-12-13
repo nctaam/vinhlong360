@@ -187,7 +187,7 @@
           <EmptyState
             icon-name="compass"
             title="Chưa có điểm dừng nào"
-            message="Chọn điểm đến từ danh sách bên trái hoặc tìm kiếm để bắt đầu tạo hành trình."
+            message="Chọn điểm đến từ danh sách bên trái hoặc tìm kiếm để bắt đầu lập lịch trình."
           />
         </div>
 

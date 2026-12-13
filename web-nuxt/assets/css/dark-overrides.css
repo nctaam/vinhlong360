@@ -148,7 +148,3 @@ html[data-high-contrast="true"].dark {
 .dark .quick-pick-count { background: rgba(var(--color-action-rgb), .18); color: var(--ink); }
 .dark .quick-pick.active .quick-pick-count,
 .dark .quick-pick:hover .quick-pick-count { background: rgba(var(--color-action-rgb), .28); }
-.dark .type-pill { background: rgba(var(--color-action-rgb), .16); border-color: rgba(var(--color-action-rgb), .3); }
-.dark .type-pill:hover { background: rgba(var(--color-action-rgb), .24); }
-.dark .type-count { color: var(--ink); }
-.dark .type-name { color: var(--muted); }

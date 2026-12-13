@@ -181,7 +181,7 @@ describe('Luồng người dùng: tìm kiếm', () => {
     const results = wrapper.get('[data-map-list-surface]')
     expect(results.text()).toContain('Gốm đỏ Mang Thít')
     expect(results.get('a.card-body-link').attributes('href')).toBe('/dia-diem/gom-do-mang-thit')
-    expect(wrapper.text()).toContain('„gốm"')
+    expect(wrapper.text()).toContain('“gốm”')
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.find('.empty-state').exists()).toBe(false)
   })
