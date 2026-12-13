@@ -56,9 +56,6 @@
       </div>
     </section>
 
-    <!-- Spotlight -->
-    <CatalogSpotlight :items="allEvents" color-recipe="tri-region-v1" />
-
     <!-- Register toggle: contemporary (sự kiện, here) vs ancestral (lễ hội) — amber ↔ leaf -->
     <section class="block reveal">
       <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
@@ -122,11 +119,6 @@
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="catalog-divider">
-      <span class="catalog-divider-text">Duyệt tất cả</span>
-    </div>
-
     <!-- Controls + Content -->
     <section class="block reveal" aria-label="Duyệt tất cả sự kiện">
     <div class="controls">
@@ -140,8 +132,24 @@
         aria-label="Lọc theo trạng thái"
         @update:model-value="v => statusFilter = v[0] || 'all'"
       />
-      <!-- declutter-2 A5: FilterChips khu-vực đã bỏ — quick-picks blob là 1 đường
-           filter khu vực duy nhất. -->
+      <div v-if="q.trim() || statusFilter !== 'upcoming' || areaFilter !== 'all'" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
+        <span class="afl-heading">Đang lọc:</span>
+        <div class="afl-chips">
+          <span v-if="q.trim()" class="afl-chip">
+            <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
+            <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <span v-if="statusFilter !== 'upcoming'" class="afl-chip">
+            <span class="afl-text">{{ statusFilterOptions.find(o => o.key === statusFilter)?.label || statusFilter }}</span>
+            <button type="button" class="afl-remove" aria-label="Bỏ lọc trạng thái" @click="statusFilter = 'upcoming'"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <span v-if="areaFilter !== 'all'" class="afl-chip">
+            <span class="afl-text">{{ AREA_META[areaFilter]?.name || areaFilter }}</span>
+            <button type="button" class="afl-remove" aria-label="Bỏ lọc khu vực" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <button type="button" class="afl-clear-all" @click="statusFilter = 'upcoming'; areaFilter = 'all'; q = ''">Xóa tất cả</button>
+        </div>
+      </div>
     </div>
 
     <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">

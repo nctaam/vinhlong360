@@ -10,11 +10,10 @@
       :data-area-tone="areaTone"
       :style="areaTint"
     >
-      <span class="area-hero-bloom" aria-hidden="true"></span>
       <div class="catalog-hero-inner">
         <IconLine :name="areaMeta.icon" class="catalog-hero-icon" />
         <div>
-          <span class="area-eyebrow dateline-eyebrow">Khu vực {{ areaMeta.name }} · {{ PROVINCE_CONFIG.identity.provinceFullName }} hợp nhất (trước {{ PROVINCE_CONFIG.identity.mergedDate }})</span>
+          <span class="area-eyebrow dateline-eyebrow">Khu vực {{ areaMeta.name }} · {{ PROVINCE_CONFIG.identity.provinceFullName }}</span>
           <h1>{{ areaMeta.name }}</h1>
           <p>{{ areaMeta.blurb }}</p>
         </div>
@@ -30,9 +29,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Spotlight -->
-    <CatalogSpotlight :items="entities" color-recipe="tri-region-v1" />
 
     <!-- Error state -->
     <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
@@ -86,20 +82,7 @@
       <p v-for="(p, i) in areaEditorial.paragraphs" :key="i">{{ p }}</p>
     </section>
 
-    <!-- Interstitial -->
-    <CatalogInterstitial
-      v-if="typeStats.length"
-      :fact="`${areaMeta?.name} quy tụ ${typeStats.length} loại hình khác nhau — từ trải nghiệm miệt vườn đến ẩm thực, lưu trú và làng nghề.`"
-      icon-name="compass"
-      variant="warm"
-      :links="[
-        { to: `/du-lich?vung=${areaKey}`, label: `Du lịch ${areaMeta?.name}` },
-        { to: `/san-pham?vung=${areaKey}`, label: 'Đặc sản vùng' },
-      ]"
-    />
-
-    <!-- Wards — declutter-3 T12: thu gọn sau <details>, giữ toàn bộ link hub-spoke
-         /xa-phuong/* trong DOM cho crawler (SEO-caution, không xoá) -->
+    <!-- Wards — collapse index while keeping links in DOM -->
     <section v-if="wards.length" class="block band reveal">
       <details class="wards-fold">
         <summary class="wards-summary">
@@ -112,8 +95,7 @@
       </details>
     </section>
 
-    <!-- Full grid (progressive loading) — declutter-3 T12: bỏ catalog-divider "Tất cả N mục";
-         full grid GIỮ nguyên (D8: restaurant/cafe/place/facility ~430e chỉ có ở đây) -->
+    <!-- Full grid (progressive loading) -->
     <section v-if="entities.length" class="block reveal">
       <div class="grid grid--asymmetric">
         <EntityCard v-for="e in visibleEntities" :key="e.id" :entity="e" />
@@ -404,12 +386,6 @@ if (areaMeta) {
 .load-more-wrap { display: flex; justify-content: center; margin-top: var(--space-6); }
 .see-all-count { font-size: var(--text-sm); color: var(--muted); }
 
-/* ── SIGNATURE: Regional identity hero bloom ──────────────────────────────
-   A radial wash keyed to the region's own colour (--AREA-rgb, set inline per
-   area) layered over the shared catalog-hero gradient/motif so each region
-   feels "owned" by its colour without overwriting the global motif layer.
-   Sits below the text/stats (catalog-hero-inner / catalog-stats are z-index 1
-   per catalog.css). Decorative only. */
 .area-hero { --AREA-rgb: var(--color-brand-rgb); }
 /* CE2 editorial hero refinement (scoped to region hero only — does NOT touch the shared
    .catalog-hero used by /kham-pha): drop the emoji glyph — it's redundant decoration on a
@@ -475,28 +451,11 @@ if (areaMeta) {
 .cat-area-vinh-long { --area-img: url(/img/area-vinh-long.webp); }
 .cat-area-ben-tre   { --area-img: url(/img/area-ben-tre.webp); }
 .cat-area-tra-vinh  { --area-img: url(/img/area-tra-vinh.webp); }
-.cat-area-vinh-long .area-hero-bloom, .cat-area-ben-tre .area-hero-bloom, .cat-area-tra-vinh .area-hero-bloom { display: none; }
 .cat-area-vinh-long h1, .cat-area-ben-tre h1, .cat-area-tra-vinh h1 { color: var(--white); text-shadow: var(--shadow-text-heavy); }
 .cat-area-vinh-long p, .cat-area-ben-tre p, .cat-area-tra-vinh p { color: rgba(var(--white-rgb),.92); text-shadow: var(--shadow-text); }
 .cat-area-vinh-long .area-stats .stat-num, .cat-area-ben-tre .area-stats .stat-num, .cat-area-tra-vinh .area-stats .stat-num { color: var(--white); }
 .cat-area-vinh-long .area-stats .stat-label, .cat-area-ben-tre .area-stats .stat-label, .cat-area-tra-vinh .area-stats .stat-label { color: rgba(var(--white-rgb),.82); }
 .cat-area-vinh-long .area-stats .stat-item, .cat-area-ben-tre .area-stats .stat-item, .cat-area-tra-vinh .area-stats .stat-item { background: transparent; border-color: rgba(var(--white-rgb),.28); }
-
-.area-hero-bloom {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 80% at 6% -10%, rgba(var(--AREA-rgb), .12), transparent 60%),
-    linear-gradient(to bottom, transparent 55%, rgba(var(--black-rgb), .05) 100%);
-}
-.dark .area-hero-bloom {
-  background:
-    radial-gradient(120% 80% at 6% -10%, rgba(var(--AREA-rgb), .18), transparent 60%),
-    linear-gradient(to bottom, transparent 55%, rgba(var(--black-rgb), .18) 100%);
-}
-/* a touch more breathing room around the regional emoji + text on phones */
 @media (max-width: 640px) {
   .area-hero { padding-bottom: var(--space-6); }
 }

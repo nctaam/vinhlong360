@@ -22,19 +22,6 @@
           <span class="stat-label">{{ a.name }}</span>
         </div>
       </div>
-
-      <!-- Signature: day-arc strip — dawn→noon→dusk gradient with 4 fixed
-           time-of-day marks. Thesis visual: "chọn một hình dạng ngày phù hợp
-           với bạn" made literal before a single word of copy is read.
-           Horizontal + time-of-day axis — distinct from tuyen-duong's vertical
-           per-card .route-rail (which plots a path, not a day's rhythm). -->
-      <div class="day-arc day-arc-strip" role="img" aria-label="Dải màu tượng trưng nhịp một ngày: sáng sớm, trưa, chiều, hoàng hôn">
-        <span class="day-arc-track" aria-hidden="true"></span>
-        <span v-for="m in DAY_MARKS" :key="m.key" class="day-arc-mark" :style="{ left: m.pct + '%' }">
-          <span class="day-arc-glyph" aria-hidden="true"><IconLine :name="m.icon" /></span>
-          <span class="day-arc-label">{{ m.label }}</span>
-        </span>
-      </div>
     </section>
 
     <!-- Mode Tabs + Quick Saved Plans Trigger -->
@@ -134,11 +121,6 @@
          là NHỊP NGÀY (pace-chips); chip-row khu vực trong controls là 1 đường filter
          khu vực duy nhất. countByArea giữ (hero areaCounts dùng). -->
 
-    <!-- Divider -->
-    <div class="catalog-divider">
-      <span class="catalog-divider-text">Lịch trình gợi ý</span>
-    </div>
-
     <!-- Suggested itineraries -->
     <section ref="gridSection" class="block reveal">
       <div class="controls">
@@ -214,18 +196,6 @@
       <p>Có thể kết hợp nhiều lịch trình hoặc tuỳ chỉnh — bỏ bớt điểm dừng, thêm điểm mới, thay đổi thứ tự. Tất cả lịch trình đều miễn phí và có thể lưu vào tài khoản để xem lại khi đi.</p>
     </section>
 
-    <!-- Interstitial -->
-    <CatalogInterstitial
-      v-if="itineraries?.length"
-      fact="Mỗi lịch trình được thiết kế dựa trên kinh nghiệm thực tế — lưu vào tài khoản để xem lại khi đi."
-      icon-name="bulb"
-      :links="[
-        { to: '/tao-lich-trinh', label: 'Tự tạo lịch trình' },
-        { to: '/du-lich', label: 'Khám phá du lịch' },
-      ]"
-    />
-
-
     <!-- Cross-links -->
     <CatalogCrossLinks />
   </div>
@@ -274,15 +244,6 @@ function clearAllFilters() {
 }
 
 useFilterUrl({ vung: areaFilter, nhip: paceFilter }, { vung: 'all', nhip: 'all' })
-
-// ── Day-arc strip (signature ambient device, §10) — 4 fixed time-of-day
-// marks, no per-stop data on the list page (that's the detail page's job).
-const DAY_MARKS = [
-  { key: 'dawn', icon: 'cloud-sun', label: 'Sáng sớm', pct: 6 },
-  { key: 'noon', icon: 'sun', label: 'Trưa', pct: 37 },
-  { key: 'afternoon', icon: 'cloud', label: 'Chiều', pct: 68 },
-  { key: 'dusk', icon: 'haze', label: 'Hoàng hôn', pct: 94 },
-]
 
 // ── Pace chips — "how much time do you have" as the first filter axis,
 // computed client-side from itinerary.duration string heuristics (no schema
@@ -414,47 +375,8 @@ useHead(() => ({
   text-align: center;
   color: var(--muted);
 }
-/* ══════════════════════════════════════════════════════════════════════
-   Day-arc strip — signature moment (§10). Dawn→noon→dusk gradient with 4
-   fixed time-of-day marks, sitting under the masthead as an ambient thesis
-   visual: "chọn một hình dạng ngày phù hợp với bạn" made literal. Horizontal
-   axis reads time-of-day, distinct from tuyen-duong's vertical per-card
-   .route-rail (which plots a route path). Reused populated on the detail
-   page's hero as .day-arc-hero (real per-stop dots).
-   ══════════════════════════════════════════════════════════════════════ */
-/* Local eyebrow — events.css's shared .dateline-eyebrow is page-scoped to
-   le-hoi/su-kien only (not global), so this page carries its own copy of the
-   same recipe rather than importing shared CSS out of scope. */
-.itin-eyebrow {
-  display: block; font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: var(--weight-bold);
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted);
-  margin: 0 0 var(--space-2);
-}
 .itin-mode-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin: var(--space-5) 0 var(--space-4); }
 .day-arc-title { font-family: var(--font-editorial); }
-.day-arc { position: relative; margin-top: var(--space-6); height: 56px; }
-.day-arc-track {
-  position: absolute; left: 0; right: 0; top: 18px; height: 3px; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(90deg,
-    var(--color-material-river) 0%,
-    color-mix(in srgb, var(--color-material-river) 40%, var(--color-material-amber) 60%) 30%,
-    var(--color-material-amber) 50%,
-    color-mix(in srgb, var(--color-material-amber) 45%, var(--color-material-clay) 55%) 72%,
-    var(--color-material-clay) 100%);
-  /* one-time left-to-right draw-on, "a day unfolding" (§5) */
-  transform-origin: left center;
-  animation: dayArcDraw .6s var(--ease-out-expo) both;
-  animation-delay: .1s;
-}
-@keyframes dayArcDraw { from { transform: scaleX(0); } }
-.day-arc-mark { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.day-arc-glyph {
-  display: flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; font-size: .78rem; line-height: 1;
-  background: var(--card); border-radius: 50%; box-shadow: var(--shadow-xs);
-}
-.day-arc-label { font-size: var(--text-2xs); color: var(--muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); white-space: nowrap; }
-.dark .day-arc-glyph { box-shadow: 0 1px 3px rgba(var(--black-rgb),.4); }
 
 /* ── Pace chips — "how much time do you have," the first filter axis ── */
 .pace-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -538,11 +460,5 @@ useHead(() => ({
   .saved-row .card:hover, .saved-row .card:active, .js-item:hover, .js-item:active,
   .saved-cta .btn:active, .block-cta .btn:active, .catalog-hero .stat-item:hover,
   .pace-chip:hover, .pace-chip:active { transform: none; }
-  .day-arc-track { animation: none; transform: none; }
-}
-
-@media (max-width: 640px) {
-  .day-arc-label { display: none; }
-  .day-arc { height: 40px; }
 }
 </style>

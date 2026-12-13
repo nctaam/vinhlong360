@@ -327,18 +327,6 @@
 .dark .register-toggle { background: rgba(var(--white-rgb), .05); }
 .dark .register-toggle-tab.is-active { background: var(--card); }
 
-/* ── Etiquette callout ("Đi lễ hội — cần biết gì?" — Open Left-Rule Editorial Callout) ── */
-.etiquette-box {
-  margin: var(--space-4) 0 0;
-  padding: var(--space-3) 0 var(--space-3) var(--space-4);
-  background: transparent;
-  border: 0;
-  border-inline-start: 2px solid var(--color-success);
-  border-radius: 0;
-}
-.etiquette-box p { margin: 0; font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--ink-secondary); }
-.etiquette-box strong { font-family: var(--font-editorial); color: var(--ink); }
-
 /* ── ical bulk-subscribe button ── */
 .ical-bulk-btn {
   display: inline-flex;

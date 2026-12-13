@@ -56,9 +56,6 @@
       </div>
     </section>
 
-    <!-- Spotlight nổi bật -->
-    <CatalogSpotlight :items="allEvents" color-recipe="tri-region-v1" />
-
     <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time,
          not a horizontal scroll-row — a calendar of upcoming ritual time deserves
          the same narrative weight as an itinerary. -->
@@ -135,11 +132,6 @@
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="catalog-divider">
-      <span class="catalog-divider-text">Duyệt tất cả</span>
-    </div>
-
     <!-- Controls + Content -->
     <section ref="controlsSection" class="block reveal" aria-label="Duyệt tất cả lễ hội">
     <div class="controls">
@@ -157,7 +149,7 @@
         <span class="afl-heading">Đang lọc:</span>
         <div class="afl-chips">
           <span v-if="q.trim()" class="afl-chip">
-            <span class="afl-text">Tìm: "{{ q.trim() }}"</span>
+            <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
             <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
           </span>
           <span v-if="statusFilter !== 'all'" class="afl-chip">
@@ -263,32 +255,18 @@
     </template>
     </section>
 
-    <!-- Editorial: le-hoi's strongest asset, elevated with pull-quote treatment
-         so the strongest lines aren't buried in dense paragraph body text. -->
+    <!-- Editorial -->
     <section v-once class="page-article reveal">
       <div class="sediment-head sediment-head-first"><h2>Văn hoá lễ hội Vĩnh Long</h2></div>
-      <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi giao thoa của ba nền văn hoá: Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt với nhiều sắc thái văn hoá đa dạng.</p>
-      <blockquote class="pull-quote">
-        Từ đình miếu Kinh ven sông đến chùa Khmer tháp nhọn, từ hội quán Hoa treo đèn lồng đến giỗ kỵ danh nhân — lễ hội ở đây không chỉ là dịp vui mà là sợi dây kết nối cộng đồng qua nhiều thế hệ.
-      </blockquote>
-
-      <!-- Ba dòng lễ hội: makes the tri-ethnic framing visible at a glance -->
-      <div class="etiquette-box">
-        <p><strong>Ba dòng lễ hội, một vùng đất</strong> — đình Kinh giữ lịch theo năm âm lịch, chùa Khmer giữ lịch theo trăng tròn, hội quán Hoa giữ lịch theo phường hội. Ba cách đếm ngày, cùng chảy trên một dòng Cửu Long.</p>
-      </div>
+      <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi hội tụ lễ hội truyền thống của ba cộng đồng Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt từ đình miếu ven sông, chùa Khmer đến hội quán và các dịp giỗ kỵ danh nhân.</p>
 
       <div class="sediment-head"><h2>Lễ hội tiêu biểu</h2></div>
       <p><strong>Lễ Kỳ Yên</strong> là lễ hội phổ biến nhất, tổ chức tại đình làng khắp vùng vào đầu năm âm lịch, cầu cho mưa thuận gió hoà, mùa màng bội thu.</p>
-      <blockquote class="pull-quote">
-        Ok Om Bok — lễ Cúng Trăng của người Khmer vùng Trà Vinh (trước 7-2025), tổ chức vào rằm tháng 10 âm lịch với thả đèn nước tại Ao Bà Om và đua ghe ngo trên sông Long Bình.
-        <cite>— Ban biên tập vinhlong360 · Lễ hội truyền thống</cite>
-      </blockquote>
+      <p><strong>Lễ Ok Om Bok</strong> (lễ Cúng Trăng của người Khmer vùng Trà Vinh trước 7-2025) diễn ra vào rằm tháng 10 âm lịch với nghi thức thả đèn nước tại Ao Bà Om và đua ghe ngo trên sông Long Bình.</p>
       <p><strong>Lễ Nghinh Ông</strong> diễn ra ở các vùng ven biển, tri ân Cá Ông (cá voi) — vị thần bảo hộ ngư dân. Ngoài ra còn có các lễ giỗ danh nhân như lễ giỗ cụ Phan Thanh Giản tại Văn Thánh Miếu, lễ giỗ danh nhân Nguyễn Đình Chiểu, lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn, cùng nhiều ngày hội nông nghiệp như Hội trái cây ngon, Ngày hội Thanh trà. Mỗi lễ hội thường kéo dài 2–3 ngày với phần lễ trang nghiêm và phần hội sôi nổi.</p>
 
       <div class="sediment-head"><h2>Đi lễ hội — cần biết gì?</h2></div>
-      <div class="etiquette-box">
-        <p>Hầu hết lễ hội truyền thống mở cửa tự do, không thu phí. Trang phục lịch sự khi vào khu vực chánh điện hoặc chánh đường. Nếu đến chùa Khmer, nên bỏ giày dép trước khi vào và tránh chạm đầu người khác. Thời gian tốt nhất để xem nghi lễ chính thường là buổi sáng; phần hội chợ, văn nghệ diễn ra chiều và tối.</p>
-      </div>
+      <p>Hầu hết lễ hội truyền thống mở cửa tự do, không thu phí. Trang phục lịch sự khi vào khu vực chánh điện hoặc chánh đường. Nếu đến chùa Khmer, nên bỏ giày dép trước khi vào và tránh chạm đầu người khác. Thời gian tốt nhất để xem nghi lễ chính thường là buổi sáng; phần hội chợ, văn nghệ diễn ra chiều và tối.</p>
     </section>
 
     <!-- Cross-links -->

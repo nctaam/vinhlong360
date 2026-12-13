@@ -1312,9 +1312,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/components.css')).not.toContain('.why-this-control')
   })
 
-  it('Stage 27: enforces DESIGN.md v3.1 Catalog-First architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
+  it('Stage 27: enforces DESIGN.md Catalog-First architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.1"')
     expect(designMd).toContain('Catalog-First')
 
     // Catalog-First: search input must precede .page-article in source order on reordered catalogs
@@ -1365,5 +1364,48 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/dossier.css')).not.toContain('.dossier-line-item')
     expect(readWeb('assets/css/shell.css')).not.toContain('.tide-pulse-rong')
     expect(readWeb('assets/css/base.css')).not.toContain('.topbar-inner')
+  })
+
+  it('Stage 28: enforces DESIGN.md v3.2 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.2"')
+
+    const collectPublicPages = (dir: string): string[] => {
+      const out: string[] = []
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name)
+        const rel = relative(root, full).replace(/\\/g, '/')
+        if (entry.isDirectory()) {
+          if (rel === 'pages/admin') continue
+          out.push(...collectPublicPages(full))
+        } else if (entry.name.endsWith('.vue')) {
+          out.push(rel)
+        }
+      }
+      return out
+    }
+
+    const publicPages = collectPublicPages(resolve(root, 'pages'))
+    expect(publicPages.length).toBeGreaterThan(20)
+    for (const relPath of publicPages) {
+      const src = readWeb(relPath)
+      expect(src, `${relPath} must not use <CatalogSpotlight`).not.toContain('<CatalogSpotlight')
+      expect(src, `${relPath} must not use <CatalogInterstitial`).not.toContain('<CatalogInterstitial')
+      expect(src, `${relPath} must not contain catalog-divider`).not.toContain('catalog-divider')
+    }
+
+    expect(readWeb('pages/lich-trinh/index.vue')).not.toContain('day-arc-strip')
+    expect(readWeb('pages/tuyen-duong.vue')).not.toContain('route-vignette')
+    expect(readWeb('pages/tuyen-duong.vue')).not.toContain('Tiếp tục hành trình Vĩnh Long của bạn')
+    expect(readWeb('pages/khu-vuc/[area].vue')).not.toContain('area-hero-bloom')
+    expect(readWeb('pages/le-hoi.vue')).not.toContain('etiquette-box')
+    expect(readWeb('pages/le-hoi.vue')).not.toContain('Ba dòng lễ hội')
+    expect(readWeb('pages/le-hoi.vue')).toContain('Tìm: “{{ q.trim() }}”')
+
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).not.toContain('.catalog-divider')
+    expect(catalogCss).toMatch(/\.afl-remove\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s)
+    expect(catalogCss).toMatch(/\.afl-clear-all\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s)
+    expect(readWeb('assets/css/events.css')).not.toContain('.etiquette-box')
   })
 })

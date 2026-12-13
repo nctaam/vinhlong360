@@ -56,9 +56,6 @@
       </div>
     </section>
 
-    <!-- Spotlight nổi bật (entity đang mùa có summary dài nhất) -->
-    <CatalogSpotlight :items="inSeasonItems" color-recipe="tri-region-v1" />
-
     <!-- Month selector — the ring above is now the primary control; this grid
          stays as a compact, scannable fallback (mobile / no-JS-hover users). -->
     <section class="block reveal">
@@ -196,13 +193,9 @@
       <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 5–7:</strong> Cao điểm trái cây — sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
     </section>
 
-    <!-- Divider -->
-    <div v-if="ranked.length" class="catalog-divider">
-      <span class="catalog-divider-text">Tất cả đang mùa</span>
-    </div>
-
     <!-- Full grid -->
     <section v-if="ranked.length" class="block reveal">
+      <div class="sediment-head"><h2>Tất cả đang mùa</h2></div>
       <div class="grid grid--asymmetric">
         <div
           v-for="(e, i) in visibleRanked" :key="e.id"

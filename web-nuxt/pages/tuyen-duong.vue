@@ -21,23 +21,6 @@
           <span class="stat-label">khu vực</span>
         </div>
       </div>
-
-      <!-- Signature: map-vignette strip — spatial orientation before the list.
-           Tri-province silhouette line-art with a pin per route, positioned by
-           its area (x-band) so "these routes spread across 3 areas" reads at
-           a glance before any card text. -->
-      <div class="route-vignette" role="img" aria-label="Vị trí các tuyến đường khám phá khắp 124 xã, phường tỉnh Vĩnh Long">
-        <svg viewBox="0 0 640 90" preserveAspectRatio="none" aria-hidden="true" class="route-vignette-svg">
-          <path d="M0 46 Q 90 20 180 46 T 360 46 T 540 46 T 640 40" class="rv-river" />
-          <path d="M0 64 Q 100 78 220 60 T 440 66 T 640 58" class="rv-road" />
-        </svg>
-        <span v-for="r in ROUTES" :key="'pin-' + r.id" class="rv-pin" :class="`area-${r.area}`" :style="pinStyle(r)" :title="r.name">
-          <span class="rv-pin-dot" aria-hidden="true" />
-        </span>
-        <div class="rv-labels" aria-hidden="true">
-          <span>Trung tâm Vĩnh Long</span><span>Di sản Mang Thít</span><span>Cù lao An Bình &amp; Trà Ôn</span>
-        </div>
-      </div>
     </section>
 
     <div class="block">
@@ -144,7 +127,7 @@
     </section>
 
     <!-- Cross-links -->
-    <CatalogCrossLinks subtitle="Tiếp tục hành trình Vĩnh Long của bạn" />
+    <CatalogCrossLinks subtitle="Xem thêm chuyên mục liên quan" />
 
     <!-- Interactive Route Preview Modal -->
     <Teleport to="body">
@@ -346,24 +329,6 @@ const filtered = computed(() => {
 })
 
 useFilterUrl({ vung: areaFilter }, { vung: 'all' })
-
-// ── Map-vignette pin placement (§2.2) ──────────────────────────────────────
-// Positions each route pin along the tri-province strip by area band, so the
-// spatial spread reads before any card text. Pure presentation — no new data.
-const AREA_X_BAND: Record<string, [number, number]> = {
-  'vinh-long': [8, 34],
-  'ben-tre': [38, 64],
-  'tra-vinh': [68, 94],
-  'lien-vung': [20, 80],
-}
-function pinStyle(r: RouteDef) {
-  const [lo, hi] = AREA_X_BAND[r.area] || [20, 80]
-  // Deterministic spread within the band from the route id (stable across renders).
-  let h = 0
-  for (let i = 0; i < r.id.length; i++) h = (h * 31 + r.id.charCodeAt(i)) >>> 0
-  const pct = lo + (h % 1000) / 1000 * (hi - lo)
-  return { left: `${pct}%` }
-}
 
 // ── "Tuyến này hợp mùa nào?" (§2.5) ─────────────────────────────────────────
 // Cross-references a route's OWN copy (id / tips) against explicit month
@@ -667,43 +632,6 @@ useHead(() => {
    (§2.6). Reuses the existing .btn.btn-ghost system, just a warmer tint. ── */
 .route-contact-cta { color: var(--color-action); }
 .route-contact-cta:hover { background: var(--color-action-surface); }
-
-/* ── Signature: map-vignette strip (§2.2) — spatial orientation before the
-   list. Tri-province line-art with a pin per route positioned by area, so
-   "these routes spread across 3 areas" reads before any card text. ── */
-.route-vignette {
-  position: relative; height: 64px; margin-top: var(--space-6);
-  padding-top: var(--space-2);
-}
-.route-vignette-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
-.rv-river { fill: none; stroke: var(--color-material-river); stroke-width: 2; stroke-linecap: round; }
-.rv-road { fill: none; stroke: var(--color-material-clay); stroke-width: 1.5; stroke-linecap: round; opacity: .55; }
-.rv-pin {
-  position: absolute; top: 14px; width: 14px; height: 14px; transform: translateX(-50%);
-  display: flex; align-items: center; justify-content: center; cursor: default;
-}
-.rv-pin-dot {
-  width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card), var(--shadow-xs);
-  background: var(--color-action);
-}
-.rv-pin.area-vinh-long .rv-pin-dot { background: var(--color-material-clay); }
-.rv-pin.area-ben-tre .rv-pin-dot { background: var(--color-material-leaf); }
-.rv-pin.area-tra-vinh .rv-pin-dot { background: var(--color-material-river); }
-.rv-pin.area-lien-vung .rv-pin-dot { background: var(--color-material-clay); }
-.rv-labels {
-  position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between;
-  font-size: var(--text-2xs); color: var(--muted); text-transform: uppercase; letter-spacing: var(--tracking-caps);
-  font-weight: var(--weight-semibold); padding: 0 var(--space-1);
-}
-.dark .rv-river { stroke: var(--river-legacy-dark); }
-.dark .rv-road { stroke: var(--clay-400); }
-.dark .rv-pin.area-tra-vinh .rv-pin-dot { background: var(--river-legacy-dark); }
-.dark .rv-pin.area-lien-vung .rv-pin-dot { background: var(--clay-400); }
-.dark .rv-pin-dot { box-shadow: 0 0 0 2px var(--card), 0 1px 3px rgba(var(--black-rgb),.4); }
-@media (max-width: 640px) {
-  .route-vignette { height: 52px; }
-  .rv-labels { font-size: var(--text-2xs, 11px); }
-}
 
 /* ── Interactive Route Preview Modal ── */
 .route-preview-btn {

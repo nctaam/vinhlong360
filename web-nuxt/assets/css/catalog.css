@@ -710,21 +710,6 @@
    hydration is bounded to PAGE_SIZE cards at a time — perf audit P2) ── */
 .catalog-more { display: block; margin: var(--space-5) auto 0; }
 
-/* ── Catalog Divider ── */
-.catalog-divider {
-  display: flex; align-items: center; gap: var(--space-4);
-  margin: var(--space-8) 0 var(--space-4);
-}
-.catalog-divider::before, .catalog-divider::after {
-  content: ''; flex: 1; height: .5px; background: var(--line);
-}
-.catalog-divider-text {
-  font-size: var(--text-sm); font-weight: var(--weight-bold);
-  color: var(--color-brand); text-transform: uppercase; letter-spacing: var(--tracking-caps); white-space: nowrap;
-  background: var(--bg); padding: 0 var(--space-3);
-  transition: color .3s var(--ease-out);
-}
-
 /* ── Cross-links (bottom of catalog pages) ── */
 /* Editorial: "Khám phá thêm" cross-link head gets serif + phù-sa tick across all 14 catalog pages (audit fix) */
 .catalog-cross h2 {
@@ -1529,8 +1514,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: var(--radius-pill, 999px);
   border: none;
   background: transparent;
@@ -1566,7 +1551,9 @@
   font-weight: var(--weight-semibold);
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-control);
   transition: background .2s var(--ease-out);

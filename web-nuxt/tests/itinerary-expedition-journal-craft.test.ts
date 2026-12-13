@@ -92,10 +92,10 @@ describe('R1: Mekong Expedition Itinerary Builder & Pocket Field Journal (Moc 13
       expect(itinIndex).not.toContain("icon: '🌅'")
       expect(itinIndex).not.toContain("icon: '🌤️'")
       expect(itinIndex).not.toContain("icon: '🌇'")
-      expect(itinIndex).toContain("icon: 'cloud-sun'")
+      expect(itinIndex).not.toContain('day-arc-strip')
+      expect(itinIndex).toContain("icon: 'clock'")
       expect(itinIndex).toContain("icon: 'sun'")
-      expect(itinIndex).toContain("icon: 'cloud'")
-      expect(itinIndex).toContain("icon: 'haze'")
+      expect(itinIndex).toContain("icon: 'calendar'")
     })
 
     it('B1-3: handles single-stop or empty itinerary boundary gracefully in transit warnings', () => {
