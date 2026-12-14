@@ -2,10 +2,6 @@
   <section class="home-curated-showcase block reveal" :aria-label="showcaseCfg.ariaLabel" data-home-curated-showcase>
     <div class="home-curated-showcase__head section-head">
       <div class="sh-text">
-        <span class="home-curated-showcase__eyebrow" data-color-role="brand">
-          <IconLine name="landmark" aria-hidden="true" />
-          <span>{{ showcaseCfg.eyebrow }}</span>
-        </span>
         <h2>{{ showcaseCfg.title }}</h2>
         <p class="sh-sub">{{ showcaseCfg.subtitle }}</p>
       </div>
@@ -243,18 +239,6 @@ function onImgFallback(e: Event) {
   margin-inline: auto;
   padding-inline: var(--space-5);
   padding-block: clamp(var(--space-8), 5vw, var(--space-12));
-}
-
-.home-curated-showcase__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-brand);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  margin-block-end: var(--space-2);
 }
 
 .curated-filter-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }

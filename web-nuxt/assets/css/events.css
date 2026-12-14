@@ -73,11 +73,11 @@
   flex: 1;
   min-width: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--river-600), var(--amber-600) 52%, var(--clay-600));
+  background: var(--color-border);
   border-radius: var(--radius-pill, 999px);
-  opacity: .55;
+  opacity: 1;
 }
-.dark .lunar-ribbon-track { background: linear-gradient(90deg, var(--river-legacy-dark), var(--amber-500) 52%, var(--clay-400)); }
+.dark .lunar-ribbon-track { background: var(--color-border); }
 
 .lunar-ribbon-tick {
   position: absolute;

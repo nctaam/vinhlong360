@@ -6,9 +6,9 @@
     :data-freshness-status="status"
     :aria-label="meta.ariaLabel"
   >
-    <IconLine :name="meta.icon" aria-hidden="true" />
-    <span>{{ meta.label }}</span>
-    <span v-if="normalizedUpdatedLabel" class="freshness-line__updated">· {{ normalizedUpdatedLabel }}</span>
+    <IconLine :name="showOnlyDate ? 'clock' : meta.icon" aria-hidden="true" />
+    <span v-if="!showOnlyDate">{{ meta.label }}</span>
+    <span v-if="normalizedUpdatedLabel" class="freshness-line__updated">{{ showOnlyDate ? normalizedUpdatedLabel : `· ${normalizedUpdatedLabel}` }}</span>
   </span>
 </template>
 
@@ -30,6 +30,7 @@ const FRESHNESS_META = Object.freeze({
 
 const meta = computed(() => FRESHNESS_META[props.status])
 const normalizedUpdatedLabel = computed(() => props.updatedLabel.trim())
+const showOnlyDate = computed(() => props.status === 'unknown' && Boolean(normalizedUpdatedLabel.value))
 </script>
 
 <style scoped>

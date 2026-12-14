@@ -7,7 +7,7 @@
     :data-outdoor-contrast="outdoorContrast ? 'high' : undefined"
   >
     <header class="map-list-surface__toolbar">
-      <p aria-live="polite">{{ results.length }} kết quả · danh sách là nguồn đối chiếu chính</p>
+      <p aria-live="polite">{{ results.length }} kết quả</p>
       <div class="map-list-surface__toggle" role="group" aria-label="Chế độ kết quả">
         <button type="button" :aria-pressed="panel === 'list'" @click="emit('panel-change', 'list')">
           <IconLine name="list" aria-hidden="true" /> Danh sách

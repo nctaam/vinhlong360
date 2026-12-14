@@ -2,14 +2,14 @@
   <div class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]" :json-ld="true" />
 
-    <!-- Hero — Chợ phiên & Đặc sản Vĩnh Long -->
+    <!-- Hero — Đặc sản Vĩnh Long -->
     <section class="catalog-hero cat-product market-hero" aria-label="Giới thiệu sản phẩm">
       <div class="catalog-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="fruit" /></span>
         <div>
-          <p class="market-kicker">Phiên chợ · Tháng {{ currentMonth }}</p>
+          <p class="market-kicker">Đặc sản theo mùa · Tháng {{ currentMonth }}</p>
           <h1>{{ pc('hero_title') }}</h1>
-          <p class="market-subtitle">{{ pc('hero_subtitle') }}</p>
+          <p class="market-subtitle">{{ marketSubtitle }}</p>
         </div>
       </div>
       <div v-if="allEntities.length" class="catalog-stats market-stats">
@@ -120,7 +120,7 @@
       <NuxtLink to="/ocop" class="ocop-teaser-link">
         <span class="ocop-teaser-icon" aria-hidden="true"><IconLine name="star" /></span>
         <span class="ocop-teaser-copy">
-          Trong {{ allEntities.length }} đặc sản, có <strong>{{ ocopCount }} sản phẩm</strong> đạt chứng nhận OCOP — xem danh sách OCOP
+          Trong {{ allEntities.length }} đặc sản, có <strong>{{ ocopCount }} sản phẩm</strong> đạt chứng nhận OCOP. Xem danh sách OCOP
         </span>
         <IconLine name="arrow-right" class="ocop-teaser-arrow" aria-hidden="true" />
       </NuxtLink>
@@ -131,7 +131,7 @@
       <div class="seasonal-banner seasonal-banner-live">
         <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
         <div>
-          <h2 class="seasonal-banner-title">Chợ phiên tháng này</h2>
+          <h2 class="seasonal-banner-title">Đặc sản đang mùa tháng này</h2>
           <p>Trái cây và đặc sản đang vào vụ thu hoạch chính trong tháng.</p>
         </div>
         <span class="seasonal-banner-month" aria-hidden="true">Tháng {{ currentMonth }}</span>
@@ -144,20 +144,20 @@
     <!-- Editorial context below grid -->
     <section v-once class="page-article editorial-body reveal">
       <h2 class="sediment-head">Đặc sản vùng sông nước</h2>
-      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long — miệt vườn nằm trọn giữa hai nhánh sông Tiền, sông Hậu — góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh đặc biệt, hay bánh tráng Mỹ Lồng giòn xốp nướng than.</p>
-      <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm) — đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
+      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long (nằm giữa hai nhánh sông Tiền, sông Hậu) góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh đặc biệt, hay bánh tráng Mỹ Lồng giòn xốp nướng than.</p>
+      <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm), đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
 
       <h2 class="sediment-head">Mua gì, tháng nào?</h2>
-      <p>Trái cây ở đây có tính mùa vụ rõ rệt. <strong>Tháng 5–7</strong> là mùa sầu riêng, măng cụt, chôm chôm — thời điểm trái ngon nhất và giá tốt nhất. <strong>Tháng 8–10</strong> là mùa bưởi và cam, cũng là lúc mùa nước nổi mang về cá linh, bông điên điển. <strong>Tháng 12–2</strong> là mùa dưa hấu, dưa lê phục vụ Tết Nguyên đán. Dừa và các sản phẩm từ dừa (kẹo, dầu, nước cốt) có quanh năm.</p>
+      <p>Trái cây ở đây có tính mùa vụ rõ rệt. <strong>Tháng 5-7</strong> là mùa sầu riêng, măng cụt, chôm chôm với trái ngon và giá tốt nhất. <strong>Tháng 8-10</strong> là mùa bưởi và cam, cũng là lúc mùa nước nổi mang về cá linh, bông điên điển. <strong>Tháng 12-2</strong> là mùa dưa hấu, dưa lê phục vụ Tết Nguyên đán. Dừa và các sản phẩm từ dừa (kẹo, dầu, nước cốt) có quanh năm.</p>
 
       <h2 class="sediment-head">Sản phẩm OCOP</h2>
-      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia — hiếm và rất uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và góp phần tăng thu nhập cho nông dân địa phương.</p>
+      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia, hiếm và uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và góp phần tăng thu nhập cho nông dân địa phương.</p>
     </section>
 
     <CatalogFaqAccordion
       :items="PRODUCT_CATALOG_FAQS"
       title="Hỏi đáp đặc sản & quà quê Vĩnh Long"
-      kicker="Hỏi đáp · Cẩm nang phiên chợ"
+      kicker="Câu hỏi thường gặp"
     />
 
     <!-- Cross-links -->
@@ -175,6 +175,7 @@ const VI_COLLATOR = new Intl.Collator('vi')
 
 useReveal()
 const { f: pc } = usePageContent('san_pham')
+const marketSubtitle = computed(() => String(pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ', '))
 const currentMonth = new Date().getMonth() + 1
 
 const q = ref('')
@@ -366,9 +367,7 @@ useHead(() => {
    assets/css/catalog.css (was identical across du-lich/ocop/san-pham). */
 
 /* ══════════════════════════════════════════════════════════════════════
-   "Chợ phiên miệt vườn" — signature moment: month-alive hero + woven-basket
-   market texture. Scoped to this page only; kills the "twin collision" with
-   ocop.vue's calmer ledger register (concept 06-products.md §2/§10).
+   Seasonal product catalog layout — month-aware hero + calm surface register.
    ══════════════════════════════════════════════════════════════════════ */
 
 .market-hero { position: relative; }
@@ -397,22 +396,9 @@ useHead(() => {
   text-wrap: balance;
   overflow-wrap: break-word;
 }
-.market-stats { position: relative; padding-left: var(--space-4); }
-.market-stats::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 1.6em;
-  border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
-}
-.dark .market-stats::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.market-stats { position: relative; }
 
-/* Seasonal rail restyled as a "chợ phiên" horizontal shelf — subtle warm
-   market-stall backdrop band, CSS gradient only, not an image. */
+/* Seasonal highlight horizontal shelf — subtle warm backdrop band. */
 .market-shelf {
   background-image:
     linear-gradient(180deg, rgba(var(--color-brand-rgb), .05) 0%, transparent 60%),

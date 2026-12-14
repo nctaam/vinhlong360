@@ -7,7 +7,6 @@
       <div class="catalog-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="calendar" /></span>
         <div>
-          <span class="itin-eyebrow dateline-eyebrow">Lịch trình gợi ý · 124 xã, phường tỉnh Vĩnh Long</span>
           <h1 class="day-arc-title">Chọn một ngày ở Vĩnh Long</h1>
           <p>Tự lập lịch trình theo thời gian, sở thích hoặc chọn lộ trình gợi ý có sẵn tại Vĩnh Long.</p>
         </div>
@@ -17,10 +16,12 @@
           <CountUp :value="itineraries.length" class="stat-num" />
           <span class="stat-label">lịch trình</span>
         </div>
-        <div v-for="a in areaCounts" :key="a.key" class="stat-item">
-          <CountUp :value="a.count" class="stat-num" />
-          <span class="stat-label">{{ a.name }}</span>
-        </div>
+        <template v-if="areaCounts.length > 1">
+          <div v-for="a in areaCounts" :key="a.key" class="stat-item">
+            <CountUp :value="a.count" class="stat-num" />
+            <span class="stat-label">{{ a.name }}</span>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -123,8 +124,8 @@
 
     <!-- Suggested itineraries -->
     <section ref="gridSection" class="block reveal">
-      <div class="controls">
-        <div class="chip-row" role="group" aria-label="Lọc theo khu vực">
+      <div v-if="Object.keys(CURRENT_AREA_META).length > 1 || areaFilter !== 'all' || paceFilter !== 'all'" class="controls">
+        <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="chip-row" role="group" aria-label="Lọc theo khu vực">
           <button type="button" :class="['chip', { active: areaFilter === 'all' }]" :aria-pressed="areaFilter === 'all'" @click="areaFilter = 'all'">Tất cả</button>
           <button type="button"
             v-for="(meta, key) in CURRENT_AREA_META" :key="key"
@@ -191,9 +192,9 @@
 
     <!-- Editorial (placed below itinerary shelves so visual cards appear first) -->
     <section v-once class="page-article reveal">
-      <h2 class="sediment-head">Lịch trình có sẵn — đi ngay không cần lên kế hoạch</h2>
-      <p>Mỗi lịch trình được thiết kế dựa trên kinh nghiệm thực tế, sắp xếp các điểm đến theo thứ tự hợp lý về khoảng cách và thời gian. Bạn chỉ cần chọn lịch trình phù hợp với số ngày đi, sở thích (văn hoá, ẩm thực, thiên nhiên) và phương tiện (xe máy, ô tô, xuồng). Mỗi điểm dừng đều có thông tin thực tế: giờ mở cửa, giá tham khảo, mẹo di chuyển.</p>
-      <p>Có thể kết hợp nhiều lịch trình hoặc tuỳ chỉnh — bỏ bớt điểm dừng, thêm điểm mới, thay đổi thứ tự. Tất cả lịch trình đều miễn phí và có thể lưu vào tài khoản để xem lại khi đi.</p>
+      <h2 class="sediment-head">Lịch trình có sẵn, đi ngay không cần lên kế hoạch</h2>
+      <p>Mỗi lịch trình được xây dựng từ thông tin thực tế, sắp xếp các điểm đến hợp lý về khoảng cách và thời gian. Bạn chỉ cần chọn lịch trình phù hợp với số ngày đi, sở thích (văn hóa, ẩm thực, thiên nhiên) và phương tiện (xe máy, ô tô, xuồng). Mỗi điểm dừng đều có giờ mở cửa, giá tham khảo và lưu ý di chuyển.</p>
+      <p>Bạn có thể kết hợp nhiều lịch trình hoặc tùy chỉnh bằng cách bỏ bớt điểm dừng, thêm điểm mới và đổi thứ tự. Tất cả lịch trình đều miễn phí và có thể lưu vào tài khoản để xem lại khi di chuyển.</p>
     </section>
 
     <!-- Cross-links -->
@@ -410,9 +411,9 @@ useHead(() => ({
 .pace-shelf-kicker::before {
   content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
   width: 4px; height: 1.05em; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
-.dark .pace-shelf-kicker::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .pace-shelf-kicker::before { background: var(--color-action); }
 
 .saved-section { margin-bottom: var(--space-4); padding-bottom: var(--space-6); border-bottom: .5px solid var(--line); }
 .saved-count { font-weight: var(--weight-normal); color: var(--muted); font-size: var(--text-base); }

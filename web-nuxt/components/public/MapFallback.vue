@@ -44,11 +44,11 @@ const title = computed(() => ({
 }[props.state]))
 
 const message = computed(() => ({
-  loading: 'Kết quả và địa chỉ đã sẵn sàng trong khi nền bản đồ tải.',
-  error: 'Tile hoặc trình dựng bản đồ gặp sự cố; bộ lọc và lựa chọn không bị mất.',
-  offline: 'Kết nối hiện không đủ để tải tile. Bạn vẫn có thể mở từng địa điểm.',
+  loading: 'Kết quả và địa chỉ đã sẵn sàng trong khi nền bản đồ đang tải.',
+  error: 'Nền bản đồ tạm gặp sự cố; bộ lọc và danh sách địa điểm vẫn được giữ nguyên.',
+  offline: 'Kết nối hiện không đủ để tải nền bản đồ. Bạn vẫn có thể mở từng địa điểm trong danh sách.',
   empty: 'Các kết quả thiếu tọa độ vẫn được giữ trong danh sách.',
-  partial: 'Một số tile chưa tải nhưng danh sách là nguồn đối chiếu chính.',
-  stale: 'Hãy dùng địa chỉ trong danh sách để đối chiếu trước khi đi.',
+  partial: 'Một phần nền bản đồ chưa tải xong. Bạn vẫn có thể xem đầy đủ trong danh sách.',
+  stale: 'Hãy đối chiếu địa chỉ trong danh sách trước khi di chuyển.',
 }[props.state]))
 </script>

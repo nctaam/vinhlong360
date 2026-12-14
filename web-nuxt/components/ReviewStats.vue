@@ -91,10 +91,9 @@ const mentionChips = computed(() => {
 .er-dist-row { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; gap: var(--space-2); }
 .er-dist-label { font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: var(--leading-snug); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .er-dist-track { height: 6px; border-radius: var(--radius-pill, 999px); background: var(--bg-warm, var(--bg-alt)); overflow: hidden; }
-/* sediment fill: river→amber→clay wash instead of generic --secondary, echoes the tri-province tick at bar scale */
 .er-dist-fill {
   height: 100%; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 55%, var(--color-material-clay) 100%);
+  background: var(--color-action);
   min-width: 2px;
 }
 .er-dist-count { font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -106,11 +105,10 @@ const mentionChips = computed(() => {
   color: var(--ink); margin: 0 0 var(--space-2);
 }
 
-/* Quiet hairline close — a settled sediment thread under the whole stats block, echoing the section tick without repeating it */
 .er-sediment-rule {
   display: block; height: 1px; margin-top: var(--space-2);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 50%, var(--color-material-clay) 100%);
-  opacity: .18;
+  background: var(--color-border);
+  opacity: 1;
 }
-.dark .er-sediment-rule { opacity: .22; }
+.dark .er-sediment-rule { opacity: 1; }
 </style>

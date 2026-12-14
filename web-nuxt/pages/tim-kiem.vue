@@ -9,7 +9,6 @@
 
     <!-- Hero: masthead + hero-scale input, with one Clay editorial tick. -->
     <section class="catalog-hero cat-search search-hero">
-      <span class="dateline-eyebrow">Tìm kiếm toàn tỉnh · 124 xã, phường Vĩnh Long</span>
       <h1>{{ pc('hero_title') }}</h1>
 
       <div class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" role="search" aria-label="Tìm kiếm địa điểm">
@@ -85,7 +84,7 @@
       <template v-if="results.length">
         <h2 class="sr-only">Kết quả tìm kiếm cho “{{ q }}”</h2>
         <p class="result-strap" aria-live="polite">
-          <span class="result-strap-query">“{{ q }}”</span> — {{ resultStrapLine }}
+          <span class="result-strap-query">“{{ q }}”</span> · {{ resultStrapLine }}
         </p>
         <MapListSurface
           :results="results"

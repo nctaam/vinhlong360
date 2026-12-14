@@ -53,12 +53,12 @@
 }
 
 .public-shell-command-row {
-  width: min(100% - 40px, 1280px);
+  width: min(100% - 32px, 1280px);
   margin-inline: auto;
   min-height: 60px;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding-block: 6px;
 }
 
@@ -91,7 +91,8 @@
 }
 
 .public-shell-search {
-  flex: 0 1 272px;
+  flex: 1 1 200px;
+  min-width: 172px;
   max-width: 272px;
   margin-inline: 0;
   margin-inline-start: auto;
@@ -100,9 +101,14 @@
               visibility 0.3s ease;
 }
 
+.public-shell-search form {
+  width: 100%;
+  min-width: 0;
+}
+
 .public-shell-search:focus-within {
-  max-width: 296px;
-  flex-basis: 296px;
+  max-width: 280px;
+  flex-basis: 240px;
 }
 
 /* On Homepage Hero: gently collapse topbar search to prevent duplicate search collision with Hero Search Island */
@@ -119,6 +125,9 @@
 }
 
 .public-shell-search input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   height: 32px;
   min-height: 32px;
   border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
@@ -126,7 +135,7 @@
   background: color-mix(in srgb, var(--color-surface) 90%, transparent);
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  padding: 0 30px 0 34px;
+  padding: 0 40px 0 32px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237DAEBA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 10px center;
@@ -759,8 +768,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-inline-start: var(--space-3);
-  padding: 3px 6px;
+  margin-inline-start: var(--space-2);
+  padding: 3px 4px;
   border-radius: var(--radius-pill, 999px);
   background: color-mix(in srgb, var(--color-surface-subtle) 78%, transparent);
   border: 1px solid var(--color-border);
@@ -770,7 +779,7 @@
 .public-shell-inline-nav a {
   position: relative;
   min-height: 44px;
-  padding: 8px 13px;
+  padding: 8px 10px;
   display: inline-flex;
   align-items: center;
   border-radius: var(--radius-pill, 999px);

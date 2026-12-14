@@ -778,9 +778,9 @@ if (itinerary.value && !itinerary.value.error) {
 .tc-label::before {
   content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
   width: 3px; height: .95em; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
-.dark .tc-label::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .tc-label::before { background: var(--color-action); }
 
 .step { position: relative; }
 .step-time {

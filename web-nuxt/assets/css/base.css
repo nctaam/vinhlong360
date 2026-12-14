@@ -12,7 +12,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; font-size: var(--a11y-
    drawer…). Gỡ nó là mời tràn ngang quay lại ở một chỗ khác. */
 #main-content { overflow-x: clip; }
 html, body { margin: 0; padding: 0; }
-body { font-family: var(--font-sans); color: var(--ink); background: var(--bg); line-height: var(--leading-normal); font-optical-sizing: var(--font-optical-sizing-policy); font-kerning: normal; font-variant-ligatures: common-ligatures; font-synthesis: style; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: 'cv11' 1; text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; overflow-x: hidden; overflow-wrap: break-word; accent-color: var(--color-action); transition: background .35s var(--ease-out), color .35s var(--ease-out); }
+body { font-family: var(--font-sans); color: var(--ink); background: var(--bg); line-height: var(--leading-normal); font-optical-sizing: var(--font-optical-sizing-policy); font-kerning: normal; font-variant-ligatures: common-ligatures; font-synthesis: style; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: 'cv11' 1; text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; overflow-x: hidden; overflow-wrap: break-word; accent-color: var(--color-action); }
 h1, h2, h3 { text-wrap: balance; }
 .icon-inline { vertical-align: -2px; margin-inline-end: var(--space-1); }
 p, li, figcaption { text-wrap: pretty; }

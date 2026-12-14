@@ -1,6 +1,6 @@
 # Hệ thống thiết kế vinhlong360
 
-> **Trạng thái:** `approved-design` - Minimalist Editorial v3.6 (cập nhật từ v3.5) chuẩn hóa ngày 2026-12-14.
+> **Trạng thái:** `approved-design` - Minimalist Editorial v3.7 (cập nhật từ v3.6) chuẩn hóa ngày 2026-12-14.
 > **Phạm vi:** toàn bộ public, tài khoản riêng tư và AdminCP.
 > **Nguồn thẩm quyền:** [`web-nuxt/DESIGN.md`](../../web-nuxt/DESIGN.md).
 

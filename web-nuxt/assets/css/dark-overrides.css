@@ -144,7 +144,7 @@ html[data-high-contrast="true"].dark {
   }
 }
 
-/* ── Lưu trú ── */
-.dark .quick-pick-count { background: rgba(var(--color-action-rgb), .18); color: var(--ink); }
+/* ── Lưu trú & OCOP quick-pick counts ── */
+.dark .quick-pick-count { background: transparent; color: var(--muted); }
 .dark .quick-pick.active .quick-pick-count,
-.dark .quick-pick:hover .quick-pick-count { background: rgba(var(--color-action-rgb), .28); }
+.dark .quick-pick:hover .quick-pick-count { background: transparent; color: var(--ink); }

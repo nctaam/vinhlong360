@@ -103,18 +103,15 @@ const sameType = computed(() => {
   border-radius: var(--radius-surface);
 }
 
-/* Tri-province sediment rule — card-scale hairline echo of the site-wide
-   river→amber→clay thread (same idiom as PostCard.vue's .thread-rule),
-   separating the section head from the scroll-row beneath it. */
 .nb-rule {
   display: block;
   width: 48px;
   height: 2px;
   border-radius: 0;
   margin: 0 0 var(--space-3);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
 .dark .nb-rule {
-  background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%);
+  background: var(--color-action);
 }
 </style>

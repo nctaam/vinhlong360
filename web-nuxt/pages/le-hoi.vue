@@ -20,7 +20,7 @@
         <span class="now-banner-dot" aria-hidden="true"></span>
         <span class="now-banner-text">
           <strong>{{ eventStatus(liveNow) === 'now' ? 'Đang diễn ra' : 'Sắp diễn ra' }}: {{ liveNow.name }}</strong>
-          <template v-if="liveNow.place_name"> — {{ liveNow.place_name }}</template>
+          <template v-if="liveNow.place_name"> · {{ liveNow.place_name }}</template>
         </span>
         <span class="now-banner-countdown">{{ countdownLabel(liveNow) }}</span>
       </NuxtLink>
@@ -93,7 +93,7 @@
 
     <!-- Off-season mini-preview (no upcoming festivals): whets appetite instead of dead-ending -->
     <section v-else-if="data && !fetchError && allEvents.length" class="block reveal">
-      <p class="lehoi-offseason"><IconLine name="moon" /> Mùa lễ hội sẽ quay lại — xem lịch bên dưới để biết các mùa lễ hội trong năm.</p>
+      <p class="lehoi-offseason"><IconLine name="moon" /> Mùa lễ hội sẽ quay lại. Xem lịch bên dưới để biết các mùa lễ hội trong năm.</p>
       <div v-if="offseasonNext.length" class="offseason-preview">
         <p v-for="e in offseasonNext" :key="e.id" class="offseason-preview-item">
           <span class="lunar-label" v-if="e.attributes?.lunar_date"><IconLine name="moon" /> {{ e.attributes.lunar_date }}</span>
@@ -113,8 +113,8 @@
       </div>
     </section>
 
-    <!-- Region quick-picks — blob shapes gesture at real geography without map tiles -->
-    <section class="block band reveal">
+    <!-- Region quick-picks — shown only when events span multiple distinct areas -->
+    <section v-if="allEvents.length > 0 && areaCounts.length > 1" class="block band reveal">
       <div class="sediment-head">
         <h2>Chọn theo khu vực</h2>
       </div>
@@ -263,9 +263,9 @@
       <div class="sediment-head"><h2>Lễ hội tiêu biểu</h2></div>
       <p><strong>Lễ Kỳ Yên</strong> là lễ hội phổ biến nhất, tổ chức tại đình làng khắp vùng vào đầu năm âm lịch, cầu cho mưa thuận gió hoà, mùa màng bội thu.</p>
       <p><strong>Lễ Ok Om Bok</strong> (lễ Cúng Trăng của người Khmer vùng Trà Vinh trước 7-2025) diễn ra vào rằm tháng 10 âm lịch với nghi thức thả đèn nước tại Ao Bà Om và đua ghe ngo trên sông Long Bình.</p>
-      <p><strong>Lễ Nghinh Ông</strong> diễn ra ở các vùng ven biển, tri ân Cá Ông (cá voi) — vị thần bảo hộ ngư dân. Ngoài ra còn có các lễ giỗ danh nhân như lễ giỗ cụ Phan Thanh Giản tại Văn Thánh Miếu, lễ giỗ danh nhân Nguyễn Đình Chiểu, lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn, cùng nhiều ngày hội nông nghiệp như Hội trái cây ngon, Ngày hội Thanh trà. Mỗi lễ hội thường kéo dài 2–3 ngày với phần lễ trang nghiêm và phần hội sôi nổi.</p>
+      <p><strong>Lễ Nghinh Ông</strong> diễn ra ở các vùng ven biển, tri ân Cá Ông (cá voi), vị thần bảo hộ ngư dân. Ngoài ra còn có các lễ giỗ danh nhân như lễ giỗ cụ Phan Thanh Giản tại Văn Thánh Miếu, lễ giỗ danh nhân Nguyễn Đình Chiểu, lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn, cùng nhiều ngày hội nông nghiệp như Hội trái cây ngon, Ngày hội Thanh trà. Mỗi lễ hội thường kéo dài 2-3 ngày với phần lễ trang nghiêm và phần hội sôi nổi.</p>
 
-      <div class="sediment-head"><h2>Đi lễ hội — cần biết gì?</h2></div>
+      <div class="sediment-head"><h2>Đi lễ hội cần biết gì?</h2></div>
       <p>Hầu hết lễ hội truyền thống mở cửa tự do, không thu phí. Trang phục lịch sự khi vào khu vực chánh điện hoặc chánh đường. Nếu đến chùa Khmer, nên bỏ giày dép trước khi vào và tránh chạm đầu người khác. Thời gian tốt nhất để xem nghi lễ chính thường là buổi sáng; phần hội chợ, văn nghệ diễn ra chiều và tối.</p>
     </section>
 

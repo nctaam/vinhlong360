@@ -55,10 +55,34 @@ function resolveIcon(f: FilterOption): string | null {
   if (/^[a-z0-9-]+$/.test(trimmed)) return trimmed
   return EMOJI_TO_ICON[trimmed] || null
 }
+
+const rowRef = ref<HTMLElement | null>(null)
+const hasOverflowRight = ref(false)
+
+function updateOverflowHint() {
+  const el = rowRef.value
+  if (!el) return
+  hasOverflowRight.value = el.scrollWidth - el.clientWidth - el.scrollLeft > 4
+}
+
+onMounted(() => {
+  updateOverflowHint()
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', updateOverflowHint, { passive: true })
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('resize', updateOverflowHint)
+  }
+})
+
+watch(() => props.filters.length, () => { nextTick(updateOverflowHint) })
 </script>
 
 <template>
-  <div class="fc-row" role="group">
+  <div ref="rowRef" class="fc-row" :data-fade-right="hasOverflowRight ? 'true' : undefined" role="group" @scroll.passive="updateOverflowHint">
     <button
       v-for="f in filters"
       :key="f.key"
@@ -78,20 +102,31 @@ function resolveIcon(f: FilterOption): string | null {
 <style scoped>
 .fc-row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--chip-gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: visible;
   scrollbar-width: none;
   padding: var(--space-1) 0;
-  -webkit-mask-image: linear-gradient(to right, black 0%, black calc(100% - 32px), transparent 100%);
-  mask-image: linear-gradient(to right, black 0%, black calc(100% - 32px), transparent 100%);
-}
-.fc-row::-webkit-scrollbar { display: none; }
-.fc-row:focus-within,
-.fc-row:hover {
   -webkit-mask-image: none;
   mask-image: none;
+}
+.fc-row::-webkit-scrollbar { display: none; }
+@media (max-width: 840px) {
+  .fc-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fc-row[data-fade-right="true"] {
+    -webkit-mask-image: linear-gradient(to right, black 0%, black calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black calc(100% - 28px), transparent 100%);
+  }
+  .fc-row:focus-within,
+  .fc-row:hover {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 .fc-chip {

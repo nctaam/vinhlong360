@@ -302,13 +302,10 @@ useHead(() => ({
   border-radius: 0;
   box-shadow: none;
 }
-/* Tri-province sediment tick — left-edge hairline echo of the site-wide
-   river→amber→clay thread (same recipe as EntityCard .card-rule / PostCard
-   .thread-rule), so the notification list ties into the shared system. */
 .tb-item::before {
   content: ""; position: absolute; left: 3px; top: 50%; transform: translateY(-50%);
   width: 3px; height: 22px; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
 .tb-item-link {
   display: flex; align-items: flex-start; gap: var(--space-3); flex: 1; min-width: 0;
@@ -363,7 +360,7 @@ useHead(() => ({
 .dark .tb-quiet-loading { background: transparent; border-color: var(--border-liquid-glass, var(--line)); }
 .dark .tb-item:hover { background: color-mix(in srgb, var(--bg-alt) 80%, var(--ink) 5%); }
 .dark .tb-item.unread { background: var(--color-action-surface); border-color: var(--color-action); }
-.dark .tb-item::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .tb-item::before { background: var(--color-action); }
 .dark .tb-icon-chip { background: rgba(var(--white-rgb),.06); }
 .dark .tb-item.unread .tb-icon-chip { background: rgba(var(--color-action-rgb), .18); }
 

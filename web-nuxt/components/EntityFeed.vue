@@ -61,16 +61,13 @@ onMounted(async () => {
 .ef-head { margin: 0 0 var(--space-2); }
 .ef-title { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; margin: 0; }
 
-/* Tri-province sediment rule — same card-scale hairline idiom as
-   NearbyEntities.vue's .nb-rule / PostCard.vue's .thread-rule — separates
-   the section head from the list beneath it. */
 .ef-rule {
   display: block;
   width: 48px;
   height: 2px;
   border-radius: var(--radius-pill, 999px);
   margin: 0 0 var(--space-3);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
 .ef-rating { letter-spacing: -2px; }
 .ef-likes { font-variant-numeric: tabular-nums; }

@@ -774,15 +774,12 @@ useHead(() => {
 /* Tên riêng — serif (Lora), xứng đáng được "xưng danh" như tiêu đề địa điểm. */
 .profile-name { font-family: var(--font-editorial); font-weight: 600; }
 .profile-bio { color: var(--ink-secondary); font-size: var(--text-sm); line-height: var(--leading-relaxed); margin-top: var(--space-2); max-width: 640px; overflow-wrap: break-word; }
-/* Hairline phù-sa — river→amber→clay, thon 2 đầu. Ngăn khối "định danh" (tên,
-   bio, cấp bậc, XP) khỏi khối "bằng chứng" (stats), đúng công thức đã chuẩn
-   hoá (sediment-head/tc-label), không tự chế biến thể mới. */
 .hairline-phusa {
-  height: 2px; margin: var(--space-4) 0 0; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(90deg, transparent 0%, var(--color-material-river) 15%, var(--color-material-amber) 50%, var(--color-material-clay) 85%, transparent 100%);
-  opacity: .55;
+  height: 1px; margin: var(--space-4) 0 0; border-radius: var(--radius-pill, 999px);
+  background: var(--color-border);
+  opacity: 1;
 }
-.dark .hairline-phusa { background: linear-gradient(90deg, transparent 0%, var(--river-legacy-dark) 15%, var(--amber-500) 50%, var(--clay-400) 85%, transparent 100%); }
+.dark .hairline-phusa { background: var(--color-border); }
 
 /* Wave 6: Open Architectural 5-Metric Strip — unboxed from 5 rounded pill boxes */
 .profile-stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: var(--space-4); border-block: 1px solid var(--line); }

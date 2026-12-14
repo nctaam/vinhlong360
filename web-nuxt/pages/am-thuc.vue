@@ -5,7 +5,6 @@
     <!-- Hero — Culinary Editorial -->
     <section class="wake-hero cat-dish" :aria-label="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`">
       <div class="wake-hero-inner">
-        <p class="wake-hero-eyebrow">{{ PROVINCE_CONFIG.identity.provinceFullName.toUpperCase() }} · ẨM THỰC &amp; ĐẶC SẢN</p>
         <h1 class="wake-hero-title">Ẩm thực sông nước {{ PROVINCE_CONFIG.identity.provinceName }}</h1>
         <p class="wake-hero-sub">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
       </div>
@@ -390,12 +389,13 @@ watch([typeFilter, q], () => {
 
 .cuisine-tile::before {
   content: counter(cuisine-triad, decimal-leading-zero);
-  font-family: var(--font-editorial-display, var(--font-editorial));
-  font-style: italic;
-  font-size: var(--text-xl);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
   line-height: 1;
   color: var(--color-action);
-  opacity: 0.72;
 }
 
 @media (hover: hover) and (pointer: fine) {

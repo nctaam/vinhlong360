@@ -1527,7 +1527,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 32: enforces DESIGN.md v3.6 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.6"')
+    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--hero-motif-waves')
@@ -1643,5 +1643,164 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(guideVue).not.toMatch(/\.qs-num\s*\{[^}]*font-style:\s*italic/)
     expect(readWeb('pages/dia-diem/index.vue')).not.toMatch(/\.stamp-caption\s*\{[^}]*font-style:\s*italic/)
     expect(readWeb('components/community/CommunitySidebar.vue')).not.toMatch(/\.sidebar-kicker\s*\{[^}]*font-style:\s*italic/)
+  })
+
+  it('Stage 33: enforces DESIGN.md v3.7 browser-audited shell/logo/search fix, compact above-the-fold catalog heroes, flat cards, single-color active chips, clean provenance/freshness, and zero remaining rainbow/italic/slop artifacts', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.7"')
+
+    // 1. Shell logo deduplication ("Vĩnh Long 360 - " -> "Vĩnh Long 360.vn"), Vietnamese footer normalization & non-overlapping search
+    const layoutVue = readWeb('layouts/default.vue')
+    expect(layoutVue).toContain(".replace(/[-–—\\s]+$/g, '')")
+    expect(layoutVue).toContain("link.label.trim().toLowerCase() === 'admin'")
+    expect(layoutVue).toContain('footerDisclaimer')
+    const shellCss = readWeb('assets/css/shell.css')
+    expect(shellCss).toMatch(/\.public-shell-search\s+input\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*0;[^}]*box-sizing:\s*border-box;/s)
+
+    // 2. Single semantic action color for FilterChips, crisp flat cards, zero decorative counters/dots/sheen
+    const varsCss = readWeb('assets/css/variables.css')
+    expect(varsCss).toContain('--chip-active-bg: var(--color-action);')
+    expect(varsCss).toContain('--chip-active-text: var(--color-on-action);')
+
+    const cardsCss = readWeb('assets/css/cards.css')
+    expect(cardsCss).not.toMatch(/\.card-dateline::before\s*\{[^}]*font-style:\s*italic/)
+    expect(cardsCss).not.toContain('.card-type::before')
+    expect(cardsCss).not.toContain('.card::before')
+    expect(cardsCss).toMatch(/\.card\s*\{[^}]*box-shadow:\s*none;/s)
+
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).not.toMatch(/\.card-dateline::before\s*\{[^}]*font-style:\s*italic/)
+    expect(catalogCss).not.toContain('.result-meta::before')
+    expect(catalogCss).toMatch(/\.catalog-hero\s*\{[^}]*display:\s*flex;/s)
+    expect(catalogCss).toMatch(/\.wake-hero\s*\{[^}]*display:\s*flex;/s)
+
+    // 3. SourceMark self-sized + quiet unknown compact state; FreshnessLine avoids contradictory unknown+date string
+    const sourceMark = readWeb('components/SourceMark.vue')
+    expect(sourceMark).toContain('align-self: flex-start;')
+    expect(sourceMark).toContain(".source-mark--compact[data-source-tier='unknown']")
+    const freshnessLine = readWeb('components/FreshnessLine.vue')
+    expect(freshnessLine).toContain('showOnlyDate')
+
+    // 4. Homepage clean 2-line hero, single-column signals fallback, zero decorative italic counters, clean community filter
+    const nocturneCss = readWeb('assets/css/home-nocturne.css')
+    expect(nocturneCss).not.toContain('.home-season-row__body::before')
+    expect(nocturneCss).not.toContain('.hero-kicker::before')
+    expect(nocturneCss).toContain('.home-signals__grid--single')
+    const indexVue = readWeb('pages/index.vue')
+    expect(indexVue).toContain('signalLeadImgFailed')
+    expect(readWeb('components/home/HomeCuratedShowcase.vue')).not.toContain('home-curated-showcase__eyebrow')
+    const commFeed = readWeb('components/home/HomeCommunityFeed.vue')
+    expect(commFeed).toContain('Hướng dẫn cho:')
+    expect(commFeed).toContain('v-for="p in displayPosts"')
+    expect(readWeb('components/home/HomeRegionalDirectoryStrip.vue')).not.toContain('Sông Tiền — Cổ Chiên')
+    expect(readWeb('assets/css/base.css')).not.toContain('transition: background .35s var(--ease-out), color .35s var(--ease-out)')
+
+    // 5. Zero remaining 3-color rainbow bars & plain Vietnamese across catalog/utility pages
+    for (const rel of ['pages/san-pham.vue', 'pages/ocop.vue', 'pages/thong-bao.vue', 'pages/tuyen-duong.vue', 'components/SearchAutocomplete.vue']) {
+      expect(readWeb(rel), `${rel} must not contain 3-color rainbow gradient`).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
+    }
+    expect(readWeb('pages/du-lich.vue')).not.toContain('Danh mục du lịch Vĩnh Long')
+    expect(readWeb('pages/san-pham.vue')).not.toContain('Phiên chợ')
+    expect(readWeb('pages/san-pham.vue')).not.toContain('Chợ phiên')
+    expect(readWeb('pages/am-thuc.vue')).not.toMatch(/\.cuisine-tile::before\s*\{[^}]*font-style:\s*italic/)
+    expect(readWeb('pages/am-thuc.vue')).not.toContain('wake-hero-eyebrow')
+    const luuTru = readWeb('pages/luu-tru.vue')
+    expect(luuTru).not.toContain('wake-hero-eyebrow')
+    expect(luuTru).toContain('areaCounts.length > 1')
+    expect(luuTru).toContain('areaFilterOptions.length > 2')
+    expect(readWeb('pages/ban-do.vue')).not.toContain('dateline-eyebrow')
+
+    const cfg = JSON.parse(readRepo('config/province.config.json'))
+    expect(cfg.home.curatedShowcase.title).toBe('Điểm đến tiêu biểu Vĩnh Long')
+    expect(cfg.home.curatedShowcase.lead.title).not.toContain('—')
+    expect(cfg.home.culinaryTrail.title).toBe('Món ngon tiêu biểu Vĩnh Long')
+
+    // GTM & indexing settings remain intact
+    const nuxtCfg = readWeb('nuxt.config.ts')
+    expect(nuxtCfg).toContain('GTM-NWXP8RCD')
+    expect(nuxtCfg).toContain('siteNoindex')
+  })
+
+  it('Stage 33 review hardening: dark-mode badge contrast, SSR broken-img fallback, desktop FilterChips wrap, real Vinh Long start hubs, zero leaked jargon & zero residual rainbow gradients', () => {
+    // 1. Dark-mode WCAG 2.2 AA badge contrast tokens
+    const cardsCss = readWeb('assets/css/cards.css')
+    expect(cardsCss).not.toContain('color: var(--night-clay, var(--color-material-clay))')
+    expect(cardsCss).toContain('color-mix(in srgb, var(--color-brand) 62%, var(--color-text))')
+    expect(cardsCss).toContain('color-mix(in srgb, var(--color-success) 68%, var(--color-text))')
+
+    // 2. EntityCard catches pre-hydration 404 images on mount
+    const entityCard = readWeb('components/EntityCard.vue')
+    expect(entityCard).toContain('checkHydratedBrokenImg')
+    expect(entityCard).toContain('naturalWidth === 0')
+
+    // 3. FilterChips wraps cleanly on desktop without unconditional fade clipping
+    const filterChips = readWeb('components/FilterChips.vue')
+    expect(filterChips).toContain('flex-wrap: wrap;')
+    expect(filterChips).toContain('data-fade-right')
+
+    // 4. Smart planner resolves Vinh Long start hubs (provinceSlug / province-vl) & unclipped title bar
+    const plannerEngine = readWeb('utils/smartPlannerEngine.ts')
+    expect(plannerEngine).toContain("provinceSlug === 'vinh-long'")
+    expect(plannerEngine).toContain("provinceId === 'province-vl'")
+    const plannerStudio = readWeb('components/planner/PlannerSmartStudio.vue')
+    expect(plannerStudio).toContain('ps-title-group')
+
+    // 5. Catalog hero eyebrow full-width, discovery subtitle normal tracking, hidden single-area filters/boxes
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).toContain('.catalog-hero > .dateline-eyebrow { flex: 1 0 100%;')
+    expect(catalogCss).toContain('.catalog-hero.cat-search { display: block; }')
+    expect(catalogCss).toMatch(/\.atlas-hero-line2\s*\{[^}]*letter-spacing:\s*normal;/s)
+    expect(readWeb('pages/dia-diem/index.vue')).toContain('v-if="Object.keys(CURRENT_AREA_META).length > 1" class="block band reveal"')
+    expect(readWeb('pages/ocop.vue')).toContain('v-if="areaFilterOptions.length > 2"')
+    expect(readWeb('pages/le-hoi.vue')).toContain('v-if="allEvents.length > 0 && areaCounts.length > 1"')
+    expect(readWeb('pages/tuyen-duong.vue')).toContain('v-if="Object.keys(CURRENT_AREA_META).length > 1"')
+    expect(readWeb('pages/lich-trinh/index.vue')).not.toContain('124 xã, phường tỉnh Vĩnh Long')
+    expect(readWeb('pages/tim-kiem.vue')).not.toContain('124 xã, phường Vĩnh Long')
+
+    // 6. Zero leaked dev jargon & AI-slop copy
+    expect(readWeb('components/public/MapListSurface.vue')).not.toContain('nguồn đối chiếu chính')
+    expect(readWeb('components/public/MapFallback.vue')).not.toContain('nguồn đối chiếu chính')
+    expect(readWeb('utils/routesContent.ts')).not.toContain('Vòng lặp')
+    expect(readWeb('utils/routesContent.ts')).not.toContain('chợ phiên')
+    expect(readWeb('pages/bang-xep-hang.vue')).not.toMatch(/\.podium-quote\s*\{[^}]*font-style:\s*italic/)
+    expect(readWeb('components/DetailAeoSummary.vue')).not.toContain('nhịp sống')
+    expect(readWeb('components/DetailAeoSummary.vue')).not.toContain('quán bản địa')
+    expect(readWeb('pages/theo-mua.vue')).not.toContain('nhịp sống')
+
+    // 7. Zero residual 3-color rainbow gradients across ALL components and pages
+    const formerRainbowFiles = [
+      'pages/bang-xep-hang.vue',
+      'pages/khu-vuc/[area].vue',
+      'pages/lich-trinh/index.vue',
+      'pages/lich-trinh/[id].vue',
+      'pages/nguoi-dung/[id].vue',
+      'pages/xa-phuong/[id].vue',
+      'pages/tuyen-duong.vue',
+      'components/AuthModal.vue',
+      'components/EmptyState.vue',
+      'components/EntityFeed.vue',
+      'components/NearbyEntities.vue',
+      'components/NotificationBell.vue',
+      'components/OnboardingSheet.vue',
+      'components/PostCard.vue',
+      'components/ReviewStats.vue',
+      'components/UserMenu.vue',
+      'assets/css/events.css',
+    ]
+    for (const rel of formerRainbowFiles) {
+      const content = readWeb(rel)
+      expect(content, `${rel} must not contain 3-color light rainbow gradient`).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
+      expect(content, `${rel} must not contain 3-color dark rainbow gradient`).not.toContain('var(--river-legacy-dark), var(--amber-500)')
+      expect(content, `${rel} must not contain 3-color dark rainbow gradient 0%`).not.toContain('var(--river-legacy-dark) 0%, var(--amber-500)')
+    }
+
+    // 8. Detail page: no nested sidebar scroll trap & no duplicate mobile primary CTA
+    const detailCss = readWeb('assets/css/detail.css')
+    expect(detailCss).not.toMatch(/\.detail-aside\s*\{[^}]*overflow-y:\s*auto/)
+    expect(detailCss).toContain('body:has(.sticky-cta-bar) .detail-action-dock .action-dock__primary')
+
+    // 9. Area hero stats keep dark scrim in light mode (prevents 1.01:1 white-on-white) & route rail dots sit left of stop text
+    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('background: rgba(var(--black-rgb), .62);')
+    expect(readWeb('pages/tuyen-duong.vue')).toContain('position: absolute; left: -31px; top: 1px;')
   })
 })

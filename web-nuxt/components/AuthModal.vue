@@ -633,13 +633,12 @@ function onOtpPaste(e: ClipboardEvent) {
   font-family: var(--font-editorial); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.01em;
   text-wrap: balance; overflow-wrap: break-word; margin: 0;
 }
-/* tri-province hairline — quiet rule beneath the masthead, echoes card-rule/sediment-tick */
 .modal-rule {
-  display: block; height: 2px; border-radius: 2px;
+  display: block; height: 1px; border-radius: 0;
   margin: 0 var(--space-6) var(--space-2);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-border);
 }
-.dark .modal-rule { background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .modal-rule { background: var(--color-border); }
 /* step eyebrow — small-caps label above each step's own heading, restrained */
 .step-label {
   font-family: var(--font-editorial); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.005em;

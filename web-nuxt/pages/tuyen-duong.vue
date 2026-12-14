@@ -16,14 +16,14 @@
           <CountUp :value="ROUTES.length" class="stat-num" />
           <span class="stat-label">tuyến đường</span>
         </div>
-        <div class="stat-item">
-          <CountUp :value="3" class="stat-num" />
+        <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="stat-item">
+          <CountUp :value="Object.keys(CURRENT_AREA_META).length" class="stat-num" />
           <span class="stat-label">khu vực</span>
         </div>
       </div>
     </section>
 
-    <div class="block">
+    <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="block">
       <div class="controls">
         <p class="control-label">Khu vực</p>
         <div class="chip-row" role="group" aria-label="Lọc theo khu vực">
@@ -85,7 +85,7 @@
               <span class="rail-dot" aria-hidden="true">{{ i + 1 }}</span>
               <span class="rail-text">
                 <strong>{{ stop.name }}</strong>
-                <span v-if="stop.note"> — {{ stop.note }}</span>
+                <span v-if="stop.note">: {{ stop.note }}</span>
               </span>
             </li>
           </ol>
@@ -122,8 +122,8 @@
     <!-- Editorial (placed below route cards so users scan visual routes first) -->
     <section v-once class="page-article reveal">
       <div class="sediment-head route-article-head"><h2>Tự khám phá Vĩnh Long bằng xe máy hoặc ô tô</h2></div>
-      <p>Các tuyến đường dưới đây được thiết kế cho người muốn <strong>tự đi</strong> — không cần tour, không cần hướng dẫn viên. Mỗi tuyến ghi rõ khoảng cách, thời gian di chuyển và các điểm dừng theo thứ tự hợp lý. Đường liên vùng kết nối giữa các xã, phường của tỉnh Vĩnh Long phần lớn là đường nhựa tốt, phù hợp cả xe máy lẫn ô tô 4-7 chỗ.</p>
-      <p>Nếu đi xe máy, ưu tiên khởi hành sáng sớm (trước 7h) để tránh nắng và tận dụng ánh sáng đẹp. Mang theo áo mưa — vùng này hay có mưa rào chiều, đặc biệt từ tháng 6 đến tháng 11. Đường vào các làng nghề đôi khi hẹp và dốc cầu, chạy chậm khi qua khu dân cư.</p>
+      <p>Các tuyến đường dưới đây được xây dựng cho người muốn <strong>tự đi</strong> mà không cần tour hay hướng dẫn viên. Mỗi tuyến ghi rõ khoảng cách, thời gian di chuyển và các điểm dừng theo thứ tự hợp lý. Đường liên vùng kết nối giữa các xã, phường của tỉnh Vĩnh Long phần lớn là đường nhựa tốt, phù hợp cả xe máy lẫn ô tô 4-7 chỗ.</p>
+      <p>Nếu đi xe máy, ưu tiên khởi hành sáng sớm (trước 7h) để tránh nắng và tận dụng ánh sáng đẹp. Nên mang theo áo mưa vì vùng này hay có mưa rào chiều, đặc biệt từ tháng 6 đến tháng 11. Đường vào các làng nghề đôi khi hẹp và dốc cầu, cần chạy chậm khi qua khu dân cư.</p>
     </section>
 
     <!-- Cross-links -->
@@ -520,14 +520,12 @@ useHead(() => {
 .route-card.area-vinh-long .route-rail { --rail-tone: var(--color-material-clay); }
 .route-card.area-ben-tre .route-rail { --rail-tone: var(--color-material-leaf); }
 .route-card.area-tra-vinh .route-rail { --rail-tone: var(--color-material-river); }
-/* Cross-province tour: rail literally uses the sediment river→amber→clay
-   gradient — visually saying "this crosses all 3 areas" with no legend. */
 .route-card.area-lien-vung .route-rail::before {
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 50%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
 .rail-stop {
   position: relative; display: flex; align-items: baseline; gap: var(--space-3);
-  padding: 2px var(--space-2) 2px 0; margin-bottom: var(--space-3); margin-left: calc(var(--space-2) * -1);
+  padding: 2px var(--space-2) 2px var(--space-2); margin-bottom: var(--space-3); margin-left: 0;
   border-radius: var(--radius-control); line-height: var(--leading-normal);
   transition: transform .3s var(--ease-out), background .25s var(--ease-out);
   animation: railStopIn .4s var(--ease-out) both;
@@ -546,7 +544,7 @@ useHead(() => {
 }
 @keyframes railStopIn { from { opacity: 0; transform: translateY(4px); } }
 .rail-dot {
-  position: absolute; left: 2px; top: 1px;
+  position: absolute; left: -31px; top: 1px;
   width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
   font-size: var(--text-2xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
@@ -597,7 +595,7 @@ useHead(() => {
 .dark .rail-dot { background: var(--card); box-shadow: 0 0 0 2px var(--rail-tone, var(--color-action)) inset, 0 1px 3px rgba(var(--black-rgb),.4); }
 .dark .route-season-tag { background: rgba(var(--color-action-rgb), .16); border-color: rgba(var(--color-action-rgb), .3); }
 .dark .route-season-tag:hover { background: rgba(var(--color-action-rgb), .24); }
-.dark .route-card.area-lien-vung .route-rail::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 50%, var(--clay-400) 100%); }
+.dark .route-card.area-lien-vung .route-rail::before { background: var(--color-action); }
 
 /* Mobile: tighten card padding so emoji + name don't crowd narrow screens */
 @media (max-width: 640px) {
@@ -690,7 +688,7 @@ useHead(() => {
   color: var(--mekong-ink);
 }
 .route-preview-header.area-tra-vinh { background: var(--cat-attraction); }
-.route-preview-header.area-lien-vung { background: linear-gradient(135deg, var(--color-material-river), var(--color-material-amber) 55%, var(--color-material-clay)); }
+.route-preview-header.area-lien-vung { background: var(--color-action); }
 .route-preview-kicker {
   display: block;
   font-size: var(--text-xs);
@@ -702,7 +700,7 @@ useHead(() => {
   margin: 0;
   font-size: var(--text-xl);
   font-family: var(--font-editorial);
-  font-style: italic;
+  font-style: normal;
   font-weight: var(--weight-bold);
   line-height: 1.24;
   text-wrap: balance;

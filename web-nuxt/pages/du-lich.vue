@@ -14,7 +14,6 @@
       data-catalog-section="orientation"
     >
       <div class="atlas-hero-inner">
-        <p class="atlas-hero-eyebrow dateline-eyebrow">Danh mục du lịch Vĩnh Long</p>
         <h1 class="atlas-hero-title">
           <span class="atlas-hero-line1">{{ pc('hero_title', 'Du lịch Vĩnh Long') }}</span>
           <Transition name="mode-fade" mode="out-in">

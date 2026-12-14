@@ -93,7 +93,7 @@
           <NuxtLink class="see-all" to="/su-kien">Xem trọn lịch hội</NuxtLink>
         </div>
 
-        <div class="home-signals__grid">
+        <div class="home-signals__grid" :class="{ 'home-signals__grid--single': !upcomingEventList.length || !seasonalList.length }">
           <div v-if="upcomingEventList.length" class="happening-rest">
             <NuxtLink
               v-for="ev in upcomingEventList"
@@ -128,7 +128,7 @@
                   />
                 </span>
               </div>
-              <span v-if="ev.id === signalLeadId && signalLeadDescriptor?.url" class="signal-lead-figure">
+              <span v-if="ev.id === signalLeadId && signalLeadDescriptor?.url && !signalLeadImgFailed" class="signal-lead-figure">
                 <img
                   class="signal-lead-media"
                   :src="signalLeadDescriptor.url"
@@ -138,6 +138,7 @@
                   height="600"
                   loading="lazy"
                   decoding="async"
+                  @error="signalLeadImgFailed = true"
                 >
                 <ImageDisclosure
                   :id="signalLeadDisclosureId"
@@ -179,7 +180,7 @@
                     />
                   </span>
                 </span>
-                <span v-if="e.id === signalLeadId && signalLeadDescriptor?.url" class="signal-lead-figure">
+                <span v-if="e.id === signalLeadId && signalLeadDescriptor?.url && !signalLeadImgFailed" class="signal-lead-figure">
                   <img
                     class="signal-lead-media"
                     :src="signalLeadDescriptor.url"
@@ -189,6 +190,7 @@
                     height="600"
                     loading="lazy"
                     decoding="async"
+                    @error="signalLeadImgFailed = true"
                   >
                   <ImageDisclosure
                     :id="signalLeadDisclosureId"
@@ -499,6 +501,7 @@ const signalLead = computed<any>(() =>
   || seasonalList.value.find((x: any) => x?.signal_lead_ok)
   || null)
 const signalLeadId = computed(() => signalLead.value?.id || null)
+const signalLeadImgFailed = ref(false)
 const signalLeadDescriptor = computed<ImageDescriptor | null>(() => {
   const e = signalLead.value
   return e ? (describeEntityImages(e)[0] || null) : null
@@ -526,6 +529,7 @@ const homePresentation = computed(() => createHomeNocturnePresentation({
 
 const upcomingEventList = computed(() => homePresentation.value.upcomingEventEntries)
 const seasonalList = computed(() => homePresentation.value.seasonalEntries)
+watch(signalLeadId, () => { signalLeadImgFailed.value = false })
 
 const hasHomepageContent = computed(() => !!(upcomingEvents.value.length || seasonal.value.length || itineraries.value.length || spotlight.value || topDishes.value.length))
 const homeFailed = computed(() => !homePending.value && (!!homeError.value || (!!homeData.value && !hasHomepageContent.value)))

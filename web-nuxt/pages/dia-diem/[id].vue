@@ -264,7 +264,7 @@
                 </div>
                 <div v-if="entity.attributes?.coords_approximate && hasCoords" class="fact fact-approx">
                   <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>{{ ss('labels.detail.fact_location', 'Vị trí') }}</span></dt>
-                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Gần đúng (trung tâm xã/phường) — chưa có toạ độ chính xác') }}</dd>
+                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Gần đúng (trung tâm xã/phường), chưa có tọa độ chính xác') }}</dd>
                 </div>
                 <div v-if="entity.attributes?.website" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="globe" aria-hidden="true" /><span>{{ ss('labels.detail.fact_website', 'Website') }}</span></dt>

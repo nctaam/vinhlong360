@@ -24,7 +24,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: '1 ngày',
     distance: '~40 km',
-    description: 'Vòng lặp qua các vườn trái cây dọc cù lao An Bình và Bình Hòa Phước — ăn trái cây tại vườn, ghé homestay miệt vườn và đi xuồng sông nước.',
+    description: 'Hành trình qua các vườn trái cây dọc cù lao An Bình và Bình Hòa Phước, ăn trái cây tại vườn, ghé homestay miệt vườn và đi xuồng sông nước.',
     stops: [
       { name: 'Bến phà An Bình', note: 'Xuất phát từ Phường Long Châu, Vĩnh Long' },
       { name: 'Vườn chôm chôm cù lao An Bình', note: 'Hái và ăn ngay tại vườn' },
@@ -42,7 +42,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'ben-tre',
     duration: '1 ngày',
     distance: '~35 km',
-    description: 'Tìm hiểu xứ dừa từ gốc đến thành phẩm — thăm rẫy dừa, cơ sở kẹo dừa, xưởng mật hoa dừa và ăn các món làm từ dừa.',
+    description: 'Tìm hiểu xứ dừa từ gốc đến thành phẩm, gồm rẫy dừa, cơ sở kẹo dừa, xưởng mật hoa dừa và các món làm từ dừa.',
     stops: [
       { name: 'Cồn Phụng', note: 'Di tích + vườn dừa' },
       { name: 'Cơ sở kẹo dừa', note: 'Xem quy trình làm kẹo, mua sỉ' },
@@ -59,7 +59,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'tra-vinh',
     duration: '1–2 ngày',
     distance: '~60 km',
-    description: 'Tuyến văn hóa Khmer — ghé thăm các chùa cổ hàng trăm năm, ao Bà Om và ăn bún nước lèo chính gốc.',
+    description: 'Tuyến văn hóa Khmer, ghé thăm các chùa cổ hàng trăm năm, ao Bà Om và thưởng thức bún nước lèo đặc trưng.',
     stops: [
       { name: 'Ao Bà Om', note: 'Di tích lịch sử, cây cổ thụ' },
       { name: 'Chùa Âng', note: 'Chùa Khmer cổ nhất khu vực Trà Vinh (cũ)' },
@@ -77,7 +77,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: 'Nửa ngày',
     distance: '~20 km',
-    description: 'Khám phá làng nghề gạch gốm Mang Thít — thăm các lò gốm truyền thống, xem nghệ nhân tạo hình và mua gốm thủ công mang về.',
+    description: 'Khám phá làng nghề gạch gốm Mang Thít, thăm các lò gốm truyền thống, xem nghệ nhân tạo hình và mua gốm thủ công.',
     stops: [
       { name: 'Làng gốm Mang Thít', note: 'Hàng trăm lò gốm dọc sông' },
       { name: 'Xưởng gốm truyền thống', note: 'Xem nghệ nhân làm gốm' },
@@ -93,7 +93,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: '1–2 ngày',
     distance: '~50 km',
-    description: 'Vòng ẩm thực xuyên 3 vùng đất tỉnh Vĩnh Long hợp nhất — từ bánh xèo Vĩnh Long, kẹo dừa Bến Tre đến bún nước lèo Trà Vinh (trước 7-2025).',
+    description: 'Hành trình ẩm thực qua 3 vùng của tỉnh Vĩnh Long, từ bánh xèo Vĩnh Long, kẹo dừa Bến Tre đến bún nước lèo Trà Vinh (trước 7-2025).',
     stops: [
       { name: 'Quán cháo cá lóc Vĩnh Long', note: 'Bữa sáng quen thuộc Nam Bộ' },
       { name: 'Bánh xèo miệt vườn', note: 'Cuốn rau vườn, chấm nước mắm' },
@@ -101,7 +101,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
       { name: 'Kẹo dừa Bến Tre (cũ)', note: 'Nếm + mua về làm quà' },
       { name: 'Bún nước lèo Trà Vinh (cũ)', note: 'Hương vị nước lèo Khmer đặc trưng' },
     ],
-    tips: 'Nên đi vào cuối tuần để ghé chợ phiên và khởi hành sớm để thử được nhiều món.',
+    tips: 'Nên đi vào cuối tuần và khởi hành sớm để thử được nhiều món.',
   },
   {
     id: 'vong-mua-nuoc-noi',
@@ -110,7 +110,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     area: 'vinh-long',
     duration: '1 ngày',
     distance: '~30 km',
-    description: 'Đi mùa nước nổi (T8-T11) — hái bông điên điển, bắt cá linh, ăn lẩu cá linh bông điên điển giữa đồng nước.',
+    description: 'Trải nghiệm mùa nước nổi (T8-T11), hái bông điên điển, bắt cá linh và thưởng thức lẩu cá linh bông điên điển.',
     stops: [
       { name: 'Cánh đồng mùa nước nổi', note: 'Hái bông điên điển, bông súng' },
       { name: 'Điểm bắt cá linh', note: 'Trải nghiệm đánh bắt cùng nông dân' },

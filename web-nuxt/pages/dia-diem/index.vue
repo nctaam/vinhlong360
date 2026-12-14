@@ -8,7 +8,7 @@
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="compass" /></span>
         <div>
           <h1>Danh bạ địa điểm</h1>
-          <p>Tổng hợp điểm tham quan, đặc sản, làng nghề, lưu trú và di tích khắp tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025).</p>
+          <p>Tổng hợp điểm tham quan, đặc sản, làng nghề, lưu trú và di tích trên địa bàn tỉnh Vĩnh Long.</p>
         </div>
       </div>
       <div v-if="total" class="catalog-stats almanac-stats">
@@ -20,7 +20,7 @@
           <CountUp :value="CARD_TYPES.length" class="stat-num" />
           <span class="stat-label">loại hình</span>
         </div>
-        <div class="stat-item almanac-stat">
+        <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="stat-item almanac-stat">
           <CountUp :value="Object.keys(CURRENT_AREA_META).length" class="stat-num" />
           <span class="stat-label">khu vực</span>
         </div>
@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <section class="block band reveal">
+    <section v-if="Object.keys(CURRENT_AREA_META).length > 1" class="block band reveal">
       <div class="sediment-head section-head">
         <h2>Tra cứu theo khu vực</h2>
       </div>

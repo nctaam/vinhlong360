@@ -139,10 +139,10 @@ const TYPE_DEFAULTS: Record<string, { goldenHour: string; transit: string; durat
     goldenHour: '06:30 – 09:30 (cà phê sáng) hoặc 16:30 – 21:00 (ngắm hoàng hôn/phố đêm)',
     transit: 'Thuận tiện di chuyển bằng xe máy hoặc đi bộ quanh khu trung tâm',
     durationCost: '45 – 60 phút · Giá đồ uống bình dân địa phương',
-    tip: 'Chọn bàn ngoài hiên hoặc ven bờ sông vào buổi chiều mát để cảm nhận nhịp sống Vĩnh Long.',
+    tip: 'Chọn bàn ngoài hiên hoặc ven bờ sông vào buổi chiều mát để nghỉ chân thoải mái tại Vĩnh Long.',
   },
   dish: {
-    goldenHour: 'Ăn ngon nhất khi món ăn vừa chế biến nóng tại quán bản địa',
+    goldenHour: 'Ăn ngon nhất khi món ăn vừa chế biến nóng tại quán địa phương',
     transit: 'Tìm tại các quán ăn gia truyền, chợ trung tâm hoặc khu ẩm thực địa phương',
     durationCost: '30 – 45 phút · Mức giá bình dân địa phương',
     tip: 'Ăn kèm rau vườn tươi theo mùa và nước chấm pha chế theo công thức riêng của đầu bếp.',
@@ -330,12 +330,12 @@ const tideCue = computed(() => {
 .detail-aeo-summary__highlight {
   margin: 0 0 var(--space-4);
   padding-inline-start: var(--space-3);
-  border-inline-start: 2px solid var(--alluvial-gold);
-  font-family: var(--font-editorial);
+  border-inline-start: 2px solid var(--color-action);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
   color: var(--color-text-muted);
-  font-style: italic;
+  font-style: normal;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;

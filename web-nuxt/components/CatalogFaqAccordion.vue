@@ -137,11 +137,12 @@ withDefaults(defineProps<{
 
 .catalog-faq-q::before {
   content: counter(faq-entry, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 500;
-  font-size: var(--text-lg);
-  color: var(--tri-region-material-accent, var(--color-brand));
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  color: var(--tri-region-material-accent, var(--color-action));
   flex-shrink: 0;
 }
 

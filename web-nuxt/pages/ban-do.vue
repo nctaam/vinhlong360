@@ -13,7 +13,6 @@
       <div class="catalog-hero-inner map-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="map" /></span>
         <div>
-          <span class="dateline-eyebrow">Bản đồ · {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</span>
           <h1>Bản đồ</h1>
           <p>Xem vị trí địa điểm, lọc theo loại hình và tra cứu đường đi tại {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
         </div>
@@ -470,20 +469,6 @@ useHead(() => {
   gap: var(--space-2);
 }
 .map-hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
-.map-hero-inner .dateline-eyebrow {
-  display: block;
-  width: 100%;
-  margin: 0 0 var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: .5px solid var(--line);
-  color: var(--muted);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  line-height: 1.4;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  overflow-wrap: break-word;
-}
 .controls.map-filters {
   flex-direction: column;
   align-items: stretch;

@@ -815,13 +815,11 @@ useHead({
 .wp-sec h2 { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
 .cnt { color: rgba(var(--color-action-rgb), .7); font-weight: var(--weight-medium); font-size: var(--text-sm); }
 .dark .cnt { color: rgba(var(--color-action-rgb), .85); }
-/* ── CE3: unify the ward page under the phù-sa editorial voice (scoped .ce-ward) ── */
-/* Section heads already use the serif; add the vertical "sediment core" tick (river→amber→clay). */
 .ce-ward .wp-sec h2::before {
   content: ""; flex: 0 0 auto; width: 3px; height: 1.05em; border-radius: 0;
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
-.dark .ce-ward .wp-sec h2::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .ce-ward .wp-sec h2::before { background: var(--color-action); }
 /* Place intro reads as an editorial lede, matching the region + home voice. */
 .ce-ward .wp-summary { font-family: var(--font-editorial); font-size: clamp(1.02rem, .98rem + .3vw, 1.15rem); }
 .wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-4); }

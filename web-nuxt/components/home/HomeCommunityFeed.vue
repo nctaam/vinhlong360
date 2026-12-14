@@ -45,7 +45,7 @@
           <span class="tt-label"><IconLine name="flame" aria-hidden="true" /> Đang được nhắc:</span>
           <NuxtLink v-for="t in trendingTags" :key="t.tag" :to="`/cong-dong?tag=${encodeURIComponent(t.tag)}`" class="tt-chip">{{ t.tag }}</NuxtLink>
         </div>
-        <article v-for="p in posts" :key="p.id" class="cm-card">
+        <article v-for="p in displayPosts" :key="p.id" class="cm-card">
           <div class="cm-body">
             <div class="cm-author">
               <span class="cm-avatar" aria-hidden="true">{{ (p.display_name || '?').charAt(0).toUpperCase() }}</span>
@@ -67,12 +67,12 @@
         </article>
       </div>
       <div class="community-join sr-only">
-        <span>Chia sẻ quán ngon, điểm đẹp, mẹo đi — góp một mảnh ghép cho bản đồ chung.</span>
+        <span>Chia sẻ quán ngon, điểm đẹp và mẹo đi cho cộng đồng Vĩnh Long.</span>
         <NuxtLink to="/cong-dong" class="btn btn-outline"><IconLine name="message" aria-hidden="true" /> Tham gia cộng đồng</NuxtLink>
       </div>
     </template>
     <div v-else class="community-join">
-      <span>Chia sẻ quán ngon, điểm đẹp, mẹo đi — góp một mảnh ghép cho bản đồ chung.</span>
+      <span>Chia sẻ quán ngon, điểm đẹp và mẹo đi cho cộng đồng Vĩnh Long.</span>
       <NuxtLink to="/cong-dong" class="btn btn-outline"><IconLine name="message" aria-hidden="true" /> Tham gia cộng đồng</NuxtLink>
     </div>
   </div>
@@ -93,8 +93,9 @@ const props = defineProps<{
   topMembers: any[]
 }>()
 
+const displayPosts = computed(() => props.posts.filter((p: any) => !/^Hướng dẫn cho:/i.test(String(p?.content ?? '').trim())))
 const featuredPost = computed(() => {
-  return props.posts.find(p => String(p?.content ?? '').trim().length > 0) ?? props.posts[0] ?? null
+  return displayPosts.value.find((p: any) => String(p?.content ?? '').trim().length > 0) ?? null
 })
 const featuredQuote = computed(() => {
   const normalized = String(featuredPost.value?.content ?? '').replace(/\s+/g, ' ').trim()

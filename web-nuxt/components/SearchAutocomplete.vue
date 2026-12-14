@@ -404,17 +404,12 @@ if (import.meta.client) {
 /* ── Initial-state category hint ───────────────────────────────────────────*/
 .ac-hint-section { padding: var(--space-3) var(--space-4) var(--space-4); }
 .ac-hint-head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
-/* Tri-province tick (river→amber→clay) — same sediment-head idiom as section
-   headings elsewhere, scaled to a small-caps label instead of an <h2>. */
 .ac-hint-tick {
   flex-shrink: 0;
   width: 3px;
   height: .85em;
   border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
-}
-.dark .ac-hint-tick {
-  background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%);
+  background: var(--color-action);
 }
 .ac-hint-title {
   font-size: var(--text-xs); font-weight: var(--weight-semibold);

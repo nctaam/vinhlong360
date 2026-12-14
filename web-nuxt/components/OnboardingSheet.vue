@@ -130,13 +130,12 @@ defineExpose({ open })
   margin-bottom: var(--space-1h);
 }
 
-/* Tri-province hairline under the title — the card-scale sediment tick, quiet */
 .sheet-rule {
   display: block;
   width: 24px;
   height: 2px;
   border-radius: 2px;
   margin: 0 auto var(--space-2);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
 </style>

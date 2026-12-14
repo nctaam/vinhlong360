@@ -285,16 +285,13 @@ const { timeAgo } = useTimeAgo()
   letter-spacing: .02em;
 }
 
-/* Tri-province sediment rule — card-scale hairline echo of the site-wide
-   river→amber→clay thread. Only renders when the meta-row above it has
-   content (type badge or linked entity), so plain posts stay clean. */
 .thread-rule {
   display: block;
   width: 26px;
   height: 2px;
   border-radius: 2px;
   margin: var(--space-1) 0 var(--space-05);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
 
 /* Type badge — hairline top-border eyebrow (museum spec-tag) instead of a

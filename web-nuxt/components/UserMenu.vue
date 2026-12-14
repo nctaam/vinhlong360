@@ -109,9 +109,9 @@ async function doLogout() {
 /* emoji restrained into a quiet fixed-width rail, not "loose emoji next to text" */
 .menu-icon { display: inline-flex; width: 1.25em; justify-content: center; opacity: .85; }
 .menu-rule {
-  display: block; height: 2px; border-radius: 2px;
+  display: block; height: 1px; border-radius: 0;
   margin: var(--space-1) 14px;
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-border);
 }
-.dark .menu-rule { background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .menu-rule { background: var(--color-border); }
 </style>

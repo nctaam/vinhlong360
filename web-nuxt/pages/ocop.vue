@@ -7,9 +7,9 @@
       <div class="catalog-hero-inner">
         <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="award" /></span>
         <div>
-          <p class="ledger-kicker">Chứng nhận quốc gia · Mỗi xã một sản phẩm</p>
+          <p class="ledger-kicker">Chứng nhận OCOP quốc gia</p>
           <h1>{{ pc('hero_title') }}</h1>
-          <p>{{ pc('hero_subtitle') }}</p>
+          <p>{{ (pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ': ') }}</p>
         </div>
       </div>
       <div v-if="allOcop.length" class="catalog-stats ledger-stats">
@@ -60,14 +60,16 @@
             @update:model-value="v => starFilterStr = v[0] || '0'"
           />
         </div>
-        <p class="control-label">Khu vực</p>
-        <FilterChips
-          :filters="areaFilterOptions"
-          :model-value="[areaFilter]"
-          single-select
-          aria-label="Lọc theo khu vực"
-          @update:model-value="v => areaFilter = v[0] || 'all'"
-        />
+        <template v-if="areaFilterOptions.length > 2">
+          <p class="control-label">Khu vực</p>
+          <FilterChips
+            :filters="areaFilterOptions"
+            :model-value="[areaFilter]"
+            single-select
+            aria-label="Lọc theo khu vực"
+            @update:model-value="v => areaFilter = v[0] || 'all'"
+          />
+        </template>
         <p class="control-label">Theo tháng</p>
         <FilterChips
           :filters="seasonFilterOptions"
@@ -139,7 +141,7 @@
         <h2><IconLine name="star" /> Bậc 5 sao</h2>
         <button type="button" class="see-all" @click="starFilter = 5; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
       </div>
-      <p class="section-desc">Cấp quốc gia — sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
+      <p class="section-desc">Cấp quốc gia, sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
       <div class="scroll-row honor-roll" role="region" aria-label="Sản phẩm OCOP 5 sao" tabindex="0">
         <EntityCard v-for="e in fiveStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
@@ -150,7 +152,7 @@
         <h2>Bậc 4 sao</h2>
         <button type="button" class="see-all" @click="starFilter = 4; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
       </div>
-      <p class="section-desc">Cấp tỉnh — chất lượng ổn định, bao bì hoàn chỉnh và có nguồn gốc rõ ràng.</p>
+      <p class="section-desc">Cấp tỉnh, chất lượng ổn định, bao bì hoàn chỉnh và có nguồn gốc rõ ràng.</p>
       <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 4 sao" tabindex="0">
         <EntityCard v-for="e in fourStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
@@ -161,7 +163,7 @@
         <h2>Bậc 3 sao</h2>
         <button type="button" class="see-all" @click="starFilter = 3; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
       </div>
-      <p class="section-desc">Mức cơ bản — đạt tiêu chuẩn an toàn thực phẩm, nhãn mác rõ ràng.</p>
+      <p class="section-desc">Mức cơ bản, đạt tiêu chuẩn an toàn thực phẩm và có nhãn mác rõ ràng.</p>
       <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 3 sao" tabindex="0">
         <EntityCard v-for="e in threeStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
@@ -170,10 +172,10 @@
     <!-- Editorial context below grid -->
     <section v-once class="page-article editorial-body reveal">
       <h2 class="sediment-head">OCOP là gì?</h2>
-      <p>OCOP (One Commune One Product — Mỗi xã Một sản phẩm) là chương trình quốc gia nhằm phát triển kinh tế nông thôn thông qua việc nâng cao chất lượng và giá trị sản phẩm địa phương. Mỗi xã, phường xác định một hoặc vài sản phẩm thế mạnh, được hỗ trợ chuẩn hoá quy trình sản xuất, bao bì, truy xuất nguồn gốc và kết nối thị trường.</p>
+      <p>OCOP (One Commune One Product, Mỗi xã Một sản phẩm) là chương trình quốc gia nhằm phát triển kinh tế nông thôn thông qua việc nâng cao chất lượng và giá trị sản phẩm địa phương. Mỗi xã, phường xác định một hoặc vài sản phẩm thế mạnh, được hỗ trợ chuẩn hóa quy trình sản xuất, bao bì, truy xuất nguồn gốc và kết nối thị trường.</p>
 
       <h2 class="sediment-head">Hệ thống xếp hạng sao</h2>
-      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản — sản phẩm đạt tiêu chuẩn an toàn thực phẩm, có nhãn mác rõ ràng. <strong>4 sao</strong> là cấp tỉnh — yêu cầu chất lượng ổn định hơn, bao bì hoàn chỉnh, nguồn gốc rõ ràng và có khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia, dành cho sản phẩm tiêu biểu có tiềm năng xuất khẩu.</p>
+      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản, đạt tiêu chuẩn an toàn thực phẩm và có nhãn mác rõ ràng. <strong>4 sao</strong> là cấp tỉnh, yêu cầu chất lượng ổn định, bao bì hoàn chỉnh, nguồn gốc rõ ràng và có khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia, dành cho sản phẩm tiêu biểu có tiềm năng xuất khẩu.</p>
 
       <h2 class="sediment-head">OCOP 3 vùng tỉnh Vĩnh Long hợp nhất</h2>
       <p>Ba vùng đất của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025) thuộc nhóm dẫn đầu cả nước về số lượng sản phẩm OCOP, nhờ nguồn nguyên liệu nông nghiệp đa dạng. Khu vực Bến Tre (trước 7-2025) dẫn đầu với các sản phẩm từ dừa: dầu dừa nguyên chất, kẹo dừa, thạch dừa, mỹ phẩm từ dừa. Vùng Vĩnh Long nổi bật với bưởi Năm Roi, cam sành Tam Bình, gạch gốm Mang Thít. Khu vực Trà Vinh (trước 7-2025) đóng góp các đặc sản Khmer như bánh tét lá cẩm, dừa sáp và mắm prohok.</p>
@@ -462,36 +464,24 @@ useHead(() => {
 
 /* Stats row — same sediment-tick visual language as san-pham's, applied
    identically so both pages still feel like one publication (§0 luận đề). */
-.ledger-stats { position: relative; padding-left: var(--space-4); }
-.ledger-stats::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 1.6em;
-  border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
-}
-.dark .ledger-stats::before { background: linear-gradient(180deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.ledger-stats { position: relative; }
 
-/* Star-rank quick-jump nav — compact, subordinate to the ledger bands below */
-.star-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* Star-rank quick-jump nav — compact, subordinate to the filter bar and grid */
+.star-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; border-bottom: 0; }
 .star-jump-btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   min-height: 44px;
-  border: 1px solid var(--border-liquid-glass, var(--line));
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill, 999px);
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
   font-size: var(--text-xs);
-  box-shadow: var(--shadow-xs);
-  transition: border-color .25s var(--ease-out), background .25s var(--ease-out), transform .25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .25s var(--ease-out);
+  box-shadow: none;
+  transition: border-color .25s var(--ease-out), background .25s var(--ease-out), transform .25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .star-jump-btn:hover { border-color: color-mix(in srgb, var(--alluvial-gold) 45%, var(--border-liquid-glass)); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 .star-jump-btn:active { transform: scale(.96); }

@@ -265,11 +265,12 @@ const resolvedEntries = computed(() => props.entries || [])
 
 .catalog-aeo-plaque__item::before {
   content: counter(aeo-note, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  color: var(--tri-region-material-accent, var(--color-brand));
+  color: var(--tri-region-material-accent, var(--color-action));
   line-height: 1;
   margin-bottom: 2px;
 }

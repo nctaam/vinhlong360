@@ -1049,10 +1049,10 @@
 :root {
   /* Filter chips */
   --chip-height: 44px;
-  --chip-radius: 18px;
+  --chip-radius: var(--radius-pill);
   --chip-border: 1px solid var(--border, var(--line));
-  --chip-active-bg: var(--surface-inverse, var(--ink));
-  --chip-active-text: var(--text-on-inverse, var(--bg));
+  --chip-active-bg: var(--color-action);
+  --chip-active-text: var(--color-on-action);
   --chip-gap: var(--space-2);
 
   /* Gallery grid */

@@ -5,7 +5,6 @@
     <!-- Hero — Lưu trú Vĩnh Long -->
     <section class="wake-hero cat-accommodation" aria-label="Lưu trú Vĩnh Long">
       <div class="wake-hero-inner">
-        <p class="wake-hero-eyebrow">TỈNH VĨNH LONG · LƯU TRÚ</p>
         <h1 class="wake-hero-title">{{ pc('hero_title', 'Nơi lưu trú & Homestay ven sông') }}</h1>
         <p class="wake-hero-sub">{{ pc('hero_subtitle', 'Danh bạ homestay nhà vườn, khu nghỉ dưỡng sinh thái ven sông và khách sạn tại Vĩnh Long.') }}</p>
       </div>
@@ -14,10 +13,12 @@
           <CountUp :value="allEntities.length" class="stat-num" />
           <span class="stat-label">nơi lưu trú</span>
         </div>
-        <div v-for="a in areaCounts" :key="a.key" class="stat-item">
-          <CountUp :value="a.count" class="stat-num" />
-          <span class="stat-label">{{ a.name }}</span>
-        </div>
+        <template v-if="areaCounts.length > 1">
+          <div v-for="a in areaCounts" :key="a.key" class="stat-item">
+            <CountUp :value="a.count" class="stat-num" />
+            <span class="stat-label">{{ a.name }}</span>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -27,14 +28,16 @@
         <div class="search-row">
           <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm nơi lưu trú…" aria-label="Tìm nơi lưu trú" />
         </div>
-        <p class="control-label">Khu vực</p>
-        <FilterChips
-          :filters="areaFilterOptions"
-          :model-value="[areaFilter]"
-          single-select
-          aria-label="Lọc theo khu vực"
-          @update:model-value="v => areaFilter = v[0] || 'all'"
-        />
+        <template v-if="areaFilterOptions.length > 2">
+          <p class="control-label">Khu vực</p>
+          <FilterChips
+            :filters="areaFilterOptions"
+            :model-value="[areaFilter]"
+            single-select
+            aria-label="Lọc theo khu vực"
+            @update:model-value="v => areaFilter = v[0] || 'all'"
+          />
+        </template>
         <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
           <span class="afl-heading">Đang lọc:</span>
           <div class="afl-chips">
@@ -61,7 +64,7 @@
       <div v-else-if="filtered.length" class="grid grid--asymmetric stay-grid">
         <EntityCard v-for="e in filtered" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
       </div>
-      <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử chọn khu vực hoặc từ khóa khác." hint="Bỏ bộ lọc khu vực để xem nơi ở khắp tỉnh — từ cù lao ven sông Tiền tới các xã ven biển.">
+      <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử chọn khu vực hoặc từ khóa khác." hint="Bỏ bộ lọc khu vực để xem nơi ở khắp tỉnh, từ cù lao ven sông Tiền tới các xã ven biển.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters()"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/du-lich" class="btn btn-outline">Khám phá du lịch</NuxtLink>
@@ -103,8 +106,8 @@
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Ở đâu khi đi Vĩnh Long?</h2></div>
       <div class="editorial-body">
-        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nét sinh hoạt khác hẳn khách sạn thành phố. Đây là vùng homestay nhà vườn — khách nghỉ trong nhà gỗ giữa vườn trái cây, nghe tiếng chim buổi sáng bên rặng cây ăn trái. Nhiều cơ sở nằm trên cù lao, cần đi đò hoặc xuồng qua sông nên giữ được sự yên tĩnh riêng.</p>
-        <p><strong>Tết Nguyên đán, lễ 30/4–1/5 và hè (tháng 6–8) là mùa cao điểm — nên đặt trước 1–2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay nhận nấu ăn và dẫn tham quan vườn.</p>
+        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nét sinh hoạt khác hẳn khách sạn thành phố. Đây là vùng homestay nhà vườn, nơi khách nghỉ trong nhà gỗ giữa vườn trái cây, nghe tiếng chim buổi sáng bên rặng cây ăn trái. Nhiều cơ sở nằm trên cù lao, cần đi đò hoặc xuồng qua sông nên giữ được sự yên tĩnh riêng.</p>
+        <p><strong>Tết Nguyên đán, lễ 30/4-1/5 và hè (tháng 6-8) là mùa cao điểm, nên đặt trước 1-2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay nhận nấu ăn và dẫn tham quan vườn.</p>
       </div>
     </section>
 
@@ -143,25 +146,25 @@ const stayTypes = [
     title: 'Ngủ giữa cây trái',
     body: 'Chủ nhà là nông dân, đưa bạn đi thăm vườn, chèo xuồng, nấu ăn cùng. Nhiều nơi phải đi thêm một đoạn đò hoặc xuồng mới tới.',
     persona: 'ngủ giữa vườn, ăn cơm chủ nhà nấu, không phiền đường xa',
-    price: 'Thường 200.000–500.000đ/đêm, có bữa sáng',
+    price: 'Thường 200.000-500.000đ/đêm, có bữa sáng',
     coverSrc: '/img/spread/cu-lao-an-binh-640.webp',
   },
   {
     key: 'resort',
     kicker: 'RESORT SINH THÁI',
-    title: 'Sông nước, đủ tiện nghi',
-    body: 'Hồ bơi, spa, nhà hàng — nhưng vẫn giữ bungalow trên cầu gỗ, mái lá, nhìn ra kênh rạch.',
+    title: 'Nghỉ dưỡng ven sông',
+    body: 'Hồ bơi, spa và nhà hàng cùng khu bungalow mái lá nhìn ra kênh rạch.',
     persona: 'nghỉ dưỡng thong thả mà vẫn thấy sông',
-    price: 'Thường 800.000–2.000.000đ/đêm',
+    price: 'Thường 800.000-2.000.000đ/đêm',
     coverSrc: '/img/spread/song-nuoc-640.webp',
   },
   {
     key: 'hotel',
     kicker: 'KHÁCH SẠN PHỐ',
     title: 'Tiện di chuyển',
-    body: 'Tập trung ở trung tâm các đô thị Vĩnh Long, Bến Tre, Trà Vinh (trước 7-2025) — gần chợ, gần bến xe, ít không gian miệt vườn hơn.',
+    body: 'Tập trung ở trung tâm các đô thị Vĩnh Long, Bến Tre, Trà Vinh (trước 7-2025), gần chợ và bến xe.',
     persona: 'đi công việc hoặc chỉ ghé qua một đêm',
-    price: 'Thường 150.000–600.000đ/đêm',
+    price: 'Thường 150.000-600.000đ/đêm',
     coverSrc: '/img/cat-luu-tru.webp',
   },
 ]

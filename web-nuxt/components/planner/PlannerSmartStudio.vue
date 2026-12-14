@@ -102,8 +102,8 @@
     </div>
 
     <!-- Output header & actions -->
-    <div class="ps-between">
-      <div class="ps-row ps-title-in">
+    <div class="ps-between ps-output-head">
+      <div class="ps-row ps-title-group">
         <input v-model="planTitle" type="text" class="input ps-serif ps-title-in" aria-label="Tiêu đề lịch trình" />
         <div class="ps-row">
           <span class="ps-chip">{{ stops.length }} điểm dừng · ~{{ feasibility.distanceKm }} km</span>
@@ -603,7 +603,9 @@ async function onImportFile(e: Event) {
 .studio-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 .studio-aside { position: sticky; top: 84px; }
 .studio-empty { padding: var(--space-6); border: 1px dashed var(--color-border); border-radius: var(--radius-surface); text-align: center; color: var(--muted); }
-.ps-title-in { flex: 1 1 240px; font-size: var(--text-lg); }
+.ps-output-head { gap: var(--space-3); }
+.ps-title-group { flex: 1 1 380px; min-width: 0; }
+.ps-title-in { flex: 1 1 320px; width: 100%; min-width: min(100%, 300px); font-size: var(--text-lg); }
 .ps-grow { flex: 1 1 200px; display: block; text-align: left; }
 .ps-day-hd { margin: var(--space-4) 0 var(--space-2); }
 .ps-day-hd:first-child { margin-top: 0; }

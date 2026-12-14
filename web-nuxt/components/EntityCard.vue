@@ -7,8 +7,8 @@
     <div class="cover cover-img" :class="{ 'cover-generated': !activeDescriptor.url || imgError, [`cat-${typeMeta.cat}`]: true }" :style="(!activeDescriptor.url || imgError) ? { backgroundImage: placeholderBg } : undefined">
       <template v-if="activeDescriptor.url && !imgError">
         <NuxtLink :to="cardPath" class="card-cover-link" tabindex="-1" aria-hidden="true">
-          <NuxtImg v-if="isRemote" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="267" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
-          <img v-else :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="267" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+          <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="267" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+          <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="267" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
         </NuxtLink>
       </template>
       <template v-else>
@@ -106,6 +106,23 @@ const props = defineProps<{
 
 const imgError = ref(false)
 const activeSlide = ref(0)
+const coverImgRef = ref<HTMLImageElement | { $el?: HTMLImageElement } | null>(null)
+function checkHydratedBrokenImg() {
+  const raw = coverImgRef.value
+  const el = raw && '$el' in raw ? raw.$el : raw
+  if (
+    el instanceof HTMLImageElement
+    && el.complete
+    && el.naturalWidth === 0
+    && Boolean(el.currentSrc)
+    && typeof performance !== 'undefined'
+    && typeof performance.getEntriesByName === 'function'
+    && performance.getEntriesByName(el.currentSrc).length > 0
+  ) {
+    imgError.value = true
+  }
+}
+onMounted(() => { checkHydratedBrokenImg() })
 const cardPath = computed(() => entityPath(props.entity.id))
 const typeMeta = computed(() => TYPE_META[props.entity.type] || { label: props.entity.type, cat: 'place' })
 const cardMaterialAccent = computed(() => props.colorRecipe === 'tri-region-v1'

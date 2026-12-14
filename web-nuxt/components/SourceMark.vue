@@ -67,6 +67,8 @@ const meta = computed(() => SOURCE_META[effectiveTier.value])
 .source-mark {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
   gap: var(--space-1);
   min-height: var(--space-8);
   padding: var(--space-1) var(--space-2);
@@ -93,7 +95,15 @@ const meta = computed(() => SOURCE_META[effectiveTier.value])
 
 .source-mark--compact {
   min-height: auto;
-  padding: var(--space-1);
+  padding: 2px var(--space-2);
+}
+
+.source-mark--compact[data-source-tier='unknown'] {
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
 }
 
 .source-mark :deep(.line-icon) {

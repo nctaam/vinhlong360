@@ -1,5 +1,5 @@
-/* ── Grid + cards (Apple HIG & Magazine Spread Rhythm) ── */
-.grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); container-type: inline-size; counter-reset: editorial-plate; }
+/* ── Grid + cards (Minimalist Editorial Surface — DESIGN.md v3.7) ── */
+.grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); container-type: inline-size; counter-reset: editorial-plate; }
 @container (max-width: 720px) {
   .grid { gap: var(--space-4); }
 }
@@ -52,36 +52,34 @@
 }
 .grid--asymmetric > :is(.card, .season-item) .card-dateline::before {
   content: counter(editorial-plate, decimal-leading-zero) " · ";
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
   font-weight: var(--weight-semibold);
-  color: var(--color-brand);
+  color: var(--color-action);
   letter-spacing: 0.02em;
 }
 
 .card {
   position: relative;
-  background: var(--card);
-  border: 1px solid var(--border-liquid-glass, var(--line));
-  border-radius: var(--radius-surface-refined, 14px);
+  background: var(--color-surface, var(--card));
+  border: 1px solid var(--color-border, var(--line));
+  border-radius: var(--radius-surface-refined, var(--radius-surface));
   overflow: hidden;
-  box-shadow: var(--shadow-card-ambient, var(--shadow-sm));
-  transition: var(--transition-card);
+  box-shadow: none;
+  transition: transform .25s var(--ease-out-expo), box-shadow .25s var(--ease-out-expo), border-color .2s var(--ease-out);
   display: flex;
   flex-direction: column;
 }
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    transform: translateY(-5px);
-    box-shadow:
-      var(--shadow-card-hover, var(--shadow-lg)),
-      0 0 0 1px rgba(var(--color-action-rgb), .14),
-      0 18px 40px -18px rgba(var(--color-action-rgb), .35);
-    border-color: color-mix(in srgb, var(--alluvial-gold) 45%, var(--border-liquid-glass));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-action);
   }
 }
 .card:active { transform: translateY(1px) scale(0.98); transition-duration: .1s; }
-.card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transform: translateY(-4px); }
+.card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .cover { height: 96px; display: flex; align-items: center; justify-content: center; position: relative; color: var(--text-on-dark); }
 .cover > span:not(.cover-disclosure) { font-size: var(--icon-xl); filter: drop-shadow(var(--shadow-text)); }
 .cover-disclosure { position: absolute; bottom: var(--space-2); left: var(--space-2); z-index: 2; pointer-events: none; max-width: calc(100% - var(--space-4)); }
@@ -220,9 +218,9 @@
   border: .5px solid color-mix(in srgb, var(--color-material-clay) 30%, transparent);
 }
 .dark .badge.heritage {
-  background: color-mix(in srgb, var(--color-material-clay) 20%, transparent);
-  color: var(--night-clay, var(--color-material-clay));
-  border-color: color-mix(in srgb, var(--color-material-clay) 40%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  color: color-mix(in srgb, var(--color-brand) 62%, var(--color-text));
+  border-color: color-mix(in srgb, var(--color-brand) 38%, transparent);
 }
 
 /* category cover colors */
@@ -246,14 +244,14 @@
 .dark .card:hover { box-shadow: var(--shadow-lg); border-color: rgba(var(--white-rgb), .1); }
 .dark .card .place { color: var(--ink-secondary); opacity: 1; }
 .dark .cover-img { background: linear-gradient(110deg, var(--bg-alt) 30%, rgba(var(--white-rgb), .04) 50%, var(--bg-alt) 70%); background-size: 200% 100%; }
-.dark .badge.ocop { color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 30%, transparent); }
+.dark .badge.ocop { background: color-mix(in srgb, var(--color-success) 10%, transparent); color: color-mix(in srgb, var(--color-success) 68%, var(--color-text)); border-color: color-mix(in srgb, var(--color-success) 38%, transparent); }
 .dark .badge.ocop-5 {
-  background: color-mix(in srgb, var(--color-material-amber) 16%, transparent);
-  color: var(--night-amber);
-  border-color: color-mix(in srgb, var(--night-amber) 45%, transparent);
+  background: color-mix(in srgb, var(--color-material-amber) 12%, transparent);
+  color: color-mix(in srgb, var(--night-amber, var(--color-material-amber)) 78%, var(--color-text));
+  border-color: color-mix(in srgb, var(--night-amber, var(--color-material-amber)) 42%, transparent);
 }
-.dark .badge.ocop-4 { background: color-mix(in srgb, var(--color-success) 22%, transparent); color: var(--color-success); border-color: color-mix(in srgb, var(--night-amber) 35%, var(--color-success)); }
-.dark .badge.ocop-3 { color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 30%, transparent); }
+.dark .badge.ocop-4 { background: color-mix(in srgb, var(--color-success) 10%, transparent); color: color-mix(in srgb, var(--color-success) 68%, var(--color-text)); border-color: color-mix(in srgb, var(--night-amber, var(--color-material-amber)) 32%, var(--color-success)); }
+.dark .badge.ocop-3 { background: color-mix(in srgb, var(--color-success) 10%, transparent); color: color-mix(in srgb, var(--color-success) 68%, var(--color-text)); border-color: color-mix(in srgb, var(--color-success) 38%, transparent); }
 .dark .badge.year { background: rgba(var(--white-rgb), .08); color: var(--muted); }
 
 /* ============================================================
@@ -278,44 +276,19 @@
 /* lift the generated-icon a touch and add a gentle inner glow on hover */
 .cover-generated .cover-svg-icon { transition: transform .5s var(--ease-out-expo), opacity .5s var(--ease-out-expo); }
 
-/* 2 ── Hover-glow ring + deeper lift. */
+/* 2 ── Crisp flat card focus & hover states (DESIGN.md v3.7: zero glassmorphic sheen or decorative type dots) */
 .card:focus-visible {
-  box-shadow:
-    var(--shadow-card-hover, var(--shadow-lg)),
-    0 0 0 1px rgba(var(--color-action-rgb), .14),
-    0 18px 40px -18px rgba(var(--color-action-rgb), .35);
-}
-/* top sheen — a 1px highlight along the card's upper edge that
-   brightens on hover, the signature glassy-Apple finish. */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(var(--white-rgb), .55), transparent 18%);
-  opacity: 0;
-  transition: opacity .45s var(--ease-out-expo);
-  mix-blend-mode: overlay;
+  border-color: var(--color-focus);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover .cover-img::after { opacity: 1; }
-  .card:hover .cover-generated .cover-svg-icon { transform: translate(-50%, -50%) scale(1.08); opacity: .8; }
-  .card:hover::before { opacity: .9; }
-  /* 3 ── Refined badges: clearer hierarchy */
+  .card:hover .cover-generated .cover-svg-icon { transform: translate(-50%, -50%) scale(1.06); opacity: .8; }
   .card:hover .badge.peak {
     transform: translateY(-1px);
   }
 }
-.badge.season, .badge.ocop, .badge.year { box-shadow: var(--shadow-xs); }
-/* card-type label: tiny brand dot for scannable category hierarchy */
-.card-type::before {
-  content: "";
-  width: 5px; height: 5px; border-radius: 50%;
-  background: currentColor; flex: 0 0 auto; opacity: .65;
-}
+.badge.season, .badge.ocop, .badge.year { box-shadow: none; }
 
 /* 4 ── Signature staggered grid reveal: cards rise+fade in sequence
    on first paint. CSS-only (no JS), capped at 8 so long lists don't
@@ -341,14 +314,9 @@
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* ── Dark mode parity for signature card upgrades ── */
-.dark .card:focus-visible {
-  box-shadow:
-    var(--shadow-card-hover, var(--shadow-lg)),
-    0 0 0 1px rgba(var(--color-action-rgb), .22),
-    0 18px 44px -18px rgba(var(--black-rgb), .7);
-}
-.dark .card::before { background: linear-gradient(180deg, rgba(var(--white-rgb), .10), transparent 18%); }
+/* ── Dark mode parity for flat cards ── */
+.dark .card:hover { box-shadow: none; border-color: var(--color-action); }
+.dark .card:focus-visible { border-color: var(--color-focus); }
 .dark .card .cover-img::after { background: linear-gradient(to top, rgba(var(--black-rgb), .5) 0%, rgba(var(--black-rgb), .12) 34%, transparent 62%); }
 
 /* ============================================================
@@ -393,8 +361,6 @@
   .card:hover .badge { transform: none; }
   .cover-img { animation: none; }
   .cover-img img[loading="lazy"] { opacity: 1; transform: none; filter: none; }
-  /* signature additions */
-  .card::before, .card:hover::before { opacity: 0; transition: none; }
   .card .cover-img::after { transition: none; }
   .scroll-row.honor-roll .card:hover { transform: none; }
   .card:hover .cover-generated .cover-svg-icon { transform: translate(-50%, -50%); }

@@ -53,7 +53,6 @@
    ═══════════════════════════════════════════════════ */
 [data-home-pilot="nocturne-b1"] :is(h1, h2, h3, .section-head h2, .home-curated-lead__title) {
   text-wrap: balance;
-  text-wrap: pretty;
   line-height: var(--leading-snug, 1.35);
 }
 
@@ -118,11 +117,11 @@
 }
 
 [data-home-pilot="nocturne-b1"] .hero-main h1 {
-  max-width: 15ch;
+  max-width: 19ch;
   margin-block: var(--space-2) var(--space-3);
   color: var(--color-text);
   font-family: var(--font-editorial);
-  font-size: clamp(2.1rem, 3.8vw, var(--text-4xl));
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
   line-height: 1.18;
   letter-spacing: -.02em;
   text-wrap: balance;
@@ -403,6 +402,13 @@
   transform: scale(0.96);
 }
 
+[data-home-pilot="nocturne-b1"] .home-feature-dossier .framed-dossier__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 [data-home-pilot="nocturne-b1"] .home-feature-dossier__action {
   display: inline-flex;
   align-items: center;
@@ -412,7 +418,10 @@
   border: 1px solid var(--color-action);
   border-radius: var(--radius-control);
   color: var(--color-action);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
   text-decoration: none;
+  white-space: nowrap;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--duration-fast) var(--ease-out);
 }
 
@@ -587,7 +596,11 @@
     align-items: start;
   }
 
-  [data-home-pilot="nocturne-b1"] .home-signals__grid > .happening-section {
+  [data-home-pilot="nocturne-b1"] .home-signals__grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  [data-home-pilot="nocturne-b1"] .home-signals__grid:not(.home-signals__grid--single) > .happening-section {
     border-inline-start: 1px solid var(--color-border);
     padding-inline-start: var(--space-8);
   }
@@ -604,8 +617,8 @@
 /* reset <ul> + vỏ <li> trong suốt: khối này trước là <div role="list">, nay là
    danh sách thật nên phải khai lại padding/marker và giữ .home-season-row là
    thứ chiếm cả hàng. */
-.home-season-ledger { list-style: none; margin: 0; padding: 0; counter-reset: season-signal; }
-.home-season-item { display: flex; counter-increment: season-signal; }
+.home-season-ledger { list-style: none; margin: 0; padding: 0; }
+.home-season-item { display: flex; }
 .home-season-item > .home-season-row { flex: 1 1 auto; }
 [data-home-pilot="nocturne-b1"] .home-season-ledger {
   border-block-start: 1px solid var(--color-border);
@@ -649,16 +662,6 @@
   gap: var(--space-1);
   flex: 1 1 auto;
   min-width: 0;
-}
-
-[data-home-pilot="nocturne-b1"] .home-season-row__body::before {
-  content: '0' counter(season-signal);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: 0.92rem;
-  font-weight: var(--weight-semibold);
-  color: var(--color-action);
-  line-height: 1.2;
 }
 
 [data-home-pilot="nocturne-b1"] .home-season-row__body strong {
@@ -994,16 +997,11 @@
 html.js .home .hero-feature { opacity: 0; animation: hero-rise .5s var(--ease-out-expo) .25s forwards; }
 
 .home .hero-kicker {
-  display: inline-flex; align-items: center; gap: var(--space-3);
-  margin-bottom: var(--space-5);
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  margin-bottom: var(--space-3);
   font-family: var(--font-sans);
   font-size: var(--text-2xs); font-weight: 700;
-  letter-spacing: .24em; text-transform: uppercase;
-}
-.home .hero-kicker::before {
-  content: ""; flex: 0 0 auto;
-  width: clamp(26px, 6vw, 54px); height: 1.5px;
-  background: var(--color-brand);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase;
 }
 
 /* Cinematic entrance — CLS resilient: translation strictly encapsulated in keyframe */
@@ -1245,7 +1243,7 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
 
 .home-community-dispatches .cm-content {
   font-family: var(--font-editorial);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--color-text);

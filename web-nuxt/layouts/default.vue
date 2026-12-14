@@ -114,7 +114,7 @@
             <NuxtLink to="/" class="footer-logo">
               <span class="logo">{{ brandSitePrefix }}<span class="dot">360</span></span><span class="tld">{{ ss('branding.logo_suffix', PROVINCE_CONFIG.identity.logoSuffix) }}</span>
             </NuxtLink>
-            <p>{{ ss('footer.tagline', PROVINCE_CONFIG.identity.footerTagline) }}</p>
+            <p>{{ footerTagline }}</p>
             <nav v-if="socialLinks.length" class="footer-social" aria-label="Mạng xã hội">
               <a v-for="s in socialLinks" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer" :aria-label="s.label" :title="s.label">
                 <span class="fs-icon" aria-hidden="true">{{ s.icon }}</span>
@@ -132,9 +132,9 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <p class="disclaimer">{{ ss('footer.disclaimer', 'Thông tin mùa vụ, giá & địa điểm mang tính tham khảo — vui lòng xác nhận với địa phương trước khi sử dụng.') }}</p>
+          <p class="disclaimer">{{ footerDisclaimer }}</p>
           <div class="footer-bottom-row">
-            <p>{{ ss('footer.copyright', PROVINCE_CONFIG.identity.copyright) }}</p>
+            <p>{{ footerCopyright }}</p>
             <nav class="footer-legal" aria-label="Pháp lý">
               <NuxtLink v-for="link in footerLegalLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
             </nav>
@@ -169,7 +169,11 @@ const livingAmbientDayClass = computed(() => {
 const defaultBrandPrefix = PROVINCE_CONFIG.identity.brandName.replace(/(?:\s*360)+$/i, '').trim()
 const brandSitePrefix = computed(() => {
   const raw = String(ss('branding.site_name', PROVINCE_CONFIG.identity.brandName) || defaultBrandPrefix)
-  const cleaned = raw.replace(/(?:\s*360)+$/i, '').replace(/[-–—\s]+$/, '').trim()
+  const cleaned = raw
+    .replace(/[-–—\s]+$/g, '')
+    .replace(/(?:\s*360)+$/i, '')
+    .replace(/[-–—\s]+$/g, '')
+    .trim()
   if (!cleaned) return defaultBrandPrefix
   return cleaned.includes(' ') ? `${cleaned} ` : cleaned
 })
@@ -272,7 +276,24 @@ const DEFAULT_FOOTER_LEGAL = [
   { to: '/lien-he', label: 'Liên hệ' },
   { to: '/admin', label: 'Quản trị' },
 ]
-const footerLegalLinks = computed(() => ss('footer.legal_links', DEFAULT_FOOTER_LEGAL) as typeof DEFAULT_FOOTER_LEGAL)
+const footerLegalLinks = computed(() => {
+  const links = ss('footer.legal_links', DEFAULT_FOOTER_LEGAL) as typeof DEFAULT_FOOTER_LEGAL
+  return links.map(link => (link.to === '/admin' && link.label.trim().toLowerCase() === 'admin'
+    ? { ...link, label: 'Quản trị' }
+    : link))
+})
+const footerTagline = computed(() => {
+  const raw = String(ss('footer.tagline', PROVINCE_CONFIG.identity.footerTagline) || PROVINCE_CONFIG.identity.footerTagline)
+  return raw.replace(/theo cách của người bản địa/gi, 'từ dữ liệu địa phương').replace(/người bản địa/gi, 'người địa phương')
+})
+const footerDisclaimer = computed(() => {
+  const raw = String(ss('footer.disclaimer', 'Thông tin mùa vụ, giá và địa điểm mang tính tham khảo, vui lòng xác nhận với địa phương trước khi sử dụng.'))
+  return raw.replace(/\s*[—–]\s*/g, ', ')
+})
+const footerCopyright = computed(() => {
+  const raw = String(ss('footer.copyright', PROVINCE_CONFIG.identity.copyright) || PROVINCE_CONFIG.identity.copyright)
+  return raw.replace(/–/g, '-')
+})
 
 // Social links — empty by default (no row shown until an admin adds links).
 const socialLinks = computed(() => ss('social.links', [] as { icon: string; label: string; url: string }[]))

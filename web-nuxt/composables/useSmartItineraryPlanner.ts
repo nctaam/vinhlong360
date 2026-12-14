@@ -144,7 +144,7 @@ export function useSmartItineraryPlanner() {
         : options.theme === 'island'
           ? 'cù lao sông nước'
           : 'khám phá Vĩnh Long'
-    return `Hành trình ${durLabel} — ${themeLabel}`
+    return `Hành trình ${durLabel} - ${themeLabel}`
   }
 
   async function generate(keepPinned = true) {

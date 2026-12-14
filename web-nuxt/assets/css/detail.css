@@ -171,7 +171,7 @@
 .rel-more:disabled { opacity: .6; cursor: wait; }
 .rel-more:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.detail-aside { grid-area: aside; min-width: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface-refined, var(--radius-surface)); padding: var(--space-5); box-shadow: none; position: sticky; top: 78px; max-height: calc(100vh - 78px); max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain; contain: layout style; transition: border-color .3s var(--ease-out); }
+.detail-aside { grid-area: aside; min-width: 0; align-self: start; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface-refined, var(--radius-surface)); padding: var(--space-5); box-shadow: none; position: sticky; top: 78px; contain: layout style; transition: border-color .3s var(--ease-out); }
 .detail-aside:hover { box-shadow: none; border-color: color-mix(in srgb, var(--alluvial-gold) 35%, var(--color-border)); }
 .detail-aside h2 { font-size: var(--text-base); font-weight: var(--weight-semibold); line-height: var(--leading-snug); margin: 0 0 var(--space-2); text-wrap: balance; overflow-wrap: break-word; }
 
@@ -304,7 +304,7 @@
 .detail-key-facts { margin-top: var(--space-6); padding-top: var(--space-5); border-top: .5px solid var(--line); }
 .key-facts-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; counter-reset: archival-fact; border-block-start: 1px solid var(--line); }
 .key-fact-item { counter-increment: archival-fact; display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; transition: transform .2s var(--ease-out); }
-.key-fact-item::before { content: counter(archival-fact, decimal-leading-zero); font-family: var(--font-editorial); font-style: italic; font-weight: 500; font-size: var(--text-base); color: var(--tri-region-material-accent, var(--color-brand)); min-width: 1.6rem; flex-shrink: 0; }
+.key-fact-item::before { content: counter(archival-fact, decimal-leading-zero); font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--tri-region-material-accent, var(--color-action)); min-width: 1.6rem; flex-shrink: 0; }
 .key-fact-item:hover { transform: translateX(2px); }
 .key-fact-marker { color: var(--tri-region-material-accent, var(--color-material-clay)); font-size: var(--text-base); flex-shrink: 0; line-height: 1.4; }
 .key-fact-text { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--ink); }
@@ -454,15 +454,19 @@
     bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }
   @keyframes sctaIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
-  /* Hairline brand accent along the top edge — reads as a deliberate, premium bar */
+  /* Hide duplicated primary CTA inside aside when mobile sticky CTA bar is already pinned */
+  body:has(.sticky-cta-bar) .detail-action-dock .action-dock__primary {
+    display: none;
+  }
+
   .sticky-cta-bar::before {
     content: '';
     position: absolute;
     top: -1px;
     left: 0;
     right: 0;
-    height: 2px;
-    background: linear-gradient(to right, transparent, rgba(var(--color-action-rgb), .45), color-mix(in srgb, var(--color-material-amber) 40%, transparent), transparent);
+    height: 1px;
+    background: var(--color-border);
     pointer-events: none;
   }
   .sticky-cta-bar a {
@@ -626,8 +630,8 @@
 }
 .detail-cover .dc-hook {
   margin: var(--space-2) 0 var(--space-1); max-width: 42ch;
-  font-family: var(--font-editorial); font-style: italic; font-weight: 500;
-  font-size: var(--text-lg); line-height: 1.4; color: rgba(var(--white-rgb), .95);
+  font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-medium);
+  font-size: var(--text-base); line-height: 1.45; color: rgba(var(--white-rgb), .95);
   text-shadow: var(--shadow-text);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }

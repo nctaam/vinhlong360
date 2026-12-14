@@ -186,7 +186,11 @@ const VINH_LONG_HUBS: readonly SmartHub[] = [
 ]
 
 export function getSmartStartHubs(): SmartHub[] {
-  if (PROVINCE_CONFIG.identity.provinceId === 'vinh-long') {
+  if (
+    PROVINCE_CONFIG.identity.provinceSlug === 'vinh-long'
+    || PROVINCE_CONFIG.identity.provinceId === 'province-vl'
+    || PROVINCE_CONFIG.identity.provinceId === 'vinh-long'
+  ) {
     return [...VINH_LONG_HUBS]
   }
   const center: [number, number] = PROVINCE_CONFIG.map?.center
@@ -548,7 +552,7 @@ export function computeFeasibility(stops: SmartStop[], options: SmartPlannerOpti
     openHoursPct,
     distanceKm,
     isLateFinish,
-    tideNote: `${tide.tidePhaseLabel} (${tide.waterFlowLabel}) — ${tide.folkWisdom}`,
+    tideNote: `${tide.tidePhaseLabel} (${tide.waterFlowLabel}): ${tide.folkWisdom}`,
     warnings,
   }
 }

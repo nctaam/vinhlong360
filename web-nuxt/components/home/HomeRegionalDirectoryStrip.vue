@@ -56,7 +56,7 @@ import IconLine from '~/components/IconLine.vue'
 const REGION_SHORTCUTS = [
   {
     name: 'Vùng Vĩnh Long',
-    kicker: 'Sông Tiền — Cổ Chiên',
+    kicker: 'Sông Tiền - Cổ Chiên',
     desc: 'Cù lao An Bình, làng gốm Mang Thít & di tích trung tâm tỉnh.',
     to: '/khu-vuc/vinh-long',
     accent: 'clay',

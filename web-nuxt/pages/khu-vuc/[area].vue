@@ -13,7 +13,6 @@
       <div class="catalog-hero-inner">
         <IconLine :name="areaMeta.icon" class="catalog-hero-icon" />
         <div>
-          <span class="area-eyebrow dateline-eyebrow">Khu vực {{ areaMeta.name }} · {{ PROVINCE_CONFIG.identity.provinceFullName }}</span>
           <h1>{{ areaMeta.name }}</h1>
           <p>{{ areaMeta.blurb }}</p>
         </div>
@@ -50,7 +49,7 @@
       <div class="section-head">
         <h2>Nổi bật {{ areaMeta?.name }}</h2>
       </div>
-      <p class="section-desc">Những địa điểm nổi bật nhất vùng — chọn lọc theo hình ảnh và mức độ quan tâm.</p>
+      <p class="section-desc">Những địa điểm nổi bật nhất vùng, chọn lọc theo hình ảnh và mức độ quan tâm.</p>
       <div class="scroll-row honor-roll" role="region" tabindex="0" :aria-label="'Nổi bật ' + areaMeta?.name">
         <EntityCard v-for="e in featured" :key="e.id" :entity="e" />
       </div>
@@ -433,17 +432,14 @@ if (areaMeta) {
 .ce-area .section-head h2::before {
   content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
   width: 4px; height: 1.05em; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(180deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
-.dark .ce-area .section-head h2::before { background: linear-gradient(180deg, var(--river-400, var(--river-legacy-dark)) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .ce-area .section-head h2::before { background: var(--color-action); }
 
-/* ── SIGNATURE: cinematic per-region hero photo (logic-matched — each region shows its own
-   signature scene: VL gạch gốm + miệt vườn · Bến Tre cũ xứ dừa · Trà Vinh cũ chùa Khmer).
-   Only the 3 regions that have an AI-gen image; strong scrim + white text keeps copy legible. ── */
 .cat-area-vinh-long, .cat-area-ben-tre, .cat-area-tra-vinh {
   min-height: clamp(19rem, 44vh, 30rem);
   min-height: clamp(19rem, 44dvh, 30rem);
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
   color: var(--white); border: none;
   background-image: var(--scrim-hero), var(--area-img);
   background-size: cover; background-position: center; background-repeat: no-repeat;
@@ -453,8 +449,12 @@ if (areaMeta) {
 .cat-area-tra-vinh  { --area-img: url(/img/area-tra-vinh.webp); }
 .cat-area-vinh-long h1, .cat-area-ben-tre h1, .cat-area-tra-vinh h1 { color: var(--white); text-shadow: var(--shadow-text-heavy); }
 .cat-area-vinh-long p, .cat-area-ben-tre p, .cat-area-tra-vinh p { color: rgba(var(--white-rgb),.92); text-shadow: var(--shadow-text); }
+.cat-area-vinh-long .area-stats, .cat-area-ben-tre .area-stats, .cat-area-tra-vinh .area-stats {
+  background: rgba(var(--black-rgb), .62);
+  border-color: rgba(var(--white-rgb), .24);
+}
 .cat-area-vinh-long .area-stats .stat-num, .cat-area-ben-tre .area-stats .stat-num, .cat-area-tra-vinh .area-stats .stat-num { color: var(--white); }
-.cat-area-vinh-long .area-stats .stat-label, .cat-area-ben-tre .area-stats .stat-label, .cat-area-tra-vinh .area-stats .stat-label { color: rgba(var(--white-rgb),.82); }
+.cat-area-vinh-long .area-stats .stat-label, .cat-area-ben-tre .area-stats .stat-label, .cat-area-tra-vinh .area-stats .stat-label { color: rgba(var(--white-rgb),.88); }
 .cat-area-vinh-long .area-stats .stat-item, .cat-area-ben-tre .area-stats .stat-item, .cat-area-tra-vinh .area-stats .stat-item { background: transparent; border-color: rgba(var(--white-rgb),.28); }
 @media (max-width: 640px) {
   .area-hero { padding-bottom: var(--space-6); }

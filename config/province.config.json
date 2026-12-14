@@ -237,17 +237,17 @@
   },
   "home": {
     "curatedShowcase": {
-      "ariaLabel": "Bản đồ di sản hợp nhất Vĩnh Long",
-      "eyebrow": "Di sản hợp nhất · Ba miền châu thổ",
-      "title": "Bản đồ di sản hợp nhất",
-      "subtitle": "Những ngôi chùa Khmer cổ, Văn Thánh Miếu và bến chợ nổi tiêu biểu trải dài khắp tỉnh Vĩnh Long thống nhất.",
+      "ariaLabel": "Điểm đến tiêu biểu Vĩnh Long",
+      "eyebrow": "Điểm đến tiêu biểu",
+      "title": "Điểm đến tiêu biểu Vĩnh Long",
+      "subtitle": "Chùa Khmer cổ, Văn Thánh Miếu và chợ nổi tiêu biểu trên địa bàn tỉnh Vĩnh Long.",
       "seeAllLabel": "Toàn bộ điểm đến",
       "fallbackImage": "/img/spread/song-nuoc.webp",
       "lead": {
         "id": "chua-ang",
-        "title": "Chùa Âng — Di tích kiến trúc Khmer bên Ao Bà Om",
+        "title": "Chùa Âng và quần thể Ao Bà Om",
         "location": "Phường Nguyệt Hóa · Trà Vinh (cũ)",
-        "desc": "Quần thể Ao Bà Om hơn một thiên niên kỷ bao quanh bởi tán cây dầu cổ thụ ven đường.",
+        "desc": "Quần thể Ao Bà Om cổ kính bao quanh bởi hàng cây dầu cổ thụ và chùa Khmer lâu đời.",
         "coverSrc": "/img/entities/chua-ang.webp",
         "to": "/dia-diem/chua-ang",
         "mapTo": "/ban-do?selected=chua-ang"
@@ -288,10 +288,10 @@
       ]
     },
     "culinaryTrail": {
-      "ariaLabel": "Bếp quê châu thổ Vĩnh Long",
-      "eyebrow": "Ký sự bếp quê · Ba vùng hợp vị",
-      "title": "Bếp quê châu thổ",
-      "subtitle": "Từ tô bún nước lèo ngải bún, nồi bánh canh vịt bột xắt đến cá đồng nướng rơm mùa nước nổi.",
+      "ariaLabel": "Ẩm thực tiêu biểu Vĩnh Long",
+      "eyebrow": "Ẩm thực địa phương",
+      "title": "Món ngon tiêu biểu Vĩnh Long",
+      "subtitle": "Từ tô bún nước lèo ngải bún, bánh canh vịt bột xắt đến cá đồng nướng rơm mùa nước nổi.",
       "seeAllLabel": "Khám phá ẩm thực Vĩnh Long",
       "fallbackImage": "/img/cat-am-thuc.webp",
       "dishes": [

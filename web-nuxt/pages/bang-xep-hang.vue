@@ -4,7 +4,7 @@
     <header class="bxh-head">
       <p class="bxh-eyebrow">Bảng xếp hạng cộng đồng</p>
       <h1 class="bxh-h1">Thành viên tích cực</h1>
-      <p>Xếp hạng theo điểm danh tiếng — đánh giá, bài viết, ảnh và lượt theo dõi. <NuxtLink to="/huong-dan-thanh-vien" class="bxh-guide-link">Cách tính điểm?</NuxtLink></p>
+      <p>Xếp hạng theo điểm đóng góp từ đánh giá, bài viết, ảnh và lượt theo dõi. <NuxtLink to="/huong-dan-thanh-vien" class="bxh-guide-link">Cách tính điểm?</NuxtLink></p>
     </header>
 
     <!-- 4 Tiers of Honor: Bốn Cấp Bậc Danh Dự Đồng Hành -->
@@ -150,7 +150,7 @@ const selfEntry = computed(() => data.value?.self || null)
 function podiumQuote(m: any): string {
   const reviews = m.reviews || 0
   const posts = m.posts || 0
-  if (reviews && posts) return `${reviews} đánh giá, ${posts} bài viết — đóng góp đều tay`
+  if (reviews && posts) return `${reviews} đánh giá, ${posts} bài viết, đóng góp đều tay`
   if (reviews) return `${reviews} đánh giá để lại cho cộng đồng`
   if (posts) return `${posts} bài viết chia sẻ với cộng đồng`
   return `${m.points || 0} điểm danh tiếng tích lũy`
@@ -217,7 +217,7 @@ useHead(() => ({
 .bxh-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-2); min-height: 56px; background: transparent; border-block-end: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out); }
 .bxh-row:hover { background: color-mix(in srgb, var(--bg-warm) 55%, transparent); border-block-end-color: var(--color-brand); }
 .bxh-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.bxh-rank { flex-shrink: 0; width: 28px; text-align: center; font-family: var(--font-editorial); font-style: italic; font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--muted); }
+.bxh-rank { flex-shrink: 0; width: 28px; text-align: center; font-family: var(--font-sans); font-style: normal; font-variant-numeric: tabular-nums; font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--muted); }
 /* Hạng 1–3 là huy hiệu tròn tô đầy, chữ đọc bằng --medal-ink.
    Sắc huy chương đặt lên NỀN chứ không lên CHỮ: đặt lên chữ thì vàng
    chỉ đạt 2,31:1 trên nền thẻ sáng, mà không có sắc vàng nào vừa đủ tương
@@ -272,8 +272,10 @@ useHead(() => ({
 }
 .honor-tier-item::before {
   content: "BẬC " counter(honor-tier, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
   font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   color: var(--color-brand);
@@ -354,21 +356,17 @@ useHead(() => ({
 .podium-level { font-size: var(--text-xs); color: var(--ink-700); display: inline-flex; align-items: center; gap: 4px; }
 .podium-points { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--color-brand); line-height: 1.24; font-variant-numeric: tabular-nums; margin-top: var(--space-1); }
 .podium-points small { font-size: var(--text-2xs); font-weight: var(--weight-normal); color: var(--muted); margin-left: 2px; }
-/* Trích dẫn tự động — .pull-quote-lite: serif, italic, cỡ nhỏ hơn bản gốc */
 .podium-quote {
-  font-family: var(--font-editorial); font-style: italic; font-size: var(--text-xs);
+  font-family: var(--font-sans); font-style: normal; font-size: var(--text-xs);
   color: var(--ink-secondary, var(--muted)); line-height: var(--leading-snug); margin-top: var(--space-2);
 }
 
-/* ── Hairline phù-sa — river→amber→clay, thon 2 đầu. Ngăn bục vinh danh
-   khỏi danh sách #4 trở đi, đúng công thức đã chuẩn hoá (sediment-head/
-   tc-label), không tự chế biến thể mới. ── */
 .hairline-phusa {
-  height: 2px; margin: 0 0 var(--space-5); border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(90deg, transparent 0%, var(--color-material-river) 15%, var(--color-material-amber) 50%, var(--color-material-clay) 85%, transparent 100%);
-  opacity: .55;
+  height: 1px; margin: 0 0 var(--space-5); border-radius: var(--radius-pill, 999px);
+  background: var(--color-border);
+  opacity: 1;
 }
-.dark .hairline-phusa { background: linear-gradient(90deg, transparent 0%, var(--river-legacy-dark) 15%, var(--amber-500) 50%, var(--clay-400) 85%, transparent 100%); }
+.dark .hairline-phusa { background: var(--color-border); }
 
 @media (max-width: 620px) {
   .bxh-podium { grid-template-columns: 1fr; gap: var(--space-2); }

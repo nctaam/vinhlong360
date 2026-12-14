@@ -69,16 +69,13 @@ const recipeDecorationColor = computed(() => props.colorRecipe === 'tri-region-v
   letter-spacing: -.01em;
 }
 
-/* Tri-province sediment rule (river → amber → clay) — same recipe as the Story
-   Card's card-rule and the shared .sediment-head tick — ties this "nothing here
-   yet" moment back to the site's one signature motif instead of a bare icon. */
 .empty-rule {
   display: block;
   width: 30px; height: 2px; border-radius: 2px;
   margin: var(--space-4) auto var(--space-3);
-  background: linear-gradient(90deg, var(--color-material-river) 0%, var(--color-material-amber) 52%, var(--color-material-clay) 100%);
+  background: var(--color-action);
 }
-.dark .empty-rule { background: linear-gradient(90deg, var(--river-legacy-dark) 0%, var(--amber-500) 52%, var(--clay-400) 100%); }
+.dark .empty-rule { background: var(--color-action); }
 
 /* Optional contextual hint line below the message — used e.g. for region/star context on OCOP empty results. */
 .empty-hint { font-size: var(--text-sm); color: var(--muted); margin: var(--space-3) 0 var(--space-4); }

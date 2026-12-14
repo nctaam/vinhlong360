@@ -154,14 +154,14 @@
     <!-- Editorial -->
     <section v-once class="page-article reveal">
       <div class="sediment-head"><h2>Khí hậu Vĩnh Long và du lịch theo mùa</h2></div>
-      <p>Vùng đồng bằng sông Cửu Long có khí hậu nhiệt đới gió mùa với hai mùa rõ rệt. <strong>Mùa khô</strong> (tháng 12–4) trời nắng ấm, ít mưa, nhiệt độ 25–32°C — đây là thời điểm thuận tiện nhất để đi lại, đạp xe xuyên vườn và tham quan xóm nghề. <strong>Mùa mưa</strong> (tháng 5–11) có những cơn mưa rào buổi chiều nhưng sáng thường còn nắng đẹp, và đây lại là mùa trái cây rộ nhất.</p>
+      <p>Vùng đồng bằng sông Cửu Long có khí hậu nhiệt đới gió mùa với hai mùa rõ rệt. <strong>Mùa khô</strong> (tháng 12-4) trời nắng ấm, ít mưa, nhiệt độ 25-32°C, rất thuận tiện để đi lại, đạp xe xuyên vườn và tham quan làng nghề. <strong>Mùa mưa</strong> (tháng 5-11) có những cơn mưa rào buổi chiều nhưng sáng thường nắng đẹp, và đây là mùa trái cây rộ nhất.</p>
 
-      <div class="sediment-head"><h2>Mùa nước nổi — trải nghiệm theo mùa</h2></div>
-      <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây không phải thiên tai mà là nhịp sống tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về những đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
-      <p>Đi xuồng giữa vùng đồng nước, hái bông điên điển nở vàng hay tát mương bắt cá là trải nghiệm chỉ có trong vài tháng ngắn ngủi mỗi năm — đặc trưng của vùng đồng bằng sông nước.</p>
+      <div class="sediment-head"><h2>Mùa nước nổi và đặc sản theo mùa</h2></div>
+      <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây là quy luật tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về nhiều đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
+      <p>Đi xuồng giữa vùng đồng nước, hái bông điên điển nở vàng hay tát mương bắt cá là hoạt động chỉ có trong vài tháng ngắn ngủi mỗi năm tại vùng đồng bằng sông nước.</p>
 
       <div class="sediment-head"><h2>Lịch mùa vụ 12 tháng</h2></div>
-      <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem đặc sản và lễ hội từng tháng — tháng {{ month }} đang được đánh dấu nổi bật.</p>
+      <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem đặc sản và lễ hội từng tháng (tháng {{ month }} đang được chọn).</p>
 
       <!-- NEW: season timeline — turns the closing almanac summary into a
            visual instrument that echoes the ring's logic in linear form
