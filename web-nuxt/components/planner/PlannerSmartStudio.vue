@@ -561,6 +561,7 @@ async function onImportFile(e: Event) {
 .ps-w100, .schematic-svg { width: 100%; }
 .ps-rel { position: relative; }
 .ps-serif { margin: 0; font-family: var(--font-editorial); }
+.ps-serif a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (pointer: coarse) {
   .ps-serif a { display: inline-flex; align-items: center; min-height: 44px; }
 }

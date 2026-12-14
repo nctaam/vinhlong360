@@ -191,6 +191,7 @@
         </div>
 
         <CommunityFeedEmptyStates
+          v-if="!ugcUnavailable && !searchMode"
           :active-tab="activeTab"
           :bookmarks-length="bookmarks.length"
           :bookmarks-loading="bookmarksLoading"

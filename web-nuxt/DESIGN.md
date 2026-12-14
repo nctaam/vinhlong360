@@ -1,6 +1,6 @@
 ---
 name: VinhLong360 Minimalist Editorial & Local Guide Constitution
-version: "3.7"
+version: "3.8"
 project_id: "5074017185594308685"
 title: "VinhLong360 - Cổng thông tin Du lịch, Địa điểm & Sản phẩm Vĩnh Long"
 date: "2026-12-14"
@@ -55,9 +55,9 @@ radii:
   pill: 999px
 ---
 
-# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.7 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
+# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.8 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
 
-> **Phiên bản:** 3.7 (Cập nhật: 2026-12-14)  
+> **Phiên bản:** 3.8 (Cập nhật: 2026-12-14)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
 > **Định hướng:** Hiện đại, tối giản, rõ ràng theo hướng Tourism-First (ưu tiên tra cứu điểm đến, tìm kiếm nhanh, ẩm thực, OCOP, bản đồ và lịch trình).  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
@@ -66,8 +66,8 @@ radii:
 
 ## 1. Nguyên Tắc Thiết Kế Cốt Lõi
 
-1. **Rõ ràng trước, trang trí sau (Catalog-First & Above-the-Fold):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Hero danh mục (`.catalog-hero`, `.wake-hero`, `.atlas-hero`) phải giữ bố cục ngang gọn gàng với số liệu nằm cạnh tiêu đề để bộ lọc, lưới kết quả và bản đồ (`/ban-do`) hiện rõ ngay trong khung nhìn đầu tiên. Toàn bộ trang công khai loại bỏ hoàn toàn `<CatalogSpotlight>`, `<CatalogInterstitial>`, `.catalog-divider`, eyebrow lặp nghĩa sát ngay trên tiêu đề (`H1`), số thứ tự trang trí in nghiêng trên thẻ/mục (`01 ·`, `.card-dateline::before`, `.home-season-row__body::before`, `.cuisine-tile::before`), chấm màu trang trí (`.card-type::before`, `.result-meta::before`), gạch ngang trang trí trước kicker (`.hero-kicker::before`), dải đa sắc 3 màu còn sót (`.market-stats::before`, `.ledger-stats::before`, `.tb-item::before`, `.ac-hint-tick`, `.route-rail::before`), huy hiệu giả lập, họa tiết SVG Hero không tương tác, ảnh nền mờ chìm dưới chữ trên hub Hero, hào quang icon, lớp nhiễu hạt SVG (`--grain`), thẻ kính bóng mờ (`.card::before`), và viền hộp to chiếm toàn chiều rộng cho trạng thái nguồn chưa rõ (`SourceMark` compact `unknown`).
-2. **Tiếng Việt phổ thông chuẩn mực & Anti AI Slop:** Ngôn ngữ ngắn gọn, chính xác, tự nhiên như người địa phương sử dụng hằng ngày, viết hoa đúng danh từ riêng (`tỉnh Vĩnh Long`, tuyệt đối không viết thường `tỉnh vĩnh long` và không để lộ mã slug thô hoặc chữ tiếng Anh như `Admin` trên giao diện công khai). Chuẩn hóa tên thương hiệu đầu/chân trang tuyệt đối không lặp `360 360`, không hiển thị mâu thuẫn độ mới (`Chưa rõ thời điểm cập nhật` đi kèm ngày cập nhật cụ thể), không để bài hướng dẫn nội bộ (`Hướng dẫn cho:`) lọt vào trích dẫn cộng đồng. Cấm từ sáo rỗng, sến súa (`chỉ mục`, `nhịp khám phá`, `chợ phiên`, `sổ vàng`, `bếp quê châu thổ`, `người bản địa`), dấu gạch dài thừa (`—`) trong văn bản giao diện, dấu chấm than thừa, eyebrow lặp sát ngay trên tiêu đề cùng nghĩa, emoji thay thế icon điều hướng, gradient màu tím/cyan SaaS hoặc biểu tượng lấp lánh (sparkle).
+1. **Rõ ràng trước, trang trí sau (Catalog-First & Above-the-Fold):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Hero danh mục (`.catalog-hero`, `.wake-hero`, `.atlas-hero`) phải giữ bố cục ngang gọn gàng, rút gọn đệm trên của khối lọc liền sau hero (`padding-top: var(--space-3)`) để bộ lọc, lưới kết quả và bản đồ (`/ban-do`) hiện rõ ngay trong khung nhìn đầu tiên. Toàn bộ trang công khai loại bỏ hoàn toàn `<CatalogSpotlight>`, `<CatalogInterstitial>`, `.catalog-divider`, eyebrow lặp nghĩa sát ngay trên tiêu đề (`H1`/`H2`, kể cả `Chọn nhanh`, `TÀI KHOẢN`, `VỀ VINHLONG360`, `LIÊN HỆ`), số thứ tự trang trí trên thẻ/danh sách (`01 ·`, `.card-dateline::before`, `.key-fact-item::before`, `.ledger-row::before`, `.home-season-row__body::before`, `.cuisine-tile::before`), chấm màu trang trí (`.card-type::before`, `.result-meta::before`, `.trending-dot`), gạch ngang trang trí trước kicker (`.hero-kicker::before`), dải đa sắc 3 màu còn sót, huy hiệu giả lập, họa tiết SVG Hero không tương tác, ảnh nền mờ chìm dưới chữ trên hub Hero, hào quang icon, lớp nhiễu hạt SVG (`--grain`), thẻ kính bóng mờ (`.card::before`), và không hiển thị trùng lặp đồng thời trạng thái lỗi dịch vụ (`503`) với trạng thái trống. Mọi trích đoạn mô tả trên thẻ bắt buộc bóc tách sạch cú pháp Markdown thô (`##`, `**`, link) trước khi hiển thị.
+2. **Tiếng Việt phổ thông chuẩn mực & Anti AI Slop:** Ngôn ngữ ngắn gọn, chính xác, tự nhiên như người địa phương sử dụng hằng ngày, viết hoa đúng danh từ riêng (`tỉnh Vĩnh Long`, tuyệt đối không viết thường `tỉnh vĩnh long` và không để lộ mã slug thô hoặc chữ tiếng Anh như `Admin` trên giao diện công khai). Chuẩn hóa tên thương hiệu đầu và chân trang đồng bộ màu điểm nhấn `360` (`var(--color-brand)`), tuyệt đối không lặp `360 360`, không hiển thị mâu thuẫn độ mới hoặc số lượng bản đồ (`414` so với `120`), không để bài hướng dẫn nội bộ (`Hướng dẫn cho:`) lọt vào trích dẫn cộng đồng. Cấm từ sáo rỗng, sến súa (`chỉ mục`, `nhịp khám phá`, `chợ phiên`, `sổ vàng`, `bếp quê châu thổ`, `người bản địa`), dấu gạch dài thừa (`—`) trong văn bản giao diện, dấu chấm than thừa, eyebrow lặp sát ngay trên tiêu đề cùng nghĩa, emoji thay thế icon điều hướng, gradient màu tím/cyan SaaS hoặc biểu tượng lấp lánh (sparkle). Các trang pháp lý và giới thiệu (`/gioi-thieu`, `/chinh-sach-bao-mat`, `/dieu-khoan-su-dung`) phải có `await useFetch` kèm dữ liệu dự phòng chính thức ngay từ SSR để không bao giờ trống `<h1>` hoặc `<title>`.
 3. **Sụp đổ thanh lịch (CLAUDE §1.7):** Khi dữ liệu phụ trợ (thời tiết, cộng đồng, API ngoài) chưa sẵn sàng, giao diện thu gọn hoặc hiển thị trạng thái trung thực — tuyệt đối không bịa số liệu, không đánh giá giả.
 4. **Tính bất biến dữ liệu (B1, B6, B7):** Cơ sở dữ liệu sản xuất `agent/data/vinhlong360.db` và `web/data.json` luôn ở trạng thái chỉ đọc (read-only), giữ nguyên mã băm SHA-256.
 
@@ -114,8 +114,8 @@ Giới hạn đúng **2 họ chữ tiếng Việt chính** (tự host qua `@nuxt
 
 ## 5. Chuẩn Tiếp Cận (WCAG 2.2 AA/AAA) & Công Thái Học
 
-- **Độ tương phản:** Chữ thường đạt tối thiểu `4.5:1`, văn bản chính đạt `>= 7:1` trên nền mặc định.
-- **Vùng chạm tối thiểu (`>= 44×44px`):** Mọi nút bấm, liên kết điều hướng, ô chọn, thẻ lọc trên toàn hệ thống phải đạt kích thước tiếp xúc tối thiểu `44×44px` (`--touch-min: 44px`).
+- **Độ tương phản:** Chữ thường đạt tối thiểu `4.5:1`, văn bản chính đạt `>= 7:1` trên nền mặc định; các nhãn trạng thái đặc biệt (`.badge.ocop-5`, `.auth-user-loading`) bắt buộc dùng màu ngữ nghĩa đạt chuẩn WCAG AA (`>= 4.5:1`), cấm giảm `opacity` làm tụt tương phản.
+- **Vùng chạm tối thiểu (`>= 44×44px`):** Mọi nút bấm, liên kết điều hướng, nút chuyển sáng/tối trên desktop, nút sao chép (`.fact-copy`), liên kết bản đồ (`.map-result-row__title`), liên kết lịch trình (`.ps-serif a`) và thẻ lọc trên toàn hệ thống phải đạt kích thước tiếp xúc tối thiểu `44×44px` (`--touch-min: 44px`). Thanh tiến trình cuộn (`useScrollProgress`) phải khởi tạo đồng nhất giữa SSR và client trước khi nâng cấp sau `onMounted` để tránh tuyệt đối lỗi hydration mismatch.
 - **Chế độ chữ lớn (Elder Mode — §9.1, phím tắt `Alt+E`):** Phóng to cỡ chữ `125%` (`--font-scale-elder: 1.25`), giãn dòng `2.0` (`--line-height-elder: 2.0`), tăng vùng chạm tối thiểu lên `52px` (`--elder-touch-target: 52px`) và giảm chuyển động.
 - **Chế độ tương phản ngoài trời (High-Glare Mode — §9.2, phím tắt `Alt+S`):** Kích hoạt `[data-outdoor-contrast="high"]` với nền trắng `#ffffff`, chữ đen `#000000` (tương phản `21:1`), viền `#12100e`, bộ lọc bản đồ `--contrast-glare-map-filter: contrast(1.6) saturate(1.2) brightness(0.95)`, loại bỏ độ mờ nền kính.
 - **Vòng tiêu điểm kép & Bàn phím:** `:focus-visible` hiển thị 2 tầng viền (`--focus-ring-inner` + `--focus-ring-outer`), cô lập nền (`inert`) khi mở modal/drawer, hỗ trợ đầy đủ `Escape`, `Tab`, `Skip Link` (`#main-content`), `/` mở tìm kiếm, `J`/`K` chuyển mục.

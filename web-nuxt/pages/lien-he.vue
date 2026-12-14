@@ -6,12 +6,11 @@
     <section class="brand-masthead contact-masthead">
       <div class="bm-inner">
         <div class="bm-header-seal">
-          <p class="bm-eyebrow"><span class="bm-tick" aria-hidden="true"></span>Liên hệ</p>
+          <h1>{{ pc('hero_title') }}</h1>
           <SourceMark tier="official" />
         </div>
-        <h1>{{ pc('hero_title') }}</h1>
-        <p class="bm-sub">{{ pc('hero_subtitle') }}</p>
-        <p class="bm-sla"><span aria-hidden="true">●</span> Người thật đọc từng tin nhắn, không phải chatbot. Yêu cầu sửa thông tin có mã tra cứu và hạn cập nhật riêng.</p>
+        <p class="bm-sub">{{ (pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ': ') }}</p>
+        <p class="bm-sla">Người thật đọc từng tin nhắn, không phải chatbot. Yêu cầu sửa thông tin có mã tra cứu và hạn cập nhật riêng.</p>
       </div>
     </section>
 
@@ -37,7 +36,7 @@
           <span class="correction-status-label">Tiếp nhận &amp; kiểm chứng góp ý</span>
         </div>
         <h2>Sửa thông tin chưa đúng</h2>
-        <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu — bạn theo dõi được từng bước và biết trước khi nào có cập nhật.</p>
+        <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu để theo dõi từng bước và biết trước khi nào có cập nhật.</p>
         <p class="card-ombudsman-desc">Mọi đề xuất đính chính di tích, vị trí bản đồ, tiện ích du lịch và sản phẩm OCOP đều được kiểm tra nguồn trước khi cập nhật.</p>
         <div class="card-action correction-actions">
           <NuxtLink to="/yeu-cau/sua-thong-tin" class="btn btn-primary"><IconLine name="pencil" /> Gửi yêu cầu sửa thông tin</NuxtLink>
@@ -48,7 +47,7 @@
       <section class="contact-card card-general">
         <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="message" /></span></div>
         <h2>Gửi yêu cầu khác</h2>
-        <p>Dữ liệu cá nhân, khiếu nại bản quyền, hoặc việc chưa có kênh riêng. Khiếu nại nội dung và khôi phục tài khoản hiện xử lý qua email — chưa có trang theo dõi trực tuyến.</p>
+        <p>Dữ liệu cá nhân, khiếu nại bản quyền, hoặc việc chưa có kênh riêng. Khiếu nại nội dung và khôi phục tài khoản hiện xử lý qua email, chưa có trang theo dõi trực tuyến.</p>
         <div class="card-action">
           <a :href="`mailto:${contactEmail}`" class="btn btn-primary"><IconLine name="message" /> {{ contactEmail }}</a>
         </div>

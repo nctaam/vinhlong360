@@ -1,5 +1,5 @@
-/* ── Grid + cards (Minimalist Editorial Surface — DESIGN.md v3.7) ── */
-.grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); container-type: inline-size; counter-reset: editorial-plate; }
+/* ── Grid + cards (Minimalist Editorial Surface — DESIGN.md v3.8) ── */
+.grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); container-type: inline-size; }
 @container (max-width: 720px) {
   .grid { gap: var(--space-4); }
 }
@@ -47,18 +47,7 @@
   }
 }
 
-.grid--asymmetric > :is(.card, .season-item) {
-  counter-increment: editorial-plate;
-}
-.grid--asymmetric > :is(.card, .season-item) .card-dateline::before {
-  content: counter(editorial-plate, decimal-leading-zero) " · ";
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--weight-semibold);
-  color: var(--color-action);
-  letter-spacing: 0.02em;
-}
+/* Decorative card numbering (01 ·, 02 ·) removed per DESIGN.md v3.8 */
 
 .card {
   position: relative;
@@ -198,9 +187,9 @@
 /* star-tier colour coding for OCOP badges (opt-in via .ocop-5/4/3).
    Falls back to the plain .ocop style above when no tier class is set. */
 .badge.ocop-5 {
-  background: color-mix(in srgb, var(--color-material-amber) 14%, var(--badge-ocop-bg));
-  color: var(--color-material-amber);
-  border: 1px solid color-mix(in srgb, var(--color-material-amber) 45%, transparent);
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
+  color: var(--color-warning);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 38%, transparent);
 }
 .badge.ocop-4 {
   background: color-mix(in srgb, var(--color-success) 14%, transparent);

@@ -6,12 +6,12 @@ const readWebFile = (relPath: string) =>
   readFileSync(resolve(process.cwd(), relPath), 'utf8')
 
 describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
-  it('upgrades cards.css .grid--asymmetric with periodic horizontal magazine split-spreads and exhibition numbering', () => {
+  it('upgrades cards.css .grid--asymmetric with periodic horizontal magazine split-spreads without decorative numbering', () => {
     const cardsCss = readWebFile('assets/css/cards.css')
     expect(cardsCss).toContain('.grid--asymmetric > .card:nth-child(7n + 1)')
     expect(cardsCss).toContain('grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr)')
-    expect(cardsCss).toContain('counter-reset: editorial-plate')
-    expect(cardsCss).toContain('counter(editorial-plate, decimal-leading-zero) " · "')
+    expect(cardsCss).not.toContain('counter-reset: editorial-plate')
+    expect(cardsCss).not.toContain('counter(editorial-plate, decimal-leading-zero) " · "')
   })
 
   it('prevents /du-lich discovery grid view from collapsing into a 1-column text list while preserving list-view', () => {
@@ -20,7 +20,7 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
       '[data-page-recipe="discovery"] .catalog-result-surface.list-view > .catalog-result-item[data-entity-contract="entity-row"]'
     )
     expect(catalogCss).toContain('.catalog-result-item:nth-child(7n + 1)')
-    expect(catalogCss).toContain('counter-reset: discovery-plate')
+    expect(catalogCss).not.toContain('counter-reset: discovery-plate')
   })
 
   it('transforms CatalogAeoPlaque from a boxed SaaS card into an open architectural monograph spread', () => {
@@ -96,8 +96,8 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(faq).toContain('content: counter(faq-entry, decimal-leading-zero);')
     expect(catalogCss).toContain('.cross-card:first-child { border-inline-start: 0; padding-inline-start: 0; }')
     expect(journeyRail).toContain('border-inline-start: 1px solid var(--line);')
-    expect(detailCss).toContain('counter-reset: archival-fact;')
-    expect(detailCss).toContain('content: counter(archival-fact, decimal-leading-zero);')
+    expect(detailCss).not.toContain('counter-reset: archival-fact;')
+    expect(detailCss).not.toContain('content: counter(archival-fact, decimal-leading-zero);')
     expect(baiViet).toContain('/* ── Related posts — open editorial dispatch pair ── */')
   })
 

@@ -300,11 +300,10 @@
 
 /* Nearby CSS → components/NearbyEntities.vue (route-load, GĐ-HARDEN CWV — bỏ khỏi global entry.css) */
 
-/* ── Key Historical & Archival Facts — open numbered archival ledger ── */
+/* ── Key Historical & Archival Facts — clean unnumbered list (DESIGN.md v3.8) ── */
 .detail-key-facts { margin-top: var(--space-6); padding-top: var(--space-5); border-top: .5px solid var(--line); }
-.key-facts-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; counter-reset: archival-fact; border-block-start: 1px solid var(--line); }
-.key-fact-item { counter-increment: archival-fact; display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; transition: transform .2s var(--ease-out); }
-.key-fact-item::before { content: counter(archival-fact, decimal-leading-zero); font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--tri-region-material-accent, var(--color-action)); min-width: 1.6rem; flex-shrink: 0; }
+.key-facts-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--line); }
+.key-fact-item { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; transition: transform .2s var(--ease-out); }
 .key-fact-item:hover { transform: translateX(2px); }
 .key-fact-marker { color: var(--tri-region-material-accent, var(--color-material-clay)); font-size: var(--text-base); flex-shrink: 0; line-height: 1.4; }
 .key-fact-text { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--ink); }
@@ -569,14 +568,9 @@
 .fact-copy {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; margin-left: var(--space-1); vertical-align: middle;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin-left: var(--space-1); vertical-align: middle;
   border: none; border-radius: var(--radius-control); background: transparent;
   color: var(--muted); cursor: pointer; transition: color .2s, background .2s;
-}
-.fact-copy::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
 }
 .fact-copy:hover { color: var(--color-action); background: var(--color-action-surface); }
 .fact-copy:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }

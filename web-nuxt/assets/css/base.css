@@ -467,6 +467,7 @@ html.js .reveal { opacity: 0; transform: translateY(12px); }
   transition: opacity .3s var(--ease-out), transform .35s var(--ease-out-expo);
 }
 .footer-logo .logo { font-size: var(--text-lg); font-weight: var(--weight-bold); }
+.footer-logo .logo .dot { color: var(--color-brand); }
 /* --accent-text chứ không phải --accent: --accent (amber-500) KHÔNG có bản
    light/dark riêng nên ở chế độ sáng nó là amber nhạt trên nền sáng — axe đo
    1.86:1 trên 19 trang (footer có ở mọi trang, 2026-08-06). --accent-text tồn

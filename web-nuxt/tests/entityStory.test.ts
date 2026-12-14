@@ -33,6 +33,20 @@ describe('entityStoryTeaser', () => {
     expect(entityStoryTeaser({ type: 'product', attributes: { hook: 'Vườn bưởi Bình Minh trồng theo lối xưa.' }, place_name: 'Vườn bưởi Bình Minh' }))
       .toBe('Vườn bưởi Bình Minh trồng theo lối xưa.')
   })
+  it('strips raw markdown headings, bold, italic, images, blockquotes, horizontal rules and links from entity descriptions', () => {
+    expect(entityStoryTeaser({
+      type: 'accommodation',
+      description: '## Vị trí tại cụm đô thị Phường Phước Hậu\nKhách sạn **Kim Chi** gần [bến tàu](https://example.com). Câu hai.',
+    })).toBe('Khách sạn Kim Chi gần bến tàu.')
+    expect(entityStoryTeaser({
+      type: 'product',
+      description: '## Nguồn gốc giống bưởi Năm Roi',
+    })).toBe('Nguồn gốc giống bưởi Năm Roi')
+    expect(entityStoryTeaser({
+      type: 'dish',
+      description: '---\n> Món *bún nước lèo* và _bánh xèo_ ![ảnh món](https://example.com/a.jpg) rất ngon.',
+    })).toBe('Món bún nước lèo và bánh xèo ảnh món rất ngon.')
+  })
 })
 
 describe('entityDateline', () => {

@@ -6,10 +6,9 @@
     <section class="brand-masthead about-masthead">
       <div class="bm-inner">
         <div class="bm-header-seal">
-          <p class="bm-eyebrow"><span class="bm-tick" aria-hidden="true"></span>Về vinhlong360</p>
+          <h1>{{ doc.title }}</h1>
           <SourceMark tier="official" />
         </div>
-        <h1>{{ doc.title }}</h1>
         <p class="bm-sub">Thông tin địa điểm, đặc sản, làng nghề và đời sống địa phương tại tỉnh Vĩnh Long.</p>
       </div>
     </section>
@@ -34,7 +33,7 @@
           <h2>{{ stripNum(s.heading) }}</h2>
           <blockquote class="pull-quote about-mission-quote">
             {{ missionQuote }}
-            <cite>— Sứ mệnh vinhlong360</cite>
+            <cite>Sứ mệnh vinhlong360</cite>
           </blockquote>
           <div class="legal-body" v-html="cleanBody(missionRest)"></div>
         </template>
@@ -65,7 +64,7 @@
           <p>Chính sách dữ liệu trung thực: khi chưa có nguồn xác nhận hoặc dữ liệu thời gian thực, hệ thống tự động ẩn mục còn thiếu thay vì để khung trống hoặc tự điền số liệu ước đoán.</p>
 
           <h3>3. Tiếp nhận hiệu đính &amp; Trách nhiệm giải trình</h3>
-          <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi góp ý qua <NuxtLink to="/yeu-cau/sua-thong-tin">trang yêu cầu sửa thông tin</NuxtLink> để nhận mã biên nhận tra cứu tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink> — người thật trực tiếp tiếp nhận và xử lý, không dùng chatbot tự động.</p>
+          <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi góp ý qua <NuxtLink to="/yeu-cau/sua-thong-tin">trang yêu cầu sửa thông tin</NuxtLink> để nhận mã biên nhận tra cứu tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink>, người thật trực tiếp tiếp nhận và xử lý, không dùng chatbot tự động.</p>
         </div>
       </div>
     </article>
@@ -81,15 +80,16 @@
 <script setup lang="ts">
 import { mdLite } from '~/utils/mdLite'
 import type { LegalDoc } from '~/lib/legalMerge'
-import { EMPTY_LEGAL_DOC, mergeAboutDoc } from '~/lib/legalMerge'
+import { mergeAboutDoc } from '~/lib/legalMerge'
+import { ABOUT_PAGE } from '~/utils/legalContent'
 
 useReveal()
 const { get } = useSiteSettings()
-const { data: legalData } = useFetch<{ about?: LegalDoc }>(
+const { data: legalData } = await useFetch<{ about?: LegalDoc }>(
   '/data/legal-content.json',
   { key: 'legal-content', default: () => ({}) },
 )
-const doc = computed(() => mergeAboutDoc(get('page.about', {}), legalData.value?.about ?? EMPTY_LEGAL_DOC))
+const doc = computed(() => mergeAboutDoc(get('page.about', {}), legalData.value?.about ?? ABOUT_PAGE))
 const introHtml = computed(() => cleanBody(doc.value.intro))
 
 function cleanBody(body?: string) {

@@ -44,9 +44,6 @@ if (props.jsonLd) {
 <style scoped>
 .breadcrumb {
   animation: bcIn .4s var(--ease-out-expo) both;
-  /* museum wall-label hairline beneath the whole trail, not a boxed pill */
-  border-bottom: .5px solid var(--line);
-  padding-bottom: var(--space-2);
 }
 @keyframes bcIn { from { opacity: 0; transform: translateX(-6px); } }
 .breadcrumb ol {
@@ -78,6 +75,5 @@ if (props.jsonLd) {
 @media (forced-colors: active) {
   .breadcrumb a { color: LinkText; }
   .breadcrumb li + li::before { color: GrayText; }
-  .breadcrumb { border-bottom-color: CanvasText; }
 }
 </style>

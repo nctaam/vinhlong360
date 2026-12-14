@@ -986,8 +986,8 @@ async function reportTrustIssue() {
 // attributes.verifiedAt (người đặt tay); hiện chưa entity nào có → mặc định
 // "chưa kiểm chứng thực địa".
 const bylineText = computed(() => sourceFreshness.value?.verified_at
-  ? `Biên tập & kiểm chứng thực địa · ${formatDateVN(sourceFreshness.value.verified_at)}`
-  : 'Tổng hợp & biên tập từ nguồn công khai — chưa kiểm chứng thực địa')
+  ? `Biên tập & kiểm tra trực tiếp · ${formatDateVN(sourceFreshness.value.verified_at)}`
+  : 'Tổng hợp từ nguồn công khai, chưa kiểm chứng thực địa')
 
 // GĐ10.4: normalizeCoords gom vào composables/useCoords.ts (Nuxt auto-import).
 

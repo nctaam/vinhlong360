@@ -3,14 +3,12 @@
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Cài đặt' }]" :json-ld="true" />
 
     <div v-if="!isLoggedIn" class="settings-guest card">
-      <p class="dateline-eyebrow">TÀI KHOẢN</p>
       <h1 class="settings-title">Cài đặt tài khoản</h1>
       <p>Bạn cần đăng nhập để chỉnh sửa hồ sơ.</p>
       <button type="button" class="btn btn-primary" @click="openAuth()">Đăng nhập</button>
     </div>
 
     <template v-else>
-    <p class="dateline-eyebrow">TÀI KHOẢN</p>
     <h1 class="settings-title">Cài đặt tài khoản</h1>
     <p class="settings-dek">Quản lý thông tin cá nhân, bảo mật tài khoản và tùy chọn giao diện hiển thị.</p>
 
@@ -73,12 +71,12 @@
         </div>
 
         <div class="sf-field sf-readonly-group">
-          <span class="sf-label">Số điện thoại <span class="sf-hint">— không thể thay đổi</span></span>
+          <span class="sf-label">Số điện thoại <span class="sf-hint">(không thể thay đổi)</span></span>
           <input type="tel" class="sf-input sf-readonly" :value="user?.phone" readonly tabindex="0" autocomplete="tel" aria-label="Số điện thoại" />
         </div>
 
         <div class="sf-field sf-readonly-group">
-          <span class="sf-label">Username <span class="sf-hint">— không thể thay đổi</span></span>
+          <span class="sf-label">Username <span class="sf-hint">(không thể thay đổi)</span></span>
           <div class="sf-username-row">
             <span class="sf-username-prefix">vinhlong360.vn/nguoi-dung/</span>
             <input type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || '—'" readonly tabindex="0" autocomplete="username" aria-label="Tên người dùng (username)" />

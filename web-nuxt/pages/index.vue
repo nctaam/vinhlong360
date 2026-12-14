@@ -243,14 +243,18 @@
         </EmptyState>
       </section>
       <template #fallback>
-        <section class="block reveal home-community-fallback" aria-hidden="true" data-home-section="community">
+        <section class="block reveal home-community-fallback" aria-label="Cộng đồng" data-home-section="community">
           <div class="section-head">
             <div class="sh-text">
               <h2>Từ cộng đồng</h2>
               <p class="sh-sub">Ghi chép thực tế, kinh nghiệm từ người đi trước</p>
             </div>
+            <NuxtLink class="see-all" to="/cong-dong">Xem tất cả bài viết <IconLine name="arrow-right" class="inline-arrow" aria-hidden="true" /></NuxtLink>
           </div>
-          <SkeletonGrid :count="2" />
+          <div class="community-join">
+            <span>Chia sẻ quán ngon, điểm đẹp và mẹo đi cho cộng đồng Vĩnh Long.</span>
+            <NuxtLink to="/cong-dong" class="btn btn-outline"><IconLine name="message" aria-hidden="true" /> Tham gia cộng đồng</NuxtLink>
+          </div>
         </section>
       </template>
     </ClientOnly>

@@ -339,8 +339,9 @@ const ratingDisplay = computed(() => {
   font-weight: 600;
 }
 .dark .badge.new-badge {
-  background: rgba(var(--success-rgb), .22);
-  color: var(--success);
+  background: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+  color: var(--color-success);
+  border: 1px solid color-mix(in srgb, var(--color-success) 35%, transparent);
 }
 .peak-dot {
   display: inline-block;

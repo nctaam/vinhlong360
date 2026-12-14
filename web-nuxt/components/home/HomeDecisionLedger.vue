@@ -7,7 +7,6 @@
     aria-labelledby="home-decision-title"
   >
     <header class="home-decision-ledger__intro">
-      <p>Chọn nhanh</p>
       <h2 id="home-decision-title">Hôm nay bạn muốn đi đâu?</h2>
       <p>Đi thẳng tới lễ hội, đặc sản theo mùa, ẩm thực và lịch trình gợi ý.</p>
     </header>

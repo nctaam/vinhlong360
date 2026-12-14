@@ -6,10 +6,9 @@
     <section class="brand-masthead about-masthead">
       <div class="bm-inner">
         <div class="bm-header-seal">
-          <p class="bm-eyebrow"><span class="bm-tick" aria-hidden="true"></span>Hồ sơ pháp lý · Cập nhật {{ doc.updated_date }}</p>
+          <h1>{{ doc.title }}</h1>
           <SourceMark tier="official" />
         </div>
-        <h1>{{ doc.title }}</h1>
         <p class="bm-sub">{{ doc.seo_description }}</p>
       </div>
     </section>
@@ -53,7 +52,7 @@
       </div>
       <h3>Lịch sử thay đổi</h3>
       <ol class="legal-history">
-        <li v-for="change in doc.changeHistory" :key="`${change.version}-${change.date}`"><strong>{{ change.version }} · {{ change.date }}</strong> — {{ change.summary }}</li>
+        <li v-for="change in doc.changeHistory" :key="`${change.version}-${change.date}`"><strong>{{ change.version }} · {{ change.date }}</strong>: {{ change.summary }}</li>
       </ol>
     </section>
 
@@ -76,15 +75,16 @@
 <script setup lang="ts">
 import { mdLite } from '~/utils/mdLite'
 import type { LegalDoc } from '~/lib/legalMerge'
-import { EMPTY_LEGAL_DOC, mergeLegalDoc } from '~/lib/legalMerge'
+import { mergeLegalDoc } from '~/lib/legalMerge'
+import { LEGAL_TERMS } from '~/utils/legalContent'
 
 useReveal()
 const { get } = useSiteSettings()
-const { data: legalData } = useFetch<{ terms?: LegalDoc }>(
+const { data: legalData } = await useFetch<{ terms?: LegalDoc }>(
   '/data/legal-content.json',
   { key: 'legal-content', default: () => ({}) },
 )
-const doc = computed(() => mergeLegalDoc(get('legal.terms', {}), legalData.value?.terms ?? EMPTY_LEGAL_DOC))
+const doc = computed(() => mergeLegalDoc(get('legal.terms', {}), legalData.value?.terms ?? LEGAL_TERMS))
 const introHtml = computed(() => mdLite(doc.value.intro))
 
 // Headings may carry their own "N. " prefix; the .about-section-num badge

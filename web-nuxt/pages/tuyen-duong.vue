@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <p class="result-meta" aria-live="polite">{{ filtered.length }} tuyến đường</p>
+    <p v-if="areaFilter !== 'all' || Object.keys(CURRENT_AREA_META).length > 1" class="result-meta" aria-live="polite">{{ filtered.length }} tuyến đường</p>
 
     <div v-if="filtered.length" class="route-grid">
       <article v-for="r in filtered" :key="r.id" class="route-card" :class="`area-${r.area}`" :aria-label="r.name + ' — ' + r.duration">
@@ -477,9 +477,9 @@ useHead(() => {
 .route-thumb { width: 64px; height: 64px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); box-shadow: var(--shadow-xs); }
 .route-emoji { font-size: var(--text-2xl); display: inline-flex; align-items: center; justify-content: center; color: var(--color-action); }
 .chip-area-icon { margin-right: .25rem; font-size: .95em; }
-.route-header.area-vinh-long { border-block-start-color: var(--cat-experience); }
-.route-header.area-ben-tre { border-block-start-color: var(--cat-product); }
-.route-header.area-tra-vinh { border-block-start-color: var(--cat-attraction); }
+.route-header.area-vinh-long { border-block-start-color: var(--color-material-clay); }
+.route-header.area-ben-tre { border-block-start-color: var(--color-material-leaf); }
+.route-header.area-tra-vinh { border-block-start-color: var(--color-material-river); }
 .route-header.area-lien-vung { border-block-start-color: var(--color-action); }
 .route-name { font-family: var(--font-editorial); font-style: normal; }
 .route-body { padding: var(--space-5) var(--space-6); }

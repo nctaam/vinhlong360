@@ -6,8 +6,29 @@ import { AREA_META } from '~/composables/useConstants'
 
 const PROVENANCE_TYPES = new Set(['product', 'craft_village'])
 
+/** Strip raw Markdown syntax (## headings, **bold**, *italic*, ![img](url), [label](url), blockquotes, bullets) for plain-text card teasers. */
+function stripMarkdown(s: string): string {
+  return (s || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/(^|[^\w])\*([^*\n]+)\*(?!\w)/g, '$1$2')
+    .replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\n+/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
 function firstSentence(s: string): string {
-  const t = (s || '').trim()
+  const lines = (s || '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim()).filter(Boolean)
+  // Skip standalone Markdown heading lines ("## Vị trí tại...") and horizontal rules ("---") when body prose follows
+  const proseLine = lines.find(l => !/^#{1,6}\s+/.test(l) && !/^([-*_])\1{2,}$/.test(l)) || lines[0] || ''
+  const t = stripMarkdown(proseLine)
   if (!t) return ''
   const m = t.split(/(?<=[.!?…])\s/)[0]
   return (m || t).trim()
@@ -27,9 +48,9 @@ function stripLeadingName(teaser: string, name: string): string {
 export function entityStoryTeaser(entity: Record<string, any>): string {
   const a = entity?.attributes || {}
   const rawHook = a.hook || a.highlight || a.famous_for || a.signature_dish || ''
-  let teaser = (Array.isArray(rawHook) ? rawHook[0] || '' : rawHook).toString().trim()
+  let teaser = stripMarkdown((Array.isArray(rawHook) ? rawHook[0] || '' : rawHook).toString())
   if (!teaser) teaser = firstSentence(entity?.description || '')
-  if (!teaser) teaser = (entity?.summary || '').toString().trim()
+  if (!teaser) teaser = stripMarkdown((entity?.summary || '').toString())
   if (!teaser) return ''
   teaser = stripLeadingName(teaser, entity?.name || '')
   // provenance-first (place before price/anything): prefix maker/place if not already named

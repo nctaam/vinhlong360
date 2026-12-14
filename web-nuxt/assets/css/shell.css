@@ -274,7 +274,6 @@
   display: inline-flex;
   align-items: center;
   padding: 2px;
-  height: 44px;
   min-height: 44px;
   border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
   border-radius: var(--radius-pill, 999px);
@@ -283,10 +282,10 @@
 
 .theme-mode-control button {
   position: relative;
-  width: 38px;
-  height: 38px;
-  min-height: 38px;
-  min-width: 38px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -300,6 +299,15 @@
               color var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out),
               transform var(--duration-fast) var(--ease-out);
+}
+
+@media (max-width: 640px) {
+  .theme-mode-control button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
 }
 
 .theme-mode-control button:active {

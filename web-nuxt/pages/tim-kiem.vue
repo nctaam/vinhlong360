@@ -200,7 +200,6 @@
             class="trending-chip"
             @click="goTrending(chip)"
           >
-            <span class="trending-dot" aria-hidden="true"></span>
             <span>{{ chip }}</span>
           </button>
         </div>
@@ -804,19 +803,6 @@ useHead(() => {
 .trending-chip:active { transform: scale(.97); transition-duration: .08s; }
 .trending-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .trending-row > * { flex: 0 0 auto; }
-/* "Hot right now" dot — reuses the same restrained pulse token as EntityCard's peak-dot,
-   settles after one breathing cycle rather than looping forever (motion-budget discipline). */
-.trending-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--color-material-neutral);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-material-neutral) 50%, transparent);
-  animation: trendingPulse 2.4s var(--ease-out) 1;
-}
-@keyframes trendingPulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-material-neutral) 50%, transparent); }
-  70% { box-shadow: 0 0 0 6px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
-}
 .dark .trending-chip { background: var(--bg-alt); }
 .dark .trending-chip:hover { background: var(--color-action-surface); }
 
@@ -879,7 +865,6 @@ useHead(() => {
   .recent-card:hover { transform: none; }
   .recent-card:active { transform: none; }
   .grid { animation: none; opacity: 1; transform: none; }
-  .trending-dot { animation: none; box-shadow: none; }
   .trending-chip:hover { transform: none; }
   .trending-chip:active { transform: none; }
   .sqc-btn:active { transform: none; }

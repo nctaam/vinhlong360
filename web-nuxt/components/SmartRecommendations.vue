@@ -5,7 +5,7 @@
         <h2>{{ title }}</h2>
         <p v-if="subtitle" class="sh-sub">{{ subtitle }}</p>
       </div>
-      <span class="ai-label"><IconLine name="compass" class="emoji-chip" /> Điểm đến gợi ý</span>
+      <span v-if="title !== 'Địa điểm gợi ý'" class="ai-label"><IconLine name="compass" class="emoji-chip" /> Điểm đến gợi ý</span>
     </div>
 
     <div v-if="loading" class="grid smart-rec-grid" aria-hidden="true">

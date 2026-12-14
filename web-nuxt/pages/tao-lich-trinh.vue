@@ -7,7 +7,7 @@
       <div class="catalog-hero-inner planner-hero-inner">
         <span class="dateline-eyebrow">Lập lịch trình · 124 xã, phường tỉnh Vĩnh Long</span>
         <h1>Tạo lịch trình</h1>
-        <p>Lập kế hoạch chuyến đi của bạn — chọn điểm đến, sắp xếp thứ tự và lưu lại.</p>
+        <p>Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.</p>
         <div class="planner-hero-water">
           <MekongWaterBadge :interactive="false" show-description />
         </div>
@@ -399,7 +399,7 @@ useSeoMeta({
   description: 'Công cụ lập kế hoạch chuyến đi tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
   robots: 'noindex, nofollow',
   ogTitle: 'Tạo lịch trình — vinhlong360',
-  ogDescription: 'Lập kế hoạch chuyến đi của bạn — chọn điểm đến, sắp xếp thứ tự và lưu lại.',
+  ogDescription: 'Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.',
   ogUrl: () => canonicalUrl('/tao-lich-trinh'),
   twitterCard: 'summary_large_image',
 })

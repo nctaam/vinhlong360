@@ -8,7 +8,7 @@
       <div class="catalog-hero-inner">
         <span class="catalog-hero-icon" :key="seasonIcon" aria-hidden="true"><IconLine :name="seasonIcon" /></span>
         <div>
-          <h1>{{ pc('hero_title', 'Tháng ' + month + ' — đi đâu, ăn gì?') }}</h1>
+          <h1>{{ pc('hero_title', 'Tháng ' + month + ': đi đâu, ăn gì?') }}</h1>
           <p>{{ pc('hero_subtitle', heroSubtitle) }}</p>
         </div>
       </div>
@@ -32,7 +32,7 @@
           </div>
         </div>
         <div class="season-moment-text">
-          <strong>Tháng {{ month }} — <em>{{ seasonQuarter.tag }}</em></strong>
+          <strong>Tháng {{ month }}: <em>{{ seasonQuarter.tag }}</em></strong>
           <p>{{ seasonQuarter.note }}</p>
           <div class="season-tide-wrap">
             <MekongWaterBadge :lunar-month="month" :lunar-day="15" compact />
@@ -237,9 +237,9 @@
 <script lang="ts">
 const WEDGE_TYPES = ['experience', 'product', 'dish']
 const TYPE_DESC: Record<string, string> = {
-  experience: 'Chèo xuồng, đạp xe, tát mương — trải nghiệm đúng mùa đẹp nhất.',
-  product: 'Trái cây, nông sản chính vụ — tươi ngon, giá hợp lý nhất thời điểm này.',
-  dish: 'Món ăn theo mùa — nguyên liệu tươi, đúng vị nhất trong năm.',
+  experience: 'Chèo xuồng, đạp xe, tát mương vào mùa thuận lợi nhất.',
+  product: 'Trái cây, nông sản chính vụ tươi ngon, giá hợp lý.',
+  dish: 'Món ăn theo mùa với nguyên liệu tươi ngon nhất trong năm.',
 }
 const TYPE_EYEBROW: Record<string, string> = {
   experience: 'Trải nghiệm',
@@ -288,10 +288,10 @@ const seasonIcon = computed(() => SEASON_ICONS[month.value - 1] || 'calendar')
    season-timeline band (all 12 months) share one source of truth. */
 function quarterOf(m: number) {
   if (m >= 1 && m <= 3) return { key: 'spring', tag: 'mùa xuân miệt vườn', note: 'Tiết trời mát mẻ, hợp đạp xe nhà vườn và chèo xuồng sông nước.' }
-  if (m >= 4 && m <= 5) return { key: 'bloom', tag: 'đầu mùa nắng', note: 'Vườn cây rộn ràng vào vụ — thời điểm dạo chơi, ngắm cảnh dễ chịu.' }
+  if (m >= 4 && m <= 5) return { key: 'bloom', tag: 'đầu mùa nắng', note: 'Vườn cây rộn ràng vào vụ, thời điểm dạo chơi và ngắm cảnh dễ chịu.' }
   if (m >= 6 && m <= 8) return { key: 'summer', tag: 'cao điểm mùa hè', note: 'Nắng vàng rõ, nhiều đặc sản vào chính vụ nhất trong năm.' }
   if (m >= 9 && m <= 10) return { key: 'harvest', tag: 'mùa thu hoạch', note: 'Đồng quê vào mùa trái chín, hợp tham quan miệt vườn và ăn trái cây tại chỗ.' }
-  return { key: 'flood', tag: 'mùa nước nổi', note: 'Sông nước dâng cao — mùa của bông điên điển, cá linh non và những chuyến xuồng đồng.' }
+  return { key: 'flood', tag: 'mùa nước nổi', note: 'Sông nước dâng cao, mùa của bông điên điển, cá linh non và những chuyến xuồng đồng.' }
 }
 const seasonQuarter = computed(() => quarterOf(month.value))
 
@@ -435,7 +435,10 @@ useHead(() => {
 </script>
 
 <style scoped>
-.month-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: var(--space-2); }
+.month-grid { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
+@media (max-width: 900px) {
+  .month-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .month-grid .quick-pick { border-color: color-mix(in srgb, var(--month-tone, var(--color-brand)) 40%, var(--line)); }
 .month-grid .quick-pick.active {
   box-shadow: 0 2px 8px rgba(var(--color-action-rgb), .22), inset 0 1px 0 rgba(var(--white-rgb), .15);
@@ -449,11 +452,13 @@ useHead(() => {
 /* Signature: season moment indicator in hero */
 .season-moment {
   position: relative; z-index: 1;
-  display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-7);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-7);
   align-items: center;
   margin-top: var(--space-4); padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
 }
+.season-moment-text { min-width: 0; overflow-wrap: break-word; }
+.season-tide-wrap { max-width: 100%; }
 .season-ring-wrap { flex-shrink: 0; padding: 8px; }
 /* Signature: the ring IS the month-picker — a 12-notch annular instrument,
    not a decorative badge. Enlarged from the original 80px badge so it reads
@@ -777,7 +782,12 @@ useHead(() => {
   color: var(--color-on-action);
   box-shadow: 0 1px 3px rgba(var(--color-action-rgb), .6), 0 0 12px rgba(var(--color-action-rgb), .25);
 }
-.dark .month-grid .quick-pick { background: var(--bg-alt); border-color: var(--line); }
+.dark .month-grid .quick-pick:not(.active) { background: var(--bg-alt); border-color: var(--line); }
+.dark .month-grid .quick-pick.active {
+  background: var(--color-action-surface);
+  border-color: var(--color-action);
+  color: var(--ink);
+}
 .dark .month-grid .quick-pick:hover { border-color: rgba(var(--white-rgb), .15); }
 .dark .ring-notch-tick { background: rgba(var(--white-rgb), .4); }
 .dark .ring-notch:hover .ring-notch-tick, .dark .ring-notch:focus-visible .ring-notch-tick { background: rgba(var(--white-rgb), .85); }
@@ -786,7 +796,7 @@ useHead(() => {
 
 /* ── Responsive ────────────────────────────── */
 @media (max-width: 700px) {
-  .season-moment { grid-template-columns: auto 1fr; }
+  .season-moment { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); }
   .season-ring { width: 76px; height: 76px; }
   .season-ring::after { inset: 10px; }
   .season-ring-emoji { font-size: 1.8rem; }
@@ -805,6 +815,7 @@ useHead(() => {
   .stl-legend { gap: var(--space-1) var(--space-3); }
 }
 @media (max-width: 480px) {
+  .season-moment { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); justify-items: start; }
   .season-badge { font-size: var(--text-2xs); padding: 2px var(--space-2); top: var(--space-1); left: var(--space-1); }
   .stl-track { gap: 2px; }
 }

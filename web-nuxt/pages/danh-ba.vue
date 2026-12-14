@@ -16,10 +16,6 @@
           <CountUp :value="totalWards" class="stat-num" />
           <span class="stat-label">xã, phường toàn tỉnh</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-num">1</span>
-          <span class="stat-label">{{ PROVINCE_CONFIG.identity.provinceFullName }} thống nhất</span>
-        </div>
       </div>
     </section>
 
@@ -717,6 +713,12 @@ useHead(() => ({
 .dir-emergency {
   margin-block-end: var(--space-8);
 }
+.dir-emergency-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
 .dir-emergency-badge {
   display: inline-flex;
   align-items: center;
@@ -724,10 +726,11 @@ useHead(() => ({
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
+  white-space: nowrap;
   color: var(--color-action);
   background: var(--color-action-surface);
   border-radius: var(--radius-control);
-  margin-block-end: var(--space-2);
+  margin-block-end: 0;
 }
 .dir-emergency-dek {
   font-size: var(--text-sm);

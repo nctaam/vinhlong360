@@ -254,7 +254,7 @@ const overviewMode: DiscoveryMode = {
   key: 'tat-ca',
   icon: 'compass',
   label: 'Tất cả loại hình',
-  line: 'Toàn bộ chỉ mục điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú.',
+  line: 'Tổng hợp điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú.',
   sub: 'Lọc theo loại hình, tháng trong năm hoặc tìm trực tiếp theo tên địa điểm.',
   filterType: 'all',
   accent: 'river',

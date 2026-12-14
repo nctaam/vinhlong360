@@ -386,14 +386,16 @@ const mapResults = computed<MapListResult[]>(() => filteredPins.value.slice(0, 1
 
 const visibleLabel = computed(() => {
   const count = filteredPins.value.length
-  if (savedMode.value) return `${count} địa điểm đã lưu`
+  const shown = mapResults.value.length
+  const suffix = count > shown ? ` · hiển thị ${shown}` : ''
+  if (savedMode.value) return `${count} địa điểm đã lưu${suffix}`
   if (activeWaterPreset.value !== 'all') {
     const preset = quickWaterPresets.find(p => p.id === activeWaterPreset.value)
-    return `${count} địa điểm ${preset?.label || ''}`
+    return `${count} địa điểm ${preset?.label || ''}${suffix}`
   }
   return activeTypeArray.value.includes('all')
-    ? `${count} địa điểm`
-    : `${count} địa điểm phù hợp`
+    ? `${count} địa điểm${suffix}`
+    : `${count} địa điểm phù hợp${suffix}`
 })
 
 function commitSearchArea(viewport: MapViewport) {
@@ -476,8 +478,10 @@ useHead(() => {
   overflow: visible;
 }
 .controls.map-filters .result-meta {
-  white-space: nowrap;
-  flex-shrink: 0;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  flex-shrink: 1;
   align-self: flex-start;
 }
 @media (max-width: 840px) {

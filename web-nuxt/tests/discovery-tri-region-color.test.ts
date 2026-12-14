@@ -95,7 +95,7 @@ describe('Discovery Tri-Region color recipe', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('.atlas-hero-line2').text()).toContain('chỉ mục')
+    expect(wrapper.get('.atlas-hero-line2').text()).toContain('Tổng hợp')
     expect(wrapper.find('.mode-pill[aria-pressed="true"]').exists()).toBe(false)
 
     const selected = wrapper.findAll('.mode-pill').find(button => button.text().includes('Trải nghiệm'))!
