@@ -304,10 +304,10 @@ html[data-reduced-motion="true"] *:not(.sk-shimmer)::after {
    flash-of-invisible-content if the IntersectionObserver never runs. */
 /* Filmic reveal: rise + scale-in nhẹ + expo dài → section "arrive" có chủ-ý
    (cinematic), không chỉ fade. Transform+opacity (composited); reduce-motion tắt. */
-@keyframes revealUp { from { opacity: 0; transform: translateY(30px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes revealUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .reveal { opacity: 1; transform: none; }
-html.js .reveal { opacity: 0; transform: translateY(30px) scale(.985); }
-.reveal.revealed { animation: revealUp .8s var(--ease-out-expo) both; }
+html.js .reveal { opacity: 0; transform: translateY(12px); }
+.reveal.revealed { animation: revealUp .35s var(--ease-out-expo) both; }
 @supports (animation-delay: calc(sibling-index() * 0.1s)) {
   .reveal.revealed { animation-delay: min(calc((sibling-index() - 1) * 0.06s), 0.42s); }
 }

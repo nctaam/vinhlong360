@@ -30,7 +30,6 @@
     <section class="catalog-filter-ledger block reveal" data-catalog-section="filters" aria-labelledby="catalog-filter-title">
       <header class="catalog-filter-ledger__header">
         <div>
-          <p>Lọc theo nhu cầu</p>
           <h2 id="catalog-filter-title">Chọn cách tra cứu</h2>
         </div>
       </header>
@@ -156,7 +155,6 @@
 
     <section class="catalog-evidence block reveal" data-catalog-section="evidence" aria-labelledby="catalog-evidence-title">
       <header>
-        <p>Nguồn và độ mới</p>
         <h2 id="catalog-evidence-title">Nguồn thông tin và ngày cập nhật</h2>
       </header>
       <p>Thông tin nguồn đối chiếu và thời điểm cập nhật gần nhất của từng địa điểm.</p>
@@ -191,7 +189,6 @@
 
     <section class="catalog-continuation block reveal" data-catalog-section="continuation" aria-labelledby="catalog-continuation-title">
       <div>
-        <p>Bước tiếp theo</p>
         <h2 id="catalog-continuation-title">Xem trên bản đồ hoặc lập lịch trình</h2>
       </div>
       <nav aria-label="Bước tiếp theo">
@@ -249,17 +246,17 @@ type DiscoveryMode = {
 }
 
 const heroModes: readonly DiscoveryMode[] = [
-  { key: 'trai-nghiem', icon: 'compass', label: 'Trải nghiệm', line: 'Khám phá theo mùa nước, theo mùa trái, theo mùa lễ.', sub: 'Miệt vườn, cù lao và những hoạt động gắn với nhịp sống địa phương.', filterType: 'experience', accent: 'leaf' },
-  { key: 'am-thuc', icon: 'bowl', label: 'Ẩm thực', line: 'Một tô bún nước lèo, một mẻ bánh xèo mới đổ.', sub: 'Chọn món ăn và địa chỉ có dữ liệu nguồn để tiếp tục khám phá.', filterType: 'dish', accent: 'amber' },
-  { key: 'lang-nghe', icon: 'vase', label: 'Làng nghề', line: 'Theo dấu đất, lửa và những nghề còn được truyền lại.', sub: 'Gốm đỏ, chiếu lác và các không gian nghề có thể ghé thăm.', filterType: 'craft_village', accent: 'clay' },
-  { key: 'luu-tru', icon: 'home', label: 'Lưu trú', line: 'Tìm chỗ nghỉ gần điểm tham quan và thuận tiện di chuyển.', sub: 'Nhà vườn, homestay và điểm nghỉ ven sông trong cùng danh mục tra cứu.', filterType: 'accommodation', accent: 'river' },
+  { key: 'trai-nghiem', icon: 'compass', label: 'Trải nghiệm', line: 'Miệt vườn, cù lao và hoạt động địa phương theo mùa.', sub: 'Chọn điểm đến gắn với mùa trái cây, làng nghề và sinh hoạt vùng.', filterType: 'experience', accent: 'leaf' },
+  { key: 'am-thuc', icon: 'bowl', label: 'Ẩm thực', line: 'Món ngon địa phương và quán ăn tiêu biểu.', sub: 'Tra cứu món ăn đặc trưng cùng địa chỉ và thông tin cập nhật.', filterType: 'dish', accent: 'amber' },
+  { key: 'lang-nghe', icon: 'vase', label: 'Làng nghề', line: 'Làng gốm, chiếu lác và các nghề thủ công truyền thống.', sub: 'Các cơ sở nghề và không gian sản xuất có thể ghé tham quan.', filterType: 'craft_village', accent: 'clay' },
+  { key: 'luu-tru', icon: 'home', label: 'Lưu trú', line: 'Chỗ nghỉ gần điểm tham quan và thuận tiện di chuyển.', sub: 'Nhà vườn, homestay và điểm nghỉ ven sông tại Vĩnh Long.', filterType: 'accommodation', accent: 'river' },
 ]
 const overviewMode: DiscoveryMode = {
   key: 'tat-ca',
   icon: 'compass',
   label: 'Tất cả loại hình',
-  line: 'Đọc toàn bộ chỉ mục trước khi chọn một nhịp khám phá.',
-  sub: 'Miệt vườn, điểm tham quan, làng nghề, ẩm thực và lưu trú trong cùng danh mục tra cứu.',
+  line: 'Toàn bộ chỉ mục điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú.',
+  sub: 'Lọc theo loại hình, tháng trong năm hoặc tìm trực tiếp theo tên địa điểm.',
   filterType: 'all',
   accent: 'river',
 }
@@ -283,8 +280,8 @@ const activeMode = computed<DiscoveryMode>(() => {
     key: `type-${effectiveType}`,
     icon: meta.icon,
     label: meta.label,
-    line: `Khám phá ${meta.label.toLocaleLowerCase('vi-VN')} theo dữ liệu hiện có.`,
-    sub: 'Dòng địa bàn phản ánh trực tiếp loại kết quả đang được lọc.',
+    line: `Danh sách ${meta.label.toLocaleLowerCase('vi-VN')} hiện có.`,
+    sub: 'Kết quả được lọc trực tiếp theo loại hình bạn đang chọn.',
     filterType: effectiveType,
     accent: filterAccents[effectiveType] || 'river',
   }

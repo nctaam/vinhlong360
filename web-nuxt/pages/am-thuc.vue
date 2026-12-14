@@ -170,7 +170,7 @@
 
     <!-- Editorial Prose -->
     <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Nét riêng ẩm thực miệt vườn sông nước</h2></div>
+      <div class="sediment-head"><h2>Nét riêng ẩm thực địa phương</h2></div>
       <div class="editorial-body">
         <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) gắn liền với nguồn nguyên liệu theo mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
       </div>

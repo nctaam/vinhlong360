@@ -80,7 +80,6 @@
           <div class="stay-tile-media">
             <img :src="s.coverSrc" :alt="s.title" loading="lazy" decoding="async" width="360" height="225" />
           </div>
-          <span class="stay-tile-motif" aria-hidden="true" v-html="s.motif"></span>
           <p class="stay-tile-kicker">{{ s.kicker }}</p>
           <h3 class="stay-tile-title">{{ s.title }}</h3>
           <p class="stay-tile-body">{{ s.body }}</p>
@@ -123,7 +122,6 @@
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
-import { generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
 import { STAY_CATALOG_FAQS } from '~/composables/useSeoHelpers'
 
 useReveal()
@@ -138,10 +136,6 @@ useFilterUrl({ vung: areaFilter }, { vung: 'all' })
 // made visible as story tiles instead of buried in prose (concept §3/§11).
 // Copy extracted from the page's own existing editorial paragraphs — no new
 // research, just re-formatted from paragraph to card, per concept feasibility note.
-const nhaMotif = generateCategoryIcon('accommodation')
-const natureMotif = generateCategoryIcon('nature')
-const attractionMotif = generateCategoryIcon('attraction')
-
 const stayTypes = [
   {
     key: 'homestay',
@@ -150,7 +144,6 @@ const stayTypes = [
     body: 'Chủ nhà là nông dân, đưa bạn đi thăm vườn, chèo xuồng, nấu ăn cùng. Nhiều nơi phải đi thêm một đoạn đò hoặc xuồng mới tới.',
     persona: 'ngủ giữa vườn, ăn cơm chủ nhà nấu, không phiền đường xa',
     price: 'Thường 200.000–500.000đ/đêm, có bữa sáng',
-    motif: nhaMotif,
     coverSrc: '/img/spread/cu-lao-an-binh-640.webp',
   },
   {
@@ -160,7 +153,6 @@ const stayTypes = [
     body: 'Hồ bơi, spa, nhà hàng — nhưng vẫn giữ bungalow trên cầu gỗ, mái lá, nhìn ra kênh rạch.',
     persona: 'nghỉ dưỡng thong thả mà vẫn thấy sông',
     price: 'Thường 800.000–2.000.000đ/đêm',
-    motif: natureMotif,
     coverSrc: '/img/spread/song-nuoc-640.webp',
   },
   {
@@ -170,7 +162,6 @@ const stayTypes = [
     body: 'Tập trung ở trung tâm các đô thị Vĩnh Long, Bến Tre, Trà Vinh (trước 7-2025) — gần chợ, gần bến xe, ít không gian miệt vườn hơn.',
     persona: 'đi công việc hoặc chỉ ghé qua một đêm',
     price: 'Thường 150.000–600.000đ/đêm',
-    motif: attractionMotif,
     coverSrc: '/img/cat-luu-tru.webp',
   },
 ]
@@ -307,11 +298,12 @@ useHead(() => {
   content: counter(stay-triad, decimal-leading-zero);
   display: block;
   margin-bottom: var(--space-2);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 500;
-  font-size: var(--text-2xl);
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg);
+  line-height: 1.2;
   color: var(--color-brand);
 }
 .stay-tile:hover { background: color-mix(in srgb, var(--bg-warm) 55%, transparent); }
@@ -332,14 +324,6 @@ useHead(() => {
   object-fit: cover;
   display: block;
 }
-.stay-tile-motif {
-  position: absolute; right: -10%; bottom: -12%; z-index: 0;
-  width: 96px; height: 96px; opacity: .1; color: var(--color-brand);
-  pointer-events: none;
-}
-.stay-tile.stay-resort .stay-tile-motif { color: var(--color-material-leaf); }
-.stay-tile.stay-hotel .stay-tile-motif { color: var(--color-material-amber); }
-.stay-tile-motif :deep(svg) { width: 100%; height: 100%; display: block; }
 .stay-tile-kicker {
   position: relative; z-index: 1; margin: 0 0 var(--space-2);
   font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700;
@@ -360,7 +344,7 @@ useHead(() => {
 .stay-tile-persona {
   position: relative; z-index: 1; margin: 0 0 var(--space-3);
   padding-top: var(--space-3); border-top: .5px solid var(--line);
-  color: var(--muted); font-size: var(--text-sm); font-style: italic;
+  color: var(--muted); font-size: var(--text-sm); font-style: normal;
   overflow-wrap: break-word;
 }
 .stay-tile-price {

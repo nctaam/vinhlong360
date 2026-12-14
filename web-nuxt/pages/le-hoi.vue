@@ -620,17 +620,11 @@ useHead(() => {
   background: var(--color-brand);
 }
 
-/* Hero depth & cultural warmth: layered scrim over the festival photographic backdrop */
+/* Clean solid opaque hero surface (DESIGN.md v3.6) */
 .catalog-hero.cat-festival {
   position: relative;
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/cat-le-hoi.webp');
-  background-size: cover;
-  background-position: center right;
-}
-.dark .catalog-hero.cat-festival {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 92%, transparent) 46%, color-mix(in srgb, var(--color-surface) 75%, transparent) 100%), url('/img/cat-le-hoi.webp');
+  background: var(--color-surface);
+  background-image: none;
 }
 
 /* Time-aware status label above an event name */

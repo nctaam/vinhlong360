@@ -114,10 +114,10 @@ const featuredAuthorInitial = computed(() => featuredAuthorName.value.charAt(0).
   gap: var(--space-6);
   padding: clamp(var(--space-6), 4vw, var(--space-8));
   background: var(--color-surface);
-  border: 1px solid var(--border-liquid-glass, var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-surface);
-  box-shadow: var(--shadow-card-ambient);
-  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
 }
 
 @media (min-width: 860px) {
@@ -138,7 +138,7 @@ const featuredAuthorInitial = computed(() => featuredAuthorName.value.charAt(0).
 .home-community-banner__quote {
   margin: var(--space-3) 0;
   font-family: var(--font-editorial);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.05rem, 1.8vw, 1.22rem);
   line-height: 1.6;
   color: var(--color-text);

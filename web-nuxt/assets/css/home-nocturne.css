@@ -146,7 +146,6 @@
   border-radius: var(--radius-control, 8px);
   color: var(--home-color-on-media-text);
   background: var(--home-color-on-media-plate);
-  backdrop-filter: blur(16px);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   line-height: 1.5;
@@ -992,15 +991,7 @@
   .home .hero-inner { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.8fr); gap: var(--space-10); align-items: center; }
   .home .hero-feature { align-self: end; padding-bottom: var(--space-2); }
 }
-html.js .home .hero-feature { opacity: 0; animation: hero-rise .7s var(--ease-out-expo) .5s forwards; }
-
-.home .hero::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-repeat: no-repeat; background-position: right -30px center;
-  background-size: auto 92%; opacity: .1;
-  background-image: var(--hero-motif-waves);
-}
-.dark .home .hero::before { opacity: .08; }
+html.js .home .hero-feature { opacity: 0; animation: hero-rise .5s var(--ease-out-expo) .25s forwards; }
 
 .home .hero-kicker {
   display: inline-flex; align-items: center; gap: var(--space-3);
@@ -1063,7 +1054,7 @@ html.js .home .hero-enter h1::after { animation: hero-underline-draw .8s var(--e
   background: linear-gradient(90deg, transparent, var(--color-material-clay) 26%, var(--color-material-clay) 74%, transparent) center/100% 1px no-repeat;
   opacity: .5;
 }
-.home .block { padding-top: var(--space-10); padding-bottom: var(--space-10); content-visibility: auto; contain-intrinsic-size: auto 480px; }
+.home .block { padding-top: var(--space-10); padding-bottom: var(--space-10); }
 .home :is(.block, section, div).sr-only {
   position: absolute !important;
   width: 1px !important;

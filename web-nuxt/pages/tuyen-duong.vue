@@ -469,10 +469,10 @@ useHead(() => {
 
 <style scoped>
 .route-grid { display: flex; flex-direction: column; gap: var(--space-6); counter-reset: route-dossier; }
-.route-card { counter-increment: route-dossier; position: relative; background: var(--card); border: 1px solid var(--border-liquid-glass, var(--line)); border-radius: var(--radius-sheet); overflow: hidden; box-shadow: var(--shadow-card-ambient, var(--shadow-sm)); transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s cubic-bezier(0.16, 1, 0.3, 1), border-color .25s var(--ease-out); }
-.route-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover, var(--shadow-lg)); border-color: color-mix(in srgb, var(--alluvial-gold) 45%, var(--border-liquid-glass)); }
+.route-card { counter-increment: route-dossier; position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); overflow: hidden; box-shadow: none; transition: border-color .2s var(--ease-out); }
+.route-card:hover { border-color: var(--color-action); }
 .route-header { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-5) var(--space-6); background: color-mix(in srgb, var(--bg-warm) 65%, transparent); color: var(--ink); border-block-start: 3px solid var(--color-action); border-block-end: 1px solid var(--line); transition: background-color .3s var(--ease-out); }
-.route-header::after { content: "TUYẾN " counter(route-dossier, decimal-leading-zero); margin-inline-start: auto; font-family: var(--font-editorial); font-style: italic; font-weight: 400; font-size: var(--text-sm); letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+.route-header::after { content: "TUYẾN " counter(route-dossier, decimal-leading-zero); margin-inline-start: auto; font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); color: var(--color-text-muted); white-space: nowrap; }
 .route-header .route-name { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.24; letter-spacing: var(--tracking-tight); color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
 .route-thumb { width: 64px; height: 64px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); box-shadow: var(--shadow-xs); }
 .route-emoji { font-size: var(--text-2xl); display: inline-flex; align-items: center; justify-content: center; color: var(--color-action); }
@@ -480,10 +480,8 @@ useHead(() => {
 .route-header.area-vinh-long { border-block-start-color: var(--cat-experience); }
 .route-header.area-ben-tre { border-block-start-color: var(--cat-product); }
 .route-header.area-tra-vinh { border-block-start-color: var(--cat-attraction); }
-.route-header.area-lien-vung { border-image: linear-gradient(90deg, var(--color-material-river), var(--color-material-amber) 55%, var(--color-material-clay)) 1; }
-/* Route name — editorial italic for the poetic ones, small but distinctive
-   (matches CE mastheads elsewhere on site). Wayfinding stop-names stay sans. */
-.route-name { font-family: var(--font-editorial); font-style: italic; }
+.route-header.area-lien-vung { border-block-start-color: var(--color-action); }
+.route-name { font-family: var(--font-editorial); font-style: normal; }
 .route-body { padding: var(--space-5) var(--space-6); }
 .route-body p { margin: 0 0 var(--space-3); line-height: var(--leading-relaxed); color: var(--ink); }
 .route-stops-head { font-size: var(--text-base); font-weight: var(--weight-semibold); margin: var(--space-4) 0 var(--space-3); }
@@ -643,9 +641,7 @@ useHead(() => {
 .route-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(var(--black-rgb), 0.65);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(var(--black-rgb), 0.72);
   display: flex;
   align-items: center;
   justify-content: center;

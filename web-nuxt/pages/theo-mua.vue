@@ -300,7 +300,7 @@ const seasonQuarter = computed(() => quarterOf(month.value))
 const QUARTER_LEGEND = [1, 4, 6, 9, 11].map(m => quarterOf(m))
 
 const heroSubtitle = computed(() =>
-  `${seasonQuarter.value.note} Khám phá các mục đang mùa, ngon nhất ngay lúc này.`,
+  `Gợi ý trải nghiệm, đặc sản và món ăn đúng mùa trong tháng ${month.value} tại Vĩnh Long.`,
 )
 
 /* Month color tone for the picker accent (green growing / blue water). */
@@ -449,12 +449,12 @@ useHead(() => {
 /* Signature: season moment indicator in hero */
 .season-moment {
   position: relative; z-index: 1;
-  display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4);
+  display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-7);
   align-items: center;
   margin-top: var(--space-4); padding-top: var(--space-4);
-  border-top: .5px solid rgba(var(--color-brand-rgb), .15);
+  border-top: 1px solid var(--color-border);
 }
-.season-ring-wrap { flex-shrink: 0; }
+.season-ring-wrap { flex-shrink: 0; padding: 8px; }
 /* Signature: the ring IS the month-picker — a 12-notch annular instrument,
    not a decorative badge. Enlarged from the original 80px badge so it reads
    as the hero's primary control; .month-grid below remains the compact
@@ -473,13 +473,8 @@ useHead(() => {
 .season-ring.q-bloom   { background: conic-gradient(var(--color-material-amber), var(--color-material-leaf), var(--color-material-amber)); }
 .season-ring.q-summer  { background: conic-gradient(var(--color-material-amber), color-mix(in srgb, var(--color-material-amber) 35%, transparent), var(--color-material-amber)); }
 .season-ring.q-harvest { background: conic-gradient(var(--color-material-amber), var(--color-material-river), var(--color-material-amber)); }
-/* Water quarter reads as water, not a flat gradient: a faint wave-line
-   texture rides on top of the flood conic-gradient (§1.8 cultural cue). */
 .season-ring.q-flood {
-  background-image:
-    conic-gradient(var(--color-material-river), color-mix(in srgb, var(--color-material-river) 35%, transparent), var(--color-material-river)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 10 Q10 6 20 10 T40 10' stroke='white' stroke-opacity='.35' fill='none'/%3E%3Cpath d='M0 26 Q10 22 20 26 T40 26' stroke='white' stroke-opacity='.25' fill='none'/%3E%3C/svg%3E");
-  background-size: cover, 24px 24px;
+  background: conic-gradient(var(--color-material-river), color-mix(in srgb, var(--color-material-river) 35%, transparent), var(--color-material-river));
 }
 
 /* 12 hairline ticks on the ring's outer edge — reads as a precision
@@ -543,7 +538,7 @@ useHead(() => {
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
-.season-moment-text strong em { font-family: var(--font-editorial); font-style: italic; font-weight: 500; color: var(--color-brand); }
+.season-moment-text strong em { font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); color: var(--color-brand); }
 .season-moment-text p {
   margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
@@ -601,24 +596,12 @@ useHead(() => {
    on `background` so a month change reads as a 400–600ms wash, not a pop.
    Layers on top of catalog.css's base .cat-season gradient (not replacing
    the shared component — additive override scoped to this page). */
-/* Scoped Seasonal Hero Photographic Backdrops
-   Authentic photography with quiet luxury Mekong scrim. */
+/* Clean solid opaque hero surface across all seasons (DESIGN.md v3.6) */
 .catalog-hero.cat-season {
   position: relative;
-  background-size: cover;
-  background-position: center right;
-  transition: background-image 550ms var(--ease-out-expo);
+  background: var(--color-surface);
+  background-image: none;
 }
-.catalog-hero.cat-season.q-spring  { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/entities/lo-gach-mang-thit.webp'); }
-.catalog-hero.cat-season.q-bloom   { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/spread/cu-lao-an-binh-1024.webp'); }
-.catalog-hero.cat-season.q-summer  { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/entities/nha-vuon-tu-hien.webp'); }
-.catalog-hero.cat-season.q-harvest { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/cat-ocop.webp'); }
-.catalog-hero.cat-season.q-flood   { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/spread/song-nuoc-1024.webp'); }
-.dark .catalog-hero.cat-season.q-spring  { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 92%, transparent) 46%, color-mix(in srgb, var(--color-surface) 75%, transparent) 100%), url('/img/entities/lo-gach-mang-thit.webp'); }
-.dark .catalog-hero.cat-season.q-bloom   { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 92%, transparent) 46%, color-mix(in srgb, var(--color-surface) 75%, transparent) 100%), url('/img/spread/cu-lao-an-binh-1024.webp'); }
-.dark .catalog-hero.cat-season.q-summer  { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 92%, transparent) 46%, color-mix(in srgb, var(--color-surface) 75%, transparent) 100%), url('/img/entities/nha-vuon-tu-hien.webp'); }
-.dark .catalog-hero.cat-season.q-harvest { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 92%, transparent) 46%, color-mix(in srgb, var(--color-surface) 75%, transparent) 100%), url('/img/cat-ocop.webp'); }
-.dark .catalog-hero.cat-season.q-flood   { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 92%, transparent) 46%, color-mix(in srgb, var(--color-surface) 75%, transparent) 100%), url('/img/spread/song-nuoc-1024.webp'); }
 
 /* Section eyebrow + dividers */
 .section-eyebrow {

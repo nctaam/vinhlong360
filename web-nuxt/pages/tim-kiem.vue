@@ -190,9 +190,9 @@
 
     <!-- Trước khi gõ: tầng khám phá — trọng tâm thật sự của trang này -->
     <template v-if="!q">
-      <!-- Row A: Đang được hỏi nhiều — chip tĩnh, đã tuyển chọn -->
+      <!-- Row A: Tìm kiếm phổ biến -->
       <section class="block reveal">
-        <div class="section-head sediment-head"><h2>Đang được hỏi nhiều</h2></div>
+        <div class="section-head sediment-head"><h2>Tìm kiếm phổ biến</h2></div>
         <div class="scroll-row trending-row">
           <button
             v-for="(chip, i) in trendingChips"
@@ -210,7 +210,7 @@
       <!-- Row B: gợi ý đáng chú ý — recommendation engine sẵn có (context hợp lệ, không tự chế) -->
       <NuxtErrorBoundary>
         <ClientOnly>
-          <LazySmartRecommendations context="search" title="Đáng chú ý lúc này" :limit="3" color-recipe="tri-region-v1" />
+          <LazySmartRecommendations context="search" title="Địa điểm gợi ý" :limit="3" color-recipe="tri-region-v1" />
         </ClientOnly>
       </NuxtErrorBoundary>
 
@@ -329,7 +329,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onHeroGlobalKey)
 })
 
-// Row A — "Đang được hỏi nhiều": chip tĩnh dẫn thẳng vào một câu tìm kiếm thật.
+// Row A — "Tìm kiếm phổ biến": chip tĩnh dẫn thẳng vào một câu tìm kiếm thật.
 const quickSearchChips = [
   { label: 'Cù lao An Bình', query: 'cù lao an bình', icon: 'leaf' },
   { label: 'Lò gốm Mang Thít', query: 'gốm mang thít', icon: 'flame' },
@@ -751,43 +751,45 @@ useHead(() => {
 }
 .search-hero h1 { max-width: 18ch; line-height: var(--leading-snug); margin-bottom: var(--space-5); text-wrap: balance; overflow-wrap: break-word; }
 
-/* Hero-scale input: oversized, sits on a hairline underline (not a boxed input), with a
-   single Clay editorial tick at the left edge. */
+/* Clean full-width search bar (DESIGN.md v3.6: upright readable input, zero clipped italic placeholder) */
 .search-row-hero {
   position: relative;
-  padding-left: var(--space-4);
-  max-width: 640px;
+  width: 100%;
+  max-width: 780px;
+  padding: var(--space-2);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border-strong, var(--color-border));
+  border-radius: var(--radius-control);
 }
-.search-row-hero::before {
-  content: "";
-  position: absolute; left: 0; top: 6px; bottom: 6px;
-  width: 2px; border-radius: var(--radius-full);
-  background: var(--color-material-clay);
+.search-row-hero .search-input-wrap {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 .search-row-hero .search-input-wrap input {
   width: 100%;
   min-width: 0;
-  font-size: var(--text-2xl);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
   font-style: normal;
-  padding: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
   background: transparent;
   border: none;
-  border-bottom: 1.5px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   box-shadow: none;
 }
 .search-row-hero .search-input-wrap input::placeholder {
-  font-style: italic;
-  color: var(--muted);
-  opacity: .75;
+  font-style: normal;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 .search-row-hero .search-input-wrap input:focus-visible {
-  border-bottom-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
   box-shadow: none;
 }
 @media (max-width: 640px) {
-  .search-row-hero { padding-left: var(--space-3); max-width: none; }
-  .search-row-hero .search-input-wrap input { font-size: var(--text-xl); }
+  .search-row-hero { max-width: none; }
+  .search-row-hero .search-input-wrap input { font-size: var(--text-base); }
 }
 
 /* Row A: trending chips — reuses .scroll-row (catalog.css) for snap + edge-mask. */

@@ -1502,7 +1502,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 31: enforces DESIGN.md v3.5 crisp opaque surfaces, zero flat-surface glassmorphism, and single-accent card indicators', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.5"')
+    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
 
     const catalogCss = readWeb('assets/css/catalog.css')
     expect(catalogCss).toMatch(/\.catalog-stats\s*\{[^}]*box-shadow:\s*none;/s)
@@ -1523,5 +1523,125 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     expect(readWeb('pages/kham-pha/[interest].vue')).not.toContain('var(--color-material-river), var(--color-material-amber)')
     expect(readWeb('pages/danh-ba.vue')).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
+  })
+
+  it('Stage 32: enforces DESIGN.md v3.6 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
+    const designMd = readWeb('DESIGN.md')
+    expect(designMd).toContain('version: "3.6"')
+
+    const varsCss = readWeb('assets/css/variables.css')
+    expect(varsCss).not.toContain('--hero-motif-waves')
+    expect(varsCss).not.toContain('linear-gradient(180deg, var(--river-600)')
+    expect(varsCss).not.toContain('linear-gradient(180deg, var(--river-legacy-dark)')
+    expect(varsCss).toContain('--sediment-tick: var(--color-action);')
+
+    const catalogCss = readWeb('assets/css/catalog.css')
+    expect(catalogCss).not.toContain('--hero-motif-waves')
+    expect(catalogCss).not.toContain('.catalog-hero::before')
+    expect(catalogCss).not.toContain("url('/img/cat-am-thuc.webp')")
+    expect(catalogCss).not.toContain("url('/img/cat-ocop.webp')")
+    expect(catalogCss).not.toContain("url('/img/cat-le-hoi.webp')")
+    expect(catalogCss).not.toContain("url('/img/spread/cu-lao-an-binh-1024.webp')")
+    expect(readWeb('pages/le-hoi.vue')).not.toContain("url('/img/cat-le-hoi.webp')")
+    expect(readWeb('pages/su-kien.vue')).not.toContain("url('/img/cat-le-hoi.webp')")
+    expect(readWeb('pages/theo-mua.vue')).not.toContain("url('/img/spread/cu-lao-an-binh-1024.webp')")
+
+    const nocturneCss = readWeb('assets/css/home-nocturne.css')
+    expect(nocturneCss).not.toContain('--hero-motif-waves')
+    expect(nocturneCss).not.toContain('backdrop-filter: blur(16px)')
+    expect(nocturneCss).not.toMatch(/\.home \.block\s*\{[^}]*content-visibility:\s*auto/)
+
+    expect(readWeb('components/home/HomeCuratedShowcase.vue')).not.toContain('backdrop-filter: blur(8px)')
+    expect(readWeb('components/home/HomeCuratedShowcase.vue')).not.toMatch(/\.home-curated-satellite__num\s*\{[^}]*font-style:\s*italic/)
+    expect(readWeb('components/home/HomeCommunityFeed.vue')).not.toContain('box-shadow: var(--shadow-card-ambient)')
+
+    const searchVue = readWeb('pages/tim-kiem.vue')
+    expect(searchVue).not.toContain('.search-row-hero::before')
+    expect(searchVue).not.toMatch(/\.search-row-hero \.search-input-wrap input::placeholder\s*\{[^}]*font-style:\s*italic/)
+    expect(searchVue).not.toContain('Đang được hỏi nhiều')
+    expect(searchVue).toContain('Tìm kiếm phổ biến')
+
+    const duLichVue = readWeb('pages/du-lich.vue')
+    expect(duLichVue).not.toContain('Đọc toàn bộ chỉ mục')
+    expect(duLichVue).not.toContain('nhịp khám phá')
+    expect(duLichVue).not.toContain('Dòng địa bàn phản ánh trực tiếp')
+    expect(duLichVue).not.toContain('<p>Lọc theo nhu cầu</p>')
+    expect(duLichVue).not.toContain('<p>Nguồn và độ mới</p>')
+
+    const amThucVue = readWeb('pages/am-thuc.vue')
+    expect(amThucVue).not.toContain('Nét riêng ẩm thực miệt vườn sông nước')
+    expect(amThucVue).toContain('Nét riêng ẩm thực địa phương')
+
+    const mapVue = readWeb('pages/ban-do.vue')
+    expect(mapVue).not.toContain('ngay cả khi bản đồ nền chưa tải')
+
+    const plannerStudio = readWeb('components/planner/PlannerSmartStudio.vue')
+    expect(plannerStudio).not.toContain('class="ps-row ps-scroll"')
+    expect(plannerStudio).toContain('.builder-shell { padding: 0; box-shadow: none; overflow: hidden; }')
+
+    const lienHeVue = readWeb('pages/lien-he.vue')
+    expect(lienHeVue).not.toContain('ombudsman-tag')
+    expect(lienHeVue).not.toContain('.card-icon::before')
+    expect(lienHeVue).not.toMatch(/\.contact-card::before\s*\{[^}]*font-style:\s*italic/)
+
+    const legalCss = readWeb('assets/css/legal.css')
+    expect(legalCss).not.toMatch(/\.bm-sub\s*\{[^}]*font-style:\s*italic/)
+    expect(legalCss).toMatch(/\.brand-masthead\s*\{[^}]*border-radius:\s*var\(--radius-surface\)/)
+
+    const guideVue = readWeb('pages/huong-dan.vue')
+    expect(guideVue).not.toContain('linear-gradient(120deg, color-mix(in srgb, var(--color-material-river)')
+
+    const manifestTs = readWeb('utils/pageManifest.ts')
+    expect(manifestTs).not.toContain('_PFULL.toLowerCase()')
+    expect(manifestTs).toContain('const _PFULL_INLINE = `tỉnh ${_PNAME}`')
+    expect(manifestTs).not.toContain('Miệt vườn sông nước, cù lao xanh mát')
+
+    const detailVue = readWeb('pages/dia-diem/[id].vue')
+    expect(detailVue).toContain('const localized = AREA_META[area]?.name || \'\'')
+
+    // GTM & indexing settings must remain intact
+    const nuxtCfg = readWeb('nuxt.config.ts')
+    expect(nuxtCfg).toContain('GTM-NWXP8RCD')
+    expect(nuxtCfg).toContain('siteNoindex')
+
+    // Responsive header safety (961-1240px zero overflow, <=960px menu button parity, concise header placeholder)
+    const shellCss = readWeb('assets/css/shell.css')
+    expect(shellCss).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*?\.public-shell-menu-button\s*\{[\s\S]*?display:\s*inline-flex;/)
+    expect(shellCss).toContain('@media (max-width: 1240px) and (min-width: 961px)')
+    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm kiếm…"')
+
+    // Dark-mode quick-pick explicit ink color & zero SVG waves in empty states
+    expect(catalogCss).toMatch(/\.quick-pick\s*\{[^}]*color:\s*var\(--ink\);/)
+    expect(catalogCss).not.toContain('.block .empty-state::before')
+
+    // WCAG contrast & upright typography in events.css
+    const eventsCss = readWeb('assets/css/events.css')
+    expect(eventsCss).toContain('.register-su-kien .lunar-label { color: var(--color-warning); }')
+    expect(eventsCss).not.toMatch(/\.lunar-label\s*\{[^}]*font-style:\s*italic/)
+
+    // /theo-mua deduped hero subtitle & zero SVG flood wave texture
+    const theoMuaVue = readWeb('pages/theo-mua.vue')
+    expect(theoMuaVue).not.toContain('data:image/svg+xml')
+    expect(theoMuaVue).not.toContain('${seasonQuarter.value.note} Khám phá')
+
+    // /tao-lich-trinh unclipped placeholders, deduped tide badge, zero SVG wave empty state
+    const taoLichTrinhVue = readWeb('pages/tao-lich-trinh.vue')
+    expect(taoLichTrinhVue).not.toContain('planner-summary-water-row')
+    expect(taoLichTrinhVue).not.toContain('.premium-empty-state::before')
+    expect(taoLichTrinhVue).not.toContain('VD: 2 ngày khám phá Vĩnh Long')
+
+    // /tuyen-duong, /luu-tru, /huong-dan, /dia-diem, CommunitySidebar clean upright craft
+    const tuyenDuongVue = readWeb('pages/tuyen-duong.vue')
+    expect(tuyenDuongVue).not.toContain('backdrop-filter: blur(6px)')
+    expect(tuyenDuongVue).not.toContain('border-image: linear-gradient(90deg, var(--color-material-river)')
+    expect(tuyenDuongVue).not.toMatch(/\.route-name\s*\{[^}]*font-style:\s*italic/)
+
+    const luuTruVue = readWeb('pages/luu-tru.vue')
+    expect(luuTruVue).not.toContain('stay-tile-motif')
+    expect(luuTruVue).not.toMatch(/\.stay-tile::before\s*\{[^}]*font-style:\s*italic/)
+
+    expect(guideVue).not.toMatch(/\.qs-num\s*\{[^}]*font-style:\s*italic/)
+    expect(readWeb('pages/dia-diem/index.vue')).not.toMatch(/\.stamp-caption\s*\{[^}]*font-style:\s*italic/)
+    expect(readWeb('components/community/CommunitySidebar.vue')).not.toMatch(/\.sidebar-kicker\s*\{[^}]*font-style:\s*italic/)
   })
 })

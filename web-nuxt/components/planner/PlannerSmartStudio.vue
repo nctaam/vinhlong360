@@ -4,7 +4,7 @@
     <div class="builder-shell">
       <div class="builder-shell__top ps-between">
         <h2 class="ps-serif">Tự lập lịch trình tham quan</h2>
-        <div class="ps-row ps-scroll" role="group" aria-label="Gợi ý tạo nhanh">
+        <div class="ps-row" role="group" aria-label="Gợi ý tạo nhanh">
           <button
             v-for="p in SMART_PLANNER_PRESETS"
             :key="p.id"
@@ -553,7 +553,7 @@ async function onImportFile(e: Event) {
 .ps-between { justify-content: space-between; }
 .ps-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; max-width: 100%; }
 .ps-card, .builder-shell { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); padding: var(--space-4); }
-.builder-shell { padding: 0; box-shadow: var(--shadow-sm); overflow: hidden; }
+.builder-shell { padding: 0; box-shadow: none; overflow: hidden; }
 .builder-shell__top { padding: var(--space-4) var(--space-4) var(--space-2); }
 .ps-box { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius-control); padding: var(--space-3); }
 .ps-top { border-top: 1px solid var(--line); padding-top: var(--space-3); }

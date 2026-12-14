@@ -811,9 +811,12 @@ const heroPlaceholderBg = computed(() =>
 // Oversized off-centre category motif glyph (same watermark system as EntityHeroPlaceholder)
 // so the no-photo hero reads as an intentional editorial cover, not a bare gradient.
 const heroMotifSvg = computed(() => generateCategoryIcon(typeMeta.value.cat))
-// Editorial dateline eyebrow: region context only (typeMeta.label is already rendered by .dc-type-chip).
-const heroDateline = computed(() =>
-  areaName.value && areaName.value !== entity.value?.place_name ? areaName.value : '')
+// Editorial dateline eyebrow: localized region display name only (never leak raw hyphenated slugs).
+const heroDateline = computed(() => {
+  const area = entity.value ? getEntityArea(entity.value) : ''
+  const localized = AREA_META[area]?.name || ''
+  return localized && localized !== entity.value?.place_name ? localized : ''
+})
 const atAGlanceHours = computed(() => entity.value?.attributes?.hours || '')
 const atAGlanceFee = computed(() => entity.value?.attributes?.admission || entity.value?.attributes?.fee || '')
 const atAGlanceBestTime = computed(() => entity.value?.attributes?.best_time || seasonLabel.value || '')

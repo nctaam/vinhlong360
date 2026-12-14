@@ -120,7 +120,7 @@ defineEmits<{
 .sidebar-card h2 { margin: 0 0 var(--space-3); font-family: var(--font-editorial); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--ink); }
 .sidebar-card p { margin: 0; font-size: var(--text-sm); color: var(--muted); line-height: var(--leading-relaxed); }
 .sidebar-card p.sidebar-kicker {
-  margin: 0 0 var(--space-1); font-family: var(--font-editorial); font-style: italic;
+  margin: 0 0 var(--space-1); font-family: var(--font-sans); font-style: normal;
   font-weight: 600; font-size: var(--text-2xs); letter-spacing: var(--tracking-caps);
   text-transform: uppercase; color: var(--muted);
 }
@@ -173,8 +173,8 @@ defineEmits<{
 .lb-row:hover { color: var(--color-action); }
 .lb-rank {
   flex-shrink: 0; width: 1.5rem; text-align: left;
-  font-family: var(--font-editorial); font-style: italic;
-  font-size: var(--text-sm); font-weight: var(--weight-semibold);
+  font-family: var(--font-sans); font-style: normal;
+  font-size: var(--text-xs); font-weight: var(--weight-semibold);
   color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .lb-rank-1 { color: var(--color-material-amber); }

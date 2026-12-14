@@ -341,10 +341,11 @@ useHead(() => ({
 }
 .dd-type-card::before {
   content: counter(type-filmstrip, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: var(--text-xs);
-  color: var(--color-material-amber);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
@@ -451,7 +452,7 @@ useHead(() => ({
 }
 .stamp-caption {
   font-size: var(--text-xs); color: var(--muted); line-height: var(--leading-relaxed);
-  font-style: italic;
+  font-style: normal;
 }
 @media (prefers-reduced-motion: reduce) {
   .province-stamp, .province-stamp:nth-child(2n), .province-stamp:nth-child(3n) { transform: none; }
@@ -588,7 +589,8 @@ useHead(() => ({
 }
 .grid-divider::before, .grid-divider::after { content: ''; flex: 1; height: .5px; background: var(--line); }
 .grid-divider-label {
-  font-family: var(--font-editorial); font-style: italic; font-size: var(--text-sm);
+  font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase;
   color: var(--muted); white-space: nowrap; padding: 0 var(--space-2);
 }
 

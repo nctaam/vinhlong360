@@ -30,11 +30,11 @@
         <p class="card-note">Hoặc nhắn Zalo: <strong>{{ zaloName }}</strong></p>
       </section>
 
-      <!-- Cổng hiệu đính công dân & Trách nhiệm giải trình độc lập (Civic Correction Bridge Card) -->
+      <!-- Cổng tiếp nhận yêu cầu sửa thông tin -->
       <section class="contact-card card-correction card-correction--prominent">
         <div class="correction-card-header">
           <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="pencil" /></span></div>
-          <span class="ombudsman-tag">Tiếp nhận &amp; kiểm chứng góp ý</span>
+          <span class="correction-status-label">Tiếp nhận &amp; kiểm chứng góp ý</span>
         </div>
         <h2>Sửa thông tin chưa đúng</h2>
         <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu — bạn theo dõi được từng bước và biết trước khi nào có cập nhật.</p>
@@ -156,22 +156,22 @@ useHead(() => ({
   counter-increment: contact-channel;
   background: transparent;
   border: 0;
-  border-block-start: 1.5px solid var(--line);
+  border-block-start: 1px solid var(--line);
   border-radius: 0;
   padding: var(--space-5) 0 var(--space-3);
   box-shadow: none;
-  transition: border-color .3s var(--ease-out);
+  transition: border-color .2s var(--ease-out);
 }
 .contact-card::before {
   content: "KÊNH " counter(contact-channel, decimal-leading-zero);
   display: block;
   margin-bottom: var(--space-2);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 500;
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  color: var(--color-brand);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-text-muted);
 }
 .contact-card:hover {
   border-block-start-color: var(--color-brand);
@@ -182,43 +182,28 @@ useHead(() => ({
   border-block-start-color: var(--line);
 }
 
-/* Open Architectural Glyph Mark — unboxed watermark with sediment rule accent */
+/* Clean semantic icon badge */
 .card-icon {
   position: relative;
   display: inline-flex;
-  align-items: flex-end;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   width: var(--space-10, 40px);
   height: var(--space-10, 40px);
-  padding: 0 0 var(--space-1);
-  border-radius: 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
   margin-bottom: var(--space-3);
-  overflow: clip;
-  transition: transform .35s var(--ease-out-expo), border-color .3s var(--ease-out);
-}
-.card-icon::before {
-  content: "";
-  position: absolute; top: 0; right: 0;
-  width: 3px; height: 15px;
-  background: linear-gradient(180deg, var(--color-material-river), var(--color-material-clay));
-  opacity: .7;
+  transition: border-color .2s var(--ease-out);
 }
 .card-icon-vector {
   display: inline-flex;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   color: var(--color-action);
-  opacity: .85;
-  transform: translate(2px, 2px);
-  transition: transform .35s var(--ease-out-expo), color .3s var(--ease-out);
+  transition: color .2s var(--ease-out);
 }
-.contact-card:hover .card-icon-vector {
-  transform: translate(3px, 1px) scale(1.05);
-}
-.contact-card:hover .card-icon { transform: translateY(-2px); border-color: var(--border); }
-.card-report:hover, .card-report:hover .card-icon, .card-privacy:hover, .card-privacy:hover .card-icon { transform: none; }
+.contact-card:hover .card-icon { border-color: var(--color-action); }
+.card-report:hover, .card-report:hover .card-icon, .card-privacy:hover, .card-privacy:hover .card-icon { border-color: var(--color-border); }
 
 .contact-card h2 {
   font-size: var(--text-lg);
@@ -268,17 +253,11 @@ useHead(() => ({
   margin-bottom: 0;
 }
 
-.ombudsman-tag {
+.correction-status-label {
   font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-brand);
-  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill, 999px);
-  border: 1px solid color-mix(in srgb, var(--color-brand) 24%, transparent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
 }
 
 .card-ombudsman-desc {

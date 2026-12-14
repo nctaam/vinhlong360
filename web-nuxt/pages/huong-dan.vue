@@ -384,14 +384,13 @@ useHead({
 .mobile-toc { display: none; }
 .mobile-toc-search { padding: var(--space-2) var(--space-3) var(--space-1); }
 
-/* Hero — brand-masthead treatment: river→clay wash, serif h1,
-   unique to this page family (matches Giới thiệu/Liên hệ masthead). */
+/* Hero — crisp opaque surface matching DESIGN.md v3.6 */
 .guide-hero.brand-masthead {
   position: relative; overflow: clip; isolation: isolate;
   display: flex; align-items: center; gap: var(--space-6);
-  padding: var(--space-7) var(--space-6); margin-bottom: var(--space-6);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--color-material-river) 14%, transparent) 0%, var(--bg-warm) 55%, rgba(var(--color-brand-rgb), .14) 120%);
-  border-radius: var(--radius-sheet); border: .5px solid var(--line);
+  padding: var(--space-6); margin-bottom: var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-surface); border: 1px solid var(--color-border);
 }
 .bm-inner { flex: 1 1 auto; min-width: 0; max-width: var(--measure-read); }
 .bm-eyebrow {
@@ -406,7 +405,7 @@ useHead({
   margin: 0 0 var(--space-1); font-size: var(--text-2xl); letter-spacing: var(--tracking-tight);
   color: var(--ink);
 }
-.bm-sub { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); max-width: 60ch; }
+.bm-sub { margin: 0; font-family: var(--font-sans); font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); max-width: 60ch; }
 
 /* Quickstart — open 5-chapter editorial ledger */
 .quickstart-steps { list-style: none; padding: 0; margin: 0 0 var(--space-4); border-block-start: 1px solid var(--line); }
@@ -414,8 +413,9 @@ useHead({
 .qs-step { display: flex; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; }
 .qs-num {
   min-width: 2rem; flex-shrink: 0;
-  font-family: var(--font-editorial); font-style: italic; font-weight: 500;
-  font-size: var(--text-xl); line-height: 1; color: var(--color-brand);
+  font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg); line-height: 1.4; color: var(--color-brand);
 }
 .qs-step strong { display: block; margin-bottom: var(--space-1); font-family: var(--font-editorial); font-size: var(--text-base); font-weight: 600; color: var(--ink); }
 .qs-step p { margin: 0; font-size: var(--text-sm); color: var(--muted); line-height: var(--leading-relaxed); }
@@ -584,7 +584,8 @@ useHead({
 
 /* Dark */
 .dark .guide-hero.brand-masthead {
-  background: linear-gradient(120deg, color-mix(in srgb, var(--river-legacy-dark) 10%, transparent) 0%, rgba(var(--white-rgb),.02) 55%, rgba(var(--color-brand-rgb), .1) 120%);
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 .dark .guide-topic, .dark .subtopic, .dark .tip-box, .dark .warn-box, .dark .dyk-box { background: transparent; }
 

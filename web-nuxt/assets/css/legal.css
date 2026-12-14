@@ -12,12 +12,14 @@
   position: relative;
   overflow: clip;
   isolation: isolate;
-  margin: 0 calc(-1 * var(--space-4)) var(--space-6);
-  padding: var(--space-8) var(--space-4) var(--space-6);
+  margin: 0 0 var(--space-6);
+  padding: clamp(var(--space-6), 4vw, var(--space-8));
   display: flex;
   align-items: center;
   gap: var(--space-6);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--river-600) 14%, transparent) 0%, var(--bg-warm) 55%, rgba(var(--color-action-rgb), .16) 120%);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
 }
 .bm-inner { flex: 1 1 auto; min-width: 0; max-width: var(--measure-read); }
 .bm-header-seal {
@@ -44,10 +46,10 @@
   text-wrap: balance; overflow-wrap: break-word;
 }
 .bm-sub {
-  font-family: var(--font-editorial); font-style: italic;
-  font-size: clamp(1rem, .92rem + .4vw, 1.2rem);
-  line-height: var(--leading-snug); color: var(--ink-secondary, var(--muted));
-  margin: 0 0 var(--space-3); max-width: 46ch;
+  font-family: var(--font-sans); font-style: normal;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed); color: var(--color-text-muted);
+  margin: 0 0 var(--space-3); max-width: 56ch;
 }
 
 .legal-metadata {
@@ -91,7 +93,8 @@
 .legal-history li { margin: var(--space-2) 0; }
 .legal-history strong { color: var(--color-text); }
 .dark .brand-masthead {
-  background: linear-gradient(120deg, color-mix(in srgb, var(--river-legacy-dark) 10%, transparent) 0%, rgba(var(--white-rgb), .02) 55%, rgba(var(--color-action-rgb), .12) 120%);
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 @media (max-width: 640px) {
   .brand-masthead { flex-direction: column; text-align: center; padding-block: var(--space-6); }
@@ -138,13 +141,13 @@
 .about-section-num {
   flex: 0 0 auto;
   width: var(--space-8);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: var(--text-2xl);
-  font-weight: 400;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
   color: var(--color-brand);
-  font-variant-numeric: tabular-nums oldstyle-nums;
+  font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-tight);
 }
 .about-section-content { flex: 1 1 auto; min-width: 0; }

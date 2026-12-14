@@ -39,7 +39,7 @@
           </nav>
 
           <search class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
-            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" shortcut-hint="⌘K" />
+            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm kiếm…" shortcut-hint="⌘K" />
           </search>
 
           <div class="auth-area">

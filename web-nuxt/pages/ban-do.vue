@@ -15,7 +15,7 @@
         <div>
           <span class="dateline-eyebrow">Bản đồ · {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</span>
           <h1>Bản đồ</h1>
-          <p>Xem vị trí trên bản đồ, đối chiếu danh sách địa điểm và địa chỉ ngay cả khi bản đồ nền chưa tải.</p>
+          <p>Xem vị trí địa điểm, lọc theo loại hình và tra cứu đường đi tại {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
         </div>
       </div>
     </section>

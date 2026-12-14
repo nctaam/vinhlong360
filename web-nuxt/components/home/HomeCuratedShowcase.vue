@@ -500,9 +500,8 @@ function onImgFallback(e: Event) {
 
 .home-curated-lead__map-btn {
   color: var(--surface-white);
-  background: rgba(var(--black-rgb), 0.56);
+  background: rgba(var(--black-rgb), 0.72);
   border: 1px solid rgba(var(--white-rgb), 0.45);
-  backdrop-filter: blur(8px);
 }
 
 .home-curated-lead__map-btn:hover {
@@ -590,8 +589,8 @@ function onImgFallback(e: Event) {
 }
 
 .home-curated-satellite__num {
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
   color: var(--color-brand);

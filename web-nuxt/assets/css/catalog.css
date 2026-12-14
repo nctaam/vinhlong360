@@ -35,81 +35,34 @@
 }
 .result-meta { color: var(--ink); font-size: var(--text-sm); margin: var(--space-5) 0 var(--space-4); font-weight: var(--weight-medium); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--bg-alt); transition: background .3s var(--ease-out); }
 
-/* ── Catalog Hero (editorial page headers) ── */
+/* ── Catalog Hero (DESIGN.md v3.6: crisp opaque surface, zero decorative SVG motifs or ghost photos) ── */
 .catalog-hero {
-  position: relative;            /* anchor for ::before motif layer */
-  overflow: hidden;             /* clip motif to rounded corners */
-  border-radius: var(--radius-sheet);
-  padding: clamp(var(--space-8), 5vw, var(--space-12)) var(--container-pad);
-  margin-bottom: var(--space-8);
-  background: linear-gradient(135deg, rgba(var(--color-brand-rgb), .06) 0%, var(--bg-warm) 100%);
-  border: 1px solid var(--border-liquid-glass, var(--line));
-  box-shadow: var(--shadow-card-ambient);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  padding: clamp(var(--space-6), 3.5vw, var(--space-8)) var(--container-pad);
+  margin-bottom: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
 }
 
-/* ── Hero motif (P1: region-themed SVG behind text, CSS-only, zero page edits) ──
-   Decorative line-art (waves / fruit / palm / lotus) keyed off the cat-* variant
-   already present on every .catalog-hero. Sits BEHIND text (z-index 0); text/stats
-   get z-index 1 below. aria-hidden by nature (CSS background, not in a11y tree).
-   Light mode uses muted ink strokes; .dark uses white strokes (see dark block). */
-.catalog-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-position: right -30px center;
-  background-size: auto 92%;
-  opacity: .1;
-  /* default motif = Mekong river waves (also covers heroes with no specific cat-*) */
-  background-image: var(--hero-motif-waves);
-}
-/* keep h1/subtitle/stats above the motif */
 .catalog-hero-inner,
 .catalog-hero > .catalog-stats { position: relative; z-index: 1; }
-
-/* ── Per-category motif variants (matches existing cat-* classes on each page) ── */
-/* Fruit / produce — product, OCOP */
-.catalog-hero.cat-product::before,
-.catalog-hero.cat-ocop::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22240%22%20viewBox%3D%220%200%20320%20240%22%20fill%3D%22none%22%20stroke%3D%22%23586860%22%20stroke-width%3D%222%22%3E%20%3Ccircle%20cx%3D%22210%22%20cy%3D%22110%22%20r%3D%2234%22%2F%3E%20%3Ccircle%20cx%3D%22262%22%20cy%3D%22135%22%20r%3D%2227%22%2F%3E%20%3Ccircle%20cx%3D%22225%22%20cy%3D%22168%22%20r%3D%2230%22%2F%3E%20%3Cpath%20d%3D%22M196%2078%20Q205%2056%20226%2064%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M210%2076%20Q224%2060%20240%2066%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M210%20110%20v0%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E");
-  background-position: right 16px center;
-  background-size: auto 78%;
-}
-/* Coconut palm — accommodation */
-.catalog-hero.cat-accommodation::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22260%22%20viewBox%3D%220%200%20320%20260%22%20fill%3D%22none%22%20stroke%3D%22%23586860%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M230%20250%20Q236%20160%20232%2092%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q196%2070%20158%2086%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q268%2066%20304%2080%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q220%2056%20200%2044%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q248%2054%20272%2044%22%2F%3E%20%3Cpath%20d%3D%22M232%20100%20Q198%2096%20174%20112%22%2F%3E%20%3Cpath%20d%3D%22M232%20100%20Q266%2092%20292%20106%22%2F%3E%20%3C%2Fsvg%3E");
-  background-position: right 8px bottom -10px;
-  background-size: auto 96%;
-}
-/* Lotus / lantern — festival, event */
-.catalog-hero.cat-festival::before,
-.catalog-hero.cat-event::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22240%22%20viewBox%3D%220%200%20300%20240%22%20fill%3D%22none%22%20stroke%3D%22%23586860%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M170%20200%20Q170%20140%20170%20110%22%2F%3E%20%3Cpath%20d%3D%22M170%20110%20Q140%20130%20138%20184%20Q166%20168%20170%20110%22%2F%3E%20%3Cpath%20d%3D%22M170%20110%20Q200%20130%20202%20184%20Q174%20168%20170%20110%22%2F%3E%20%3Cpath%20d%3D%22M170%20116%20Q120%20132%20110%20178%20Q150%20170%20170%20116%22%2F%3E%20%3Cpath%20d%3D%22M170%20116%20Q220%20132%20230%20178%20Q190%20170%20170%20116%22%2F%3E%20%3Cpath%20d%3D%22M170%20122%20Q170%2092%20170%2084%22%2F%3E%20%3C%2Fsvg%3E");
-  background-position: right 24px bottom;
-  background-size: auto 88%;
-}
-/* respect reduced motion — keep motif, drop the sway */
-@media (prefers-reduced-motion: reduce) {
-  .catalog-hero::before { animation: none; }
-}
 
 /* Adaptive Nocturne discovery slice: orientation -> decision -> result -> evidence -> continuation. */
 [data-page-recipe="discovery"] .atlas-hero {
   container: catalog-orientation / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(18rem, .6fr);
-  gap: var(--space-8);
+  gap: var(--space-6);
   align-items: end;
   margin-block-end: var(--space-5);
-  padding: clamp(var(--space-6), 4.5vw, var(--space-10)) var(--space-6);
-  border: 1px solid var(--border-liquid-glass, var(--color-border));
-  border-radius: var(--radius-surface, 16px);
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 42%, color-mix(in srgb, var(--color-surface) 68%, transparent) 100%), url('/img/spread/cu-lao-an-binh-1024.webp');
-  background-size: cover;
-  background-position: center right;
+  padding: clamp(var(--space-6), 3.5vw, var(--space-8)) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+  background-image: none;
 }
 
 [data-page-recipe="discovery"] .atlas-hero-inner {
@@ -424,10 +377,6 @@
   border-radius: var(--radius-surface);
   background: var(--color-surface);
   box-shadow: none;
-}
-
-[data-page-recipe="discovery"] .block .empty-state::before {
-  content: none;
 }
 
 [data-page-recipe="discovery"] .catalog-evidence {
@@ -775,7 +724,7 @@
 .quick-pick {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
   padding: var(--space-5) var(--space-3); border-radius: var(--radius-sheet);
-  background: var(--card); border: .5px solid var(--line);
+  background: var(--card); color: var(--ink); border: .5px solid var(--line);
   transition: transform .3s var(--ease-out-expo), box-shadow .3s var(--ease-out-expo), border-color .2s var(--ease-out);
   text-align: center; min-height: 44px; cursor: pointer;
 }
@@ -785,7 +734,7 @@
 .quick-pick.active { border-color: var(--color-action); background: rgba(var(--color-action-rgb), .06); }
 .quick-pick-icon { font-size: 1.6rem; transition: transform .4s var(--ease-out-expo); }
 .quick-pick:hover .quick-pick-icon { transform: scale(1.15); }
-.quick-pick-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.quick-pick-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--ink); }
 .quick-pick-count { font-size: var(--text-xs); color: var(--muted); }
 /* keep a comfortable tap target when quick-picks compress on phones */
 @media (max-width: 640px) {
@@ -811,103 +760,40 @@
   background: linear-gradient(135deg, rgba(var(--AREA-rgb), .12), transparent);
 }
 
-/* ── Hero variants with Authentic Photography & Quiet Luxury Scrim ── */
+/* ── Hero variants: crisp solid opaque surface across light & dark (DESIGN.md v3.6) ── */
 .catalog-hero.cat-product,
-.catalog-hero.cat-ocop {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/cat-ocop.webp');
-  background-size: cover;
-  background-position: center right;
-}
+.catalog-hero.cat-ocop,
 .catalog-hero.cat-festival,
-.catalog-hero.cat-event {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/cat-le-hoi.webp');
-  background-size: cover;
-  background-position: center right;
-}
-.catalog-hero.cat-itinerary {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/cat-lich-trinh.webp');
-  background-size: cover;
-  background-position: center right;
-}
-.catalog-hero.cat-season {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/spread/cu-lao-an-binh-1024.webp');
-  background-size: cover;
-  background-position: center right;
-}
-.catalog-hero.cat-area-vinh-long {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/area-vinh-long.webp');
-  background-size: cover;
-  background-position: center right;
-}
-.catalog-hero.cat-area-ben-tre {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/area-ben-tre.webp');
-  background-size: cover;
-  background-position: center right;
-}
-.catalog-hero.cat-area-tra-vinh {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 70%, transparent) 100%), url('/img/area-tra-vinh.webp');
-  background-size: cover;
-  background-position: center right;
-}
+.catalog-hero.cat-event,
+.catalog-hero.cat-itinerary,
+.catalog-hero.cat-season,
+.catalog-hero.cat-area-vinh-long,
+.catalog-hero.cat-area-ben-tre,
+.catalog-hero.cat-area-tra-vinh,
 .catalog-hero[data-area-tone="primary"],
 .catalog-hero[data-area-tone="secondary"],
-.catalog-hero[data-area-tone="tertiary"] {
-  background-color: var(--color-surface);
-}
-.catalog-hero.cat-directory {
-  background-color: var(--color-surface);
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 46%, color-mix(in srgb, var(--color-surface) 72%, transparent) 100%), url('/img/spread/song-nuoc-1024.webp');
-  background-size: cover;
-  background-position: center right;
-}
-
-.catalog-hero.cat-product::before,
-.catalog-hero.cat-ocop::before,
-.catalog-hero.cat-festival::before,
-.catalog-hero.cat-event::before,
-.catalog-hero.cat-itinerary::before,
-.catalog-hero.cat-season::before,
-.catalog-hero.cat-directory::before,
-.catalog-hero.cat-area-vinh-long::before,
-.catalog-hero.cat-area-ben-tre::before,
-.catalog-hero.cat-area-tra-vinh::before,
-.catalog-hero[data-area-tone]::before {
-  display: none;
+.catalog-hero[data-area-tone="tertiary"],
+.catalog-hero.cat-directory,
+.catalog-hero.cat-experience,
+.catalog-hero.cat-accommodation,
+.catalog-hero.cat-search,
+.catalog-hero.cat-map,
+.catalog-hero.cat-interest,
+.catalog-hero.cat-route {
+  background: var(--color-surface);
+  background-image: none;
 }
 
-.catalog-hero.cat-experience { background: linear-gradient(135deg, rgba(var(--color-brand-rgb), .08) 0%, var(--bg-warm) 100%); }
-.catalog-hero.cat-accommodation { background: linear-gradient(135deg, rgba(var(--color-action-rgb), .08) 0%, var(--bg-warm) 100%); }
-.catalog-hero.cat-search { background: linear-gradient(135deg, rgba(var(--color-brand-rgb), .05) 0%, rgba(var(--color-action-rgb), .04) 100%); }
-.catalog-hero.cat-map { background: linear-gradient(135deg, rgba(var(--color-success-rgb), .06) 0%, rgba(var(--color-action-rgb), .04) 100%); }
-.catalog-hero.cat-interest { background: linear-gradient(135deg, rgba(var(--color-brand-rgb), .06) 0%, rgba(var(--color-success-rgb), .04) 100%); }
-.catalog-hero.cat-route { background: linear-gradient(135deg, rgba(var(--alluvial-gold-rgb), .08) 0%, rgba(var(--color-success-rgb), .04) 100%); }
+.catalog-hero.cat-map {
+  padding: var(--space-4) var(--container-pad);
+  margin-bottom: var(--space-4);
+}
 
 /* ── Dark mode (catalog) ── */
-.dark .catalog-hero:not(.cat-product):not(.cat-ocop):not(.cat-festival):not(.cat-event):not(.cat-itinerary):not(.cat-season):not(.cat-directory):not(.cat-area-vinh-long):not(.cat-area-ben-tre):not(.cat-area-tra-vinh):not([data-area-tone]) {
-  background: linear-gradient(135deg, rgba(var(--white-rgb), .03) 0%, rgba(var(--white-rgb), .01) 100%);
-  border-color: var(--line);
-}
-/* Hero motifs in dark mode: swap muted-ink strokes for white (low opacity keeps them subtle) */
-.dark .catalog-hero::before {
-  opacity: .08;
-}
-.dark .catalog-hero.cat-product::before,
-.dark .catalog-hero.cat-ocop::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22240%22%20viewBox%3D%220%200%20320%20240%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%3E%20%3Ccircle%20cx%3D%22210%22%20cy%3D%22110%22%20r%3D%2234%22%2F%3E%20%3Ccircle%20cx%3D%22262%22%20cy%3D%22135%22%20r%3D%2227%22%2F%3E%20%3Ccircle%20cx%3D%22225%22%20cy%3D%22168%22%20r%3D%2230%22%2F%3E%20%3Cpath%20d%3D%22M196%2078%20Q205%2056%20226%2064%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M210%2076%20Q224%2060%20240%2066%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M210%20110%20v0%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E");
-}
-.dark .catalog-hero.cat-accommodation::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22260%22%20viewBox%3D%220%200%20320%20260%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M230%20250%20Q236%20160%20232%2092%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q196%2070%20158%2086%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q268%2066%20304%2080%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q220%2056%20200%2044%22%2F%3E%20%3Cpath%20d%3D%22M232%2092%20Q248%2054%20272%2044%22%2F%3E%20%3Cpath%20d%3D%22M232%20100%20Q198%2096%20174%20112%22%2F%3E%20%3Cpath%20d%3D%22M232%20100%20Q266%2092%20292%20106%22%2F%3E%20%3C%2Fsvg%3E");
-}
-.dark .catalog-hero.cat-festival::before,
-.dark .catalog-hero.cat-event::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22240%22%20viewBox%3D%220%200%20300%20240%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M170%20200%20Q170%20140%20170%20110%22%2F%3E%20%3Cpath%20d%3D%22M170%20110%20Q140%20130%20138%20184%20Q166%20168%20170%20110%22%2F%3E%20%3Cpath%20d%3D%22M170%20110%20Q200%20130%20202%20184%20Q174%20168%20170%20110%22%2F%3E%20%3Cpath%20d%3D%22M170%20116%20Q120%20132%20110%20178%20Q150%20170%20170%20116%22%2F%3E%20%3Cpath%20d%3D%22M170%20116%20Q220%20132%20230%20178%20Q190%20170%20170%20116%22%2F%3E%20%3Cpath%20d%3D%22M170%20122%20Q170%2092%20170%2084%22%2F%3E%20%3C%2Fsvg%3E");
+.dark .catalog-hero {
+  background: var(--color-surface);
+  background-image: none;
+  border-color: var(--color-border);
 }
 .dark .cross-card:hover { background: rgba(var(--white-rgb), .02); }
 .dark .seasonal-banner { background: linear-gradient(90deg, color-mix(in srgb, var(--color-material-amber) 6%, transparent), transparent); border-color: color-mix(in srgb, var(--color-material-amber) 15%, transparent); }
@@ -1360,52 +1246,29 @@
 /* dark mode: keep the pill intentional (transparent fill, visible hairline) */
 .dark .result-meta { background: transparent; border-color: var(--line); }
 
-/* 5 ── Designed empty / loading states inside catalog blocks.
-   Wrap the empty-state in an illustrated, on-brand surface card
-   so a no-result moment feels intentional, not blank. (Scoped to
-   .block so other pages' bare empties are untouched.) */
+/* 5 ── Clean empty / loading states inside catalog blocks (DESIGN.md v3.6: zero decorative SVG waves) */
 .block .empty-state {
-  background:
-    radial-gradient(120% 90% at 50% -10%, rgba(var(--color-brand-rgb), .06), transparent 60%),
-    var(--card);
-  border: .5px solid var(--line);
-  border-radius: var(--radius-sheet);
-  padding: var(--space-12) var(--space-6);
-  box-shadow: var(--shadow-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-10) var(--space-6);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
 }
-/* faint river-wave motif behind the empty illustration (decorative) */
-.block .empty-state::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 120px;
-  opacity: .06;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: 640px auto;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%20fill%3D%22none%22%20stroke%3D%22%23586860%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-20%2040%20Q80%2020%20180%2040%20T380%2040%20T580%2040%20T780%2040%22%2F%3E%3Cpath%20d%3D%22M-20%2078%20Q80%2058%20180%2078%20T380%2078%20T580%2078%20T780%2078%22%2F%3E%3C%2Fsvg%3E");
-}
 .dark .block .empty-state {
-  background:
-    radial-gradient(120% 90% at 50% -10%, rgba(var(--color-brand-rgb), .08), transparent 60%),
-    var(--card);
-}
-.dark .block .empty-state::before {
-  opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-20%2040%20Q80%2020%20180%2040%20T380%2040%20T580%2040%20T780%2040%22%2F%3E%3Cpath%20d%3D%22M-20%2078%20Q80%2058%20180%2078%20T380%2078%20T580%2078%20T780%2078%22%2F%3E%3C%2Fsvg%3E");
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 .block .empty-state > * { position: relative; z-index: 1; }
-/* give the big emoji a soft brand halo so it reads as illustrated */
 .block .empty-state .empty-icon {
-  width: 96px; height: 96px;
+  width: 72px; height: 72px;
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto var(--space-4);
   border-radius: 50%;
-  font-size: 2.6rem;
-  background: radial-gradient(circle at 50% 40%, rgba(var(--color-brand-rgb), .12), rgba(var(--color-brand-rgb), .04) 70%);
+  font-size: 2rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--color-border);
 }
 /* optional contextual hint line below an empty-state (e.g. region/star filter
    context) — makes a no-result moment feel intentional, not blank */
@@ -1836,20 +1699,17 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-surface);
-  padding: clamp(var(--space-8), 4vw + var(--space-6), 3.5rem) var(--space-6) var(--space-6);
+  padding: clamp(var(--space-6), 3.5vw, var(--space-8)) var(--space-6);
   margin-bottom: var(--space-6);
-  border: 1px solid var(--border-liquid-glass, var(--color-border));
-  background-color: var(--color-surface);
-  background-size: cover;
-  background-position: center right;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  background-image: none;
 }
 
-.wake-hero.cat-dish {
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 44%, color-mix(in srgb, var(--color-surface) 68%, transparent) 100%), url('/img/cat-am-thuc.webp');
-}
-
+.wake-hero.cat-dish,
 .wake-hero.cat-accommodation {
-  background-image: linear-gradient(to right, color-mix(in srgb, var(--color-surface) 94%, transparent) 44%, color-mix(in srgb, var(--color-surface) 68%, transparent) 100%), url('/img/cat-luu-tru.webp');
+  background: var(--color-surface);
+  background-image: none;
 }
 .wake-hero-inner { position: relative; z-index: 1; max-width: 65ch; }
 .wake-hero-eyebrow {

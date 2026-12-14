@@ -1,9 +1,9 @@
 ---
 name: VinhLong360 Minimalist Editorial & Local Guide Constitution
-version: "3.5"
+version: "3.6"
 project_id: "5074017185594308685"
 title: "VinhLong360 - Cổng thông tin Du lịch, Địa điểm & Sản phẩm Vĩnh Long"
-date: "2026-12-13"
+date: "2026-12-14"
 status: "active"
 standard: "Minimalist Editorial UI / WCAG 2.2 AA-AAA / Core Web Vitals"
 invariants:
@@ -55,9 +55,9 @@ radii:
   pill: 999px
 ---
 
-# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.5 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
+# Hiến Pháp Thiết Kế Vĩnh Long 360 v3.6 — Giao Diện Tối Giản & Chuẩn Mực Địa Phương
 
-> **Phiên bản:** 3.5 (Cập nhật: 2026-12-13)  
+> **Phiên bản:** 3.6 (Cập nhật: 2026-12-14)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
 > **Định hướng:** Hiện đại, tối giản, rõ ràng theo hướng Tourism-First (ưu tiên tra cứu điểm đến, tìm kiếm nhanh, ẩm thực, OCOP, bản đồ và lịch trình).  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
@@ -66,8 +66,8 @@ radii:
 
 ## 1. Nguyên Tắc Thiết Kế Cốt Lõi
 
-1. **Rõ ràng trước, trang trí sau (Catalog-First):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Trang danh mục luôn đưa phần tìm kiếm, bộ lọc và lưới kết quả lên ngay dưới Hero; nội dung giới thiệu, khối nổi bật phụ và hỏi đáp đặt bên dưới. Toàn bộ các trang công khai (`/du-lich`, `/am-thuc`, `/luu-tru`, `/san-pham`, `/ocop`, `/dia-diem`, `/le-hoi`, `/su-kien`, `/khu-vuc/[area]`, `/kham-pha/[interest]`, `/xa-phuong/[id]`, `/lich-trinh`, `/tuyen-duong`, `/theo-mua`, `/huong-dan`, `/lien-he`, `/danh-ba`, `/tim-kiem`) loại bỏ hoàn toàn `<CatalogSpotlight>`, `<CatalogInterstitial>`, `.catalog-divider`, tiêu đề nghiêng trang trí thừa, huy hiệu giả lập (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.almanac-route`), dải và họa tiết SVG Hero không tương tác (`.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`, `.bm-motif`, `.wp-hero-motif`), hào quang icon cắt hình (`.int-halo-*`, `.empty-hint-halo`), dải ngắt giữa lưới (`.cuisine-divider`, `.int-grid-divider`), dấu ngoặc sai chuẩn (`„`) và dòng trạng thái lặp (`.catalog-route-trace`).
-2. **Tiếng Việt phổ thông chuẩn mực & Anti AI Slop:** Ngôn ngữ ngắn gọn, chính xác, tự nhiên như người địa phương sử dụng hằng ngày. Cấm từ sáo rỗng, sến súa, emoji thay thế icon điều hướng, gradient màu tím/cyan SaaS hoặc biểu tượng lấp lánh (sparkle).
+1. **Rõ ràng trước, trang trí sau (Catalog-First):** Mọi thành phần trên màn hình phải phục vụ trực tiếp nhu cầu tra cứu của người dùng (tìm kiếm địa điểm, xem chi tiết, mở bản đồ, lập lịch trình, tra cứu thời tiết và danh bạ). Trang danh mục luôn đưa phần tìm kiếm, bộ lọc và lưới kết quả lên ngay dưới Hero; nội dung giới thiệu, khối nổi bật phụ và hỏi đáp đặt bên dưới. Toàn bộ các trang công khai (`/du-lich`, `/am-thuc`, `/luu-tru`, `/san-pham`, `/ocop`, `/dia-diem`, `/le-hoi`, `/su-kien`, `/khu-vuc/[area]`, `/kham-pha/[interest]`, `/xa-phuong/[id]`, `/lich-trinh`, `/tuyen-duong`, `/theo-mua`, `/huong-dan`, `/lien-he`, `/danh-ba`, `/tim-kiem`) loại bỏ hoàn toàn `<CatalogSpotlight>`, `<CatalogInterstitial>`, `.catalog-divider`, tiêu đề/phụ đề/placeholder in nghiêng trang trí thừa (`.bm-sub`, `.search-row-hero input::placeholder`), huy hiệu giả lập (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.almanac-route`), dải và họa tiết SVG Hero không tương tác (`.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`, `.bm-motif`, `.wp-hero-motif`, `--hero-motif-waves`, `.catalog-hero::before`, `.home .hero::before`), ảnh nền mờ chìm phía sau chữ trên hub Hero (`.atlas-hero`, `.wake-hero`, `.catalog-hero`), hào quang icon cắt hình (`.int-halo-*`, `.empty-hint-halo`), dải ngắt giữa lưới (`.cuisine-divider`, `.int-grid-divider`), dấu ngoặc sai chuẩn (`„`) và dòng trạng thái lặp (`.catalog-route-trace`).
+2. **Tiếng Việt phổ thông chuẩn mực & Anti AI Slop:** Ngôn ngữ ngắn gọn, chính xác, tự nhiên như người địa phương sử dụng hằng ngày, viết hoa đúng danh từ riêng (`tỉnh Vĩnh Long`, tuyệt đối không viết thường `tỉnh vĩnh long` và không để lộ mã slug thô trong giao diện). Cấm từ sáo rỗng, sến súa (`chỉ mục`, `nhịp khám phá`, `sông nước` lặp), dấu chấm than thừa, eyebrow lặp sát ngay trên tiêu đề cùng nghĩa, emoji thay thế icon điều hướng, gradient màu tím/cyan SaaS hoặc biểu tượng lấp lánh (sparkle).
 3. **Sụp đổ thanh lịch (CLAUDE §1.7):** Khi dữ liệu phụ trợ (thời tiết, cộng đồng, API ngoài) chưa sẵn sàng, giao diện thu gọn hoặc hiển thị trạng thái trung thực — tuyệt đối không bịa số liệu, không đánh giá giả.
 4. **Tính bất biến dữ liệu (B1, B6, B7):** Cơ sở dữ liệu sản xuất `agent/data/vinhlong360.db` và `web/data.json` luôn ở trạng thái chỉ đọc (read-only), giữ nguyên mã băm SHA-256.
 
@@ -106,9 +106,9 @@ Giới hạn đúng **2 họ chữ tiếng Việt chính** (tự host qua `@nuxt
   * `--radius-surface: 12px` (thẻ nội dung, bảng thông tin)
   * `--radius-sheet: 20px` (modal, drawer trượt)
   * `--radius-full: 9999px` / `--radius-pill: 999px` (avatar, huy hiệu tròn, pill trạng thái)
-- **Mặt phẳng & Đổ bóng:** Ưu tiên đường viền mảnh `1px solid var(--color-border)` trên nền đục (`var(--color-surface)`) để phân tách khối nội dung (`box-shadow: none;` trên `.atlas-hero`, `.wake-hero`, `.catalog-hero`, `.catalog-stats`, `.wake-hero-stats`, `.hero-search[data-color-role="action-primary"]`, `.home-feature-dossier`). Bóng đổ và hiệu ứng mờ nền (`backdrop-filter`) chỉ dùng cho lớp nổi thực sự (dropdown, popover, modal, thanh điều hướng cố định), không dùng trên bảng thống kê, thanh tìm kiếm tĩnh hay thẻ nội dung. Cấm hoàn toàn lớp nhiễu hạt SVG giả lập (`feTurbulence` / `--grain`, `.cover-grain`, `.ehp-grain`, `.pg-empty-grain`, `.empty-illust-grain`) và thanh gạch đa sắc 3 màu trang trí trên thẻ/tab (`.saved-card-rule`, `.sk-rule`, `ItineraryCard` `.card-rule`); chỉ dùng một token nhấn ngữ nghĩa đơn (`var(--color-action)` / `var(--color-brand)`).
-- **Bố cục trang chủ & danh mục:** Tỉ lệ phân cấp rõ ràng giữa tiêu điểm chính và danh sách phụ, ưu tiên lưới phản hồi theo ngữ cảnh nội dung, tránh dải thẻ 4 cột đồng loạt khô cứng hay lặp lại cùng một hành động ở nhiều vị trí liền kề.
-- **Chuyển động tiết chế:** Chuyển trạng thái nhẹ (`150ms–250ms`), nút bấm có phản hồi nhấn nhẹ (`scale(0.98)`), tuân thủ tuyệt đối `@media (prefers-reduced-motion: reduce)`.
+- **Mặt phẳng & Đổ bóng:** Ưu tiên đường viền mảnh `1px solid var(--color-border)` trên nền đục (`var(--color-surface)`) và bo góc nhất quán (`var(--radius-surface)`) cho toàn bộ hub hero (`.atlas-hero`, `.wake-hero`, `.catalog-hero`, `.brand-masthead`) và khối nội dung (`.catalog-stats`, `.wake-hero-stats`, `.hero-search[data-color-role="action-primary"]`, `.home-feature-dossier`, `.home-community-banner`, `.builder-shell`) với `box-shadow: none;`. Bóng đổ và hiệu ứng mờ nền (`backdrop-filter`) chỉ dùng cho lớp nổi thực sự (dropdown, popover, modal, thanh điều hướng cố định), không dùng trên bảng thống kê, thanh tìm kiếm tĩnh hay thẻ nội dung. Cấm hoàn toàn lớp nhiễu hạt SVG giả lập (`feTurbulence` / `--grain`, `.cover-grain`, `.ehp-grain`, `.pg-empty-grain`, `.empty-illust-grain`), họa tiết sóng/hoa văn SVG nền Hero (`--hero-motif-waves`), ảnh nền mờ chìm dưới chữ trên hub Hero và vạch đa sắc 3 màu trang trí trên thẻ/tab/tiêu đề (`.saved-card-rule`, `.sk-rule`, `ItineraryCard` `.card-rule`, `--sediment-tick` đa sắc); chỉ dùng một token nhấn ngữ nghĩa đơn (`var(--color-action)` / `var(--color-brand)`).
+- **Bố cục trang chủ, bản đồ & danh mục:** Tỉ lệ phân cấp rõ ràng giữa tiêu điểm chính và danh sách phụ, ưu tiên lưới phản hồi theo ngữ cảnh nội dung, đảm bảo ô nhập tìm kiếm và nhóm nút chọn nhanh không bị cắt chữ hoặc tràn ngang, và trang `/ban-do` hiển thị bản đồ/danh sách ngay trong khung nhìn đầu tiên.
+- **Chuyển động tiết chế:** Chuyển trạng thái nhẹ (`150ms–350ms`), nút bấm có phản hồi nhấn nhẹ (`scale(0.98)`), hiệu ứng hiện nội dung `.reveal` biên độ nhỏ (`12px`) không gây khoảng trắng trễ khi cuộn, tuân thủ tuyệt đối `@media (prefers-reduced-motion: reduce)`.
 
 ---
 

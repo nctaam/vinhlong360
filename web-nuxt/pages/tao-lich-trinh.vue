@@ -45,7 +45,7 @@
           @update:model-value="v => sourceTab = v[0] || 'all'"
         />
         <div class="search-row search-row-spaced">
-          <input v-model="searchQ" type="search" enterkeyhint="search" aria-label="Tìm điểm đến" placeholder="Tìm điểm đến, đặc sản, lưu trú…" />
+          <input v-model="searchQ" type="search" enterkeyhint="search" aria-label="Tìm điểm đến" placeholder="Tìm điểm đến, đặc sản…" />
         </div>
         <FilterChips
           v-if="sourceTab === 'all'"
@@ -97,7 +97,7 @@
         <div class="planner-timeline-column">
         <div class="builder-header">
           <div class="builder-title-wrap">
-            <input v-model="planTitle" class="input builder-title" placeholder="Tên lịch trình (VD: 2 ngày khám phá Vĩnh Long)" aria-label="Tên lịch trình" maxlength="100" />
+            <input v-model="planTitle" class="input builder-title" placeholder="Đặt tên lịch trình…" aria-label="Tên lịch trình" maxlength="100" />
             <span v-if="planTitle.length > 80" class="title-counter" :class="{ warn: planTitle.length >= 95 }">{{ planTitle.length }}/100</span>
           </div>
         </div>
@@ -300,9 +300,6 @@
           Tóm tắt lịch trình
         </button>
         <div id="planner-summary-drawer" class="planner-summary-shell" :class="{ 'is-open': summaryDrawerOpen }">
-          <div class="planner-summary-water-row">
-            <MekongWaterBadge :interactive="false" show-description />
-          </div>
           <PlannerSummary
             :stop-count="stops.length"
             :total-duration="plannerTotalDuration"
@@ -1015,7 +1012,6 @@ await plannerAsyncData
 .stop-item.drag-over .stop-card { border-color: var(--color-action); box-shadow: 0 0 0 2px rgba(var(--color-action-rgb), .25), var(--shadow-sm); background: color-mix(in srgb, var(--color-action) 3%, var(--card)); }
 @keyframes stopIn { from { opacity: 0; transform: translateY(6px); } }
 .planner-hero-water { margin-top: var(--space-3); }
-.planner-summary-water-row { display: flex; margin-bottom: var(--space-3); }
 .planner-summary-toggle { min-height: 44px; }
 .stop-num { width: 28px; height: 28px; border-radius: 50%; background: var(--mangthit-600); color: var(--color-on-action, var(--white)); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: 1; box-shadow: 0 0 0 2px color-mix(in srgb, var(--mangthit-600) 25%, transparent); }
 .stop-connector { position: absolute; left: 13px; top: 28px; bottom: -12px; width: 2px; background: var(--mangthit-500, var(--color-material-clay)); opacity: .35; }
@@ -1065,12 +1061,10 @@ await plannerAsyncData
   .planner-layout[data-active-step="2"] .planner-picker, .planner-layout[data-active-step="3"] .planner-picker { display: none; }
 }
 
-/* ── Premium picker empty state surface ───────────────────── */
-.premium-empty-state { background: radial-gradient(120% 90% at 50% -10%, rgba(var(--color-brand-rgb), .06), transparent 60%), var(--card); border: .5px solid var(--line); border-radius: var(--radius-sheet); padding: var(--space-8) var(--space-4); position: relative; overflow: hidden; }
-.premium-empty-state::before { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; opacity: .06; pointer-events: none; background-repeat: no-repeat; background-position: center bottom; background-size: 480px auto; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%2290%22%20viewBox%3D%220%200%20480%2090%22%20fill%3D%22none%22%20stroke%3D%22%23586860%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-20%2030%20Q60%2014%20140%2030%20T300%2030%20T460%2030%22%2F%3E%3Cpath%20d%3D%22M-20%2060%20Q60%2044%20140%2060%20T300%2060%20T460%2060%22%2F%3E%3C%2Fsvg%3E"); }
+/* ── Clean picker empty state surface (DESIGN.md v3.6) ───────────────────── */
+.premium-empty-state { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); padding: var(--space-6) var(--space-4); position: relative; overflow: hidden; }
 .premium-empty-state > * { position: relative; z-index: 1; }
-.dark .premium-empty-state { background: radial-gradient(120% 90% at 50% -10%, rgba(var(--color-brand-rgb), .08), transparent 60%), var(--card); }
-.dark .premium-empty-state::before { opacity: .07; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%2290%22%20viewBox%3D%220%200%20480%2090%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-20%2030%20Q60%2014%20140%2030%20T300%2030%20T460%2030%22%2F%3E%3Cpath%20d%3D%22M-20%2060%20Q60%2044%20140%2060%20T300%2060%20T460%2060%22%2F%3E%3C%2Fsvg%3E"); }
+.dark .premium-empty-state { background: var(--color-surface); border-color: var(--color-border); }
 
 /* ── Picker item: brief highlight when added ──────────────── */
 .picker-item.adding { background: rgba(var(--color-action-rgb), .12); transform: scale(1.02); }
