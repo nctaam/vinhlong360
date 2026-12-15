@@ -27,7 +27,7 @@
     <!-- Partial-degradation banner -->
     <div v-if="partialDegraded" class="dash-degraded" role="status">
       <IconLine class="dash-degraded-icon" name="alert-triangle" aria-hidden="true" />
-      <span>Chưa tải được: {{ degradedDetail }} — bấm “Làm mới” để thử lại.</span>
+      <span>Chưa tải được: {{ degradedDetail }}, bấm “Làm mới” để thử lại.</span>
     </div>
 
     <!-- Primary stats -->
@@ -99,7 +99,7 @@
       <div class="dash-health-metrics">
         <span>Thời gian chạy: <b>{{ formatUptime(health.uptime_seconds) }}</b></span>
         <span v-if="health.memory_mb">RAM: <b>{{ health.memory_mb }}MB</b></span>
-        <span>Trợ lý AI: <b :class="health.llm_api === 'ok' ? '' : 'dash-health-warn'">{{ health.llm_api || 'chưa kiểm' }}</b></span>
+        <span>Trợ lý AI: <b :class="health.llm_api === 'ok' ? '' : 'dash-health-warn'">{{ health.llm_api === 'ok' ? 'Sẵn sàng' : (health.llm_api || 'Chưa kiểm tra') }}</b></span>
         <span v-if="health.data_quality">Dữ liệu: <b>{{ health.data_quality.coverage_pct }}%</b></span>
         <span v-if="stats.backup">Sao lưu: <b>{{ stats.backup.last }}</b> ({{ stats.backup.size_mb }}MB, {{ stats.backup.count }} bản)
           <button type="button" class="dash-backup-btn" :disabled="backupRunning" @click="triggerBackup">{{ backupRunning ? 'Đang chạy…' : 'Tạo bản sao lưu' }}</button>
@@ -280,7 +280,7 @@
 import { useJourneyActions } from '~/composables/useJourneyActions'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Bảng điều khiển — Admin' })
+useHead({ title: 'Bảng điều khiển - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
@@ -413,7 +413,7 @@ function activityLabel(a: { method: string; path: string }): string {
   const NOUN: Record<string, string> = {
     entities: 'địa điểm', relationships: 'quan hệ', moderation: 'kiểm duyệt',
     users: 'người dùng', itineraries: 'lịch trình', media: 'ảnh', settings: 'cài đặt',
-    'site-settings': 'cài đặt', backup: 'backup', 'backup-trigger': 'backup',
+    'site-settings': 'cài đặt', backup: 'sao lưu', 'backup-trigger': 'sao lưu',
   }
   const noun = NOUN[res] || res || 'mục'
   const VERB: Record<string, string> = { POST: 'Tạo', PUT: 'Sửa', PATCH: 'Sửa', DELETE: 'Xoá', GET: 'Xem' }
@@ -503,9 +503,9 @@ async function fetchDashboard() {
     if (auditRes !== DEGRADED) recentActivity.value = (auditRes as { entries: any[] }).entries || []
     const degradedParts: string[] = []
     if (a === DEGRADED) degradedParts.push('cảnh báo')
-    if (h === DEGRADED) degradedParts.push('trạng thái agent')
+    if (h === DEGRADED) degradedParts.push('trạng thái hệ thống AI')
     if (auditRes === DEGRADED) degradedParts.push('nhật ký')
-    if (opsRes === DEGRADED) degradedParts.push('ops cockpit')
+    if (opsRes === DEGRADED) degradedParts.push('bảng điều hành')
     partialDegraded.value = degradedParts.length > 0
     degradedDetail.value = degradedParts.join(', ')
   } catch {
@@ -550,7 +550,7 @@ onMounted(fetchDashboard)
 
 /* ── Primary stat cards ── */
 .dash-stats {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-4); margin-bottom: var(--space-6);
 }
 .dash-stat-card {

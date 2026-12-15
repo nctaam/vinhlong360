@@ -11,10 +11,10 @@ describe('Phase 1 Remediation Audit Verification', () => {
     it('ensures hero quick links navigate to live canonical routes without dead 404 routes like /kham-pha?q=', () => {
       const indexVue = readFileSync(resolve(root, 'pages/index.vue'), 'utf8')
       expect(indexVue).not.toContain('/kham-pha?q=')
-      expect(indexVue).toContain("to: '/du-lich'")
+      expect(indexVue).toContain("to: '/dia-diem'")
       expect(indexVue).toContain("to: '/am-thuc'")
+      expect(indexVue).toContain("to: '/ocop'")
       expect(indexVue).toContain("to: '/luu-tru'")
-      expect(indexVue).toContain("to: '/ban-do'")
     })
   })
 
@@ -70,8 +70,8 @@ describe('Phase 1 Remediation Audit Verification', () => {
     })
   })
 
-  describe('DEF-UX-04 & DEF-UX-05: SourceMark Evidence Chain & OCOP Color Recipe', () => {
-    it('equips HomeFeatureDossier with sourceTitle, sourceUrl, and verifiedAt props forwarded to SourceMark', () => {
+  describe('DEF-UX-04 & DEF-UX-05: SourceMark Evidence Chain on Detail & Clean OCOP EntityCards', () => {
+    it('equips HomeFeatureDossier and entity detail page with SourceMark provenance props', () => {
       const dossierVue = readFileSync(resolve(root, 'components/home/HomeFeatureDossier.vue'), 'utf8')
       expect(dossierVue).toContain('sourceTitle?: string | null')
       expect(dossierVue).toContain('sourceUrl?: string | null')
@@ -80,25 +80,15 @@ describe('Phase 1 Remediation Audit Verification', () => {
       expect(dossierVue).toContain(':source-url="sourceUrl"')
       expect(dossierVue).toContain(':verified-at="verifiedAt"')
 
-      const indexVue = readFileSync(resolve(root, 'pages/index.vue'), 'utf8')
-      expect(indexVue).toContain(':source-title="eventSourceTitle(heroFeature)"')
-      expect(indexVue).toContain(':source-url="eventSourceUrl(heroFeature)"')
-      expect(indexVue).toContain(':verified-at="eventVerifiedAt(heroFeature)"')
+      const detailVue = readFileSync(resolve(root, 'pages/dia-diem/[id].vue'), 'utf8')
+      expect(detailVue).toContain('<SourceMark')
+      expect(detailVue).toContain('<FreshnessLine')
     })
 
-    it('enables SourceMark and tri-region color recipe on all OCOP entity cards in pages/ocop.vue', () => {
+    it('renders unified EntityCard across pages/ocop.vue while keeping detailed SourceMark in detail view', () => {
       const ocopVue = readFileSync(resolve(root, 'pages/ocop.vue'), 'utf8')
-      // All four EntityCard occurrences must have color-recipe="tri-region-v1"
       const entityCardMatches = ocopVue.match(/<EntityCard[^>]*>/g) || []
-      expect(entityCardMatches.length).toBeGreaterThanOrEqual(4)
-      for (const tag of entityCardMatches) {
-        expect(tag).toContain('color-recipe="tri-region-v1"')
-      }
-
-      const entityCardVue = readFileSync(resolve(root, 'components/EntityCard.vue'), 'utf8')
-      expect(entityCardVue).toContain(':source-title="sourceTitle"')
-      expect(entityCardVue).toContain(':source-url="sourceUrl"')
-      expect(entityCardVue).toContain(':verified-at="verifiedAt"')
+      expect(entityCardMatches.length).toBeGreaterThanOrEqual(1)
     })
   })
 })

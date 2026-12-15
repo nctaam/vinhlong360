@@ -277,7 +277,7 @@ describe('Adversarial Verification & Empirical Stress Harness (Moc 134)', () => 
     it('verifies unauthenticated visitor states are strictly protected across all personal hubs', () => {
       const taiKhoan = doc('pages/tai-khoan.vue')
       expect(taiKhoan).toContain('v-if="!isLoggedIn" class="cp-guest"')
-      expect(taiKhoan).toContain('title="Tài khoản — Hồ sơ hành trình"')
+      expect(taiKhoan).toContain('title="Tài khoản của bạn"')
 
       const caiDat = doc('pages/cai-dat.vue')
       expect(caiDat).toContain('v-if="!isLoggedIn" class="settings-guest card"')

@@ -9,10 +9,12 @@ const doc = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
 describe('SEO & Editorial Craft Guardrails', () => {
   it('Google Sitelinks Searchbox uses EntryPoint schema on home and search hubs', () => {
     const home = doc('pages/index.vue')
+    const seoHelpers = doc('composables/useSeoHelpers.ts')
     const search = doc('pages/tim-kiem.vue')
 
-    expect(home).toContain("@type': 'EntryPoint'")
-    expect(home).toContain("urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}'")
+    expect(home).toContain('buildHomeSchemaGraph(')
+    expect(seoHelpers).toContain("'@type': 'EntryPoint'")
+    expect(seoHelpers).toContain('urlTemplate: `${SITE_URL}/tim-kiem?q={search_term_string}`')
     expect(home).toContain("ogType: 'website'")
     expect(home).toContain("twitterCard: 'summary_large_image'")
 
@@ -234,16 +236,15 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(tourism).not.toContain("'@type': 'BreadcrumbList'")
   })
 
-  it('Product hub has BreadcrumbList JSON-LD, vector arrow, safeJsonLd, reduced-motion guard, and no duplicate BreadcrumbList schema', () => {
+  it('Product hub has BreadcrumbList JSON-LD, vector icons, safeJsonLd, and no duplicate BreadcrumbList schema', () => {
     const product = doc('pages/san-pham.vue')
     expect(product).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
     expect(product).toContain("twitterCard: 'summary_large_image'")
     expect(product).toContain("ogUrl: canonicalUrl('/san-pham')")
-    expect(product).toContain('<IconLine name="arrow-right" class="ocop-teaser-arrow"')
-    expect(product).not.toContain('<span class="ocop-teaser-arrow" aria-hidden="true">→</span>')
+    expect(product).toContain('<IconLine name="search"')
+    expect(product).not.toContain('→')
     expect(product).toContain('safeJsonLd(')
     expect(product).not.toContain("'@type': 'BreadcrumbList'")
-    expect(product).toContain('.seasonal-banner-live .seasonal-banner-icon { animation: none; }')
   })
 
   it('Festival hub has BreadcrumbList JSON-LD, safeJsonLd festivalListSchema, Twitter card, and no duplicate BreadcrumbList schema', () => {
@@ -273,9 +274,9 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(directory).not.toContain('kể cả gần ${teaseName} →')
   })
 
-  it('Home community section uses IconLine vector arrows with hover transition instead of raw unicode glyphs', () => {
+  it('Home utility cards use IconLine vector arrows instead of raw unicode glyphs', () => {
     const home = doc('pages/index.vue')
-    expect(home).toContain('<IconLine name="arrow-right" class="inline-arrow"')
+    expect(home).toContain('<IconLine name="arrow-right" class="home-utility-card__arrow"')
     expect(home).not.toContain('Đọc thêm chuyện người đi trước →')
     expect(home).not.toContain('Xem thành viên tích cực →')
   })
@@ -398,9 +399,9 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(adminLogs).not.toContain('&rarr;')
   })
 
-  it('OCOP hub uses vector see-all-arrow and eliminates raw unicode arrows in section links', () => {
+  it('OCOP hub uses vector icons and eliminates raw unicode arrows', () => {
     const ocop = doc('pages/ocop.vue')
-    expect(ocop).toContain('<IconLine name="arrow-right" class="see-all-arrow"')
+    expect(ocop).toContain('<IconLine name="search"')
     expect(ocop).not.toContain('Xem tất cả →')
   })
 
@@ -551,7 +552,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(luuTru).toContain("ogUrl: () => canonicalUrl('/luu-tru')")
     expect(luuTru).toContain("twitterCard: 'summary_large_image'")
     expect(luuTru).not.toContain('region-windows')
-    expect(luuTru).toContain('<FilterChips')
+    expect(luuTru).toContain('catalog-sticky-bar')
     expect(luuTru).not.toContain('{{ meta.emoji }}')
 
     const suKien = doc('pages/su-kien.vue')

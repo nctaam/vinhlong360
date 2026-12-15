@@ -253,40 +253,34 @@ describe('Luồng người dùng: khám phá', () => {
     quality: { source_tier: 'community' },
   }
 
-  it('đổi chế độ lọc thì danh sách đổi theo và nút được chọn có aria-pressed', async () => {
+  it('đổi chế độ lọc thì danh sách đổi theo và có nút đặt lại rõ ràng', async () => {
     backend = url => url.startsWith('/api/entities') ? { entities: [craft, stay], total: 2 } : {}
 
     const wrapper = await mountPage(TourismPage, '/du-lich', tourismStubs)
 
-    const browse = wrapper.get('section[aria-label="Duyệt tất cả du lịch"]')
+    const browse = wrapper.get('section[aria-label="Danh sách điểm đến"]')
     expect(browse.text()).toContain('Làng gốm Mang Thít')
     expect(browse.text()).toContain('Nhà vườn Cù Lao An Bình')
-    expect(browse.get('.result-meta').text()).toContain('2 kết quả')
+    expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
 
-    const typeGroup = wrapper.get('[aria-label="Lọc theo loại"]')
-    const chips = typeGroup.findAll('button')
-    const craftChip = chips.find(chip => chip.text().includes('Làng nghề'))
-    const allChip = chips.find(chip => chip.text().includes('Tất cả'))
-    expect(craftChip && allChip, 'phải có chip "Tất cả" và "Làng nghề"').toBeTruthy()
-    expect(allChip!.attributes('aria-pressed')).toBe('true')
+    const typeSelect = wrapper.get<HTMLSelectElement>('select[aria-label="Lọc theo loại hình"]')
+    expect(typeSelect.element.value).toBe('all')
 
-    await craftChip!.trigger('click')
+    await typeSelect.setValue('craft_village')
     await flushUi()
 
     // Danh sách đổi theo…
     expect(browse.text()).toContain('Làng gốm Mang Thít')
     expect(browse.text()).not.toContain('Nhà vườn Cù Lao An Bình')
-    expect(browse.get('.result-meta').text()).toContain('1 kết quả')
-    // …và trạng thái chọn đọc được không cần nhìn màu.
-    expect(craftChip!.attributes('aria-pressed')).toBe('true')
-    expect(allChip!.attributes('aria-pressed')).toBe('false')
+    expect(wrapper.get('.catalog-result-count').text()).toContain('1 kết quả')
+    expect(wrapper.get('.catalog-reset-btn').text()).toContain('Đặt lại')
   })
 
   it('đổi cách hiển thị thì bố cục đổi và nút được chọn có aria-pressed', async () => {
     backend = url => url.startsWith('/api/entities') ? { entities: [craft, stay], total: 2 } : {}
 
     const wrapper = await mountPage(TourismPage, '/du-lich', tourismStubs)
-    const browse = wrapper.get('section[aria-label="Duyệt tất cả du lịch"]')
+    const browse = wrapper.get('section[aria-label="Danh sách điểm đến"]')
     expect(browse.find('.grid').exists()).toBe(true)
 
     const listButton = wrapper.get('.vt-btn[aria-label="Dạng danh sách"]')

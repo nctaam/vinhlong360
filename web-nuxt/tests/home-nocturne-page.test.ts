@@ -122,18 +122,21 @@ function contrast(foreground: Rgba, background: Rgba) {
   return (Math.max(a, b) + .05) / (Math.min(a, b) + .05)
 }
 
-describe('homepage Existing Screen Evolution B1', () => {
-  it('does not preload obsolete fixed hero artwork ahead of the data-driven dossier', async () => {
+describe('homepage Search-First Clean Utility v4', () => {
+  function mockHomepageApi(
+    homepageFactory: () => Promise<unknown> = () => Promise.resolve(homeFixture()),
+    staysFactory: () => Promise<unknown> = () => Promise.resolve({ entities: [{ id: 'stay-1', name: 'Homestay Út Trinh', type: 'accommodation' }] }),
+  ) {
     apiFetchMock.mockImplementation((url: unknown) => {
       const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
+      if (path === '/api/homepage') return homepageFactory()
+      if (path.startsWith('/api/entities?type=accommodation')) return staysFactory()
       return Promise.resolve({})
     })
+  }
+
+  it('does not preload obsolete fixed hero artwork ahead of user interaction', async () => {
+    mockHomepageApi()
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
@@ -145,432 +148,138 @@ describe('homepage Existing Screen Evolution B1', () => {
   })
 
   it.each([
-    { theme: 'light', canvas: [249, 247, 241, 1] as Rgba, text: [8, 26, 22, 1] as Rgba, muted: [65, 84, 80, 1] as Rgba, brand: [149, 64, 43, 1] as Rgba, action: [3, 90, 105, 1] as Rgba },
-    { theme: 'dark', canvas: [7, 18, 16, 1] as Rgba, text: [237, 235, 229, 1] as Rgba, muted: [164, 177, 174, 1] as Rgba, brand: [199, 133, 117, 1] as Rgba, action: [125, 174, 186, 1] as Rgba },
-  ])('renders useful hero copy cleanly on canvas in $theme', async ({ theme, canvas, text, muted, brand, action }) => {
+    { theme: 'light', canvas: [247, 248, 247, 1] as Rgba, surface: [255, 255, 255, 1] as Rgba, text: [17, 24, 23, 1] as Rgba, muted: [75, 87, 85, 1] as Rgba, action: [3, 90, 105, 1] as Rgba },
+    { theme: 'dark', canvas: [13, 17, 16, 1] as Rgba, surface: [20, 25, 24, 1] as Rgba, text: [241, 244, 243, 1] as Rgba, muted: [163, 174, 172, 1] as Rgba, action: [94, 177, 192, 1] as Rgba },
+  ])('renders Search-First hero copy cleanly with WCAG AAA contrast in $theme', async ({ theme, canvas, surface, text, muted, action }) => {
     document.documentElement.classList.add(theme)
     stylesheets.push(await installActualHomepageStyles({ srgbFallback: true }))
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
+    mockHomepageApi()
 
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs }, attachTo: document.body })
     wrappers.push(wrapper)
     await flushUi()
 
-    const root = wrapper.get<HTMLElement>('[data-home-pilot="nocturne-b1"]')
-    const title = wrapper.get<HTMLElement>('.hero-main h1')
-    const kicker = wrapper.get<HTMLElement>('.hero-kicker')
+    const root = wrapper.get<HTMLElement>('[data-home-pilot="clean-utility-v4"]')
+    const hero = wrapper.get<HTMLElement>('.home-hero')
+    const title = wrapper.get<HTMLElement>('.home-hero__inner h1')
     const subtitle = wrapper.get<HTMLElement>('.hero-lead')
     const nearby = wrapper.get<HTMLElement>('.hero-nearby')
     const rootBackground = rgba(getComputedStyle(root.element).backgroundColor)
-    const subtitleStyle = getComputedStyle(subtitle.element)
+    const heroBackground = rgba(getComputedStyle(hero.element).backgroundColor)
+    const subtitleColor = rgba(getComputedStyle(subtitle.element).color)
 
-    expect(subtitle.text()).toMatch(/Tra cứu điểm đến|Tìm điểm đến/)
+    expect(title.text()).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
+    expect(subtitle.text()).toContain('124 xã, phường tỉnh Vĩnh Long')
     expect(rootBackground).toEqual(canvas)
+    expect(heroBackground).toEqual(surface)
     expect(rgba(getComputedStyle(title.element).color)).toEqual(text)
-    expect(rgba(getComputedStyle(kicker.element).color)).toEqual(brand)
-    const subtitleColor = rgba(subtitleStyle.color)
-    const subtitlePlate = subtitleStyle.backgroundColor ? rgba(subtitleStyle.backgroundColor) : ([0, 0, 0, 0] as Rgba)
     expect(subtitleColor).toEqual(muted)
-    expect(subtitlePlate[3]).toBe(0)
     expect(rgba(getComputedStyle(nearby.element).color)).toEqual(action)
-    expect(contrast(subtitleColor, rootBackground)).toBeGreaterThanOrEqual(4.5)
-    expect(wrapper.get('.hero-main').element.compareDocumentPosition(wrapper.get('[data-home-feature-media]').element) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(contrast(subtitleColor, heroBackground)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(rgba(getComputedStyle(title.element).color), heroBackground)).toBeGreaterThanOrEqual(7)
   })
 
-  it.each([
-    { theme: 'light', text: [8, 26, 22, 1] as Rgba, canvas: [249, 247, 241, 1] as Rgba, error: '#BD413F' },
-    { theme: 'dark', text: [237, 235, 229, 1] as Rgba, canvas: [7, 18, 16, 1] as Rgba, error: '#DF7F78' },
-  ])('renders the real today event with semantic foreground on its transparent canvas path in $theme', async ({ theme, text, canvas, error }) => {
-    document.documentElement.classList.add(theme)
-    // Happy DOM cannot resolve OKLCH through var(); the executable audit covers the color-mix composite.
-    stylesheets.push(await installActualHomepageStyles({ srgbFallback: true }))
-    const fixture = homeFixture()
-    fixture.upcoming_events[0]!.days_until = 0
-    fixture.upcoming_events[1]!.days_until = 0
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(fixture)
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs }, attachTo: document.body })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    const root = wrapper.get<HTMLElement>('[data-home-pilot="nocturne-b1"]')
-    const event = wrapper.get<HTMLElement>('.event-mini:has(.ec-today)')
-    const today = event.get<HTMLElement>('.ec-today')
-    const rootStyle = getComputedStyle(root.element)
-    const rootBackground = rgba(rootStyle.backgroundColor)
-    const eventBackground = rgba(getComputedStyle(event.element).backgroundColor)
-    const todayStyle = getComputedStyle(today.element)
-
-    expect(today.text()).toBe('Hôm nay!')
-    expect(today.classes()).toContain('ec-today')
-    expect(today.attributes('data-material-accent')).toBe('amber')
-    expect(rootBackground).toEqual(canvas)
-    expect(eventBackground[3]).toBe(0)
-    expect(rgba(todayStyle.color)).toEqual(text)
-    expect(todayStyle.borderTopColor).toBe(error)
-  })
-
-  it('renders the homepage recipe with River action, Clay context and visible source tier', async () => {
-    const fixture = homeFixture()
-    fixture.experiences[0]!.quality = { source_tier: 'official' }
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(fixture)
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
+  it('switches cleanly between Điểm đến, Ẩm thực, Đặc sản OCOP, and Lưu trú tabs', async () => {
+    mockHomepageApi()
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    const root = wrapper.get('[data-color-system="tri-region-v1"]')
-    expect(root.attributes('data-page-recipe')).toBe('homepage')
-    expect(root.attributes('data-material-accent')).toBe('clay')
-    expect(wrapper.get('[data-home-search]').attributes('data-color-role')).toBe('action-primary')
-    expect(wrapper.get('[data-source-mark]').text()).toContain('Chính thức')
-    expect(wrapper.get('[data-source-mark]').attributes('data-source-tier')).toBe('official')
-    expect(wrapper.get('[data-home-section="signals"] section[data-material-accent="amber"]')).toBeTruthy()
-    expect(wrapper.get('.ec-countdown').attributes('data-material-accent')).toBe('amber')
-    expect(wrapper.get('[data-home-section="community"]').attributes('data-material-accent')).toBe('neutral')
-  })
+    expect(wrapper.get('.home-featured-grid').text()).toContain('Vườn ven sông')
 
-  it('shows an honest unknown source label instead of inventing verification', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
+    await wrapper.get('#home-tab-food').trigger('click')
+    expect(wrapper.get('#home-tab-food').attributes('aria-selected')).toBe('true')
+    expect(wrapper.get('.home-featured-grid').text()).toContain('Cá tai tượng chiên xù')
 
-    expect(wrapper.get('[data-source-mark]').text()).toContain('Chưa rõ nguồn')
-    expect(wrapper.text()).not.toContain('Đã xác minh')
-  })
+    await wrapper.get('#home-tab-ocop').trigger('click')
+    expect(wrapper.get('#home-tab-ocop').attributes('aria-selected')).toBe('true')
+    expect(wrapper.get('.home-featured-grid').text()).toContain('Gốm đỏ Mang Thít')
 
-  it('preserves the sole dossier geometry and disclosure when its media is unavailable', async () => {
-    const fixture = homeFixture()
-    fixture.experiences = [Object.assign(fixture.experiences[0]!, {
-      images: [],
-      image_descriptors: [],
-    })]
-    fixture.products = []
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(fixture)
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    const dossier = wrapper.get('[data-home-feature-dossier]')
-    const visual = dossier.get('[data-home-feature-media]')
-    const disclosure = visual.get('[data-full-disclosure]')
-    expect(dossier.text()).toContain('Vườn ven sông')
-    expect(visual.classes()).toContain('home-feature-dossier__media--empty')
-    expect(visual.find('img').exists()).toBe(false)
-    expect(visual.find('[data-short-label]').exists()).toBe(false)
-    expect(disclosure.text()).toBe('Minh họa đồ họa — chưa có ảnh riêng cho địa điểm.')
-  })
-
-  it('renders the controlled top zone and removes decision items from following collections', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    expect(wrapper.get('[data-home-pilot="nocturne-b1"]')).toBeTruthy()
-    expect(wrapper.get('[data-home-feature-dossier]').text()).toContain('Vườn ven sông')
-    expect(wrapper.find('.hero-kenburns').exists()).toBe(false)
-    const decisions = wrapper.findAll('[data-home-decision-entry]')
-    expect(decisions.map(row => row.get('.home-decision-ledger__title').text())).toEqual([
-      'Có lịch gần nhất',
-      'Đang vào mùa',
-      'Ăn gì hôm nay',
-      'Đi theo lộ trình có sẵn',
-    ])
-    expect(decisions.map(row => row.get('.home-decision-ledger__text').text())).toEqual([
-      'Lễ hội sông nước',
-      'Chôm chôm Bình Hòa Phước',
-      'Cá tai tượng chiên xù',
-      'Một ngày ven sông',
-    ])
-    expect(wrapper.find('.dx-num').exists()).toBe(false)
-    expect(wrapper.text()).not.toContain('Đã xác minh')
-    expect(wrapper.text()).not.toContain('Nguồn:')
-    const temporal = wrapper.get('[data-home-section="signals"]')
-    expect(temporal.text()).toContain('Đêm đờn ca')
-    expect(temporal.text()).not.toContain('Lễ hội sông nước')
-    const seasonalRows = wrapper.findAll('.home-season-row')
-    expect(seasonalRows).toHaveLength(1)
-    expect(seasonalRows[0]!.text()).toContain('Bưởi Năm Roi')
-    expect(seasonalRows[0]!.get('[data-source-mark]').text()).toContain('Chưa rõ nguồn')
-    expect(seasonalRows[0]!.get('[data-freshness-line]').text()).toContain('Chưa rõ thời điểm cập nhật')
-    expect(wrapper.text()).not.toContain('Bánh xèo hến')
+    await wrapper.get('#home-tab-stays').trigger('click')
+    expect(wrapper.get('#home-tab-stays').attributes('aria-selected')).toBe('true')
+    expect(wrapper.get('.home-featured-grid').text()).toContain('Homestay Út Trinh')
   })
 
   it('keeps navigation and retry available when the homepage request fails', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.reject(new Error('homepage unavailable'))
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
+    mockHomepageApi(
+      () => Promise.reject(new Error('homepage unavailable')),
+      () => Promise.resolve({ entities: [] }),
+    )
 
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('[data-home-search]')).toBeTruthy()
+    expect(wrapper.get('.hero-search')).toBeTruthy()
     expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
     expect(wrapper.get('.hero-quick-index').findAll('a').map(link => link.attributes('href'))).toEqual([
-      '/du-lich',
+      '/dia-diem',
       '/am-thuc',
+      '/ocop',
       '/luu-tru',
-      '/ban-do',
     ])
   })
 
-  it('shows homepage loading feedback during retry even when community content is available', async () => {
-    let homepageState: 'failure' | 'pending' = 'failure'
-    let resolveHomepage: ((value: ReturnType<typeof homeFixture>) => void) | undefined
-    const pendingHomepage = new Promise<ReturnType<typeof homeFixture>>((resolve) => {
-      resolveHomepage = resolve
-    })
-
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') {
-        return homepageState === 'failure'
-          ? Promise.reject(new Error('homepage unavailable'))
-          : pendingHomepage
-      }
-      if (path === '/api/feed?limit=10') {
-        return Promise.resolve({ posts: [{ id: 'post-1', content: 'Chuyen ben song', display_name: 'An' }] })
-      }
-      if (path === '/api/community/stats') return Promise.resolve({ posts: 1, reviews: 0, members: 1 })
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
+  it('shows homepage empty state recovery action when catalog lists are empty', async () => {
+    mockHomepageApi(
+      () => Promise.resolve({
+        month: 8,
+        seasonal: [],
+        experiences: [],
+        products: [],
+        top_dishes: [],
+        itineraries: [],
+        upcoming_events: [],
+        area_counts: {},
+      }),
+      () => Promise.resolve({ entities: [] }),
+    )
 
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('[data-home-section="community"]')).toBeTruthy()
-    homepageState = 'pending'
-    await wrapper.get('[data-empty-state] button').trigger('click')
-    await nextTick()
-
-    const loading = wrapper.get('[data-home-section="recovery"]')
-    expect(loading.find('.sk-heading').exists()).toBe(true)
-    expect(wrapper.find('[data-empty-state]').exists()).toBe(false)
-
-    resolveHomepage?.(homeFixture())
-    await flushUi()
-  })
-
-  it('shows the homepage empty state even when community content is available', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') {
-        return Promise.resolve({
-          month: 8,
-          seasonal: [],
-          experiences: [],
-          products: [],
-          top_dishes: [],
-          itineraries: [],
-          upcoming_events: [],
-          area_counts: {},
-        })
-      }
-      if (path === '/api/feed?limit=10') {
-        return Promise.resolve({ posts: [{ id: 'post-1', content: 'Chuyen ben song', display_name: 'An' }] })
-      }
-      if (path === '/api/community/stats') return Promise.resolve({ posts: 1, reviews: 0, members: 1 })
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    expect(wrapper.get('[data-home-section="community"]')).toBeTruthy()
     expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
-    expect(wrapper.get('[data-empty-state]').text()).toContain('Nội dung cho khu vực này đang được bổ sung.')
+    expect(wrapper.get('[data-empty-state] a[href="/du-lich"]').text()).toContain('Khám phá điểm đến')
   })
 
-  it('isolates community failure and omits personalization without a real signal', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path.startsWith('/api/community/') || path === '/api/feed?limit=10') {
-        return Promise.reject(new Error('community unavailable'))
-      }
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
+  it('renders 4-block structure without legacy EntityFeature, StorySpread, AEO plaque, or community blocks', async () => {
+    mockHomepageApi()
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
     expect(wrapper.find('[data-existing-entity-feature]').exists()).toBe(false)
     expect(wrapper.find('[data-existing-story-spread]').exists()).toBe(false)
-    expect(wrapper.findAll('[data-media-led-feature]')).toHaveLength(1)
-    expect(wrapper.get('[data-home-section="signals"]')).toBeTruthy()
-    expect(wrapper.find('[data-home-section="journey-continuation"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-aeo-plaque]').exists()).toBe(false)
-    expect(wrapper.get('.home-regional-strip')).toBeTruthy()
-    expect(wrapper.get('[data-home-section="community"] a[href="/cong-dong"]')).toBeTruthy()
+    expect(wrapper.find('[data-home-section="community"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="for-you"]').exists()).toBe(false)
+    expect(wrapper.findAll('.home-utility-card')).toHaveLength(4)
   })
 
-  it('preserves the stable section order across Nocturne and Daylight Parchment', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
+  it('preserves the stable 4-block section order across dark and light modes', async () => {
+    mockHomepageApi()
 
     document.documentElement.classList.add('dark')
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    const stableSections = new Set([
-      'context',
-      'editorial-lead',
-      'quick-decisions',
-      'signals',
-    ])
     const sectionOrder = () => wrapper
       .findAll('[data-home-section]')
       .map(node => node.attributes('data-home-section'))
-      .filter((name): name is string => typeof name === 'string' && stableSections.has(name))
 
-    const nocturneOrder = sectionOrder()
+    const darkOrder = sectionOrder()
     document.documentElement.classList.replace('dark', 'light')
     await nextTick()
-    expect(sectionOrder()).toEqual(nocturneOrder)
-    expect(nocturneOrder).toEqual([
+    expect(sectionOrder()).toEqual(darkOrder)
+    expect(darkOrder).toEqual([
       'context',
       'editorial-lead',
-      'quick-decisions',
-      'signals',
+      'featured',
+      'utilities',
     ])
-  })
-
-  it('does not invent rating or review status when dish signals are absent', async () => {
-    const fixture = homeFixture()
-    fixture.top_dishes = [
-      { id: 'dish-1', name: 'Cá tai tượng chiên xù', attributes: { rating: 4.8, review_count: 12 } },
-      { id: 'dish-2', name: 'Bánh xèo hến', attributes: { rating: 0, review_count: 0 } },
-    ]
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(fixture)
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    const foodDecision = wrapper.get('[data-home-decision-entry] [data-tone="food"]')
-    expect(foodDecision.text()).toContain('Cá tai tượng chiên xù')
-    expect(foodDecision.text()).toContain('4.8 điểm')
-    expect(wrapper.text()).not.toContain('Bánh xèo hến')
-    expect(wrapper.find('.dish-rating-badge').exists()).toBe(false)
-    expect(foodDecision.text()).not.toContain('Mới')
-    expect(foodDecision.text()).not.toContain('0 đánh giá')
-  })
-
-  it('uses Vietnamese language for community trend context', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [{ id: 'post-1', content: 'Một vòng làng gốm', display_name: 'An' }] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [{ tag: 'gốm đỏ' }] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    const community = wrapper.get('[data-home-section="community"]')
-    expect(community.text()).toContain('Đang được nhắc:')
-    expect(community.text()).not.toContain('Trending:')
   })
 
   it('keeps index.vue free of duplicate hero h1 and hero-sub typography styles', async () => {

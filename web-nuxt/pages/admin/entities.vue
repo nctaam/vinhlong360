@@ -391,7 +391,7 @@ import { useAdminEntityExport } from '~/composables/useAdminEntityExport'
 import { useAdminEntityValidation } from '~/composables/useAdminEntityValidation'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Quản lý dữ liệu — Admin' })
+useHead({ title: 'Quản lý dữ liệu - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

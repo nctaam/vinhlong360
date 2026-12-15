@@ -307,10 +307,14 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       const luuTru = readSource('pages/luu-tru.vue')
       const sanPham = readSource('pages/san-pham.vue')
 
-      expect(duLich).toContain('grid--asymmetric')
-      expect(amThuc).toContain('grid--asymmetric')
-      expect(luuTru).toContain('grid--asymmetric')
-      expect(sanPham).toContain('grid--asymmetric')
+      expect(duLich).toContain('catalog-sticky-bar')
+      expect(amThuc).toContain('catalog-sticky-bar')
+      expect(luuTru).toContain('catalog-sticky-bar')
+      expect(sanPham).toContain('catalog-sticky-bar')
+      expect(duLich).not.toContain('grid--asymmetric')
+      expect(amThuc).not.toContain('grid--asymmetric')
+      expect(luuTru).not.toContain('grid--asymmetric')
+      expect(sanPham).not.toContain('grid--asymmetric')
     })
 
     it('keeps dia-diem/[id].vue clean of redundant TufteSidenote and Green Tourism clutter badge', () => {

@@ -12,48 +12,40 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
   const filterChipsVue = readFileSync(resolve(__dirname, '../components/FilterChips.vue'), 'utf8')
   const amThucPath = resolve(__dirname, '../pages/am-thuc.vue')
 
-  describe('Tier 1: Feature Coverage — Lead Hero Card span-2 & Asymmetry', () => {
-    it('enforces Lead Hero span-2 with 21:9 aspect ratio in catalog stylesheet container queries', () => {
+  describe('Tier 1: Feature Coverage — Unified Clean Utility Catalog & Uniform 4:3 Cards', () => {
+    it('keeps catalog result surfaces uniform without span-2 or 21:9 distortion', () => {
       expect(catalogCss).toContain('catalog-result-surface')
-      expect(catalogCss).toMatch(
-        /\.catalog-result-surface:not\(\.list-view\)\s*>\s*\.catalog-result-item:first-child[\s\S]*?grid-column:\s*span\s*2/
-      )
-      expect(catalogCss).toMatch(
-        /\.catalog-result-surface:not\(\.list-view\)\s*>\s*\.catalog-result-item:first-child[\s\S]*?aspect-ratio:\s*21\s*\/\s*9/
-      )
+      expect(catalogCss).not.toMatch(/\.catalog-result-item:first-child[\s\S]*?aspect-ratio:\s*21\s*\/\s*9/)
     })
 
-    it('enforces Lead Hero span-2 rule in shared cards stylesheet for asymmetric grids', () => {
-      expect(cardsCss).toMatch(
-        /\.grid--asymmetric\s*>\s*\.card:first-child[\s\S]*?grid-column:\s*span\s*2/
-      )
-      expect(cardsCss).toMatch(
-        /\.grid--asymmetric\s*>\s*\.card:first-child[\s\S]*?aspect-ratio:\s*21\s*\/\s*9/
-      )
+    it('keeps shared cards.css grid uniform without grid--asymmetric span-2 distortion', () => {
+      expect(cardsCss).not.toContain('.grid--asymmetric')
+      expect(cardsCss).toContain('aspect-ratio: 4 / 3')
     })
 
-    it('implements asymmetric grid layout across accommodation (luu-tru) and products (san-pham)', () => {
-      expect(luuTruVue).toContain('grid--asymmetric')
-      expect(luuTruVue).toContain('stay-grid')
+    it('implements unified Clean Utility grid across accommodation (luu-tru) and products (san-pham)', () => {
+      expect(luuTruVue).toContain('class="grid"')
+      expect(luuTruVue).toContain('catalog-sticky-bar')
+      expect(luuTruVue).not.toContain('grid--asymmetric')
 
-      expect(sanPhamVue).toContain('grid--asymmetric')
-      expect(sanPhamVue).toContain('product-grid')
+      expect(sanPhamVue).toContain("'grid'")
+      expect(sanPhamVue).toContain('catalog-sticky-bar')
+      expect(sanPhamVue).not.toContain('grid--asymmetric')
     })
 
-    it('implements asymmetric grid layout in destinations directory (dia-diem/index)', () => {
-      expect(diaDiemIndexVue).toContain('grid--asymmetric')
+    it('implements uniform grid and sticky filter bar in destinations directory (dia-diem/index)', () => {
       expect(diaDiemIndexVue).toContain('dd-grid')
+      expect(diaDiemIndexVue).toContain('catalog-sticky-bar')
+      expect(diaDiemIndexVue).not.toContain('grid--asymmetric')
     })
   })
 
-  describe('Tier 1 & Tier 2: Editorial Flow & Interruption Dividers (Anti-AI-Slop)', () => {
-    it('integrates rhythmic editorial interruption dividers breaking monotony every 8-9 cards', () => {
-      expect(diaDiemIndexVue).toMatch(/i\s*%\s*9\s*===\s*0/)
-      expect(diaDiemIndexVue).toContain('grid-divider')
+  describe('Tier 1 & Tier 2: Clean Utility Flow & Zero Grid Slop', () => {
+    it('omits arbitrary mid-grid divider interruptions on dia-diem/index', () => {
+      expect(diaDiemIndexVue).not.toContain('grid-divider')
     })
 
     it('eliminates unmodulated equal-column slop grids across catalog pages', () => {
-      // Must not use raw unmodulated grid-cols-3 or grid-cols-4 utility slop
       expect(duLichVue).not.toMatch(/\bgrid-cols-[34]\b/)
       expect(luuTruVue).not.toMatch(/\bgrid-cols-[34]\b/)
       expect(sanPhamVue).not.toMatch(/\bgrid-cols-[34]\b/)
@@ -61,61 +53,37 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
     })
   })
 
-  describe('Tier 1 & Tier 2: Tactile Filter Pills & Touch Target Ergonomics (>= 44px)', () => {
+  describe('Tier 1 & Tier 2: Unified Sticky Filter Controls & Touch Target Ergonomics (>= 44px)', () => {
     it('enforces minimum 44px touch targets on FilterChips pills', () => {
       expect(filterChipsVue).toMatch(/\.fc-chip[\s\S]*?min-height:\s*44px/)
     })
 
-    it('enforces minimum 44px touch target on catalog mode pills', () => {
-      expect(catalogCss).toMatch(/\.mode-pill[\s\S]*?min-height:\s*(?:var\(--touch-min\)|44px)/)
-    })
-
-    it('enforces >= 44x44px touch target with ::before hitbox expansion on dia-diem active filter chips', () => {
-      expect(diaDiemIndexVue).toMatch(/\.dd-af-chip\s*\{[\s\S]*?min-height:\s*44px/)
-      expect(diaDiemIndexVue).toMatch(/\.dd-af-chip\s*\{[\s\S]*?min-width:\s*44px/)
-      expect(diaDiemIndexVue).toMatch(/\.dd-af-chip::before\s*\{[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/)
-    })
-
-    it('enforces >= 44x44px touch target with ::before hitbox expansion on dia-diem clear button', () => {
-      expect(diaDiemIndexVue).toMatch(/\.dd-af-clear\s*\{[\s\S]*?min-height:\s*44px/)
-      expect(diaDiemIndexVue).toMatch(/\.dd-af-clear\s*\{[\s\S]*?min-width:\s*44px/)
-      expect(diaDiemIndexVue).toMatch(/\.dd-af-clear::before\s*\{[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/)
-    })
-
-    it('enforces >= 44px touch target on season reset chip in san-pham', () => {
-      expect(sanPhamVue).toMatch(/\.season-reset-chip\s*\{[\s\S]*?min-height:\s*44px/)
+    it('enforces minimum 44px touch targets on catalog-sticky-bar inputs, selects, reset buttons, and view toggles', () => {
+      expect(catalogCss).toMatch(/\.catalog-search-input[\s\S]*?min-height:\s*(?:var\(--touch-min\)|44px)/)
+      expect(catalogCss).toMatch(/\.catalog-select[\s\S]*?min-height:\s*(?:var\(--touch-min\)|44px)/)
+      expect(catalogCss).toMatch(/\.catalog-reset-btn[\s\S]*?min-height:\s*(?:var\(--touch-min\)|44px)/)
+      expect(catalogCss).toMatch(/\.vt-btn[\s\S]*?min-height:\s*(?:var\(--touch-min\)|44px)/)
     })
   })
 
   describe('Tier 1 & Tier 4: Dedicated Gastronomy Portal (am-thuc.vue)', () => {
-    it('provides a dedicated, first-class culinary experience route (am-thuc.vue)', () => {
+    it('provides a dedicated, clean culinary catalog route (am-thuc.vue)', () => {
       expect(existsSync(amThucPath), 'am-thuc.vue must exist to satisfy R1').toBe(true)
       const amThucVue = readFileSync(amThucPath, 'utf8')
 
-      // Verifies Mekong culinary identity
-      expect(amThucVue).toContain('Ẩm thực sông nước')
+      expect(amThucVue).toContain('Ẩm thực')
       expect(amThucVue).toMatch(/bún nước lèo|bánh xèo|cá linh|bông điên điển/i)
-
-      // Verifies boilerplate plaque is removed for a calmer catalog layout
       expect(amThucVue).not.toContain('<CatalogAeoPlaque')
-
-      // Verifies asymmetric layout without arbitrary mid-grid divider interruptions
-      expect(amThucVue).toContain('grid--asymmetric')
-      expect(amThucVue).toContain('cuisine-grid')
+      expect(amThucVue).not.toContain('grid--asymmetric')
       expect(amThucVue).not.toContain('cuisine-divider')
-
-      // Verifies tactile filter pills >= 44px
-      expect(amThucVue).toContain('tactile-pill')
-      expect(amThucVue).toMatch(/\.tactile-pill[\s\S]*?min-height:\s*44px/)
+      expect(amThucVue).toContain('catalog-sticky-bar')
     })
   })
 
   describe('Tier 3: Anti-Slop Discipline & Clean Token Integrity', () => {
-    it('eliminates false verification claims in catalog interstitials (CLAUDE.md §1.7 & R40.3)', () => {
-      // CẤM: Banned claim check without verifiedAt audit
+    it('eliminates false verification claims in destinations directory (CLAUDE.md §1.7 & R40.3)', () => {
       const bannedAuditPattern = new RegExp('tất cả ' + 'được ' + 'xác minh', 'i')
       expect(diaDiemIndexVue).not.toMatch(bannedAuditPattern)
-      expect(diaDiemIndexVue).toMatch(/được ban biên tập tổng hợp|được cập nhật/i)
     })
 
     it('rejects AI SaaS neon purple and cyan hues in catalog styling', () => {

@@ -2,22 +2,10 @@
   <section class="page dir-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Danh bạ' }]" :json-ld="true" />
 
-    <!-- Hero -->
-    <section class="catalog-hero cat-directory">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="landmark" /></span>
-        <div>
-          <h1>{{ pc('hero_title') }}</h1>
-          <p>{{ pc('hero_subtitle') }}</p>
-        </div>
-      </div>
-      <div v-if="totalWards" class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="totalWards" class="stat-num" />
-          <span class="stat-label">xã, phường toàn tỉnh</span>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title') }}</h1>
+      <p>{{ pc('hero_subtitle') }}</p>
+    </header>
 
     <!-- 24/7 Emergency Tourism Rescue Hotlines (Authoritative Priority Layout) -->
     <section class="block dir-emergency emergency-hotline-strip reveal" aria-labelledby="dir-emergency-title" data-dir-emergency>
@@ -26,7 +14,7 @@
           <IconLine name="shield" aria-hidden="true" />
           <span>Hỗ trợ khẩn cấp 24/7</span>
         </div>
-        <h2 id="dir-emergency-title" class="sediment-head">Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7</h2>
+        <h2 id="dir-emergency-title">Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7</h2>
         <p class="dir-emergency-dek">
           Đầu mối cứu hộ đường thủy, cấp cứu y tế, an ninh trật tự và hỗ trợ du khách luôn túc trực phục vụ người dân và khách tham quan.
         </p>
@@ -102,8 +90,7 @@
     <!-- Monocle Gazetteer Segmented Navigation -->
     <section class="block gazetteer-nav-block reveal">
       <div class="section-head gazetteer-head">
-        <p class="gazetteer-kicker">Danh bạ Vĩnh Long</p>
-        <h2 class="sediment-head">Tra cứu danh bạ địa phương</h2>
+        <h2>Tra cứu danh bạ địa phương</h2>
         <p class="gazetteer-dek">
           Thông tin liên hệ của nghệ nhân làng nghề, chủ vườn nông sản, đầu mối giao thông đường thủy và 124 cơ quan hành chính xã, phường.
         </p>
@@ -788,7 +775,7 @@ useHead(() => ({
 .dir-emergency-card--lead {
   padding-inline-start: var(--space-4);
   border: 0;
-  border-inline-start: 2px solid var(--alluvial-gold);
+  border-inline-start: 2px solid var(--color-action);
   border-block-end: 1px solid var(--line);
   background: transparent;
   box-shadow: none;
@@ -812,7 +799,7 @@ useHead(() => ({
   font-size: 1.1rem;
 }
 .dir-emergency-icon--priority {
-  background: var(--alluvial-gold);
+  background: var(--color-action);
   color: var(--color-on-action, var(--white));
 }
 .dir-emergency-tag {
@@ -824,9 +811,9 @@ useHead(() => ({
   color: var(--color-action);
 }
 .dir-emergency-tag--priority {
-  background: rgba(var(--color-brand-rgb), 0.15);
-  color: var(--ink);
-  border: 1px solid var(--alluvial-gold);
+  background: var(--color-action-surface);
+  color: var(--color-action);
+  border: 1px solid var(--color-action-border);
 }
 .dir-emergency-card-name {
   font-size: var(--text-base);
@@ -866,15 +853,15 @@ useHead(() => ({
   color: var(--color-on-action);
 }
 .dir-emergency-call--priority {
-  background: var(--alluvial-gold);
-  color: var(--on-tertiary);
-  border-color: var(--alluvial-gold);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  border-color: var(--color-action);
   min-height: 48px;
-  box-shadow: var(--shadow-xs);
+  box-shadow: none;
 }
 .dir-emergency-call--priority:hover {
-  background: var(--harvest-600, var(--alluvial-gold));
-  color: var(--on-tertiary);
+  background: var(--color-action-hover);
+  color: var(--color-on-action);
 }
 
 /* ── Monocle Gazetteer Tabs & Editorial Panels ── */
@@ -1026,8 +1013,9 @@ useHead(() => ({
 }
 .entry-header::before {
   content: "MỤC " counter(gazetteer-entry, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--color-brand);

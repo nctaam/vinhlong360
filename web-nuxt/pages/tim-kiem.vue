@@ -7,8 +7,7 @@
   >
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Tìm kiếm' }]" :json-ld="true" />
 
-    <!-- Hero: masthead + hero-scale input, with one Clay editorial tick. -->
-    <section class="catalog-hero cat-search search-hero">
+    <section class="catalog-head cat-search search-hero">
       <h1>{{ pc('hero_title') }}</h1>
 
       <div class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" role="search" aria-label="Tìm kiếm địa điểm">
@@ -103,11 +102,11 @@
           <template #result="{ result }">
             <div class="search-map-entity-card" data-entity-contract="entity-row">
               <EntityCard :entity="result" color-recipe="tri-region-v1" />
-              <p class="map-result-row__address">{{ result.attributes?.address || result.place_name || result.place_area || result.area || 'Chưa có địa chỉ chi tiết' }}</p>
+              <p class="map-result-row__address">{{ result.attributes?.address || result.place_name || result.place_area || result.area || 'Vĩnh Long' }}</p>
               <FreshnessLine
-                v-if="result.source_freshness?.updated_at"
-                :status="resolveFreshnessStatus(result.source_freshness?.freshness_status)"
-                :updated-label="String(result.source_freshness.updated_at)"
+                v-if="result.source_freshness?.freshness_status === 'stale'"
+                status="stale"
+                :updated-label="String(result.source_freshness?.updated_at || '').slice(0, 10)"
               />
             </div>
           </template>

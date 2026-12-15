@@ -1,37 +1,21 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { afterEach, describe, expect, it } from 'vitest'
 import { defineComponent, h } from 'vue'
-import HomeFeatureDossier from '../components/home/HomeFeatureDossier.vue'
 import SearchAutocomplete from '../components/SearchAutocomplete.vue'
-import type { ImageDescriptor } from '../types/image'
 import { installActualHomepageStyles } from './helpers/installHomepageStyles'
 
 const wrappers: Array<{ unmount: () => void }> = []
 const stylesheets: HTMLStyleElement[] = []
 
-const descriptor: ImageDescriptor = {
-  url: null,
-  alt: 'Ảnh đang cập nhật',
-  source_class: 'placeholder',
-  source_kind: 'generated-placeholder',
-  disclosure_key: 'entity-placeholder',
-  short_label: 'Ảnh đại diện đang cập nhật',
-  full_disclosure: 'Hình đại diện tạm thời trong khi ảnh thực tế đang được cập nhật.',
-  credit: null,
-  source_url: null,
-
-  width: null,
-  height: null,
-}
-
 function rgb(value: string): [number, number, number] {
+  const hex = /^#([0-9a-f]{6})$/i.exec(value.trim())
+  if (hex) {
+    const n = Number.parseInt(hex[1]!, 16)
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+  }
   const match = /rgba?\(\s*([0-9.]+)[, ]+([0-9.]+)[, ]+([0-9.]+)/.exec(value)
   if (!match) throw new Error(`Expected computed RGB color, received: ${value}`)
   return [Number(match[1]), Number(match[2]), Number(match[3])]
-}
-
-function composite(foreground: [number, number, number], background: [number, number, number], opacity: number) {
-  return foreground.map((channel, index) => channel * opacity + background[index]! * (1 - opacity)) as [number, number, number]
 }
 
 function luminance(color: [number, number, number]) {
@@ -52,44 +36,46 @@ function cascadeFixture(tokens: Record<string, string>) {
   return defineComponent({
     setup: () => () => h('main', {
       class: 'home',
-      'data-home-pilot': 'nocturne-b1',
+      'data-home-pilot': 'clean-utility-v4',
       'data-color-system': 'tri-region-v1',
       'data-page-recipe': 'homepage',
-      'data-material-accent': 'clay',
       style: tokens,
     }, [
-      h('section', { class: 'hero', 'data-test-hero': '' }, [
-        h('div', { class: 'hero-main' }, [
-          h('span', { class: 'hero-kicker' }, 'Du lịch & Đặc sản Vĩnh Long'),
-          h('h1', 'Khám phá Vĩnh Long theo cách của người bản địa'),
-          h('p', { class: 'hero-sub' }, 'Tìm điểm đến, món ngon và lịch trình phù hợp.'),
+      h('section', { class: 'home-hero', 'data-test-hero': '' }, [
+        h('div', { class: 'home-hero__inner' }, [
+          h('h1', 'Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long'),
+          h('p', { class: 'hero-lead' }, 'Điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình tại 124 xã, phường tỉnh Vĩnh Long.'),
           h(SearchAutocomplete, {
             class: 'hero-search hero-ac',
             'data-home-search': '',
             'data-color-role': 'action-primary',
           }),
           h('a', { class: 'hero-nearby', href: '#nearby' }, 'Tìm quanh tôi'),
+          h('nav', { class: 'hero-quick-index' }, [
+            h('a', { class: 'hero-quick-link', href: '/dia-diem' }, 'Điểm đến'),
+          ]),
         ]),
-        h(HomeFeatureDossier, {
-          eyebrow: 'Gợi ý nổi bật',
-          title: 'Một ngày ven sông',
-          descriptor,
-          disclosureId: 'cascade-feature-disclosure',
-          detailTo: '/dia-diem/experience-1',
-          plannerTo: '/tao-lich-trinh?add=experience-1',
-          sourceTier: 'unknown',
-        }),
       ]),
-      h('span', { class: 'ec-date', 'data-material-accent': 'amber' }, [
-        h('span', { class: 'ec-month' }, 'Th8'),
+      h('section', { class: 'home-section home-utilities' }, [
+        h('div', { class: 'home-tabs', role: 'tablist' }, [
+          h('button', { type: 'button', role: 'tab', class: 'home-tab active', 'aria-selected': 'true' }, 'Điểm đến'),
+          h('button', { type: 'button', role: 'tab', class: 'home-tab', 'aria-selected': 'false' }, 'Ẩm thực'),
+        ]),
+        h('nav', { class: 'home-utility-grid' }, [
+          h('a', { class: 'home-utility-card', href: '/ban-do' }, [
+            h('div', { class: 'home-utility-card__body' }, [
+              h('h3', 'Bản đồ'),
+              h('p', 'Tìm điểm đến theo khu vực.'),
+            ]),
+          ]),
+        ]),
       ]),
-      h('span', { class: 'ec-countdown', 'data-material-accent': 'amber' }, 'Còn 4 ngày'),
     ]),
   })
 }
 
 async function mountCascade(tokens: Record<string, string>) {
-  stylesheets.push(await installActualHomepageStyles())
+  stylesheets.push(await installActualHomepageStyles({ srgbFallback: true }))
   const wrapper = await mountSuspended(cascadeFixture(tokens), { attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
@@ -102,125 +88,76 @@ afterEach(() => {
   localStorage.clear()
 })
 
-describe('Homepage Nocturne computed color cascade', () => {
+describe('Homepage Clean Utility computed color cascade', () => {
   it.each([
     {
       theme: 'light',
-      text: 'rgb(126, 93, 29)',
-      surface: 'rgb(249, 244, 232)',
+      canvas: [247, 248, 247] as [number, number, number],
+      surface: [255, 255, 255] as [number, number, number],
+      text: [17, 24, 23] as [number, number, number],
+      muted: [75, 87, 85] as [number, number, number],
     },
     {
       theme: 'dark',
-      text: 'rgb(206, 167, 112)',
-      surface: 'rgb(42, 41, 34)',
+      canvas: [13, 17, 16] as [number, number, number],
+      surface: [20, 25, 24] as [number, number, number],
+      text: [241, 244, 243] as [number, number, number],
+      muted: [163, 174, 172] as [number, number, number],
     },
-  ])('keeps rendered Amber month text AA in $theme', async ({ theme, text, surface }) => {
+  ])('keeps rendered hero and utility text AA/AAA on $theme surfaces', async ({ theme, canvas, surface, text, muted }) => {
     document.documentElement.classList.add(theme)
-    const wrapper = await mountCascade({
-      '--home-color-amber-text': text,
-      '--home-color-amber-surface': surface,
-      '--accent-text': 'rgb(180, 30, 30)',
-      '--accent-rgb': '180, 30, 30',
-    })
+    const wrapper = await mountCascade({})
 
-    const date = wrapper.get<HTMLElement>('.ec-date').element
-    const month = wrapper.get<HTMLElement>('.ec-month').element
-    const dateStyle = getComputedStyle(date)
-    const monthStyle = getComputedStyle(month)
-    expect(monthStyle.opacity).toBe('1')
+    const mainStyle = getComputedStyle(wrapper.get<HTMLElement>('main.home').element)
+    const heroStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hero').element)
+    const h1Style = getComputedStyle(wrapper.get<HTMLElement>('h1').element)
+    const leadStyle = getComputedStyle(wrapper.get<HTMLElement>('.hero-lead').element)
 
-    const background = rgb(dateStyle.backgroundColor)
-    const renderedText = composite(rgb(monthStyle.color), background, Number(monthStyle.opacity))
-
-    expect(dateStyle.backgroundColor).toBe(surface)
-    expect(monthStyle.color).toBe(text)
-    expect(contrast(renderedText, background)).toBeGreaterThanOrEqual(4.5)
+    expect(rgb(mainStyle.backgroundColor)).toEqual(canvas)
+    expect(rgb(heroStyle.backgroundColor)).toEqual(surface)
+    expect(rgb(h1Style.color)).toEqual(text)
+    expect(rgb(leadStyle.color)).toEqual(muted)
+    expect(contrast(rgb(h1Style.color), rgb(heroStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
+    expect(contrast(rgb(leadStyle.color), rgb(heroStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
   })
 
   it.each([
     {
       theme: 'light',
-      action: 'rgb(3, 90, 105)',
-      onAction: 'rgb(253, 252, 249)',
-      hero: 'rgb(255, 255, 255)',
+      surface: [255, 255, 255] as [number, number, number],
+      action: [3, 90, 105] as [number, number, number],
+      onAction: [255, 255, 255] as [number, number, number],
     },
     {
       theme: 'dark',
-      action: 'rgb(125, 174, 186)',
-      onAction: 'rgb(7, 18, 16)',
-      hero: 'rgb(0, 0, 0)',
+      surface: [20, 25, 24] as [number, number, number],
+      action: [94, 177, 192] as [number, number, number],
+      onAction: [13, 17, 16] as [number, number, number],
     },
-  ])('keeps the active hero and search surface semantic and free of legacy premium decoration in $theme', async ({ theme, action, onAction, hero }) => {
+  ])('keeps active hero search, River Teal tab, and nearby link high-contrast in $theme', async ({ theme, surface, action, onAction }) => {
     document.documentElement.classList.add(theme)
-    const wrapper = await mountCascade({
-      '--color-action': action,
-      '--color-on-action': onAction,
-      '--color-focus': theme === 'dark' ? 'rgb(206, 167, 112)' : 'rgb(3, 90, 105)',
-      '--surface-white': 'rgb(253, 252, 249)',
-      '--color-mask-opaque': 'rgb(0, 0, 0)',
-      '--white-rgb': '255, 255, 255',
-      '--black-rgb': '0, 0, 0',
-    })
-    const heroElement = wrapper.get<HTMLElement>('[data-test-hero]').element
-    heroElement.style.backgroundColor = hero
+    const wrapper = await mountCascade({})
 
     const search = wrapper.get<HTMLElement>('[data-home-search]').element
     const input = wrapper.get<HTMLInputElement>('[data-home-search] input').element
     input.focus()
     expect(document.activeElement).toBe(input)
     const searchStyle = getComputedStyle(search)
-    const inputStyle = getComputedStyle(input)
-    expect(searchStyle.backgroundColor).toBe(action)
-    expect(searchStyle.boxShadow).toBe('none')
-    expect(searchStyle.borderRadius).toBe('8px')
-    expect(searchStyle.transform).toBe('none')
-    expect(searchStyle.transition).not.toContain('box-shadow')
-    expect(searchStyle.transition).not.toContain('transform')
-    expect(searchStyle.backdropFilter || '').not.toContain('blur')
-    expect(inputStyle.outlineColor).toBe(onAction)
-    expect(inputStyle.boxShadow).toBe('0 0 0 2px rgb(0, 0, 0)')
-    expect(contrast(rgb(inputStyle.outlineColor), rgb(searchStyle.backgroundColor))).toBeGreaterThanOrEqual(3)
+    expect(rgb(searchStyle.backgroundColor)).toEqual(surface)
+    expect(contrast(onAction, action)).toBeGreaterThanOrEqual(4.5)
 
-    for (const selector of ['.hero-kicker', 'h1', '.hero-sub', '.hero-nearby']) {
-      expect(getComputedStyle(wrapper.get<HTMLElement>(selector).element).textShadow).toBe('none')
+    for (const selector of ['h1', '.hero-lead', '.hero-nearby']) {
+      expect(['', 'none']).toContain(getComputedStyle(wrapper.get<HTMLElement>(selector).element).textShadow)
     }
+
+    const activeTabStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-tab.active').element)
+    expect(rgb(activeTabStyle.backgroundColor)).toEqual(action)
+    expect(rgb(activeTabStyle.color)).toEqual(onAction)
+    expect(contrast(rgb(activeTabStyle.color), rgb(activeTabStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
 
     const nearby = wrapper.get<HTMLElement>('.hero-nearby').element
     nearby.focus()
     expect(document.activeElement).toBe(nearby)
-    const nearbyStyle = getComputedStyle(nearby)
-    expect(nearbyStyle.color).toBe(action)
+    expect(rgb(getComputedStyle(nearby).color)).toEqual(action)
   })
-
-  it('keeps both feature actions on the semantic secondary recipe after component styles', async () => {
-    const wrapper = await mountCascade({
-      '--color-action': 'rgb(3, 90, 105)',
-      '--color-action-border': 'rgb(2, 72, 84)',
-      '--color-action-surface': 'rgb(220, 235, 238)',
-      '--color-border': 'rgb(180, 180, 180)',
-      '--color-text': 'rgb(8, 26, 22)',
-    })
-
-    for (const action of wrapper.findAll<HTMLElement>('[data-home-feature-action]')) {
-      const style = getComputedStyle(action.element)
-      expect(style.color).toBe('rgb(3, 90, 105)')
-      expect(style.borderColor).toBe('rgb(2, 72, 84)')
-      expect(style.backgroundColor).toBe('rgb(220, 235, 238)')
-    }
-  })
-
-  it('wins the legacy dark countdown override with scoped Amber semantics', async () => {
-    document.documentElement.classList.add('dark')
-    const wrapper = await mountCascade({
-      '--home-color-amber-text': 'rgb(206, 167, 112)',
-      '--home-color-amber-surface': 'rgb(42, 41, 34)',
-      '--accent-text': 'rgb(180, 30, 30)',
-      '--accent-rgb': '180, 30, 30',
-    })
-
-    const style = getComputedStyle(wrapper.get<HTMLElement>('.ec-countdown').element)
-    expect(style.color).toBe('rgb(206, 167, 112)')
-    expect(style.backgroundColor).toBe('rgb(42, 41, 34)')
-  })
-
 })

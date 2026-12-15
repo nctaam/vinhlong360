@@ -2,20 +2,10 @@
   <div class="page events-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Lễ hội' }]" :json-ld="true" />
 
-    <!-- Hero: "Đất này giữ lịch riêng" — lunar-first, time-aware -->
-    <section class="catalog-hero cat-festival register-le-hoi">
-      <p class="dateline-eyebrow">
-        HÔM NAY · <strong>{{ todayGregorianLabel }}</strong> · ÂM LỊCH <span class="lunar-label">{{ todayLunarLabel }}</span>
-      </p>
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="lantern" /></span>
-        <div>
-          <h1>{{ pc('hero_title') }}</h1>
-          <p>{{ pc('hero_subtitle') }}</p>
-        </div>
-      </div>
+    <header class="catalog-head register-le-hoi">
+      <h1>{{ pc('hero_title') }}</h1>
+      <p>{{ pc('hero_subtitle') }}</p>
 
-      <!-- Live urgency treatment supersedes the stat-chip row when something is imminent -->
       <NuxtLink v-if="liveNow" :to="entityPath(liveNow.id)" class="now-banner">
         <span class="now-banner-dot" aria-hidden="true"></span>
         <span class="now-banner-text">
@@ -24,37 +14,7 @@
         </span>
         <span class="now-banner-countdown">{{ countdownLabel(liveNow) }}</span>
       </NuxtLink>
-      <div v-else-if="allEvents.length" class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="allEvents.length" class="stat-num" />
-          <span class="stat-label">lễ hội</span>
-        </div>
-        <div v-for="a in areaCounts" :key="a.key" class="stat-item">
-          <CountUp :value="a.count" class="stat-num" />
-          <span class="stat-label">{{ a.name }}</span>
-        </div>
-      </div>
-
-      <!-- Signature moment: lunar ribbon proves the calendar runs on the moon, not the marketing quarter -->
-      <div v-if="ribbonTicks.length" class="lunar-ribbon" role="group" aria-label="Dải âm lịch — lễ hội sắp tới theo vị trí trăng">
-        <svg class="lunar-ribbon-moon" viewBox="0 0 32 32" aria-hidden="true">
-          <circle class="moon-base" cx="16" cy="16" r="13" />
-          <path class="moon-lit" :d="todayMoonPath" />
-        </svg>
-        <span class="lunar-ribbon-label">Trăng <strong>{{ todayLunar.day }}/30</strong></span>
-        <div class="lunar-ribbon-track">
-          <NuxtLink
-            v-for="tick in ribbonTicks" :key="tick.id"
-            :to="entityPath(tick.id)"
-            class="lunar-ribbon-tick"
-            :style="{ left: tick.pct + '%' }"
-          >
-            <span class="lunar-ribbon-tip"><strong>{{ tick.name }}</strong>{{ tick.hook }}</span>
-            <span class="sr-only">{{ tick.name }}</span>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+    </header>
 
     <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time,
          not a horizontal scroll-row — a calendar of upcoming ritual time deserves

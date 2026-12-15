@@ -63,7 +63,7 @@ describe('Multi-Province Clone Clean UI & Schema Portability Gate', () => {
   it('wires shell, area pages, maps, hotlines and adaptive 2-item home grids from PROVINCE_CONFIG', () => {
     const layoutSrc = readSrc('layouts/default.vue')
     expect(layoutSrc).toContain('PROVINCE_CONFIG.identity.provinceFullName')
-    expect(layoutSrc).toContain('PROVINCE_CONFIG.areas.items.map')
+    expect(layoutSrc).toContain('PROVINCE_CONFIG.identity.brandName')
     expect(layoutSrc).not.toContain('Tỉnh Vĩnh Long')
     expect(layoutSrc).not.toContain('vinhlong360-current-hour')
 

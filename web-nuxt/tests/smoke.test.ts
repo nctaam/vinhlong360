@@ -639,32 +639,22 @@ describe('UserCP regressions', () => {
     expect(season).toContain("router.replace({ query: { ...route.query, mua: String(m) } })")
   })
 
-  it('homepage hero uses intent-led copy and safer visual affordances', () => {
+  it('homepage hero uses Search-First Clean Utility copy and 4-block structure', () => {
     const page = src('pages/index.vue')
-    const decisions = src('components/home/HomeDecisionLedger.vue')
-    const presentation = src('utils/homeNocturnePresentation.ts')
-    expect(page).toContain('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp')
-    expect(page).toContain('Tìm điểm đến, món ngon, lịch trình…')
-    expect(page).toContain('.home .hero .hero-ac::before')
-    expect(page).toContain('createHomeNocturnePresentation')
-    expect(page).toContain('HomeFeatureDossier')
-    expect(page).toContain('HomeCuratedShowcase')
-    expect(page).toContain('HomeDecisionLedger')
-    expect(page).toContain('data-home-pilot="nocturne-b1"')
+    const homeCss = src('assets/css/home-nocturne.css')
+    expect(page).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
+    expect(page).toContain('Tìm điểm đến, món ngon, đặc sản OCOP, lịch trình…')
+    expect(page).toContain('home-hero')
+    expect(page).toContain('home-section')
+    expect(page).toContain('home-utilities')
+    expect(page).toContain('data-home-pilot="clean-utility-v4"')
+    expect(homeCss).toContain('.home-hero')
     expect(page).not.toContain('HomeContinuation')
-    expect(page).toContain('HomeRegionalDirectoryStrip')
+    expect(page).not.toContain('HomeRegionalDirectoryStrip')
     expect(page).not.toContain('<JourneyActionRail')
-    expect(decisions).toContain('Hôm nay bạn muốn đi đâu?')
-    expect(page).toContain('plannerAddPath(heroFeature.id)')
-    expect(presentation).toContain('`/theo-mua?mua=${encodeURIComponent(String(month))}`')
     expect(page).not.toContain('homeDecisionCards')
-    // Khoá letter-spacing theo `em` (không phải `-1.4px` tuyệt đối) — đó là điều
-    // cặp khẳng định này định bảo vệ. `line-height: .98` trước đây nằm CÙNG DÒNG
-    // nên bị gom vào chuỗi; nó đã được gỡ 2026-08-27 vì KHÔNG BAO GIỜ có hiệu lực
-    // (`[data-home-pilot] .hero-main h1` đặt 1.12 với độ đặc hiệu ngang nhau và nạp
-    // sau). Ghim nguyên văn cả dòng là ghim luôn một khai báo chết.
-    expect(page).toContain('letter-spacing: -.02em')
-    expect(page).not.toContain('letter-spacing: -1.4px')
+    expect(homeCss).toContain('letter-spacing: -0.025em')
+    expect(homeCss).not.toContain('letter-spacing: -1.4px')
   })
 
   it('default layout mounts client widgets after hydration', () => {
@@ -803,12 +793,12 @@ describe('UserCP regressions', () => {
     expect(src('components/PostCard.vue')).toContain('entityPath(post.entity_id)')
     expect(src('components/PostCard.vue')).toContain('userPath(post.username || post.user_id)')
     const entityCard = src('components/EntityCard.vue')
-    // Story Card (Minimalist Editorial v3.4): serif name, dateline eyebrow, clean placeholder
+    // Clean Utility 3-tier EntityCard (DESIGN.md v4.0): 4:3 cover, single tag, identity + 1-line teaser
     expect(entityCard).toContain('entityStoryTeaser')
-    expect(entityCard).toContain('class="card-rule"')
-    expect(entityCard).toContain('card-dateline')
+    expect(entityCard).toContain('card-identity')
+    expect(entityCard).toContain('card-teaser')
     expect(entityCard).not.toContain('cover-grain')
-    expect(entityCard).toContain('font-family: var(--font-editorial)')
+    expect(entityCard).toContain('font-family: var(--font-sans)')
     expect(src('components/NotificationBell.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('encodePathId(n.id)')

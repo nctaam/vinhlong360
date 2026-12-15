@@ -12,7 +12,7 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
     it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/dia-diem/index.vue')
       expect(src).not.toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Tra cứu theo khu vực')
+      expect(src).toContain('catalog-sticky-bar')
     })
 
     it('injects speakable AEO selectors into buildCatalogDirectorySchemaGraph', () => {
@@ -49,8 +49,8 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
 
     it('includes speakable selectors in Schema.org LD+JSON graph', () => {
       const src = readPage('pages/khu-vuc/[area].vue')
-      expect(src).toContain("'.catalog-hero-inner h1'")
-      expect(src).toContain("'.catalog-hero-inner p'")
+      expect(src).toContain("'.catalog-head h1'")
+      expect(src).toContain("'.catalog-head p'")
       expect(src).toContain("'.page-article h2'")
       expect(src).toContain("'.page-article p'")
     })

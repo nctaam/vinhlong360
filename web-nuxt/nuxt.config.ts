@@ -41,12 +41,11 @@ export default defineNuxtConfig({
   // Public theme is explicit: Light-first (parchment) by default, Dark (nocturne) only by user choice.
   colorMode: { classSuffix: '', preference: 'light', fallback: 'light', storageKey: `${provinceStoragePrefix}-color-mode` },
 
-  // Self-host font (bỏ Google CDN) — 2 họ chữ chuẩn (Be Vietnam Pro + Lora), bỏ Fraunces thừa.
+  // Self-host font (bỏ Google CDN) — 1 họ chữ chuẩn duy nhất (Be Vietnam Pro).
   fonts: {
     defaults: { weights: [400, 500, 600, 700], subsets: ['vietnamese', 'latin', 'latin-ext'] },
     families: [
       { name: 'Be Vietnam Pro', provider: 'google' },
-      { name: 'Lora', provider: 'google' },
     ],
   },
 
@@ -93,8 +92,8 @@ export default defineNuxtConfig({
         { name: 'description', content: provinceIdentity.seoDescription },
         { property: 'og:title', content: provinceIdentity.seoTitle },
         { property: 'og:description', content: provinceIdentity.ogDescription },
-        { name: 'theme-color', content: '#9C3D22', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#1a1a1a', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#035A69', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0D1110', media: '(prefers-color-scheme: dark)' },
         { name: 'color-scheme', content: 'light dark' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },

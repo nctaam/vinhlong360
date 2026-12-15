@@ -9,11 +9,11 @@
       <div class="detail-aeo-summary__badge-group">
         <span class="detail-aeo-summary__pill">
           <IconLine name="compass" aria-hidden="true" />
-          <span>30s Thực địa · Góc nhìn Bản địa</span>
+          <span>Tóm tắt nhanh</span>
         </span>
         <span class="detail-aeo-summary__stamp sr-only">
           <IconLine name="shield-check" aria-hidden="true" />
-          <span>Xác thực thực địa bản xứ</span>
+          <span>Thông tin thực tế</span>
         </span>
       </div>
     </div>
@@ -54,7 +54,7 @@
       <div v-if="localTip" class="detail-aeo-summary__card">
         <div class="detail-aeo-summary__card-head">
           <IconLine name="lightbulb" class="detail-aeo-summary__icon" aria-hidden="true" />
-          <span class="detail-aeo-summary__label">Mẹo người bản địa</span>
+          <span class="detail-aeo-summary__label">Lưu ý khi đến</span>
         </div>
         <p class="detail-aeo-summary__value detail-aeo-summary__tip">{{ localTip }}</p>
       </div>
@@ -224,8 +224,8 @@ const tideCue = computed(() => {
   margin: var(--space-6) 0;
   padding: var(--space-5) 0;
   border-radius: 0;
-  background: rgba(var(--alluvial-gold-rgb), 0.05);
-  border: 1.5px solid var(--alluvial-gold);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-inline: 0;
   box-shadow: none;
   contain: layout style;
@@ -237,7 +237,7 @@ const tideCue = computed(() => {
 }
 
 .dark .detail-aeo-summary {
-  background: rgba(var(--alluvial-gold-rgb), 0.08);
+  background: var(--color-surface);
   box-shadow: none;
 }
 

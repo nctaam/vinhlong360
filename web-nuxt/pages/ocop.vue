@@ -1,124 +1,70 @@
 <template>
-  <div class="page" data-color-system="tri-region-v1">
+  <div class="page">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm', to: '/san-pham' }, { label: 'OCOP' }]" :json-ld="true" />
 
-    <!-- Hero — Sản phẩm OCOP Vĩnh Long -->
-    <section class="catalog-hero cat-ocop ledger-hero">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="award" /></span>
-        <div>
-          <p class="ledger-kicker">Chứng nhận OCOP quốc gia</p>
-          <h1>{{ pc('hero_title') }}</h1>
-          <p>{{ (pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ': ') }}</p>
-        </div>
-      </div>
-      <div v-if="allOcop.length" class="catalog-stats ledger-stats">
-        <div class="stat-item">
-          <CountUp :value="allOcop.length" class="stat-num" />
-          <span class="stat-label">sản phẩm OCOP</span>
-        </div>
-        <div v-for="s in starStats" :key="s.stars" class="stat-item">
-          <CountUp :value="s.count" class="stat-num" />
-          <span class="stat-label">{{ s.stars }} sao</span>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title') }}</h1>
+      <p>{{ (pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ': ') }}</p>
+    </header>
 
-    <!-- Star-rank quick-jump -->
-    <nav v-if="starStats.length" class="block reveal star-jump" aria-label="Nhảy nhanh tới hạng sao">
-      <button type="button"
-        v-for="s in starStats" :key="s.stars"
-        :class="['star-jump-btn', { active: starFilter === s.stars }]"
-        :aria-pressed="starFilter === s.stars"
-        @click="starFilter = starFilter === s.stars ? 0 : s.stars; scrollToGrid()"
-      >
-        <span class="quick-pick-icon" aria-hidden="true"><IconLine v-for="n in s.stars" :key="n" name="star" /></span>
-        <span class="quick-pick-label">{{ s.stars }} sao</span>
-        <span class="quick-pick-count">{{ s.count }} sản phẩm</span>
-      </button>
-    </nav>
-
-    <!-- Catalog-First: Search, filter & full OCOP grid directly under Hero -->
-    <section ref="gridSection" class="block reveal">
-      <div class="controls">
-        <div class="search-row">
-          <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm sản phẩm OCOP…" aria-label="Tìm sản phẩm OCOP" />
-          <select v-model="sortBy" aria-label="Sắp xếp">
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc sản phẩm OCOP">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
+          <input
+            v-model="q"
+            type="search"
+            enterkeyhint="search"
+            class="catalog-search-input"
+            placeholder="Tìm sản phẩm OCOP…"
+            aria-label="Tìm sản phẩm OCOP"
+          />
+        </div>
+        <div class="catalog-filter-controls">
+          <select v-model="starFilterStr" class="catalog-select" aria-label="Lọc theo hạng sao">
+            <option v-for="opt in starFilterOptions" :key="opt.key" :value="opt.key">
+              {{ opt.key === '0' ? 'Mọi hạng sao' : opt.label }}
+            </option>
+          </select>
+          <select v-if="areaFilterOptions.length > 2" v-model="areaFilter" class="catalog-select" aria-label="Lọc theo khu vực">
+            <option v-for="opt in areaFilterOptions" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
+          </select>
+          <select v-model="seasonFilter" class="catalog-select" aria-label="Lọc theo tháng">
+            <option v-for="opt in seasonFilterOptions" :key="opt.key" :value="opt.key">
+              {{ opt.key === 'all' ? 'Mọi thời điểm' : opt.label }}
+            </option>
+          </select>
+          <select v-model="sortBy" class="catalog-select" aria-label="Sắp xếp">
             <option value="relevant">Phù hợp nhất</option>
             <option value="popular">Phổ biến</option>
             <option value="newest">Mới nhất</option>
             <option value="name">Tên A-Z</option>
           </select>
         </div>
-        <p class="control-label">Hạng sao</p>
-        <div :class="['star-filter-wrap', { 'star-filter-flash': starJustJumped }]">
-          <FilterChips
-            :filters="starFilterOptions"
-            :model-value="[starFilterStr]"
-            single-select
-            aria-label="Lọc theo hạng sao"
-            @update:model-value="v => starFilterStr = v[0] || '0'"
-          />
-        </div>
-        <template v-if="areaFilterOptions.length > 2">
-          <p class="control-label">Khu vực</p>
-          <FilterChips
-            :filters="areaFilterOptions"
-            :model-value="[areaFilter]"
-            single-select
-            aria-label="Lọc theo khu vực"
-            @update:model-value="v => areaFilter = v[0] || 'all'"
-          />
-        </template>
-        <p class="control-label">Theo tháng</p>
-        <FilterChips
-          :filters="seasonFilterOptions"
-          :model-value="[seasonFilter]"
-          single-select
-          aria-label="Lọc theo tháng"
-          @update:model-value="v => seasonFilter = v[0] || 'all'"
-        />
-        <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
-              <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="starFilterStr !== '0'" class="afl-chip">
-              <span class="afl-text">{{ starFilterStr }} sao</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc hạng sao" @click="starFilterStr = '0'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="areaFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ AREA_META[areaFilter]?.name || areaFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc khu vực" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="seasonFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">Tháng {{ seasonFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc tháng" @click="seasonFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} sản phẩm OCOP</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="result-bar">
-        <p class="result-meta" aria-live="polite">{{ filtered.length }} sản phẩm OCOP{{ sortBy !== 'relevant' ? ` · ${sortLabels[sortBy]}` : '' }}</p>
-        <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-          <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
-          <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
-        </div>
-      </div>
+    <section ref="gridSection" class="catalog-results block" aria-label="Danh sách sản phẩm OCOP">
       <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không thể tải sản phẩm OCOP" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-ocop')"><IconLine name="repeat" aria-hidden="true" /> Thử lại</button>
         </template>
       </EmptyState>
       <SkeletonGrid v-else-if="!data" :count="6" />
-      <div v-else-if="filtered.length" :class="viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric'">
-        <EntityCard v-for="e in visible" :key="e.id" :entity="e" :season-filter="seasonFilter" color-recipe="tri-region-v1" />
+      <div v-else-if="filtered.length" :class="viewMode === 'list' ? 'list-view' : 'grid'">
+        <EntityCard v-for="e in visible" :key="e.id" :entity="e" :season-filter="seasonFilter" />
       </div>
-      <EmptyState v-else icon-name="star" title="Không tìm thấy sản phẩm OCOP" message="Thử thay đổi hạng sao, khu vực hoặc tháng mùa vụ.">
+      <EmptyState v-else icon-name="star" title="Không tìm thấy sản phẩm OCOP" message="Thử thay đổi hạng sao hoặc tháng mùa vụ.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="fruit" /> Tất cả sản phẩm</NuxtLink>
@@ -134,55 +80,6 @@
         Xem thêm ({{ filtered.length - visibleCount }} còn lại)
       </button>
     </section>
-
-    <!-- Star-rank highlights below grid -->
-    <section v-if="fiveStarHighlights.length" class="block reveal ocop-band ocop-band--5" data-stagger="0">
-      <div class="section-head sediment-head">
-        <h2><IconLine name="star" /> Bậc 5 sao</h2>
-        <button type="button" class="see-all" @click="starFilter = 5; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
-      </div>
-      <p class="section-desc">Cấp quốc gia, sản phẩm tiêu biểu có chất lượng cao và tiềm năng xuất khẩu.</p>
-      <div class="scroll-row honor-roll" role="region" aria-label="Sản phẩm OCOP 5 sao" tabindex="0">
-        <EntityCard v-for="e in fiveStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <section v-if="fourStarHighlights.length" class="block reveal ocop-band ocop-band--4" data-stagger="1">
-      <div class="section-head sediment-head">
-        <h2>Bậc 4 sao</h2>
-        <button type="button" class="see-all" @click="starFilter = 4; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
-      </div>
-      <p class="section-desc">Cấp tỉnh, chất lượng ổn định, bao bì hoàn chỉnh và có nguồn gốc rõ ràng.</p>
-      <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 4 sao" tabindex="0">
-        <EntityCard v-for="e in fourStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <section v-if="threeStarHighlights.length" class="block reveal ocop-band ocop-band--3" data-stagger="2">
-      <div class="section-head sediment-head">
-        <h2>Bậc 3 sao</h2>
-        <button type="button" class="see-all" @click="starFilter = 3; scrollToGrid()">Xem tất cả <IconLine name="arrow-right" class="see-all-arrow" /></button>
-      </div>
-      <p class="section-desc">Mức cơ bản, đạt tiêu chuẩn an toàn thực phẩm và có nhãn mác rõ ràng.</p>
-      <div class="scroll-row" role="region" aria-label="Sản phẩm OCOP 3 sao" tabindex="0">
-        <EntityCard v-for="e in threeStarHighlights" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <!-- Editorial context below grid -->
-    <section v-once class="page-article editorial-body reveal">
-      <h2 class="sediment-head">OCOP là gì?</h2>
-      <p>OCOP (One Commune One Product, Mỗi xã Một sản phẩm) là chương trình quốc gia nhằm phát triển kinh tế nông thôn thông qua việc nâng cao chất lượng và giá trị sản phẩm địa phương. Mỗi xã, phường xác định một hoặc vài sản phẩm thế mạnh, được hỗ trợ chuẩn hóa quy trình sản xuất, bao bì, truy xuất nguồn gốc và kết nối thị trường.</p>
-
-      <h2 class="sediment-head">Hệ thống xếp hạng sao</h2>
-      <p>Sản phẩm OCOP được đánh giá theo thang 5 sao bởi hội đồng cấp tỉnh và trung ương. <strong>3 sao</strong> là mức cơ bản, đạt tiêu chuẩn an toàn thực phẩm và có nhãn mác rõ ràng. <strong>4 sao</strong> là cấp tỉnh, yêu cầu chất lượng ổn định, bao bì hoàn chỉnh, nguồn gốc rõ ràng và có khả năng mở rộng thị trường. <strong>5 sao</strong> là cấp quốc gia, dành cho sản phẩm tiêu biểu có tiềm năng xuất khẩu.</p>
-
-      <h2 class="sediment-head">OCOP 3 vùng tỉnh Vĩnh Long hợp nhất</h2>
-      <p>Ba vùng đất của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre, Trà Vinh trước 7-2025) thuộc nhóm dẫn đầu cả nước về số lượng sản phẩm OCOP, nhờ nguồn nguyên liệu nông nghiệp đa dạng. Khu vực Bến Tre (trước 7-2025) dẫn đầu với các sản phẩm từ dừa: dầu dừa nguyên chất, kẹo dừa, thạch dừa, mỹ phẩm từ dừa. Vùng Vĩnh Long nổi bật với bưởi Năm Roi, cam sành Tam Bình, gạch gốm Mang Thít. Khu vực Trà Vinh (trước 7-2025) đóng góp các đặc sản Khmer như bánh tét lá cẩm, dừa sáp và mắm prohok.</p>
-    </section>
-
-    <!-- Cross-links -->
-    <CatalogCrossLinks />
   </div>
 </template>
 
@@ -445,58 +342,7 @@ useHead(() => {
 /* .filter-status/.result-bar/.view-toggle/.vt-btn/.list-view moved to
    assets/css/catalog.css (was identical across du-lich/ocop/san-pham). */
 
-/* ══════════════════════════════════════════════════════════════════════
-   OCOP catalog styles — scoped star-rank ledger bands (5→4→3)
-   ══════════════════════════════════════════════════════════════════════ */
-
-.ledger-hero { position: relative; }
-
-/* Kicker */
-.catalog-hero-inner p.ledger-kicker {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-brand);
-  margin: 0 0 var(--space-2);
-}
-
-/* Stats row — same sediment-tick visual language as san-pham's, applied
-   identically so both pages still feel like one publication (§0 luận đề). */
-.ledger-stats { position: relative; }
-
-/* Star-rank quick-jump nav — compact, subordinate to the filter bar and grid */
-.star-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; border-bottom: 0; }
-.star-jump-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  min-height: 44px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
-  background: var(--card);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: var(--text-xs);
-  box-shadow: none;
-  transition: border-color .25s var(--ease-out), background .25s var(--ease-out), transform .25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.star-jump-btn:hover { border-color: color-mix(in srgb, var(--alluvial-gold) 45%, var(--border-liquid-glass)); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-.star-jump-btn:active { transform: scale(.96); }
-.star-jump-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.star-jump-btn.active { border-color: var(--color-action); background: rgba(var(--color-action-rgb), .08); box-shadow: 0 2px 10px rgba(var(--color-action-rgb), .25); }
-.star-jump-btn .quick-pick-icon { font-size: .85rem; }
-.star-jump-btn .quick-pick-label {
-  white-space: nowrap;
-  font-weight: var(--weight-semibold);
-}
-.star-jump-btn .quick-pick-count {
-  color: var(--muted);
-  font-size: var(--text-xs);
-  white-space: nowrap;
-}
+/* Clean Utility OCOP catalog styles */
 
 /* Descending star-ledger bands — Open Architectural Hairline Bands (Zero Card-in-Card):
    top rule weight + numeral size decrease 5→4→3 without 4-sided card wrappers around EntityCard. */

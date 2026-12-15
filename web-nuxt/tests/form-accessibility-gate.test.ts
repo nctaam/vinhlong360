@@ -112,7 +112,7 @@ describe('Form Accessibility & Live Region Quality Gate (Mốc 104)', () => {
       expect(caiDatContent).toContain('aria-label="Tải lên ảnh đại diện"')
       expect(caiDatContent).toContain('aria-label="Tải lên ảnh bìa"')
       expect(caiDatContent).toContain('aria-label="Số điện thoại"')
-      expect(caiDatContent).toContain('aria-label="Tên người dùng (username)"')
+      expect(caiDatContent).toContain('aria-label="Tên tài khoản"')
     })
 
     it('bảo đảm các ô mật khẩu và 2FA trong cài đặt có aria-label', () => {

@@ -172,7 +172,7 @@ import type { ImageDescriptor } from '~/types/image'
 import { describeEntityImages, describeEntityPlaceholder, normalizeEntityEditorialUpload } from '~/utils/imageDescriptors'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Duyệt tự học — Admin' })
+useHead({ title: 'Duyệt tự học - Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 const { confirmDialog } = useConfirm()

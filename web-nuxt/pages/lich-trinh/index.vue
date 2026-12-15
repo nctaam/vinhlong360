@@ -2,28 +2,10 @@
   <div class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Lịch trình' }]" :json-ld="true" />
 
-    <!-- Hero -->
-    <section class="catalog-hero cat-itinerary">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="calendar" /></span>
-        <div>
-          <h1 class="day-arc-title">Chọn một ngày ở Vĩnh Long</h1>
-          <p>Tự lập lịch trình theo thời gian, sở thích hoặc chọn lộ trình gợi ý có sẵn tại Vĩnh Long.</p>
-        </div>
-      </div>
-      <div v-if="itineraries?.length" class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="itineraries.length" class="stat-num" />
-          <span class="stat-label">lịch trình</span>
-        </div>
-        <template v-if="areaCounts.length > 1">
-          <div v-for="a in areaCounts" :key="a.key" class="stat-item">
-            <CountUp :value="a.count" class="stat-num" />
-            <span class="stat-label">{{ a.name }}</span>
-          </div>
-        </template>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>Lịch trình tham quan</h1>
+      <p>Tự lập lịch trình theo thời gian, sở thích hoặc chọn lộ trình gợi ý có sẵn tại Vĩnh Long.</p>
+    </header>
 
     <!-- Mode Tabs + Quick Saved Plans Trigger -->
     <div ref="studioSection" class="itin-mode-row">
@@ -101,7 +83,7 @@
     <!-- NEW: pace picker — "how much time do you have" before "which province" -->
     <section class="block band reveal">
       <div class="section-head">
-        <h2 class="sediment-head">Chọn theo thời lượng</h2>
+        <h2>Chọn theo thời lượng</h2>
       </div>
       <div class="pace-chips" role="group" aria-label="Lọc theo thời lượng">
         <button type="button" :class="['pace-chip', { active: paceFilter === 'all' }]" :aria-pressed="paceFilter === 'all'" @click="paceFilter = 'all'">Tất cả</button>
@@ -166,12 +148,12 @@
         <div v-if="paceFilter === 'all'" class="pace-shelves">
           <div v-for="shelf in paceShelves" :key="shelf.key" class="pace-shelf">
             <p class="pace-shelf-kicker"><IconLine :name="shelf.icon" aria-hidden="true" /> {{ shelf.label }}</p>
-            <div class="grid itin grid--asymmetric">
+            <div class="grid itin">
               <ItineraryCard v-for="it in shelf.items" :key="it.id" :itinerary="it" show-customize @customize="handleCustomizeItinerary" />
             </div>
           </div>
         </div>
-        <div v-else class="grid itin grid--asymmetric">
+        <div v-else class="grid itin">
           <ItineraryCard v-for="it in filtered" :key="it.id" :itinerary="it" show-customize @customize="handleCustomizeItinerary" />
         </div>
       </template>
@@ -429,21 +411,6 @@ useHead(() => ({
 .js-item:first-child { padding-inline-start: 0; border-inline-start: 0; }
 .js-emoji { font-size: var(--text-base); color: var(--color-brand); }
 
-/* Editorial hero stat-items: brand-tinted surface + accent border */
-.catalog-hero .stat-item {
-  background: rgba(var(--color-brand-rgb), .04);
-  border: 1px solid rgba(var(--color-brand-rgb), .2);
-  border-radius: var(--radius-control);
-  transition: background .3s var(--ease-out), transform .35s var(--ease-out-expo);
-}
-.catalog-hero .stat-item:hover {
-  background: rgba(var(--color-brand-rgb), .08);
-  transform: translateY(-2px);
-}
-.catalog-hero .stat-item:hover .stat-num { letter-spacing: .02em; }
-.dark .catalog-hero .stat-item { background: rgba(var(--color-brand-rgb), .08); }
-.dark .catalog-hero .stat-item:hover { background: rgba(var(--color-brand-rgb), .14); }
-
 /* Itinerary empty-state wrapper rhythm */
 .itin-empty { margin-top: var(--space-2); }
 
@@ -459,7 +426,7 @@ useHead(() => ({
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .saved-row .card:hover, .saved-row .card:active, .js-item:hover, .js-item:active,
-  .saved-cta .btn:active, .block-cta .btn:active, .catalog-hero .stat-item:hover,
+  .saved-cta .btn:active, .block-cta .btn:active,
   .pace-chip:hover, .pace-chip:active { transform: none; }
 }
 </style>

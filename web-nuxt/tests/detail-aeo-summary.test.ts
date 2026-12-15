@@ -40,14 +40,14 @@ describe('DetailAeoSummary — 30s Field Digest (AEO/GEO)', () => {
 
     expect(wrapper.find('[data-detail-aeo-summary]').exists()).toBe(true)
     expect(wrapper.attributes('data-material-accent')).toBe('clay')
-    expect(wrapper.text()).toContain('30s Thực địa · Góc nhìn Bản địa')
+    expect(wrapper.text()).toContain('Tóm tắt nhanh')
     expect(wrapper.text()).toContain('Vương quốc đỏ nghìn lò gạch.')
     expect(wrapper.text()).toContain('Thời điểm vàng')
     expect(wrapper.text()).toContain('07:00 - 17:00')
     expect(wrapper.text()).toContain('Cách tiếp cận')
     expect(wrapper.text()).toContain('kênh Thầy Cai')
     expect(wrapper.text()).toContain('2 giờ · Miễn phí tham quan')
-    expect(wrapper.text()).toContain('Mẹo người bản địa')
+    expect(wrapper.text()).toContain('Lưu ý khi đến')
     expect(wrapper.text()).toContain('nắng xiên vào miệng lò')
   })
 
@@ -63,7 +63,7 @@ describe('DetailAeoSummary — 30s Field Digest (AEO/GEO)', () => {
     expect(wrapper.text()).not.toContain('Thời điểm vàng')
     expect(wrapper.text()).not.toContain('Cách tiếp cận')
     expect(wrapper.text()).not.toContain('Thời lượng & Chi phí')
-    expect(wrapper.text()).not.toContain('Mẹo người bản địa')
+    expect(wrapper.text()).not.toContain('Lưu ý khi đến')
   })
 
   it('avoids repeating full description when entity.summary is already present and highlight is absent', async () => {

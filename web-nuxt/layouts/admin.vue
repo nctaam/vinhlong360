@@ -20,7 +20,7 @@
       <div class="admin-sidebar-head">
         <NuxtLink class="admin-brand" to="/admin">
           <span class="logo">vinhlong<span class="dot">360</span></span>
-          <small v-if="!sidebarCollapsed || mobileSidebarOpen">Bàn điều phối</small>
+          <small v-if="!sidebarCollapsed || mobileSidebarOpen">Bảng điều khiển</small>
         </NuxtLink>
         <button type="button" class="sidebar-toggle" :aria-label="sidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'" @click="sidebarCollapsed = !sidebarCollapsed">
           <IconLine :name="sidebarCollapsed ? 'panel-left-open' : 'panel-left-close'" />
@@ -64,8 +64,8 @@
         <div v-if="user" class="admin-user-info">
           <div class="admin-user-avatar">{{ user.display_name?.[0] || 'A' }}</div>
           <div class="admin-user-meta">
-            <span class="admin-user-name">{{ user.display_name || 'Admin' }}</span>
-            <span class="admin-user-role">{{ user.role }}</span>
+            <span class="admin-user-name">{{ user.display_name || 'Quản trị viên' }}</span>
+            <span class="admin-user-role">{{ formatAdminRole(user.role) }}</span>
           </div>
         </div>
         <NuxtLink to="/" class="back-link"><IconLine name="arrow-left" /> Về trang chủ</NuxtLink>
@@ -173,6 +173,19 @@ async function loadBadges() {
   } catch { /* ignore */ }
 }
 
+const ADMIN_ROLE_LABELS: Record<string, string> = {
+  superadmin: 'Quản trị cấp cao',
+  admin: 'Quản trị viên',
+  editor: 'Biên tập viên',
+  moderator: 'Kiểm duyệt viên',
+  operator: 'Điều phối viên',
+}
+
+function formatAdminRole(role?: string | null): string {
+  const key = String(role || '').trim().toLowerCase()
+  return ADMIN_ROLE_LABELS[key] || 'Quản trị viên'
+}
+
 const currentKind = computed(() => {
   const value = route.query.kind
   return Array.isArray(value) ? value[0] || '' : String(value || '')
@@ -276,7 +289,7 @@ useSeoMeta({
 .admin-brand:active { opacity: .6; }
 .admin-brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: calc(var(--radius-control) / 2); }
 .admin-brand .logo { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
-.admin-brand .dot { color: var(--color-material-amber); }
+.admin-brand .dot { color: var(--color-admin-brand); }
 .admin-brand small {
   display: block; font-size: var(--text-2xs); opacity: .45; margin-top: 1px;
   letter-spacing: 2.5px; text-transform: uppercase;
@@ -557,10 +570,10 @@ useSeoMeta({
 .admin-refresh:disabled { opacity: var(--opacity-disabled); cursor: default; }
 .refresh-spin { display: inline-block; animation: admin-spin .6s linear infinite; }
 
-.admin-head-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); padding: var(--space-4) var(--space-5); background: linear-gradient(135deg, rgba(var(--color-brand-rgb), .04) 0%, rgba(var(--color-action-rgb), .04) 100%); border: .5px solid var(--line); border-radius: var(--radius-sheet); }
+.admin-head-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); padding: var(--space-4) var(--space-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-surface); }
 .admin-head-row h1 { margin: 0; font-size: var(--text-xl); }
 .admin-head-row p { margin: var(--space-1) 0 0; color: var(--muted); font-size: var(--text-sm); }
-.dark .admin-head-row { background: linear-gradient(135deg, rgba(var(--color-brand-rgb), .06) 0%, rgba(var(--white-rgb),.02) 100%); }
+.dark .admin-head-row { background: var(--card); border-color: var(--line); }
 .admin-muted { color: var(--muted); }
 .admin-td-muted { font-size: .82rem; color: var(--muted); }
 .admin-td-id { font-size: .75rem; color: var(--muted); max-width: 120px; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); }

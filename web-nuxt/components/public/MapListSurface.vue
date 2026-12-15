@@ -52,20 +52,11 @@
             <div class="map-result-row__copy">
               <NuxtLink :to="entityPath(result.id)" class="map-result-row__title" @click="selectFromList(result.id)">{{ result.name }}</NuxtLink>
               <p class="map-result-row__address">{{ resultAddress(result) }}</p>
-              <div class="map-result-row__evidence">
-                <SourceMark
-                  :tier="resultSourceTier(result)"
-                  compact
-                  :source-title="resultSourceTitle(result)"
-                  :source-url="resultSourceUrl(result)"
-                  :verified-at="resultVerifiedAt(result)"
-                />
-                <FreshnessLine
-                  v-if="resultUpdatedLabel(result)"
-                  :status="resultFreshness(result)"
-                  :updated-label="resultUpdatedLabel(result)"
-                />
-              </div>
+              <FreshnessLine
+                v-if="result.source_freshness?.freshness_status === 'stale'"
+                status="stale"
+                :updated-label="String(result.source_freshness?.updated_at || '').slice(0, 10)"
+              />
             </div>
           </slot>
           <span v-if="result.id === selectedId" class="map-result-row__selected">Đang chọn</span>

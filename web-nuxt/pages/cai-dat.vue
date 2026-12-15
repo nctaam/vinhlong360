@@ -76,10 +76,10 @@
         </div>
 
         <div class="sf-field sf-readonly-group">
-          <span class="sf-label">Username <span class="sf-hint">(không thể thay đổi)</span></span>
+          <span class="sf-label">Tên tài khoản <span class="sf-hint">(không thể thay đổi)</span></span>
           <div class="sf-username-row">
             <span class="sf-username-prefix">vinhlong360.vn/nguoi-dung/</span>
-            <input type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || '—'" readonly tabindex="0" autocomplete="username" aria-label="Tên người dùng (username)" />
+            <input type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || '—'" readonly tabindex="0" autocomplete="username" aria-label="Tên tài khoản" />
           </div>
         </div>
 
@@ -105,7 +105,7 @@
         </label>
 
         <label class="sf-field">
-          <span class="sf-label">Thông tin liên hệ <span class="sf-hint">— Zalo, Facebook, v.v.</span></span>
+          <span class="sf-label">Thông tin liên hệ <span class="sf-hint">(Zalo, Facebook, v.v.)</span></span>
           <textarea v-model="contactInfo" class="sf-input sf-textarea" maxlength="500" rows="2" placeholder="Zalo: 0901234567, Facebook: facebook.com/ten-cua-ban"></textarea>
         </label>
 
@@ -156,7 +156,7 @@
         <h2>Xác thực 2 bước (2FA)</h2>
         <div v-if="twoFALoading" class="sf-loading" role="status" aria-label="Đang tải trạng thái 2FA"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <template v-else-if="recoveryCodes.length">
-          <p class="sf-hint">Lưu các mã khôi phục này ở nơi an toàn — mỗi mã dùng một lần khi mất thiết bị.</p>
+          <p class="sf-hint">Lưu các mã khôi phục này ở nơi an toàn, mỗi mã dùng một lần khi mất thiết bị.</p>
           <ul class="recovery-list"><li v-for="c in recoveryCodes" :key="c"><code>{{ c }}</code></li></ul>
           <div class="rc-actions">
             <button type="button" class="btn btn-secondary btn-sm" @click="copyRecoveryCodes">Sao chép</button>
@@ -227,7 +227,7 @@
         <div v-else-if="loginHistory.length" class="sessions-list">
           <div v-for="h in loginHistory" :key="h.id" :class="['session-item', { 'login-fail': !h.success }]">
             <div class="session-info">
-              <span class="session-ua">{{ h.method === 'otp' ? 'OTP' : 'Mật khẩu' }} — {{ h.success ? 'Thành công' : 'Thất bại' }}</span>
+              <span class="session-ua">{{ h.method === 'otp' ? 'OTP' : 'Mật khẩu' }} · {{ h.success ? 'Thành công' : 'Thất bại' }}</span>
               <span class="sf-hint">{{ h.ip }} &middot; {{ timeAgo(h.created_at) }}</span>
             </div>
             <IconLine :class="h.success ? 'login-ok' : 'login-bad'" :name="h.success ? 'check' : 'x'" aria-hidden="true" />
@@ -397,7 +397,7 @@
       <h2>Bài viết đã ẩn</h2>
       <p class="sf-hint sf-hint-spaced">
         Những bài bạn đã ẩn sẽ không xuất hiện trong bảng tin cộng đồng của bạn nữa.
-        Đây là lựa chọn riêng của bạn — người khác vẫn thấy bài bình thường.
+        Đây là lựa chọn riêng của bạn, người khác vẫn thấy bài bình thường.
       </p>
       <div v-if="hiddenLoading && !hiddenPosts.length" class="sf-loading" role="status"><div class="spinner spinner-sm"></div> Đang tải…</div>
       <div v-else-if="hiddenError && !hiddenPosts.length" class="sf-hint" role="alert">
@@ -459,7 +459,7 @@
         <div class="danger-item">
           <div>
             <strong>Vô hiệu hóa tài khoản</strong>
-            <p class="sf-hint">Tạm khóa — đăng nhập lại bằng OTP để kích hoạt.</p>
+            <p class="sf-hint">Tạm khóa tài khoản, đăng nhập lại bằng OTP để kích hoạt.</p>
           </div>
           <button type="button" class="btn btn-ghost btn-danger-text" @click="deactivate">Vô hiệu hóa</button>
         </div>
@@ -509,9 +509,9 @@ function setColorMode(mode: AccessibilityTheme) {
   accessibility.setProfile({ theme: mode })
 }
 useSeoMeta({
-  title: 'Cài đặt — Quầy tiếp tân — vinhlong360',
+  title: 'Cài đặt - vinhlong360',
   description: 'Quản lý tài khoản cá nhân, bảo mật hai lớp, quyền riêng tư và tùy chỉnh giao diện trên vinhlong360.',
-  ogTitle: 'Cài đặt — vinhlong360',
+  ogTitle: 'Cài đặt - vinhlong360',
   ogDescription: 'Quản lý tài khoản cá nhân trên vinhlong360.',
   ogUrl: () => canonicalUrl('/cai-dat'),
   twitterCard: 'summary_large_image',
@@ -736,13 +736,7 @@ onUnmounted(() => {
 <style scoped>
 .settings-page { max-width: 920px; margin: 0 auto; }
 
-/* Local page masthead eyebrow — small-caps dateline + hairline tick, matches
-   the site's area/ward eyebrow pattern but scoped here (not promoted global). */
-.dateline-eyebrow {
-  display: flex; align-items: center; gap: .4rem; margin: 0 0 .35rem;
-  font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700;
-  text-transform: uppercase; letter-spacing: .06em; color: var(--ink-700);
-}
+.dateline-eyebrow { display: flex; align-items: center; gap: .4rem; margin: 0 0 .35rem; font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-700); }
 .dateline-eyebrow::before { content: ""; width: 14px; height: 1.5px; background: var(--color-brand); flex-shrink: 0; }
 
 .settings-title { font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-xl); margin: 0 0 .4rem; }
@@ -751,11 +745,20 @@ onUnmounted(() => {
 .settings-hash-anchors span { position: absolute; top: -96px; width: 1px; height: 1px; }
 .settings-card, .settings-guest {
   padding: 1.5rem;
-  border: 1px solid var(--border-liquid-glass, var(--line));
-  box-shadow: var(--shadow-card-ambient);
-  transition: box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  transition: border-color var(--duration-normal) var(--ease-out);
 }
-.settings-card:hover { box-shadow: var(--shadow-card-hover); }
+.settings-guest {
+  max-width: 34rem;
+  margin: var(--space-8) auto;
+  text-align: center;
+}
+.settings-guest .btn {
+  display: inline-flex;
+  margin-inline: auto;
+}
+.settings-card:hover { border-color: var(--color-action); }
 .settings-guest h1 { margin: 0 0 1.25rem; font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-xl); }
 .settings-guest p { color: var(--ink-700); margin-bottom: 1rem; }
 .privacy-cert-header { margin-bottom: var(--space-4); }
@@ -773,12 +776,8 @@ onUnmounted(() => {
 .privacy-controls-divider { border-top: 1px solid var(--line); padding-top: var(--space-4); margin-bottom: var(--space-3); }
 .privacy-controls-divider h3 { font-size: var(--text-base); margin: 0; font-weight: 600; }
 
-/* ── Tabs ── */
-.settings-tabs {
-  display: flex; gap: var(--space-2); margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--line); padding-bottom: 0;
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-}
+.settings-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
+@media (max-width: 768px) { .settings-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .settings-tabs::-webkit-scrollbar { display: none; } }
 .settings-tab {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px;

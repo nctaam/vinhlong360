@@ -190,9 +190,9 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
 
       const webpage = homeGraph['@graph'].find((n: any) => n['@type'] === 'WebPage')
       expect(webpage).toBeDefined()
+      expect(webpage.speakable.cssSelector).toContain('h1')
       expect(webpage.speakable.cssSelector).toContain('.hero-lead')
-      expect(webpage.speakable.cssSelector).toContain('.catalog-aeo-plaque__title')
-      expect(webpage.speakable.cssSelector).toContain('.catalog-aeo-plaque__dek')
+      expect(webpage.speakable.cssSelector).toContain('.home-section-sub')
 
       const dataset = homeGraph['@graph'].find((n: any) => n['@type'] === 'Dataset')
       expect(dataset).toBeDefined()
@@ -212,7 +212,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       const index = doc('pages/index.vue')
       expect(index).toContain('buildHomeSchemaGraph')
       expect(index).not.toContain('<CatalogAeoPlaque')
-      expect(index).toContain('<HomeCommunityFeed')
+      expect(index).not.toContain('<HomeCommunityFeed')
       expect(index).not.toContain('<HomeContinuation')
       const lines = index.split('\n').length
       expect(lines).toBeLessThan(1100)
@@ -792,7 +792,6 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(amThuc).toContain("twitterCard: 'summary_large_image'")
       expect(amThuc).toContain('buildCuisineCatalogSchemaGraph')
       expect(amThuc).toContain('<CatalogFaqAccordion')
-      expect(amThuc).toContain('<NuxtLink v-for="dish in signatureHighlights"')
       expect(amThuc).not.toContain('areaFilter')
       expect(amThuc).not.toContain('cuisine-tile-icon')
 

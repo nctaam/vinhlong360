@@ -20,12 +20,9 @@ describe('Adversarial Verification: Editorial Design, Ergonomics & Terroir Archi
   // TASK 1: Responsive Layout Breakpoint Stress-Testing
   // ──────────────────────────────────────────────────────────────────────────
   describe('Task 1: Responsive Layout Breakpoint Stress-Testing', () => {
-    it('verifies Lead Hero Card span-2 is strictly guarded by @container (min-width: 48rem)', () => {
-      const cardsMatch = cardsCss.match(/@container\s*\((?:min-width:\s*48rem)\)\s*\{[\s\S]*?\.grid--asymmetric\s*>\s*\.card:first-child[\s\S]*?grid-column:\s*span\s*2[\s\S]*?\}/)
-      expect(cardsMatch, 'cards.css must wrap grid--asymmetric span 2 in min-width: 48rem container query').not.toBeNull()
-
-      const catalogMatch = catalogCss.match(/@container\s*(?:catalog-results\s*)?\((?:min-width:\s*48rem)\)\s*\{[\s\S]*?\.catalog-result-surface:not\(\.list-view\)\s*>\s*\.catalog-result-item:first-child[\s\S]*?grid-column:\s*span\s*2[\s\S]*?\}/)
-      expect(catalogMatch, 'catalog.css must wrap catalog-result-surface span 2 in min-width: 48rem container query').not.toBeNull()
+    it('enforces uniform 4:3 Clean Utility grid without span-2 card distortion', () => {
+      expect(cardsCss).not.toContain('.grid--asymmetric')
+      expect(catalogCss).not.toMatch(/\.catalog-result-item:nth-child\(7n \+ 1\)/)
     })
 
     it('verifies mobile viewports (< 48rem) collapse to single column without overflow or span-2 blowouts', () => {
@@ -36,7 +33,7 @@ describe('Adversarial Verification: Editorial Design, Ergonomics & Terroir Archi
       expect(strippedCards).not.toMatch(/grid-column:\s*span\s*2/)
     })
 
-    it('verifies all 5 core catalog pages employ .grid--asymmetric for asymmetric magazine flow', () => {
+    it('verifies all 5 core catalog pages employ unified Clean Utility .grid and .catalog-sticky-bar', () => {
       const catalogPages = [
         { name: 'du-lich.vue', content: duLichVue },
         { name: 'am-thuc.vue', content: amThucVue },
@@ -46,7 +43,8 @@ describe('Adversarial Verification: Editorial Design, Ergonomics & Terroir Archi
       ]
 
       for (const page of catalogPages) {
-        expect(page.content, `${page.name} must declare grid--asymmetric`).toContain('grid--asymmetric')
+        expect(page.content, `${page.name} must use uniform grid`).not.toContain('grid--asymmetric')
+        expect(page.content, `${page.name} must use .catalog-sticky-bar`).toContain('catalog-sticky-bar')
       }
     })
 

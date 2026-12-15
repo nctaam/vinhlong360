@@ -7,12 +7,12 @@ function readPage(relPath: string): string {
 }
 
 describe('Secondary Discovery Hubs — AEO Plaque & Visual Depth (Moc 125)', () => {
-  it('streamlines san-pham.vue by removing boilerplate CatalogAeoPlaque while preserving PGI editorial & schema', () => {
+  it('streamlines san-pham.vue with Clean Utility catalog header and FAQ schema', () => {
     const product = readPage('pages/san-pham.vue')
     const helper = readPage('composables/useSeoHelpers.ts')
     expect(product).not.toContain('<CatalogAeoPlaque')
-    expect(product).toContain('Đặc sản vùng sông nước')
-    expect(product).toContain('bưởi Năm Roi')
+    expect(product).toContain('catalog-sticky-bar')
+    expect(product).toContain('PRODUCT_CATALOG_FAQS')
     expect(helper).toMatch(/buildProductCatalogSchemaGraph[\s\S]*?\.catalog-aeo-plaque__title/)
     expect(helper).toMatch(/buildProductCatalogSchemaGraph[\s\S]*?\.catalog-aeo-plaque__dek/)
   })
@@ -47,9 +47,9 @@ describe('Secondary Discovery Hubs — AEO Plaque & Visual Depth (Moc 125)', () 
     }
   })
 
-  it('ensures season-ring and lunar tide widgets meet touch target >= 44px', () => {
+  it('uses compact Clean Utility month selector and lunar tide badge', () => {
     const seasonVue = readPage('pages/theo-mua.vue')
-    expect(seasonVue).toContain('season-ring')
+    expect(seasonVue).toContain('catalog-sticky-bar')
     expect(seasonVue).toContain('MekongWaterBadge')
   })
 })

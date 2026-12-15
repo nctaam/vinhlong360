@@ -201,7 +201,7 @@ interface InfoReportsResponse {
   open?: number
 }
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Báo cáo — Admin' })
+useHead({ title: 'Báo cáo - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

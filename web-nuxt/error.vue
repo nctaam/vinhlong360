@@ -66,7 +66,7 @@
       <ClientOnly>
         <OfflineTerroirPanel
           v-model:open="showOfflinePanel"
-          :is-offline="true"
+          :is-offline="false"
           @close="showOfflinePanel = false"
         />
       </ClientOnly>

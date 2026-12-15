@@ -7,8 +7,8 @@
     <div class="cover cover-img" :class="{ 'cover-generated': !activeDescriptor.url || imgError, [`cat-${typeMeta.cat}`]: true }" :style="(!activeDescriptor.url || imgError) ? { backgroundImage: placeholderBg } : undefined">
       <template v-if="activeDescriptor.url && !imgError">
         <NuxtLink :to="cardPath" class="card-cover-link" tabindex="-1" aria-hidden="true">
-          <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="267" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
-          <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="267" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+          <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+          <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
         </NuxtLink>
       </template>
       <template v-else>
@@ -27,46 +27,23 @@
           <span v-for="(_, i) in allDescriptors.slice(0, 5)" :key="i" :class="['card-dot', { active: i === activeSlide }]" />
         </div>
       </template>
+      <span v-if="singleTag" :class="['card-tag', `card-tag--${singleTag.tone}`]">
+        {{ singleTag.label }}
+      </span>
       <span class="cover-disclosure" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
         <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
       </span>
       <ClientOnly><SaveButton class="card-save" :entity="entity" size="sm" /></ClientOnly>
     </div>
     <NuxtLink :to="cardPath" class="card-b card-body-link">
-      <span class="card-dateline">{{ dateline }}</span>
-      <SourceMark
-        v-if="colorRecipe === 'tri-region-v1'"
-        :tier="sourceTier"
-        :source-title="sourceTitle"
-        :source-url="sourceUrl"
-        :verified-at="verifiedAt"
-        compact
-      />
-      <h3 class="card-name">{{ entity.name }}</h3>
-      <span class="card-rule" aria-hidden="true"></span>
-      <p class="summary card-teaser">{{ storyTeaser }}</p>
-      <p v-if="placeName" class="place">{{ placeName }}</p>
-      <div v-if="cardMeta" class="card-meta">
-        <span v-if="cardMeta.price" class="cm-item"><IconLine name="tag" /> {{ cardMeta.price }}</span>
-        <span v-if="cardMeta.hours" class="cm-item"><IconLine name="clock" /> {{ cardMeta.hours }}</span>
-        <span v-if="cardMeta.access" class="cm-item"><IconLine name="car" /> {{ cardMeta.access }}</span>
+      <div class="card-identity">
+        <h3 class="card-name">{{ entity.name }}</h3>
+        <p v-if="placeName" class="place">
+          <IconLine name="pin" class="card-place-icon" aria-hidden="true" />
+          <span>{{ placeName }}</span>
+        </p>
       </div>
-      <div v-if="ratingDisplay" class="card-rating">
-        <span class="cr-stars" aria-hidden="true"><IconLine v-for="s in ratingDisplay.full" :key="s" name="star" />{{ ratingDisplay.half }}</span>
-        <span class="cr-score">{{ ratingDisplay.score }}</span>
-        <span class="cr-count">({{ ratingDisplay.count }})</span>
-      </div>
-      <div v-if="amenityIcons.length" class="card-amenities" :aria-label="amenityIcons.map(a => a.label).join(', ') + (amenityExtra > 0 ? ` và ${amenityExtra} tiện ích khác` : '')">
-        <span v-for="a in amenityIcons" :key="a.key" class="ca-icon" :title="a.label" aria-hidden="true"><IconLine :name="a.icon" /></span>
-        <span v-if="amenityExtra > 0" class="ca-more" :title="`${amenityExtra} tiện ích khác`">+{{ amenityExtra }}</span>
-      </div>
-      <div v-if="primaryBadge" class="badges">
-        <span v-if="primaryBadge.kind === 'heritage'" class="badge heritage"><IconLine name="shield-check" /> {{ primaryBadge.label }}</span>
-        <span v-else-if="primaryBadge.kind === 'ocop'" :class="['badge', 'ocop', { 'ocop-5': ocopTier === 5, 'ocop-4': ocopTier === 4, 'ocop-3': ocopTier === 3 }]"><IconLine name="star" /> {{ primaryBadge.label }}</span>
-        <span v-else-if="primaryBadge.kind === 'peak'" class="badge peak"><span class="peak-dot" aria-hidden="true"></span> Đang mùa {{ peakLabel }}</span>
-        <span v-else-if="primaryBadge.kind === 'season'" class="badge season">{{ primaryBadge.label }}</span>
-        <span v-else-if="primaryBadge.kind === 'new'" class="badge new-badge">Mới</span>
-      </div>
+      <p v-if="storyTeaser" class="summary card-teaser">{{ storyTeaser }}</p>
     </NuxtLink>
   </article>
 </template>
@@ -74,28 +51,17 @@
 <script lang="ts">
 const ID_TOKEN_RE = /[^A-Za-z0-9_-]+/g
 const PARAGRAPH_SPLIT_RE = /\n\s*\n/
-
-const AMENITY_ICONS: Record<string, { icon: string; label: string }> = {
-  wifi: { icon: 'wind', label: 'Wi-Fi' },
-  free_entry: { icon: 'tag', label: 'Miễn phí' },
-  kid_friendly: { icon: 'users', label: 'Phù hợp trẻ nhỏ' },
-  wheelchair: { icon: 'compass', label: 'Lối đi xe lăn' },
-  pet_friendly: { icon: 'heart', label: 'Đón thú cưng' },
-  air_conditioned: { icon: 'wind', label: 'Máy lạnh' },
-  restroom: { icon: 'building', label: 'Nhà vệ sinh' },
-  photography: { icon: 'camera', label: 'Điểm chụp ảnh' },
-}
 </script>
 
 <script setup lang="ts">
-import { ocopBadgeLabel, ocopStars } from '~/utils/ocop'
+import { ocopBadgeLabel } from '~/utils/ocop'
 import { TYPE_META } from '~/composables/useConstants'
 import { isYearRound, seasonText, relevanceScore } from '~/composables/useSeason'
 import { generateCategoryPlaceholder, generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
-import { entityStoryTeaser, entityDateline } from '~/composables/useEntityStory'
+import { entityStoryTeaser } from '~/composables/useEntityStory'
 import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
 import type { ImageDescriptor } from '~/types/image'
-import { resolveRegionalAccent, resolveSourceTier } from '~/utils/regionalColor'
+import { resolveRegionalAccent } from '~/utils/regionalColor'
 import { useId } from 'vue'
 
 const props = defineProps<{
@@ -123,15 +89,13 @@ function checkHydratedBrokenImg() {
   }
 }
 onMounted(() => { checkHydratedBrokenImg() })
+
 const cardPath = computed(() => entityPath(props.entity.id))
 const typeMeta = computed(() => TYPE_META[props.entity.type] || { label: props.entity.type, cat: 'place' })
 const cardMaterialAccent = computed(() => props.colorRecipe === 'tri-region-v1'
   ? resolveRegionalAccent(props.entity.type)
   : undefined)
-const sourceTier = computed(() => resolveSourceTier(props.entity.quality?.source_tier || props.entity.source_freshness?.source_tier))
-const sourceTitle = computed(() => (props.entity.quality?.source_title || props.entity.source_freshness?.source_title || '') as string)
-const sourceUrl = computed(() => (props.entity.quality?.source_url || props.entity.source_freshness?.source_url || '') as string)
-const verifiedAt = computed(() => (props.entity.quality?.verified_at || props.entity.source_freshness?.verified_at || '') as string)
+
 const allDescriptors = computed<ImageDescriptor[]>(() => {
   const descriptors = describeEntityImages(props.entity)
   return descriptors.length ? descriptors : [describeEntityPlaceholder(props.entity)]
@@ -141,19 +105,21 @@ const displayDescriptor = computed(() => imgError.value ? describeEntityPlacehol
 const disclosureInstance = useId().replace(ID_TOKEN_RE, '-')
 const entityToken = computed(() => String(props.entity.id || 'entity').replace(ID_TOKEN_RE, '-'))
 const activeDisclosureId = computed(() => `entity-card-${entityToken.value}-${disclosureInstance}-${activeSlide.value}`)
-// Deterministic per-entity placeholder (no real photos exist yet) — seeded by id.
 const placeholderBg = computed(() => generateCategoryPlaceholder(props.entity.id, typeMeta.value.cat))
 const placeholderSvg = computed(() => generateCategoryIcon(typeMeta.value.cat))
 const isRemote = computed(() => typeof activeDescriptor.value.url === 'string' && isRemoteUrl(activeDescriptor.value.url))
+
 watch(activeSlide, () => { imgError.value = false })
 watch(allDescriptors, () => {
   if (activeSlide.value >= allDescriptors.value.length) activeSlide.value = 0
   imgError.value = false
 }, { deep: true })
+
 const isYearRoundSeason = computed(() => !props.entity.season || isYearRound(props.entity.season))
 const seasonLabel = computed(() => seasonText(props.entity.season))
 const placeName = computed(() => props.entity.placeName || props.entity.place_name || '')
 const isPeak = computed(() => props.seasonFilter && relevanceScore(props.entity, props.seasonFilter) === 4)
+
 const cardSummary = computed(() => {
   const desc = props.entity.description
   if (desc && typeof desc === 'string') {
@@ -163,71 +129,35 @@ const cardSummary = computed(() => {
   return props.entity.summary || ''
 })
 const storyTeaser = computed(() => entityStoryTeaser(props.entity) || cardSummary.value)
-const dateline = computed(() => entityDateline(props.entity, typeMeta.value.label))
-const cardMeta = computed(() => {
-  const a = props.entity.attributes
-  if (!a) return null
-  const price = a.price || a.admission || a.fee || a.price_range || a.ticket_price || null
-  const hours = a.hours || a.opening_hours || null
-  const access = a.vehicle_access || a.road_access || null
-  return (price || hours || access) ? { price, hours, access } : null
-})
-const allAmenities = computed(() => {
-  const badges = props.entity.attributes?.amenity_badges
-  if (!Array.isArray(badges) || !badges.length) return []
-  return badges.map((k: string) => {
-    const meta = AMENITY_ICONS[k]
-    return meta ? { key: k, ...meta } : null
-  }).filter(Boolean) as { key: string; icon: string; label: string }[]
-})
-const amenityIcons = computed(() => allAmenities.value.slice(0, 3))
-const amenityExtra = computed(() => Math.max(0, allAmenities.value.length - 3))
-// `attributes.ocop` là VĂN XUÔI tự do, không phải số: parseInt cũ trả 0 cho gần
-// như mọi sản phẩm, và huy hiệu in nguyên chuỗi thô — có entity ra tận 56 ký tự
-// mang danh mục sản phẩm của công ty KHÁC. Luật đầy đủ + bộ lọc §1.7 ở
-// ~/utils/ocop.ts; huy hiệu này hiện trên mọi trang danh mục nên nó là bề mặt
-// rộng nhất của lỗi.
-const ocopTier = computed(() => ocopStars(props.entity as any))
+
 const ocopBadge = computed(() => ocopBadgeLabel(props.entity as any))
 const heritageBadge = computed(() => {
   const h = props.entity.attributes?.heritage_level
-  return typeof h === 'string' && h.trim() ? h.trim() : null
-})
-const isNew = computed(() => {
-  const u = props.entity.updatedAt
-  if (!u) return false
-  const diff = Date.now() - new Date(u).getTime()
-  return diff > 0 && diff < 14 * 86400000
+  if (typeof h !== 'string' || !h.trim()) return null
+  const clean = h.trim().replace(/\s*\(.*?\)\s*/g, '').trim()
+  if (clean.length <= 26) return clean
+  return `${clean.slice(0, 24).replace(/\s+\S*$/, '')}…`
 })
 const peakLabel = computed(() => {
   const sf = props.seasonFilter
   if (!sf || sf === 'all') return ''
-  if (sf === 'flood') return 'nước nổi'
-  return `T${sf}`
+  if (sf === 'flood') return 'Mùa nước nổi'
+  return `Tháng ${sf}`
 })
-const primaryBadge = computed<{ kind: 'heritage' | 'ocop' | 'peak' | 'season' | 'new'; label?: string } | null>(() => {
-  if (heritageBadge.value) return { kind: 'heritage', label: heritageBadge.value }
-  if (ocopBadge.value) return { kind: 'ocop', label: ocopBadge.value }
-  if (isPeak.value && peakLabel.value) return { kind: 'peak' }
-  if (seasonLabel.value && !isYearRoundSeason.value) return { kind: 'season', label: seasonLabel.value }
-  if (isNew.value) return { kind: 'new' }
+
+const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' } | null>(() => {
+  if (ocopBadge.value) return { label: ocopBadge.value, tone: 'ocop' }
+  if (isPeak.value && peakLabel.value) return { label: peakLabel.value, tone: 'accent' }
+  if (heritageBadge.value) return { label: heritageBadge.value, tone: 'accent' }
+  if (seasonLabel.value && !isYearRoundSeason.value) return { label: seasonLabel.value, tone: 'neutral' }
+  if (typeMeta.value?.label) return { label: typeMeta.value.label, tone: 'neutral' }
   return null
-})
-const ratingDisplay = computed(() => {
-  const a = props.entity.attributes
-  const r = parseFloat(a?.rating)
-  const c = parseInt(a?.review_count) || 0
-  if (!r || r <= 0 || c < 1) return null
-  const full = Math.floor(r)
-  const half = r - full >= 0.5 ? '½' : ''
-  return { full, half, score: r.toFixed(1), count: c }
 })
 </script>
 
 <style scoped>
 :deep(.card) { contain: content; }
-/* 3:2 aspect ratio for card images */
-.cover-img { aspect-ratio: 3 / 2; height: auto; }
+.cover-img { aspect-ratio: 4 / 3; height: auto; }
 .card-cover-link {
   position: absolute;
   inset: 0;
@@ -238,25 +168,79 @@ const ratingDisplay = computed(() => {
 }
 .card .card-cover-link:focus-visible,
 .card .card-body-link:focus-visible {
-  outline: 2px solid var(--catalog-legacy-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: -2px;
-}
-.card[data-color-recipe='tri-region-v1'] :is(.card-cover-link, .card-body-link):focus-visible {
-  outline-color: var(--color-focus);
 }
 .card-body-link {
   color: inherit;
   text-decoration: none;
 }
-/* Heart pop animation */
+.card-tag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  pointer-events: none;
+  max-width: calc(100% - 68px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.card-tag--ocop {
+  background: var(--badge-ocop-bg);
+  color: var(--color-success);
+  border-color: color-mix(in srgb, var(--color-success) 30%, transparent);
+}
+.card-tag--accent {
+  background: var(--color-surface);
+  color: var(--color-action);
+  border-color: color-mix(in srgb, var(--color-action) 30%, transparent);
+}
+.card-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-name {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-base);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-place-icon {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+.card-teaser {
+  color: var(--color-text-muted);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
 @keyframes heart-pop {
   0% { transform: scale(1); }
-  50% { transform: scale(1.25); }
+  50% { transform: scale(1.2); }
   100% { transform: scale(1); }
 }
-.card-save :deep(.save-active) { animation: heart-pop .3s; }
+.card-save :deep(.save-active) { animation: heart-pop .25s; }
 @media (prefers-reduced-motion: reduce) { .card-save :deep(.save-active) { animation: none; } }
-/* Carousel arrows */
+
 .card-arrow {
   position: absolute;
   top: 50%;
@@ -265,18 +249,16 @@ const ratingDisplay = computed(() => {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: none;
-  background: rgba(var(--white-rgb), 0.9);
-  color: var(--ink-900);
-  font-size: 1.1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
   line-height: 1;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out-expo);
+  transition: opacity 200ms var(--ease-out);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 4px rgba(var(--black-rgb), 0.15);
 }
 .card-arrow::before {
   content: "";
@@ -289,10 +271,9 @@ const ratingDisplay = computed(() => {
 }
 .card-arrow-prev { left: var(--space-2); }
 .card-arrow-next { right: var(--space-2); }
-.card-arrow:hover { transform: translateY(-50%) scale(1.1); }
 .card .card-arrow:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; opacity: 1; }
 :deep(.card:hover) .card-arrow { opacity: 1; }
-/* Carousel dots */
+
 .card-dots {
   position: absolute;
   bottom: 8px;
@@ -306,55 +287,9 @@ const ratingDisplay = computed(() => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(var(--white-rgb), 0.6);
-  transition: background 200ms var(--ease-out), transform 200ms var(--ease-out-expo);
+  background: rgba(var(--white-rgb), 0.65);
 }
 .card-dot.active {
   background: var(--text-on-dark, var(--white));
-  transform: scale(1.3);
 }
-.card-amenities { display: none; }
-/* ── Story Card (Wave 1 keystone) — editorial treatment on every grid card ── */
-.card-name { font-family: var(--font-editorial); font-weight: 600; letter-spacing: -.01em; line-height: var(--leading-snug, 1.32); padding-block: 1px; overflow-wrap: break-word; text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* dateline eyebrow — small-caps, hairline accent, NOT a solid pill */
-.card-dateline {
-  display: inline-block; margin-bottom: 2px;
-  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-}
-/* Decorative card rule is hidden to eliminate visual clutter and maintain One Primary Focal Point */
-.card-rule {
-  display: none;
-}
-.card-teaser { color: var(--muted); overflow-wrap: break-word; text-wrap: pretty; }
-.ca-icon { font-size: .7rem; opacity: .7; cursor: default; }
-.ca-more { font-size: var(--text-2xs); color: var(--muted); font-weight: 600; margin-left: 1px; }
-.card-rating { display: flex; align-items: center; gap: .25rem; font-size: .8rem; margin-top: .25rem; }
-.cr-stars { display: inline-flex; align-items: center; gap: 1px; color: var(--color-material-amber); }
-.cr-score { font-weight: 600; color: var(--ink); }
-.cr-count { color: var(--muted); font-size: .75rem; }
-.badge.new-badge {
-  background: var(--success-bg);
-  color: var(--success);
-  font-weight: 600;
-}
-.dark .badge.new-badge {
-  background: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
-  color: var(--color-success);
-  border: 1px solid color-mix(in srgb, var(--color-success) 35%, transparent);
-}
-.peak-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  vertical-align: middle;
-}
-.dark .card-arrow {
-  background: rgba(var(--black-rgb), 0.65);
-  color: var(--white);
-  box-shadow: 0 1px 4px rgba(var(--black-rgb), 0.4);
-}
-.dark .card-dot { background: rgba(var(--white-rgb), 0.4); }
 </style>

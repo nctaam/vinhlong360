@@ -204,7 +204,14 @@ function homeFixture(options: { staleEvent?: boolean } = {}) {
   return {
     month: 8,
     seasonal_tagline: 'Theo dòng sông, gặp mùa trái chín',
-    experiences: [{ id: 'experience-1', name: 'Vườn ven sông', type: 'experience', summary: 'Đi giữa vườn cây.', images: [] }],
+    experiences: [{
+      id: 'experience-1',
+      name: 'Vườn ven sông',
+      type: 'experience',
+      summary: 'Đi giữa vườn cây.',
+      images: [],
+      ...(options.staleEvent ? { source_freshness: { freshness_status: 'stale', updated_at: '2026-06-01T00:00:00Z' } } : {}),
+    }],
     products: [],
     upcoming_events: options.staleEvent ? [
       {
@@ -317,10 +324,10 @@ function detailEntity(freshness: 'fresh' | 'stale' = 'fresh') {
 }
 
 function mockBackgroundApi(path: string, fail = false) {
-  if (fail && (path.startsWith('/api/feed?') || path.startsWith('/api/community/'))) return Promise.reject(new Error('community unavailable'))
+  if (fail && (path.startsWith('/api/feed?') || path.startsWith('/api/community/') || path.startsWith('/api/entities?type=accommodation'))) return Promise.reject(new Error('secondary panel unavailable'))
   if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
   if (path.startsWith('/api/community/')) return Promise.resolve(null)
-  if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
+  if (path.startsWith('/api/entities/popular?') || path.startsWith('/api/entities?type=accommodation')) return Promise.resolve({ entities: [] })
   return Promise.resolve({})
 }
 
@@ -420,22 +427,21 @@ describe.sequential('home route state evidence', () => {
   stateIt('home', 'ready', async () => {
     mockHome(() => Promise.resolve(homeFixture()))
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
-    expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Theo dòng sông, gặp mùa trái chín')
+    expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
   })
 
   stateIt('home', 'partial', async () => {
     mockHome(() => Promise.resolve(homeFixture()), true)
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
     expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Vườn ven sông')
-    expect(wrapper.get('[data-home-section="community"]').text()).toContain('Cộng đồng đang khởi động')
-    expect(wrapper.get('[data-home-section="community"] a').text()).toContain('Tham gia cộng đồng')
+    expect(wrapper.get('a[href="/du-lich"]').text()).toContain('Xem tất cả điểm đến')
   })
 
   stateIt('home', 'stale', async () => {
     mockHome(() => Promise.resolve(homeFixture({ staleEvent: true })))
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
     expect(wrapper.get('[data-freshness-status="stale"]').text()).toContain('Có thể đã cũ')
-    expect(wrapper.text()).toContain('Đêm hội gốm đỏ')
+    expect(wrapper.text()).toContain('Vườn ven sông')
   })
 
   stateIt('home', 'empty', async () => {

@@ -1,105 +1,57 @@
 <template>
-  <div
-    class="page"
-    data-color-system="tri-region-v1"
-    data-page-recipe="discovery"
-    :data-material-accent="activeMode.accent"
-  >
+  <div class="page">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Du lịch' }]" :json-ld="true" />
 
-    <section
-      class="atlas-hero"
-      :class="`mode-${activeMode.key}`"
-      aria-label="Định hướng khám phá"
-      data-catalog-section="orientation"
-    >
-      <div class="atlas-hero-inner">
-        <h1 class="atlas-hero-title">
-          <span class="atlas-hero-line1">{{ pc('hero_title', 'Du lịch Vĩnh Long') }}</span>
-          <Transition name="mode-fade" mode="out-in">
-            <span class="atlas-hero-line2" :key="activeModeKey">{{ activeMode.line }}</span>
-          </Transition>
-        </h1>
-        <Transition name="mode-fade" mode="out-in">
-          <p class="atlas-hero-sub" :key="activeModeKey">{{ pc('hero_subtitle', activeMode.sub) }}</p>
-        </Transition>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title', 'Du lịch Vĩnh Long') }}</h1>
+      <p>{{ pc('hero_subtitle', 'Điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú tại Vĩnh Long.') }}</p>
+    </header>
 
-    <section class="catalog-filter-ledger block reveal" data-catalog-section="filters" aria-labelledby="catalog-filter-title">
-      <header class="catalog-filter-ledger__header">
-        <div>
-          <h2 id="catalog-filter-title">Chọn cách tra cứu</h2>
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc điểm đến">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
+          <input
+            v-model="q"
+            type="search"
+            enterkeyhint="search"
+            class="catalog-search-input"
+            placeholder="Tìm điểm đến, làng nghề, món ngon…"
+            aria-label="Tìm kiếm du lịch"
+          />
         </div>
-      </header>
-      <div class="mode-dial" role="group" aria-label="Chọn cách tra cứu">
-        <button
-          v-for="m in heroModes"
-          :key="m.key"
-          type="button"
-          :class="['mode-pill', { active: activeModeKey === m.key }]"
-          :aria-pressed="activeModeKey === m.key"
-          @click="selectDiscoveryMode(m)"
-        >
-          <IconLine :name="m.icon" aria-hidden="true" />
-          <span>{{ m.label }}</span>
-        </button>
-      </div>
-      <div class="controls">
-        <div class="search-row">
-          <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm điểm đến, làng nghề, món ngon…" aria-label="Tìm kiếm" />
-          <select v-model="sortBy" aria-label="Sắp xếp">
+        <div class="catalog-filter-controls">
+          <select v-model="typeFilter" class="catalog-select" aria-label="Lọc theo loại hình">
+            <option v-for="opt in typeFilterOptions" :key="opt.key" :value="opt.key">
+              {{ opt.key === 'all' ? 'Tất cả loại hình' : opt.label }}
+            </option>
+          </select>
+          <select v-model="seasonFilter" class="catalog-select" aria-label="Lọc theo thời điểm">
+            <option v-for="opt in seasonFilterOptions" :key="opt.key" :value="opt.key">
+              {{ opt.key === 'all' ? 'Mọi thời điểm' : opt.label }}
+            </option>
+          </select>
+          <select v-model="sortBy" class="catalog-select" aria-label="Sắp xếp">
             <option value="relevant">Phù hợp nhất</option>
             <option value="popular">Phổ biến</option>
             <option value="newest">Mới nhất</option>
             <option value="name">Tên A-Z</option>
           </select>
         </div>
-        <p class="control-label">Loại</p>
-        <FilterChips
-          :filters="typeFilterOptions"
-          :model-value="[typeFilter]"
-          single-select
-          aria-label="Lọc theo loại"
-          @update:model-value="v => typeFilter = v[0] || 'all'"
-        />
-        <p class="control-label">Theo tháng</p>
-        <FilterChips
-          :filters="seasonFilterOptions"
-          :model-value="[seasonFilter]"
-          single-select
-          aria-label="Lọc theo tháng"
-          @update:model-value="v => seasonFilter = v[0] || 'all'"
-        />
-        <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
-              <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="typeFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ typeMeta(typeFilter).label || typeFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc loại hình" @click="typeFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="seasonFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ seasonFilter === 'flood' ? 'Mùa nước nổi' : `Tháng ${seasonFilter}` }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc thời điểm" @click="seasonFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} kết quả</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="catalog-results block reveal" data-catalog-section="results" aria-label="Duyệt tất cả du lịch">
-      <div class="result-bar">
-        <p class="result-meta" aria-live="polite">{{ filtered.length }} kết quả{{ sortBy !== 'relevant' ? ` · ${sortLabels[sortBy]}` : '' }}</p>
-        <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-          <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
-          <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
-        </div>
-      </div>
+    <section class="catalog-results block" data-catalog-section="results" aria-label="Danh sách điểm đến">
       <SkeletonGrid v-if="status === 'pending' && !allEntities.length" :count="6" />
       <EmptyState v-else-if="fetchError && !allEntities.length" icon-name="alert-triangle" tone="error" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
@@ -111,7 +63,7 @@
         :state="catalogContinuityState"
         :retry="refreshCatalog"
       >
-        <div :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric']">
+        <div :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid']">
           <div
             v-for="e in visible"
             :key="e.id"
@@ -119,11 +71,11 @@
             :data-entity-contract="catalogEntityContract(e)"
             data-catalog-result
           >
-            <EntityCard :entity="e" :season-filter="seasonFilter" color-recipe="tri-region-v1" />
+            <EntityCard :entity="e" :season-filter="seasonFilter" />
           </div>
         </div>
       </PageState>
-      <div v-else-if="filtered.length" :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric']">
+      <div v-else-if="filtered.length" :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid']">
         <div
           v-for="e in visible"
           :key="e.id"
@@ -131,7 +83,12 @@
           :data-entity-contract="catalogEntityContract(e)"
           data-catalog-result
         >
-          <EntityCard :entity="e" :season-filter="seasonFilter" color-recipe="tri-region-v1" />
+          <EntityCard :entity="e" :season-filter="seasonFilter" />
+          <FreshnessLine
+            v-if="e.source_freshness?.freshness_status === 'stale'"
+            status="stale"
+            :updated-label="String(e.source_freshness?.updated_at || '').slice(0, 10)"
+          />
         </div>
       </div>
       <EmptyState v-else icon-name="search" title="Không tìm thấy kết quả" message="Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.">
@@ -139,7 +96,6 @@
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/theo-mua" class="btn btn-outline"><IconLine name="calendar" aria-hidden="true" /> Xem theo mùa</NuxtLink>
           <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" aria-hidden="true" /> Đặc sản</NuxtLink>
-          <NuxtLink to="/le-hoi" class="btn btn-outline"><IconLine name="flag" aria-hidden="true" /> Lễ hội</NuxtLink>
         </template>
       </EmptyState>
       <button
@@ -152,49 +108,11 @@
       </button>
     </section>
 
-    <section class="catalog-evidence block reveal" data-catalog-section="evidence" aria-labelledby="catalog-evidence-title">
-      <header>
-        <h2 id="catalog-evidence-title">Nguồn thông tin và ngày cập nhật</h2>
-      </header>
-      <p>Thông tin nguồn đối chiếu và thời điểm cập nhật gần nhất của từng địa điểm.</p>
-      <!-- ul/li: <article> có vai trò ngầm là article, ARIA-in-HTML không cho nó
-           nhận listitem. Dùng thẻ đúng thì khỏi cần khai role nào. -->
-      <ul v-if="evidenceEntities.length" class="catalog-evidence__list">
-        <li v-for="entity in evidenceEntities" :key="entity.id" class="catalog-evidence__row">
-          <NuxtLink :to="entityPath(entity.id)">{{ entity.name }}</NuxtLink>
-          <span class="catalog-evidence__meta">
-            <SourceMark
-              :tier="entitySourceTier(entity)"
-              :source-title="entitySourceTitle(entity)"
-              :source-url="entitySourceUrl(entity)"
-              :verified-at="entityVerifiedAt(entity)"
-              compact
-            />
-            <FreshnessLine
-              :status="entityFreshnessStatus(entity)"
-              :updated-label="catalogUpdatedLabel(entity)"
-            />
-          </span>
-        </li>
-      </ul>
-      <p v-else class="catalog-evidence__empty">Chưa có kết quả để đối chiếu nguồn. Bộ lọc vẫn được giữ để bạn thử lại.</p>
-    </section>
-
     <CatalogFaqAccordion
       :items="TOURISM_CATALOG_FAQS"
-      title="Hỏi đáp du lịch Vĩnh Long"
-      kicker="Câu hỏi thường gặp"
+      title="Câu hỏi thường gặp về du lịch Vĩnh Long"
+      kicker="Hỏi đáp"
     />
-
-    <section class="catalog-continuation block reveal" data-catalog-section="continuation" aria-labelledby="catalog-continuation-title">
-      <div>
-        <h2 id="catalog-continuation-title">Xem trên bản đồ hoặc lập lịch trình</h2>
-      </div>
-      <nav aria-label="Bước tiếp theo">
-        <NuxtLink to="/ban-do"><IconLine name="map" aria-hidden="true" /> Xem trên bản đồ</NuxtLink>
-        <NuxtLink to="/lich-trinh"><IconLine name="route" aria-hidden="true" /> Mở lịch trình</NuxtLink>
-      </nav>
-    </section>
   </div>
 </template>
 

@@ -103,6 +103,7 @@
         @toggle-helpful="toggleHelpful"
       />
     </div>
+    <p v-else-if="ugcUnavailable" class="empty review-empty">Đánh giá cộng đồng hiện đang tạm đóng.</p>
     <p v-else-if="fetchFailed" class="empty review-error">Không thể tải đánh giá. <button type="button" class="btn btn-outline btn-sm review-retry-btn" @click="fetchFailed = false; fetchReviews()">Thử lại</button></p>
     <p v-else-if="!loading" class="empty review-empty">Chưa có đánh giá nào cho địa điểm này.</p>
 
@@ -133,6 +134,7 @@ const total = ref(0)
 const page = ref(1)
 const loading = ref(false)
 const fetchFailed = ref(false)
+const ugcUnavailable = ref(false)
 const formRating = ref(0)
 const hoverRating = ref(0)
 const formContent = ref('')
@@ -276,6 +278,7 @@ async function deleteReview(r: Review) {
 async function fetchReviews(append = false) {
   loading.value = true
   fetchFailed.value = false
+  ugcUnavailable.value = false
   try {
     const params = new URLSearchParams({ page: String(page.value), limit: '10' })
     const res = await $fetch<ReviewFeedResponse>(`/api/entities/${encodedEntityId.value}/feed?${params}`)
@@ -287,7 +290,14 @@ async function fetchReviews(append = false) {
     }
     rating.value = res.rating || { avg: 0, count: 0 }
     total.value = res.total || 0
-  } catch { fetchFailed.value = true }
+  } catch (err: unknown) {
+    const status = getStatusCode(err)
+    if (status === 503 || status === 404) {
+      ugcUnavailable.value = true
+    } else {
+      fetchFailed.value = true
+    }
+  }
   finally { loading.value = false }
 }
 

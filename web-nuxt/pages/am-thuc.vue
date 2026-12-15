@@ -1,122 +1,47 @@
 <template>
-  <section class="page" data-color-system="tri-region-v1" data-page-recipe="culinary" data-material-accent="amber">
+  <section class="page">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Ẩm thực' }]" :json-ld="true" />
 
-    <!-- Hero — Culinary Editorial -->
-    <section class="wake-hero cat-dish" :aria-label="`Ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`">
-      <div class="wake-hero-inner">
-        <h1 class="wake-hero-title">Ẩm thực sông nước {{ PROVINCE_CONFIG.identity.provinceName }}</h1>
-        <p class="wake-hero-sub">{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
-      </div>
-      <div v-if="allEntities.length" class="wake-hero-stats">
-        <div class="stat-item">
-          <CountUp :value="allEntities.length" class="stat-num" />
-          <span class="stat-label">món &amp; đặc sản</span>
-        </div>
-        <div v-if="dishCount" class="stat-item">
-          <CountUp :value="dishCount" class="stat-num" />
-          <span class="stat-label">món ăn địa phương</span>
-        </div>
-        <div v-if="productCount" class="stat-item">
-          <CountUp :value="productCount" class="stat-num" />
-          <span class="stat-label">đặc sản làm quà</span>
-        </div>
-        <div v-if="restaurantCount" class="stat-item">
-          <CountUp :value="restaurantCount" class="stat-num" />
-          <span class="stat-label">quán ăn tiêu biểu</span>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>Ẩm thực {{ PROVINCE_CONFIG.identity.provinceName }}</h1>
+      <p>{{ PROVINCE_CONFIG.home.culinaryTrail.subtitle }}</p>
+    </header>
 
-    <!-- Catalog Results Block (Visual-first discovery directly under Hero) -->
-    <section ref="gridSection" class="catalog-results block reveal" data-catalog-section="results" aria-label="Duyệt danh bạ ẩm thực">
-      <div class="controls">
-        <!-- Search row -->
-        <div class="search-row">
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc ẩm thực">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
           <input
             v-model="q"
             type="search"
             enterkeyhint="search"
-            class="search-input"
+            class="catalog-search-input"
             placeholder="Tìm bún nước lèo, bánh xèo, cá linh, đặc sản…"
             aria-label="Tìm kiếm món ăn"
           />
-          <button
-            v-if="q"
-            type="button"
-            class="btn-clear tactile-pill"
-            aria-label="Xóa từ khóa"
-            @click="q = ''"
-          >
-            <IconLine name="x" aria-hidden="true" />
-          </button>
         </div>
-
-        <!-- Type filter pills (tactile pills >= 44x44px) -->
-        <div class="chip-row wrap-mobile" role="group" aria-label="Lọc theo phân loại">
-          <button
-            type="button"
-            :class="['chip tactile-pill', { active: typeFilter === 'all' }]"
-            :aria-pressed="typeFilter === 'all'"
-            @click="typeFilter = 'all'"
-          >
-            Tất cả món
-          </button>
-          <button
-            type="button"
-            :class="['chip tactile-pill', { active: typeFilter === 'dish' }]"
-            :aria-pressed="typeFilter === 'dish'"
-            @click="typeFilter = 'dish'"
-          >
-            <IconLine name="bowl" /> Món ăn địa phương
-          </button>
-          <button
-            type="button"
-            :class="['chip tactile-pill', { active: typeFilter === 'product' }]"
-            :aria-pressed="typeFilter === 'product'"
-            @click="typeFilter = 'product'"
-          >
-            <IconLine name="gift" /> Đặc sản làm quà
-          </button>
-          <button
-            v-if="restaurantCount"
-            type="button"
-            :class="['chip tactile-pill', { active: typeFilter === 'restaurant' }]"
-            :aria-pressed="typeFilter === 'restaurant'"
-            @click="typeFilter = 'restaurant'"
-          >
-            <IconLine name="coffee" /> Quán ăn tiêu biểu
-          </button>
+        <div class="catalog-filter-controls">
+          <select v-model="typeFilter" class="catalog-select" aria-label="Lọc theo phân loại">
+            <option value="all">Tất cả món</option>
+            <option value="dish">Món ăn địa phương</option>
+            <option value="product">Đặc sản làm quà</option>
+            <option v-if="restaurantCount" value="restaurant">Quán ăn tiêu biểu</option>
+          </select>
         </div>
-
-        <!-- Active filter ledger -->
-        <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
-              <button type="button" class="afl-remove" aria-label="Xóa từ khóa" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="typeFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ activeTypeLabel }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc loại" @click="typeFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} món &amp; đặc sản</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Result meta and view mode toggle -->
-      <h2 class="sr-only">Danh sách món ngon và đặc sản</h2>
-      <div class="result-bar">
-        <p class="result-meta" aria-live="polite">{{ filtered.length }} món ngon & đặc sản</p>
-        <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-          <button type="button" :class="['vt-btn tactile-pill', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
-          <button type="button" :class="['vt-btn tactile-pill', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
-        </div>
-      </div>
-
-      <!-- Result States -->
+    <section ref="gridSection" class="catalog-results block" data-catalog-section="results" aria-label="Danh sách món ngon và đặc sản">
       <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu ẩm thực" message="Kết nối đang chậm. Vui lòng thử tải lại trang.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-cuisine')">Thử lại</button>
@@ -125,23 +50,22 @@
       <SkeletonGrid v-else-if="!data" :count="6" />
       <div
         v-else-if="filtered.length"
-        :class="viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric cuisine-grid'"
+        :class="viewMode === 'list' ? 'list-view' : 'grid'"
       >
-        <EntityCard v-for="e in visible" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+        <EntityCard v-for="e in visible" :key="e.id" :entity="e" />
       </div>
       <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử đổi từ khóa hoặc chọn phân loại khác.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
-          <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" /> Đặc sản & OCOP</NuxtLink>
+          <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" /> Đặc sản &amp; OCOP</NuxtLink>
           <NuxtLink to="/theo-mua" class="btn btn-outline"><IconLine name="calendar" /> Xem theo mùa</NuxtLink>
         </template>
       </EmptyState>
 
-      <!-- Load more button -->
       <button
         v-if="filtered.length && visibleCount < filtered.length"
         type="button"
-        class="btn btn-ghost catalog-more tactile-pill"
+        class="btn btn-ghost catalog-more"
         @click="visibleCount += PAGE_SIZE"
       >
         {{ loadMoreLabel }}
@@ -149,42 +73,9 @@
       </button>
     </section>
 
-    <!-- Signature Dishes Triad (Editorial context below results) -->
-    <section class="block band reveal">
-      <div class="sediment-head">
-        <h2>{{ PROVINCE_CONFIG.home.culinaryTrail.title }}</h2>
-      </div>
-      <div class="cuisine-triad">
-        <NuxtLink v-for="dish in signatureHighlights" :key="dish.id" :to="dish.to" class="cuisine-tile">
-          <div class="cuisine-tile-media">
-            <img :src="dish.coverSrc" :alt="dish.name" loading="lazy" decoding="async" width="360" height="225" />
-          </div>
-          <p class="cuisine-tile-kicker">{{ dish.origin }}</p>
-          <h3 class="cuisine-tile-title">{{ dish.name }}</h3>
-          <p class="cuisine-tile-body">{{ dish.reputableVenue }}</p>
-          <p class="cuisine-tile-tag">{{ dish.priceRange }}</p>
-        </NuxtLink>
-      </div>
-    </section>
-
-    <!-- Editorial Prose -->
-    <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Nét riêng ẩm thực địa phương</h2></div>
-      <div class="editorial-body">
-        <p>Ẩm thực tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất (với {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường sau sáp nhập) gắn liền với nguồn nguyên liệu theo mùa vụ tại {{ PROVINCE_CONFIG.identity.terroirBasin }}.</p>
-      </div>
-    </section>
-
-    <!-- Visible FAQ matching FAQPage JSON-LD (AEO parity) -->
     <CatalogFaqAccordion
       :items="CUISINE_CATALOG_FAQS"
       :title="`Câu hỏi thường gặp về ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`"
-    />
-
-    <!-- Cross-links -->
-    <CatalogCrossLinks
-      title="Khám phá tiếp theo"
-      :links="cuisineCrossLinks"
     />
   </section>
 </template>
@@ -324,132 +215,15 @@ watch([typeFilter, q], () => {
 </script>
 
 <style scoped>
-/* .wake-hero* shared in assets/css/catalog.css */
 .tactile-pill {
   min-height: 44px;
   min-width: 44px;
 }
 
-.cuisine-triad {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-6);
-  margin-top: var(--space-4);
-  padding-block: var(--space-5);
-  border-block: 1px solid var(--color-border);
-  counter-reset: cuisine-triad;
-}
-
-.cuisine-tile {
-  position: relative;
-  background: transparent;
-  border: 0;
-  border-inline-start: 1px solid color-mix(in srgb, var(--color-action) 38%, var(--color-border));
-  border-radius: 0;
-  padding: var(--space-1) 0 var(--space-1) var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  box-shadow: none;
-  color: inherit;
-  text-decoration: none;
-  counter-increment: cuisine-triad;
-  transition: transform .3s var(--ease-out-expo), border-color .3s var(--ease-out);
-}
-
-.cuisine-tile:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
-  border-radius: var(--radius-control);
-}
-
-.cuisine-tile-media {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-surface);
-  overflow: hidden;
-  margin-bottom: var(--space-2);
-  background: var(--bg-warm);
-  border: 1px solid var(--color-border);
-}
-
-.cuisine-tile-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .45s var(--ease-out-expo);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cuisine-tile:hover .cuisine-tile-media img {
-    transform: scale(1.04);
-  }
-}
-
-.cuisine-tile::before {
-  content: counter(cuisine-triad, decimal-leading-zero);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-sm);
-  line-height: 1;
-  color: var(--color-action);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cuisine-tile:hover {
-    transform: translateX(4px);
-    border-inline-start-color: var(--color-action);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cuisine-tile,
   .cuisine-more-icon {
     transition: none;
   }
-}
-
-.cuisine-tile-kicker {
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-action);
-  margin: 0;
-}
-
-.cuisine-tile-title {
-  font-family: var(--font-editorial);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.32;
-  color: var(--color-text);
-  margin: 0;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-
-.cuisine-tile-body {
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-muted);
-  margin: 0;
-  flex: 1;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-
-.cuisine-tile-tag {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  color: var(--muted);
-  margin-top: var(--space-2);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
-  overflow-wrap: break-word;
 }
 
 .cuisine-more-icon {

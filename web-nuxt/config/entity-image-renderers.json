@@ -157,10 +157,10 @@
     },
     {
       "file": "pages/index.vue",
-      "surface": "home-feature-dossier",
+      "surface": "home-entity-card-consumer",
       "access_path": "entity.images|entity.image|entity.image_descriptor|entity.image_descriptors",
       "source_class": "ai-generated",
-      "descriptor_producer": "HomeFeatureDossier",
+      "descriptor_producer": "EntityCard",
       "render_policy": "render",
       "presentation": "short",
       "accessibility": "aria-describedby-full-copy",
@@ -168,25 +168,14 @@
     },
     {
       "file": "pages/index.vue",
-      "surface": "home-feature-dossier",
+      "surface": "home-entity-card-consumer",
       "access_path": "entity.images|entity.image|entity.image_descriptor|entity.image_descriptors",
       "source_class": "placeholder",
-      "descriptor_producer": "HomeFeatureDossier",
+      "descriptor_producer": "EntityCard",
       "render_policy": "render",
       "presentation": "short",
       "accessibility": "aria-describedby-full-copy",
       "test_file": "tests/entity-card-disclosure.test.ts"
-    },
-    {
-      "file": "pages/index.vue",
-      "surface": "home-community",
-      "access_path": "post.images",
-      "source_class": "user-uploaded",
-      "descriptor_producer": "no-image-invariant",
-      "render_policy": "suppress",
-      "presentation": "none",
-      "accessibility": "no-image-invariant",
-      "test_file": "tests/ugc-image-classification.test.ts"
     },
     {
       "file": "pages/dia-diem/index.vue",
@@ -781,17 +770,6 @@
       "presentation": "full",
       "accessibility": "visible-full-copy",
       "test_file": "tests/image-metadata-disclosure.test.ts"
-    },
-    {
-      "file": "pages/index.vue",
-      "surface": "home-signal-lead",
-      "access_path": "signalLeadDescriptor",
-      "source_class": "ai-generated",
-      "descriptor_producer": "describeEntityImages",
-      "render_policy": "render",
-      "presentation": "short",
-      "accessibility": "aria-describedby-full-copy",
-      "test_file": "tests/home-nocturne-page.test.ts"
     }
   ]
 }

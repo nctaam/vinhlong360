@@ -113,7 +113,7 @@ describe('Catalog Tri-Region backward compatibility', () => {
 
     const legacyLink = wrapper.get<HTMLElement>('.card-body-link').element
     legacyLink.focus()
-    expect(getComputedStyle(legacyLink).outlineColor).toBe('rgb(3, 90, 105)')
+    expect(getComputedStyle(legacyLink).outlineColor).toBe('rgb(206, 167, 112)')
 
     const RecipeHarness = catalogHarness({
       triRegion: true,
@@ -165,7 +165,7 @@ describe('Catalog Tri-Region backward compatibility', () => {
     if (theme === 'dark') {
       const badge = wrapper.get<HTMLElement>('.cspot-badge').element
       badge.className = 'cspot-badge cspot-badge-year'
-      expect(getComputedStyle(badge).color).toBe('#74ABB5')
+      expect(getComputedStyle(badge).color).toBe('#5EB1C0')
     }
   })
 

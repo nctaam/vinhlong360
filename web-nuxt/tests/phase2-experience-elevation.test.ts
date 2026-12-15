@@ -24,34 +24,33 @@ describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
       expect(featureDossierVue).toMatch(/v-else[^>]*class="[^"]*home-feature-dossier__coords[^"]*"/)
     })
 
-    it('styles home-feature-dossier__coords--link with hover & focus-visible states', () => {
-      expect(homeNocturneCss).toMatch(/\.home-feature-dossier__coords--link:hover/)
-      expect(homeNocturneCss).toMatch(/\.home-feature-dossier__coords--link:focus-visible/)
+    it('styles home-utility-card and nearby link with hover & focus-visible states', () => {
+      expect(homeNocturneCss).toMatch(/\.home-utility-card:hover/)
+      expect(homeNocturneCss).toMatch(/\.home-utility-card:focus-visible/)
+      expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby:focus-visible/)
     })
 
-    it('computes and forwards hfCoordinates and hfMapTo from pages/index.vue', () => {
-      expect(indexVue).toMatch(/const\s+hfCoordinates\s*=\s*computed/)
-      expect(indexVue).toMatch(/const\s+hfMapTo\s*=\s*computed/)
-      expect(indexVue).toMatch(/:coordinates="hfCoordinates"/)
-      expect(indexVue).toMatch(/:map-to="hfMapTo"/)
+    it('links homepage directly to nearby map discovery (/ban-do?near=1)', () => {
+      expect(indexVue).toContain('to="/ban-do?near=1"')
+      expect(indexVue).toContain("to: '/ban-do'")
     })
   })
 
-  describe('DEF-ART-03: Asymmetric Editorial Grid (Anti Equal-Column Slop)', () => {
-    it('defines grid--asymmetric with lead card span 2 and cinematic ratio in cards.css', () => {
-      expect(cardsCss).toMatch(/\.grid--asymmetric\s*>\s*\.card:first-child\s*\{[^}]*grid-column:\s*span\s*2/s)
-      expect(cardsCss).toMatch(/\.grid--asymmetric\s*>\s*\.card:first-child\s*\.cover-img\s*\{[^}]*aspect-ratio:\s*21\s*\/\s*9/s)
+  describe('DEF-ART-03: Unified 4:3 Grid Layout (Clean Utility v4.0)', () => {
+    it('defines uniform responsive .grid and 1px bordered .card in cards.css', () => {
+      expect(cardsCss).toMatch(/\.grid\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(auto-fill,\s*minmax\(260px,\s*1fr\)\);/s)
+      expect(cardsCss).toMatch(/\.card\s*\{[^}]*border:\s*1px solid var\(--color-border/s)
     })
 
-    it('applies grid--asymmetric to discovery and destination catalog pages', () => {
-      expect(khamPhaVue).toMatch(/class="[^"]*grid\s+grid--asymmetric\s+int-grid[^"]*"/)
-      expect(diaDiemVue).toMatch(/class="[^"]*grid\s+grid--asymmetric\s+dd-grid[^"]*"/)
+    it('applies unified grid class to discovery and destination catalog pages', () => {
+      expect(khamPhaVue).toContain('class="grid int-grid"')
+      expect(diaDiemVue).toContain('class="grid dd-grid"')
     })
   })
 
   describe('DEF-ART-05: Mechanical Tactile Haptic Physics', () => {
-    it('calibrates card:active to natural mechanical depression (translateY 1px scale 0.98)', () => {
-      expect(cardsCss).toMatch(/\.card:active\s*\{[^}]*transform:\s*translateY\(1px\)\s*scale\(0\.98\)/)
+    it('calibrates card:active to natural tactile compression (scale 0.99)', () => {
+      expect(cardsCss).toMatch(/\.card:active\s*\{[^}]*transform:\s*scale\(0\.99\)/)
       expect(cardsCss).not.toMatch(/\.card:active\s*\{[^}]*transform:\s*translateY\(-1px\)/)
     })
   })

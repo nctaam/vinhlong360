@@ -9,15 +9,10 @@
   >
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Bản đồ' }]" :json-ld="true" />
 
-    <section class="catalog-hero cat-map">
-      <div class="catalog-hero-inner map-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="map" /></span>
-        <div>
-          <h1>Bản đồ</h1>
-          <p>Xem vị trí địa điểm, lọc theo loại hình và tra cứu đường đi tại {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head cat-map">
+      <h1>Bản đồ</h1>
+      <p>Xem vị trí địa điểm, lọc theo loại hình và tra cứu đường đi tại {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
+    </header>
 
     <p v-if="searchView.hasMalformedUrl.value" class="search-state-notice" role="status">
       {{ searchView.malformedNotice.value }}

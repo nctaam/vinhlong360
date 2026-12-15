@@ -1,33 +1,11 @@
 <template>
-  <section class="page ce-area" data-color-system="tri-region-v1">
+  <section class="page ce-area">
     <Breadcrumb :items="breadcrumbItems" :json-ld="true" />
 
-    <!-- Hero -->
-    <section
-      v-if="areaMeta"
-      class="catalog-hero area-hero"
-      :class="'cat-area-' + areaKey"
-      :data-area-tone="areaTone"
-      :style="areaTint"
-    >
-      <div class="catalog-hero-inner">
-        <IconLine :name="areaMeta.icon" class="catalog-hero-icon" />
-        <div>
-          <h1>{{ areaMeta.name }}</h1>
-          <p>{{ areaMeta.blurb }}</p>
-        </div>
-      </div>
-      <div v-if="entities.length" class="catalog-stats area-stats">
-        <div class="stat-item">
-          <CountUp :value="entities.length" class="stat-num" />
-          <span class="stat-label">địa điểm</span>
-        </div>
-        <div v-for="s in typeStats" :key="s.type" class="stat-item">
-          <CountUp :value="s.count" class="stat-num" />
-          <span class="stat-label">{{ s.label }}</span>
-        </div>
-      </div>
-    </section>
+    <header v-if="areaMeta" class="catalog-head">
+      <h1>{{ areaMeta.name }}</h1>
+      <p>{{ areaMeta.blurb }}</p>
+    </header>
 
     <!-- Error state -->
     <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
@@ -94,9 +72,8 @@
       </details>
     </section>
 
-    <!-- Full grid (progressive loading) -->
-    <section v-if="entities.length" class="block reveal">
-      <div class="grid grid--asymmetric">
+    <section v-if="entities.length" class="block">
+      <div class="grid">
         <EntityCard v-for="e in visibleEntities" :key="e.id" :entity="e" />
       </div>
       <div v-if="visibleEntities.length < entities.length" class="load-more-wrap">
@@ -340,7 +317,7 @@ if (areaMeta) {
         publisher: { '@id': `${SITE_URL}/#organization` },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         mainEntity: { '@id': `${pageUrl}#adminarea` },
-        speakable: buildSpeakableSpecification(['.catalog-hero-inner h1', '.catalog-hero-inner p', '.page-article h2', '.page-article p']),
+        speakable: buildSpeakableSpecification(['.catalog-head h1', '.catalog-head p', '.page-article h2', '.page-article p']),
       },
     ]
 

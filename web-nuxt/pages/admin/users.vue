@@ -214,7 +214,7 @@
 <script setup lang="ts">
 import type { Post, User } from '~/types'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Người dùng — Admin' })
+useHead({ title: 'Người dùng - Quản trị' })
 
 const { authHeaders, user: currentUser } = useAuth()
 const { show: showToast } = useToast()

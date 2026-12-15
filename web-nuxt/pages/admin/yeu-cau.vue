@@ -17,7 +17,7 @@ import {
 } from '../../composables/useAdminCases'
 
 definePageMeta({ layout: 'admin' })
-useHead({ title: 'Xử lý yêu cầu — Admin' })
+useHead({ title: 'Xử lý yêu cầu - Quản trị' })
 
 const cases = useAdminCases()
 const scopes = computed<string[]>(() => {

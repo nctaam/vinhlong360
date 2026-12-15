@@ -203,7 +203,7 @@ function dismissModal() {
   width: 100%;
   background: var(--color-surface);
   color: var(--color-text);
-  border: 1.5px solid var(--alluvial-gold);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-surface);
   box-shadow: var(--shadow-md);
   overflow: hidden;
@@ -356,10 +356,10 @@ function dismissModal() {
 .tide-wisdom {
   margin: 0;
   font-size: var(--font-size-caption);
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   line-height: 1.5;
   text-wrap: pretty;
-  color: var(--color-material-clay);
+  color: var(--color-text-muted);
 }
 
 .tide-desc {

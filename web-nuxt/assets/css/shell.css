@@ -14,10 +14,8 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  border-bottom: 1px solid var(--border-liquid-glass, var(--color-border));
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  -webkit-backdrop-filter: var(--glass-frosted-nav, saturate(1.2) blur(18px));
-  backdrop-filter: var(--glass-frosted-nav, saturate(1.2) blur(18px));
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
   transition: box-shadow var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -58,7 +56,7 @@
   min-height: 60px;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding-block: 6px;
 }
 
@@ -91,9 +89,9 @@
 }
 
 .public-shell-search {
-  flex: 1 1 200px;
-  min-width: 172px;
-  max-width: 272px;
+  flex: 1 1 160px;
+  min-width: 96px;
+  max-width: 220px;
   margin-inline: 0;
   margin-inline-start: auto;
   transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -107,8 +105,8 @@
 }
 
 .public-shell-search:focus-within {
-  max-width: 280px;
-  flex-basis: 240px;
+  max-width: 240px;
+  flex-basis: 180px;
 }
 
 /* On Homepage Hero: gently collapse topbar search to prevent duplicate search collision with Hero Search Island */
@@ -201,7 +199,7 @@
 }
 
 .public-shell-command-row .auth-user-name {
-  max-width: 12ch;
+  max-width: 10ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -275,29 +273,28 @@
   align-items: center;
   padding: 2px;
   min-height: 44px;
-  border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
-  border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--color-surface-subtle) 75%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
 }
 
 .theme-mode-control button {
   position: relative;
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  min-width: 44px;
+  width: 40px;
+  height: 38px;
+  min-height: 38px;
+  min-width: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill, 999px);
+  border-radius: calc(var(--radius-control) - 2px);
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out),
               color var(--duration-fast) var(--ease-out),
-              box-shadow var(--duration-fast) var(--ease-out),
               transform var(--duration-fast) var(--ease-out);
 }
 
@@ -356,7 +353,7 @@
 
 .light .theme-mode-control button[aria-pressed="true"] .line-icon,
 [data-theme="parchment"] .theme-mode-control button[aria-pressed="true"] .line-icon {
-  color: var(--harvest-700);
+  color: var(--color-action);
 }
 
 .theme-mode-control button:focus-visible {
@@ -401,16 +398,16 @@
 .display-settings-trigger {
   position: relative;
   min-height: var(--touch-min, 44px);
-  padding: 0 10px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: var(--radius-pill, 999px);
-  border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
-  background: color-mix(in srgb, var(--color-surface-subtle) 75%, transparent);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -775,12 +772,11 @@
 .public-shell-inline-nav {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 2px;
   margin-inline-start: var(--space-2);
-  padding: 3px 4px;
-  border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--color-surface-subtle) 78%, transparent);
-  border: 1px solid var(--color-border);
+  padding: 0;
+  border: 0;
+  background: transparent;
   flex: 0 0 auto;
 }
 
@@ -790,32 +786,30 @@
   padding: 8px 10px;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-control);
   border: 0;
   background: transparent;
   color: var(--color-text-muted);
   font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out),
-              box-shadow var(--duration-fast) var(--ease-out),
-              transform var(--duration-fast) var(--ease-out);
+              background-color var(--duration-fast) var(--ease-out);
 }
 
 .public-shell-inline-nav a:hover {
   color: var(--color-text);
-  background: color-mix(in srgb, var(--color-surface-subtle) 70%, transparent);
+  background: var(--color-surface-subtle);
 }
 
 .public-shell-inline-nav a.active {
   color: var(--color-action);
-  font-weight: 650;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-xs);
+  font-weight: 600;
+  background: var(--color-action-surface);
+  box-shadow: none;
 }
 
 .public-shell-inline-nav a:focus-visible {
@@ -985,10 +979,10 @@
   display: none;
 }
 
-/* ── Public footer: informational colophon, not another hero ── */
+/* ── Public footer: minimal clean utility colophon ── */
 .public-shell .site-footer {
   border-top: 1px solid var(--color-border);
-  background: var(--color-surface-subtle);
+  background: var(--color-surface);
   background-image: none;
   color: var(--color-text);
 }
@@ -1001,20 +995,8 @@ html[data-density="compact"] .public-bottom-nav-item {
   min-height: 44px;
 }
 
-.public-shell .site-footer::before,
-.public-shell .footer-col h2::before {
+.public-shell .site-footer::before {
   content: none;
-}
-
-.public-shell .footer-col h2 {
-  padding-left: 0;
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: var(--leading-snug);
-  text-wrap: balance;
-  overflow-wrap: break-word;
 }
 
 .public-shell .footer-brand p {
@@ -1024,8 +1006,7 @@ html[data-density="compact"] .public-bottom-nav-item {
   font-size: var(--text-sm);
 }
 
-.public-shell .footer-social a,
-.public-shell .footer-col a {
+.public-shell .footer-social a {
   color: var(--color-text-muted);
 }
 

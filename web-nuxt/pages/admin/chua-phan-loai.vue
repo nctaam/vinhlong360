@@ -128,7 +128,7 @@
 import type { Entity } from '~/types'
 import { AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Chưa phân loại — Admin' })
+useHead({ title: 'Chưa phân loại - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

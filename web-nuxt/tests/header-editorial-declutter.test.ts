@@ -15,14 +15,14 @@ describe('Header Editorial De-clutter - Task 1: Compact Search Capsule', () => {
   it('enforces 32px height and non-truncating adaptive width in shell.css', () => {
     const css = readFileSync(resolve(__dirname, '../assets/css/shell.css'), 'utf8')
     expect(css).toMatch(/\.public-shell-search\s+input\s*\{[^}]*height:\s*32px;/)
-    expect(css).toMatch(/\.public-shell-search\s*\{[^}]*max-width:\s*272px;/)
+    expect(css).toMatch(/\.public-shell-search\s*\{[^}]*max-width:\s*220px;/)
   })
 })
 
 describe('Header Editorial De-clutter - Task 2: Seamless Editorial Navigation', () => {
   it('uses clean inline nav links and prunes dead catalog-button CSS', () => {
     const css = readFileSync(resolve(__dirname, '../assets/css/shell.css'), 'utf8')
-    expect(css).toMatch(/\.public-shell-inline-nav\s*\{[^}]*gap:\s*var\(--space-3\);/)
+    expect(css).toMatch(/\.public-shell-inline-nav\s*\{[^}]*gap:\s*2px;/)
     expect(css).not.toContain('.public-shell-catalog-button')
     expect(css).toContain('--radius-control')
   })

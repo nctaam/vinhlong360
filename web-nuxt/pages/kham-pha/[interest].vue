@@ -1,29 +1,12 @@
 <template>
-  <section class="page" data-color-system="tri-region-v1" :style="{ '--int-rgb': interestTintRgb }">
+  <section class="page">
     <Breadcrumb :items="breadcrumbItems" :json-ld="true" />
 
-    <!-- Hero — "Một góc nhìn, một người kể": lens hero with per-interest halo shape -->
-    <section class="catalog-hero cat-interest" :style="{ '--int-bg-image': `url('${interestCover}')` }">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine :name="interestMeta.icon" /></span>
-        <div>
-          <h1>{{ interestMeta.label }}</h1>
-          <p>{{ interestMeta.description }}</p>
-        </div>
-      </div>
-      <div v-if="interestItems.length" class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="interestItems.length" class="stat-num" />
-          <span class="stat-label">mục</span>
-        </div>
-        <div v-if="typeBreakdown.length > 1" class="stat-item">
-          <CountUp :value="typeBreakdown.length" class="stat-num" />
-          <span class="stat-label">nhóm</span>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>{{ interestMeta.label }}</h1>
+      <p>{{ interestMeta.description }}</p>
+    </header>
 
-    <!-- declutter-3 T12: int-intro đã bỏ — hero dek nói cùng nội dung, đếm-mục là meta-noise -->
     <div class="interest-nav" role="navigation" aria-label="Các chủ đề khám phá">
       <NuxtLink
         v-for="(meta, key) in INTEREST_META"
@@ -34,51 +17,36 @@
       ><IconLine :name="meta.icon" /> {{ meta.label }}</NuxtLink>
     </div>
 
-    <section class="block reveal" aria-label="Duyệt tất cả">
+    <section class="block" aria-label="Danh sách địa điểm">
     <h2 class="sr-only">Duyệt tất cả {{ interestMeta.label.toLowerCase() }}</h2>
-    <!-- declutter-3 T12: 2 hàng filter gộp 1 panel — bỏ 2 control-label rời, divider mảnh
-         ngăn 2 nhóm; ref areaFilter/typeFilter + hành vi giữ nguyên -->
-    <div v-if="typeBreakdown.length > 1" class="controls">
-      <!-- Signature: filter narrow within an interest by type -->
-      <div class="chip-row wrap-mobile int-filmstrip" role="group" aria-label="Lọc theo loại hình">
-        <button type="button" :class="['chip', { active: typeFilter === 'all' }]" :aria-pressed="typeFilter === 'all'" @click="typeFilter = 'all'">Tất cả</button>
-        <button type="button"
-          v-for="t in typeBreakdown"
-          :key="t.type"
-          :class="['chip', 'int-filmstrip-chip', { active: typeFilter === t.type, 'int-chip-deep': t.count === maxTypeCount }]"
-          :aria-pressed="typeFilter === t.type"
-          @click="typeFilter = t.type"
-        ><IconLine :name="t.icon" /> {{ t.label }} ({{ t.count }})</button>
-      </div>
-
-
-
-      <!-- Active filter ledger: shows applied area and type filters with 1-tap dismiss -->
-      <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-        <span class="afl-heading">Đang lọc:</span>
-        <div class="afl-chips">
-          <span v-if="areaFilter !== 'all'" class="afl-chip">
-            <span class="afl-text">{{ activeAreaLabel }}</span>
-            <button type="button" class="afl-remove" :aria-label="`Bỏ lọc khu vực ${activeAreaLabel}`" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-          </span>
-          <span v-if="typeFilter !== 'all'" class="afl-chip">
-            <span class="afl-text">{{ activeTypeLabel }}</span>
-            <button type="button" class="afl-remove" :aria-label="`Bỏ lọc loại hình ${activeTypeLabel}`" @click="typeFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-          </span>
-          <button type="button" class="afl-clear-all" aria-label="Xóa tất cả bộ lọc" @click="clearFilters">Xóa tất cả</button>
+    <section v-if="typeBreakdown.length > 1" class="catalog-sticky-bar" aria-label="Lọc theo loại hình">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-filter-controls">
+          <select v-model="typeFilter" class="catalog-select" aria-label="Lọc theo loại hình">
+            <option value="all">Tất cả loại hình</option>
+            <option v-for="t in typeBreakdown" :key="t.type" :value="t.type">
+              {{ t.label }} ({{ t.count }})
+            </option>
+          </select>
+        </div>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} kết quả</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <p class="result-meta" aria-live="polite">{{ filtered.length }} kết quả</p>
+    <p v-else class="result-meta" aria-live="polite">{{ filtered.length }} kết quả</p>
     <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
       <template #actions>
         <button type="button" class="btn btn-outline btn-sm" @click="refreshNuxtData(`interest-${interest}`)">Thử lại</button>
       </template>
     </EmptyState>
     <SkeletonGrid v-else-if="!data" :count="6" />
-    <div v-else-if="filtered.length" ref="gridEl" class="grid grid--asymmetric int-grid">
-      <EntityCard v-for="e in visible" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+    <div v-else-if="filtered.length" ref="gridEl" class="grid int-grid">
+      <EntityCard v-for="e in visible" :key="e.id" :entity="e" />
     </div>
     <EmptyState
       v-else
@@ -330,28 +298,7 @@ useHead(() => ({
 
 <style scoped>
 /* ============================================================
-   SIGNATURE 1 — per-interest hero identity + animated icon reveal.
-   The base .catalog-hero / .cat-interest gradient is global; here we
-   add a felt, branded tint per interest plus a gentle icon entrance.
-   Scoped + prefixed (int-*) so nothing leaks to other pages.
-   ============================================================ */
-/* the interest tint (--int-rgb) is set inline on the root .page element and
-   cascades into every page-local element below, so hero + intro + ribbon all
-   share one cohesive per-interest colour. Falls back to --color-brand-rgb. */
-.catalog-hero.cat-interest {
-  /* lift the local hero with a soft brand wash + photographic terroir backdrop */
-  background-image:
-    linear-gradient(98deg, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 54%, color-mix(in srgb, var(--bg) 62%, transparent) 100%),
-    radial-gradient(140% 120% at 0% 0%, rgba(var(--int-rgb, var(--color-brand-rgb)), .12), transparent 62%),
-    var(--int-bg-image, url('/img/hero.webp'));
-  background-size: cover;
-  background-position: center;
-}
-
-/* ============================================================
-   SIGNATURE 3 — interest nav + premium segmented controls.
-   (.controls panel styling is global; here we only refine the
-   page-local interest-nav and stagger between the two filter rows.)
+   Interest nav & compact controls (DESIGN.md v4.0)
    ============================================================ */
 .interest-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
 .interest-nav .chip { transition: transform .35s var(--ease-out-expo), box-shadow .3s var(--ease-out), background .3s var(--ease-out), border-color .3s var(--ease-out); }
@@ -387,14 +334,6 @@ useHead(() => ({
 }
 .int-filmstrip-chip:hover::after, .int-filmstrip-chip:focus-visible::after, .int-filmstrip-chip.active::after { transform: scaleX(1); }
 
-.dark .catalog-hero.cat-interest {
-  background-image:
-    linear-gradient(98deg, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 54%, color-mix(in srgb, var(--bg) 68%, transparent) 100%),
-    radial-gradient(140% 120% at 0% 0%, rgba(var(--int-rgb, var(--color-brand-rgb)), .16), transparent 62%),
-    var(--int-bg-image, url('/img/hero.webp'));
-  background-size: cover;
-  background-position: center;
-}
 .dark .interest-nav .chip { background: var(--bg-alt); }
 .dark .interest-nav .chip:hover { border-color: rgba(var(--white-rgb),.15); }
 .dark .interest-nav .chip.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }

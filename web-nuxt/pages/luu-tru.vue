@@ -1,70 +1,50 @@
 <template>
-  <section class="page" data-color-system="tri-region-v1">
+  <section class="page">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Lưu trú' }]" :json-ld="true" />
 
-    <!-- Hero — Lưu trú Vĩnh Long -->
-    <section class="wake-hero cat-accommodation" aria-label="Lưu trú Vĩnh Long">
-      <div class="wake-hero-inner">
-        <h1 class="wake-hero-title">{{ pc('hero_title', 'Nơi lưu trú & Homestay ven sông') }}</h1>
-        <p class="wake-hero-sub">{{ pc('hero_subtitle', 'Danh bạ homestay nhà vườn, khu nghỉ dưỡng sinh thái ven sông và khách sạn tại Vĩnh Long.') }}</p>
-      </div>
-      <div v-if="allEntities.length" class="wake-hero-stats">
-        <div class="stat-item">
-          <CountUp :value="allEntities.length" class="stat-num" />
-          <span class="stat-label">nơi lưu trú</span>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title', 'Lưu trú Vĩnh Long') }}</h1>
+      <p>{{ pc('hero_subtitle', 'Homestay nhà vườn, khu nghỉ dưỡng ven sông và khách sạn tại Vĩnh Long.') }}</p>
+    </header>
+
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc nơi lưu trú">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
+          <input
+            v-model="q"
+            type="search"
+            enterkeyhint="search"
+            class="catalog-search-input"
+            placeholder="Tìm nơi lưu trú, homestay, khách sạn…"
+            aria-label="Tìm nơi lưu trú"
+          />
         </div>
-        <template v-if="areaCounts.length > 1">
-          <div v-for="a in areaCounts" :key="a.key" class="stat-item">
-            <CountUp :value="a.count" class="stat-num" />
-            <span class="stat-label">{{ a.name }}</span>
-          </div>
-        </template>
+        <div v-if="areaFilterOptions.length > 2" class="catalog-filter-controls">
+          <select v-model="areaFilter" class="catalog-select" aria-label="Lọc theo khu vực">
+            <option v-for="opt in areaFilterOptions" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
+          </select>
+        </div>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} nơi lưu trú</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Catalog-First: Search, filter & full grid directly under Hero -->
-    <section ref="gridSection" class="block reveal">
-      <div class="controls">
-        <div class="search-row">
-          <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm nơi lưu trú…" aria-label="Tìm nơi lưu trú" />
-        </div>
-        <template v-if="areaFilterOptions.length > 2">
-          <p class="control-label">Khu vực</p>
-          <FilterChips
-            :filters="areaFilterOptions"
-            :model-value="[areaFilter]"
-            single-select
-            aria-label="Lọc theo khu vực"
-            @update:model-value="v => areaFilter = v[0] || 'all'"
-          />
-        </template>
-        <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
-              <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="areaFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ AREA_META[areaFilter]?.name || areaFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc khu vực" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
-          </div>
-        </div>
-      </div>
-
-      <p class="result-meta" aria-live="polite">{{ filtered.length }} nơi lưu trú</p>
+    <section ref="gridSection" class="catalog-results block" aria-label="Danh sách lưu trú">
       <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại trang." hint="Nếu vẫn chưa tải được, vui lòng thử lại sau ít phút.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-accommodation')">Thử lại</button>
         </template>
       </EmptyState>
       <SkeletonGrid v-else-if="!data" :count="6" />
-      <div v-else-if="filtered.length" class="grid grid--asymmetric stay-grid">
-        <EntityCard v-for="e in filtered" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+      <div v-else-if="filtered.length" class="grid">
+        <EntityCard v-for="e in filtered" :key="e.id" :entity="e" />
       </div>
-      <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử chọn khu vực hoặc từ khóa khác." hint="Bỏ bộ lọc khu vực để xem nơi ở khắp tỉnh, từ cù lao ven sông Tiền tới các xã ven biển.">
+      <EmptyState v-else icon-name="home" title="Chưa thấy nơi ở phù hợp" message="Thử đổi từ khóa tìm kiếm.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters()"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
           <NuxtLink to="/du-lich" class="btn btn-outline">Khám phá du lịch</NuxtLink>
@@ -72,53 +52,11 @@
       </EmptyState>
     </section>
 
-    <!-- Các loại hình lưu trú — editorial triad below grid -->
-    <section class="block band reveal">
-      <div class="sediment-head">
-        <h2>Các loại hình lưu trú</h2>
-      </div>
-      <p class="section-desc">Chọn nơi nghỉ phù hợp theo không gian và nhu cầu chuyến đi.</p>
-      <div class="stay-triad">
-        <article v-for="s in stayTypes" :key="s.key" class="stay-tile" :class="`stay-${s.key}`">
-          <div class="stay-tile-media">
-            <img :src="s.coverSrc" :alt="s.title" loading="lazy" decoding="async" width="360" height="225" />
-          </div>
-          <p class="stay-tile-kicker">{{ s.kicker }}</p>
-          <h3 class="stay-tile-title">{{ s.title }}</h3>
-          <p class="stay-tile-body">{{ s.body }}</p>
-          <p class="stay-tile-persona">Phù hợp nếu bạn muốn {{ s.persona }}</p>
-          <p class="stay-tile-price">{{ s.price }}</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Featured -->
-    <section v-if="featured.length" class="block band reveal">
-      <div class="sediment-head">
-        <h2>Nơi ở được yêu thích</h2>
-      </div>
-      <div class="scroll-row" role="region" tabindex="0" aria-label="Nơi ở được yêu thích">
-        <EntityCard v-for="e in featured" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <!-- Editorial context -->
-    <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Ở đâu khi đi Vĩnh Long?</h2></div>
-      <div class="editorial-body">
-        <p>Lưu trú ở tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nét sinh hoạt khác hẳn khách sạn thành phố. Đây là vùng homestay nhà vườn, nơi khách nghỉ trong nhà gỗ giữa vườn trái cây, nghe tiếng chim buổi sáng bên rặng cây ăn trái. Nhiều cơ sở nằm trên cù lao, cần đi đò hoặc xuồng qua sông nên giữ được sự yên tĩnh riêng.</p>
-        <p><strong>Tết Nguyên đán, lễ 30/4-1/5 và hè (tháng 6-8) là mùa cao điểm, nên đặt trước 1-2 tuần;</strong> ngày thường hầu như luôn còn phòng. Liên hệ thẳng điện thoại hoặc Zalo của chủ nhà thường được giá tốt hơn qua trung gian; đi nhóm đông, nhiều homestay nhận nấu ăn và dẫn tham quan vườn.</p>
-      </div>
-    </section>
-
     <CatalogFaqAccordion
       :items="STAY_CATALOG_FAQS"
-      title="Hỏi đáp lưu trú & homestay Vĩnh Long"
-      kicker="Hỏi đáp · Cẩm nang chỗ nghỉ"
+      title="Hỏi đáp lưu trú &amp; homestay Vĩnh Long"
+      kicker="Hỏi đáp"
     />
-
-    <!-- Cross-links -->
-    <CatalogCrossLinks />
   </section>
 </template>
 
@@ -270,99 +208,5 @@ useHead(() => {
 </script>
 
 <style scoped>
-/* .wake-hero* shared in assets/css/catalog.css */
-
-/* ══════════════════════════════════════════════════════════════════════
-   BA KIỂU QUA ĐÊM — editorial triad (decision tree made visible)
-   ══════════════════════════════════════════════════════════════════════ */
-.stay-triad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  counter-reset: stay-triad;
-  border-block: 1px solid var(--line);
-}
-.stay-tile {
-  counter-increment: stay-triad;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: var(--space-6) var(--space-5) var(--space-5);
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-  border-inline-start: 1px solid var(--line);
-  box-shadow: none;
-  transition: background-color .25s var(--ease-out);
-}
-.stay-tile:first-child { border-inline-start: 0; padding-inline-start: 0; }
-.stay-tile:last-child { padding-inline-end: 0; }
-.stay-tile::before {
-  content: counter(stay-triad, decimal-leading-zero);
-  display: block;
-  margin-bottom: var(--space-2);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-lg);
-  line-height: 1.2;
-  color: var(--color-brand);
-}
-.stay-tile:hover { background: color-mix(in srgb, var(--bg-warm) 55%, transparent); }
-.stay-tile-media {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-surface);
-  overflow: hidden;
-  margin-bottom: var(--space-3);
-  background: var(--bg-warm);
-  border: 1px solid var(--line);
-}
-.stay-tile-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.stay-tile-kicker {
-  position: relative; z-index: 1; margin: 0 0 var(--space-2);
-  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-}
-.stay-tile-title {
-  position: relative; z-index: 1; margin: 0 0 var(--space-3);
-  font-family: var(--font-editorial); font-weight: 600;
-  font-size: var(--text-xl); line-height: 1.24;
-  color: var(--ink);
-  overflow-wrap: break-word; text-wrap: pretty;
-}
-.stay-tile-body {
-  position: relative; z-index: 1; margin: 0 0 var(--space-3);
-  color: var(--ink); font-size: var(--text-sm); line-height: var(--leading-relaxed);
-  overflow-wrap: break-word;
-}
-.stay-tile-persona {
-  position: relative; z-index: 1; margin: 0 0 var(--space-3);
-  padding-top: var(--space-3); border-top: .5px solid var(--line);
-  color: var(--muted); font-size: var(--text-sm); font-style: normal;
-  overflow-wrap: break-word;
-}
-.stay-tile-price {
-  position: relative; z-index: 1; margin: 0;
-  color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.dark .stay-tile:hover { background: rgba(var(--white-rgb), .02); }
-
-@media (max-width: 900px) and (min-width: 601px) {
-  .stay-triad { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .stay-triad { grid-template-columns: 1fr; }
-  .stay-tile { border-inline-start: 0; border-block-start: 1px solid var(--line); padding-inline: 0; }
-  .stay-tile:first-child { border-block-start: 0; }
-}
+/* Clean Utility v4.0 styles shared via catalog.css */
 </style>

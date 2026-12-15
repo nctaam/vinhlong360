@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { DEFAULT_ONBOARDING } from '~/utils/onboardingContent'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Chào mừng — Admin' })
+useHead({ title: 'Chào mừng - Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 

@@ -2,78 +2,28 @@
   <div class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Theo mùa' }]" :json-ld="true" />
 
-    <!-- Hero — retints per quarter (class q-* on the section itself) so
-         scrubbing the ring changes the whole hero's color temperature. -->
-    <section class="catalog-hero cat-season" :class="'q-' + seasonQuarter.key">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" :key="seasonIcon" aria-hidden="true"><IconLine :name="seasonIcon" /></span>
-        <div>
-          <h1>{{ pc('hero_title', 'Tháng ' + month + ': đi đâu, ăn gì?') }}</h1>
-          <p>{{ pc('hero_subtitle', heroSubtitle) }}</p>
-        </div>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title', 'Tháng ' + month + ': đi đâu, ăn gì?') }}</h1>
+      <p>{{ pc('hero_subtitle', heroSubtitle) }}</p>
+      <div class="season-tide-wrap">
+        <MekongWaterBadge :lunar-month="month" :lunar-day="15" compact />
       </div>
+    </header>
 
-      <!-- Signature: season-ring, now the actual navigational device — a
-           12-notch annular calendar. Clicking a notch IS the month picker;
-           .month-grid below stays as a compact secondary/mobile fallback. -->
-      <div class="season-moment">
-        <div class="season-ring-wrap">
-          <div class="season-ring" :class="'q-' + seasonQuarter.key" role="group" aria-label="Chọn tháng trên vòng mùa">
-            <button
-              v-for="m in 12" :key="m" type="button"
-              class="ring-notch"
-              :class="{ 'is-current': m === month }"
-              :style="{ '--notch-angle': (m - 1) * 30 + 'deg' }"
-              :aria-pressed="m === month"
-              :aria-label="'Tháng ' + m"
-              @click="month = m"
-            ><span class="ring-notch-tick" aria-hidden="true" /></button>
-            <span class="season-ring-emoji" aria-hidden="true"><IconLine :name="seasonIcon" /></span>
-          </div>
+    <section class="catalog-sticky-bar" aria-label="Chọn tháng theo mùa">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-filter-controls">
+          <select v-model.number="month" class="catalog-select" aria-label="Chọn tháng">
+            <option v-for="m in 12" :key="m" :value="m">
+              Tháng {{ m }} ({{ countByMonth(m) }} mục)
+            </option>
+          </select>
         </div>
-        <div class="season-moment-text">
-          <strong>Tháng {{ month }}: <em>{{ seasonQuarter.tag }}</em></strong>
-          <p>{{ seasonQuarter.note }}</p>
-          <div class="season-tide-wrap">
-            <MekongWaterBadge :lunar-month="month" :lunar-day="15" compact />
-          </div>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">
+            {{ seasonQuarter.tag }} · {{ inSeasonItems.length }} mục đang mùa
+          </p>
         </div>
-      </div>
-
-      <div v-if="inSeasonItems.length" class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="inSeasonItems.length" class="stat-num" />
-          <span class="stat-label">đang mùa</span>
-        </div>
-        <div v-if="peakCount" class="stat-item">
-          <CountUp :value="peakCount" class="stat-num" />
-          <span class="stat-label">cao điểm</span>
-        </div>
-        <div v-for="t in typeStats" :key="t.type" class="stat-item">
-          <CountUp :value="t.count" class="stat-num" />
-          <span class="stat-label">{{ t.label }}</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Month selector — the ring above is now the primary control; this grid
-         stays as a compact, scannable fallback (mobile / no-JS-hover users). -->
-    <section class="block reveal">
-      <div class="section-head sediment-head">
-        <h2>Chọn tháng</h2>
-        <span class="see-all-count">hoặc bấm vào vòng mùa ở trên</span>
-      </div>
-      <div class="month-grid">
-        <button type="button"
-          v-for="m in 12" :key="m"
-          :class="['quick-pick', { active: m === month }]"
-          :style="{ '--month-tone': monthTone(m) }"
-          :aria-pressed="m === month"
-          @click="month = m"
-        >
-          <span class="quick-pick-label">Tháng {{ m }}</span>
-          <span class="quick-pick-count">{{ countByMonth(m) }} mục</span>
-        </button>
       </div>
     </section>
 
@@ -109,8 +59,7 @@
     <template v-for="(cat, ci) in typeSections" :key="cat.type">
       <div v-if="ci > 0" class="type-section-divider" aria-hidden="true" />
       <section :class="['block', 'reveal', { band: ci % 2 === 0 }]">
-        <div class="section-eyebrow"><IconLine :name="cat.icon" aria-hidden="true" /> {{ cat.eyebrow }}</div>
-        <div class="section-head sediment-head">
+        <div class="section-head">
           <h2>{{ cat.label }}</h2>
           <span class="see-all-count">{{ cat.items.length }} mục</span>
         </div>
@@ -177,7 +126,7 @@
             class="stl-cell"
             :class="['q-' + quarterOf(m).key, { 'is-now': m === month }]"
             :aria-pressed="m === month"
-            :aria-label="'Tháng ' + m + ' — ' + quarterOf(m).tag"
+            :aria-label="'Tháng ' + m + ', ' + quarterOf(m).tag"
             @click="month = m"
           >
             <span class="stl-m">T{{ m }}</span>
@@ -190,13 +139,13 @@
         </div>
       </div>
 
-      <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 5–7:</strong> Cao điểm trái cây — sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
+      <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 5–7:</strong> Cao điểm trái cây với sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
     </section>
 
     <!-- Full grid -->
     <section v-if="ranked.length" class="block reveal">
       <div class="sediment-head"><h2>Tất cả đang mùa</h2></div>
-      <div class="grid grid--asymmetric">
+      <div class="grid">
         <div
           v-for="(e, i) in visibleRanked" :key="e.id"
           class="season-item"
@@ -435,105 +384,7 @@ useHead(() => {
 </script>
 
 <style scoped>
-.month-grid { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
-@media (max-width: 900px) {
-  .month-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-.month-grid .quick-pick { border-color: color-mix(in srgb, var(--month-tone, var(--color-brand)) 40%, var(--line)); }
-.month-grid .quick-pick.active {
-  box-shadow: 0 2px 8px rgba(var(--color-action-rgb), .22), inset 0 1px 0 rgba(var(--white-rgb), .15);
-}
-.month-grid .quick-pick.active .quick-pick-count { color: var(--ink); }
-
-/* Peak items in the honor row read a touch more premium */
-.season-item.is-peak :deep(.card) { box-shadow: 0 0 0 1px rgba(var(--color-action-rgb), .18), var(--shadow-sm); }
-.season-item.is-peak:hover :deep(.card) { box-shadow: 0 0 0 1px rgba(var(--color-action-rgb), .3), 0 14px 32px -16px rgba(var(--color-action-rgb), .4); }
-
-/* Signature: season moment indicator in hero */
-.season-moment {
-  position: relative; z-index: 1;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-7);
-  align-items: center;
-  margin-top: var(--space-4); padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
-}
-.season-moment-text { min-width: 0; overflow-wrap: break-word; }
-.season-tide-wrap { max-width: 100%; }
-.season-ring-wrap { flex-shrink: 0; padding: 8px; }
-/* Signature: the ring IS the month-picker — a 12-notch annular instrument,
-   not a decorative badge. Enlarged from the original 80px badge so it reads
-   as the hero's primary control; .month-grid below remains the compact
-   fallback (§1.2 "collapsing decoration and function into one object"). */
-.season-ring {
-  width: 108px; height: 108px; border-radius: 50%;
-  position: relative; display: flex; align-items: center; justify-content: center;
-  box-shadow: inset 0 0 0 1px rgba(var(--color-brand-rgb), .12);
-}
-.season-ring::after {
-  content: ''; position: absolute; inset: 13px; border-radius: 50%;
-  background: var(--card);
-}
-.season-ring-emoji { position: relative; z-index: 1; font-size: 2.2rem; line-height: 1; }
-.season-ring.q-spring  { background: conic-gradient(var(--color-material-leaf), color-mix(in srgb, var(--color-material-leaf) 35%, transparent), var(--color-material-leaf)); }
-.season-ring.q-bloom   { background: conic-gradient(var(--color-material-amber), var(--color-material-leaf), var(--color-material-amber)); }
-.season-ring.q-summer  { background: conic-gradient(var(--color-material-amber), color-mix(in srgb, var(--color-material-amber) 35%, transparent), var(--color-material-amber)); }
-.season-ring.q-harvest { background: conic-gradient(var(--color-material-amber), var(--color-material-river), var(--color-material-amber)); }
-.season-ring.q-flood {
-  background: conic-gradient(var(--color-material-river), color-mix(in srgb, var(--color-material-river) 35%, transparent), var(--color-material-river));
-}
-
-/* 12 hairline ticks on the ring's outer edge — reads as a precision
-   instrument, not a colored donut (§1.7). Each notch is a real <button>,
-   individually rotated + pushed out to its own clock position (NOT a
-   full-circle overlapping hit-target — that would stack all 12 buttons on
-   top of each other and only let the last one in DOM order receive clicks).
-   Vung cham: 26px, KHONG phai "44px-ish" nhu chu thich cu viet. Do 2026-08-24
-   bang elementFromPoint tren tung nut: 0/12 dat 44x44; thuc te 18x44 (Thang 1)
-   den 32x32, hep nhat la 18px. Va khong the sua bang cach phong to: 12 nut quanh
-   vong ban kinh 43px chi co ~22,5px cung moi nut, nen 44px KHONG BAO GIO vua.
-
-   Vi sao van chap nhan duoc: WCAG 2.5.5 co ngoai le "Equivalent" — vung cham nho
-   duoc phep neu CUNG CHUC NANG dat duoc qua dieu khien khac du lon tren CUNG
-   TRANG. O day moi thang deu co .quick-pick 111x83px va nut mua 58x67px.
-   => Vong mua la lop lam giau, khong phai duong duy nhat. Neu sau nay bo hai
-   nhom kia thi vong mua thanh vi pham. */
-.ring-notch {
-  position: absolute; z-index: 2; left: 50%; top: 50%;
-  width: 26px; height: 26px; margin: -13px 0 0 -13px;
-  min-width: 44px; min-height: 44px;
-  background: none; border: none; padding: 0; cursor: pointer; border-radius: 50%;
-  transform: rotate(var(--notch-angle)) translateY(-43px);
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ring-notch::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  min-width: 44px;
-  min-height: 44px;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  pointer-events: auto;
-}
-.ring-notch:active {
-  transform: rotate(var(--notch-angle)) translateY(-43px) scale(0.92);
-}
-.ring-notch-tick {
-  position: absolute; left: 50%; top: 2px; width: 2px; height: 9px;
-  transform: translateX(-50%) scaleY(1);
-  transform-origin: top center;
-  background: rgba(var(--white-rgb), .55);
-  border-radius: var(--radius-pill, 999px);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease-out;
-}
-.ring-notch:hover .ring-notch-tick,
-.ring-notch:focus-visible .ring-notch-tick { transform: translateX(-50%) scaleY(1.44); background: var(--white); }
-.ring-notch.is-current .ring-notch-tick { transform: translateX(-50%) scaleY(1.44) scaleX(1.5); background: var(--card); box-shadow: 0 0 0 1px rgba(var(--black-rgb), .12); }
-.ring-notch:focus-visible { outline: 2px solid var(--card); outline-offset: 1px; }
+.season-tide-wrap { margin-top: var(--space-2); max-width: 100%; }
 
 .season-moment-text strong {
   display: block;
@@ -789,21 +640,11 @@ useHead(() => {
   color: var(--ink);
 }
 .dark .month-grid .quick-pick:hover { border-color: rgba(var(--white-rgb), .15); }
-.dark .ring-notch-tick { background: rgba(var(--white-rgb), .4); }
-.dark .ring-notch:hover .ring-notch-tick, .dark .ring-notch:focus-visible .ring-notch-tick { background: rgba(var(--white-rgb), .85); }
-.dark .ring-notch.is-current .ring-notch-tick { background: var(--card); box-shadow: 0 0 0 1px rgba(var(--white-rgb), .2); }
 .dark .stl-cell.is-now { box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 4px rgba(var(--black-rgb), .4); }
 
 /* ── Responsive ────────────────────────────── */
 @media (max-width: 700px) {
   .season-moment { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); }
-  .season-ring { width: 76px; height: 76px; }
-  .season-ring::after { inset: 10px; }
-  .season-ring-emoji { font-size: 1.8rem; }
-  /* Ring shrank 108→76px (radius 54→38px); re-anchor notches so ticks still
-     sit right on the smaller ring's edge instead of floating outside it. */
-  .ring-notch { width: 22px; height: 22px; margin: -11px 0 0 -11px; min-width: 44px; min-height: 44px; transform: rotate(var(--notch-angle)) translateY(-29px); }
-  .ring-notch::before { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 640px) {
   .month-grid { grid-template-columns: repeat(3, 1fr); }

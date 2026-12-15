@@ -92,7 +92,7 @@ describe('EntityCard image disclosure', () => {
     expect(wrapper.element.querySelector('a a')).toBeNull()
   })
 
-  it('shows one honest source mark and a typed material accent only for the Tri-Region recipe', async () => {
+  it('keeps EntityCard source-mark-free in Clean Utility v4.0 while preserving typed material accents when opted in', async () => {
     const withoutRecipe = await mountSuspended(EntityCard, {
       props: { entity: entity({ type: 'craft_village', quality: { source_tier: 'gold' } }) },
       global: globals,
@@ -113,9 +113,7 @@ describe('EntityCard image disclosure', () => {
 
     expect(withRecipe.attributes('data-color-recipe')).toBe('tri-region-v1')
     expect(withRecipe.attributes('data-material-accent')).toBe('clay')
-    expect(withRecipe.findAll('[data-source-mark]')).toHaveLength(1)
-    expect(withRecipe.get('[data-source-mark]').attributes('data-source-tier')).toBe('unknown')
-    expect(withRecipe.get('[data-source-mark]').text()).toContain('Chưa rõ nguồn')
+    expect(withRecipe.findAll('[data-source-mark]')).toHaveLength(0)
     expect(withRecipe.get('.cover-disclosure').attributes('data-material-accent')).toBe('neutral')
   })
 

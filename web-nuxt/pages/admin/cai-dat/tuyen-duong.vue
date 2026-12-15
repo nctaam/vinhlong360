@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import { DEFAULT_ROUTES } from '~/utils/routesContent'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Tuyến đường — Admin' })
+useHead({ title: 'Tuyến đường - Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 

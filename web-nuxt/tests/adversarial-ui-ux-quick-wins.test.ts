@@ -7,10 +7,12 @@ const webRoot = resolve(__dirname, '..')
 const readWebFile = (relPath: string) => readFileSync(resolve(webRoot, relPath), 'utf8')
 
 describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
-  it('QW-53 & QW-57: index.vue removes conflicting hero-cinematic backdrop, promotes HomeDecisionLedger publicly, and marks HomeLocalBriefing as inert', () => {
+  it('QW-53 & QW-57: index.vue uses Search-First Clean Utility composition without cinematic backdrops or inert briefing blocks', () => {
     const indexVue = readWebFile('pages/index.vue')
     expect(indexVue).not.toContain('hero-cinematic')
-    expect(indexVue).toContain('<HomeDecisionLedger :entries="homePresentation.decisionEntries" />')
+    expect(indexVue).toContain('data-home-pilot="clean-utility-v4"')
+    expect(indexVue).toContain('home-featured')
+    expect(indexVue).toContain('home-utilities')
     expect(indexVue).not.toContain('<HomeIntentAnchors')
     expect(indexVue).not.toContain('<HomeLocalBriefing')
     expect(indexVue).not.toContain('import HomeAtmosphereControl from')
@@ -105,8 +107,8 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     const plannerSteps = readWebFile('components/planner/PlannerSteps.vue')
     const daLuu = readWebFile('pages/da-luu.vue')
 
-    expect(entityCard).toContain("kid_friendly: { icon: 'users', label: 'Phù hợp trẻ nhỏ' }")
-    expect(entityCard).toContain("restroom: { icon: 'building', label: 'Nhà vệ sinh' }")
+    expect(entityCard).toContain('card-identity')
+    expect(entityCard).toContain('card-teaser')
     expect(entityCard).not.toContain('Trẻ em OK')
     expect(theoMua).not.toContain('<small class="season-when">')
     expect(duLich).not.toContain('catalogAeoEntries')

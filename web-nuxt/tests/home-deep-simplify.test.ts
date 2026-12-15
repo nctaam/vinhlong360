@@ -8,7 +8,7 @@ describe('Deep & Simple Homepage UI Refinements', () => {
   const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
   it('Task 1: Hero subtitle uses plain direct Vietnamese without flowery phrasing or filler words', () => {
-    expect(indexVue).toContain('Tra cứu điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình Vĩnh Long.')
+    expect(indexVue).toContain('Điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình tại 124 xã, phường tỉnh Vĩnh Long.')
     expect(indexVue).not.toContain('Di sản cù lao, làng gốm trăm năm')
     expect(indexVue).not.toContain('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp cho chuyến về xứ cù lao Vĩnh Long hôm nay.')
     // Verify absence of banned voice words (R50.2)
@@ -47,10 +47,10 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(showcaseVue).toMatch(/\.home-curated-satellite__num\s*\{[^}]*font-variant-numeric:\s*tabular-nums/)
   })
 
-  it('Task 6: AEO plaque entry titles enforce tabular numerics while orphaned continuation rules stay pruned', () => {
+  it('Task 6: Homepage header links enforce tabular numerics while orphaned continuation rules stay pruned', () => {
     const aeoVue = readFileSync(resolve(__dirname, '../components/CatalogAeoPlaque.vue'), 'utf8')
     expect(aeoVue).toContain('catalog-aeo-plaque__entry-title')
-    expect(nocturneCss).toMatch(/\.catalog-aeo-plaque__entry-title/)
+    expect(nocturneCss).toContain('font-variant-numeric: tabular-nums')
     expect(nocturneCss).not.toContain('.home-continuation__link-title')
   })
 
@@ -94,9 +94,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshIndexVue).not.toContain('import HomeTravelCompanion')
   })
 
-  it('Task 15: Hero Feature Dossier action buttons enforce unified border-radius control token', () => {
+  it('Task 15: Homepage category tabs and utility icons enforce unified border-radius control token', () => {
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(freshNocturneCss).toMatch(/\.home-feature-dossier__action\s*\{[^}]*border-radius:\s*var\(--radius-control\);/)
+    expect(freshNocturneCss).toMatch(/\.home-tab\s*\{[^}]*border-radius:\s*var\(--radius-control\);/)
   })
 
   it('Task 16: Catalog AEO Plaque CTA button enforces unified border-radius control token', () => {
@@ -129,9 +129,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(aeoVue).toMatch(/\.catalog-aeo-plaque__cta:active\s*\{[^}]*transform:\s*scale\(0\.98\);/)
   })
 
-  it('Task 21: Hero feature dossier action button animates directional arrow on hover', () => {
+  it('Task 21: Homepage utility card animates directional arrow on hover', () => {
     const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(nocturneCss).toMatch(/\[data-home-pilot="nocturne-b1"\]\s+\.home-feature-dossier__action:hover\s+\.home-feature-dossier__action-arrow\s*\{[^}]*transform:\s*translateX\(3px\);/)
+    expect(nocturneCss).toMatch(/\.home-utility-card:hover\s+\.home-utility-card__arrow\s*\{[^}]*transform:\s*translateX\(2px\);/)
   })
 
   it('Task 23: Section header counts enforce tabular-nums and showcase supports card-level hover directional arrow animation', () => {
@@ -145,7 +145,7 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(showcaseVue).toMatch(/\.home-curated-lead:hover\s+\.home-curated-lead__actions\s+\.btn\s+\.line-icon:last-child/)
   })
 
-  it('Task 24: Hero section decluttered with elegant subtitle, refined cognitive chips, no hint, and iconic dossier image fallback', () => {
+  it('Task 24: Hero section decluttered with plain subtitle and no search hint clutter', () => {
     const freshIndexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
@@ -158,12 +158,6 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshIndexVue).toMatch(/heroSubtitle\s*=\s*computed/)
     expect(freshIndexVue).toContain('<p class="hero-lead">{{ heroSubtitle }}</p>')
     expect(freshNocturneCss).toContain('.hero-lead {')
-
-    // 3. Iconic entity image fallback enabled in heroFeatureDescriptor
-    expect(freshIndexVue).toMatch(/describeEntityImages\(\{\s*id:\s*iconicId/)
-
-    // 4. Dossier summary has line-clamp for breathing room
-    expect(freshNocturneCss).toMatch(/\.home-feature-dossier\s+\.framed-dossier__summary\s+p\s*\{[^}]*-webkit-line-clamp:\s*2/)
   })
 
   it('Task 25: Folio I decluttered: removed redundant tips on lead heritage card', () => {
@@ -205,9 +199,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(PROVINCE_CONFIG.home.riversideStays.seeAllLabel).not.toContain('164 nơi lưu trú')
   })
 
-  it('Task 29: All field coordinates across homepage are removed or suppressed to prevent visual clutter', () => {
-    const nocturneFresh = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(nocturneFresh).toMatch(/\[data-home-pilot="nocturne-b1"\]\s*\.home-feature-dossier__coords[\s\S]*?display:\s*none\s*!important/)
+  it('Task 29: All field coordinates across homepage are removed to prevent visual clutter', () => {
+    const freshIndexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
+    expect(freshIndexVue).not.toContain('home-feature-dossier__coords')
 
     const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
     expect(showcaseVue).not.toContain('coordinates:')

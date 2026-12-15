@@ -8,19 +8,20 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
   const detailVue = readFileSync(resolve(__dirname, '../pages/dia-diem/[id].vue'), 'utf8')
   const aeoSummaryVue = readFileSync(resolve(__dirname, '../components/DetailAeoSummary.vue'), 'utf8')
 
-  describe('Tier 1 & Tier 3: Editorial Typography — Lora Serif Hierarchy', () => {
-    it('enforces Lora serif on content section headings (.desc-heading, .desc-subheading)', () => {
+  describe('Tier 1 & Tier 3: Unified Typography — Be Vietnam Pro (DESIGN.md v4.0)', () => {
+    it('uses unified font token (--font-editorial / var(--font-sans)) on headings and lead copy', () => {
       expect(detailCss).toMatch(/\.desc-heading\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
       expect(detailCss).toMatch(/\.desc-subheading\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
     })
 
-    it('enforces Lora serif on hero title and drop-cap lead openings', () => {
+    it('uses unified font token on hero title and drop-cap lead openings', () => {
       expect(detailCss).toMatch(/\.detail-cover\s+h1\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
       expect(detailCss).toMatch(/\.detail-main\s+\.lead::first-letter\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
     })
 
-    it('guarantees --font-editorial token priority begins with Lora', () => {
-      expect(variablesCss).toMatch(/--font-editorial:\s*'Lora'/)
+    it('guarantees --font-editorial maps to single-font var(--font-sans) (Be Vietnam Pro)', () => {
+      expect(variablesCss).toMatch(/--font-sans:\s*'Be Vietnam Pro'/)
+      expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
     })
   })
 
@@ -41,13 +42,13 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
       expect(variablesCss).toMatch(/--alluvial-gold:\s*#c99446/i)
     })
 
-    it('enforces Gold Phù Sa border and subtle warm background on AEO Plaque', () => {
-      expect(aeoSummaryVue).toMatch(/border:\s*1\.5px\s+solid\s+var\(--alluvial-gold\)/)
-      expect(aeoSummaryVue).toMatch(/background:\s*rgba\((?:201,\s*148,\s*70|var\(--alluvial-gold-rgb\)),\s*0\.05\)/)
+    it('enforces Clean Utility border and surface background on AEO Plaque', () => {
+      expect(aeoSummaryVue).toMatch(/border:\s*1px\s+solid\s+var\(--color-border\)/)
+      expect(aeoSummaryVue).toMatch(/background:\s*var\(--color-surface\)/)
     })
 
-    it('supports Nocturne dark mode with adjusted background opacity and liquid glass border', () => {
-      expect(aeoSummaryVue).toMatch(/\.dark\s+\.detail-aeo-summary\s*\{[\s\S]*?background:\s*rgba\((?:201,\s*148,\s*70|var\(--alluvial-gold-rgb\)),\s*0\.08\)/)
+    it('supports Nocturne dark mode with Clean Utility surface token', () => {
+      expect(aeoSummaryVue).toMatch(/\.dark\s+\.detail-aeo-summary\s*\{[\s\S]*?background:\s*var\(--color-surface\)/)
     })
   })
 

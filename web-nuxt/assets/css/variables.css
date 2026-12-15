@@ -5,44 +5,39 @@
 
 :root {
   color-scheme: light;  /* native UI (thanh cuộn, form, ô chọn) khớp theme sáng */
-  /* ── MEKONG SIGNAL ATLAS: primitive sRGB floor for old/Zalo webviews ── */
-  --alluvial-paper: #F9F7F1;
-  --surface-white: #FDFCF9;
-  --mekong-ink: #081A16;
-  --mekong-muted: #415450;
+  /* ── CLEAN UTILITY PALETTE: pure light + neutral dark + single River Teal accent ── */
+  --alluvial-paper: #F7F8F7;
+  --surface-white: #FFFFFF;
+  --mekong-ink: #111817;
+  --mekong-muted: #4B5755;
   --river-700: #00434E;
-  --mangthit-600: #95402B;
-  --mangthit-700: #722B1A;
-  --orchard-600: #255D34;
+  --mangthit-600: #035A69;
+  --mangthit-700: #00434E;
+  --orchard-600: #1E6B42;
   --harvest-600: #B07A20;
-  --harvest-700: #855A16;
-  --coral-error: #BD413F;
-  --alluvial-line: #DBD7CD;
-  --alluvial-line-strong: #BFB8A8;
-  --night-canvas: #071210;
-  --night-surface: #111D1B;
-  --night-raised: #1D2927;
-  --night-line-strong: #364643;
-  --night-text: #EDEBE5;
-  --night-muted: #A4B1AE;
-  --night-river: #7DAEBA;
-  --night-river-hover: #9BC2CB;
-  --night-clay: #C78575;
-  --night-leaf: #7CA483;
-  --night-amber: #CEA770;
-  --night-error: #DF7F78;
+  --harvest-700: #925E0C;
+  --coral-error: #C13533;
+  --alluvial-line: #E2E6E5;
+  --alluvial-line-strong: #C8D0CE;
+  --night-canvas: #0D1110;
+  --night-surface: #141918;
+  --night-raised: #1D2423;
+  --night-line-strong: #323B39;
+  --night-text: #F1F4F3;
+  --night-muted: #A3AEAC;
+  --night-river: #5EB1C0;
+  --night-river-hover: #7DC4D1;
+  --night-clay: #5EB1C0;
+  --night-leaf: #6EB48B;
+  --night-amber: #D7A863;
+  --night-error: #E57A75;
   --mask-opaque: #000000;
-  --river-legacy-dark: #74ABB5;
+  --river-legacy-dark: #5EB1C0;
 
   /* Semantic roles consumed by all new shell and component work. */
   --color-canvas: var(--alluvial-paper);
   --color-surface: var(--surface-white);
-  --color-surface-subtle: #F1EEE6;
-  /* Bac "noi" phai KHAC bac "be mat", neu khong thi khong co chieu sau.
-     Che do TOI da co thang ba bac dung: night-canvas 17% -> night-surface 22%
-     -> night-raised 27% (L cach nhau 5%). Che do SANG thi ca hai cung tro
-     --surface-white ⇒ .action-dock va nen anh dossier khong tach khoi nen.
-     #FFFFFF la bac sang hon duy nhat con lai tren --surface-white (#FDFCF9). */
+  --color-surface-subtle: #F1F3F2;
   --color-surface-raised: #FFFFFF;
   --color-text: var(--mekong-ink);
   --color-text-muted: var(--mekong-muted);
@@ -50,10 +45,10 @@
   --color-border-strong: var(--alluvial-line-strong);
   --color-accent: var(--accent);
   --color-action-rgb: 3, 90, 105;
-  --color-brand-rgb: 149, 64, 43;
-  --color-success-rgb: 37, 93, 52;
-  --color-warning-rgb: 126, 84, 3;
-  --color-error-rgb: 189, 65, 63;
+  --color-brand-rgb: 3, 90, 105;
+  --color-success-rgb: 30, 107, 66;
+  --color-warning-rgb: 146, 94, 12;
+  --color-error-rgb: 193, 53, 51;
   --color-mask-opaque: var(--mask-opaque);
   --color-action: var(--river-600);
   --color-action-hover: var(--river-700);
@@ -61,7 +56,7 @@
   --color-action-surface-hover: color-mix(in srgb, var(--color-action) 16%, transparent);
   --color-action-border: color-mix(in srgb, var(--color-action) 70%, transparent);
   --color-on-action: var(--surface-white);
-  --color-brand: var(--mangthit-600);
+  --color-brand: var(--river-600);
   --color-brand-surface: color-mix(in srgb, var(--color-brand) 10%, transparent);
   --color-focus: var(--river-600);
   --color-success: var(--orchard-600);
@@ -80,16 +75,16 @@
   --color-material-river: var(--river-600);
   --color-material-amber: var(--harvest-600);
   --color-material-neutral: var(--mekong-muted);
-  --color-admin-chrome: #09231E;
-  --color-admin-chrome-dark: #061713;
-  --color-admin-text: #EDF4F0;
-  --color-admin-text-muted: #B9CBC5;
-  --color-admin-label: #8EAAA1;
-  --color-admin-action: #7DAEBA;
-  --color-admin-action-strong: #9CC7D0;
-  --color-admin-brand: #D39A87;
-  --color-admin-badge: #9C3F3D;
-  --color-admin-avatar: #315E55;
+  --color-admin-chrome: #0D1110;
+  --color-admin-chrome-dark: #080B0A;
+  --color-admin-text: #F1F4F3;
+  --color-admin-text-muted: #B6C2C0;
+  --color-admin-label: #8E9B99;
+  --color-admin-action: #5EB1C0;
+  --color-admin-action-strong: #7DC4D1;
+  --color-admin-brand: #5EB1C0;
+  --color-admin-badge: #C13533;
+  --color-admin-avatar: #035A69;
   --color-admin-divider: rgba(255, 255, 255, .1);
   --color-admin-border: rgba(255, 255, 255, .18);
   --color-admin-hover-border: rgba(255, 255, 255, .08);
@@ -144,19 +139,15 @@
   /* River (sông nước phù sa) */
   --river-600: #035A69;
   --river-400: var(--night-river);
-  /* Sand (nền ấm) + Ink (chữ) — neutral */
-  --sand-50:  #FAF4E8;
-  --sand-100: #F5EDD9;
-  --sand-200: #F0EBE0;
-  --sand-300: #E6E0D4;
-  --sand-400: #D9D3C7;
-  --ink-700:  #586860; /* muted text — đậm hơn để đạt WCAG 4.5:1 trên cream/white */
-  /* Ba bậc dưới đây ĐƯỢC DÙNG nhưng chưa từng được định nghĩa (đo 2026-08-23:
-     12 biến thiếu / 27 lần dùng, không cái nào có fallback). var() hỏng làm cả
-     khai báo mất hiệu lực, nên ví dụ tên người dùng ở cong-dong.vue:1910 mất
-     màu ở CẢ hai chế độ. Giá trị chọn theo tương phản đo được, không theo mắt. */
-  --ink-800:  #45514B; /* chữ mạnh, dưới 900 — 8.09:1 trên card sáng */
-  --ink-900:  #2B2622;
+  /* Sand / neutral surface steps */
+  --sand-50:  #FAFBFB;
+  --sand-100: #F4F6F5;
+  --sand-200: #EEF1F0;
+  --sand-300: #E2E6E5;
+  --sand-400: #C8D0CE;
+  --ink-700:  #4B5755;
+  --ink-800:  #2C3634;
+  --ink-900:  #111817;
   --white:    #FFFFFF;
   --black:    #000000;
 
@@ -344,18 +335,11 @@
 
   /* ── Computed shades (color-mix) ── */
 
-  /* ── Typography scale (Apple HIG-inspired, base 16px) ── */
+  /* ── Single-font typography (Be Vietnam Pro, base 16px) ── */
   --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
-  /* Chưa hề được khai báo dù 7 chỗ gọi tới. Năm chỗ rơi về `monospace`,
-     hai chỗ rơi về `ui-monospace` — trên Windows trùng nhau (đo: 128,66px cả hai),
-     nhưng trên macOS là Courier so với SF Mono. */
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --font-display: var(--font-sans);
-  /* ── Editorial / cinematic layer. Display = a DISTINCTIVE humanist old-style serif
-     (Palatino/Iowan family — more character than Georgia) via a zero-download system stack,
-     research-backed (modern-font-stacks). Vietnamese-safe: Palatino Linotype / Georgia /
-     Noto Serif / Times all carry full VN diacritics, and browsers do per-glyph fallback. ── */
-  --font-editorial: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif;
+  --font-editorial: var(--font-sans);
   --font-optical-sizing-policy: normal;
   --typography-glyph-fixture: 'Ệ ộ Ẵ ữ Ề Ậ';
   --scrim-hero: linear-gradient(to top, rgba(8, 9, 12, .84) 0%, rgba(8, 9, 12, .40) 46%, rgba(8, 9, 12, .10) 100%);
@@ -482,7 +466,7 @@
 
   /* ── WCAG 2.2 AAA SC 2.4.13 Double-Ring Focus Tokens ── */
   --focus-ring-inner: #ffffff;
-  --focus-ring-outer: #b95f38;
+  --focus-ring-outer: #035A69;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --focus-double-ring: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring-outer);
@@ -677,10 +661,10 @@
   --admin-table-row-height: 40px;
 
   /* ── Badge colors ── */
-  --badge-season-bg: #fbe7da;
-  --badge-ocop-bg: var(--leaf-100);
-  --badge-year-bg: #eef1ef;
-  --nav-hover: #f0ece2;
+  --badge-season-bg: #EEF4F5;
+  --badge-ocop-bg: #EAF4EE;
+  --badge-year-bg: #F1F3F2;
+  --nav-hover: #EEF1F0;
 
   /* ── Legacy aliases (giữ tới khi bỏ frontend legacy) ── */
   --green: var(--secondary);
@@ -710,30 +694,30 @@
    remain the computed floor for stale Android and in-app Zalo webviews. */
 @supports (color: oklch(0% 0 0)) {
   :root {
-    --alluvial-paper: oklch(97.5% 0.008 90);
-    --surface-white: oklch(99% 0.004 90);
-    --mekong-ink: oklch(20% 0.025 180);
-    --mekong-muted: oklch(43% 0.025 180);
+    --alluvial-paper: oklch(97.7% 0.003 160);
+    --surface-white: oklch(100% 0 0);
+    --mekong-ink: oklch(20% 0.01 175);
+    --mekong-muted: oklch(44% 0.015 175);
     --river-600: oklch(43% 0.075 215);
     --river-700: oklch(35% 0.06 215);
-    --mangthit-600: oklch(48% 0.12 35);
-    --mangthit-700: oklch(39% 0.105 35);
-    --orchard-600: oklch(43% 0.09 150);
+    --mangthit-600: oklch(43% 0.075 215);
+    --mangthit-700: oklch(35% 0.06 215);
+    --orchard-600: oklch(45% 0.095 152);
     --harvest-600: oklch(62% 0.12 75);
-    --harvest-700: oklch(48% 0.1 75);
-    --coral-error: oklch(55% 0.16 25);
-    --alluvial-line: oklch(88% 0.015 90);
-    --night-canvas: oklch(17% 0.018 180);
-    --night-surface: oklch(22% 0.018 180);
-    --night-raised: oklch(27% 0.018 180);
-    --night-text: oklch(94% 0.008 90);
-    --night-muted: oklch(75% 0.015 180);
-    --night-river: oklch(72% 0.055 215);
-    --night-river-hover: oklch(80% 0.045 215);
-    --night-clay: oklch(68% 0.085 35);
-    --night-leaf: oklch(68% 0.065 150);
-    --night-amber: oklch(75% 0.085 75);
-    --night-error: oklch(70% 0.12 25);
+    --harvest-700: oklch(49% 0.105 75);
+    --coral-error: oklch(53% 0.16 25);
+    --alluvial-line: oklch(91.5% 0.005 175);
+    --night-canvas: oklch(17% 0.006 175);
+    --night-surface: oklch(21% 0.007 175);
+    --night-raised: oklch(25.5% 0.008 175);
+    --night-text: oklch(96% 0.004 175);
+    --night-muted: oklch(74% 0.012 175);
+    --night-river: oklch(71% 0.08 210);
+    --night-river-hover: oklch(78% 0.075 210);
+    --night-clay: oklch(71% 0.08 210);
+    --night-leaf: oklch(70% 0.075 152);
+    --night-amber: oklch(76% 0.09 75);
+    --night-error: oklch(70% 0.125 25);
   }
 }
 
@@ -743,7 +727,7 @@
    ============================================================ */
 :root {
   color-scheme: light;
-  --theme-public-default: parchment;
+  --theme-public-default: clean-utility-light;
   --color-canvas: var(--alluvial-paper);
   --color-surface: var(--surface-white);
   --color-surface-raised: #FFFFFF;
@@ -751,14 +735,14 @@
   --color-text-muted: var(--mekong-muted);
   --color-border: var(--alluvial-line);
   --color-action-rgb: 3, 90, 105;
-  --color-brand-rgb: 149, 64, 43;
-  --color-success-rgb: 37, 93, 52;
-  --color-warning-rgb: 126, 84, 3;
-  --color-error-rgb: 189, 65, 63;
+  --color-brand-rgb: 3, 90, 105;
+  --color-success-rgb: 30, 107, 66;
+  --color-warning-rgb: 146, 94, 12;
+  --color-error-rgb: 193, 53, 51;
   --color-action: var(--river-600);
   --color-action-hover: var(--river-700);
   --color-on-action: var(--surface-white);
-  --color-brand: var(--mangthit-600);
+  --color-brand: var(--river-600);
   --color-focus: var(--river-600);
   --focus-ring-inner: #ffffff;
   --focus-ring-outer: #035A69;
@@ -795,7 +779,7 @@
 
 .light {
   color-scheme: light;
-  --theme-public-default: parchment;
+  --theme-public-default: clean-utility-light;
   --color-canvas: var(--alluvial-paper);
   --color-surface: var(--surface-white);
   /* Bac "noi" phai KHAC bac "be mat", neu khong thi khong co chieu sau.
@@ -808,14 +792,14 @@
   --color-text-muted: var(--mekong-muted);
   --color-border: var(--alluvial-line);
   --color-action-rgb: 3, 90, 105;
-  --color-brand-rgb: 149, 64, 43;
-  --color-success-rgb: 37, 93, 52;
-  --color-warning-rgb: 126, 84, 3;
-  --color-error-rgb: 189, 65, 63;
+  --color-brand-rgb: 3, 90, 105;
+  --color-success-rgb: 30, 107, 66;
+  --color-warning-rgb: 146, 94, 12;
+  --color-error-rgb: 193, 53, 51;
   --color-action: var(--river-600);
   --color-action-hover: var(--river-700);
   --color-on-action: var(--surface-white);
-  --color-brand: var(--mangthit-600);
+  --color-brand: var(--river-600);
   --color-focus: var(--river-600);
   --color-success: var(--orchard-600);
   --color-warning: var(--harvest-700);
@@ -839,22 +823,22 @@
   --theme-public-default: nocturne;
   --color-canvas: var(--night-canvas);
   --color-surface: var(--night-surface);
-  --color-surface-subtle: #172320;
+  --color-surface-subtle: #181E1D;
   --color-surface-raised: var(--night-raised);
   --color-text: var(--night-text);
   --color-text-muted: var(--night-muted);
-  --color-border: color-mix(in srgb, var(--night-text) 18%, transparent);
+  --color-border: #252D2B;
   --color-border-strong: var(--night-line-strong);
-  --color-action-rgb: 125, 174, 186;
-  --color-brand-rgb: 199, 133, 117;
-  --color-success-rgb: 124, 164, 131;
-  --color-warning-rgb: 206, 167, 112;
-  --color-error-rgb: 223, 127, 120;
+  --color-action-rgb: 94, 177, 192;
+  --color-brand-rgb: 94, 177, 192;
+  --color-success-rgb: 110, 180, 139;
+  --color-warning-rgb: 215, 168, 99;
+  --color-error-rgb: 229, 122, 117;
   --color-action: var(--night-river);
   --color-action-hover: var(--night-river-hover);
   --color-on-action: var(--night-canvas);
-  --color-brand: var(--night-clay);
-  --color-focus: var(--night-amber);
+  --color-brand: var(--night-river);
+  --color-focus: var(--night-river);
   --color-success: var(--night-leaf);
   --color-warning: var(--night-amber);
   --accent-text: var(--color-warning);
@@ -900,9 +884,9 @@
   --indigo-rgb: 120, 118, 240;
   --teal-rgb: 50, 220, 210;
   --red-rgb: 255, 100, 90;
-  --focus-ring: 0 0 0 3px rgba(196, 105, 78, .25);
+  --focus-ring: 0 0 0 3px rgba(94, 177, 192, .28);
   --focus-outline: var(--color-focus);
-  --focus-ring-outer: var(--night-amber);
+  --focus-ring-outer: var(--night-river);
   --overlay-dark: rgba(0,0,0,.40);
   --overlay-light: rgba(255,255,255,.14);
   --overlay-subtle: rgba(255,255,255,.08);
@@ -1001,22 +985,14 @@
      axe không bắt được hai lỗi này: --ink-900 chỉ hiện khi mở hộp thoại, còn
      bản quét "light" của R30.6 thực ra chạy chế độ tối hai lần (đã sửa cùng đợt
      ở scripts/axe_scan.mjs). */
-  --ink-700: #86998F;
-  --ink-900: #DCD6D2;
-  --ink-800: #A6B4AD;  /* 8.02:1 trên card tối */
-  /* Huy hiệu ngày ở chế độ tối: GIỮ chip đậm + chữ trắng (10.12:1), và giải
-     bài toán "chip chìm vào card" bằng VIỀN chứ không bằng cách làm sáng nền.
-     Ép một màu gánh cả hai ràng buộc thì dải hợp lệ chỉ còn hẹp tí: nền phải
-     ≥3.0 so với card NHƯNG vẫn ≤ ngưỡng để chữ trắng đạt 4.5 — điểm tốt nhất
-     tìm được là #CB4D2E, chữ trắng chỉ dư 0.03. Tách hai ràng buộc ra thì cả
-     hai đều dư dả. Cách cũ rgba(var(--primary-rgb), .88) hoà ra tông GIỮA
-     #c4694f, hỏng cho cả chữ trắng (3.83) lẫn chữ đậm (3.91) — đúng vùng chết. */
-  --date-badge-bg: var(--primary-dark);
+  --ink-700: #95A19F;
+  --ink-900: #F1F4F3;
+  --ink-800: #C8D0CE;
+  --date-badge-bg: var(--river-700);
   --date-badge-ink: #FFFFFF;
-  --date-badge-ring: var(--primary-fg);   /* #d98a6f trên card tối = 6.43 */
-  /* brand-foreground lighten (đạt ≥4.5:1 trên card tối) — nút nền brand vẫn dùng --primary đậm + chữ trắng */
-  --primary-fg: #D98A6F;
-  --primary-fg-strong: #E09980;
+  --date-badge-ring: var(--night-river);
+  --primary-fg: #5EB1C0;
+  --primary-fg-strong: #7DC4D1;
   --secondary-fg: #4BA97D;
   --tertiary-fg: #6BA6B2;
   /* Category solid accents (dark — lighter for contrast) */
@@ -1028,20 +1004,20 @@
 
 @supports (color: oklch(0% 0 0)) {
   .dark {
-    --color-canvas: oklch(17% 0.018 180);
-    --color-surface: oklch(22% 0.018 180);
-    --color-surface-subtle: oklch(24% 0.018 180);
-    --color-surface-raised: oklch(27% 0.018 180);
-    --color-text: oklch(94% 0.008 90);
-    --color-text-muted: oklch(75% 0.015 180);
-    --color-border: oklch(36% 0.018 180);
-    --color-action: oklch(72% 0.055 215);
-    --color-action-hover: oklch(80% 0.045 215);
-    --color-brand: oklch(68% 0.085 35);
-    --color-focus: var(--night-amber);
-    --color-success: oklch(68% 0.065 150);
-    --color-warning: oklch(75% 0.085 75);
-    --color-error: oklch(70% 0.12 25);
+    --color-canvas: oklch(17% 0.006 175);
+    --color-surface: oklch(21% 0.007 175);
+    --color-surface-subtle: oklch(23% 0.007 175);
+    --color-surface-raised: oklch(25.5% 0.008 175);
+    --color-text: oklch(96% 0.004 175);
+    --color-text-muted: oklch(74% 0.012 175);
+    --color-border: oklch(29% 0.008 175);
+    --color-action: oklch(71% 0.08 210);
+    --color-action-hover: oklch(78% 0.075 210);
+    --color-brand: oklch(71% 0.08 210);
+    --color-focus: var(--night-river);
+    --color-success: oklch(70% 0.075 152);
+    --color-warning: oklch(76% 0.09 75);
+    --color-error: oklch(70% 0.125 25);
   }
 }
 

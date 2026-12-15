@@ -46,7 +46,7 @@ describe('Mốc 108: Disclosure Semantics & Universal Page Title Authority (WCAG
 
     it('bảo đảm pages/admin/yeu-cau.vue có tiêu đề quản trị tường minh', () => {
       const content = readFile('pages/admin/yeu-cau.vue')
-      expect(content).toMatch(/useHead\(\{\s*title:\s*'Xử lý yêu cầu — Admin'\s*\}\)/)
+      expect(content).toMatch(/useHead\(\{\s*title:\s*'Xử lý yêu cầu - Quản trị'\s*\}\)/)
     })
   })
 

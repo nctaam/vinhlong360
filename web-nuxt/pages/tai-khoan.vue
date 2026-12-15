@@ -5,7 +5,7 @@
     <div v-if="!isLoggedIn" class="cp-guest">
       <EmptyState
         icon-name="user"
-        title="Tài khoản — Hồ sơ hành trình"
+        title="Tài khoản của bạn"
         message="Đăng nhập để xem bảng điều khiển tài khoản, lịch sử tương tác và cài đặt bảo mật."
         color-recipe="tri-region-v1"
         :heading-level="1"
@@ -23,7 +23,6 @@
           <span v-else class="cp-avatar-fallback"><AvatarPlaceholder :initial="initial" /></span>
         </NuxtLink>
         <div class="cp-identity">
-          <p class="cp-kicker dateline-eyebrow">Trung tâm tài khoản</p>
           <h1 class="cp-name">{{ displayName }}</h1>
           <p v-if="user?.username" class="cp-username">@{{ user.username }}</p>
           <div class="cp-status-row">
@@ -271,7 +270,7 @@ const profileCompletion = computed(() => Math.round((completedProfileChecks.valu
 const securityChecks = computed(() => [
   { key: 'password', label: 'Mật khẩu', done: hasPassword.value },
   { key: 'sessions', label: 'Dữ liệu tài khoản tải ổn định', done: !fetchIssue.value },
-  { key: 'privacy', label: 'Tuân thủ NĐ 13/2023/NĐ-CP (Không theo dõi)', done: true },
+  { key: 'privacy', label: 'Không theo dõi hành vi (NĐ 13/2023)', done: true },
 ])
 const completedSecurityChecks = computed(() => securityChecks.value.filter(i => i.done).length)
 const securitySummary = computed(() => `${completedSecurityChecks.value}/${securityChecks.value.length} mục an toàn`)
@@ -413,10 +412,10 @@ function actionLabel(a: ActivityItem) {
 }
 
 useSeoMeta({
-  title: 'Tài khoản — Trung tâm tài khoản — vinhlong360',
+  title: 'Tài khoản - vinhlong360',
   description: 'Quản lý tài khoản, tiến độ hoàn thiện hồ sơ, hoạt động và đóng góp trên vinhlong360.',
-  ogTitle: 'Tài khoản — vinhlong360',
-  ogDescription: 'Trung tâm tài khoản trên vinhlong360.',
+  ogTitle: 'Tài khoản - vinhlong360',
+  ogDescription: 'Quản lý tài khoản trên vinhlong360.',
   ogUrl: () => canonicalUrl('/tai-khoan'),
   twitterCard: 'summary_large_image',
   robots: 'noindex, nofollow',
@@ -431,21 +430,12 @@ useHead(() => ({
 .cp-page { max-width: 1040px; margin: 0 auto; }
 .cp-guest { padding: var(--space-6) 0; }
 
-/* Local page masthead eyebrow — small-caps dateline + hairline tick, matches
-   the site's area/ward eyebrow pattern but scoped here (not promoted global). */
-.dateline-eyebrow {
-  display: flex; align-items: center; gap: .4rem;
-  font-family: var(--font-sans); font-size: .78rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
-}
-.dateline-eyebrow::before { content: ""; width: 14px; height: 1.5px; background: var(--color-brand); flex-shrink: 0; }
-
 .cp-hero {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem;
   align-items: center; margin-bottom: 1rem; padding: 1.25rem;
-  border: 1px solid var(--border-liquid-glass, var(--line));
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sheet); background: var(--card);
-  box-shadow: var(--shadow-card-ambient);
+  box-shadow: none;
 }
 .cp-avatar-link {
   width: 80px; height: 80px; border-radius: 50%; overflow: hidden; display: block;
@@ -479,14 +469,15 @@ useHead(() => ({
 .cp-summary-grid, .cp-main-grid { display: grid; gap: 1rem; }
 .cp-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1rem; }
 .cp-panel, .cp-section, .cp-side-panel {
-  border: 1px solid var(--border-liquid-glass, var(--line));
-  border-radius: var(--radius-sheet);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
   background: var(--card);
-  box-shadow: var(--shadow-card-ambient);
-  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  box-shadow: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 .cp-panel:hover, .cp-section:hover, .cp-side-panel:hover {
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-action);
+  box-shadow: none;
 }
 .cp-panel { padding: 1rem; }
 .cp-panel-head, .cp-section-head { display: flex; justify-content: space-between; gap: .75rem; align-items: flex-start; margin-bottom: .75rem; }

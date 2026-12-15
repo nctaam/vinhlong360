@@ -170,6 +170,9 @@
           <ClientOnly>
             <SaveButton :entity="entity" :show-label="true" />
             <ShareButton :title="entity.name" :text="entity.summary" :descriptor="heroDescriptor" />
+            <NuxtLink v-if="detailPrimaryAction.id !== 'plan'" :to="planAddUrl" class="btn btn-outline btn-sm detail-plan-link">
+              <IconLine name="route" aria-hidden="true" /> Thêm vào lịch trình
+            </NuxtLink>
           </ClientOnly>
         </ActionDock>
 
@@ -202,6 +205,10 @@
           <div class="facts-card">
             <section class="fact-group">
               <h3 class="fg-label">Tổng quan</h3>
+              <div class="fact-evidence">
+                <SourceMark :tier="trustTier" :source-title="trustSourceTitle" :source-url="trustSourceUrl || undefined" :verified-at="trustVerifiedAt" compact />
+                <FreshnessLine :status="trustFreshnessStatus" :updated-label="trustUpdatedLabel" />
+              </div>
               <dl>
                 <div class="fact">
                   <dt class="k"><IconLine :name="typeMeta.icon" class="fact-ic" /><span>{{ ss('labels.detail.fact_type', 'Loại') }}</span></dt>
@@ -227,10 +234,6 @@
 
             <section v-if="hasVisitFacts" class="fact-group">
               <h3 class="fg-label">Tham quan & Tiếp cận</h3>
-              <div class="fact-evidence">
-                <SourceMark :tier="trustTier" compact />
-                <FreshnessLine :status="trustFreshnessStatus" :updated-label="trustUpdatedLabel" />
-              </div>
               <dl>
                 <div v-if="entity.attributes?.suggested_duration" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="clock" aria-hidden="true" /><span>Thời gian tham quan</span></dt>
@@ -923,7 +926,12 @@ const featureFactRows = computed(() => {
   if (a.lunar_date) rows.push({ icon: 'calendar', label: 'Âm lịch', value: String(a.lunar_date) })
   if (a.date_start) rows.push({ icon: 'calendar', label: 'Thời gian', value: a.date_end && a.date_end !== a.date_start ? `${a.date_start} – ${a.date_end}` : String(a.date_start) })
   if (a.organizer) rows.push({ icon: 'users', label: 'Ban tổ chức', value: String(a.organizer) })
-  if (a.role) rows.push({ icon: 'user', label: 'Vai trò', value: String(a.role) })
+  if (a.role) {
+    const roleVal = String(a.role).trim()
+    if (roleVal && !/^[a-z0-9_]+$/i.test(roleVal)) {
+      rows.push({ icon: 'user', label: 'Vai trò', value: roleVal })
+    }
+  }
   if (a.birth_year || a.death_year) rows.push({ icon: 'calendar', label: 'Niên biểu', value: `${a.birth_year || '?'} – ${a.death_year || 'nay'}` })
   if (a.amenities) rows.push({ icon: 'check', label: ss('labels.detail.fact_amenities', 'Tiện ích'), value: Array.isArray(a.amenities) ? a.amenities.join(', ') : String(a.amenities) })
   const priceText = a.price_range || a.price

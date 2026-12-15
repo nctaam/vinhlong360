@@ -54,17 +54,16 @@ describe('Tier 1: Feature Coverage — R1: Tourism-First Discovery Architecture'
     expect(homeNocturneCss).toMatch(/(\.hero|\.editorial-lead|\.home-hero)/)
   })
 
-  it('F1.2: defines 5 Travel Intent Quick Anchors covering core tourism pathways', () => {
-    const requiredIntents = [
-      /sinh\s*thái|miệt\s*vườn/i,
-      /làng\s*nghề|gốm|truyền\s*thống/i,
-      /tâm\s*linh|di\s*sản|chùa/i,
-      /ẩm\s*thực|chợ\s*nổi|món\s*ngon/i,
-      /homestay|nghỉ\s*dưỡng|ven\s*sông/i,
+  it('F1.2: defines core category quick links and practical utility destinations on homepage', () => {
+    const requiredLinks = [
+      '/dia-diem',
+      '/am-thuc',
+      '/ocop',
+      '/luu-tru',
+      '/ban-do',
     ]
-    const combinedHomeSource = homePageSrc + ' ' + designMd
-    for (const intentRegex of requiredIntents) {
-      expect(combinedHomeSource).toMatch(intentRegex)
+    for (const href of requiredLinks) {
+      expect(homePageSrc).toContain(href)
     }
   })
 
@@ -176,9 +175,9 @@ describe('Tier 1: Feature Coverage — R4: Google Stitch MCP Visual Grounding', 
     expect(projectDocs).toContain('5074017185594308685')
   })
 
-  it('F4.2: enforces Lora serif typography for headings and Be Vietnam Pro for body', () => {
-    expect(variablesCss).toMatch(/--font-editorial:\s*['"]?Lora['"]?/)
+  it('F4.2: enforces single-font Be Vietnam Pro typography across --font-sans and --font-editorial', () => {
     expect(variablesCss).toMatch(/--font-sans:\s*['"]?Be Vietnam Pro['"]?/)
+    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
   })
 
   it('F4.3: provides mobile fieldwork thumb-zone ergonomics in layout rules', () => {
@@ -229,7 +228,7 @@ describe('Tier 1: Feature Coverage — R5: Strict Technical & Safety Standards',
 
   it('F5.3: guarantees interactive controls satisfy >= 44x44px minimum touch targets', () => {
     expect(variablesCss).toContain('--touch-min: 44px')
-    expect(homeNocturneCss).toMatch(/min-height:\s*var\(--touch-min\)/)
+    expect(homeNocturneCss).toMatch(/min-height:\s*(var\(--touch-min\)|44px)/)
   })
 
   it('F5.4: validates SHA-256 immutability of versioned web/data.json', () => {
@@ -238,21 +237,21 @@ describe('Tier 1: Feature Coverage — R5: Strict Technical & Safety Standards',
     expect(jsonHash.toLowerCase()).toBe(PROVINCE_CONFIG.dataHashes!.dataJsonSha256)
   })
 
-  it('F5.5: preserves 9 protected CSS variables under [data-home-pilot="nocturne-b1"]', () => {
-    const protectedVars = [
-      '--home-color-amber-text',
-      '--home-color-amber-surface',
-      '--home-color-focus-on-action',
-      '--home-color-focus-on-media',
-      '--home-color-focus-on-media-halo',
-      '--home-color-on-media-text',
-      '--home-color-on-media-plate',
-      '--home-color-today-text',
-      '--home-color-today-surface',
+  it('F5.5: preserves Clean Utility v4.0 semantic color and focus tokens', () => {
+    const requiredTokens = [
+      '--color-canvas',
+      '--color-surface',
+      '--color-text',
+      '--color-text-muted',
+      '--color-border',
+      '--color-action',
+      '--color-on-action',
+      '--color-focus',
+      '--focus-double-ring',
     ]
-    expect(homeNocturneCss).toContain('[data-home-pilot="nocturne-b1"]')
-    for (const v of protectedVars) {
-      expect(homeNocturneCss).toContain(v)
+    expect(homePageSrc).toContain('data-home-pilot="clean-utility-v4"')
+    for (const token of requiredTokens) {
+      expect(variablesCss).toContain(token)
     }
   })
 })
@@ -307,8 +306,8 @@ describe('Tier 2: Boundary & Corner Cases — R2 Curated Travel Showcase', () =>
     expect(displaySummary).not.toContain('null')
   })
 
-  it('B2.2: provides fallback scrim for missing cover images without broken image icons', () => {
-    expect(homeNocturneCss).toMatch(/background(-color|-image)?:\s*[^;]*(color-mix|var\(--color-mask|var\(--surface)/)
+  it('B2.2: uses semantic surface tokens for clean card backdrops without broken overlays', () => {
+    expect(homeNocturneCss).toMatch(/background:\s*var\(--color-(surface|canvas)\)/)
   })
 
   it('B2.3: bounds editorial description character width to prevent cognitive fatigue', () => {
@@ -387,7 +386,7 @@ describe('Tier 2: Boundary & Corner Cases — R4 Stitch Visual Grounding', () =>
 
   it('B4.2: constrains ultra-wide 1920px viewports with maximum content container width', () => {
     expect(variablesCss).toMatch(/--maxw:\s*(1140px|1280px|1400px|80rem)/)
-    expect(homeNocturneCss).toContain('max-width: var(--maxw)')
+    expect(homeNocturneCss).toMatch(/width:\s*min\(100%\s*-\s*32px,\s*1280px\)/)
   })
 
   it('B4.3: guarantees high-glare outdoor mode achieves >= 14:1 contrast ratio', () => {
@@ -398,8 +397,9 @@ describe('Tier 2: Boundary & Corner Cases — R4 Stitch Visual Grounding', () =>
     expect(homeNocturneCss).toMatch(/@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/)
   })
 
-  it('B4.5: respects prefers-reduced-transparency media queries for solid surface fallbacks', () => {
-    expect(homeNocturneCss).toMatch(/@media\s*\(\s*prefers-reduced-transparency:\s*reduce\s*\)/)
+  it('B4.5: uses solid semantic surface tokens instead of translucent glass overlays', () => {
+    expect(homeNocturneCss).toContain('background: var(--color-surface)')
+    expect(homeNocturneCss).not.toContain('backdrop-filter')
   })
 })
 
@@ -471,8 +471,9 @@ describe('Tier 3: Cross-Feature Combinations & Invariants', () => {
     }
   })
 
-  it('X3.3: verifies R2 Showcase typography adheres to R4 Stitch Design System', () => {
-    expect(variablesCss).toMatch(/--font-editorial:\s*['"]?Lora['"]?/)
+  it('X3.3: verifies R2 Showcase typography adheres to R4 Clean Utility Design System', () => {
+    expect(variablesCss).toMatch(/--font-sans:\s*['"]?Be Vietnam Pro['"]?/)
+    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
     expect(variablesCss).toMatch(/--space-fib-[1-6]:/)
   })
 
@@ -484,7 +485,7 @@ describe('Tier 3: Cross-Feature Combinations & Invariants', () => {
 
   it('X3.5: couples R4 Mobile Thumb Dock with R5 Touch Target minimums (>= 44x44px)', () => {
     expect(variablesCss).toContain('--touch-min: 44px')
-    expect(homeNocturneCss).toMatch(/min-(height|width):\s*var\(--touch-min\)/)
+    expect(homeNocturneCss).toMatch(/min-height:\s*(var\(--touch-min\)|44px)/)
   })
 })
 

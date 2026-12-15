@@ -37,9 +37,8 @@ const requiredBoundaries = [
   ['components/ImageLightbox.vue', 'image-lightbox', 'placeholder'],
   ['components/EntityCard.vue', 'entity-card', 'ai-generated'],
   ['components/EntityCard.vue', 'entity-card', 'placeholder'],
-  ['pages/index.vue', 'home-feature-dossier', 'ai-generated'],
-  ['pages/index.vue', 'home-feature-dossier', 'placeholder'],
-  ['pages/index.vue', 'home-community', 'user-uploaded'],
+  ['pages/index.vue', 'home-entity-card-consumer', 'ai-generated'],
+  ['pages/index.vue', 'home-entity-card-consumer', 'placeholder'],
   ['pages/dia-diem/index.vue', 'listing-entity-card-consumer', 'ai-generated'],
   ['pages/du-lich.vue', 'tourism-entity-card-consumer', 'ai-generated'],
   ['pages/kham-pha/[interest].vue', 'interest-entity-card-consumer', 'ai-generated'],
@@ -94,13 +93,6 @@ const requiredBoundaries = [
   ['pages/dia-diem/[id].vue', 'entity-metadata', 'ai-generated'],
   ['pages/xa-phuong/[id].vue', 'entity-metadata', 'ai-generated'],
   ['pages/khu-vuc/[area].vue', 'entity-metadata', 'ai-generated'],
-  // Hai bồn ảnh entity MỚI của đợt trang chủ. Cổng R20.10 KHÔNG tự đòi chúng —
-  // nó chỉ đỏ khi mã tự đọc trường ảnh thô, mà cả hai đều uỷ quyền cho
-  // describeEntityImages. Nhưng registry là BẢN KIỂM KÊ, không phải chỉ là cổng:
-  // tiền lệ `pages/index.vue | home-feature-dossier` cũng uỷ quyền mà vẫn khai.
-  // Không khai thì ai đó gỡ <ImageDisclosure> cho "gọn" sẽ không làm đỏ cổng nào,
-  // và ảnh AI mất nhãn minh-hoạ (§1.5 "ảnh AI không được giả làm ảnh thật").
-  ['pages/index.vue', 'home-signal-lead', 'ai-generated'],
 ] as const
 
 const key = (row: Pick<Renderer, 'file' | 'surface' | 'source_class'>) => `${row.file}|${row.surface}|${row.source_class}`

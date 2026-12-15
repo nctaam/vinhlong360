@@ -666,7 +666,7 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
-    speakable: buildSpeakableSpecification(['h1', '.hero-kicker', '.hero-lead', '.sh-sub', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
+    speakable: buildSpeakableSpecification(['h1', '.hero-lead', '.home-section-sub']),
   }
 
   const websiteNode = {

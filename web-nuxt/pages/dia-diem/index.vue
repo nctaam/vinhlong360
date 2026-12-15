@@ -1,101 +1,44 @@
 <template>
-  <section class="page dd-page" data-color-system="tri-region-v1">
+  <section class="page dd-page">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Địa điểm' }]" :json-ld="true" />
 
-    <!-- Hero -->
-    <section class="catalog-hero cat-directory almanac-hero" aria-label="Danh bạ địa điểm">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="compass" /></span>
-        <div>
-          <h1>Danh bạ địa điểm</h1>
-          <p>Tổng hợp điểm tham quan, đặc sản, làng nghề, lưu trú và di tích trên địa bàn tỉnh Vĩnh Long.</p>
+    <header class="catalog-head">
+      <h1>Danh bạ địa điểm</h1>
+      <p>Tổng hợp điểm tham quan, đặc sản, làng nghề, lưu trú và di tích trên địa bàn tỉnh Vĩnh Long.</p>
+    </header>
+
+    <section ref="gridAnchor" class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc địa điểm">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
+          <input
+            v-model="qInput"
+            type="search"
+            enterkeyhint="search"
+            class="catalog-search-input"
+            placeholder="Tìm địa điểm, đặc sản, làng nghề…"
+            aria-label="Tìm địa điểm"
+            @keyup.enter="applyQuery"
+          />
         </div>
-      </div>
-      <div v-if="total" class="catalog-stats almanac-stats">
-        <div class="stat-item almanac-stat">
-          <CountUp :value="total" class="stat-num" />
-          <span class="stat-label">địa điểm</span>
+        <div class="catalog-filter-controls">
+          <select v-model="typeFilter" class="catalog-select" aria-label="Lọc theo loại hình" @change="syncUrlAndRefresh">
+            <option value="all">Tất cả loại hình</option>
+            <option v-for="t in typeChips" :key="t.value" :value="t.value">{{ t.label }}</option>
+          </select>
+          <select v-if="Object.keys(CURRENT_AREA_META).length > 1" v-model="areaFilter" class="catalog-select" aria-label="Lọc theo khu vực" @change="syncUrlAndRefresh">
+            <option value="all">Tất cả khu vực</option>
+            <option v-for="(meta, key) in CURRENT_AREA_META" :key="key" :value="key">{{ meta.name }}</option>
+          </select>
         </div>
-        <div class="stat-item almanac-stat">
-          <CountUp :value="CARD_TYPES.length" class="stat-num" />
-          <span class="stat-label">loại hình</span>
-        </div>
-        <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="stat-item almanac-stat">
-          <CountUp :value="Object.keys(CURRENT_AREA_META).length" class="stat-num" />
-          <span class="stat-label">khu vực</span>
+        <div class="catalog-sticky-trailing">
+          <p v-if="!pending" class="catalog-result-count" aria-live="polite">{{ total }} địa điểm</p>
+          <button v-if="hasActiveFilters" type="button" class="catalog-reset-btn" @click="resetAll">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
         </div>
       </div>
     </section>
-
-    <!-- Catalog-First: Search, area/type pickers & full grid directly under Hero -->
-    <div ref="gridAnchor" class="dd-refine">
-      <div class="dd-search">
-        <svg class="dd-search-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input v-model="qInput" type="search" enterkeyhint="search" class="dd-search-input" placeholder="Tìm địa điểm, đặc sản, làng nghề…" aria-label="Tìm địa điểm" @keyup.enter="applyQuery" />
-        <button v-if="qApplied" type="button" class="dd-search-clear" aria-label="Xóa tìm kiếm" @click="clearQuery"><IconLine name="x" /></button>
-        <button type="button" class="btn btn-primary btn-sm" @click="applyQuery">Tìm</button>
-      </div>
-
-      <div v-if="hasActiveFilters" class="dd-active-filters" role="region" aria-label="Bộ lọc đang áp dụng">
-        <span class="dd-af-label">Đang lọc:</span>
-        <button v-if="areaFilter !== 'all'" type="button" class="dd-af-chip" :aria-label="`Bỏ lọc khu vực ${activeAreaName}`" @click="pickArea(areaFilter)">
-          <span>{{ activeAreaName }}</span>
-          <IconLine name="x" aria-hidden="true" />
-        </button>
-        <button v-if="typeFilter !== 'all'" type="button" class="dd-af-chip" :aria-label="`Bỏ lọc loại hình ${activeTypeLabel}`" @click="pickType(typeFilter)">
-          <span>{{ activeTypeLabel }}</span>
-          <IconLine name="x" aria-hidden="true" />
-        </button>
-        <button v-if="qApplied" type="button" class="dd-af-chip" :aria-label="`Bỏ tìm kiếm ${qApplied}`" @click="clearQuery">
-          <span>“{{ qApplied }}”</span>
-          <IconLine name="x" aria-hidden="true" />
-        </button>
-        <button type="button" class="dd-af-clear" @click="resetAll">Xóa tất cả</button>
-      </div>
-    </div>
-
-    <section v-if="Object.keys(CURRENT_AREA_META).length > 1" class="block band reveal">
-      <div class="sediment-head section-head">
-        <h2>Tra cứu theo khu vực</h2>
-      </div>
-      <div class="province-stamps">
-        <button type="button"
-          v-for="(meta, key) in CURRENT_AREA_META" :key="key"
-          :class="['province-stamp', { active: areaFilter === key }]"
-          :style="{ '--stamp-rgb': STAMP_RGB[key as string] || 'var(--color-brand-rgb)' }"
-          :aria-pressed="areaFilter === key"
-          @click="pickArea(key as string)"
-        >
-          <span class="stamp-mark" aria-hidden="true"><IconLine :name="meta.icon" /></span>
-          <div class="stamp-title-row">
-            <span class="stamp-name">{{ meta.name }}</span>
-            <span v-if="meta.distance" class="stamp-distance">{{ meta.distance }}</span>
-          </div>
-          <span class="stamp-caption">{{ meta.blurb }}</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="block reveal">
-      <div class="sediment-head section-head">
-        <h2>Duyệt theo loại hình</h2>
-      </div>
-      <div class="scroll-row" role="region" aria-label="Loại hình" tabindex="0">
-        <button type="button"
-          v-for="t in typeChips" :key="t.value"
-          :class="['dd-type-card', { active: typeFilter === t.value }]"
-          :aria-pressed="typeFilter === t.value"
-          @click="pickType(t.value)"
-        >
-          <span class="dd-type-icon"><IconLine :name="t.icon" /></span>
-          <span class="dd-type-label">{{ t.label }}</span>
-        </button>
-      </div>
-    </section>
-
-    <p v-if="!pending && qApplied" class="dd-count" aria-live="polite">
-      <strong>{{ total }}</strong> địa điểm cho “{{ qApplied }}”
-    </p>
 
     <SkeletonGrid v-if="pending && !items.length" :count="9" />
 
@@ -124,13 +67,8 @@
     </EmptyState>
 
     <template v-else>
-      <div class="grid grid--asymmetric dd-grid" aria-label="Danh sách địa điểm">
-        <template v-for="(e, i) in items" :key="e.id">
-          <div v-if="i > 0 && i % 9 === 0" class="grid-divider reveal" role="presentation" aria-hidden="true">
-            <span class="grid-divider-label">{{ dividerFact(i) }}</span>
-          </div>
-          <EntityCard :entity="e" />
-        </template>
+      <div class="grid dd-grid" aria-label="Danh sách địa điểm">
+        <EntityCard v-for="e in items" :key="e.id" :entity="e" />
       </div>
       <p v-if="loadMoreError" class="dd-load-error" role="alert">Không tải thêm được. <button type="button" class="btn-text" @click="loadMore">Thử lại</button></p>
       <button v-if="hasMore" type="button" class="btn btn-ghost dd-more" :disabled="loadingMore" @click="loadMore">
@@ -138,14 +76,6 @@
         <IconLine v-if="!loadingMore" name="arrow-down" class="dd-more-icon" aria-hidden="true" />
       </button>
     </template>
-
-    <!-- Editorial context below results & pagination -->
-    <section v-once class="page-article reveal">
-      <div class="sediment-head"><h2>Danh mục toàn bộ điểm đến Vĩnh Long</h2></div>
-      <div class="editorial-body">
-        <p>Danh bạ địa điểm tổng hợp điểm tham quan, hoạt động địa phương, đặc sản, lưu trú và di tích trên toàn tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025). Mỗi mục được cập nhật thông tin địa chỉ, số điện thoại, giờ mở cửa, giá tham khảo và mùa vụ phù hợp.</p>
-      </div>
-    </section>
   </section>
 </template>
 
@@ -577,26 +507,4 @@ useHead(() => ({
    EMPTY-STATE RECOVERY — near-match chips before the generic reset.
    ============================================================ */
 .dd-empty-recovery { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; margin-bottom: var(--space-3); }
-
-/* ============================================================
-   GRID DIVIDER — typographic interruption every 9 cards. Full-bleed,
-   not another card/CTA — just a quiet place-name break.
-   ============================================================ */
-.grid-divider {
-  grid-column: 1 / -1;
-  display: flex; align-items: center; gap: var(--space-4);
-  margin: var(--space-2) 0; padding: var(--space-2) 0;
-}
-.grid-divider::before, .grid-divider::after { content: ''; flex: 1; height: .5px; background: var(--line); }
-.grid-divider-label {
-  font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-size: var(--text-xs);
-  letter-spacing: var(--tracking-caps); text-transform: uppercase;
-  color: var(--muted); white-space: nowrap; padding: 0 var(--space-2);
-}
-
-/* ============================================================
-   DARK MODE (batch) — additional pairs not already covered inline above.
-   ============================================================ */
-.dark .province-stamp { background: linear-gradient(160deg, rgba(var(--stamp-rgb), .12) 0%, var(--card) 55%); }
-.dark .province-stamp.active { background: linear-gradient(160deg, rgba(var(--stamp-rgb), .2) 0%, var(--card) 55%); }
 </style>

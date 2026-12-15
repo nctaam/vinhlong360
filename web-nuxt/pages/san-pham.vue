@@ -1,101 +1,68 @@
 <template>
-  <div class="page" data-color-system="tri-region-v1">
+  <div class="page">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]" :json-ld="true" />
 
-    <!-- Hero — Đặc sản Vĩnh Long -->
-    <section class="catalog-hero cat-product market-hero" aria-label="Giới thiệu sản phẩm">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="fruit" /></span>
-        <div>
-          <p class="market-kicker">Đặc sản theo mùa · Tháng {{ currentMonth }}</p>
-          <h1>{{ pc('hero_title') }}</h1>
-          <p class="market-subtitle">{{ marketSubtitle }}</p>
-        </div>
-      </div>
-      <div v-if="allEntities.length" class="catalog-stats market-stats">
-        <div class="stat-item">
-          <CountUp :value="allEntities.length" class="stat-num" />
-          <span class="stat-label">sản phẩm</span>
-        </div>
-        <div class="stat-item">
-          <CountUp :value="ocopCount" class="stat-num" />
-          <span class="stat-label">OCOP</span>
-        </div>
-        <div class="stat-item">
-          <CountUp :value="inSeasonCount" class="stat-num" />
-          <span class="stat-label">đang mùa</span>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title') }}</h1>
+      <p>{{ marketSubtitle }}</p>
+    </header>
 
-    <!-- Catalog-First: Search, filter & full product grid directly under Hero -->
-    <section class="block reveal" aria-label="Duyệt tất cả sản phẩm">
-      <div class="controls">
-        <div class="search-row">
-          <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm đặc sản, trái cây, quà quê…" aria-label="Tìm sản phẩm" />
-          <select v-model="sortBy" aria-label="Sắp xếp">
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc đặc sản">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
+          <input
+            v-model="q"
+            type="search"
+            enterkeyhint="search"
+            class="catalog-search-input"
+            placeholder="Tìm đặc sản, trái cây, quà quê…"
+            aria-label="Tìm sản phẩm"
+          />
+        </div>
+        <div class="catalog-filter-controls">
+          <select v-model="seasonFilter" class="catalog-select" aria-label="Lọc theo tháng">
+            <option v-for="opt in seasonFilterOptions" :key="opt.key" :value="opt.key">
+              {{ opt.key === 'all' ? 'Mọi thời điểm' : opt.label }}
+            </option>
+          </select>
+          <button
+            type="button"
+            :class="['catalog-reset-btn', { active: ocopOnly }]"
+            :aria-pressed="ocopOnly"
+            @click="ocopOnly = !ocopOnly"
+          >
+            <IconLine name="star" aria-hidden="true" /> Chỉ OCOP
+          </button>
+          <select v-model="sortBy" class="catalog-select" aria-label="Sắp xếp">
             <option value="relevant">Phù hợp nhất</option>
             <option value="popular">Phổ biến</option>
             <option value="newest">Mới nhất</option>
             <option value="name">Tên A-Z</option>
           </select>
         </div>
-        <div class="control-label-row">
-          <p class="control-label">Theo tháng</p>
-          <button
-            v-if="seasonFilter !== String(currentMonth)"
-            type="button"
-            class="season-reset-chip"
-            @click="seasonFilter = String(currentMonth)"
-          ><IconLine name="repeat" aria-hidden="true" /> Tháng này</button>
-        </div>
-        <FilterChips
-          :filters="seasonFilterOptions"
-          :model-value="[seasonFilter]"
-          single-select
-          aria-label="Lọc theo tháng"
-          @update:model-value="v => seasonFilter = v[0] || 'all'"
-        />
-        <FilterChips
-          :filters="[{ key: 'ocop', label: 'Chỉ sản phẩm OCOP', iconName: 'star' }]"
-          :model-value="ocopOnly ? ['ocop'] : []"
-          aria-label="Lọc nâng cao"
-          @update:model-value="v => ocopOnly = v.includes('ocop')"
-        />
-        <div v-if="activeFilterCount > 0" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span v-if="q.trim()" class="afl-chip">
-              <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
-              <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="seasonFilter !== 'all' && seasonFilter !== String(currentMonth)" class="afl-chip">
-              <span class="afl-text">Tháng {{ seasonFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc tháng, về tháng này" @click="seasonFilter = String(currentMonth)"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="ocopOnly" class="afl-chip">
-              <span class="afl-text">Sản phẩm OCOP</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc OCOP" @click="ocopOnly = false"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} sản phẩm</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
           </div>
         </div>
       </div>
-      <div class="result-bar">
-        <p class="result-meta" aria-live="polite">{{ filtered.length }} kết quả{{ sortBy !== 'relevant' ? ` · ${sortLabels[sortBy]}` : '' }}</p>
-        <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-          <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
-          <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
-        </div>
-      </div>
+    </section>
+
+    <section class="catalog-results block" aria-label="Danh sách đặc sản">
       <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Không thể kết nối máy chủ. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refreshNuxtData('catalog-products')"><IconLine name="repeat" aria-hidden="true" /> Thử lại</button>
         </template>
       </EmptyState>
       <SkeletonGrid v-else-if="!data" :count="6" />
-      <div v-else-if="filtered.length" :class="viewMode === 'list' ? 'list-view' : 'grid grid--asymmetric product-grid'">
-        <EntityCard v-for="e in visible" :key="e.id" :entity="e" :season-filter="seasonFilter" color-recipe="tri-region-v1" />
+      <div v-else-if="filtered.length" :class="viewMode === 'list' ? 'list-view' : 'grid'">
+        <EntityCard v-for="e in visible" :key="e.id" :entity="e" :season-filter="seasonFilter" />
       </div>
       <EmptyState v-else icon-name="fruit" title="Không tìm thấy sản phẩm" message="Thử chọn tháng khác hoặc bỏ bộ lọc OCOP.">
         <template #actions>
@@ -115,53 +82,11 @@
       </button>
     </section>
 
-    <!-- OCOP teaser — slim signpost outward to /ocop -->
-    <section v-if="ocopCount" class="block reveal ocop-teaser-strip">
-      <NuxtLink to="/ocop" class="ocop-teaser-link">
-        <span class="ocop-teaser-icon" aria-hidden="true"><IconLine name="star" /></span>
-        <span class="ocop-teaser-copy">
-          Trong {{ allEntities.length }} đặc sản, có <strong>{{ ocopCount }} sản phẩm</strong> đạt chứng nhận OCOP. Xem danh sách OCOP
-        </span>
-        <IconLine name="arrow-right" class="ocop-teaser-arrow" aria-hidden="true" />
-      </NuxtLink>
-    </section>
-
-    <!-- Đang vào mùa — seasonal highlight rail below grid -->
-    <section v-if="seasonalHighlights.length" class="block band reveal market-shelf">
-      <div class="seasonal-banner seasonal-banner-live">
-        <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
-        <div>
-          <h2 class="seasonal-banner-title">Đặc sản đang mùa tháng này</h2>
-          <p>Trái cây và đặc sản đang vào vụ thu hoạch chính trong tháng.</p>
-        </div>
-        <span class="seasonal-banner-month" aria-hidden="true">Tháng {{ currentMonth }}</span>
-      </div>
-      <div class="scroll-row" role="region" aria-label="Đặc sản đang mùa" tabindex="0">
-        <EntityCard v-for="e in seasonalHighlights" :key="e.id" :entity="e" :season-filter="String(currentMonth)" class="market-card" color-recipe="tri-region-v1" />
-      </div>
-    </section>
-
-    <!-- Editorial context below grid -->
-    <section v-once class="page-article editorial-body reveal">
-      <h2 class="sediment-head">Đặc sản vùng sông nước</h2>
-      <p>Đồng bằng sông Cửu Long là vựa trái cây và nông sản lớn nhất cả nước, và tỉnh Vĩnh Long (nằm giữa hai nhánh sông Tiền, sông Hậu) góp vào đó hàng chục loại đặc sản địa phương: bưởi Năm Roi vỏ mỏng ruột ngọt, kẹo dừa Bến Tre (cũ) dẻo thơm, dừa sáp Cầu Kè béo quánh đặc biệt, hay bánh tráng Mỹ Lồng giòn xốp nướng than.</p>
-      <p>Nhiều sản phẩm đã được chứng nhận OCOP (Mỗi xã Một sản phẩm), đạt tiêu chuẩn chất lượng quốc gia từ 3 đến 5 sao.</p>
-
-      <h2 class="sediment-head">Mua gì, tháng nào?</h2>
-      <p>Trái cây ở đây có tính mùa vụ rõ rệt. <strong>Tháng 5-7</strong> là mùa sầu riêng, măng cụt, chôm chôm với trái ngon và giá tốt nhất. <strong>Tháng 8-10</strong> là mùa bưởi và cam, cũng là lúc mùa nước nổi mang về cá linh, bông điên điển. <strong>Tháng 12-2</strong> là mùa dưa hấu, dưa lê phục vụ Tết Nguyên đán. Dừa và các sản phẩm từ dừa (kẹo, dầu, nước cốt) có quanh năm.</p>
-
-      <h2 class="sediment-head">Sản phẩm OCOP</h2>
-      <p>Chương trình OCOP đánh giá và xếp hạng sản phẩm địa phương theo 5 bậc sao. Sản phẩm 3 sao đạt tiêu chuẩn cơ bản, 4 sao có chất lượng cao với bao bì chuyên nghiệp, và 5 sao là cấp quốc gia, hiếm và uy tín. Khi mua sản phẩm OCOP, bạn biết chắc sản phẩm đã qua kiểm định chất lượng, có truy xuất nguồn gốc và góp phần tăng thu nhập cho nông dân địa phương.</p>
-    </section>
-
     <CatalogFaqAccordion
       :items="PRODUCT_CATALOG_FAQS"
-      title="Hỏi đáp đặc sản & quà quê Vĩnh Long"
-      kicker="Câu hỏi thường gặp"
+      title="Câu hỏi thường gặp về đặc sản Vĩnh Long"
+      kicker="Hỏi đáp"
     />
-
-    <!-- Cross-links -->
-    <CatalogCrossLinks />
   </div>
 </template>
 
@@ -225,7 +150,6 @@ const seasonalHighlights = computed(() => {
   return allEntities.value
     .filter((e: Entity) => inSeason(e, String(currentMonth)))
     .sort((a: Entity, b: Entity) => (relevanceScore(b, String(currentMonth)) || 0) - (relevanceScore(a, String(currentMonth)) || 0))
-    // declutter-3 T10: 8→4 — shelf là khối tease duy nhất, không phải catalog thứ hai
     .slice(0, 4)
 })
 
@@ -384,9 +308,7 @@ useHead(() => {
 }
 .catalog-hero-inner p.market-subtitle { color: var(--muted); margin-top: var(--space-1); }
 
-/* Stats row restyled onto the sediment-tick section-head visual language
-   (river→amber→clay tick) — echoes .sediment-head without misapplying that
-   class to non-<h2> markup. */
+/* Stats row */
 .seasonal-banner-title {
   margin: 0;
   font-size: var(--text-base);

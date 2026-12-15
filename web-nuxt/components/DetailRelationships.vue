@@ -93,9 +93,17 @@ function normalizeRelationship(r: Record<string, any>) {
 }
 
 const relationships = computed(() => {
-  return relationshipRows.value
-    .map(normalizeRelationship)
-    .filter((rel): rel is NonNullable<ReturnType<typeof normalizeRelationship>> => Boolean(rel))
+  const seen = new Set<string>()
+  const out: NonNullable<ReturnType<typeof normalizeRelationship>>[] = []
+  for (const row of relationshipRows.value) {
+    const rel = normalizeRelationship(row)
+    if (!rel) continue
+    const key = `${rel.target_id}|${rel.rel_type}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(rel)
+  }
+  return out
 })
 
 const remainingRelationshipCount = computed(() => Math.max(relationshipTotal.value - relationshipRows.value.length, 0))

@@ -255,7 +255,7 @@ interface TriageResponse {
   context?: string
 }
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'AI Quản lý — Admin' })
+useHead({ title: 'AI Quản lý - Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 const { confirmDialog } = useConfirm()

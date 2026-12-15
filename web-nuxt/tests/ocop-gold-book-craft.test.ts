@@ -12,12 +12,14 @@ describe('National OCOP Gold Book Craft & Security Texture', () => {
     expect(ocopVue).not.toContain('.wax-seal')
   })
 
-  it('features star-jump navigation with tactile 44px buttons', () => {
-    expect(ocopVue).toContain('star-jump')
-    expect(ocopVue).toMatch(/\.star-jump-btn[\s\S]*?min-height:\s*44px/)
+  it('uses unified Clean Utility sticky filter bar with accessible star-rank selector', () => {
+    expect(ocopVue).toContain('catalog-sticky-bar')
+    expect(ocopVue).toContain('starFilterStr')
+    expect(ocopVue).not.toContain('class="block reveal star-jump"')
   })
 
-  it('strictly prohibits raw star emojis and uses SVG vector stars', () => {
-    expect(ocopVue).toContain('<IconLine v-for="n in s.stars" :key="n" name="star" />')
+  it('strictly prohibits raw star emojis in the OCOP template', () => {
+    expect(ocopVue).not.toMatch(/[⭐★☆]/)
+    expect(ocopVue).toContain('starFilterOptions')
   })
 })

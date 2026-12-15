@@ -134,7 +134,7 @@ h4 { font-size: var(--text-lg);  line-height: var(--lh-lg);  letter-spacing: var
 .nav-group.open .caret { transform: rotate(180deg); }
 .topbar-search { min-width: 0; flex-shrink: 1; }
 .topbar-search input { padding: 9px 14px; border: .5px solid var(--border-input); border-radius: var(--radius-full); min-width: 120px; width: 100%; min-height: 44px; font-size: .9rem; background: var(--card); transition: border-color .25s var(--ease-out), box-shadow .3s var(--ease-out-expo), background .25s var(--ease-out); }
-.topbar-search input:focus { outline: none; border-color: var(--color-action); box-shadow: var(--focus-ring), var(--shadow-sm); background: var(--bg); min-width: 240px; }
+.topbar-search input:focus { outline: none; border-color: var(--color-action); box-shadow: var(--focus-ring), var(--shadow-sm); background: var(--bg); }
 .topbar-search input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 
 /* ── Hero ── */
@@ -434,49 +434,69 @@ html.js .reveal { opacity: 0; transform: translateY(12px); }
 .transport-mode-spaced { margin-bottom: var(--space-2); }
 .picker-empty { font-size: var(--text-sm); padding: var(--space-3); }
 
-/* ── Footer ── */
+/* ── Minimal Footer (Clean Utility v4.0) ── */
 .site-footer {
-  background: var(--bg-warm);
-  background-image: linear-gradient(to bottom, rgba(var(--color-action-rgb), .03) 0%, transparent 40%);
-  border-top: .5px solid var(--line);
-  padding: var(--space-12) var(--space-5) calc(var(--space-8) + 72px + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
   padding-inline: max(var(--space-5), env(safe-area-inset-left)) max(var(--space-5), env(safe-area-inset-right));
   color: var(--muted);
   font-size: var(--text-sm);
   margin-top: var(--space-10);
 }
-.dark .site-footer { background-image: linear-gradient(to bottom, rgba(var(--white-rgb), .015) 0%, transparent 40%); }
+.dark .site-footer { background: var(--color-surface); }
 .footer-inner { max-width: var(--maxw); margin: 0 auto; }
 
 .footer-top {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-10);
-  padding-bottom: var(--space-8);
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding-bottom: var(--space-5);
 }
-.footer-brand { flex-shrink: 0; max-width: 280px; }
+.footer-brand { flex-shrink: 0; max-width: 340px; }
 .footer-logo {
   display: inline-flex;
   align-items: baseline;
   gap: 0;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-1);
   color: var(--ink);
   text-decoration: none;
   min-height: 44px;
-  padding: var(--space-2) 0;
-  transition: opacity .3s var(--ease-out), transform .35s var(--ease-out-expo);
+  padding: var(--space-1) 0;
+  transition: opacity .2s var(--ease-out);
 }
 .footer-logo .logo { font-size: var(--text-lg); font-weight: var(--weight-bold); }
-.footer-logo .logo .dot { color: var(--color-brand); }
-/* --accent-text chứ không phải --accent: --accent (amber-500) KHÔNG có bản
-   light/dark riêng nên ở chế độ sáng nó là amber nhạt trên nền sáng — axe đo
-   1.86:1 trên 19 trang (footer có ở mọi trang, 2026-08-06). --accent-text tồn
-   tại sẵn đúng cho việc này, có bản riêng mỗi chế độ. */
-.footer-logo .tld { font-size: var(--text-sm); color: var(--accent-text); font-weight: var(--weight-semibold); }
-.footer-logo:hover { opacity: .7; }
-.footer-logo:active { transform: scale(.95); transition-duration: .08s; }
+.footer-logo .logo .dot { color: var(--color-action); }
+.footer-logo .tld { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: var(--weight-semibold); }
+.footer-logo:hover { opacity: .75; }
 .footer-logo:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.footer-brand p { margin: 0; line-height: var(--leading-relaxed); color: var(--muted); }
+.footer-brand p { margin: 0; line-height: var(--leading-normal); color: var(--muted); font-size: var(--text-sm); }
+
+.footer-inline-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  justify-content: flex-end;
+}
+.footer-inline-nav a {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: color .2s var(--ease-out);
+}
+.footer-inline-nav a:hover { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
+.footer-inline-nav a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
+
+@media (max-width: 820px) {
+  .footer-top { flex-direction: column; gap: var(--space-4); }
+  .footer-inline-nav { justify-content: flex-start; gap: 0 var(--space-4); }
+}
 
 .footer-social { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
 .footer-social a {
@@ -1131,7 +1151,7 @@ select option, select optgroup { background-color: var(--card); color: var(--ink
   font-size: calc(100% * var(--font-scale-elder, 1.25));
 }
 
-/* 2. Quy tắc phóng to font chữ Lora / Biên tập & Giãn dòng 2.0 */
+/* 2. Quy tắc phóng to font chữ Be Vietnam Pro & Giãn dòng 2.0 */
 :where(html[data-reading-mode="elder"], html[data-elder-mode="true"]) :where(
   .editorial-body,
   .prose,

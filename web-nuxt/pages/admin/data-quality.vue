@@ -379,7 +379,7 @@ interface DataQualityHistoryResponse {
 }
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Chất lượng dữ liệu — Admin' })
+useHead({ title: 'Chất lượng dữ liệu - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

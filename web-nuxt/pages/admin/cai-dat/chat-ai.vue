@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Chat AI — Admin' })
+useHead({ title: 'Chat AI - Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 const chatFields = ref<any[]>([])

@@ -2,26 +2,10 @@
   <section class="page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Tuyến đường gợi ý' }]" :json-ld="true" />
 
-    <!-- Hero -->
-    <section class="catalog-hero cat-route">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="route" /></span>
-        <div>
-          <h1>{{ pc('hero_title') }}</h1>
-          <p>{{ pc('hero_subtitle') }}</p>
-        </div>
-      </div>
-      <div class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="ROUTES.length" class="stat-num" />
-          <span class="stat-label">tuyến đường</span>
-        </div>
-        <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="stat-item">
-          <CountUp :value="Object.keys(CURRENT_AREA_META).length" class="stat-num" />
-          <span class="stat-label">khu vực</span>
-        </div>
-      </div>
-    </section>
+    <header class="catalog-head">
+      <h1>{{ pc('hero_title') }}</h1>
+      <p>{{ pc('hero_subtitle') }}</p>
+    </header>
 
     <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="block">
       <div class="controls">
@@ -52,7 +36,7 @@
     <p v-if="areaFilter !== 'all' || Object.keys(CURRENT_AREA_META).length > 1" class="result-meta" aria-live="polite">{{ filtered.length }} tuyến đường</p>
 
     <div v-if="filtered.length" class="route-grid">
-      <article v-for="r in filtered" :key="r.id" class="route-card" :class="`area-${r.area}`" :aria-label="r.name + ' — ' + r.duration">
+      <article v-for="r in filtered" :key="r.id" class="route-card" :class="`area-${r.area}`" :aria-label="r.name + ' - ' + r.duration">
         <div :class="['route-header', `area-${r.area}`]">
           <img :src="routeCover(r)" alt="" class="route-thumb" width="64" height="64" loading="lazy" decoding="async" />
           <span class="route-emoji" aria-hidden="true"><IconLine :name="routeIcon(r)" /></span>

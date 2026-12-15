@@ -35,7 +35,6 @@ export function extractPageStyleEntries(source: string): PageStyleEntry[] {
     return src ? { kind: 'asset', path: src[1]! } : { kind: 'inline', css: match[2]! }
   })
   if (entries.length === 0) throw new Error('Homepage contains no style blocks')
-  if (!entries.some(entry => entry.kind === 'inline')) throw new Error('Homepage inline style block is missing')
   if (!entries.some(entry => entry.kind === 'asset' && entry.path === 'home-nocturne.css')) {
     throw new Error('Homepage home-nocturne.css style block is missing')
   }

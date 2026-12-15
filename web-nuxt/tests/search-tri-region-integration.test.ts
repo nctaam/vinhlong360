@@ -262,7 +262,8 @@ it('propagates the Search recipe through real SmartRecommendations and EntityCar
 
   expect(wrapper.get('.smart-rec').attributes('data-color-recipe')).toBe('tri-region-v1')
   expect(wrapper.get('.card').attributes('data-color-recipe')).toBe('tri-region-v1')
-  expect(wrapper.get('[data-source-mark]').text()).toContain('Chính thức')
+  expect(wrapper.find('[data-source-mark]').exists()).toBe(false)
+  expect(wrapper.get('.cover-disclosure').attributes('data-material-accent')).toBe('neutral')
 })
 
 it('submits once while preserving canonical intent, filters, area and viewport', async () => {

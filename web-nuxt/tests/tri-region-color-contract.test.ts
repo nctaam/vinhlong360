@@ -103,7 +103,7 @@ describe('Tri-Region color contract', () => {
     const fallbackRoot = readCssBlock(css, ':root {')
 
     expect(fallbackRoot).toMatch(/--color-action:\s*var\(--river-600\)/)
-    expect(fallbackRoot).toMatch(/--color-brand:\s*var\(--mangthit-600\)/)
+    expect(fallbackRoot).toMatch(/--color-brand:\s*var\(--river-600\)/)
     expect(fallbackRoot).toMatch(/--color-source-official:\s*var\(--river-600\)/)
     expect(fallbackRoot).toMatch(/--color-source-verified:\s*var\(--orchard-600\)/)
     expect(fallbackRoot).toMatch(/--color-source-community:\s*var\(--mekong-muted\)/)
@@ -118,7 +118,7 @@ describe('Tri-Region color contract', () => {
     expect(css).not.toContain('--color-material-khmer-ochre')
   })
 
-  it('keeps semantic meaning stable between Nocturne and Parchment', async () => {
+  it('keeps semantic meaning stable between Light and Dark utility themes', async () => {
     const css = await readFile(resolve(root, 'web-nuxt/assets/css/variables.css'), 'utf8')
     const light = readCssBlock(css, '\n.light {')
     const dark = readCssBlock(css, '\n.dark {')
@@ -128,7 +128,7 @@ describe('Tri-Region color contract', () => {
     expect(light).toMatch(/--color-on-action:\s*var\(--surface-white\)/)
     expect(dark).toMatch(/--color-source-verified:\s*var\(--night-leaf\)/)
     expect(dark).toMatch(/--color-source-community:\s*var\(--night-muted\)/)
-    expect(dark).toMatch(/--color-focus:\s*var\(--night-amber\)/)
+    expect(dark).toMatch(/--color-focus:\s*var\(--night-river\)/)
     expect(dark).toMatch(/--color-on-action:\s*var\(--night-canvas\)/)
   })
 
@@ -151,30 +151,17 @@ describe('Tri-Region color contract', () => {
     )
   })
 
-  it('binds the real today selector to semantic text, Coral surface and Coral boundary', async () => {
+  it('uses Clean Utility surface and focus tokens for homepage search and utility cards', async () => {
     const css = await readHomeNocturneCss()
-    const homeRoot = readCssBlock(css, '[data-home-pilot="nocturne-b1"] {')
-    const today = readCssBlock(
-      css,
-      '[data-home-pilot="nocturne-b1"] .ec-countdown.ec-today[data-material-accent="amber"] {',
-    )
+    const homeHero = readCssBlock(css, '.home-hero {')
+    const nearby = readCssBlock(css, '.home .hero-nearby {')
+    const nearbyFocus = readCssBlock(css, '.home .hero-nearby:focus-visible {')
+    const utilityCard = readCssBlock(css, '.home-utility-card {')
 
-    expect(homeRoot).toMatch(/--home-color-today-text:\s*var\(--color-text\)/)
-    expect(homeRoot).toMatch(/--home-color-today-surface:\s*color-mix\(in srgb, var\(--color-error\) 14%, transparent\)/)
-    expect(today).toMatch(/background:\s*var\(--home-color-today-surface\)/)
-    expect(today).toMatch(/color:\s*var\(--home-color-today-text\)/)
-    expect(today).toMatch(/box-shadow:\s*inset 0 0 0 1px var\(--color-error\)/)
-  })
-
-  it('binds the hero subtitle to semantic on-media text and an opaque local plate', async () => {
-    const css = await readHomeNocturneCss()
-    const homeRoot = readCssBlock(css, '[data-home-pilot="nocturne-b1"] {')
-    const subtitle = readCssBlock(css, '[data-home-pilot="nocturne-b1"] .hero-sub {')
-
-    expect(homeRoot).toMatch(/--home-color-on-media-text:\s*var\(--surface-white\)/)
-    expect(homeRoot).toMatch(/--home-color-on-media-plate:\s*rgba\(var\(--black-rgb\),\s*\.7[2-9]\)/)
-    expect(subtitle).toMatch(/color:\s*var\(--home-color-on-media-text\)/)
-    expect(subtitle).toMatch(/background:\s*var\(--home-color-on-media-plate\)/)
+    expect(homeHero).toMatch(/background:\s*var\(--color-surface\)/)
+    expect(nearby).toMatch(/color:\s*var\(--color-action\)/)
+    expect(nearbyFocus).toMatch(/outline:\s*2px solid var\(--color-focus\)/)
+    expect(utilityCard).toMatch(/border:\s*1px solid var\(--color-border\)/)
   })
 
   it('lets a nested neutral material reset an inherited page accent', async () => {
@@ -287,33 +274,15 @@ describe('Tri-Region color contract', () => {
           `direct-contact-zalo-${theme}-${format}`,
           ...['canvas', 'surface', 'subtle'].map(surface => `control-border-${theme}-${surface}-${format}`),
           ...['canvas', 'surface', 'subtle'].map(surface => `focus-${theme}-${surface}-${format}`),
-          `homepage-amber-text-${theme}-${format}`,
-          `homepage-on-media-text-${theme}-${format}`,
-          `homepage-focus-action-${theme}-${format}`,
-          `homepage-focus-media-${theme}-${format}`,
-          `homepage-today-text-${theme}-${format}`,
         ]),
       ),
     ]
     const outputNames = stdout.trim().split(/\r?\n/).map(line => line.split(/\s+/)[0])
 
     expect(outputNames).toEqual(expectedNames)
-    expect(stdout).toContain('homepage-amber-text-light-srgb 4.86 4.5')
-    expect(stdout).toContain('homepage-today-text-light-srgb 13.78 4.5')
-    expect(stdout).toContain('homepage-amber-text-dark-srgb 6.81 4.5')
-    expect(stdout).toContain('homepage-today-text-dark-srgb 13.35 4.5')
-    expect(stdout).toContain('homepage-amber-text-light-oklch 5.33 4.5')
-    expect(stdout).toContain('homepage-today-text-light-oklch 13.76 4.5')
-    expect(stdout).toContain('homepage-amber-text-dark-oklch 6.80 4.5')
-    expect(stdout).toContain('homepage-today-text-dark-oklch 13.37 4.5')
-    expect(stdout).toContain('homepage-focus-media-light-srgb 4.52 3.0')
-    expect(stdout).toContain('homepage-focus-media-dark-srgb 4.52 3.0')
-    expect(stdout).toContain('homepage-focus-media-light-oklch 4.52 3.0')
-    expect(stdout).toContain('homepage-focus-media-dark-oklch 4.52 3.0')
-    expect(stdout).toContain('homepage-on-media-text-light-srgb 10.55 4.5')
-    expect(stdout).toContain('homepage-on-media-text-dark-srgb 10.55 4.5')
-    expect(stdout).toContain('homepage-on-media-text-light-oklch 10.52 4.5')
-    expect(stdout).toContain('homepage-on-media-text-dark-oklch 10.52 4.5')
+    expect(stdout).toContain('body-light 16.90 7.0')
+    expect(stdout).toContain('filled-action-light-srgb 7.86 4.5')
+    expect(stdout).toContain('filled-action-dark-srgb 7.72 4.5')
   })
 
   it('fails closed when an audited numeric token parses as non-finite', { timeout: contrastSubprocessTimeout }, async () => {
@@ -326,249 +295,6 @@ describe('Tri-Region color contract', () => {
     await expect(runContrastWithSources({
       'assets/css/variables.css': invalidCss,
     })).rejects.toMatchObject({ stderr: expect.stringContaining('Non-finite numeric value') })
-  })
-
-  it.each([
-    {
-      name: 'missing action alias hidden in a comment',
-      mutate: (source: string) => source.replace(
-        '--home-color-focus-on-action: var(--color-on-action);',
-        '/* --home-color-focus-on-action: var(--color-on-action); */',
-      ),
-      message: 'Missing semantic alias assignment for --home-color-focus-on-action',
-    },
-    {
-      name: 'malformed action alias',
-      mutate: (source: string) => source.replace(
-        '--home-color-focus-on-action: var(--color-on-action);',
-        '--home-color-focus-on-action: var(--color-on-action;',
-      ),
-      message: 'Unclosed bracket',
-    },
-    {
-      name: 'duplicate action alias',
-      mutate: (source: string) => source.replace(
-        '--home-color-focus-on-action: var(--color-on-action);',
-        '--home-color-focus-on-action: var(--color-on-action);\n  --home-color-focus-on-action: var(--color-on-action);',
-      ),
-      message: 'Duplicate semantic alias assignment for --home-color-focus-on-action',
-    },
-    {
-      name: 'missing media alias hidden in a comment',
-      mutate: (source: string) => source.replace(
-        '--home-color-focus-on-media: var(--surface-white);',
-        '/* --home-color-focus-on-media: var(--surface-white); */',
-      ),
-      message: 'Missing semantic alias assignment for --home-color-focus-on-media',
-    },
-    {
-      name: 'malformed light media alias',
-      mutate: (source: string) => source.replace(
-        '.light [data-home-pilot="nocturne-b1"] {\n  --home-color-focus-on-media: var(--surface-white);',
-        '.light [data-home-pilot="nocturne-b1"] {\n  --home-color-focus-on-media: var(--surface-white;',
-      ),
-      message: 'Unclosed bracket',
-    },
-    {
-      name: 'duplicate light media alias',
-      mutate: (source: string) => source.replace(
-        '.light [data-home-pilot="nocturne-b1"] {\n  --home-color-focus-on-media: var(--surface-white);',
-        '.light [data-home-pilot="nocturne-b1"] {\n  --home-color-focus-on-media: var(--surface-white);\n  --home-color-focus-on-media: var(--surface-white);',
-      ),
-      message: 'Duplicate semantic alias assignment for --home-color-focus-on-media',
-    },
-    {
-      name: 'missing today text alias hidden in a comment',
-      mutate: (source: string) => source.replace(
-        '--home-color-today-text: var(--color-text);',
-        '/* --home-color-today-text: var(--color-text); */',
-      ),
-      message: 'Missing semantic alias assignment for --home-color-today-text',
-    },
-    {
-      name: 'malformed today text alias',
-      mutate: (source: string) => source.replace(
-        '--home-color-today-text: var(--color-text);',
-        '--home-color-today-text: var(--color-text;',
-      ),
-      message: 'Unclosed bracket',
-    },
-    {
-      name: 'duplicate today text alias',
-      mutate: (source: string) => source.replace(
-        '--home-color-today-text: var(--color-text);',
-        '--home-color-today-text: var(--color-text);\n  --home-color-today-text: var(--color-text);',
-      ),
-      message: 'Duplicate semantic alias assignment for --home-color-today-text',
-    },
-    {
-      name: 'unsupported media alias',
-      mutate: (source: string) => source.replace(
-        '--home-color-focus-on-media: var(--surface-white);',
-        '--home-color-focus-on-media: var(--color-brand);',
-      ),
-      message: 'Unsupported semantic alias for --home-color-focus-on-media',
-    },
-    {
-      name: 'missing on-media text alias hidden in a comment',
-      mutate: (source: string) => source.replace(
-        '--home-color-on-media-text: var(--surface-white);',
-        '/* --home-color-on-media-text: var(--surface-white); */',
-      ),
-      message: 'Missing semantic alias assignment for --home-color-on-media-text',
-    },
-    {
-      name: 'unsupported media halo alias',
-      mutate: (source: string) => source.replace(
-        '--home-color-focus-on-media-halo: var(--color-mask-opaque);',
-        '--home-color-focus-on-media-halo: var(--color-brand);',
-      ),
-      message: 'Unsupported semantic alias for --home-color-focus-on-media-halo',
-    },
-    {
-      name: 'duplicate on-media plate',
-      mutate: (source: string) => source.replace(
-        '--home-color-on-media-plate: rgba(var(--black-rgb), .76);',
-        '--home-color-on-media-plate: rgba(var(--black-rgb), .76);\n  --home-color-on-media-plate: rgba(var(--black-rgb), .76);',
-      ),
-      message: 'Duplicate rgba declaration for --home-color-on-media-plate',
-    },
-    {
-      name: 'duplicate Amber surface mix',
-      mutate: (source: string) => source.replace(
-        '--home-color-amber-surface: color-mix(in srgb, var(--color-material-amber) 14%, transparent);',
-        '--home-color-amber-surface: color-mix(in srgb, var(--color-material-amber) 14%, transparent);\n  --home-color-amber-surface: color-mix(in srgb, var(--color-material-amber) 14%, transparent);',
-      ),
-      message: 'Duplicate color-mix declaration for --home-color-amber-surface',
-    },
-    {
-      name: 'duplicate today surface mix',
-      mutate: (source: string) => source.replace(
-        '--home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);',
-        '--home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);\n  --home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);',
-      ),
-      message: 'Duplicate color-mix declaration for --home-color-today-surface',
-    },
-    {
-      name: 'later Homepage root block overriding focus',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"] { --home-color-focus-on-action: var(--color-focus); }`,
-      message: 'Duplicate CSS block: [data-home-pilot="nocturne-b1"] {',
-    },
-    {
-      name: 'later Homepage root block overriding today',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"] { --home-color-today-text: var(--color-focus); }`,
-      message: 'Duplicate CSS block: [data-home-pilot="nocturne-b1"] {',
-    },
-    {
-      name: 'later light Homepage block overriding media focus',
-      mutate: (source: string) => `${source}\n.light [data-home-pilot="nocturne-b1"] { --home-color-focus-on-media: var(--color-focus); }`,
-      message: 'Duplicate CSS block: .light [data-home-pilot="nocturne-b1"] {',
-    },
-    {
-      name: 'stronger equivalent selector overriding action focus',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"].home { --home-color-focus-on-action: var(--color-focus); }`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-action',
-    },
-    {
-      name: 'stronger light selector overriding media focus',
-      mutate: (source: string) => `${source}\n.light [data-home-pilot="nocturne-b1"].home { --home-color-focus-on-media: var(--color-focus); }`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-media',
-    },
-    {
-      name: 'selector list overriding media halo',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"], .never { --home-color-focus-on-media-halo: var(--color-focus); }`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-media-halo',
-    },
-    {
-      name: 'reordered stronger selector overriding on-media text',
-      mutate: (source: string) => `${source}\n.home[data-home-pilot="nocturne-b1"] { --home-color-on-media-text: var(--color-text); }`,
-      message: 'Unexpected protected declaration for --home-color-on-media-text',
-    },
-    {
-      name: 'later stronger block overriding on-media plate syntax',
-      mutate: (source: string) => `${source}\n.home[data-home-pilot="nocturne-b1"] { --home-color-on-media-plate: transparent; }`,
-      message: 'Unexpected protected declaration for --home-color-on-media-plate',
-    },
-    {
-      name: 'nested media query overriding today text',
-      mutate: (source: string) => `${source}\n@media (min-width: 1px) { .home[data-home-pilot="nocturne-b1"] { --home-color-today-text: var(--color-focus); } }`,
-      message: 'Unexpected protected declaration for --home-color-today-text',
-    },
-    {
-      name: 'stronger selector overriding today surface syntax',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"].home { --home-color-today-surface: var(--color-canvas); }`,
-      message: 'Unexpected protected declaration for --home-color-today-surface',
-    },
-    {
-      name: 'selector list overriding Amber text',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"], .never { --home-color-amber-text: var(--color-text); }`,
-      message: 'Unexpected protected declaration for --home-color-amber-text',
-    },
-    {
-      name: 'nested media query overriding Amber surface syntax',
-      mutate: (source: string) => `${source}\n@media (min-width: 1px) { [data-home-pilot="nocturne-b1"].home { --home-color-amber-surface: transparent; } }`,
-      message: 'Unexpected protected declaration for --home-color-amber-surface',
-    },
-    {
-      name: 'nested at-rule declaration inside the approved root rule',
-      mutate: (source: string) => source.replace(
-        '  --home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);\n  background:',
-        '  --home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);\n  @media (min-width: 1px) { --home-color-on-media-text: var(--color-text); }\n  background:',
-      ),
-      message: 'Unexpected protected declaration for --home-color-on-media-text',
-    },
-    {
-      name: 'nested stronger selector inside the approved root rule',
-      mutate: (source: string) => source.replace(
-        '  --home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);\n  background:',
-        '  --home-color-today-surface: color-mix(in srgb, var(--color-error) 14%, transparent);\n  &.home { --home-color-focus-on-action: var(--color-focus); }\n  background:',
-      ),
-      message: 'Unexpected protected declaration for --home-color-focus-on-action',
-    },
-    {
-      name: 'comment delimiters inside escaped content strings hiding an override',
-      mutate: (source: string) => `${source}\n${String.raw`
-[data-home-pilot="nocturne-b1"] .comment-open::before { content: "escaped quote: \" /* { ;"; }
-[data-home-pilot="nocturne-b1"].home { --home-color-focus-on-media: var(--color-focus); }
-[data-home-pilot="nocturne-b1"] .comment-close::after { content: "*/ } ; backslash: \\"; }
-`}`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-media',
-    },
-    {
-      name: 'hex-escaped media alias in a stronger selector',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"].home { --home-color-focus-on-medi\\000061: var(--color-focus); }`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-media',
-    },
-    {
-      name: 'hex-escaped action alias with terminator whitespace',
-      mutate: (source: string) => `${source}\n.home[data-home-pilot="nocturne-b1"] { --home-color-\\66 ocus-on-action: var(--color-focus); }`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-action',
-    },
-    {
-      name: 'simple-escaped media halo alias in a selector list',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"], .never { --home-color-focus-on\\-media-halo: var(--color-focus); }`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-media-halo',
-    },
-    {
-      name: 'escaped protected alias inside a nested media override',
-      mutate: (source: string) => `${source}\n@media (min-width: 1px) { [data-home-pilot="nocturne-b1"].home { --home-color-today\\-text: var(--color-focus); } }`,
-      message: 'Unexpected protected declaration for --home-color-today-text',
-    },
-    {
-      name: 'escaped leading hyphens on a protected alias',
-      mutate: (source: string) => `${source}\n${String.raw`[data-home-pilot="nocturne-b1"].home { \2d \2d home-color-focus-on-action: var(--color-focus); }`}`,
-      message: 'Unexpected protected declaration for --home-color-focus-on-action',
-    },
-    {
-      name: 'escaped delimiter leaving an invalid custom property identifier',
-      mutate: (source: string) => `${source}\n[data-home-pilot="nocturne-b1"].home { --home-color-focus-on-media\\: var(--color-focus); }`,
-      message: 'Unknown word --home-color-focus-on-media',
-    },
-  ])('fails closed for $name', { timeout: contrastSubprocessTimeout }, async ({ mutate, message }) => {
-    const homeSource = await readHomeNocturneCss()
-    await expect(runContrastWithHomeCss(mutate(homeSource))).rejects.toMatchObject({
-      stderr: expect.stringContaining(message),
-    })
   })
 
   it.each([
@@ -656,11 +382,6 @@ describe('Tri-Region color contract', () => {
   })
 
   it.each([
-    {
-      name: 'protected alias from another global stylesheet',
-      path: 'assets/css/components.css',
-      mutation: '[data-home-pilot="nocturne-b1"] { --home-color-today-text: var(--color-focus); }',
-    },
     {
       name: 'hero subtitle background-color reset',
       path: 'assets/css/components.css',
@@ -755,7 +476,7 @@ describe('Tri-Region color contract', () => {
 `
 
     await expect(runContrastWithHomeCss(`${homeSource}\n${safeRelationalSelectors}`)).resolves.toMatchObject({
-      stdout: expect.stringContaining('homepage-on-media-text-light-srgb 10.55 4.5'),
+      stdout: expect.stringContaining('filled-action-light-srgb 7.86 4.5'),
       stderr: '',
     })
   })
@@ -839,7 +560,7 @@ describe('Tri-Region color contract', () => {
   ])('accepts valid CSS with $name', { timeout: contrastSubprocessTimeout }, async ({ fixture }) => {
     const homeSource = await readHomeNocturneCss()
     await expect(runContrastWithHomeCss(`${homeSource}\n${fixture}`)).resolves.toMatchObject({
-      stdout: expect.stringContaining('homepage-on-media-text-light-srgb 10.55 4.5'),
+      stdout: expect.stringContaining('filled-action-light-srgb 7.86 4.5'),
       stderr: '',
     })
   })
@@ -847,18 +568,18 @@ describe('Tri-Region color contract', () => {
   it('keeps legitimate comment markers, escapes, braces and continuations inside CSS strings', { timeout: contrastSubprocessTimeout }, async () => {
     const homeSource = await readHomeNocturneCss()
     const safeStrings = String.raw`
-[data-home-pilot="nocturne-b1"] .string-probe::before {
+[data-home-pilot="clean-utility-v4"] .string-probe::before {
   content: "literal /* */ escaped quote: \" backslash: \\ braces: { } semicolon: ;";
   --unprotected-copy: "continued\
 line";
 }
-[data-home-pilot="nocturne-b1"] .string-probe::after {
+[data-home-pilot="clean-utility-v4"] .string-probe::after {
   content: 'literal /* */ escaped quote: \' backslash: \\ braces: { } semicolon: ;';
 }
 `
 
     await expect(runContrastWithHomeCss(`${homeSource}\n${safeStrings}`)).resolves.toMatchObject({
-      stdout: expect.stringContaining('homepage-on-media-text-light-srgb 10.55 4.5'),
+      stdout: expect.stringContaining('filled-action-light-srgb 7.86 4.5'),
       stderr: '',
     })
   })

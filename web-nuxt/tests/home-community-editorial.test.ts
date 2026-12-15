@@ -20,19 +20,20 @@ describe('Community Feed Editorial Field Notes Craft', () => {
     expect(commVue).toContain('home-community-dispatches')
   })
 
-  it('applies editorial serif styling and subtle terracotta borders for dispatches', () => {
-    expect(homeCss).toContain('.home-community-dispatches')
-    expect(homeCss).toMatch(/\.home-community-dispatches[\s\S]*?--font-editorial/)
+  it('uses clean utility sans typography and subtle hairline borders on homepage sections', () => {
+    expect(homeCss).toContain('var(--font-sans)')
+    expect(homeCss).toContain('var(--color-border)')
   })
 
-  it('enforces focus-visible rings on community dispatches cards', () => {
-    expect(homeCss).toMatch(/\.home-community-dispatches\s+\.cm-card:focus-visible/)
+  it('enforces focus-visible rings on homepage interactive cards and quick links', () => {
+    expect(homeCss).toMatch(/\.hero-quick-link:focus-visible/)
+    expect(homeCss).toMatch(/\.home-utility-card:focus-visible/)
   })
 
-  it('enforces tactile active scale and focus visible on community trending tags while orphaned seed card CSS is pruned', () => {
-    expect(homeCss).toMatch(/\.tt-chip:active\s*\{[^}]*transform:\s*scale\(0\.96\)/)
-    expect(homeCss).toMatch(/\.tt-chip:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+  it('prunes legacy community seed card CSS and uses clean utility border-radius tokens', () => {
     expect(homeCss).not.toContain('.community-seed-card')
+    expect(homeCss).toContain('var(--radius-surface)')
+    expect(homeCss).toContain('outline: 2px solid var(--color-focus)')
   })
 
   it('enforces WCAG 2.2 AAA accessibility and aria-hidden on decorative icons in HomeCommunityFeed', () => {

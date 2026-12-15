@@ -6,10 +6,10 @@ const readWebFile = (relPath: string) =>
   readFileSync(resolve(process.cwd(), relPath), 'utf8')
 
 describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
-  it('upgrades cards.css .grid--asymmetric with periodic horizontal magazine split-spreads without decorative numbering', () => {
+  it('keeps cards.css uniform 4:3 Clean Utility grid without decorative numbering or asymmetric distortion', () => {
     const cardsCss = readWebFile('assets/css/cards.css')
-    expect(cardsCss).toContain('.grid--asymmetric > .card:nth-child(7n + 1)')
-    expect(cardsCss).toContain('grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr)')
+    expect(cardsCss).not.toContain('.grid--asymmetric')
+    expect(cardsCss).toContain('aspect-ratio: 4 / 3;')
     expect(cardsCss).not.toContain('counter-reset: editorial-plate')
     expect(cardsCss).not.toContain('counter(editorial-plate, decimal-leading-zero) " · "')
   })
@@ -19,7 +19,7 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(catalogCss).toContain(
       '[data-page-recipe="discovery"] .catalog-result-surface.list-view > .catalog-result-item[data-entity-contract="entity-row"]'
     )
-    expect(catalogCss).toContain('.catalog-result-item:nth-child(7n + 1)')
+    expect(catalogCss).toContain('.catalog-sticky-bar')
     expect(catalogCss).not.toContain('counter-reset: discovery-plate')
   })
 
@@ -30,23 +30,25 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(aeoPlaque).toContain('content: counter(aeo-note, decimal-leading-zero);')
   })
 
-  it('extends .grid--asymmetric magazine split-spread rhythm to OCOP, seasonal, regional, and ward catalogs', () => {
+  it('extends unified Clean Utility catalog-sticky-bar and uniform grid to OCOP, seasonal, and regional catalogs', () => {
     const ocop = readWebFile('pages/ocop.vue')
     const theoMua = readWebFile('pages/theo-mua.vue')
     const khuVuc = readWebFile('pages/khu-vuc/[area].vue')
     const xaPhuong = readWebFile('pages/xa-phuong/[id].vue')
-    expect(ocop).toContain('grid grid--asymmetric')
-    expect(theoMua).toContain('grid grid--asymmetric')
-    expect(khuVuc).toContain('grid grid--asymmetric')
-    expect(xaPhuong).toContain('wp-grid grid grid--asymmetric')
+    expect(ocop).toContain('catalog-sticky-bar')
+    expect(ocop).not.toContain('grid--asymmetric')
+    expect(theoMua).toContain('catalog-sticky-bar')
+    expect(khuVuc).toContain('catalog-head')
+    expect(khuVuc).not.toContain('grid--asymmetric')
+    expect(xaPhuong).toContain('wp-grid')
   })
 
-  it('transforms am-thuc.vue .cuisine-triad, events.css ledgers, and danh-ba.vue gazetteer into numbered editorial layouts', () => {
+  it('maintains Clean Utility am-thuc.vue and numbered ledgers in events.css and danh-ba.vue', () => {
     const amThuc = readWebFile('pages/am-thuc.vue')
     const eventsCss = readWebFile('assets/css/events.css')
     const danhBa = readWebFile('pages/danh-ba.vue')
-    expect(amThuc).toContain('counter-reset: cuisine-triad;')
-    expect(amThuc).toContain('content: counter(cuisine-triad, decimal-leading-zero);')
+    expect(amThuc).toContain('catalog-sticky-bar')
+    expect(amThuc).not.toContain('class="cuisine-triad"')
     expect(eventsCss).toContain('counter-reset: ceremonial-ledger;')
     expect(eventsCss).toContain('counter-reset: event-archive;')
     expect(eventsCss).toContain('.event-list > .event-row:first-child')
@@ -64,7 +66,8 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(bangXepHang).toContain('counter-reset: honor-tier;')
     expect(bangXepHang).toContain('content: "BẬC " counter(honor-tier, decimal-leading-zero);')
     expect(gioiThieu).toContain('border-block-start: 1.5px solid var(--color-brand);')
-    expect(lichTrinh).toContain('grid itin grid--asymmetric')
+    expect(lichTrinh).toContain('class="grid itin"')
+    expect(lichTrinh).not.toContain('grid--asymmetric')
   })
 
   it('elevates luu-tru.vue, lich-trinh/[id].vue, huong-dan.vue, lien-he.vue, da-luu.vue, and tim-kiem.vue in Wave 4 into open architectural ledgers', () => {
@@ -75,8 +78,8 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     const daLuu = readWebFile('pages/da-luu.vue')
     const timKiem = readWebFile('pages/tim-kiem.vue')
 
-    expect(luuTru).toContain('counter-reset: stay-triad;')
-    expect(luuTru).toContain('content: counter(stay-triad, decimal-leading-zero);')
+    expect(luuTru).toContain('catalog-sticky-bar')
+    expect(luuTru).not.toContain('class="stay-triad"')
     expect(lichTrinhDetail).toContain('border-block-end: 1px solid var(--line);')
     expect(huongDan).toContain('/* Quickstart — open 5-chapter editorial ledger */')
     expect(lienHe).toContain('<style src="~/assets/css/legal.css"></style>')
@@ -117,7 +120,7 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(notifications).toContain('/* Wave 6: Open Architectural Correspondence Ledger — unboxed from stacked cards */')
   })
 
-  it('elevates dia-diem/index.vue, lich-van-nien.vue, tai-khoan.vue, cai-dat.vue, CaseStatusTimeline.vue, and DecisionPublicationState.vue in Wave 7 into open architectural ledgers', () => {
+  it('cleanly styles dia-diem/index.vue, tai-khoan.vue, cai-dat.vue, CaseStatusTimeline.vue, and DecisionPublicationState.vue in Wave 7', () => {
     const diaDiemIndex = readWebFile('pages/dia-diem/index.vue')
     const lichVanNien = readWebFile('pages/lich-van-nien.vue')
     const taiKhoan = readWebFile('pages/tai-khoan.vue')
@@ -125,7 +128,7 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     const caseTimeline = readWebFile('components/cases/CaseStatusTimeline.vue')
     const decisionState = readWebFile('components/cases/DecisionPublicationState.vue')
 
-    expect(diaDiemIndex).toContain('counter-reset: type-filmstrip;')
+    expect(diaDiemIndex).toContain('catalog-sticky-bar')
     expect(diaDiemIndex).not.toContain('var(--radius-full)')
     expect(lichVanNien).toContain('counter-reset: lunar-hour;')
     expect(lichVanNien).toContain('counter-reset: solar-term;')
@@ -195,7 +198,7 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(componentsCss).not.toContain('var(--radius-full)')
   })
 
-  it('completes Wave 11 and Wave 12 Open Architectural Ledger sweep across catalogs, dossier widgets, planner/offline panels, community, and system states', () => {
+  it('completes Wave 11 and Wave 12 Clean Utility sweep across catalogs, dossier widgets, planner/offline panels, community, and system states', () => {
     const ocopPage = readWebFile('pages/ocop.vue')
     const sanPhamPage = readWebFile('pages/san-pham.vue')
     const theoMuaPage = readWebFile('pages/theo-mua.vue')
@@ -207,10 +210,10 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     const congDongPage = readWebFile('pages/cong-dong.vue')
     const systemState = readWebFile('components/system/SystemStatePanel.vue')
 
-    expect(ocopPage).toContain('/* Descending star-ledger bands — Open Architectural Hairline Bands (Zero Card-in-Card):')
-    expect(sanPhamPage).toContain('/* OCOP teaser strip — Open Architectural Hairline Signpost outward to /ocop */')
+    expect(ocopPage).toContain('catalog-sticky-bar')
+    expect(sanPhamPage).toContain('catalog-sticky-bar')
     expect(theoMuaPage).toContain('/* Per-type empty states — Open Architectural Hairline Ledger */')
-    expect(khuVucPage).toContain('Wave 12: Open Architectural Stat Ledger Strip')
+    expect(khuVucPage).toContain('catalog-head')
     expect(xaPhuongPage).toContain('/* Facilities — Wave 12 Open Hairline Administrative Ledger */')
     expect(contactWidget).toContain('/* Desktop: sticky Open Architectural Margin Ledger */')
     expect(entityReviews).toContain('/* Wave 12: Open Editorial Review Form & Ledger */')

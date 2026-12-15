@@ -44,8 +44,8 @@ afterEach(async () => {
   await clearNuxtData()
 })
 
-describe('Discovery Tri-Region color recipe', () => {
-  it('changes one approved material accent when the user changes discovery mode', async () => {
+describe('Discovery Clean Utility catalog behavior (du-lich)', () => {
+  it('filters tourism entities cleanly via unified sticky bar without Spotlight, Interstitial, or card SourceMark clutter', async () => {
     apiFetchMock.mockResolvedValue({
       entities: [
         {
@@ -64,64 +64,35 @@ describe('Discovery Tri-Region color recipe', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    const root = wrapper.get('[data-page-recipe="discovery"]')
-    expect(wrapper.text()).toContain('Chính thức')
-    expect(wrapper.text()).toContain('Chưa rõ nguồn')
-    expect(wrapper.text()).not.toContain('Đã xác minh')
+    expect(wrapper.get('.catalog-head h1').text()).toContain('Du lịch Vĩnh Long')
     expect(wrapper.find('.cspot').exists()).toBe(false)
     expect(wrapper.find('.catalog-interstitial').exists()).toBe(false)
-    expect(wrapper.get('[data-catalog-section="evidence"]')).toBeTruthy()
+    expect(wrapper.find('[data-catalog-section="evidence"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Chưa rõ nguồn')
+    expect(wrapper.text()).not.toContain('Đã xác minh')
+    expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
 
-    for (const [label, accent] of [
-      ['Trải nghiệm', 'leaf'],
-      ['Ẩm thực', 'amber'],
-      ['Làng nghề', 'clay'],
-      ['Lưu trú', 'river'],
-    ] as const) {
-      const buttons = wrapper.findAll('.mode-pill')
-      const selected = buttons.find(button => button.text().includes(label))
-      expect(selected).toBeTruthy()
-      await selected!.trigger('click')
-
-      expect(root.attributes('data-material-accent')).toBe(accent)
-      for (const button of buttons) {
-        expect(button.attributes('aria-pressed')).toBe(button === selected ? 'true' : 'false')
-      }
-    }
-  })
-
-  it('keeps the unfiltered orientation truthful and mode selection understandable without relying on color', async () => {
-    const wrapper = await mountSuspended(TourismPage, { global: { stubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    expect(wrapper.get('.atlas-hero-line2').text()).toContain('Tổng hợp')
-    expect(wrapper.find('.mode-pill[aria-pressed="true"]').exists()).toBe(false)
-
-    const selected = wrapper.findAll('.mode-pill').find(button => button.text().includes('Trải nghiệm'))!
-    await selected.trigger('click')
+    const typeSelect = wrapper.get<HTMLSelectElement>('select[aria-label="Lọc theo loại hình"]')
+    await typeSelect.setValue('accommodation')
     await nextTick()
-    expect(selected.text()).toContain('Trải nghiệm')
-    expect(selected.classes()).toContain('active')
-    expect(selected.attributes('aria-pressed')).toBe('true')
+    expect(wrapper.get('.catalog-result-count').text()).toContain('1 kết quả')
+    expect(wrapper.text()).toContain('Nhà vườn')
+    expect(wrapper.text()).not.toContain('Làng gốm')
+
+    await wrapper.get('.catalog-reset-btn').trigger('click')
+    await nextTick()
+    expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
   })
 
-  it('updates the orientation trace when a type chip changes the effective filter', async () => {
+  it('keeps the unfiltered discovery state accessible with view-mode toggle', async () => {
     apiFetchMock.mockResolvedValue({ entities: [], total: 0 })
     const wrapper = await mountSuspended(TourismPage, { global: { stubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    await wrapper.get('[data-filter-key="dish"]').trigger('click')
+    const listBtn = wrapper.get('button[aria-label="Dạng danh sách"]')
+    await listBtn.trigger('click')
     await nextTick()
-    expect(wrapper.get('.active-filter-ledger').text()).toContain('Ẩm thực')
-    expect(wrapper.get('.mode-pill[aria-pressed="true"]').text()).toContain('Ẩm thực')
-    expect(wrapper.get('[data-page-recipe="discovery"]').attributes('data-material-accent')).toBe('amber')
-
-    await wrapper.get('[data-filter-key="accommodation"]').trigger('click')
-    await nextTick()
-    expect(wrapper.get('.active-filter-ledger').text()).toContain('Lưu trú')
-    expect(wrapper.get('.mode-pill[aria-pressed="true"]').text()).toContain('Lưu trú')
-    expect(wrapper.get('[data-page-recipe="discovery"]').attributes('data-material-accent')).toBe('river')
+    expect(listBtn.attributes('aria-pressed')).toBe('true')
   })
 })

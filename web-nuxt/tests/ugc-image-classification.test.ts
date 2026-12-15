@@ -292,7 +292,7 @@ describe('EntityFeed UGC disclosure', () => {
 })
 
 describe('UGC disclosure surfaces', () => {
-  it('mounts the home community strip without public UGC thumbnails', async () => {
+  it('keeps public homepage free of UGC community quote blocks and thumbnails', async () => {
     apiFetchMock.mockImplementation((url: unknown) => {
       const path = String(url)
       if (path === '/api/homepage') {
@@ -306,21 +306,7 @@ describe('UGC disclosure surfaces', () => {
           upcoming_events: [],
         })
       }
-      if (path === '/api/feed?limit=10') {
-        return Promise.resolve({
-          posts: [{
-            id: 'home-1',
-            display_name: 'Lan',
-            content: 'Một bài viết cộng đồng trên trang chủ',
-            images: ['javascript:alert(1)', '/media/home.webp'],
-            image_credits: [null, '  Lan Nguyễn  '],
-          }],
-        })
-      }
-      if (path === '/api/community/stats') return Promise.resolve({ posts: 1, reviews: 0, members: 1 })
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
+      if (path.startsWith('/api/entities?')) return Promise.resolve({ entities: [] })
       return Promise.resolve({})
     })
 
@@ -328,9 +314,7 @@ describe('UGC disclosure surfaces', () => {
     mountedWrappers.push(wrapper)
     await flushUi()
 
-    const invariant = wrapper.get('[data-image-surface="home-community"]')
-    expect(invariant.attributes('data-entity-image-policy')).toBe('no-image-invariant')
-    expect(invariant.classes()).toContain('block')
+    expect(wrapper.find('[data-image-surface="home-community"]').exists()).toBe(false)
     expect(wrapper.find('.cm-img').exists()).toBe(false)
     expect(wrapper.find('img[src="/media/home.webp"]').exists()).toBe(false)
   })

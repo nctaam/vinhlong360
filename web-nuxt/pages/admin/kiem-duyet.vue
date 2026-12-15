@@ -208,7 +208,7 @@ import { describePostImages } from '~/utils/imageDescriptors'
 import { isImeComposing } from '~/utils/ime'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Kiểm duyệt — Admin' })
+useHead({ title: 'Kiểm duyệt - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

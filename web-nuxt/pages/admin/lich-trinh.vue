@@ -148,7 +148,7 @@
 import type { Itinerary } from '~/types'
 import { AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Lịch trình — Admin' })
+useHead({ title: 'Lịch trình - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

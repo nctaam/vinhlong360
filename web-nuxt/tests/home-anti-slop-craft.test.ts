@@ -21,12 +21,9 @@ function getVueFiles(dir: string): string[] {
 describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
-  it('enforces tactile haptic depression (:active scale 0.98) on interactive cards and buttons', () => {
-    expect(homeCss).toMatch(/transform:\s*scale\(\s*0\.98\s*\)/)
-  })
-
-  it('enforces weighted spring physics easing (cubic-bezier(0.16, 1, 0.3, 1))', () => {
-    expect(homeCss).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+  it('enforces Clean Utility focus rings and fast easing transitions on interactive homepage controls', () => {
+    expect(homeCss).toContain('var(--ease-out)')
+    expect(homeCss).toContain('outline: 2px solid var(--color-focus)')
   })
 
   it('eliminates infinite radar pulse animation gimmick on nearby discovery action', () => {
@@ -34,10 +31,10 @@ describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
     expect(homeCss).toContain('.hero-nearby')
   })
 
-  it('prunes orphaned category-index CSS and keeps clean Material Accent borders on decision ledger links', () => {
+  it('prunes orphaned category-index and nocturne ledger CSS in favor of River Teal utility cards', () => {
     expect(homeCss).not.toContain('.home-category-index__card')
-    expect(homeCss).toContain('.home-decision-ledger__link')
-    expect(homeCss).toContain('var(--mangthit-')
+    expect(homeCss).toContain('.home-utility-card')
+    expect(homeCss).toContain('var(--color-action)')
   })
 
   it('strictly bans AI SaaS neon purple and cyan colors', () => {
@@ -92,11 +89,11 @@ describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
     expect(iconLineSrc).not.toMatch(/sparkles:\s*W\(/)
   })
 
-  it('defines refined browser surfaces for selection and scrollbars on homepage', () => {
-    expect(homeCss).toContain('[data-home-pilot="nocturne-b1"] ::selection')
-    expect(homeCss).toContain('scrollbar-width')
-    expect(homeCss).toContain('scrollbar-color')
-    expect(homeCss).toContain('caret-color')
+  it('defines clean canvas and surface tokens without nocturne-b1 overrides on homepage', () => {
+    expect(homeCss).not.toContain('[data-home-pilot="nocturne-b1"]')
+    expect(homeCss).toContain('var(--color-canvas)')
+    expect(homeCss).toContain('var(--color-surface)')
+    expect(homeCss).toContain('var(--color-border)')
   })
 })
 

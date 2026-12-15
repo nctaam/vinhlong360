@@ -154,9 +154,10 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
       expect(shellCss).toMatch(/\.public-bottom-nav-item\s*\{[\s\S]*?min-height:\s*52px;/)
     })
 
-    it('asserts hero filter pills and quick links meet min-height >= 44px', () => {
-      expect(homeNocturneCss).toMatch(/\.home\s+\.hero-filter-pill\s*\{[\s\S]*?min-height:\s*var\(--touch-min,\s*44px\);/)
-      expect(homeNocturneCss).toMatch(/\[data-home-pilot="nocturne-b1"\]\s+\.hero-quick-link\s*\{[\s\S]*?min-height:\s*var\(--touch-min\);/)
+    it('asserts hero quick links, tabs, and nearby action meet min-height >= 44px', () => {
+      expect(homeNocturneCss).toMatch(/\.hero-quick-link\s*\{[\s\S]*?min-height:\s*44px;/)
+      expect(homeNocturneCss).toMatch(/\.home-tab\s*\{[\s\S]*?min-height:\s*44px;/)
+      expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby\s*\{[\s\S]*?min-height:\s*44px;/)
     })
 
     it('asserts HomeCuratedShowcase satellite link meets WCAG 2.2 AAA >= 44px requirement', () => {
@@ -172,20 +173,22 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
   // OBJECTIVE 1.3: Responsive & Viewport Stress (320px - 2560px)
   // ───────────────────────────────────────────────────────────────────────────
   describe('Adversarial Test 3: Responsive Layout & Viewport Resilience', () => {
-    it('guarantees max-width constraints (var(--maxw)) on all core layout containers to prevent ultra-wide blowouts up to 2560px', () => {
-      expect(homeNocturneCss).toContain('max-width: var(--maxw);')
+    it('guarantees max-width constraints on all core layout containers to prevent ultra-wide blowouts up to 2560px', () => {
+      expect(homeNocturneCss).toMatch(/width:\s*min\(100%\s*-\s*32px,\s*1280px\);/)
+      expect(homeNocturneCss).toMatch(/width:\s*min\(100%,\s*760px\);/)
     })
 
-    it('enforces minmax(0, ...) grid tracks in curated showcase to prevent horizontal overflow blowout', () => {
+    it('enforces minmax(0, ...) grid tracks in curated showcase and homepage grids to prevent horizontal overflow blowout', () => {
       expect(curatedShowcaseVue).toMatch(/grid-template-columns:\s*minmax\(0,\s*1\.35fr\)\s*minmax\(0,\s*1fr\);/)
+      expect(homeNocturneCss).toMatch(/grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/)
     })
 
     it('ensures mobile dock grid template accommodates 5 columns evenly without fixed overflow', () => {
       expect(shellCss).toMatch(/grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/)
     })
 
-    it('confirms hero layout has mobile container query or fallback at narrow viewports', () => {
-      expect(homeNocturneCss).toContain('container: home-lead / inline-size;')
+    it('confirms homepage grids collapse cleanly to single-column layout on narrow mobile viewports', () => {
+      expect(homeNocturneCss).toMatch(/@media\s*\(max-width:\s*560px\)\s*\{[\s\S]*?grid-template-columns:\s*1fr;/)
     })
   })
 
@@ -243,15 +246,15 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
     })
   })
 
-  describe('Adversarial Test 8: Event Mini & Seasonal Signal Tactile Ergonomics', () => {
-    it('enforces active tactile scale and double-ring focus indicator on event mini cards', () => {
-      expect(homeNocturneCss).toMatch(/\.event-mini:active\s*\{[^}]*transform:\s*scale\(0\.98\)/)
-      expect(homeNocturneCss).toMatch(/\.event-mini:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+  describe('Adversarial Test 8: Clean Utility Tab & Card Focus Ergonomics', () => {
+    it('enforces focus-visible indicator on homepage quick links and category tabs', () => {
+      expect(homeNocturneCss).toMatch(/\.hero-quick-link:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+      expect(homeNocturneCss).toMatch(/\.home-tab:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
     })
 
-    it('enforces active tactile scale and double-ring focus indicator on seasonal signal rows', () => {
-      expect(homeNocturneCss).toMatch(/\.home-season-row:active\s*\{[^}]*transform:\s*scale\(0\.98\)/)
-      expect(homeNocturneCss).toMatch(/\.home-season-row:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+    it('enforces focus-visible indicator and hover feedback on homepage utility cards', () => {
+      expect(homeNocturneCss).toMatch(/\.home-utility-card:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+      expect(homeNocturneCss).toMatch(/\.home-utility-card:hover\s*\{[^}]*border-color:\s*var\(--color-action\)/)
     })
   })
 
@@ -262,15 +265,15 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
     })
   })
 
-  describe('Adversarial Test 10: Decision Ledger & Pruned For-You CSS Hygiene', () => {
-    it('enforces active tactile scale and focus indicator on decision links while dead fy-chip CSS stays pruned', () => {
+  describe('Adversarial Test 10: Pruned Legacy CSS & Clean Utility Motion Hygiene', () => {
+    it('enforces reduced-motion guards and keeps dead fy-chip CSS pruned', () => {
       expect(homeNocturneCss).not.toContain('.fy-chip')
-      expect(homeNocturneCss).toMatch(/\.home-decision-ledger__link:active\s*\{[^}]*transform:\s*scale\(0\.98\)/)
-      expect(homeNocturneCss).toMatch(/\.home-decision-ledger__link:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+      expect(homeNocturneCss).toContain('@media (prefers-reduced-motion: reduce)')
+      expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
     })
 
-    it('enforces subtle thumbnail zoom micro-motion on decision ledger hover', () => {
-      expect(homeNocturneCss).toMatch(/\.home-decision-ledger__link:hover\s+\.home-decision-ledger__thumb\s*\{[^}]*transform:\s*scale\(1\.08\)/)
+    it('enforces subtle directional arrow shift on utility card hover', () => {
+      expect(homeNocturneCss).toMatch(/\.home-utility-card:hover\s+\.home-utility-card__arrow\s*\{[^}]*transform:\s*translateX\(2px\)/)
     })
   })
 

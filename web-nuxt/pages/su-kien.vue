@@ -2,59 +2,19 @@
   <div class="page events-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sự kiện' }]" :json-ld="true" />
 
-    <!-- Hero: "Đất này giữ lịch riêng" — contemporary register, amber-toned -->
-    <section class="catalog-hero cat-event register-su-kien">
-      <p class="dateline-eyebrow">
-        HÔM NAY · <strong>{{ todayGregorianLabel }}</strong> · ÂM LỊCH <span class="lunar-label">{{ todayLunarLabel }}</span>
-      </p>
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="calendar" /></span>
-        <div>
-          <h1>{{ pc('hero_title') }}</h1>
-          <p>{{ pc('hero_subtitle') }}</p>
-        </div>
-      </div>
+    <header class="catalog-head register-su-kien">
+      <h1>{{ pc('hero_title') }}</h1>
+      <p>{{ pc('hero_subtitle') }}</p>
 
-      <!-- Live urgency treatment supersedes the stat-chip row when something is imminent -->
       <NuxtLink v-if="liveNow" :to="entityPath(liveNow.id)" class="now-banner">
         <span class="now-banner-dot" aria-hidden="true"></span>
         <span class="now-banner-text">
           <strong>{{ isHappeningNow(liveNow) ? 'Đang diễn ra' : 'Sắp diễn ra' }}: {{ liveNow.name }}</strong>
-          <template v-if="liveNow.place_name"> — {{ liveNow.place_name }}</template>
+          <template v-if="liveNow.place_name"> · {{ liveNow.place_name }}</template>
         </span>
         <span class="now-banner-countdown">{{ countdownLabel(liveNow) }}</span>
       </NuxtLink>
-      <div v-else-if="allEvents.length" class="catalog-stats">
-        <div class="stat-item">
-          <CountUp :value="allEvents.length" class="stat-num" />
-          <span class="stat-label">sự kiện</span>
-        </div>
-        <div v-for="a in areaCounts" :key="a.key" class="stat-item">
-          <CountUp :value="a.count" class="stat-num" />
-          <span class="stat-label">{{ a.name }}</span>
-        </div>
-      </div>
-
-      <!-- Signature moment: lunar ribbon — even the contemporary register runs on the same moon -->
-      <div v-if="ribbonTicks.length" class="lunar-ribbon" role="group" aria-label="Dải âm lịch — sự kiện sắp tới theo vị trí trăng">
-        <svg class="lunar-ribbon-moon" viewBox="0 0 32 32" aria-hidden="true">
-          <circle class="moon-base" cx="16" cy="16" r="13" />
-          <path class="moon-lit" :d="todayMoonPath" />
-        </svg>
-        <span class="lunar-ribbon-label">Trăng <strong>{{ todayLunar.day }}/30</strong></span>
-        <div class="lunar-ribbon-track">
-          <NuxtLink
-            v-for="tick in ribbonTicks" :key="tick.id"
-            :to="entityPath(tick.id)"
-            class="lunar-ribbon-tick"
-            :style="{ left: tick.pct + '%' }"
-          >
-            <span class="lunar-ribbon-tip"><strong>{{ tick.name }}</strong>{{ tick.hook }}</span>
-            <span class="sr-only">{{ tick.name }}</span>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+    </header>
 
     <!-- Register toggle: contemporary (sự kiện, here) vs ancestral (lễ hội) — amber ↔ leaf -->
     <section class="block reveal">

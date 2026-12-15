@@ -31,13 +31,12 @@ const variablesSource = readStyleSource(styleSourceByName, 'assets/css/variables
 const homeSource = readStyleSource(styleSourceByName, 'assets/css/home-nocturne.css')
 const css = variablesSource.css
 const variablesRoot = variablesSource.root
-const homeRoot = homeSource.root
 const pairs = [
   ['body-light', 'mekong-ink', 'alluvial-paper', 7],
   ['muted-light', 'mekong-muted', 'alluvial-paper', 4.5],
   ['action-light', 'river-600', 'alluvial-paper', 4.5],
   ['on-action-light', 'surface-white', 'river-600', 4.5],
-  ['brand-light', 'mangthit-600', 'alluvial-paper', 4.5],
+  ['brand-light', 'river-600', 'alluvial-paper', 4.5],
   ['verified-light', 'orchard-600', 'alluvial-paper', 4.5],
   ['warning-light', 'harvest-700', 'alluvial-paper', 4.5],
   ['error-light', 'coral-error', 'alluvial-paper', 4.5],
@@ -47,65 +46,15 @@ const pairs = [
   // canvas, trong khi phần lớn nội dung nằm trên surface/raised.
   ['action-dark-raised', 'night-river', 'night-raised', 4.5],
   ['on-action-dark', 'night-canvas', 'night-river', 4.5],
-  ['brand-dark', 'night-clay', 'night-canvas', 4.5],
-  ['brand-dark-surface', 'night-clay', 'night-surface', 4.5],
+  ['brand-dark', 'night-river', 'night-canvas', 4.5],
+  ['brand-dark-surface', 'night-river', 'night-surface', 4.5],
   ['verified-dark', 'night-leaf', 'night-canvas', 4.5],
   ['warning-dark', 'night-amber', 'night-canvas', 4.5],
   ['error-dark', 'night-error', 'night-canvas', 4.5],
 ]
 
-const homeRootSelector = '[data-home-pilot="nocturne-b1"]'
-const homeLightSelector = '.light [data-home-pilot="nocturne-b1"]'
-const protectedHomeRootNames = new Set([
-  'home-color-amber-text',
-  'home-color-amber-surface',
-  'home-color-focus-on-action',
-  'home-color-focus-on-media',
-  'home-color-focus-on-media-halo',
-  'home-color-on-media-text',
-  'home-color-on-media-plate',
-  'home-color-today-text',
-  'home-color-today-surface',
-])
-const protectedHomeLightNames = new Set(['home-color-focus-on-media'])
-const homeRootRule = readUniqueTopLevelRule(homeRoot, homeRootSelector)
-const homeLightRule = readUniqueTopLevelRule(homeRoot, homeLightSelector)
-validateProtectedHomeDeclarations(allStyleSources, homeRootRule, homeLightRule)
 const actionSurfaceWeight = readMixWeight('color-action-surface', variablesRoot)
 const actionBorderWeight = readMixWeight('color-action-border', variablesRoot)
-const homeAmberSurfaceWeight = readMixWeight(
-  'home-color-amber-surface',
-  homeRootRule,
-  'color-material-amber',
-)
-const homeTodaySurfaceWeight = readMixWeight(
-  'home-color-today-surface',
-  homeRootRule,
-  'color-error',
-)
-const homeOnMediaPlateAlpha = readRgbaAlpha(
-  'home-color-on-media-plate',
-  homeRootRule,
-  'black-rgb',
-)
-const supportedSemanticAliases = new Set([
-  'color-action',
-  'color-mask-opaque',
-  'color-on-action',
-  'color-focus',
-  'color-text',
-  'color-warning',
-  'surface-white',
-])
-const homeAmberTextAlias = readSemanticAlias(homeRootRule, 'home-color-amber-text')
-const homeFocusActionAlias = readSemanticAlias(homeRootRule, 'home-color-focus-on-action')
-const homeFocusMediaAlias = readSemanticAlias(homeRootRule, 'home-color-focus-on-media')
-const homeFocusMediaLightAlias = readSemanticAlias(homeLightRule, 'home-color-focus-on-media')
-const homeFocusMediaHaloAlias = readSemanticAlias(homeRootRule, 'home-color-focus-on-media-halo')
-const homeOnMediaTextAlias = readSemanticAlias(homeRootRule, 'home-color-on-media-text')
-const homeTodayTextAlias = readSemanticAlias(homeRootRule, 'home-color-today-text')
-const whiteRgb = readRgbTuple('white-rgb')
-const blackRgb = readRgbTuple('black-rgb')
 const semanticNames = pairs.map(([name]) => name)
 const expectedAuditNames = new Set([
   ...semanticNames,
@@ -116,11 +65,6 @@ const expectedAuditNames = new Set([
       `direct-contact-zalo-${theme}-${format}`,
       ...['canvas', 'surface', 'subtle'].map(surface => `control-border-${theme}-${surface}-${format}`),
       ...['canvas', 'surface', 'subtle'].map(surface => `focus-${theme}-${surface}-${format}`),
-      `homepage-amber-text-${theme}-${format}`,
-      `homepage-on-media-text-${theme}-${format}`,
-      `homepage-focus-action-${theme}-${format}`,
-      `homepage-focus-media-${theme}-${format}`,
-      `homepage-today-text-${theme}-${format}`,
     ]),
   ),
 ])
@@ -570,48 +514,16 @@ const approvedConsumerTuples = new Set([
   ['pages/index.vue#style-0', 'top level', '.dark .home .hero-search:focus-within', 'border-color', 'var(--color-focus)'],
   ['pages/index.vue#style-0', 'top level', '.dark .ec-today', 'color', 'var(--color-error)'],
   ['pages/index.vue#style-0', '@media (prefers-reduced-transparency: reduce)', '.home .hero-search', 'background', 'rgba(var(--black-rgb),.35)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-sub', 'background', 'var(--home-color-on-media-plate)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-sub', 'border-radius', 'var(--radius-control, 8px)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-sub', 'color', 'var(--home-color-on-media-text)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-sub', 'opacity', '1'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-sub', 'text-shadow', 'none'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]', 'border', '1px solid var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]', 'border-radius', 'var(--radius-control)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]', 'border-color', 'var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]', 'background', 'var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]', 'color', 'var(--color-on-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]', 'box-shadow', 'none'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]:focus-within', 'outline', '3px solid var(--home-color-focus-on-media)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]:focus-within', 'outline-offset', '3px'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]:focus-within', 'border-color', 'var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"]:focus-within', 'box-shadow', '0 0 0 2px var(--home-color-focus-on-media-halo)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-nearby:focus-visible', 'outline', '3px solid var(--home-color-focus-on-media)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-nearby:focus-visible', 'outline-offset', '3px'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-nearby:focus-visible', 'box-shadow', '0 0 0 2px var(--home-color-focus-on-media-halo)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-nearby', 'color', 'var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-nearby', 'text-shadow', 'none'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"] input:focus-visible', 'outline', '3px solid var(--home-color-focus-on-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"] input:focus-visible', 'outline-offset', '3px'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search[data-color-role="action-primary"] input:focus-visible', 'box-shadow', '0 0 0 2px var(--home-color-focus-on-media-halo)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action', 'border', '1px solid var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action', 'border-radius', 'var(--radius-control)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action', 'color', 'var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action--secondary', 'border-color', 'var(--color-border)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action--secondary', 'color', 'var(--color-text)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action[data-color-role="action-secondary"]', 'border-color', 'var(--color-action-border)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action[data-color-role="action-secondary"]', 'background', 'var(--color-action-surface)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .home-feature-dossier__action[data-color-role="action-secondary"]', 'color', 'var(--color-action)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .ec-date[data-material-accent="amber"],[data-home-pilot="nocturne-b1"] .ec-countdown[data-material-accent="amber"]', 'background', 'var(--home-color-amber-surface)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .ec-date[data-material-accent="amber"],[data-home-pilot="nocturne-b1"] .ec-countdown[data-material-accent="amber"]', 'color', 'var(--home-color-amber-text)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .ec-countdown.ec-today[data-material-accent="amber"]', 'background', 'var(--home-color-today-surface)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .ec-countdown.ec-today[data-material-accent="amber"]', 'color', 'var(--home-color-today-text)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .ec-countdown.ec-today[data-material-accent="amber"]', 'border', '1px solid var(--color-error)'],
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .ec-countdown.ec-today[data-material-accent="amber"]', 'box-shadow', 'inset 0 0 0 1px var(--color-error)'],
-  // Hinh hoc, KHONG phai mau: bo trong phai nho hon bo ngoai dung bang do day dem.
-  // Khung .hero-search bo 8px va dem 4px, o nhap ben trong truoc day bo 14px nen goc
-  // no phinh ra ngoai duong cong cua khung. Bo canh nay bat vi loc theo
-  // startsWith('border-'), von nham vao border-color; border-radius khong doi tuong phan.
-  ['assets/css/home-nocturne.css', 'top level', '[data-home-pilot="nocturne-b1"] .hero-search input[type="search"]', 'border-radius', 'calc(var(--radius-control) - 4px)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-search', 'border', '1px solid var(--color-border-strong)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-search', 'border-radius', 'var(--radius-surface)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-search', 'background', 'var(--color-surface)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-search:focus-within', 'border-color', 'var(--color-action)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-search:focus-within', 'box-shadow', 'var(--focus-double-ring)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-nearby', 'color', 'var(--color-action)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-nearby', 'border-radius', 'var(--radius-control)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-nearby:hover', 'background', 'var(--color-action-surface)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-nearby:focus-visible', 'outline', '2px solid var(--color-focus)'],
+  ['assets/css/home-nocturne.css', 'top level', '.home .hero-nearby:focus-visible', 'outline-offset', '2px'],
 ].map(consumerTupleKey))
 
 function validateProtectedConsumerDeclarations(sources) {
@@ -858,7 +770,7 @@ function controlThemes(format) {
         theme: 'dark',
         action: readHexToken('night-river'),
         onAction: readHexToken('night-canvas'),
-        focus: readHexToken('night-amber'),
+        focus: readHexToken('night-river'),
         text: readHexToken('night-text'),
         error: readHexToken('night-error'),
         surfaceWhite: readHexToken('surface-white'),
@@ -899,7 +811,7 @@ function controlThemes(format) {
       theme: 'dark',
       action: readOklchToken('night-river'),
       onAction: readOklchToken('night-canvas'),
-      focus: readOklchToken('night-amber'),
+      focus: readOklchToken('night-river'),
       text: readOklchToken('night-text'),
       error: readOklchToken('night-error'),
       surfaceWhite: readOklchToken('surface-white'),
@@ -955,35 +867,6 @@ function auditControls(format) {
     for (const [surfaceName, host] of Object.entries(backgrounds)) {
       audit(`focus-${theme}-${surfaceName}-${format}`, focus, host, 3)
     }
-    const amberSurface = composite(materialAmber, backgrounds.canvas, homeAmberSurfaceWeight)
-    const amberText = resolveSemanticAlias(homeAmberTextAlias, themeData)
-    const focusAction = resolveSemanticAlias(homeFocusActionAlias, themeData)
-    const focusMedia = resolveSemanticAlias(
-      theme === 'light' ? homeFocusMediaLightAlias : homeFocusMediaAlias,
-      themeData,
-    )
-    const focusMediaHalo = resolveSemanticAlias(homeFocusMediaHaloAlias, themeData)
-    const onMediaText = resolveSemanticAlias(homeOnMediaTextAlias, themeData)
-    const todayText = resolveSemanticAlias(homeTodayTextAlias, themeData)
-    const todaySurface = composite(error, backgrounds.canvas, homeTodaySurfaceWeight)
-    audit(`homepage-amber-text-${theme}-${format}`, amberText, amberSurface, 4.5)
-    auditRatio(
-      `homepage-on-media-text-${theme}-${format}`,
-      minimumOverlayTextContrast(
-        onMediaText,
-        blackRgb,
-        homeOnMediaPlateAlpha,
-        [blackRgb, whiteRgb],
-      ),
-      4.5,
-    )
-    audit(`homepage-focus-action-${theme}-${format}`, focusAction, action, 3)
-    auditRatio(
-      `homepage-focus-media-${theme}-${format}`,
-      minimumDualRingContrast(focusMedia, focusMediaHalo),
-      3,
-    )
-    audit(`homepage-today-text-${theme}-${format}`, todayText, todaySurface, 4.5)
   }
 }
 

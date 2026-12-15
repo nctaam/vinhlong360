@@ -150,16 +150,12 @@ function catalogFixture() {
   }
 }
 
-describe('Adaptive Nocturne public discovery composition', () => {
-  it('orders homepage context, editorial lead, decisions, signals, and continuation with one media lead', async () => {
+describe('Clean Utility v4.0 public discovery composition', () => {
+  it('orders homepage context, search-first hero, featured category showcase, and practical utility strip cleanly', async () => {
     apiFetchMock.mockImplementation((url: unknown) => {
       const path = String(url)
       if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path === '/api/community/stats') return Promise.resolve(null)
-      if (path === '/api/community/leaderboard?limit=3') return Promise.resolve({ leaders: [] })
-      if (path === '/api/community/trending-tags?limit=8') return Promise.resolve({ tags: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
+      if (path.startsWith('/api/entities?')) return Promise.resolve({ entities: [] })
       return Promise.resolve({})
     })
 
@@ -170,27 +166,21 @@ describe('Adaptive Nocturne public discovery composition', () => {
     const anatomy = wrapper
       .findAll('[data-home-section]')
       .map(node => node.attributes('data-home-section'))
-      .filter(section => ['context', 'editorial-lead', 'quick-decisions', 'signals'].includes(section || ''))
 
-    expect(anatomy).toEqual(['context', 'editorial-lead', 'quick-decisions', 'signals'])
-    expect(wrapper.findAll('[data-media-led-feature], [data-legacy-media-feature]')).toHaveLength(1)
+    expect(anatomy).toEqual(['context', 'editorial-lead', 'featured', 'utilities'])
+    expect(wrapper.findAll('[data-legacy-media-feature]')).toHaveLength(0)
     expect(wrapper.find('.spot-visual').exists()).toBe(false)
 
-    const decisionLinks = wrapper.get('[data-home-section="quick-decisions"]').findAll('a')
-    expect(decisionLinks.length).toBeGreaterThan(0)
-    expect(decisionLinks.every(link => /^\/(?!\/)/.test(link.attributes('href') || ''))).toBe(true)
-
-    const signals = wrapper.get('[data-home-section="signals"]').findAll('[data-home-signal]')
-    expect(signals.length).toBeGreaterThan(0)
-    expect(signals.every(signal => signal.find('[data-signal-source]').exists() && signal.find('[data-freshness-line]').exists())).toBe(true)
+    const utilityLinks = wrapper.get('[data-home-section="utilities"]').findAll('a')
+    expect(utilityLinks).toHaveLength(4)
+    expect(utilityLinks.every(link => /^\/(?!\/)/.test(link.attributes('href') || ''))).toBe(true)
   })
 
   it('keeps degraded homepage data free of fabricated metrics', async () => {
     apiFetchMock.mockImplementation((url: unknown) => {
       const path = String(url)
       if (path === '/api/homepage') return Promise.reject(new Error('homepage unavailable'))
-      if (path.startsWith('/api/community/') || path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
+      if (path.startsWith('/api/entities?')) return Promise.resolve({ entities: [] })
       return Promise.resolve({})
     })
 
@@ -203,27 +193,7 @@ describe('Adaptive Nocturne public discovery composition', () => {
     expect(wrapper.text()).not.toMatch(/\b5[,.]0\b|\b\d+\s+(lượt xem|đánh giá|thành viên)\b/i)
   })
 
-  it('renders honest evidence for seasonal signals even when source metadata is absent', async () => {
-    apiFetchMock.mockImplementation((url: unknown) => {
-      const path = String(url)
-      if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path === '/api/feed?limit=10') return Promise.resolve({ posts: [] })
-      if (path.startsWith('/api/community/')) return Promise.resolve(null)
-      if (path.startsWith('/api/entities/popular?')) return Promise.resolve({ entities: [] })
-      return Promise.resolve({})
-    })
-
-    const wrapper = await mountSuspended(HomePage, { global: { stubs: homeStubs } })
-    wrappers.push(wrapper)
-    await flushUi()
-
-    const seasonal = wrapper.get('[data-home-seasonal-signal]')
-    expect(seasonal.text()).toContain('Bưởi Năm Roi')
-    expect(seasonal.get('[data-signal-source]').text()).toContain('Chưa rõ nguồn')
-    expect(seasonal.get('[data-freshness-line]').text()).toContain('Chưa rõ thời điểm cập nhật')
-  })
-
-  it('orders catalog orientation, decisions, results, evidence, and continuation using row/tile contracts', async () => {
+  it('orders catalog results cleanly using compact sticky controls and uniform contracts', async () => {
     apiFetchMock.mockResolvedValue(catalogFixture())
 
     const wrapper = await mountSuspended(TourismPage, { global: { stubs: catalogStubs } })
@@ -231,11 +201,7 @@ describe('Adaptive Nocturne public discovery composition', () => {
     await flushUi()
 
     expect(wrapper.findAll('[data-catalog-section]').map(node => node.attributes('data-catalog-section'))).toEqual([
-      'orientation',
-      'filters',
       'results',
-      'evidence',
-      'continuation',
     ])
 
     const contracts = wrapper.get('[data-catalog-section="results"]').findAll('[data-entity-contract]')
@@ -243,16 +209,10 @@ describe('Adaptive Nocturne public discovery composition', () => {
     expect(contracts.map(item => item.attributes('data-entity-contract')).sort()).toEqual(['entity-row', 'entity-tile'])
     expect(wrapper.find('[data-catalog-interstitial]').exists()).toBe(false)
     expect(wrapper.find('.atlas-hero-stats').exists()).toBe(false)
-
-    const evidence = wrapper.get('[data-catalog-section="evidence"]')
-    expect(evidence.findAll('[data-source-mark]').length).toBeGreaterThan(0)
-    expect(evidence.findAll('[data-freshness-line]').length).toBeGreaterThan(0)
-
-    const continuationLinks = wrapper.get('[data-catalog-section="continuation"]').findAll('a')
-    expect(continuationLinks.map(link => link.attributes('href'))).toEqual(['/ban-do', '/lich-trinh'])
+    expect(wrapper.find('[data-catalog-section="evidence"]').exists()).toBe(false)
   })
 
-  it('hydrates catalog orientation from the effective deep-linked type filter', async () => {
+  it('hydrates catalog filter from the effective deep-linked type query', async () => {
     apiFetchMock.mockResolvedValue(catalogFixture())
 
     const wrapper = await mountSuspended(TourismPage, {
@@ -262,23 +222,20 @@ describe('Adaptive Nocturne public discovery composition', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('.active-filter-ledger').text()).toContain('Lưu trú')
-    expect(wrapper.get('.mode-pill[aria-pressed="true"]').text()).toContain('Lưu trú')
+    const typeSelect = wrapper.get<HTMLSelectElement>('select[aria-label="Lọc theo loại hình"]')
+    expect(typeSelect.element.value).toBe('accommodation')
+    expect(wrapper.find('.catalog-reset-btn').exists()).toBe(true)
     expect(wrapper.get('[data-catalog-section="results"]').text()).toContain('Nhà vườn Cù Lao An Bình')
     expect(wrapper.get('[data-catalog-section="results"]').text()).not.toContain('Làng gốm Mang Thít')
   })
 
-  it('uses text and line icons for catalog decisions instead of structural emoji or glyph buttons', async () => {
+  it('uses vector icons for catalog view toggles instead of glyph buttons', async () => {
     apiFetchMock.mockResolvedValue(catalogFixture())
 
     const wrapper = await mountSuspended(TourismPage, { global: { stubs: catalogStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    for (const button of wrapper.findAll('.mode-pill')) {
-      expect(button.text()).not.toMatch(/\p{Extended_Pictographic}/u)
-      expect(button.find('[data-icon]').exists()).toBe(true)
-    }
     for (const button of wrapper.findAll('.vt-btn')) {
       expect(button.text().trim()).toBe('')
       expect(button.find('[data-icon]').exists()).toBe(true)

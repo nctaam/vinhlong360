@@ -11,13 +11,15 @@ describe('Homepage World-Class Editorial Benchmark & Anti-AI-Slop', () => {
     expect(dossierVue).toMatch(/10\.254°\s*N,\s*105\.972°\s*E|data-geo-coordinates/)
   })
 
-  it('enforces asymmetric dual-rail editorial spread for signals section on desktop', () => {
-    expect(homeCss).toContain('home-signals__grid')
-    expect(homeCss).toMatch(/\.home-signals__grid\s*\{[^}]*display:\s*grid/)
+  it('enforces responsive multi-column grid and single-column mobile collapse for featured and utility sections', () => {
+    expect(homeCss).toContain('.home-featured-grid')
+    expect(homeCss).toMatch(/\.home-featured-grid\s*\{[^}]*display:\s*grid/)
+    expect(homeCss).toContain('.home-utility-grid')
+    expect(homeCss).toMatch(/\.home-utility-grid\s*\{[^}]*display:\s*grid/)
   })
 
   it('employs fluid macro-rhythm breathability spacing for major sections', () => {
-    expect(homeCss).toMatch(/padding-block:\s*clamp\([^)]*var\(--space-/)
+    expect(homeCss).toMatch(/padding-block:\s*clamp\(/)
   })
 
   it('eradicates generic AI copywriting buzzwords from homepage components', () => {
@@ -28,14 +30,13 @@ describe('Homepage World-Class Editorial Benchmark & Anti-AI-Slop', () => {
     }
   })
 
-  it('formalizes Minimalist Editorial v3.8 Constitution in DESIGN.md', () => {
+  it('formalizes Clean Utility v4.0 Constitution in DESIGN.md', () => {
     const designMd = readFileSync(resolve(__dirname, '../DESIGN.md'), 'utf8')
-    expect(designMd).toContain('version: "3.8"')
-    expect(designMd).toContain('Catalog-First')
-    expect(designMd).toContain('Light-First Default')
-    expect(designMd).toContain('Tourism-First')
+    expect(designMd).toContain('version: "4.0"')
+    expect(designMd).toContain('Clean Utility')
+    expect(designMd).toContain('River Teal')
     expect(designMd).toContain('Be Vietnam Pro')
-    expect(designMd).toContain('Lora')
+    expect(designMd).toContain('Đã gỡ hoàn toàn `Lora`')
     expect(designMd).not.toContain('Một Thể Hữu Cơ Sống Duy Nhất')
     expect(designMd).not.toContain('Bến Đò Lỡ Chuyến')
   })

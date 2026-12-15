@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<{
   skeletonCount?: number
 }>(), { skeletonCount: 4 })
 
-useHead({ title: `${props.title} — Admin` })
+useHead({ title: `${props.title} - Quản trị` })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

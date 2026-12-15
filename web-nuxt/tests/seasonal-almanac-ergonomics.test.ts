@@ -62,8 +62,9 @@ describe('Milestone 139: Seasonal Almanac, Mekong River Tides & Stitch Tactile E
       expect(src).toContain('season-tide-cue')
       expect(src).toContain('seasonalTideCue')
 
-      // Stitch tactile physics
-      expect(src).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+      // Clean Utility sticky bar & reduced-motion transitions
+      expect(src).toContain('class="catalog-sticky-bar"')
+      expect(src).toContain('@media (prefers-reduced-motion: reduce)')
 
       // Color-mix clean tokens
       expect(src).toContain('color-mix(in srgb, var(--color-material-river)')

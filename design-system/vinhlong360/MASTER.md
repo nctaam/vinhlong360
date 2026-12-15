@@ -1,20 +1,18 @@
 # Hệ thống thiết kế vinhlong360
 
-> **Trạng thái:** `approved-design` - Minimalist Editorial v3.8 (cập nhật từ v3.7) chuẩn hóa ngày 2026-12-14.
+> **Trạng thái:** `approved-design` - Clean Utility v4.0 chuẩn hóa ngày 2026-12-15.
 > **Phạm vi:** toàn bộ public, tài khoản riêng tư và AdminCP.
 > **Nguồn thẩm quyền:** [`web-nuxt/DESIGN.md`](../../web-nuxt/DESIGN.md).
 
 ## 1. Định hướng
 
-**Tên hệ public:** **Minimalist Editorial System (Light-First Default)**, với chế độ **Nền sáng (`parchment`)** mặc định và **Nền tối (`nocturne`)** chuyển chủ động.
+**Tên hệ public:** **Clean Utility System (Light-First Default)**, với chế độ **Nền sáng (`#FFFFFF` / `#F7F8F7`)** mặc định và **Nền tối trung tính (`#0D1110` / `#141918`)** chuyển chủ động.
 
 Các quyết định bắt buộc:
 
 - **Thiết kế tối giản & Catalog-First IA:** Toàn bộ các hub công khai loại bỏ chi tiết trang trí thừa (`.wax-seal`, `.woven-texture`, `.almanac-progress`, `.day-arc-strip`, `.route-vignette`, `.area-hero-bloom`, `.etiquette-box`, `.bm-motif`, `.wp-hero-motif`, `--hero-motif-waves`, `.catalog-hero::before`, `.int-halo-*`, `.empty-hint-halo`, `.int-grid-divider`, `.catalog-divider`), ảnh nền mờ chìm dưới chữ trên hub Hero, lớp nhiễu hạt SVG giả lập (`--grain`), glassmorphism/bóng đổ trên bề mặt phẳng (`1px` viền mảnh trên nền đục, bo góc nhất quán `--radius-surface`), vạch đa sắc 3 màu trang trí trên thẻ/tab/tiêu đề (`--sediment-tick` dùng đơn sắc ngữ nghĩa), spotlight/hộp dẫn lặp (`<CatalogSpotlight>`, `<CatalogInterstitial>`), chữ in nghiêng trang trí thừa và từ ngữ sáo rỗng; đặt **Hero gọn -> Tìm kiếm & bộ lọc -> Lưới kết quả** lên đầu trang, bài viết và FAQ đặt bên dưới.
-- **Parchment + Nocturne** là hai material mode trong cùng hệ; Nền sáng (`parchment`) là mặc định từ SSR, Nền tối (`nocturne`) là tùy chọn chủ động của người dùng, không tự đổi theo giờ.
-- **Mekong Ink & Clay** là palette; trust và status vẫn dùng semantic token
-  riêng, không suy nghĩa nghiệp vụ từ màu thương hiệu.
-- **Controlled Serif** dùng `Lora` có chủ đích cho editorial display và tiêu đề lớn; `Be Vietnam Pro` phụ trách interface, body, form, table và data (đã bỏ `Fraunces` để tinh gọn tải font).
+- **Single Font `Be Vietnam Pro`:** Dùng duy nhất `Be Vietnam Pro` cho toàn bộ giao diện, tiêu đề, nội dung, thẻ thông tin và AdminCP (loại bỏ hoàn toàn `Lora` và chữ nghiêng trang trí).
+- **1 Màu nhấn chính River Teal (`#035A69` / `#5EB1C0`):** Dùng thống nhất cho hành động chính, điều hướng đang chọn và vòng tiêu điểm.
 - **Framed Dossier** là composition public mặc định: hairline border, bất đối
   xứng có kiểm soát, row/split view và tối đa một media-led feature mỗi viewport.
 - **Grounded Local Light** là hướng ảnh mặc định; **Material Still Life** chỉ

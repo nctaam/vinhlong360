@@ -46,7 +46,7 @@
 <script setup lang="ts">
 import { FEATURE_FLAGS, featureFlagDefault } from '~/utils/featureFlags'
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Tính năng — Admin' })
+useHead({ title: 'Tính năng - Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 const { confirmDialog } = useConfirm()

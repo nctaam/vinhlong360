@@ -18,8 +18,9 @@ describe('Platform-Wide Typography Anti-Slop Discipline', () => {
     }
   })
 
-  it('ensures Lora serif is prioritized in editorial font stacks', () => {
+  it('enforces unified Be Vietnam Pro font stack across --font-sans and --font-editorial', () => {
     const vars = readFileSync(resolve(__dirname, '../assets/css/variables.css'), 'utf8')
-    expect(vars).toMatch(/--font-editorial:\s*'Lora'/)
+    expect(vars).toMatch(/--font-sans:\s*'Be Vietnam Pro'/)
+    expect(vars).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
   })
 })

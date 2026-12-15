@@ -39,7 +39,7 @@ describe('Milestone 137: Field Discovery, Map Ergonomics & Local Terroir Digest'
       wrappers.push(wrapper)
 
       expect(wrapper.find('.detail-aeo-summary__stamp').exists()).toBe(true)
-      expect(wrapper.text()).toContain('Xác thực thực địa bản xứ')
+      expect(wrapper.text()).toContain('Thông tin thực tế')
       expect(wrapper.text()).toContain('Thủy triều sông Cổ Chiên')
       expect(wrapper.attributes('data-material-accent')).toBe('river')
       expect(wrapper.text()).toContain('Trải nghiệm hái trái tại cây')

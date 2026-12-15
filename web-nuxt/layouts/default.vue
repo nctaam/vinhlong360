@@ -122,14 +122,9 @@
               </a>
             </nav>
           </div>
-          <div class="footer-nav">
-            <div v-for="col in footerColumns" :key="col.title" class="footer-col">
-              <h2>{{ col.title }}</h2>
-              <nav :aria-label="col.title">
-                <NuxtLink v-for="link in col.links" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
-              </nav>
-            </div>
-          </div>
+          <nav class="footer-inline-nav" aria-label="Liên kết nhanh">
+            <NuxtLink v-for="link in footerQuickLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
+          </nav>
         </div>
         <div class="footer-bottom">
           <p class="disclaimer">{{ footerDisclaimer }}</p>
@@ -242,32 +237,16 @@ function isPrimaryActive(path: string) {
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 
-const DEFAULT_FOOTER_COLUMNS = [
-  // declutter-2 A3b: 7 link → 4 curated (ocop tới được từ san-pham + nav; luu-tru/su-kien
-  // có trong nav-group "Khám phá" topbar). CMS key footer.columns override được — DB prod
-  // cập nhật qua AdminCP lúc deploy (ghi chú vận hành trong plan).
-  { title: 'Gợi ý nhanh', links: [
-    { to: '/du-lich', label: 'Du lịch & trải nghiệm' },
-    { to: '/san-pham', label: 'Sản phẩm địa phương' },
-    { to: '/theo-mua', label: 'Đặc sản theo mùa' },
-    { to: '/le-hoi', label: 'Lễ hội truyền thống' },
-  ] },
-  { title: 'Công cụ', links: [
-    { to: '/ban-do', label: 'Bản đồ' },
-    { to: '/lich-trinh', label: 'Lịch trình gợi ý' },
-    { to: '/tao-lich-trinh', label: 'Tạo lịch trình' },
-    { to: '/danh-ba', label: 'Danh bạ hành chính' },
-    { to: '/lich-van-nien', label: 'Lịch vạn niên' },
-    { to: '/cong-dong', label: 'Cộng đồng' },
-    { to: '/huong-dan', label: 'Hướng dẫn sử dụng' },
-  ] },
-  { title: 'Khu vực', links: PROVINCE_CONFIG.areas.items.map(area => ({ to: `/khu-vuc/${area.slug}`, label: area.name })) },
-  { title: 'Dành cho cơ sở', links: [
-    { to: '/lien-he?ref=claim', label: 'Đăng ký quản lý trang' },
-    { to: '/lien-he', label: 'Hợp tác quảng bá' },
-  ] },
-]
-const footerColumns = computed(() => ss('footer.columns', DEFAULT_FOOTER_COLUMNS) as typeof DEFAULT_FOOTER_COLUMNS)
+const footerQuickLinks = [
+  { to: '/du-lich', label: 'Khám phá' },
+  { to: '/dia-diem', label: 'Địa điểm' },
+  { to: '/am-thuc', label: 'Ẩm thực & OCOP' },
+  { to: '/ban-do', label: 'Bản đồ' },
+  { to: '/lich-trinh', label: 'Lịch trình' },
+  { to: '/theo-mua', label: 'Theo mùa' },
+  { to: '/danh-ba', label: 'Danh bạ' },
+  { to: '/huong-dan', label: 'Hướng dẫn' },
+] as const
 
 const DEFAULT_FOOTER_LEGAL = [
   { to: '/gioi-thieu', label: 'Về chúng tôi' },

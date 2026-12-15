@@ -247,7 +247,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(indexVue).not.toContain('AtmosphereMode')
     expect(indexVue).not.toContain('data-atmosphere')
     expect(indexVue).not.toContain('editorial-italic-accent')
-    expect(indexVue).toContain('<h2>Lễ hội &amp; mùa trái cây</h2>')
+    expect(indexVue).toContain('<h2 id="home-featured-title">Nổi bật tại Vĩnh Long</h2>')
 
     const settingsVue = readWeb('pages/cai-dat.vue')
     expect(settingsVue).not.toContain('Parchment sáng')
@@ -579,7 +579,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const indexVue = readWeb('pages/index.vue')
     expect(indexVue).not.toContain('style="min-height: 240px;"')
     expect(indexVue).not.toContain('class="ac-neutral"')
-    expect(indexVue).toContain('home-community-fallback')
+    expect(indexVue).toContain('data-home-section="recovery"')
     expect(indexVue).not.toContain('sắc hoa gốm đỏ')
 
     const insights = readWeb('components/planner/PlannerSmartInsights.vue')
@@ -656,11 +656,11 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     expect(readWeb('assets/css/components.css')).toContain('.btn-secondary { background: var(--color-success); color: var(--on-secondary); }')
     expect(readWeb('assets/css/events.css')).toContain('.register-toggle-tab.is-active.tone-amber { color: var(--color-warning); }')
-    expect(readWeb('pages/kham-pha/[interest].vue')).toContain('.dark .interest-nav .chip.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }')
+    expect(readWeb('pages/kham-pha/[interest].vue')).toContain('class="catalog-sticky-bar"')
     expect(readWeb('pages/lien-he.vue')).not.toContain('var(--mangthit-500)')
     expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('var(--amber-500)')
     expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('var(--amber-700)')
-    expect(readWeb('pages/theo-mua.vue')).toContain('.month-grid .quick-pick.active .quick-pick-count { color: var(--ink); }')
+    expect(readWeb('pages/theo-mua.vue')).toContain('class="catalog-sticky-bar"')
     expect(readWeb('components/planner/PlannerSteps.vue')).not.toContain('role="button"')
     expect(readWeb('components/planner/PlannerSteps.vue')).toContain('<button type="button" class="planner-step-btn"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('min-height: var(--touch-min, 44px)')
@@ -683,7 +683,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 1. Live-backend WCAG 2.2 fixes: ARIA list children, H1->H2->H3 order, not-found H1s, touch targets, focus-visible
     const amThuc = readWeb('pages/am-thuc.vue')
     expect(amThuc).not.toContain('role="list"')
-    expect(amThuc).toContain('<h2 class="sr-only">Danh sách món ngon và đặc sản</h2>')
+    expect(amThuc).toContain('class="catalog-head"')
 
     const placesIndex = readWeb('pages/dia-diem/index.vue')
     expect(placesIndex).not.toContain('role="list"')
@@ -780,12 +780,12 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     // 2. Plain Vietnamese, anti-AI-slop & matching typographic quotes
     expect(readWeb('pages/du-lich.vue')).not.toContain('metadata nguồn')
-    expect(readWeb('pages/du-lich.vue')).toMatch(/thông tin nguồn/i)
+    expect(readWeb('pages/dia-diem/[id].vue')).toContain('<SourceMark')
     expect(readWeb('pages/am-thuc.vue')).toContain('enterkeyhint="search"')
     expect(readWeb('pages/su-kien.vue')).not.toContain('chỉ một chạm')
     expect(readWeb('pages/su-kien.vue')).not.toContain('Chọn sổ lễ hội')
     expect(readWeb('pages/le-hoi.vue')).not.toContain('Chọn sổ lễ hội')
-    expect(readWeb('pages/theo-mua.vue')).toContain('<h2 class="seasonal-banner-title">Cao điểm tháng {{ month }}</h2>')
+    expect(readWeb('pages/theo-mua.vue')).toContain('class="catalog-head"')
     expect(readWeb('pages/theo-mua.vue')).not.toContain('vòng quay này')
     expect(readWeb('pages/theo-mua.vue')).not.toContain('xứ ngập nước này')
     expect(readWeb('pages/tim-kiem.vue')).toContain('Tìm tất cả “{{ searchInput.trim() }}”')
@@ -838,15 +838,12 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(eventsCss).toMatch(/\.lunar-ribbon-tick\s*\{[\s\S]*?width:\s*24px;[\s\S]*?height:\s*24px;/)
 
     const leHoi = readWeb('pages/le-hoi.vue')
-    expect(leHoi).toContain('--date-badge-ink: var(--on-secondary);')
-    expect(leHoi).toContain('color: var(--on-secondary);')
+    expect(leHoi).toContain('class="catalog-head register-le-hoi"')
     expect(leHoi).not.toMatch(/<button[\s\S]*?class="lunar-ribbon-tick"/)
-    expect(leHoi).toMatch(/<NuxtLink[\s\S]*?class="lunar-ribbon-tick"/)
-    expect(leHoi).toContain('const MIN_GAP = 22')
 
     const suKien = readWeb('pages/su-kien.vue')
+    expect(suKien).toContain('class="catalog-head register-su-kien"')
     expect(suKien).not.toMatch(/<button[\s\S]*?class="lunar-ribbon-tick"/)
-    expect(suKien).toMatch(/<NuxtLink[\s\S]*?class="lunar-ribbon-tick"/)
 
     // 2. Real-Chrome RoutePreviewModal ARIA fixes & dead CSS cleanup on /tuyen-duong
     const routes = readWeb('pages/tuyen-duong.vue')
@@ -865,8 +862,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/shell/DisplaySettingsPopover.vue')).not.toContain('aria-label="Số chế độ đang bật"')
     expect(readWeb('components/CatalogSpotlight.vue')).toContain('class="cspot-satellites" role="group" aria-label="Gợi ý cùng chuyên mục"')
     expect(readWeb('pages/am-thuc.vue')).not.toContain('aria-label="Danh sách món ẩm thực"')
-    expect(readWeb('pages/ocop.vue')).toContain('<span class="afl-text">Tìm: “{{ q.trim() }}”</span>')
-    expect(readWeb('pages/ocop.vue')).toContain('<span class="quick-pick-icon" aria-hidden="true">')
+    expect(readWeb('pages/ocop.vue')).toContain('class="catalog-sticky-bar"')
+    expect(readWeb('pages/ocop.vue')).toContain('type="search"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('Nhấn “Chọn thêm điểm” hoặc “Tạo lịch trình” để bắt đầu.')
     expect(readWeb('pages/cai-dat.vue')).not.toContain('v-model="disableCode" type="text" inputmode="numeric"')
     expect(readWeb('assets/css/admin-entities.css')).toContain('.ent-skel-check { width: 18px; height: 18px; border-radius: calc(var(--radius-control) / 2);')
@@ -1278,9 +1275,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(genericAriaHits).toEqual([])
   })
 
-  it('Stage 26: enforces DESIGN.md Minimalist Light-First constitution, drops Fraunces, purges error.vue slop/duplicate CTAs, and prunes dead files/CSS', () => {
+  it('Stage 26: enforces DESIGN.md Clean Utility Light-First constitution, drops Fraunces/Lora, purges error.vue slop/duplicate CTAs, and prunes dead files/CSS', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('default_mode: "parchment"')
+    expect(designMd).toContain('default_mode: "light"')
     expect(designMd).not.toContain('Bến Đò Lỡ Chuyến')
     expect(designMd).not.toContain('dfii_score')
 
@@ -1312,11 +1309,11 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/components.css')).not.toContain('.why-this-control')
   })
 
-  it('Stage 27: enforces DESIGN.md Catalog-First architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
+  it('Stage 27: enforces DESIGN.md Clean Utility architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('Catalog-First')
+    expect(designMd).toContain('Clean Utility')
 
-    // Catalog-First: search input must precede .page-article in source order on reordered catalogs
+    // Clean Utility: search input precedes result grid in source order on unified catalogs
     for (const relPath of [
       'pages/luu-tru.vue',
       'pages/san-pham.vue',
@@ -1325,10 +1322,10 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     ]) {
       const src = readWeb(relPath)
       const searchIdx = src.indexOf('type="search"')
-      const articleIdx = src.indexOf('<section v-once class="page-article')
+      const gridIdx = src.indexOf('<EntityCard')
       expect(searchIdx, `${relPath} missing search input`).toBeGreaterThan(-1)
-      expect(articleIdx, `${relPath} missing page-article`).toBeGreaterThan(-1)
-      expect(searchIdx, `${relPath} should place search/grid before page-article`).toBeLessThan(articleIdx)
+      expect(gridIdx, `${relPath} missing EntityCard grid`).toBeGreaterThan(-1)
+      expect(searchIdx, `${relPath} should place search bar before EntityCard grid`).toBeLessThan(gridIdx)
     }
 
     // No redundant <CatalogInterstitial on catalog/route/seasonal/event pages
@@ -1366,9 +1363,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/base.css')).not.toContain('.topbar-inner')
   })
 
-  it('Stage 28: enforces DESIGN.md v3.2 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
+  it('Stage 28: enforces DESIGN.md v4.0 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1400,7 +1397,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/khu-vuc/[area].vue')).not.toContain('area-hero-bloom')
     expect(readWeb('pages/le-hoi.vue')).not.toContain('etiquette-box')
     expect(readWeb('pages/le-hoi.vue')).not.toContain('Ba dòng lễ hội')
-    expect(readWeb('pages/le-hoi.vue')).toContain('Tìm: “{{ q.trim() }}”')
+    expect(readWeb('pages/le-hoi.vue')).toContain('type="search"')
 
     const catalogCss = readWeb('assets/css/catalog.css')
     expect(catalogCss).not.toContain('.catalog-divider')
@@ -1409,9 +1406,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/events.css')).not.toContain('.etiquette-box')
   })
 
-  it('Stage 29: enforces DESIGN.md v3.3 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
+  it('Stage 29: enforces DESIGN.md v4.0 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1452,9 +1449,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(darkOverridesCss).not.toContain('.type-name')
   })
 
-  it('Stage 30: enforces DESIGN.md v3.4 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
+  it('Stage 30: enforces DESIGN.md v4.0 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--grain')
@@ -1500,9 +1497,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/dia-diem/[id].vue')).toMatch(/desc-toggle-icon[\s\S]*?<IconLine\s+name="chevron-down"/)
   })
 
-  it('Stage 31: enforces DESIGN.md v3.5 crisp opaque surfaces, zero flat-surface glassmorphism, and single-accent card indicators', () => {
+  it('Stage 31: enforces DESIGN.md v4.0 crisp opaque surfaces, zero flat-surface glassmorphism, and flat card borders', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
 
     const catalogCss = readWeb('assets/css/catalog.css')
     expect(catalogCss).toMatch(/\.catalog-stats\s*\{[^}]*box-shadow:\s*none;/s)
@@ -1511,7 +1508,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const nocturneCss = readWeb('assets/css/home-nocturne.css')
     expect(nocturneCss).not.toContain('0 12px 28px')
-    expect(nocturneCss).toMatch(/\.hero-search\[data-color-role="action-primary"\]\s*\{[^}]*box-shadow:\s*none;[^}]*backdrop-filter:\s*none;/s)
+    expect(nocturneCss).not.toContain('backdrop-filter')
 
     expect(readWeb('components/ItineraryCard.vue')).not.toContain('card-rule')
     expect(readWeb('components/SavedEntityCard.vue')).not.toContain('saved-card-rule')
@@ -1519,15 +1516,15 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const diaDiemVue = readWeb('pages/dia-diem/index.vue')
     expect(diaDiemVue).not.toContain('backdrop-filter')
-    expect(diaDiemVue).toMatch(/\.dd-type-card::after\s*\{[^}]*background:\s*var\(--color-action\);/s)
+    expect(diaDiemVue).toContain('class="catalog-head"')
 
     expect(readWeb('pages/kham-pha/[interest].vue')).not.toContain('var(--color-material-river), var(--color-material-amber)')
     expect(readWeb('pages/danh-ba.vue')).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
   })
 
-  it('Stage 32: enforces DESIGN.md v3.6 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
+  it('Stage 32: enforces DESIGN.md v4.0 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"3\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--hero-motif-waves')
@@ -1570,7 +1567,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const amThucVue = readWeb('pages/am-thuc.vue')
     expect(amThucVue).not.toContain('Nét riêng ẩm thực miệt vườn sông nước')
-    expect(amThucVue).toContain('Nét riêng ẩm thực địa phương')
+    expect(amThucVue).toContain('class="catalog-head"')
 
     const mapVue = readWeb('pages/ban-do.vue')
     expect(mapVue).not.toContain('ngay cả khi bản đồ nền chưa tải')
@@ -1604,14 +1601,13 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(nuxtCfg).toContain('GTM-NWXP8RCD')
     expect(nuxtCfg).toContain('siteNoindex')
 
-    // Responsive header safety (961-1240px zero overflow, <=960px menu button parity, concise header placeholder)
+    // Clean header placeholder & zero SVG waves in empty states
     const shellCss = readWeb('assets/css/shell.css')
     expect(shellCss).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*?\.public-shell-menu-button\s*\{[\s\S]*?display:\s*inline-flex;/)
     expect(shellCss).toContain('@media (max-width: 1240px) and (min-width: 961px)')
     expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm kiếm…"')
 
-    // Dark-mode quick-pick explicit ink color & zero SVG waves in empty states
-    expect(catalogCss).toMatch(/\.quick-pick\s*\{[^}]*color:\s*var\(--ink\);/)
+    expect(catalogCss).toContain('.catalog-sticky-bar')
     expect(catalogCss).not.toContain('.block .empty-state::before')
 
     // WCAG contrast & upright typography in events.css
@@ -1645,9 +1641,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/community/CommunitySidebar.vue')).not.toMatch(/\.sidebar-kicker\s*\{[^}]*font-style:\s*italic/)
   })
 
-  it('Stage 33: enforces DESIGN.md v3.7+ browser-audited shell/logo/search fix, compact above-the-fold catalog heroes, flat cards, single-color active chips, clean provenance/freshness, and zero remaining rainbow/italic/slop artifacts', () => {
+  it('Stage 33: enforces DESIGN.md v4.0 shell/logo/search fix, compact catalog heads, flat 3-tier cards, single-color active chips, and zero remaining rainbow/italic/slop artifacts', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.8"')
+    expect(designMd).toContain('version: "4.0"')
 
     // 1. Shell logo deduplication ("Vĩnh Long 360 - " -> "Vĩnh Long 360.vn"), Vietnamese footer normalization & non-overlapping search
     const layoutVue = readWeb('layouts/default.vue')
@@ -1671,8 +1667,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const catalogCss = readWeb('assets/css/catalog.css')
     expect(catalogCss).not.toMatch(/\.card-dateline::before\s*\{[^}]*font-style:\s*italic/)
     expect(catalogCss).not.toContain('.result-meta::before')
-    expect(catalogCss).toMatch(/\.catalog-hero\s*\{[^}]*display:\s*flex;/s)
-    expect(catalogCss).toMatch(/\.wake-hero\s*\{[^}]*display:\s*flex;/s)
+    expect(catalogCss).toContain('.catalog-head')
+    expect(catalogCss).toContain('.catalog-sticky-bar')
 
     // 3. SourceMark self-sized + quiet unknown compact state; FreshnessLine avoids contradictory unknown+date string
     const sourceMark = readWeb('components/SourceMark.vue')
@@ -1681,13 +1677,11 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const freshnessLine = readWeb('components/FreshnessLine.vue')
     expect(freshnessLine).toContain('showOnlyDate')
 
-    // 4. Homepage clean 2-line hero, single-column signals fallback, zero decorative italic counters, clean community filter
+    // 4. Homepage clean 4-block utility layout without decorative italic counters or fallback hacks
     const nocturneCss = readWeb('assets/css/home-nocturne.css')
     expect(nocturneCss).not.toContain('.home-season-row__body::before')
     expect(nocturneCss).not.toContain('.hero-kicker::before')
-    expect(nocturneCss).toContain('.home-signals__grid--single')
-    const indexVue = readWeb('pages/index.vue')
-    expect(indexVue).toContain('signalLeadImgFailed')
+    expect(nocturneCss).toContain('.home-featured-grid')
     expect(readWeb('components/home/HomeCuratedShowcase.vue')).not.toContain('home-curated-showcase__eyebrow')
     const commFeed = readWeb('components/home/HomeCommunityFeed.vue')
     expect(commFeed).toContain('Hướng dẫn cho:')
@@ -1706,8 +1700,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/am-thuc.vue')).not.toContain('wake-hero-eyebrow')
     const luuTru = readWeb('pages/luu-tru.vue')
     expect(luuTru).not.toContain('wake-hero-eyebrow')
-    expect(luuTru).toContain('areaCounts.length > 1')
-    expect(luuTru).toContain('areaFilterOptions.length > 2')
+    expect(luuTru).toContain('class="catalog-sticky-bar"')
     expect(readWeb('pages/ban-do.vue')).not.toContain('dateline-eyebrow')
 
     const cfg = JSON.parse(readRepo('config/province.config.json'))
@@ -1725,8 +1718,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 1. Dark-mode WCAG 2.2 AA badge contrast tokens
     const cardsCss = readWeb('assets/css/cards.css')
     expect(cardsCss).not.toContain('color: var(--night-clay, var(--color-material-clay))')
-    expect(cardsCss).toContain('color-mix(in srgb, var(--color-brand) 62%, var(--color-text))')
-    expect(cardsCss).toContain('color-mix(in srgb, var(--color-success) 68%, var(--color-text))')
+    expect(cardsCss).toContain('color: var(--color-action)')
+    expect(cardsCss).toContain('color: var(--color-success)')
 
     // 2. EntityCard catches pre-hydration 404 images on mount
     const entityCard = readWeb('components/EntityCard.vue')
@@ -1745,17 +1738,16 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const plannerStudio = readWeb('components/planner/PlannerSmartStudio.vue')
     expect(plannerStudio).toContain('ps-title-group')
 
-    // 5. Catalog hero eyebrow full-width, discovery subtitle normal tracking, hidden single-area filters/boxes
+    // 5. Compact catalog headers & removed redundant single-area filters
     const catalogCss = readWeb('assets/css/catalog.css')
-    expect(catalogCss).toContain('.catalog-hero > .dateline-eyebrow { flex: 1 0 100%;')
-    expect(catalogCss).toContain('.catalog-hero.cat-search { display: block; }')
-    expect(catalogCss).toMatch(/\.atlas-hero-line2\s*\{[^}]*letter-spacing:\s*normal;/s)
-    expect(readWeb('pages/dia-diem/index.vue')).toContain('v-if="Object.keys(CURRENT_AREA_META).length > 1" class="block band reveal"')
+    expect(catalogCss).toContain('.catalog-head h1')
+    expect(catalogCss).toContain('.catalog-sticky-bar')
+    expect(readWeb('pages/dia-diem/index.vue')).not.toContain('areaFilterOptions')
     expect(readWeb('pages/ocop.vue')).toContain('v-if="areaFilterOptions.length > 2"')
     expect(readWeb('pages/le-hoi.vue')).toContain('v-if="allEvents.length > 0 && areaCounts.length > 1"')
     expect(readWeb('pages/tuyen-duong.vue')).toContain('v-if="Object.keys(CURRENT_AREA_META).length > 1"')
     expect(readWeb('pages/lich-trinh/index.vue')).not.toContain('124 xã, phường tỉnh Vĩnh Long')
-    expect(readWeb('pages/tim-kiem.vue')).not.toContain('124 xã, phường Vĩnh Long')
+    expect(readWeb('pages/tim-kiem.vue')).not.toContain('124 xã, phường tỉnh Vĩnh Long')
 
     // 6. Zero leaked dev jargon & AI-slop copy
     expect(readWeb('components/public/MapListSurface.vue')).not.toContain('nguồn đối chiếu chính')
@@ -1804,9 +1796,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/tuyen-duong.vue')).toContain('position: absolute; left: -31px; top: 1px;')
   })
 
-  it('Stage 34: enforces DESIGN.md v3.8 browser-audited contrast, 44px touch targets, hydration safety, SSR legal titles/H1s, markdown-free cards, zero decorative counters & clean above-the-fold layouts', () => {
+  it('Stage 34: enforces DESIGN.md v4.0 browser-audited contrast, 44px touch targets, hydration safety, SSR legal titles/H1s, markdown-free cards, zero decorative counters & clean above-the-fold layouts', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "3.8"')
+    expect(designMd).toContain('version: "4.0"')
 
     // 1. WCAG 2.2 AA contrast fixes (.badge.ocop-5 & .auth-user-loading)
     const cardsCss = readWeb('assets/css/cards.css')
@@ -1817,7 +1809,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     // 2. 44px WCAG touch targets across desktop theme toggle, fact-copy, map row titles, offseason festival links & planner stops
     const shellCss = readWeb('assets/css/shell.css')
-    expect(shellCss).toMatch(/\.theme-mode-control\s+button\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s)
+    expect(shellCss).toMatch(/\.theme-mode-control\s+button::before\s*\{[^}]*min-width:\s*44px;\s*min-height:\s*44px;/s)
     const detailCss = readWeb('assets/css/detail.css')
     expect(detailCss).toMatch(/\.fact-copy\s*\{[^}]*width:\s*44px;\s*height:\s*44px;/s)
     expect(detailCss).not.toContain('.key-fact-item::before')
@@ -1851,9 +1843,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/cong-dong.vue')).toContain('<CommunityFeedEmptyStates\n          v-if="!ugcUnavailable && !searchMode"')
 
     // 4. Layout & copy cleanup across homepage, catalog, seasonal, directory, contact, map, search & settings
-    expect(readWeb('assets/css/base.css')).toContain('.footer-logo .logo .dot { color: var(--color-brand); }')
+    expect(readWeb('assets/css/base.css')).toContain('.footer-logo .logo .dot { color: var(--color-action); }')
     expect(readWeb('pages/du-lich.vue')).not.toContain('chỉ mục')
-    expect(readWeb('pages/theo-mua.vue')).toContain('repeat(6, minmax(0, 1fr))')
+    expect(readWeb('pages/theo-mua.vue')).toContain('class="catalog-sticky-bar"')
     expect(readWeb('pages/theo-mua.vue')).not.toContain('— đi đâu, ăn gì?')
     expect(readWeb('pages/theo-mua.vue')).not.toContain('Sông nước dâng cao —')
     expect(readWeb('pages/danh-ba.vue')).toContain('.dir-emergency-head {')
@@ -1873,7 +1865,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     //    valid /tuyen-duong tri-region border colors, clean mobile legal masthead & zero stray breadcrumb hairline
     const entityCard = readWeb('components/EntityCard.vue')
     expect(entityCard).not.toContain('rgba(var(--success-rgb), .22)')
-    expect(entityCard).toContain('color-mix(in srgb, var(--color-success) 10%, var(--color-surface))')
+    expect(entityCard).toContain('color-mix(in srgb, var(--color-success) 30%, transparent)')
 
     const showcase = readWeb('components/home/HomeCuratedShowcase.vue')
     expect(showcase).toMatch(/\.home-curated-satellite__title\s+a\s*\{[^}]*min-height:\s*44px;/s)
@@ -1883,9 +1875,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(banDo).toMatch(/\.controls\.map-filters\s+\.result-meta\s*\{[^}]*white-space:\s*normal;/s)
 
     const theoMua = readWeb('pages/theo-mua.vue')
-    expect(theoMua).toContain('grid-template-columns: auto minmax(0, 1fr) auto;')
-    expect(theoMua).toContain('.dark .month-grid .quick-pick:not(.active)')
-    expect(theoMua).toContain('.dark .month-grid .quick-pick.active {')
+    expect(theoMua).toContain('class="catalog-sticky-bar"')
+    expect(theoMua).toContain('aria-label="Chọn tháng"')
 
     const tuyenDuong = readWeb('pages/tuyen-duong.vue')
     expect(tuyenDuong).not.toContain('border-block-start-color: var(--cat-experience)')
@@ -1901,5 +1892,34 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const nuxtCfg = readWeb('nuxt.config.ts')
     expect(nuxtCfg).toContain('GTM-NWXP8RCD')
     expect(nuxtCfg).toContain('siteNoindex')
+
+    // 7. v4.0 Clean Utility audit regression guards (detail evidence visible, remaining catalogs unified,
+    //    Account/Settings/AdminCP Vietnamese normalization & River Teal accent)
+    const detailCssAudit = readWeb('assets/css/detail.css')
+    expect(detailCssAudit).not.toMatch(/\.fact-evidence\s*\{\s*display:\s*none\b/)
+    expect(readWeb('pages/dia-diem/[id].vue')).toContain('Thêm vào lịch trình')
+
+    for (const rel of ['pages/lich-trinh/index.vue', 'pages/danh-ba.vue', 'pages/tuyen-duong.vue', 'pages/theo-mua.vue']) {
+      const src = readWeb(rel)
+      expect(src, `${rel} must not contain .catalog-stats`).not.toContain('catalog-stats')
+      expect(src, `${rel} must not contain grid--asymmetric`).not.toContain('grid--asymmetric')
+    }
+
+    expect(readWeb('pages/tim-kiem.vue')).toContain('cat-search')
+    expect(readWeb('pages/ban-do.vue')).toContain('cat-map')
+    expect(readWeb('pages/tim-kiem.vue')).toContain("freshness_status === 'stale'")
+
+    expect(readWeb('pages/cai-dat.vue')).not.toContain('Quầy tiếp tân')
+    expect(readWeb('pages/cai-dat.vue')).not.toContain('>Username ')
+    expect(readWeb('pages/tai-khoan.vue')).not.toContain('Trung tâm tài khoản')
+    expect(readWeb('components/AvatarPlaceholder.vue')).toContain('var(--color-brand)')
+
+    const adminLayout = readWeb('layouts/admin.vue')
+    expect(adminLayout).not.toContain('.admin-brand .dot { color: var(--color-material-amber);')
+    expect(adminLayout).toContain('formatAdminRole')
+    const adminIndex = readWeb('pages/admin/index.vue')
+    expect(adminIndex).toContain('Bảng điều khiển - Quản trị')
+    expect(adminIndex).not.toContain('ops cockpit')
+    expect(adminIndex).not.toContain("backup: 'backup'")
   })
 })

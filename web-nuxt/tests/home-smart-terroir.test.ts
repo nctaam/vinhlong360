@@ -13,9 +13,9 @@ describe('Homepage Smart Terroir Elevation & Ergonomics', () => {
     expect(indexVue).not.toContain('hero-terroir-chips')
   })
 
-  it('provides tactile active scale and smooth transition for hero quick links', () => {
+  it('provides hover, focus-visible, and smooth transition for hero quick links', () => {
     expect(homeCss).toContain('.hero-quick-link')
-    expect(homeCss).toMatch(/\.hero-quick-link:active\s*\{[^}]*transform:\s*scale\(\s*0\.98\s*\)/)
+    expect(homeCss).toMatch(/\.hero-quick-link:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
   })
 
   it('removes decorative Terroir Heritage Stamp pill from the Feature Dossier', () => {
@@ -23,13 +23,14 @@ describe('Homepage Smart Terroir Elevation & Ergonomics', () => {
     expect(dossierVue).not.toContain('Thổ nhưỡng di sản')
   })
 
-  it('keeps hero search container unboxed and pairs crisp seasonal fruit note', () => {
-    expect(homeCss).toMatch(/\[data-home-pilot="nocturne-b1"\]\s*\.hero-search-island/)
-    expect(homeCss).toMatch(/\[data-home-pilot="nocturne-b1"\]\s*\.hero-season-note/)
+  it('keeps hero search wrapper centered and renders crisp hero lead copy', () => {
+    expect(homeCss).toContain('.home-hero__search-wrap')
+    expect(homeCss).toContain('.home-hero__inner .hero-lead')
   })
 
-  it('enforces tactile active scale on hero nearby discovery link', () => {
-    expect(homeCss).toMatch(/\[data-home-pilot="nocturne-b1"\]\s+\.hero-nearby:active\s*\{[^}]*transform:\s*scale\(0\.97\)/)
+  it('enforces focus-visible ring and 44px touch target on hero nearby discovery link', () => {
+    expect(homeCss).toMatch(/\.home\s+\.hero-nearby\s*\{[^}]*min-height:\s*44px/)
+    expect(homeCss).toMatch(/\.home\s+\.hero-nearby:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
   })
 })
 

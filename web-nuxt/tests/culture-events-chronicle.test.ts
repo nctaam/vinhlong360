@@ -68,9 +68,10 @@ describe('R4: Mekong Cultural Chronicle, Water Badges & Editorial Craft', () => 
   })
 
   describe('Tier 1 & Tier 2: Ergonomic Touch Targets on Seasonal Controls (>= 44px)', () => {
-    it('enforces minimum 44x44px touch targets on season wheel notches (.ring-notch)', () => {
-      expect(theoMuaVue).toMatch(/\.ring-notch\s*\{[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/)
-      expect(theoMuaVue).toMatch(/\.ring-notch::before\s*\{[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/)
+    it('enforces minimum 44px touch targets on seasonal selector control (.catalog-select)', () => {
+      const catalogCss = readFileSync(resolve(__dirname, '../assets/css/catalog.css'), 'utf8')
+      expect(theoMuaVue).toContain('class="catalog-select"')
+      expect(catalogCss).toMatch(/\.catalog-select\s*\{[\s\S]*?min-height:\s*(?:44px|var\(--touch-min\))/)
     })
 
     it('enforces minimum 44x44px touch targets on season timeline cells (.stl-cell)', () => {

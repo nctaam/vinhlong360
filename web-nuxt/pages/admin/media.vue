@@ -127,7 +127,7 @@
 import { adminRawMediaUrl, describeAdminRawMedia } from '~/utils/adminMediaDescriptors'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Thư viện ảnh — Admin' })
+useHead({ title: 'Thư viện ảnh - Quản trị' })
 
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()

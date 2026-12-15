@@ -93,7 +93,7 @@
 import { isImeComposing } from '~/utils/ime'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Cài đặt — Admin' })
+useHead({ title: 'Cài đặt - Quản trị' })
 
 interface Category { slug: string; icon: string; title: string; desc: string; group: string }
 
