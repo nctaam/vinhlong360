@@ -21,89 +21,141 @@
             @keyup.enter="applyQueryNow"
           />
         </div>
-        <div class="catalog-filter-controls">
-          <select
-            :value="seasonFilter"
-            class="catalog-select"
-            aria-label="Lọc theo thời điểm"
-            @change="setSeason(($event.target as HTMLSelectElement).value)"
-          >
-            <option v-for="opt in seasonFilterOptions" :key="opt.key" :value="opt.key">
-              {{ opt.key === 'all' ? 'Mọi thời điểm' : opt.label }}
-            </option>
-          </select>
-          <select
-            :value="sortBy"
-            class="catalog-select"
-            aria-label="Sắp xếp"
-            @change="setSort(($event.target as HTMLSelectElement).value as CatalogSortOption)"
-          >
-            <option value="relevant">Phù hợp nhất</option>
-            <option value="popular">Phổ biến</option>
-            <option value="newest">Mới nhất</option>
-            <option value="name">Tên A-Z</option>
-          </select>
-        </div>
-        <div class="catalog-sticky-trailing">
-          <p class="catalog-result-count" aria-live="polite">{{ total }} kết quả</p>
-          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
-            <IconLine name="x" aria-hidden="true" /> Đặt lại
-          </button>
-          <NuxtLink :to="mapHref" class="catalog-map-link">
-            <IconLine name="map" aria-hidden="true" />
-            <span>Bản đồ</span>
-          </NuxtLink>
-          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" title="Dạng lưới" aria-label="Dạng lưới" @click="viewMode = 'grid'"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
-            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" title="Dạng danh sách" aria-label="Dạng danh sách" @click="viewMode = 'list'"><IconLine name="list" aria-hidden="true" /></button>
+        <button
+          type="button"
+          class="catalog-mobile-filter-toggle"
+          :aria-expanded="mobileFiltersOpen"
+          aria-controls="du-lich-secondary-filters"
+          @click="mobileFiltersOpen = !mobileFiltersOpen"
+        >
+          <IconLine name="sliders" aria-hidden="true" />
+          <span>Lọc</span>
+          <span v-if="activeFilterCount > 0" class="catalog-filter-badge">{{ activeFilterCount }}</span>
+        </button>
+        <div id="du-lich-secondary-filters" :class="['catalog-sticky-secondary', { 'is-open': mobileFiltersOpen }]">
+          <div class="catalog-filter-controls">
+            <select
+              :value="seasonFilter"
+              class="catalog-select"
+              aria-label="Lọc theo thời điểm"
+              @change="setSeason(($event.target as HTMLSelectElement).value)"
+            >
+              <option v-for="opt in seasonFilterOptions" :key="opt.key" :value="opt.key">
+                {{ opt.key === 'all' ? 'Mọi thời điểm' : opt.label }}
+              </option>
+            </select>
+            <select
+              :value="sortBy"
+              class="catalog-select"
+              aria-label="Sắp xếp"
+              @change="setSort(($event.target as HTMLSelectElement).value as CatalogSortOption)"
+            >
+              <option value="relevant">Phù hợp nhất</option>
+              <option value="popular">Phổ biến</option>
+              <option value="newest">Mới nhất</option>
+              <option value="name">Tên A-Z</option>
+            </select>
+          </div>
+          <div class="catalog-sticky-trailing">
+            <p class="catalog-result-count" aria-live="polite">{{ total }} kết quả</p>
+            <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+              <IconLine name="x" aria-hidden="true" /> Đặt lại
+            </button>
+            <NuxtLink :to="mapHref" class="catalog-map-link">
+              <IconLine name="map" aria-hidden="true" />
+              <span>Bản đồ</span>
+            </NuxtLink>
+            <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+              <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" title="Dạng lưới" aria-label="Dạng lưới" @click="viewMode = 'grid'"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+              <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" title="Dạng danh sách" aria-label="Dạng danh sách" @click="viewMode = 'list'"><IconLine name="list" aria-hidden="true" /></button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="catalog-pill-rails">
-        <div class="horizontal-pill-scroller" role="group" aria-label="Lọc theo loại hình">
-          <button
-            type="button"
-            :class="['catalog-cat-pill', { active: typeFilter === 'all' }]"
-            :aria-pressed="typeFilter === 'all'"
-            @click="setType('all')"
-          >
-            <span>Tất cả</span>
-            <span v-if="facets" class="catalog-pill-count">({{ facets.total }})</span>
+      <div ref="pillRailsRef" class="catalog-pill-rails">
+        <div class="pill-rail-wrap">
+          <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn loại hình sang trái" @click="scrollRail($event, -240)">
+            <IconLine name="chevron-left" aria-hidden="true" />
           </button>
-          <button
-            v-for="t in typeChips"
-            :key="t.key"
-            type="button"
-            :class="['catalog-cat-pill', { active: typeFilter === t.key }]"
-            :aria-pressed="typeFilter === t.key"
-            @click="setType(typeFilter === t.key ? 'all' : t.key)"
-          >
-            <span>{{ t.label }}</span>
-            <span v-if="t.count !== null" class="catalog-pill-count">({{ t.count }})</span>
+          <div class="horizontal-pill-scroller" role="group" aria-label="Lọc theo loại hình" @scroll.passive="syncRailWrap($event.currentTarget as HTMLElement)">
+            <button
+              type="button"
+              :class="['catalog-cat-pill', { active: typeFilter === 'all' }]"
+              :aria-pressed="typeFilter === 'all'"
+              @click="setType('all')"
+            >
+              <span>Tất cả</span>
+              <span v-if="facets" class="catalog-pill-count">({{ facets.total }})</span>
+            </button>
+            <button
+              v-for="t in typeChips"
+              :key="t.key"
+              type="button"
+              :class="['catalog-cat-pill', { active: typeFilter === t.key }]"
+              :aria-pressed="typeFilter === t.key"
+              @click="setType(typeFilter === t.key ? 'all' : t.key)"
+            >
+              <span>{{ t.label }}</span>
+              <span v-if="t.count !== null" class="catalog-pill-count">({{ t.count }})</span>
+            </button>
+          </div>
+          <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn loại hình sang phải" @click="scrollRail($event, 240)">
+            <IconLine name="chevron-right" aria-hidden="true" />
           </button>
         </div>
 
-        <div v-if="subBucketOptions.length" class="horizontal-pill-scroller catalog-sub-pills" role="group" aria-label="Lọc theo nhóm chi tiết">
-          <button
-            type="button"
-            :class="['catalog-sub-pill', { active: subBucket === 'all' }]"
-            :aria-pressed="subBucket === 'all'"
-            @click="setSubBucket('all')"
-          >
-            Tất cả nhóm
+        <div v-if="subBucketOptions.length" :class="['pill-rail-wrap', 'catalog-rail-secondary', { 'is-open': mobileFiltersOpen }]">
+          <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn nhóm chi tiết sang trái" @click="scrollRail($event, -240)">
+            <IconLine name="chevron-left" aria-hidden="true" />
           </button>
-          <button
-            v-for="b in subBucketOptions"
-            :key="b.key"
-            type="button"
-            :class="['catalog-sub-pill', { active: subBucket === b.key }]"
-            :aria-pressed="subBucket === b.key"
-            @click="setSubBucket(subBucket === b.key ? 'all' : b.key)"
-          >
-            <span>{{ b.label }}</span>
-            <span class="catalog-pill-count">({{ b.count }})</span>
+          <div class="horizontal-pill-scroller catalog-sub-pills" role="group" aria-label="Lọc theo nhóm chi tiết" @scroll.passive="syncRailWrap($event.currentTarget as HTMLElement)">
+            <button
+              type="button"
+              :class="['catalog-sub-pill', { active: subBucket === 'all' }]"
+              :aria-pressed="subBucket === 'all'"
+              @click="setSubBucket('all')"
+            >
+              Tất cả nhóm
+            </button>
+            <button
+              v-for="b in subBucketOptions"
+              :key="b.key"
+              type="button"
+              :class="['catalog-sub-pill', { active: subBucket === b.key }]"
+              :aria-pressed="subBucket === b.key"
+              @click="setSubBucket(subBucket === b.key ? 'all' : b.key)"
+            >
+              <span>{{ b.label }}</span>
+              <span class="catalog-pill-count">({{ b.count }})</span>
+            </button>
+          </div>
+          <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn nhóm chi tiết sang phải" @click="scrollRail($event, 240)">
+            <IconLine name="chevron-right" aria-hidden="true" />
           </button>
+        </div>
+      </div>
+
+      <div v-if="activeFilterCount > 0" :class="['active-filter-ledger', 'catalog-rail-secondary', { 'is-open': mobileFiltersOpen }]" role="region" aria-label="Bộ lọc đang áp dụng">
+        <span class="afl-heading">Đang lọc:</span>
+        <div class="afl-chips">
+          <span v-if="debouncedQ" class="afl-chip">
+            <span class="afl-text">Tìm: “{{ debouncedQ }}”</span>
+            <button type="button" class="afl-remove" aria-label="Xóa từ khóa" @click="clearSearchQuery"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <span v-if="typeFilter !== 'all'" class="afl-chip">
+            <span class="afl-text">{{ TYPE_META[typeFilter]?.label || typeFilter }}</span>
+            <button type="button" class="afl-remove" aria-label="Bỏ lọc loại hình" @click="setType('all')"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <span v-if="subBucket !== 'all'" class="afl-chip">
+            <span class="afl-text">{{ activeSubLabel }}</span>
+            <button type="button" class="afl-remove" aria-label="Bỏ lọc nhóm chi tiết" @click="setSubBucket('all')"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <span v-if="seasonFilter !== 'all'" class="afl-chip">
+            <span class="afl-text">{{ activeSeasonLabel }}</span>
+            <button type="button" class="afl-remove" aria-label="Bỏ lọc thời điểm" @click="setSeason('all')"><IconLine name="x" aria-hidden="true" /></button>
+          </span>
+          <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
         </div>
       </div>
     </section>
@@ -189,6 +241,7 @@ const currentMonthNumber = new Date().getMonth() + 1
 
 const {
   qInput,
+  debouncedQ,
   typeFilter,
   subBucket,
   seasonFilter,
@@ -220,6 +273,33 @@ const {
   scrollTargetRef: gridSection,
 })
 
+const mobileFiltersOpen = ref(false)
+const pillRailsRef = ref<HTMLElement | null>(null)
+const activeSubLabel = computed(() => subBucketOptions.value.find(b => b.key === subBucket.value)?.label || subBucket.value)
+const activeSeasonLabel = computed(() => seasonFilterOptions.find(o => o.key === seasonFilter.value)?.label || seasonFilter.value)
+function clearSearchQuery() {
+  qInput.value = ''
+  applyQueryNow()
+}
+function syncRailWrap(scroller: HTMLElement | null) {
+  const wrap = scroller?.parentElement
+  if (!scroller || !wrap) return
+  if (scroller.scrollLeft > 4) wrap.setAttribute('data-scroll-left', 'true')
+  else wrap.removeAttribute('data-scroll-left')
+  if (scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 4) wrap.setAttribute('data-scroll-right', 'true')
+  else wrap.removeAttribute('data-scroll-right')
+}
+function syncAllRails() {
+  pillRailsRef.value?.querySelectorAll<HTMLElement>('.horizontal-pill-scroller').forEach(syncRailWrap)
+}
+function scrollRail(e: MouseEvent, delta: number) {
+  const btn = e.currentTarget as HTMLElement | null
+  const scroller = btn?.parentElement?.querySelector<HTMLElement>('.horizontal-pill-scroller')
+  if (!scroller) return
+  scroller.scrollBy({ left: delta, behavior: 'smooth' })
+  setTimeout(() => syncRailWrap(scroller), 180)
+}
+
 const catalogOnline = ref(true)
 const lastSuccessfulCatalog = ref<Entity[]>([])
 watch(entities, (value) => {
@@ -247,13 +327,17 @@ function updateCatalogConnectivity() {
 
 onMounted(() => {
   updateCatalogConnectivity()
+  syncAllRails()
   window.addEventListener('online', updateCatalogConnectivity)
   window.addEventListener('offline', updateCatalogConnectivity)
+  window.addEventListener('resize', syncAllRails, { passive: true })
 })
+watch([subBucketOptions, facets, mobileFiltersOpen], () => { nextTick(syncAllRails) })
 
 onBeforeUnmount(() => {
   window.removeEventListener('online', updateCatalogConnectivity)
   window.removeEventListener('offline', updateCatalogConnectivity)
+  window.removeEventListener('resize', syncAllRails)
 })
 
 const typeChips = computed(() =>

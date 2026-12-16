@@ -17,6 +17,8 @@
 
 .card {
   position: relative;
+  container-type: inline-size;
+  container-name: entity-card;
   background: var(--color-surface, var(--card));
   border: 1px solid var(--color-border, var(--line));
   border-radius: var(--radius-surface);
@@ -25,6 +27,27 @@
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
   display: flex;
   flex-direction: column;
+}
+@supports (grid-template-rows: subgrid) {
+  .grid:not(.list-view) > .card,
+  .home-featured-grid > .card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: 0;
+  }
+  .grid:not(.list-view) > .catalog-result-item {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: 0;
+  }
+  .grid:not(.list-view) > .catalog-result-item > .card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: 0;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
@@ -110,6 +133,13 @@
   flex-direction: column;
   gap: var(--space-2);
   flex: 1;
+  min-width: 0;
+}
+@container entity-card (max-width: 240px) {
+  .card-b {
+    padding: var(--space-3);
+    gap: var(--space-1h, 6px);
+  }
 }
 
 .card h3 {
@@ -144,9 +174,9 @@
 .card .summary {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: max(0.875rem, var(--text-sm));
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   line-height: var(--leading-normal);

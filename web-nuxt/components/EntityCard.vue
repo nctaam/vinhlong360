@@ -15,6 +15,9 @@
         <NuxtLink :to="cardPath" class="card-cover-link" tabindex="-1" aria-hidden="true">
           <span class="cover-svg-icon" v-html="placeholderSvg" />
         </NuxtLink>
+        <span class="cover-disclosure" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
+          <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
+        </span>
       </template>
       <template v-if="allDescriptors.length > 1">
         <button v-if="activeSlide > 0" type="button" class="card-arrow card-arrow-prev" aria-label="Ảnh trước" @click.prevent="activeSlide--">
@@ -30,9 +33,6 @@
       <span v-if="singleTag" :class="['card-tag', `card-tag--${singleTag.tone}`]">
         {{ singleTag.label }}
       </span>
-      <span class="cover-disclosure" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
-        <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
-      </span>
       <ClientOnly><SaveButton class="card-save" :entity="entity" size="sm" /></ClientOnly>
     </div>
     <NuxtLink :to="cardPath" class="card-b card-body-link">
@@ -44,6 +44,14 @@
         </p>
       </div>
       <p v-if="storyTeaser" class="summary card-teaser">{{ storyTeaser }}</p>
+      <div
+        v-if="activeDescriptor.url && !imgError"
+        :class="['card-footer', { 'card-footer--sr-only': !displayDescriptor.short_label && !displayDescriptor.credit }]"
+      >
+        <span class="cover-disclosure cover-disclosure--meta" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
+          <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
+        </span>
+      </div>
     </NuxtLink>
   </article>
 </template>
@@ -129,8 +137,10 @@ const cardSummary = computed(() => {
   return props.entity.summary || ''
 })
 const storyTeaser = computed(() => {
-  if (typeof props.entity.card_teaser === 'string') return props.entity.card_teaser
-  return entityStoryTeaser(props.entity) || cardSummary.value
+  const raw = typeof props.entity.card_teaser === 'string'
+    ? props.entity.card_teaser
+    : (entityStoryTeaser(props.entity) || cardSummary.value)
+  return raw ? raw.replace(/\s*[—–]\s*/g, ' · ').trim() : ''
 })
 
 const ocopBadge = computed(() => {
@@ -152,17 +162,17 @@ const peakLabel = computed(() => {
 })
 
 const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' } | null>(() => {
-  if (ocopBadge.value) return { label: ocopBadge.value, tone: 'ocop' }
+  if (props.entity.type === 'product' && ocopBadge.value) return { label: ocopBadge.value, tone: 'ocop' }
   if (isPeak.value && peakLabel.value) return { label: peakLabel.value, tone: 'accent' }
   if (heritageBadge.value) return { label: heritageBadge.value, tone: 'accent' }
   if (seasonLabel.value && !isYearRoundSeason.value) return { label: seasonLabel.value, tone: 'neutral' }
   if (typeMeta.value?.label) return { label: typeMeta.value.label, tone: 'neutral' }
+  if (ocopBadge.value) return { label: ocopBadge.value, tone: 'ocop' }
   return null
 })
 </script>
 
 <style scoped>
-:deep(.card) { contain: content; }
 .cover-img { aspect-ratio: 4 / 3; height: auto; }
 .card-cover-link {
   position: absolute;
@@ -237,6 +247,36 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
   color: var(--color-text-muted);
   overflow-wrap: break-word;
   text-wrap: pretty;
+}
+.card-footer {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.card-footer--sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+}
+.cover-disclosure--meta {
+  position: static;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.cover-disclosure--meta :deep(.image-disclosure) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  line-height: 1.3;
 }
 
 @keyframes heart-pop {
