@@ -54,7 +54,7 @@ radii:
 
 # Hiến Pháp Thiết Kế Vĩnh Long 360 v4.0 — Clean Utility & Tối Giản Chuẩn Mực
 
-> **Phiên bản:** 4.0 (Cập nhật: 2026-12-15)  
+> **Phiên bản:** 4.0 (Cập nhật v5.0: 2026-12-16)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
 > **Định hướng:** Hiện đại, đơn giản, tiện ích tra cứu địa phương (Search-First Local Discovery & Utility).  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
@@ -79,7 +79,8 @@ radii:
 ### 2.2. Một màu nhấn chính duy nhất: River Teal
 - **Hành động & Thương hiệu (`--color-action` / `--color-brand`):** River Teal `#035A69` (hover `#00434E`) ở nền sáng, `#5EB1C0` ở nền tối. Mọi nút chính, chip đang chọn, tab hoạt động, liên kết nhấn và vòng tiêu điểm thống nhất dùng River Teal.
 - **Màu trạng thái ngữ nghĩa (chỉ dùng cho thông báo/huy hiệu):** Thành công (`--color-success`: `#1E6B42`), Cảnh báo (`--color-warning`: `#925E0C`), Lỗi (`--color-error`: `#C13533`).
-- **Hợp đồng token màu:** Mọi màu hiển thị đi qua semantic token (`--color-*`) khai báo trong `assets/css/variables.css`, 0 mã màu hex thô trong component `.vue` hoặc CSS khác (`check-tri-region-color-debt.mjs` = 0 nợ).
+- **Hợp đồng token màu:** Mọi màu hiển thị đi qua semantic token (`--color-*`) khai báo trong `assets/css/variables.css` (kết hợp lớp nguyên thủy `oklch()` và `color-mix(in oklch, ...)` cho trình duyệt hiện đại cùng fallback sRGB), 0 mã màu hex thô trong component `.vue` hoặc CSS khác (`check-tri-region-color-debt.mjs` = 0 nợ).
+- **Nhịp chuyển động (`--ease-ui`):** Dùng `cubic-bezier(0.23, 1, 0.32, 1)` dưới 220ms cho phản hồi bật/mở; viền `1px` phẳng thay cho bóng đổ nặng.
 
 ---
 
@@ -87,15 +88,16 @@ radii:
 
 1. **Họ chữ duy nhất (`Be Vietnam Pro` — `--font-sans`):** Dùng cho toàn bộ giao diện, tiêu đề lớn, thẻ, biểu mẫu, bảng biểu, số liệu và nội dung đọc (tự host qua `@nuxt/fonts` với các weight `400, 500, 600, 700`). Đã gỡ hoàn toàn `Lora` khỏi `@nuxt/fonts` và `variables.css`. Số liệu dùng `font-variant-numeric: tabular-nums`.
 2. **Mã kỹ thuật (`ui-monospace` — `--font-mono`):** Dùng cho mã kỹ thuật, tọa độ hoặc bảng nhật ký trong AdminCP.
-3. **Độ rộng dòng đọc & Chống từ mồ côi:** Khống chế `--measure-read: 68ch`, `text-wrap: balance` cho tiêu đề, `text-wrap: pretty` cho đoạn văn.
+3. **Độ rộng dòng đọc & Chống từ mồ côi:** Khống chế `--measure-read: 68ch`, `--leading-heading: 1.2`, `--leading-body: 1.6`, `text-wrap: balance` cho tiêu đề, `text-wrap: pretty` cho đoạn văn. Thống nhất khung nội dung `--maxw: 1280px` trên toàn bộ shell, trang chủ, danh mục và chi tiết.
 
 ---
 
 ## 4. Kiến Trúc Màn Hình Trọng Tâm
 
 1. **Thanh đầu trang & Chân trang (`layouts/default.vue`):**
-   - Header 1 hàng gọn gồm thương hiệu `vinhlong360.vn`, 5 mục điều hướng chính (`Khám phá`, `Địa điểm`, `Ẩm thực & OCOP`, `Lịch trình`, `Bản đồ`), thanh tìm kiếm nhanh (`⌘K`), nút chuyển sáng/tối, trợ năng và đăng nhập/tài khoản. Không bọc khung viên thuốc cồng kềnh quanh nhóm điều hướng.
-   - Footer tối giản 2 hàng: hàng 1 gồm logo, mô tả 1 dòng và nhóm liên kết thiết yếu; hàng 2 gồm lưu ý tham khảo, bản quyền và liên kết pháp lý/quản trị.
+   - Header 1 hàng gọn (`64–68px`, `--shell-public-header-height: 68px`, khung `1280px`) gồm thương hiệu `vinhlong360.vn`, 5 mục điều hướng chính (`Khám phá`, `Điểm đến`, `Ẩm thực & OCOP`, `Lịch trình`, `Bản đồ`), menu mở nhanh `Tiện ích` (`/theo-mua`, `/le-hoi`, `/danh-ba`, `/lich-van-nien`, `/tuyen-duong`), thanh tìm kiếm nhanh (`>= 44px`, `⌘K`), nút chuyển sáng/tối, trợ năng và đăng nhập/tài khoản. Không bọc khung viên thuốc cồng kềnh quanh nhóm điều hướng.
+   - Footer chuẩn 3 cột gọn (`Khám phá`, `Tiện ích & Bản đồ`, `Thông tin & Hỗ trợ`) kèm vùng chạm liên kết `>= 44px`, kết thúc bằng hàng bản quyền, lưu ý tham khảo và liên kết pháp lý/quản trị.
+   - Thanh điều hướng đáy di động (`PublicBottomNav.vue`) gồm 5 lối vào trực tiếp (`Trang chủ`, `Du lịch`, `Địa điểm`, `Bản đồ`, `Cá nhân`), vùng chạm `>= 48px` (`52px`), tách lớp rõ với nút trợ lý AI và thanh hành động trang chi tiết.
 2. **Trang chủ Search-First 4 khối (`pages/index.vue`):**
    - Khối 1: Hero gọn với tiêu đề rõ, ô tìm kiếm trung tâm (`SearchAutocomplete`) + `Tìm quanh tôi` + 4 lối tắt chuyên mục (`Điểm đến`, `Ẩm thực`, `Đặc sản OCOP`, `Lưu trú`).
    - Khối 2: Điểm nổi bật theo 4 tab chuyển nhanh (`Điểm đến`, `Ẩm thực`, `Đặc sản OCOP`, `Lưu trú`), hiển thị lưới 4 thẻ `EntityCard` cân đối.

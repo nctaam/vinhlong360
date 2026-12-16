@@ -20,14 +20,17 @@ const route = useRoute()
 
 const items = [
   { to: '/', label: 'Trang chủ', icon: 'home' },
-  { to: '/du-lich', label: 'Khám phá', icon: 'compass' },
-  { to: '/ban-do', label: 'Gần bạn', icon: 'locate' },
-  { to: '/cong-dong', label: 'Cộng đồng', icon: 'message' },
+  { to: '/du-lich', label: 'Du lịch', icon: 'compass' },
+  { to: '/dia-diem', label: 'Địa điểm', icon: 'pin' },
+  { to: '/ban-do', label: 'Bản đồ', icon: 'map' },
   { to: '/tai-khoan', label: 'Cá nhân', icon: 'user' },
 ] as const
 
 function isActive(path: string) {
   if (path === '/') return route.path === '/'
+  if (path === '/tai-khoan') {
+    return route.path === '/tai-khoan' || route.path.startsWith('/tai-khoan/') || route.path === '/da-luu'
+  }
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 </script>

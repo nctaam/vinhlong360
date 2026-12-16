@@ -38,6 +38,48 @@
             </NuxtLink>
           </nav>
 
+          <div ref="utilitiesRoot" class="public-shell-utilities">
+            <button
+              ref="utilitiesTriggerRef"
+              type="button"
+              class="public-shell-utilities-trigger"
+              :class="{ 'is-open': utilitiesOpen, active: isUtilityActive }"
+              :aria-expanded="utilitiesOpen"
+              aria-haspopup="true"
+              aria-controls="public-utilities-popover"
+              @click="toggleUtilities"
+            >
+              <span>Tiện ích</span>
+              <IconLine name="chevron-down" class="utilities-caret" :class="{ 'is-rotated': utilitiesOpen }" aria-hidden="true" />
+            </button>
+            <Transition name="popover-fade">
+              <div
+                v-if="utilitiesOpen"
+                id="public-utilities-popover"
+                class="public-shell-utilities-popover"
+                role="region"
+                aria-label="Tiện ích tra cứu"
+                @keydown.esc.stop="closeUtilities(true)"
+              >
+                <NuxtLink
+                  v-for="u in utilityNavItems"
+                  :key="u.to"
+                  :to="u.to"
+                  class="public-shell-utilities-link"
+                  :class="{ active: route.path === u.to || route.path.startsWith(u.to + '/') }"
+                  :aria-current="route.path === u.to ? 'page' : undefined"
+                  @click="closeUtilities(false)"
+                >
+                  <IconLine :name="u.icon" aria-hidden="true" />
+                  <span class="utilities-link-text">
+                    <span class="utilities-link-title">{{ u.label }}</span>
+                    <span class="utilities-link-desc">{{ u.desc }}</span>
+                  </span>
+                </NuxtLink>
+              </div>
+            </Transition>
+          </div>
+
           <search class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
             <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm kiếm…" shortcut-hint="⌘K" />
           </search>
@@ -122,9 +164,14 @@
               </a>
             </nav>
           </div>
-          <nav class="footer-inline-nav" aria-label="Liên kết nhanh">
-            <NuxtLink v-for="link in footerQuickLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
-          </nav>
+          <div class="footer-nav" aria-label="Liên kết chuyên mục">
+            <section v-for="col in footerColumns" :key="col.title" class="footer-col">
+              <h4>{{ col.title }}</h4>
+              <nav :aria-label="col.title">
+                <NuxtLink v-for="link in col.links" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
+              </nav>
+            </section>
+          </div>
         </div>
         <div class="footer-bottom">
           <p class="disclaimer">{{ footerDisclaimer }}</p>
@@ -224,6 +271,33 @@ const primaryNavItems = [
   { to: '/ban-do', label: 'Bản đồ' },
 ] as const
 
+const utilityNavItems = [
+  { to: '/theo-mua', label: 'Đặc sản theo mùa', desc: 'Mùa trái cây và lễ hội theo tháng', icon: 'calendar' },
+  { to: '/le-hoi', label: 'Lễ hội truyền thống', desc: 'Sự kiện văn hóa tiêu biểu', icon: 'lantern' },
+  { to: '/danh-ba', label: 'Danh bạ 124 xã, phường', desc: 'Tra cứu đơn vị hành chính mới', icon: 'book' },
+  { to: '/lich-van-nien', label: 'Lịch vạn niên', desc: 'Âm lịch và ngày lễ địa phương', icon: 'clock' },
+  { to: '/tuyen-duong', label: 'Tuyến đường gợi ý', desc: 'Cung đường tham quan kết nối', icon: 'route' },
+] as const
+
+const utilitiesOpen = ref(false)
+const utilitiesRoot = ref<HTMLElement | null>(null)
+const utilitiesTriggerRef = ref<HTMLButtonElement | null>(null)
+const isUtilityActive = computed(() =>
+  utilityNavItems.some(u => route.path === u.to || route.path.startsWith(`${u.to}/`)),
+)
+
+function toggleUtilities() {
+  utilitiesOpen.value = !utilitiesOpen.value
+}
+
+function closeUtilities(restoreFocus = false) {
+  if (!utilitiesOpen.value) return
+  utilitiesOpen.value = false
+  if (restoreFocus) {
+    nextTick(() => utilitiesTriggerRef.value?.focus())
+  }
+}
+
 function isPrimaryActive(path: string) {
   if (path === '/am-thuc') {
     return route.path === '/am-thuc' || route.path.startsWith('/am-thuc/')
@@ -237,15 +311,37 @@ function isPrimaryActive(path: string) {
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 
-const footerQuickLinks = [
-  { to: '/du-lich', label: 'Khám phá' },
-  { to: '/dia-diem', label: 'Địa điểm' },
-  { to: '/am-thuc', label: 'Ẩm thực & OCOP' },
-  { to: '/ban-do', label: 'Bản đồ' },
-  { to: '/lich-trinh', label: 'Lịch trình' },
-  { to: '/theo-mua', label: 'Theo mùa' },
-  { to: '/danh-ba', label: 'Danh bạ' },
-  { to: '/huong-dan', label: 'Hướng dẫn' },
+const footerColumns = [
+  {
+    title: 'Khám phá',
+    links: [
+      { to: '/du-lich', label: 'Du lịch & trải nghiệm' },
+      { to: '/dia-diem', label: 'Địa điểm' },
+      { to: '/am-thuc', label: 'Ẩm thực' },
+      { to: '/ocop', label: 'Đặc sản OCOP' },
+      { to: '/luu-tru', label: 'Lưu trú' },
+    ],
+  },
+  {
+    title: 'Tiện ích & Bản đồ',
+    links: [
+      { to: '/ban-do', label: 'Bản đồ địa điểm' },
+      { to: '/lich-trinh', label: 'Lịch trình gợi ý' },
+      { to: '/theo-mua', label: 'Đặc sản theo mùa' },
+      { to: '/le-hoi', label: 'Lễ hội truyền thống' },
+      { to: '/danh-ba', label: 'Danh bạ 124 xã, phường' },
+    ],
+  },
+  {
+    title: 'Thông tin & Hỗ trợ',
+    links: [
+      { to: '/tuyen-duong', label: 'Tuyến đường gợi ý' },
+      { to: '/lich-van-nien', label: 'Lịch vạn niên' },
+      { to: '/da-luu', label: 'Đã lưu' },
+      { to: '/huong-dan', label: 'Hướng dẫn sử dụng' },
+      { to: '/lien-he', label: 'Liên hệ' },
+    ],
+  },
 ] as const
 
 const DEFAULT_FOOTER_LEGAL = [
@@ -322,6 +418,7 @@ function closeNav(restoreFocus = true) {
 
 function closeAll() {
   catalogOpen.value = false
+  utilitiesOpen.value = false
   searchDrawerOpen.value = false
   closeNav(false)
 }
@@ -421,7 +518,11 @@ function navigateSection(direction: 'next' | 'prev') {
 }
 
 const onDoc = (e: MouseEvent) => {
-  if (!(e.target as HTMLElement)?.closest('.public-shell-header')) catalogOpen.value = false
+  const target = e.target as HTMLElement | null
+  if (!target?.closest('.public-shell-header')) catalogOpen.value = false
+  if (utilitiesOpen.value && utilitiesRoot.value && !utilitiesRoot.value.contains(target)) {
+    utilitiesOpen.value = false
+  }
 }
 
 const onGlobalKeydown = (e: KeyboardEvent) => {
@@ -436,6 +537,7 @@ const onGlobalKeydown = (e: KeyboardEvent) => {
   }
   if (e.key === 'Escape') {
     catalogOpen.value = false
+    closeUtilities(utilitiesOpen.value)
     closeNav()
     searchDrawerOpen.value = false
     return
