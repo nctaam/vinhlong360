@@ -418,7 +418,7 @@ describe('Luồng người dùng: entity chưa có ảnh', () => {
     // còn chứa link và nút hành động, nên role="img" ở đó là nested-interactive.
     expect(heroFigure.attributes('role')).toBeUndefined()
     expect(heroFigure.get('.dc-placeholder').attributes('aria-label'))
-      .toBe('Đình Long Thanh — chưa có ảnh riêng')
+      .toBe('Đình Long Thanh: chưa có ảnh riêng')
     // Hero rỗng vẫn được vẽ: motif loại + tấm placeholder có sắc vật liệu.
     expect(heroFigure.get('.dc-motif').find('svg').exists()).toBe(true)
     expect(heroFigure.get('.dc-placeholder').attributes('role')).toBe('img')

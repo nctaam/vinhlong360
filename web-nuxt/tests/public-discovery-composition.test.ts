@@ -167,7 +167,16 @@ describe('Clean Utility v4.0 public discovery composition', () => {
       .findAll('[data-home-section]')
       .map(node => node.attributes('data-home-section'))
 
-    expect(anatomy).toEqual(['context', 'editorial-lead', 'featured', 'utilities'])
+    expect(anatomy).toEqual([
+      'context',
+      'editorial-lead',
+      'hubs',
+      'live-context',
+      'featured',
+      'events-craft',
+      'utilities',
+      'wards',
+    ])
     expect(wrapper.findAll('[data-legacy-media-feature]')).toHaveLength(0)
     expect(wrapper.find('.spot-visual').exists()).toBe(false)
 

@@ -189,7 +189,7 @@ describe('UI foundation shell', () => {
     const links = wrapper.findAll('a')
     expect(links).toHaveLength(5)
     expect(wrapper.findAll('[data-mobile-nav-item]')).toHaveLength(5)
-    expect(links.map(link => link.attributes('href'))).toEqual(['/', '/du-lich', '/ban-do', '/cong-dong', '/tai-khoan'])
+    expect(links.map(link => link.attributes('href'))).toEqual(['/', '/du-lich', '/dia-diem', '/ban-do', '/tai-khoan'])
     expect(links.find(link => link.attributes('href') === '/ban-do')?.attributes('aria-current')).toBe('page')
   })
 

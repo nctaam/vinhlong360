@@ -214,11 +214,10 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
     expect(wrapper.get('.hero-quick-index').findAll('a').map(link => link.attributes('href'))).toEqual([
-      '/du-lich',
-      '/dia-diem',
-      '/am-thuc',
+      '/ban-do?near=1',
+      '/theo-mua',
       '/ocop',
-      '/luu-tru',
+      '/danh-ba',
     ])
   })
 
@@ -259,7 +258,7 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.findAll('.home-utility-card')).toHaveLength(4)
   })
 
-  it('preserves the stable 4-block section order across dark and light modes', async () => {
+  it('preserves the stable 8-section order across dark and light modes', async () => {
     mockHomepageApi()
 
     document.documentElement.classList.add('dark')
@@ -278,8 +277,12 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(darkOrder).toEqual([
       'context',
       'editorial-lead',
+      'hubs',
+      'live-context',
       'featured',
+      'events-craft',
       'utilities',
+      'wards',
     ])
   })
 
