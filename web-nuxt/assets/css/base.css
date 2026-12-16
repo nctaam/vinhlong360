@@ -291,7 +291,35 @@ html[data-reduced-motion="true"] .page-leave-to {
 .si-teal   { background: rgba(var(--teal-rgb), .1);       color: rgb(var(--teal-rgb)); }
 .si-muted  { background: rgba(var(--gray-rgb), .12);       color: var(--muted); }
 
-/* ── MapLibre popup overrides ── */
+/* ── MapLibre control & popup overrides ── */
+.maplibregl-ctrl-group button,
+.maplibregl-ctrl-group button.maplibregl-ctrl-zoom-in,
+.maplibregl-ctrl-group button.maplibregl-ctrl-zoom-out,
+.maplibregl-ctrl-group button.maplibregl-ctrl-compass,
+.maplibregl-ctrl-attrib-button {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+}
+.maplibregl-ctrl-attrib-button {
+  border-radius: var(--radius-pill, 999px);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 22px 22px;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 44px 0 0;
+  border-radius: var(--radius-pill, 999px);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  padding: 0 48px 0 12px;
+}
 .maplibregl-popup-content { font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--leading-normal); padding: var(--space-3) var(--space-4); border-radius: var(--radius-surface); box-shadow: var(--shadow-lg); border: .5px solid var(--line); background: var(--card); color: var(--ink); overflow-wrap: break-word; max-width: min(88vw, 320px); }
 .maplibregl-popup-content strong { display: block; font-weight: var(--weight-semibold); overflow-wrap: break-word; text-wrap: pretty; }
 .maplibregl-popup-content small { display: block; color: var(--muted); margin: var(--space-1) 0; overflow-wrap: break-word; }
@@ -641,6 +669,9 @@ body.has-journey-bar .chat-fab {
   body:has(.map-floating-thumb-dock) .chat-fab,
   body:has(.sticky-cta-bar) .chat-fab {
     bottom: calc(var(--shell-public-bottom-nav-reserved-height) + 76px);
+  }
+  body:has(.map-list-surface[data-panel='map']) .chat-fab {
+    display: none;
   }
 }
 @media (max-width: 767px) {

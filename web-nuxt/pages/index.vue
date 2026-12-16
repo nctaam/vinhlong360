@@ -18,7 +18,7 @@
             <SearchAutocomplete
               class="hero-search hero-ac"
               data-color-role="action-primary"
-              :placeholder="ss('homepage.search_placeholder', 'Tìm điểm đến, món ngon, đặc sản OCOP, lịch trình…')"
+              :placeholder="ss('homepage.search_placeholder', 'Tìm điểm đến, đặc sản, lịch trình…')"
             />
             <NuxtLink to="/ban-do?near=1" class="hero-nearby">
               <IconLine name="pin" aria-hidden="true" />
@@ -504,10 +504,11 @@ if (import.meta.client) {
 }
 
 const homeAsyncData = useAsyncData('homepage', async () => {
-  const [homepage, stays, crafts] = await Promise.all([
+  const [homepage, stays, crafts, foodFallback] = await Promise.all([
     apiFetch<any>('/api/homepage'),
     apiFetch<{ entities?: Entity[]; total?: number }>('/api/entities?type=accommodation&limit=4').catch(() => ({ entities: [], total: 0 })),
     apiFetch<{ entities?: Entity[]; total?: number }>('/api/entities?type=craft_village&limit=4').catch(() => ({ entities: [], total: 0 })),
+    apiFetch<{ entities?: Entity[] }>('/api/entities?type=restaurant,cafe,dish&limit=8').catch(() => ({ entities: [] })),
   ])
   return {
     ...homepage,
@@ -515,12 +516,14 @@ const homeAsyncData = useAsyncData('homepage', async () => {
     staysTotal: typeof stays?.total === 'number' ? stays.total : 0,
     crafts: crafts?.entities || [],
     craftsTotal: typeof crafts?.total === 'number' ? crafts.total : 0,
+    foodFallback: foodFallback?.entities || [],
   }
 })
 const { data: homeData, error: homeError, pending: homePending, refresh: refreshHome } = homeAsyncData
 
 const experiences = computed<Entity[]>(() => homeData.value?.experiences || [])
 const topDishes = computed<Entity[]>(() => homeData.value?.top_dishes || [])
+const foodFallbackEntities = computed<Entity[]>(() => homeData.value?.foodFallback || [])
 const productsAll = computed<Entity[]>(() => homeData.value?.products || [])
 const staysAll = computed<Entity[]>(() => homeData.value?.stays || [])
 const craftsAll = computed<Entity[]>(() => homeData.value?.crafts || [])
@@ -567,7 +570,11 @@ const visualHubs = computed(() => {
   const staysCount = Number(homeData.value?.staysTotal || 0)
 
   const placesSample = experiences.value.find(e => !isOcopTagged(e) && resolveEntityThumb(e).url) || experiences.value[0]
-  const foodSample = topDishes.value.find(e => resolveEntityThumb(e).url) || topDishes.value[0]
+  const foodSample = topDishes.value.find(e => resolveEntityThumb(e).url)
+    || foodFallbackEntities.value.find(e => resolveEntityThumb(e).url)
+    || productsAll.value.find(e => resolveEntityThumb(e).url)
+    || topDishes.value[0]
+    || foodFallbackEntities.value[0]
   const ocopSample = productsAll.value.find(e => resolveEntityThumb(e).url) || productsAll.value[0]
   const staySample = staysAll.value.find(e => resolveEntityThumb(e).url) || staysAll.value[0]
 

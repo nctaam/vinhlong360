@@ -643,7 +643,7 @@ describe('UserCP regressions', () => {
     const page = src('pages/index.vue')
     const homeCss = src('assets/css/home-nocturne.css')
     expect(page).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
-    expect(page).toContain('Tìm điểm đến, món ngon, đặc sản OCOP, lịch trình…')
+    expect(page).toContain('Tìm điểm đến, đặc sản, lịch trình…')
     expect(page).toContain('home-hero')
     expect(page).toContain('home-section')
     expect(page).toContain('home-utilities')

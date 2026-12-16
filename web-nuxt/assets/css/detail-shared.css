@@ -86,7 +86,18 @@ a.hl-action[href^="https://zalo"]:hover { background: var(--brand-zalo-hover); }
 @media (max-width: 480px) { #mapContainer { height: 300px; } }
 
 /* Responsive overrides */
-@media (max-width: 840px) { .breadcrumb { padding: var(--space-3) var(--space-4) 0; } }
+@media (max-width: 840px) {
+  .breadcrumb { padding: var(--space-3) var(--space-4) 0; }
+  .breadcrumb ol {
+    flex-wrap: wrap;
+    row-gap: 0;
+    overflow-x: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .breadcrumb li { max-width: 100%; }
+  .breadcrumb li:last-child { white-space: normal; overflow-wrap: anywhere; }
+}
 @media (max-width: 480px) { .highlights { margin: 0 0 var(--space-4); gap: var(--space-1); } }
 
 /* Reduced-motion overrides */

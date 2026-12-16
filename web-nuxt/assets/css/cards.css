@@ -27,27 +27,20 @@
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
-@supports (grid-template-rows: subgrid) {
-  .grid:not(.list-view) > .card,
-  .home-featured-grid > .card {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    gap: 0;
-  }
-  .grid:not(.list-view) > .catalog-result-item {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    gap: 0;
-  }
-  .grid:not(.list-view) > .catalog-result-item > .card {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    gap: 0;
-  }
+.grid:not(.list-view) > .catalog-result-item,
+.catalog-result-surface:not(.list-view) > .catalog-result-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.grid:not(.list-view) > .catalog-result-item > .card,
+.catalog-result-surface:not(.list-view) > .catalog-result-item > .card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: auto;
 }
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
@@ -59,6 +52,8 @@
 
 .cover {
   height: 96px;
+  flex-shrink: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,6 +88,8 @@
 
 .cover-img {
   position: relative;
+  flex-shrink: 0;
+  width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
   overflow: hidden;

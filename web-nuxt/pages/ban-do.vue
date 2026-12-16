@@ -533,6 +533,9 @@ useHead(() => {
   border-top: none;
 }
 @media (max-width: 768px) {
+  .page :deep(.map-list-surface[data-panel='map'] .maplibregl-ctrl-top-right) {
+    top: 64px;
+  }
   .map-floating-thumb-dock {
     position: fixed;
     bottom: calc(var(--shell-public-bottom-nav-reserved-height) + var(--space-2));
