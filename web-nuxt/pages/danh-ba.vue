@@ -8,7 +8,7 @@
     </header>
 
     <!-- 24/7 Emergency Tourism Rescue Hotlines (Authoritative Priority Layout) -->
-    <section class="block dir-emergency emergency-hotline-strip reveal" aria-labelledby="dir-emergency-title" data-dir-emergency>
+    <section class="block dir-emergency emergency-hotline-strip" aria-labelledby="dir-emergency-title" data-dir-emergency>
       <div class="section-head dir-emergency-head">
         <div class="dir-emergency-badge">
           <IconLine name="shield" aria-hidden="true" />
@@ -88,7 +88,7 @@
     </section>
 
     <!-- Monocle Gazetteer Segmented Navigation -->
-    <section class="block gazetteer-nav-block reveal">
+    <section class="block gazetteer-nav-block">
       <div class="section-head gazetteer-head">
         <h2>Tra cứu danh bạ địa phương</h2>
         <p class="gazetteer-dek">
@@ -121,7 +121,7 @@
     <section
       v-if="activeGazetteerTab === 'artisans'"
       id="gazetteer-panel-artisans"
-      class="block gazetteer-panel reveal"
+      class="block gazetteer-panel"
       role="tabpanel"
       aria-label="Nghệ nhân & Làng nghề truyền thống"
     >
@@ -171,7 +171,7 @@
     <section
       v-if="activeGazetteerTab === 'orchards'"
       id="gazetteer-panel-orchards"
-      class="block gazetteer-panel reveal"
+      class="block gazetteer-panel"
       role="tabpanel"
       aria-label="Chủ vườn & Cây ăn trái địa phương"
     >
@@ -221,7 +221,7 @@
     <section
       v-if="activeGazetteerTab === 'piers'"
       id="gazetteer-panel-piers"
-      class="block gazetteer-panel reveal"
+      class="block gazetteer-panel"
       role="tabpanel"
       aria-label="Bến phà & Bến tàu du lịch"
     >
@@ -271,7 +271,7 @@
     <section
       v-if="activeGazetteerTab === 'facilities'"
       id="gazetteer-panel-facilities"
-      class="block gazetteer-panel reveal"
+      class="block gazetteer-panel"
       role="tabpanel"
       :aria-label="`Cơ quan hành chính ${PROVINCE_CONFIG.identity.wardCount} xã/phường`"
     >
@@ -283,7 +283,7 @@
       </EmptyState>
 
       <!-- Region quick-picks -->
-      <section v-if="!placesError" class="block band reveal">
+      <section v-if="!placesError" class="block band">
         <div class="section-head">
           <h3 class="sediment-head">Địa bàn tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</h3>
         </div>
@@ -303,17 +303,17 @@
       </section>
 
       <!-- Ward picker -->
-      <section ref="wardSection" class="block reveal">
+      <section ref="wardSection" class="block">
         <label class="ward-pick">
           <span class="control-label">Chọn xã, phường ({{ PROVINCE_CONFIG.identity.wardCount }} xã/phường toàn tỉnh):</span>
           <select v-model="wardId" aria-label="Chọn xã/phường">
-            <option value="">— Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường —</option>
-            <optgroup v-for="g in filteredGroups" :key="g.area" :label="`${PROVINCE_CONFIG.identity.provinceFullName} — ${g.label}`">
+            <option value="">Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường</option>
+            <optgroup v-for="g in filteredGroups" :key="g.area" :label="`${PROVINCE_CONFIG.identity.provinceFullName} - ${g.label}`">
               <option v-for="w in g.wards" :key="w.id" :value="w.id">{{ w.name }}</option>
             </optgroup>
           </select>
         </label>
-        <p class="ward-caveat">Sau sáp nhập, toàn bộ {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường thuộc 1 tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất — thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
+        <p class="ward-caveat">Sau sáp nhập, toàn bộ {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường thuộc 1 tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất, thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
       </section>
 
       <p class="sr-only" role="status" aria-live="polite">{{ statusAnnouncement }}</p>
@@ -649,7 +649,7 @@ useHead(() => ({
 </script>
 
 <style scoped>
-.dir-page { max-width: 960px; margin-inline: auto; }
+.dir-page { max-width: var(--maxw); margin-inline: auto; }
 .empty-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-4); color: var(--muted); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-surface); }
 .empty-hint-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: var(--radius-surface); background: var(--bg-warm); color: var(--color-brand); font-size: 1.75rem; line-height: 1; margin-bottom: var(--space-1); }
 .empty-hint-title { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.3; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
@@ -909,7 +909,8 @@ useHead(() => ({
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);

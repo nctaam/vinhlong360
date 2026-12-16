@@ -104,7 +104,7 @@
     </div>
 
     <!-- Editorial (placed below route cards so users scan visual routes first) -->
-    <section v-once class="page-article reveal">
+    <section v-once class="page-article">
       <div class="sediment-head route-article-head"><h2>Tự khám phá Vĩnh Long bằng xe máy hoặc ô tô</h2></div>
       <p>Các tuyến đường dưới đây được xây dựng cho người muốn <strong>tự đi</strong> mà không cần tour hay hướng dẫn viên. Mỗi tuyến ghi rõ khoảng cách, thời gian di chuyển và các điểm dừng theo thứ tự hợp lý. Đường liên vùng kết nối giữa các xã, phường của tỉnh Vĩnh Long phần lớn là đường nhựa tốt, phù hợp cả xe máy lẫn ô tô 4-7 chỗ.</p>
       <p>Nếu đi xe máy, ưu tiên khởi hành sáng sớm (trước 7h) để tránh nắng và tận dụng ánh sáng đẹp. Nên mang theo áo mưa vì vùng này hay có mưa rào chiều, đặc biệt từ tháng 6 đến tháng 11. Đường vào các làng nghề đôi khi hẹp và dốc cầu, cần chạy chậm khi qua khu dân cư.</p>
@@ -575,7 +575,7 @@ useHead(() => {
 .dark .route-header { background: rgba(var(--white-rgb), .02); color: var(--ink); }
 .dark .route-card:hover { box-shadow: var(--shadow-card-hover, var(--shadow-lg)); border-color: color-mix(in srgb, var(--alluvial-gold) 40%, var(--border-liquid-glass)); }
 .dark .route-body p { color: rgba(var(--white-rgb),.85); }
-.dark .rail-text span { color: rgba(var(--white-rgb),.55); }
+.dark .rail-text span { color: var(--color-text-muted); }
 .dark .rail-dot { background: var(--card); box-shadow: 0 0 0 2px var(--rail-tone, var(--color-action)) inset, 0 1px 3px rgba(var(--black-rgb),.4); }
 .dark .route-season-tag { background: rgba(var(--color-action-rgb), .16); border-color: rgba(var(--color-action-rgb), .3); }
 .dark .route-season-tag:hover { background: rgba(var(--color-action-rgb), .24); }

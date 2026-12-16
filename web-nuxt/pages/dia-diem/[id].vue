@@ -205,9 +205,9 @@
           <div class="facts-card">
             <section class="fact-group">
               <h3 class="fg-label">Tổng quan</h3>
-              <div class="fact-evidence">
-                <SourceMark :tier="trustTier" :source-title="trustSourceTitle" :source-url="trustSourceUrl || undefined" :verified-at="trustVerifiedAt" compact />
-                <FreshnessLine :status="trustFreshnessStatus" :updated-label="trustUpdatedLabel" />
+              <div v-if="hasSourceMark || hasFreshnessLine" class="fact-evidence">
+                <SourceMark v-if="hasSourceMark" :tier="trustTier" :source-title="trustSourceTitle" :source-url="trustSourceUrl || undefined" :verified-at="trustVerifiedAt" compact />
+                <FreshnessLine v-if="hasFreshnessLine" :status="trustFreshnessStatus" :updated-label="trustUpdatedLabel" />
               </div>
               <dl>
                 <div class="fact">
@@ -394,7 +394,7 @@
               v-for="m in 12"
               :key="m"
               :class="['ms-cell', { on: entity.season?.months?.includes(m), peak: entity.season?.peak?.includes(m) }]"
-              :aria-label="`Tháng ${m}${entity.season?.peak?.includes(m) ? ' — rộ nhất' : entity.season?.months?.includes(m) ? ' — có mùa' : ''}`"
+              :aria-label="`Tháng ${m}${entity.season?.peak?.includes(m) ? ': rộ nhất' : entity.season?.months?.includes(m) ? ': có mùa' : ''}`"
             >T{{ m }}</span>
           </div>
           <div class="ms-legend">
@@ -441,6 +441,38 @@
             <template #fallback><div class="detail-skeleton"><div class="sk-grid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div></div></template>
           </ClientOnly>
         </NuxtErrorBoundary>
+
+        <!-- Nối tuyến thông minh: gợi ý điểm dừng liền kề thuận đường -->
+        <section v-if="smartPairingStops.length" class="smart-pairing-block" aria-labelledby="smart-pairing-heading">
+          <div class="smart-pairing-head">
+            <div>
+              <h2 id="smart-pairing-heading" class="sediment-head">Nối tuyến thông minh</h2>
+              <p class="smart-pairing-sub">Gợi ý điểm dừng liền kề thuận đường để ghép lịch trình.</p>
+            </div>
+            <NuxtLink :to="planAddUrl" class="smart-pairing-cta">
+              <IconLine name="route" aria-hidden="true" /> Ghép lịch trình
+            </NuxtLink>
+          </div>
+          <div class="smart-pairing-grid">
+            <NuxtLink v-for="stop in smartPairingStops" :key="stop.id" :to="entityPath(stop.id)" class="smart-pair-card">
+              <span class="smart-pair-thumb">
+                <NuxtImg v-if="stop.thumbUrl && isRemoteUrl(stop.thumbUrl)" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" sizes="64px" loading="lazy" decoding="async" />
+                <img v-else-if="stop.thumbUrl" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" loading="lazy" decoding="async" />
+                <span v-else class="smart-pair-placeholder" aria-hidden="true" :style="{ backgroundImage: generateCategoryPlaceholder(stop.id, stop.cat) }">
+                  <span class="smart-pair-glyph" v-html="generateCategoryIcon(stop.cat)"></span>
+                </span>
+              </span>
+              <span class="smart-pair-body">
+                <span class="smart-pair-meta">
+                  <span class="smart-pair-type">{{ stop.typeLabel }}</span>
+                  <span v-if="stop.distanceKm !== null" class="smart-pair-dist">{{ stop.distanceKm }} km</span>
+                </span>
+                <strong class="smart-pair-title">{{ stop.name }}</strong>
+                <span v-if="stop.placeName" class="smart-pair-place">{{ stop.placeName }}</span>
+              </span>
+            </NuxtLink>
+          </div>
+        </section>
 
         <!-- Relationships belong after the full narrative and recommendation flow. -->
         <DetailRelationships
@@ -550,6 +582,7 @@ import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
 import SourceTrustDrawer from '~/components/SourceTrustDrawer.vue'
 import { useDetailHeroTransition } from '~/composables/useDetailHeroTransition'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 interface LaunchEntityCarrier extends Entity {
   readonly __launchGeneration: number
@@ -683,6 +716,17 @@ const [
 const galleryDescriptors = computed(() => currentGalleryDescriptors(galleryCarrier.value, id.value))
 const galleryPartial = computed(() => galleryCarrier.value?.requestId === id.value && galleryCarrier.value.failed)
 
+const { data: nearbyPairingRes } = await useAsyncData(
+  computed(() => `smart-pair-${id.value}`),
+  async () => {
+    const area = entity.value?.place_area
+    if (!area) return []
+    const res = await apiFetch<{ entities?: Entity[] }>(`/api/entities?area=${encodeURIComponent(area)}&limit=24`).catch(() => null)
+    return (res?.entities || []).map(item => ({ id: item.id, name: item.name, type: item.type, place_name: item.place_name || '', coordinates: item.coordinates || null, thumbUrl: describeEntityImages(item)[0]?.url || null }))
+  },
+  { watch: [id], deep: false },
+)
+
 async function refreshGallery() {
   await refreshGalleryData()
 }
@@ -764,7 +808,7 @@ function createPlaceholderDescriptor(): Readonly<ImageDescriptor> {
   const name = entity.value?.name || 'Địa điểm'
   return Object.freeze({
     url: null,
-    alt: `${name} — chưa có ảnh riêng`,
+    alt: `${name}: chưa có ảnh riêng`,
     source_class: 'placeholder',
     source_kind: 'generated-placeholder',
     disclosure_key: 'entity-placeholder',
@@ -814,11 +858,46 @@ const heroPlaceholderBg = computed(() =>
 // Oversized off-centre category motif glyph (same watermark system as EntityHeroPlaceholder)
 // so the no-photo hero reads as an intentional editorial cover, not a bare gradient.
 const heroMotifSvg = computed(() => generateCategoryIcon(typeMeta.value.cat))
-// Editorial dateline eyebrow: localized region display name only (never leak raw hyphenated slugs).
 const heroDateline = computed(() => {
   const area = entity.value ? getEntityArea(entity.value) : ''
   const localized = AREA_META[area]?.name || ''
-  return localized && localized !== entity.value?.place_name ? localized : ''
+  if (!localized || PROVINCE_CONFIG.areas.legacyRegionLabels.includes(localized)) return ''
+  return localized !== entity.value?.place_name && !entity.value?.place_name ? localized : ''
+})
+
+const smartPairingStops = computed(() => {
+  if (!entity.value) return []
+  const nearbyList = nearbyPairingRes.value || []
+  const nearbyMap = new Map(nearbyList.map(item => [item.id, item]))
+  const baseCoords = normalizeCoords(entity.value.coordinates)
+  const seen = new Set<string>([entity.value.id])
+  const out: Array<{ id: string; name: string; typeLabel: string; cat: string; placeName: string; thumbUrl: string | null; distanceKm: number | null }> = []
+  const distTo = (coords: unknown, rawKm?: number) => {
+    if (typeof rawKm === 'number' && Number.isFinite(rawKm)) return Math.round(rawKm * 10) / 10
+    const pt = baseCoords && coords ? normalizeCoords(coords as Parameters<typeof normalizeCoords>[0]) : null
+    if (!baseCoords || !pt) return null
+    const toRad = (deg: number) => (deg * Math.PI) / 180
+    const s = Math.sin(toRad(pt[0] - baseCoords[0]) / 2) ** 2 + Math.cos(toRad(baseCoords[0])) * Math.cos(toRad(pt[0])) * Math.sin(toRad(pt[1] - baseCoords[1]) / 2) ** 2
+    return Math.round(2 * 6371 * Math.asin(Math.sqrt(s)) * 10) / 10
+  }
+  const pushStop = (item: { id: string; name: string; type?: string; placeName?: string; thumbUrl?: string | null; distanceKm?: number | null }) => {
+    if (!item.id || !item.name || seen.has(item.id) || out.length >= 4) return
+    seen.add(item.id)
+    const meta = (item.type && TYPE_META[item.type]) || { icon: 'pin', label: 'Địa điểm', cat: 'place' }
+    out.push({ id: item.id, name: item.name, typeLabel: meta.label, cat: meta.cat || 'place', placeName: item.placeName || '', thumbUrl: item.thumbUrl || null, distanceKm: item.distanceKm ?? null })
+  }
+  for (const rel of entity.value.relationships || []) {
+    if (out.length >= 4) break
+    const otherId = rel.other_id ?? (rel.source_id === entity.value.id ? rel.target_id : rel.source_id)
+    if (!otherId || seen.has(otherId) || (rel.rel_type === 'near' && (typeof rel.distance_km !== 'number' || rel.distance_km > 50))) continue
+    const enriched = nearbyMap.get(otherId)
+    pushStop({ id: otherId, name: rel.other_name || enriched?.name || '', type: rel.other_type || enriched?.type, placeName: enriched?.place_name || '', thumbUrl: enriched?.thumbUrl || null, distanceKm: distTo(enriched?.coordinates, rel.distance_km) })
+  }
+  for (const cand of [...nearbyList].filter(item => !seen.has(item.id)).sort((a, b) => Number(b.type !== entity.value?.type) - Number(a.type !== entity.value?.type))) {
+    if (out.length >= 4) break
+    pushStop({ id: cand.id, name: cand.name, type: cand.type, placeName: cand.place_name, thumbUrl: cand.thumbUrl, distanceKm: distTo(cand.coordinates) })
+  }
+  return out
 })
 const atAGlanceHours = computed(() => entity.value?.attributes?.hours || '')
 const atAGlanceFee = computed(() => entity.value?.attributes?.admission || entity.value?.attributes?.fee || '')
@@ -952,8 +1031,19 @@ const trustSourceTitle = computed(() => sourceFreshness.value?.source_title || e
 // làm một là để ngày sửa nội dung trông như bằng chứng kiểm chứng.
 const trustUpdatedAt = computed(() => sourceFreshness.value?.updated_at || entity.value?.updatedAt || '')
 const trustVerifiedAt = computed(() => sourceFreshness.value?.verified_at || entity.value?.quality?.verified_at || '')
-const trustUpdatedLabel = computed(() => trustUpdatedAt.value ? formatDateVN(trustUpdatedAt.value) : 'Chưa rõ')
+const trustUpdatedLabel = computed(() => trustUpdatedAt.value ? formatDateVN(trustUpdatedAt.value) : '')
 const trustFreshnessStatus = computed(() => resolveFreshnessStatus(sourceFreshness.value?.freshness_status))
+const hasValidVerifiedDate = computed(() => {
+  const raw = trustVerifiedAt.value.trim()
+  return /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(raw) && Number.isFinite(Date.parse(raw))
+})
+const hasSourceMark = computed(() =>
+  trustTier.value !== 'unknown'
+  && (trustTier.value !== 'verified' || (hasValidVerifiedDate.value && Boolean(trustSourceTitle.value.trim()) && safeUrl(trustSourceUrl.value) !== '#')),
+)
+const hasFreshnessLine = computed(() =>
+  trustFreshnessStatus.value !== 'unknown' || Boolean(trustUpdatedAt.value),
+)
 const trustNote = computed(() => {
   if (trustFreshnessStatus.value === 'fresh') return 'Thông tin này có tín hiệu cập nhật gần đây.'
   if (trustFreshnessStatus.value === 'aging') return 'Thông tin vẫn dùng được nhưng nên kiểm tra lại nếu bạn sắp đi.'

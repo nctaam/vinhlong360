@@ -12,7 +12,7 @@
 
       <div class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" role="search" aria-label="Tìm kiếm địa điểm">
         <div class="search-input-wrap" role="combobox" :aria-expanded="showSuggestions" aria-haspopup="listbox" aria-owns="search-suggestions">
-          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, món ngon, đặc sản, làng nghề…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
+          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, món ngon, đặc sản…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
           <div v-if="sugLoading" class="sug-loading" aria-hidden="true"><span class="spinner spinner-xs"></span></div>
           <Transition name="sug-fade">
             <ul v-if="showSuggestions && suggestions.length" id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Gợi ý tìm kiếm">
@@ -32,8 +32,8 @@
         <button type="button" class="btn btn-primary" data-color-role="action-primary" @click="doSearch">Tìm</button>
       </div>
 
-      <div class="search-quick-culture" role="group" aria-label="Gợi ý tìm kiếm nhanh">
-        <span class="sqc-label">Gợi ý nhanh:</span>
+      <div class="search-quick-culture" role="group" aria-label="Tìm kiếm phổ biến">
+        <span class="sqc-label">Tìm kiếm phổ biến:</span>
         <div class="sqc-chips">
           <button
             v-for="chip in quickSearchChips"
@@ -114,7 +114,7 @@
       </template>
 
       <!-- Cũng có trong cộng đồng: người dùng + bài viết, thứ yếu so với kết quả địa điểm -->
-      <section v-if="userResults.length || postResults.length" class="block search-section-secondary reveal">
+      <section v-if="userResults.length || postResults.length" class="block search-section-secondary">
         <div class="section-head sediment-head"><h2>Cũng có trong cộng đồng</h2></div>
         <div v-if="userResults.length" class="people-list">
           <NuxtLink v-for="u in userResults" :key="u.id" :to="userPath(u.username || u.id)" class="person-chip">
@@ -188,22 +188,6 @@
 
     <!-- Trước khi gõ: tầng khám phá — trọng tâm thật sự của trang này -->
     <template v-if="!q">
-      <!-- Row A: Tìm kiếm phổ biến -->
-      <section class="block reveal">
-        <div class="section-head sediment-head"><h2>Tìm kiếm phổ biến</h2></div>
-        <div class="scroll-row trending-row">
-          <button
-            v-for="(chip, i) in trendingChips"
-            :key="i"
-            type="button"
-            class="trending-chip"
-            @click="goTrending(chip)"
-          >
-            <span>{{ chip }}</span>
-          </button>
-        </div>
-      </section>
-
       <!-- Row B: gợi ý đáng chú ý — recommendation engine sẵn có (context hợp lệ, không tự chế) -->
       <NuxtErrorBoundary>
         <ClientOnly>
@@ -213,7 +197,7 @@
 
       <!-- Row C: Tiếp tục nơi bạn dừng lại — filmstrip, không phải lưới phẳng -->
       <ClientOnly>
-        <section v-if="recentItems.length" class="block reveal">
+        <section v-if="recentItems.length" class="block">
           <div class="section-head sediment-head"><h2>Tiếp tục nơi bạn dừng lại</h2></div>
           <div class="scroll-row recent-filmstrip">
             <NuxtLink v-for="(r, index) in recentItems" :key="r.id" :to="entityPath(r.id)" class="recent-card">
@@ -231,7 +215,7 @@
       </ClientOnly>
 
       <!-- Row D: Khám phá theo chủ đề — glyph thay emoji, cùng ngôn ngữ với EntityCard -->
-      <section class="block reveal">
+      <section class="block">
         <div class="section-head sediment-head"><h2>Khám phá theo chuyên mục</h2></div>
         <div class="quick-picks">
           <NuxtLink v-for="qp in quickPicks" :key="qp.to" :to="qp.to" class="quick-pick">
@@ -338,19 +322,6 @@ const quickSearchChips = [
 function selectQuickSearch(term: string) {
   searchInput.value = term
   doSearch()
-}
-
-const trendingChips = [
-  'bún nước lèo',
-  'vườn trái cây',
-  'homestay vườn dừa',
-  'chợ nổi Trà Ôn',
-  'dừa sáp Cầu Kè',
-  'đờn ca tài tử',
-]
-function goTrending(term: string) {
-  trackSearch(term, { context: 'search_trending' })
-  navigateTo(`/tim-kiem?q=${encodeURIComponent(term)}`)
 }
 
 // Row D — "Khám phá theo chủ đề": cat khớp CATEGORY_HUE/generateCategoryIcon để
@@ -493,7 +464,7 @@ const typeBreakdown = computed(() => {
 // Narrator's-voice strap-line — reframes the SERP meta line as a curated sentence.
 // Built purely from typeBreakdown (real data), never invented counts.
 function pluralLabel(label: string, count: number) {
-  return `${count} ${label.toLowerCase()}`
+  return `${count} ${label.toLowerCase().replace(/\bocop\b/g, 'OCOP')}`
 }
 const resultStrapLine = computed(() => {
   const n = results.value.length
@@ -789,21 +760,18 @@ useHead(() => {
   .search-row-hero .search-input-wrap input { font-size: var(--text-base); }
 }
 
-/* Row A: trending chips — reuses .scroll-row (catalog.css) for snap + edge-mask. */
-.trending-chip {
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  flex: 0 0 auto; padding: var(--space-2) var(--space-4);
-  background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-full);
-  font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--ink);
-  cursor: pointer; white-space: nowrap;
-  transition: border-color .25s var(--ease-out), transform .25s var(--ease-out-expo), background .25s var(--ease-out);
+/* Ensure embedded MapListSurface map canvas keeps explicit height */
+.page :deep(.map-list-surface__map-pane) {
+  min-height: 560px;
+  height: clamp(500px, 68dvh, 720px);
 }
-.trending-chip:hover { border-color: var(--color-action); transform: translateY(-1px); background: var(--color-action-surface); }
-.trending-chip:active { transform: scale(.97); transition-duration: .08s; }
-.trending-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.trending-row > * { flex: 0 0 auto; }
-.dark .trending-chip { background: var(--bg-alt); }
-.dark .trending-chip:hover { background: var(--color-action-surface); }
+.page :deep(.map-list-surface__map) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
 
 /* Grid results stagger */
 .grid { animation: fadeInGrid .4s var(--ease-out) both; }
@@ -864,8 +832,6 @@ useHead(() => {
   .recent-card:hover { transform: none; }
   .recent-card:active { transform: none; }
   .grid { animation: none; opacity: 1; transform: none; }
-  .trending-chip:hover { transform: none; }
-  .trending-chip:active { transform: none; }
   .sqc-btn:active { transform: none; }
   .zrhs-card:hover { transform: none; }
 }

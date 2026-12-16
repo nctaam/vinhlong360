@@ -26,7 +26,7 @@
           <button type="button" class="btn btn-sm btn-ghost" @click="clearRouteStops">Xem toàn bộ bản đồ</button>
         </span>
       </div>
-      <div class="controls map-filters reveal">
+      <div class="controls map-filters">
         <FilterChips
           :filters="typeFilterOptions"
           :model-value="activeTypeArray"
@@ -474,6 +474,37 @@ useHead(() => {
   align-items: stretch;
   flex-wrap: nowrap;
   overflow: visible;
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}
+.controls.map-filters :deep(.fc-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.page :deep(.map-list-surface__map-pane) {
+  min-height: 560px;
+  height: clamp(500px, 68dvh, 720px);
+}
+.page :deep(.map-list-surface__map) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
+.page :deep(.map-locator-marker) {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .page :deep(.map-list-surface[data-panel='map'] .map-list-surface__map-pane) {
+    min-height: min(68dvh, 620px);
+    height: min(68dvh, 620px);
+  }
+  .page :deep(.map-list-surface[data-panel='map'] .map-list-surface__map) {
+    min-height: 420px;
+  }
 }
 .controls.map-filters .result-meta {
   white-space: normal;

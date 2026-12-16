@@ -46,7 +46,7 @@
       </ClientOnly>
     </div>
 
-    <section v-show="activeModeTab === 'builder'" class="block" aria-label="Trình lập lịch trình tự động">
+    <section v-show="activeModeTab === 'builder'" class="itin-builder-section" aria-label="Trình lập lịch trình tự động">
       <ClientOnly>
         <PlannerSmartStudio ref="smartStudioRef" @saved-count="savedSmartCount = $event" />
         <template #fallback>
@@ -59,7 +59,7 @@
 
     <!-- Đã lưu (client-only, từ localStorage) -->
     <ClientOnly>
-      <section v-if="count > 0" class="block saved-section reveal">
+      <section v-if="count > 0" class="block saved-section">
         <div class="section-head">
           <h2><IconLine name="heart" /> Đã lưu <span class="saved-count">({{ count }})</span></h2>
           <button type="button" class="btn btn-sm btn-ghost danger" @click="clearAll">Xóa tất cả</button>
@@ -81,7 +81,7 @@
     </ClientOnly>
 
     <!-- NEW: pace picker — "how much time do you have" before "which province" -->
-    <section class="block band reveal">
+    <section class="block band itin-pace-band">
       <div class="section-head">
         <h2>Chọn theo thời lượng</h2>
       </div>
@@ -105,7 +105,7 @@
          khu vực duy nhất. countByArea giữ (hero areaCounts dùng). -->
 
     <!-- Suggested itineraries -->
-    <section ref="gridSection" class="block reveal">
+    <section ref="gridSection" class="block">
       <div v-if="Object.keys(CURRENT_AREA_META).length > 1 || areaFilter !== 'all' || paceFilter !== 'all'" class="controls">
         <div v-if="Object.keys(CURRENT_AREA_META).length > 1" class="chip-row" role="group" aria-label="Lọc theo khu vực">
           <button type="button" :class="['chip', { active: areaFilter === 'all' }]" :aria-pressed="areaFilter === 'all'" @click="areaFilter = 'all'">Tất cả</button>
@@ -173,7 +173,7 @@
     </div>
 
     <!-- Editorial (placed below itinerary shelves so visual cards appear first) -->
-    <section v-once class="page-article reveal">
+    <section v-once class="page-article">
       <h2 class="sediment-head">Lịch trình có sẵn, đi ngay không cần lên kế hoạch</h2>
       <p>Mỗi lịch trình được xây dựng từ thông tin thực tế, sắp xếp các điểm đến hợp lý về khoảng cách và thời gian. Bạn chỉ cần chọn lịch trình phù hợp với số ngày đi, sở thích (văn hóa, ẩm thực, thiên nhiên) và phương tiện (xe máy, ô tô, xuồng). Mỗi điểm dừng đều có giờ mở cửa, giá tham khảo và lưu ý di chuyển.</p>
       <p>Bạn có thể kết hợp nhiều lịch trình hoặc tùy chỉnh bằng cách bỏ bớt điểm dừng, thêm điểm mới và đổi thứ tự. Tất cả lịch trình đều miễn phí và có thể lưu vào tài khoản để xem lại khi di chuyển.</p>
@@ -293,7 +293,7 @@ const paceShelves = computed(() => {
 const emptyMessage = computed(() => {
   const meta = AREA_META[areaFilter.value as keyof typeof AREA_META]
   const regionName = meta?.name || 'Khu vực này'
-  return `${regionName} chưa có lịch trình gợi ý, nhưng các vùng khác đang chờ bạn khám phá — hoặc tự tạo một lịch trình riêng theo sở thích.`
+  return `${regionName} chưa có lịch trình gợi ý, nhưng các vùng khác đang chờ bạn khám phá hoặc bạn có thể tự tạo một lịch trình riêng theo sở thích.`
 })
 
 const itineraryCollectionSchema = computed(() => {
@@ -358,7 +358,11 @@ useHead(() => ({
   text-align: center;
   color: var(--muted);
 }
-.itin-mode-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin: var(--space-5) 0 var(--space-4); }
+.itin-mode-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin: var(--space-4) 0 var(--space-3); }
+.itin-builder-section { margin: 0 0 var(--space-6); padding: 0; }
+.itin-builder-section :deep(.builder-shell__top h2.ps-serif) { font-size: var(--text-lg); line-height: var(--leading-snug); }
+.samples-tab-panel .itin-pace-band { margin-block: var(--space-4); padding: var(--space-5); }
+.samples-tab-panel .itin-pace-band .section-head { margin-bottom: var(--space-3); }
 .day-arc-title { font-family: var(--font-editorial); }
 
 /* ── Pace chips — "how much time do you have," the first filter axis ── */

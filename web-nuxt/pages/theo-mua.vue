@@ -35,7 +35,7 @@
     <SkeletonGrid v-if="!data && !fetchError" :count="12" />
 
     <!-- Peak highlights (honor row) -->
-    <section ref="resultsSection" v-if="peakItems.length" class="block band reveal">
+    <section ref="resultsSection" v-if="peakItems.length" class="block band season-band">
       <div class="seasonal-banner peak-banner">
         <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
         <div>
@@ -43,13 +43,15 @@
           <p>Các địa điểm và đặc sản đang vào mùa chính trong tháng.</p>
         </div>
       </div>
-      <div class="scroll-row" role="region" aria-label="Cao điểm tháng này" tabindex="0">
+      <div class="scroll-row season-shelf-row" role="region" aria-label="Cao điểm tháng này" tabindex="0">
         <div
           v-for="(e, i) in peakItems" :key="e.id"
           class="season-item is-peak"
           :style="{ animationDelay: `${i * 50}ms` }"
         >
-          <span class="season-badge peak">Cao điểm</span>
+          <div class="season-item-head">
+            <span class="season-badge peak">Cao điểm</span>
+          </div>
           <EntityCard :entity="e" color-recipe="tri-region-v1" />
         </div>
       </div>
@@ -58,20 +60,22 @@
     <!-- Type sections -->
     <template v-for="(cat, ci) in typeSections" :key="cat.type">
       <div v-if="ci > 0" class="type-section-divider" aria-hidden="true" />
-      <section :class="['block', 'reveal', { band: ci % 2 === 0 }]">
+      <section :class="['block', { band: ci % 2 === 0, 'season-band': ci % 2 === 0 }]">
         <div class="section-head">
           <h2>{{ cat.label }}</h2>
           <span class="see-all-count">{{ cat.items.length }} mục</span>
         </div>
         <p class="section-desc">{{ cat.desc }}</p>
-        <div class="scroll-row" role="region" :aria-label="cat.label + ' đang mùa'" tabindex="0">
+        <div class="scroll-row season-shelf-row" role="region" :aria-label="cat.label + ' đang mùa'" tabindex="0">
           <div
-            v-for="(e, i) in cat.items.slice(0, 8)" :key="e.id"
+            v-for="(e, i) in cat.items.slice(0, 4)" :key="e.id"
             class="season-item"
             :style="{ animationDelay: `${i * 50}ms` }"
           >
-            <span v-if="isPeak(e)" class="season-badge peak">Cao điểm</span>
-            <span v-else class="season-badge">Đang mùa</span>
+            <div class="season-item-head">
+              <span v-if="isPeak(e)" class="season-badge peak">Cao điểm</span>
+              <span v-else class="season-badge">Đang mùa</span>
+            </div>
 
             <EntityCard :entity="e" color-recipe="tri-region-v1" />
           </div>
@@ -80,7 +84,7 @@
     </template>
 
     <!-- Per-type empty states (when data is loaded but a wedge type has nothing this month) -->
-    <section v-if="data && emptyTypes.length" class="block reveal">
+    <section v-if="data && emptyTypes.length" class="block">
       <div class="empty-type-grid">
         <div v-for="t in emptyTypes" :key="t.type" class="empty-type-card">
           <span class="empty-type-icon" aria-hidden="true"><IconLine :name="t.icon" /></span>
@@ -101,7 +105,7 @@
     </aside>
 
     <!-- Editorial -->
-    <section v-once class="page-article reveal">
+    <section v-once class="page-article">
       <div class="sediment-head"><h2>Khí hậu Vĩnh Long và du lịch theo mùa</h2></div>
       <p>Vùng đồng bằng sông Cửu Long có khí hậu nhiệt đới gió mùa với hai mùa rõ rệt. <strong>Mùa khô</strong> (tháng 12-4) trời nắng ấm, ít mưa, nhiệt độ 25-32°C, rất thuận tiện để đi lại, đạp xe xuyên vườn và tham quan làng nghề. <strong>Mùa mưa</strong> (tháng 5-11) có những cơn mưa rào buổi chiều nhưng sáng thường nắng đẹp, và đây là mùa trái cây rộ nhất.</p>
 
@@ -143,7 +147,7 @@
     </section>
 
     <!-- Full grid -->
-    <section v-if="ranked.length" class="block reveal">
+    <section v-if="ranked.length" class="block">
       <div class="sediment-head"><h2>Tất cả đang mùa</h2></div>
       <div class="grid">
         <div
@@ -151,8 +155,10 @@
           class="season-item"
           :style="{ animationDelay: `${Math.min(i, 11) * 50}ms` }"
         >
-          <span v-if="isPeak(e)" class="season-badge peak">Cao điểm</span>
-          <span v-else-if="isInSeason(e)" class="season-badge">Đang mùa</span>
+          <div class="season-item-head">
+            <span v-if="isPeak(e)" class="season-badge peak">Cao điểm</span>
+            <span v-else-if="isInSeason(e)" class="season-badge">Đang mùa</span>
+          </div>
           <EntityCard :entity="e" color-recipe="tri-region-v1" />
         </div>
       </div>
@@ -286,7 +292,7 @@ const visibleRanked = computed(() => ranked.value.slice(0, visibleCount.value))
 const inSeasonItems = computed(() => wedge.value.filter((e: Entity) => isInSeason(e)))
 const allPeakItems = computed(() => wedge.value.filter((e: Entity) => isPeak(e)))
 const peakCount = computed(() => allPeakItems.value.length)
-const peakItems = computed(() => allPeakItems.value.slice(0, 8))
+const peakItems = computed(() => allPeakItems.value.slice(0, 4))
 
 const typeStats = computed(() =>
   WEDGE_TYPES
@@ -338,11 +344,11 @@ function countByMonth(m: number) {
 
 const seasonalTideCue = computed(() => {
   const m = month.value
-  if (m >= 1 && m <= 3) return 'Mùa nước trong, gió chướng nhẹ — thuận tiện xuồng ghe cù lao'
+  if (m >= 1 && m <= 3) return 'Mùa nước trong, gió chướng nhẹ, thuận tiện xuồng ghe cù lao'
   if (m >= 4 && m <= 5) return 'Giao mùa nắng ấm, con nước ròng buổi sáng, nước lớn chiều tà'
-  if (m >= 6 && m <= 8) return 'Mùa mưa Nam Bộ, nước dâng đều — vườn cây ăn trái vào vụ chính'
-  if (m >= 9 && m <= 11) return 'Đỉnh lũ Mekong (nước nổi) — cá linh, điên điển tràn bờ sông'
-  return 'Nước giật rút chậm, gió bấc se lạnh — chuẩn bị làng hoa Tết'
+  if (m >= 6 && m <= 8) return 'Mùa mưa Nam Bộ, nước dâng đều, vườn cây ăn trái vào vụ chính'
+  if (m >= 9 && m <= 11) return 'Đỉnh lũ Mekong (nước nổi), cá linh và điên điển tràn bờ sông'
+  return 'Nước giật rút chậm, gió bấc se lạnh, chuẩn bị làng hoa Tết'
 })
 
 useSeoMeta({
@@ -470,36 +476,49 @@ useHead(() => {
   background: linear-gradient(to right, transparent, var(--line), transparent);
 }
 
-/* Signature: promote + premium peak banner glow */
-.peak-banner { position: relative; }
+/* Signature: compact seasonal band & non-overlapping inline badge */
+.season-band { padding-block: var(--space-5); margin-block: var(--space-4); }
+.peak-banner { position: relative; margin-top: 0; }
 .peak-banner::after {
   content: ''; position: absolute; inset: -1px; border-radius: inherit;
   background: radial-gradient(circle at 50% 0%, rgba(var(--color-brand-rgb), .08), transparent 80%);
   z-index: -1; pointer-events: none;
 }
+@media (min-width: 769px) {
+  .season-shelf-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    overflow: visible;
+    padding-inline: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .season-shelf-row > * { flex: initial; }
+}
 /* Stagger on month change / reveal */
-.season-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.season-item { position: relative; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.season-item-head { display: flex; align-items: center; min-height: 22px; }
 .scroll-row > .season-item,
 .grid > .season-item { animation: seasonItemIn .5s var(--ease-out-expo) both; }
 @keyframes seasonItemIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Badges — crisp high-contrast pill without GPU scroll blur */
+/* Badges — inline pill above card so it never collides with EntityCard .card-tag */
 .season-badge {
-  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 2;
-  background: rgba(var(--black-rgb), .82);
-  color: var(--text-on-dark, var(--white));
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   font-size: var(--text-2xs); font-weight: var(--weight-semibold);
   white-space: nowrap;
-  padding: 3px var(--space-3); border-radius: var(--radius-pill, 999px);
-  box-shadow: 0 1px 3px rgba(var(--black-rgb), .35), inset 0 1px 0 rgba(var(--white-rgb), .08);
+  padding: 2px var(--space-2); border-radius: var(--radius-pill, 999px);
 }
 .season-badge.peak {
   background: var(--color-action);
-  color: var(--color-on-action); font-weight: var(--weight-semibold);
-  box-shadow: 0 1px 3px rgba(var(--color-action-rgb), .4), inset 0 1px 0 rgba(var(--white-rgb), .25);
-  transition: transform .25s var(--ease-out);
+  color: var(--color-on-action); border-color: var(--color-action); font-weight: var(--weight-semibold);
 }
-.season-item:hover .season-badge.peak { transform: translateY(-1px); }
 
 /* Per-type empty states — Open Architectural Hairline Ledger */
 .empty-type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
