@@ -254,7 +254,15 @@ describe('Luồng người dùng: khám phá', () => {
   }
 
   it('đổi chế độ lọc thì danh sách đổi theo và có nút đặt lại rõ ràng', async () => {
-    backend = url => url.startsWith('/api/entities') ? { entities: [craft, stay], total: 2 } : {}
+    backend = (url) => {
+      if (!url.startsWith('/api/entities')) return {}
+      const u = new URL(url, 'http://localhost')
+      const typeParam = u.searchParams.get('type') || ''
+      const types = typeParam ? typeParam.split(',') : []
+      const all = [craft, stay]
+      const entities = types.length === 1 ? all.filter(e => e.type === types[0]) : all
+      return { entities, total: entities.length }
+    }
 
     const wrapper = await mountPage(TourismPage, '/du-lich', tourismStubs)
 
@@ -263,13 +271,15 @@ describe('Luồng người dùng: khám phá', () => {
     expect(browse.text()).toContain('Nhà vườn Cù Lao An Bình')
     expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
 
-    const typeSelect = wrapper.get<HTMLSelectElement>('select[aria-label="Lọc theo loại hình"]')
-    expect(typeSelect.element.value).toBe('all')
+    const craftPill = wrapper.findAll('.catalog-cat-pill').find(btn => btn.text().includes('Làng nghề'))!
+    expect(craftPill).toBeTruthy()
+    expect(craftPill.attributes('aria-pressed')).toBe('false')
 
-    await typeSelect.setValue('craft_village')
+    await craftPill.trigger('click')
     await flushUi()
 
     // Danh sách đổi theo…
+    expect(craftPill.attributes('aria-pressed')).toBe('true')
     expect(browse.text()).toContain('Làng gốm Mang Thít')
     expect(browse.text()).not.toContain('Nhà vườn Cù Lao An Bình')
     expect(wrapper.get('.catalog-result-count').text()).toContain('1 kết quả')

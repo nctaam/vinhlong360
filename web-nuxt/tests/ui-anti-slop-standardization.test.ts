@@ -966,7 +966,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/WhyThisDrawer.vue')).toContain('max-height: min(88dvh, 760px);')
     expect(readWeb('pages/403.vue')).toContain('min-height: min(72dvh, 760px);')
     expect(readWeb('pages/tao-lich-trinh.vue')).toContain('max-height: 50dvh;')
-    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('min-height: clamp(19rem, 44dvh, 30rem);')
+    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('class="catalog-head"')
+    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('<CatalogPagination')
     expect(readWeb('pages/lich-trinh/[id].vue')).toContain('height: clamp(240px, 50dvh, 400px);')
     expect(readWeb('pages/lich-trinh/[id].vue')).toContain('height: clamp(200px, 45dvh, 300px);')
 
@@ -1743,7 +1744,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(catalogCss).toContain('.catalog-head h1')
     expect(catalogCss).toContain('.catalog-sticky-bar')
     expect(readWeb('pages/dia-diem/index.vue')).not.toContain('areaFilterOptions')
-    expect(readWeb('pages/ocop.vue')).toContain('v-if="areaFilterOptions.length > 2"')
+    expect(readWeb('pages/ocop.vue')).not.toContain('areaFilterOptions')
     expect(readWeb('pages/le-hoi.vue')).toContain('v-if="allEvents.length > 0 && areaCounts.length > 1"')
     expect(readWeb('pages/tuyen-duong.vue')).toContain('v-if="Object.keys(CURRENT_AREA_META).length > 1"')
     expect(readWeb('pages/lich-trinh/index.vue')).not.toContain('124 xã, phường tỉnh Vĩnh Long')
@@ -1791,8 +1792,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(detailCss).not.toMatch(/\.detail-aside\s*\{[^}]*overflow-y:\s*auto/)
     expect(detailCss).toContain('body:has(.sticky-cta-bar) .detail-action-dock .action-dock__primary')
 
-    // 9. Area hero stats keep dark scrim in light mode (prevents 1.01:1 white-on-white) & route rail dots sit left of stop text
-    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('background: rgba(var(--black-rgb), .62);')
+    // 9. Area catalog uses clean .catalog-head without translucent dark scrim overlays & route rail dots sit left of stop text
+    expect(readWeb('pages/khu-vuc/[area].vue')).not.toContain('area-stats')
     expect(readWeb('pages/tuyen-duong.vue')).toContain('position: absolute; left: -31px; top: 1px;')
   })
 

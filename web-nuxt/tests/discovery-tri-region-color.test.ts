@@ -46,18 +46,22 @@ afterEach(async () => {
 
 describe('Discovery Clean Utility catalog behavior (du-lich)', () => {
   it('filters tourism entities cleanly via unified sticky bar without Spotlight, Interstitial, or card SourceMark clutter', async () => {
-    apiFetchMock.mockResolvedValue({
-      entities: [
-        {
-          id: 'craft-1',
-          type: 'craft_village',
-          name: 'Làng gốm',
-          summary: 'Một làng nghề ven sông với câu chuyện dài về đất, lửa và những gia đình còn giữ lò gốm đỏ.',
-          quality: { source_tier: 'official' },
-        },
-        { id: 'stay-1', type: 'accommodation', name: 'Nhà vườn', quality: { source_tier: 'verified' } },
-      ],
-      total: 2,
+    const items = [
+      {
+        id: 'craft-1',
+        type: 'craft_village',
+        name: 'Làng gốm',
+        summary: 'Một làng nghề ven sông với câu chuyện dài về đất, lửa và những gia đình còn giữ lò gốm đỏ.',
+        quality: { source_tier: 'official' },
+      },
+      { id: 'exp-1', type: 'experience', name: 'Nhà vườn', quality: { source_tier: 'verified' } },
+    ]
+    apiFetchMock.mockImplementation((url: unknown) => {
+      const u = new URL(String(url), 'http://localhost')
+      const typeParam = u.searchParams.get('type') || ''
+      const types = typeParam ? typeParam.split(',') : []
+      const filtered = types.length === 1 ? items.filter(e => e.type === types[0]) : items
+      return Promise.resolve({ entities: filtered, total: filtered.length })
     })
 
     const wrapper = await mountSuspended(TourismPage, { global: { stubs } })
@@ -72,15 +76,16 @@ describe('Discovery Clean Utility catalog behavior (du-lich)', () => {
     expect(wrapper.text()).not.toContain('Đã xác minh')
     expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
 
-    const typeSelect = wrapper.get<HTMLSelectElement>('select[aria-label="Lọc theo loại hình"]')
-    await typeSelect.setValue('accommodation')
-    await nextTick()
+    const expPill = wrapper.findAll('.catalog-cat-pill').find(btn => btn.text().includes('Trải nghiệm'))!
+    expect(expPill).toBeTruthy()
+    await expPill.trigger('click')
+    await flushUi()
     expect(wrapper.get('.catalog-result-count').text()).toContain('1 kết quả')
     expect(wrapper.text()).toContain('Nhà vườn')
     expect(wrapper.text()).not.toContain('Làng gốm')
 
     await wrapper.get('.catalog-reset-btn').trigger('click')
-    await nextTick()
+    await flushUi()
     expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
   })
 

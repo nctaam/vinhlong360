@@ -95,7 +95,8 @@ Legacy aliases (`from_id`, `to_id`, `type`) may be included during migration.
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/entities` | List entities (filters: type, area, q, month, limit, offset) |
+| GET | `/api/entities` | List entities (filters: type, facet_types, sub_category, area, q, month, season, ocop_only, ocop_min_star, sort, fields, include_facets, limit, offset) |
+| GET | `/api/entities/facets` | Public entity category, sub_category, and OCOP star facet counts |
 | GET | `/api/entities/{id}` | Entity detail with relationships, quality score, and mandatory `index_policy`; exact registered route is `no-store`, emits no validators, and never returns 304 |
 | GET | `/api/entities/{id}/relationships` | Paginated relationships |
 | GET | `/api/places` | List place entities (xã/phường/tỉnh) |
@@ -759,7 +760,8 @@ Publish uses the same privacy and conflict contract as update: missing and cross
 | GET | `/api/autocomplete` | `autocomplete` | Lightweight typeahead for entity name search. |
 | GET | `/api/collections` | `list_public_collections` | Trả các collection đã publish theo sort_order, entity_ids đã lọc còn entity công khai. |
 | GET | `/api/collections/{slug}` | `get_collection_by_slug` | Trả một collection đã publish theo slug, kèm entities đã lọc theo quyền công khai. |
-| GET | `/api/entities` | `list_entities` | Trả danh sách entity công khai đã phân trang kèm tổng số, lọc theo type/area/q/month và sort. |
+| GET | `/api/entities` | `list_entities` | Trả danh sách entity công khai đã phân trang kèm tổng số, lọc theo type/sub_category/area/q/month/season/OCOP, fields (`minimal`/`card`/`full`), facets và sort. |
+| GET | `/api/entities/facets` | `get_entity_facets` | Trả facet counts công khai theo `type`, `sub_category`, `type×sub_category` (dùng cho phân trang danh mục). |
 | GET | `/api/entities/compare` | `compare_entities` | Side-by-side entity comparison. Pass comma-separated IDs (max 5). |
 | GET | `/api/entities/map` | `entities_map_search` | Entities within a bounding box for map display. |
 | GET | `/api/entities/popular` | `popular_entities` | Popular entities by review count + rating. Filter by type and area. |

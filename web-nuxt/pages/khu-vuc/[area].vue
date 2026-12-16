@@ -7,92 +7,152 @@
       <p>{{ areaMeta.blurb }}</p>
     </header>
 
-    <!-- Error state -->
-    <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
-      <template #actions>
-        <button type="button" class="btn btn-outline btn-sm" @click="refreshNuxtData(`area-${areaKey}`)">Thử lại</button>
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc trong khu vực">
+      <div class="catalog-sticky-inner">
+        <div class="catalog-search-field">
+          <IconLine name="search" aria-hidden="true" />
+          <input
+            v-model="qInput"
+            type="search"
+            enterkeyhint="search"
+            class="catalog-search-input"
+            :placeholder="`Tìm địa điểm, món ngon tại ${areaMeta?.name || 'khu vực'}…`"
+            aria-label="Tìm trong khu vực"
+            @keyup.enter="applyQueryNow"
+          />
+        </div>
+        <div class="catalog-filter-controls">
+          <select
+            :value="sortBy"
+            class="catalog-select"
+            aria-label="Sắp xếp"
+            @change="setSort(($event.target as HTMLSelectElement).value as CatalogSortOption)"
+          >
+            <option value="relevant">Mặc định</option>
+            <option value="popular">Phổ biến</option>
+            <option value="newest">Mới nhất</option>
+            <option value="name">Tên A-Z</option>
+          </select>
+        </div>
+        <div class="catalog-sticky-trailing">
+          <p class="catalog-result-count" aria-live="polite">{{ total }} địa điểm</p>
+          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+            <IconLine name="x" aria-hidden="true" /> Đặt lại
+          </button>
+          <NuxtLink :to="mapHref" class="catalog-map-link">
+            <IconLine name="map" aria-hidden="true" />
+            <span>Bản đồ</span>
+          </NuxtLink>
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" title="Dạng lưới" aria-label="Dạng lưới" @click="viewMode = 'grid'"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" title="Dạng danh sách" aria-label="Dạng danh sách" @click="viewMode = 'list'"><IconLine name="list" aria-hidden="true" /></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-pill-rails">
+        <div class="horizontal-pill-scroller" role="group" aria-label="Lọc theo loại hình">
+          <button
+            type="button"
+            :class="['catalog-cat-pill', { active: typeFilter === 'all' }]"
+            :aria-pressed="typeFilter === 'all'"
+            @click="setType('all')"
+          >
+            <span>Tất cả</span>
+            <span v-if="facets" class="catalog-pill-count">({{ facets.total }})</span>
+          </button>
+          <button
+            v-for="t in typeChips"
+            :key="t.key"
+            type="button"
+            :class="['catalog-cat-pill', { active: typeFilter === t.key }]"
+            :aria-pressed="typeFilter === t.key"
+            @click="setType(typeFilter === t.key ? 'all' : t.key)"
+          >
+            <span>{{ t.label }}</span>
+            <span v-if="t.count !== null" class="catalog-pill-count">({{ t.count }})</span>
+          </button>
+        </div>
+
+        <div v-if="subBucketOptions.length" class="horizontal-pill-scroller catalog-sub-pills" role="group" aria-label="Lọc theo nhóm chi tiết">
+          <button
+            type="button"
+            :class="['catalog-sub-pill', { active: subBucket === 'all' }]"
+            :aria-pressed="subBucket === 'all'"
+            @click="setSubBucket('all')"
+          >
+            Tất cả nhóm
+          </button>
+          <button
+            v-for="b in subBucketOptions"
+            :key="b.key"
+            type="button"
+            :class="['catalog-sub-pill', { active: subBucket === b.key }]"
+            :aria-pressed="subBucket === b.key"
+            @click="setSubBucket(subBucket === b.key ? 'all' : b.key)"
+          >
+            <span>{{ b.label }}</span>
+            <span class="catalog-pill-count">({{ b.count }})</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section ref="gridSection" class="catalog-results block" aria-label="Danh sách địa điểm khu vực">
+      <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
+        <template #actions>
+          <button type="button" class="btn btn-outline btn-sm" @click="refresh()">Thử lại</button>
+        </template>
+      </EmptyState>
+
+      <SkeletonGrid v-else-if="status === 'pending' && !entities.length" :count="8" />
+
+      <template v-else-if="entities.length">
+        <div :class="viewMode === 'list' ? 'list-view' : 'grid'">
+          <EntityCard v-for="e in entities" :key="e.id" :entity="e" />
+        </div>
+
+        <CatalogPagination
+          :total="total"
+          :current-page="page"
+          :per-page="perPage"
+          :build-page-to="buildPageTo"
+          @update:page="setPage"
+          @update:per-page="setPerPage"
+        />
       </template>
-    </EmptyState>
 
-    <!-- Loading skeleton (first paint, before data) -->
-    <ClientOnly>
-      <div v-if="!data && !fetchError" class="block">
-        <div class="section-head"><h2 class="sk-heading">Đang tải…</h2></div>
-        <SkeletonGrid :count="8" />
-      </div>
-    </ClientOnly>
-
-    <!-- Featured -->
-    <section v-if="featured.length" class="block reveal">
-      <div class="section-head">
-        <h2>Nổi bật {{ areaMeta?.name }}</h2>
-      </div>
-      <p class="section-desc">Những địa điểm nổi bật nhất vùng, chọn lọc theo hình ảnh và mức độ quan tâm.</p>
-      <div class="scroll-row honor-roll" role="region" tabindex="0" :aria-label="'Nổi bật ' + areaMeta?.name">
-        <EntityCard v-for="e in featured" :key="e.id" :entity="e" />
-      </div>
+      <EmptyState v-else icon-name="pin" title="Chưa có dữ liệu" message="Chưa tìm thấy mục phù hợp trong khu vực này.">
+        <template #actions>
+          <button v-if="activeFilterCount > 0" type="button" class="btn btn-outline" @click="clearFilters">Xóa bộ lọc</button>
+          <NuxtLink to="/du-lich" class="btn btn-outline">Khám phá du lịch</NuxtLink>
+          <NuxtLink to="/dia-diem" class="btn btn-outline">Toàn bộ địa điểm</NuxtLink>
+        </template>
+      </EmptyState>
     </section>
 
-    <!-- Type sections -->
-    <section v-for="(cat, ci) in typeSections" :key="cat.type" :class="['block', 'reveal', 'area-type-block', { band: ci % 2 === 1 }]">
-      <div class="section-head">
-        <h2>{{ cat.label }}</h2>
-        <button
-          v-if="cat.items.length > 8"
-          type="button"
-          class="see-all-toggle"
-          :aria-expanded="expanded[cat.type] ? 'true' : 'false'"
-          @click="toggleExpand(cat.type)"
-        >
-          {{ expanded[cat.type] ? 'Thu gọn' : `Xem tất cả (${cat.items.length})` }}
-        </button>
-        <span v-else class="see-all-count">{{ cat.items.length }} mục</span>
-      </div>
-      <div class="scroll-row" role="region" tabindex="0" :aria-label="cat.label">
-        <EntityCard v-for="e in (expanded[cat.type] ? cat.items : cat.items.slice(0, 8))" :key="e.id" :entity="e" />
-      </div>
-    </section>
-
-    <!-- Editorial -->
     <section v-if="areaEditorial" class="page-article reveal">
       <h2>{{ areaEditorial.title }}</h2>
       <p v-for="(p, i) in areaEditorial.paragraphs" :key="i">{{ p }}</p>
     </section>
 
-    <!-- Wards — collapse index while keeping links in DOM -->
     <section v-if="wards.length" class="block band reveal">
       <details class="wards-fold">
         <summary class="wards-summary">
           <h2><IconLine name="chevron-right" class="wards-chevron" aria-hidden="true" /> Xã / phường ({{ wards.length }})</h2>
         </summary>
-        <p class="section-desc">Mỗi xã/phường có trang riêng: du lịch · lưu trú · đặc sản · danh bạ hành chính.</p>
+        <p class="section-desc">Mỗi xã/phường có trang riêng: du lịch, lưu trú, đặc sản và danh bạ hành chính.</p>
         <div class="chip-row wrap-mobile area-wards">
           <NuxtLink v-for="w in wards" :key="w.id" :to="`/xa-phuong/${w.id}`" class="chip">{{ w.name }}</NuxtLink>
         </div>
       </details>
     </section>
 
-    <section v-if="entities.length" class="block">
-      <div class="grid">
-        <EntityCard v-for="e in visibleEntities" :key="e.id" :entity="e" />
-      </div>
-      <div v-if="visibleEntities.length < entities.length" class="load-more-wrap">
-        <LoadMoreButton :remaining="entities.length - visibleEntities.length" @load="showMore" />
-      </div>
-    </section>
-    <EmptyState v-else-if="data && !fetchError" icon-name="pin" title="Chưa có dữ liệu" message="Chưa có dữ liệu cho khu vực này. Dữ liệu đang được cập nhật.">
-      <template #actions>
-        <NuxtLink to="/du-lich" class="btn btn-outline">Khám phá du lịch</NuxtLink>
-        <NuxtLink to="/" class="btn btn-outline">Về trang chủ</NuxtLink>
-      </template>
-    </EmptyState>
-
-    <!-- Cross-links -->
     <CatalogCrossLinks
       v-if="areaMeta"
       :title="`Khám phá thêm ${areaMeta.name}`"
       :links="[
-        { to: '/du-lich?type=experience&mua=all', label: 'Trải nghiệm', desc: 'Miệt vườn sông nước', icon: 'sprout' },
+        { to: '/du-lich?type=experience', label: 'Trải nghiệm', desc: 'Miệt vườn sông nước', icon: 'sprout' },
         { to: '/san-pham', label: 'Sản phẩm', desc: 'Đặc sản địa phương', icon: 'fruit' },
         { to: '/luu-tru', label: 'Lưu trú', desc: 'Homestay, nhà vườn', icon: 'home' },
       ]"
@@ -101,16 +161,14 @@
 </template>
 
 <script setup lang="ts">
-import type { Entity} from '~/types'
+import type { Entity } from '~/types'
 import { AREA_META, CARD_TYPES, TYPE_META } from '~/composables/useConstants'
 import { describeEntityImages } from '~/utils/imageDescriptors'
-
 import {
   PROVINCE_CANONICAL_AREA_SLUG,
   PROVINCE_CONFIG,
-  getProvinceAreaRgb,
-  getProvinceAreaTone,
 } from '~/utils/provinceConfig'
+import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
 
 useReveal()
 const route = useRoute()
@@ -118,25 +176,50 @@ const areaKey = route.params.area as string
 const areaMeta = AREA_META[areaKey]
 if (!areaMeta) throw createError({ statusCode: 404, statusMessage: 'Không tìm thấy khu vực', fatal: true })
 
-const areaTone = getProvinceAreaTone(areaKey)
-// Per-region accent binding — feeds the scoped hero bloom + stat tint so each
-// area "owns" its colour. Falls back to brand primary for unknown areas.
-const areaTint = { '--AREA-rgb': getProvinceAreaRgb(areaKey) }
+const gridSection = ref<HTMLElement | null>(null)
+const DIRECTORY_TYPES = CARD_TYPES as readonly string[]
 
-const [{ data, error: fetchError }, { data: placesData }] = await Promise.all([
-  useAsyncData(`area-${areaKey}`, () =>
-    apiFetch<{ entities?: Entity[] }>(`/api/entities?area=${areaKey}&limit=250`)
-  ),
-  useAsyncData(`area-wards-${areaKey}`, () =>
-    apiFetch<Entity[]>('/api/places').catch(() => [])
-  ),
-])
+const {
+  qInput,
+  typeFilter,
+  subBucket,
+  sortBy,
+  page,
+  perPage,
+  viewMode,
+  entities,
+  total,
+  facets,
+  status,
+  fetchError,
+  refresh,
+  subBucketOptions,
+  activeFilterCount,
+  applyQueryNow,
+  buildPageTo,
+  setType,
+  setSubBucket,
+  setSort,
+  setPage,
+  setPerPage,
+  clearFilters,
+} = await useCategoryCatalogPagination({
+  key: `area-${areaKey}`,
+  allowedTypes: DIRECTORY_TYPES,
+  area: areaKey,
+  allowSeasonQuery: false,
+  scrollTargetRef: gridSection,
+})
+
+const { data: placesData } = await useAsyncData(`area-wards-${areaKey}`, () =>
+  apiFetch<Entity[]>('/api/places').catch(() => []),
+)
 
 const areaEditorial = computed(() => {
   const cfgEditorial = PROVINCE_CONFIG.seo?.areaEditorial?.[areaKey]
   if (cfgEditorial) return { title: cfgEditorial.title, paragraphs: [...cfgEditorial.paragraphs] }
   return {
-    title: `Khu vực ${areaMeta.name} — ${areaMeta.hub || PROVINCE_CONFIG.identity.provinceName}`,
+    title: `Khu vực ${areaMeta.name}: ${areaMeta.hub || PROVINCE_CONFIG.identity.provinceName}`,
     paragraphs: [areaMeta.blurb],
   }
 })
@@ -145,29 +228,16 @@ const areaAeoDigest = computed(() => {
   const cfgDigest = PROVINCE_CONFIG.seo?.areaAeoDigest?.[areaKey]
   if (cfgDigest) {
     return {
-      title: cfgDigest.title,
-      kicker: cfgDigest.kicker,
-      accent: cfgDigest.accent,
-      icon: cfgDigest.icon,
       entries: [...cfgDigest.entries],
-      ctaTo: cfgDigest.ctaTo,
-      ctaLabel: cfgDigest.ctaLabel,
     }
   }
-  const toneAccent = areaTone === 'secondary' ? 'leaf' : areaTone === 'tertiary' ? 'clay' : 'river'
   return {
-    title: `Đặc trưng văn hóa & địa phương ${areaMeta.name}`,
-    kicker: `Tổng quan khu vực · ${PROVINCE_CONFIG.identity.terroirBasin}`,
-    accent: toneAccent as 'leaf' | 'clay' | 'river',
-    icon: areaMeta.icon || 'compass',
     entries: [
       {
         heading: areaMeta.hub || areaMeta.name,
         text: areaMeta.blurb,
       },
     ],
-    ctaTo: '/du-lich',
-    ctaLabel: `Khám phá văn hóa & điểm đến ${PROVINCE_CONFIG.identity.provinceName}`,
   }
 })
 
@@ -180,60 +250,31 @@ const wards = computed(() =>
         ? entityMatchesAreaScope(p, areaKey) || p.parentId === PROVINCE_CANONICAL_AREA_SLUG
         : p.area === areaKey
     ))
-    .sort((a: Entity, b: Entity) => VI_COLLATOR.compare(a.name, b.name))
+    .sort((a: Entity, b: Entity) => VI_COLLATOR.compare(a.name, b.name)),
 )
 
-const entities = computed(() => {
-  const raw = data.value
-  if (!raw) return []
-  const types = CARD_TYPES as readonly string[]
-  return (raw.entities || []).filter((e: Entity) => types.includes(e.type))
-})
-
-const entityGroups = computed(() => {
-  const groups: Record<string, Entity[]> = {}
-  const withImages: Entity[] = []
-  for (const e of entities.value) {
-    const group = groups[e.type] || (groups[e.type] = [])
-    group.push(e)
-    if (describeEntityImages(e).length) withImages.push(e)
-  }
-  return { groups, withImages }
-})
-
-const typeStats = computed(() =>
-  (CARD_TYPES as readonly string[])
-    .filter(t => entityGroups.value.groups[t]?.length)
-    .map(t => ({ type: t, label: TYPE_META[t]?.label || t, count: (entityGroups.value.groups[t] || []).length }))
+const typeChips = computed(() =>
+  DIRECTORY_TYPES.map((t) => {
+    const count = facets.value?.by_type ? Number(facets.value.by_type[t] || 0) : null
+    return {
+      key: t,
+      label: TYPE_META[t]?.label || t,
+      count,
+    }
+  }).filter(item => item.count === null || item.count > 0 || typeFilter.value === item.key),
 )
 
-const showCount = ref(24)
-const visibleEntities = computed(() => entities.value.slice(0, showCount.value))
-function showMore() { showCount.value += 24 }
+const mapHref = computed(() =>
+  typeFilter.value !== 'all' ? `/ban-do?type=${encodeURIComponent(typeFilter.value)}` : '/ban-do',
+)
 
-const featured = computed(() => entityGroups.value.withImages.slice(0, 4))
+const featured = computed(() => entities.value.filter(e => describeEntityImages(e).length).slice(0, 4))
 const featuredImageDescriptor = computed(() => (
   featured.value[0]
     ? describeEntityImages(featured.value[0]).find(descriptor => descriptor.url !== null) ?? null
     : null
 ))
 const featuredImageMeta = computed(() => buildImageMeta(featuredImageDescriptor.value))
-
-const typeSections = computed(() =>
-  (CARD_TYPES as readonly string[])
-    .filter(t => entityGroups.value.groups[t]?.length)
-    .map(t => ({
-      type: t,
-      label: TYPE_META[t]?.label || t,
-      items: entityGroups.value.groups[t] || [],
-    }))
-)
-
-// Per-type "see all" expansion (truncated scroll-rows expand in place).
-const expanded = reactive<Record<string, boolean>>({})
-function toggleExpand(type: string) {
-  expanded[type] = !expanded[type]
-}
 
 const breadcrumbItems = computed(() => [
   { label: 'Trang chủ', to: '/' },
@@ -263,8 +304,7 @@ if (areaMeta) {
   useHead(() => {
     const pageUrl = canonicalUrl(`/khu-vuc/${areaKey}`)
     const repImage = descriptorToImageObject(featuredImageDescriptor.value)
-    const digestEntries = areaAeoDigest.value.entries
-    const digestSummary = digestEntries.map(entry => `${entry.heading}: ${entry.text}`).join(' ')
+    const digestSummary = areaAeoDigest.value.entries.map(entry => `${entry.heading}: ${entry.text}`).join(' ')
 
     const faqItems: FaqItem[] = [
       {
@@ -327,7 +367,7 @@ if (areaMeta) {
         '@id': `${pageUrl}#items`,
         name: `Khu vực ${areaMeta.name}`,
         description: areaMeta.blurb,
-        numberOfItems: entities.value.length,
+        numberOfItems: total.value || entities.value.length,
         itemListElement: entities.value.slice(0, 30).map((e: Entity, i: number) => ({
           '@type': 'ListItem',
           position: i + 1,
@@ -359,192 +399,10 @@ if (areaMeta) {
 </script>
 
 <style scoped>
-.load-more-wrap { display: flex; justify-content: center; margin-top: var(--space-6); }
-.see-all-count { font-size: var(--text-sm); color: var(--muted); }
-
-.area-hero { --AREA-rgb: var(--color-brand-rgb); }
-/* CE2 editorial hero refinement (scoped to region hero only — does NOT touch the shared
-   .catalog-hero used by /kham-pha): drop the emoji glyph — it's redundant decoration on a
-   real cinematic photo and reads app-y (an AI-slop tell) — and set the region name in the
-   editorial serif so this masthead speaks the same premium voice as the homepage hero. */
-.area-hero .catalog-hero-icon { display: none; }
-.area-hero .catalog-hero-inner h1 {
-  font-family: var(--font-editorial);
-  font-weight: 600;
-  line-height: 1.24;
-  letter-spacing: -.015em;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-/* ── CE2: editorial voice for the region guide (scoped to .ce-area / .area-hero) ── */
-/* Dateline eyebrow above the region name — wide-tracked caps + a hairline lead, like the home hero. */
-.area-hero .area-eyebrow {
-  display: inline-flex; align-items: center; gap: var(--space-3);
-  margin-bottom: var(--space-2);
-  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: rgba(var(--white-rgb), .9); text-shadow: 0 1px 3px rgba(var(--black-rgb), .45);
-}
-.area-hero .area-eyebrow::before {
-  content: ""; width: clamp(22px, 5vw, 46px); height: 1.5px;
-  background: var(--color-material-amber);
-}
-/* Intro article: serif lede + a drop-cap on the opening paragraph — an editorial "cover essay". */
-.ce-area .page-article h2 { font-family: var(--font-editorial); font-weight: 600; line-height: 1.28; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }
-.ce-area .page-article p {
-  font-family: var(--font-editorial);
-  font-size: clamp(1.05rem, 1rem + .35vw, 1.2rem); line-height: var(--leading-relaxed);
-}
-.ce-area .page-article p:first-of-type::first-letter {
-  font-family: var(--font-editorial); font-weight: 600;
-  float: left; font-size: 3.1em; line-height: 1.08; padding: .04em .12em 0 0; color: var(--color-brand);
-}
-/* Section heads: editorial serif + the vertical "sediment core" tick (river→amber→clay) — the same
-   phù-sa signature the homepage uses, so the region page speaks one voice. */
-.ce-area .section-head h2 {
-  font-family: var(--font-editorial); font-weight: 600; line-height: 1.28; letter-spacing: -.01em;
-  position: relative; padding-left: var(--space-4);
-  text-wrap: balance; overflow-wrap: break-word;
-}
-.ce-area .section-head h2::before {
-  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 4px; height: 1.05em; border-radius: var(--radius-pill, 999px);
-  background: var(--color-action);
-}
-.dark .ce-area .section-head h2::before { background: var(--color-action); }
-
-.cat-area-vinh-long, .cat-area-ben-tre, .cat-area-tra-vinh {
-  min-height: clamp(19rem, 44vh, 30rem);
-  min-height: clamp(19rem, 44dvh, 30rem);
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
-  color: var(--white); border: none;
-  background-image: var(--scrim-hero), var(--area-img);
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-}
-.cat-area-vinh-long { --area-img: url(/img/area-vinh-long.webp); }
-.cat-area-ben-tre   { --area-img: url(/img/area-ben-tre.webp); }
-.cat-area-tra-vinh  { --area-img: url(/img/area-tra-vinh.webp); }
-.cat-area-vinh-long h1, .cat-area-ben-tre h1, .cat-area-tra-vinh h1 { color: var(--white); text-shadow: var(--shadow-text-heavy); }
-.cat-area-vinh-long p, .cat-area-ben-tre p, .cat-area-tra-vinh p { color: rgba(var(--white-rgb),.92); text-shadow: var(--shadow-text); }
-.cat-area-vinh-long .area-stats, .cat-area-ben-tre .area-stats, .cat-area-tra-vinh .area-stats {
-  background: rgba(var(--black-rgb), .62);
-  border-color: rgba(var(--white-rgb), .24);
-}
-.cat-area-vinh-long .area-stats .stat-num, .cat-area-ben-tre .area-stats .stat-num, .cat-area-tra-vinh .area-stats .stat-num { color: var(--white); }
-.cat-area-vinh-long .area-stats .stat-label, .cat-area-ben-tre .area-stats .stat-label, .cat-area-tra-vinh .area-stats .stat-label { color: rgba(var(--white-rgb),.88); }
-.cat-area-vinh-long .area-stats .stat-item, .cat-area-ben-tre .area-stats .stat-item, .cat-area-tra-vinh .area-stats .stat-item { background: transparent; border-color: rgba(var(--white-rgb),.28); }
-@media (max-width: 640px) {
-  .area-hero { padding-bottom: var(--space-6); }
-}
-
-/* ── Wave 12: Open Architectural Stat Ledger Strip (Zero Card-in-Card) ── */
-.area-stats .stat-item {
-  background: transparent;
-  border: 0;
-  border-inline-start: 1px solid var(--line);
-  border-radius: 0;
-  padding: var(--space-1) 0 var(--space-1) var(--space-4);
-}
-.area-stats .stat-item:first-child {
-  border-inline-start: 0;
-  padding-inline-start: 0;
-}
-.area-stats .stat-item:hover {
-  background: transparent;
-}
-.area-stats .stat-item:hover .stat-num {
-  color: var(--color-action-hover);
-}
-.area-stats .stat-num {
-  display: inline-block;
-  font-family: var(--font-editorial);
-  line-height: 1.25;
-  transition: color .3s var(--ease-out);
-}
-/* mobile: stats become a tidy 2-up grid so they never orphan on a line */
-@media (max-width: 640px) {
-  .area-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-3);
-  }
-  .area-stats .stat-item {
-    align-items: flex-start;
-    text-align: left;
-    min-height: 44px;
-    padding-inline-start: var(--space-3);
-    border-inline-start: 1px solid rgba(var(--white-rgb), .26);
-  }
-}
-
-/* ── SIGNATURE: Type-section "see all" toggle ── */
-.see-all-toggle {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--color-action);
-  background: transparent;
-  border: .5px solid var(--line);
-  border-radius: var(--radius-control);
-  padding: var(--space-2) var(--space-3);
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  transition: background .25s var(--ease-out), color .25s var(--ease-out), border-color .25s var(--ease-out);
-}
-.see-all-toggle:hover {
-  background: rgba(var(--color-action-rgb), .08);
-  border-color: rgba(var(--color-action-rgb), .2);
-}
-.see-all-toggle:active { transform: scale(.96); transition-duration: .08s; }
-.see-all-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-
-/* declutter-3 T12: wards thu gọn sau <details> — link vẫn trong DOM, đỡ nhiễu thị giác */
-.wards-summary { cursor: pointer; list-style: none; user-select: none; }
-.wards-summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
+.wards-summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
 .wards-summary::-webkit-details-marker { display: none; }
-.wards-chevron {
-  display: inline-block;
-  margin-inline-end: var(--space-2);
-  color: var(--muted);
-  font-size: var(--icon-sm);
-  vertical-align: middle;
-  transition: transform .25s var(--ease-out-expo), color .2s var(--ease-out);
-}
-details[open] .wards-chevron {
-  transform: rotate(90deg);
-  color: var(--color-action);
-}
-.wards-summary h2 { display: inline-flex; align-items: center; }
-.wards-fold[open] .wards-summary { margin-bottom: var(--space-3); }
-
-/* ── POLISH: Ward chips wrap to a tap-friendly grid on mobile ─────────────
-   On phones the shared .chip-row.wrap-mobile already wraps; here we lock the
-   ward chips to a 2-column grid with comfortable 48px tap targets so no ward
-   name gets cut and neighbours don't crowd. */
-@media (max-width: 640px) {
-  .area-wards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-2);
-  }
-  .area-wards .chip {
-    min-height: 48px;
-    justify-content: center;
-    text-align: center;
-    font-size: var(--text-sm);
-    min-width: 0;
-    white-space: normal;
-    line-height: 1.25;
-  }
-}
-
-/* loading heading mirrors a section title without drawing attention */
-.sk-heading { color: var(--muted); font-weight: var(--weight-semibold); }
-
-/* ── Reduced motion ── */
-@media (prefers-reduced-motion: reduce) {
-  .see-all-toggle:active { transform: none; }
-  .wards-chevron { transition: none; }
-}
+.wards-summary h2 { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; font-size: var(--text-lg); }
+.wards-chevron { transition: transform var(--duration-fast) var(--ease-out); }
+.wards-fold[open] .wards-chevron { transform: rotate(90deg); }
+.area-wards { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 </style>

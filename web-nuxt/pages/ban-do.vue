@@ -194,10 +194,13 @@ const typeFilters = [
   { value: 'experience', label: 'Trải nghiệm' },
   { value: 'nature', label: 'Thiên nhiên' },
   { value: 'history', label: 'Lịch sử' },
-  { value: 'dish', label: 'Ẩm thực' },
+  { value: 'dish', label: 'Món ngon' },
+  { value: 'restaurant', label: 'Quán ăn' },
+  { value: 'cafe', label: 'Cà phê' },
   { value: 'craft_village', label: 'Làng nghề' },
   { value: 'accommodation', label: 'Lưu trú' },
   { value: 'product', label: 'Đặc sản' },
+  { value: 'event', label: 'Lễ hội' },
 ]
 
 const allowedTypes = new Set(typeFilters.map(filter => filter.value))

@@ -84,8 +84,14 @@ export interface EntityQuality extends Record<string, unknown> {
 export interface Entity {
   id: string
   type: string
+  sub_category?: string | null
   name: string
   summary?: string
+  card_teaser?: string
+  ocop_certified?: boolean
+  ocop_stars?: number
+  ocop_label?: string
+  card_attrs?: Record<string, any>
   placeId?: string
   place_name?: string
   confidence?: number

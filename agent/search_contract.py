@@ -52,6 +52,8 @@ class SearchFilters:
     entity_types: tuple[str, ...] = ()
     month: int | None = None
     public_only: bool = True
+    sub_categories: tuple[str, ...] = ()
+    months: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -139,6 +141,10 @@ def _db_filters(filters: SearchFilters) -> dict[str, Any]:
     }
     if filters.entity_types:
         values["entity_types"] = list(filters.entity_types)
+    if filters.sub_categories:
+        values["sub_categories"] = list(filters.sub_categories)
+    if filters.months:
+        values["months"] = list(filters.months)
     return {key: value for key, value in values.items() if value is not None}
 
 

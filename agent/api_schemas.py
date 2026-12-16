@@ -191,6 +191,7 @@ class EntityListResponse(ApiModel):
     limit: int | None = None
     truncated: bool = False
     ranking_version: str | None = None
+    facets: dict | None = None
 
 
 class FeaturedResponse(ApiModel):

@@ -988,6 +988,55 @@ def _append_area_filter(conditions: list, params: list, ph: str,
     params.extend([area, area])
 
 
+def _sub_category_expr(use_pg: bool) -> str:
+    if use_pg:
+        return "COALESCE(NULLIF(e.sub_category, ''), e.attributes->>'sub_category')"
+    return "COALESCE(NULLIF(e.sub_category, ''), json_extract(e.attributes, '$.sub_category'))"
+
+
+def _append_sub_category_filter(conditions: list, params: list, ph: str,
+                                use_pg: bool, sub_categories: list[str] | None) -> None:
+    if not sub_categories:
+        return
+    clean = [str(s).strip() for s in sub_categories if str(s).strip()]
+    if not clean:
+        return
+    expr = _sub_category_expr(use_pg)
+    if len(clean) == 1:
+        conditions.append(f"{expr} = {ph}")
+        params.append(clean[0])
+        return
+    placeholders = ", ".join([ph] * len(clean))
+    conditions.append(f"{expr} IN ({placeholders})")
+    params.extend(clean)
+
+
+def _append_months_filter(conditions: list, params: list, ph: str,
+                          use_pg: bool, months: list[int] | None) -> None:
+    if not months:
+        return
+    clean = [int(m) for m in months if 1 <= int(m) <= 12]
+    if not clean:
+        return
+    if use_pg:
+        # e.season may be TEXT/JSONB with {"months": [8,9,10,11]}
+        placeholders = ", ".join([ph] * len(clean))
+        conditions.append(
+            f"e.season IS NOT NULL AND EXISTS ("
+            f"SELECT 1 FROM jsonb_array_elements_text(e.season::jsonb->'months') m "
+            f"WHERE m::int IN ({placeholders}))"
+        )
+        params.extend(clean)
+        return
+    placeholders = ", ".join([ph] * len(clean))
+    conditions.append(
+        f"e.season IS NOT NULL AND EXISTS ("
+        f"SELECT 1 FROM json_each(json_extract(e.season, '$.months')) "
+        f"WHERE CAST(value AS INTEGER) IN ({placeholders}))"
+    )
+    params.extend(clean)
+
+
 def _append_q_filter(conditions: list, params: list, ph: str,
                      use_pg: bool, q: str) -> None:
     if use_pg:
@@ -1202,6 +1251,11 @@ def _entity_order_clause(sort: str | None, use_pg: bool) -> tuple[str, str]:
     join = ""
     if sort == "name":
         order = "e.name ASC"
+    elif sort == "popular":
+        order = (
+            "(SELECT COUNT(*) FROM relationships r WHERE r.from_id = e.id OR r.to_id = e.id) DESC, "
+            "e.confidence DESC"
+        )
     elif sort == "rating":
         # GĐ-C3: rating giờ sống ở cột CTI; COALESCE với JSONB legacy để chạy
         # đúng mọi trạng thái (prod sau dọn, prod trước dọn, dev cột trống).
@@ -2071,7 +2125,9 @@ class Database:
                         area: str = None, limit: int = 20, offset: int = 0,
                         entity_types: list[str] | None = None,
                         public_only: bool = False,
-                        month: int | None = None) -> list[dict]:
+                        month: int | None = None,
+                        sub_categories: list[str] | None = None,
+                        months: list[int] | None = None) -> list[dict]:
         """Search entities with filters (offset hỗ-trợ phân-trang — FIX bug search lặp)."""
         self.initialize()
         ph = self._ph
@@ -2088,6 +2144,10 @@ class Database:
         if month is not None:
             conditions.append(self._month_condition())
             params.append(self._month_param(month))
+        if months:
+            _append_months_filter(conditions, params, ph, self._use_pg, months)
+        if sub_categories:
+            _append_sub_category_filter(conditions, params, ph, self._use_pg, sub_categories)
 
         if q:
             _append_q_filter(conditions, params, ph, self._use_pg, q)
@@ -2106,7 +2166,7 @@ class Database:
             entities = [self._parse_entity(r) for r in rows]
             return [_apply_public_type_override(e) for e in entities] if public_only else entities
 
-    _SORT_OPTIONS = {"newest", "name", "rating"}
+    _SORT_OPTIONS = {"newest", "name", "rating", "popular"}
 
     def _month_condition(self) -> str:
         if self._use_pg:
@@ -2123,7 +2183,9 @@ class Database:
                       entity_types: list[str] | None = None,
                       public_only: bool = False,
                       sort: str | None = None,
-                      month: int | None = None) -> list[dict]:
+                      month: int | None = None,
+                      sub_categories: list[str] | None = None,
+                      months: list[int] | None = None) -> list[dict]:
         """List entities with pagination."""
         self.initialize()
         ph = self._ph
@@ -2137,6 +2199,10 @@ class Database:
         if month is not None:
             conditions.append(self._month_condition())
             params.append(self._month_param(month))
+        if months:
+            _append_months_filter(conditions, params, ph, self._use_pg, months)
+        if sub_categories:
+            _append_sub_category_filter(conditions, params, ph, self._use_pg, sub_categories)
 
         where = " AND ".join(conditions)
         params.extend([limit, offset])
@@ -2154,7 +2220,9 @@ class Database:
     def count_entities_filtered(self, entity_type: str = None, area: str = None,
                                 q: str = None, entity_types: list[str] | None = None,
                                 public_only: bool = False,
-                                month: int | None = None) -> int:
+                                month: int | None = None,
+                                sub_categories: list[str] | None = None,
+                                months: list[int] | None = None) -> int:
         """Count non-place entities with the same public filters as list/search."""
         self.initialize()
         ph = self._ph
@@ -2167,6 +2235,10 @@ class Database:
         if month is not None:
             conditions.append(self._month_condition())
             params.append(self._month_param(month))
+        if months:
+            _append_months_filter(conditions, params, ph, self._use_pg, months)
+        if sub_categories:
+            _append_sub_category_filter(conditions, params, ph, self._use_pg, sub_categories)
         if area:
             _append_area_filter(conditions, params, ph, self._use_pg, area)
         if q:
@@ -2176,6 +2248,60 @@ class Database:
         with self._conn() as conn:
             row = self._fetchone(conn, f"SELECT COUNT(*) as c FROM entities e WHERE {where}", params)
             return int(row["c"] if row else 0)
+
+    def count_entity_facets(self, entity_type: str = None,
+                            entity_types: list[str] | None = None,
+                            area: str = None,
+                            public_only: bool = True,
+                            month: int | None = None,
+                            months: list[int] | None = None,
+                            q: str | None = None) -> dict:
+        """Return public facet counts by type and (type, sub_category)."""
+        self.initialize()
+        ph = self._ph
+        conditions = ["e.type != 'place'"]
+        params = []
+        if public_only:
+            _append_public_only(conditions, params, ph)
+        _append_type_filter(conditions, params, ph, entity_types, entity_type, public_only=public_only)
+        if area:
+            _append_area_filter(conditions, params, ph, self._use_pg, area)
+        if month is not None:
+            conditions.append(self._month_condition())
+            params.append(self._month_param(month))
+        if months:
+            _append_months_filter(conditions, params, ph, self._use_pg, months)
+        if q:
+            _append_q_filter(conditions, params, ph, self._use_pg, q)
+
+        where = " AND ".join(conditions)
+        sc_expr = _sub_category_expr(self._use_pg)
+        with self._conn() as conn:
+            rows = self._fetchall(conn, f"""
+                SELECT e.id, e.type, {sc_expr} AS sub_category
+                FROM entities e
+                WHERE {where}
+            """, params)
+        by_type: dict[str, int] = {}
+        by_sub_category: dict[str, int] = {}
+        by_type_sub: dict[str, dict[str, int]] = {}
+        for r in rows:
+            item = {"id": r["id"], "type": r["type"]}
+            if public_only:
+                _apply_public_type_override(item)
+            etype = item["type"]
+            by_type[etype] = by_type.get(etype, 0) + 1
+            sc = str(r["sub_category"] or "").strip()
+            if sc:
+                by_sub_category[sc] = by_sub_category.get(sc, 0) + 1
+                bucket = by_type_sub.setdefault(etype, {})
+                bucket[sc] = bucket.get(sc, 0) + 1
+        return {
+            "total": len(rows),
+            "by_type": by_type,
+            "by_sub_category": by_sub_category,
+            "by_type_sub_category": by_type_sub,
+        }
 
     def count_entities(self) -> dict:
         """Count entities by type."""

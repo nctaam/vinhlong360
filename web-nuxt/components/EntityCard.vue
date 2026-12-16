@@ -128,9 +128,15 @@ const cardSummary = computed(() => {
   }
   return props.entity.summary || ''
 })
-const storyTeaser = computed(() => entityStoryTeaser(props.entity) || cardSummary.value)
+const storyTeaser = computed(() => {
+  if (typeof props.entity.card_teaser === 'string') return props.entity.card_teaser
+  return entityStoryTeaser(props.entity) || cardSummary.value
+})
 
-const ocopBadge = computed(() => ocopBadgeLabel(props.entity as any))
+const ocopBadge = computed(() => {
+  if (typeof props.entity.ocop_label === 'string') return props.entity.ocop_label
+  return ocopBadgeLabel(props.entity as any)
+})
 const heritageBadge = computed(() => {
   const h = props.entity.attributes?.heritage_level
   if (typeof h !== 'string' || !h.trim()) return null

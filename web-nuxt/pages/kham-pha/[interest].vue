@@ -7,82 +7,148 @@
       <p>{{ interestMeta.description }}</p>
     </header>
 
-    <div class="interest-nav" role="navigation" aria-label="Các chủ đề khám phá">
+    <div class="interest-nav horizontal-pill-scroller" role="navigation" aria-label="Các chủ đề khám phá">
       <NuxtLink
         v-for="(meta, key) in INTEREST_META"
         :key="key"
-        :to="`/kham-pha/${key}`"
-        :class="['chip', { active: key === interest }]"
+        :to="key === 'am-thuc' ? '/am-thuc' : `/kham-pha/${key}`"
+        :class="['catalog-cat-pill', { active: key === interest }]"
         :aria-current="key === interest ? 'page' : undefined"
-      ><IconLine :name="meta.icon" /> {{ meta.label }}</NuxtLink>
+      >
+        <IconLine :name="meta.icon" aria-hidden="true" />
+        <span>{{ meta.label }}</span>
+      </NuxtLink>
     </div>
 
-    <section class="block" aria-label="Danh sách địa điểm">
-    <h2 class="sr-only">Duyệt tất cả {{ interestMeta.label.toLowerCase() }}</h2>
-    <section v-if="typeBreakdown.length > 1" class="catalog-sticky-bar" aria-label="Lọc theo loại hình">
-      <div class="catalog-sticky-inner">
-        <div class="catalog-filter-controls">
-          <select v-model="typeFilter" class="catalog-select" aria-label="Lọc theo loại hình">
-            <option value="all">Tất cả loại hình</option>
-            <option v-for="t in typeBreakdown" :key="t.type" :value="t.type">
-              {{ t.label }} ({{ t.count }})
-            </option>
-          </select>
+    <section ref="gridEl" class="catalog-results block" aria-label="Danh sách địa điểm">
+      <h2 class="sr-only">Duyệt tất cả {{ interestMeta.label.toLowerCase() }}</h2>
+
+      <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc trong chủ đề">
+        <div class="catalog-sticky-inner">
+          <div class="catalog-search-field">
+            <IconLine name="search" aria-hidden="true" />
+            <input
+              v-model="qInput"
+              type="search"
+              enterkeyhint="search"
+              class="catalog-search-input"
+              :placeholder="`Tìm trong ${interestMeta.label.toLowerCase()}…`"
+              :aria-label="`Tìm trong ${interestMeta.label.toLowerCase()}`"
+              @keyup.enter="applyQueryNow"
+            />
+          </div>
+          <div class="catalog-filter-controls">
+            <select
+              :value="sortBy"
+              class="catalog-select"
+              aria-label="Sắp xếp"
+              @change="setSort(($event.target as HTMLSelectElement).value as CatalogSortOption)"
+            >
+              <option value="relevant">Phù hợp nhất</option>
+              <option value="popular">Phổ biến</option>
+              <option value="newest">Mới nhất</option>
+              <option value="name">Tên A-Z</option>
+            </select>
+          </div>
+          <div class="catalog-sticky-trailing">
+            <p class="catalog-result-count" aria-live="polite">{{ total }} kết quả</p>
+            <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
+              <IconLine name="x" aria-hidden="true" /> Đặt lại
+            </button>
+          </div>
         </div>
-        <div class="catalog-sticky-trailing">
-          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} kết quả</p>
-          <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
-            <IconLine name="x" aria-hidden="true" /> Đặt lại
-          </button>
+
+        <div v-if="typeBreakdown.length > 1 || subBucketOptions.length" class="catalog-pill-rails">
+          <div v-if="typeBreakdown.length > 1" class="horizontal-pill-scroller" role="group" aria-label="Lọc theo loại hình">
+            <button
+              type="button"
+              :class="['catalog-cat-pill', { active: typeFilter === 'all' }]"
+              :aria-pressed="typeFilter === 'all'"
+              @click="setType('all')"
+            >
+              <span>Tất cả</span>
+              <span v-if="facets" class="catalog-pill-count">({{ facets.total }})</span>
+            </button>
+            <button
+              v-for="t in typeBreakdown"
+              :key="t.type"
+              type="button"
+              :class="['catalog-cat-pill', { active: typeFilter === t.type }]"
+              :aria-pressed="typeFilter === t.type"
+              @click="setType(typeFilter === t.type ? 'all' : t.type)"
+            >
+              <span>{{ t.label }}</span>
+              <span v-if="t.count !== null" class="catalog-pill-count">({{ t.count }})</span>
+            </button>
+          </div>
+
+          <div v-if="subBucketOptions.length" class="horizontal-pill-scroller catalog-sub-pills" role="group" aria-label="Lọc theo nhóm chi tiết">
+            <button
+              type="button"
+              :class="['catalog-sub-pill', { active: subBucket === 'all' }]"
+              :aria-pressed="subBucket === 'all'"
+              @click="setSubBucket('all')"
+            >
+              Tất cả nhóm
+            </button>
+            <button
+              v-for="b in subBucketOptions"
+              :key="b.key"
+              type="button"
+              :class="['catalog-sub-pill', { active: subBucket === b.key }]"
+              :aria-pressed="subBucket === b.key"
+              @click="setSubBucket(subBucket === b.key ? 'all' : b.key)"
+            >
+              <span>{{ b.label }}</span>
+              <span class="catalog-pill-count">({{ b.count }})</span>
+            </button>
+          </div>
         </div>
+      </section>
+
+      <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
+        <template #actions>
+          <button type="button" class="btn btn-outline btn-sm" @click="refresh()">Thử lại</button>
+        </template>
+      </EmptyState>
+      <SkeletonGrid v-else-if="status === 'pending' && !entities.length" :count="6" />
+      <div v-else-if="entities.length" class="grid int-grid">
+        <EntityCard v-for="e in entities" :key="e.id" :entity="e" />
       </div>
+      <EmptyState
+        v-else
+        icon-name="search"
+        title="Chưa tìm thấy mục phù hợp"
+        :message="emptyMessage"
+      >
+        <template #actions>
+          <button
+            v-if="activeFilterCount > 0"
+            type="button"
+            class="btn btn-outline"
+            @click="clearFilters"
+          >
+            <IconLine name="repeat" aria-hidden="true" /> Xóa bộ lọc
+          </button>
+          <NuxtLink to="/du-lich" class="btn btn-outline">
+            <IconLine name="leaf" aria-hidden="true" /> Khám phá du lịch
+          </NuxtLink>
+          <NuxtLink to="/san-pham" class="btn btn-outline">
+            <IconLine name="gift" aria-hidden="true" /> Đặc sản &amp; OCOP
+          </NuxtLink>
+        </template>
+      </EmptyState>
+
+      <CatalogPagination
+        :total="total"
+        :current-page="page"
+        :per-page="perPage"
+        :build-page-to="buildPageTo"
+        @update:page="setPage"
+        @update:per-page="setPerPage"
+      />
     </section>
 
-    <p v-else class="result-meta" aria-live="polite">{{ filtered.length }} kết quả</p>
-    <EmptyState v-if="fetchError" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
-      <template #actions>
-        <button type="button" class="btn btn-outline btn-sm" @click="refreshNuxtData(`interest-${interest}`)">Thử lại</button>
-      </template>
-    </EmptyState>
-    <SkeletonGrid v-else-if="!data" :count="6" />
-    <div v-else-if="filtered.length" ref="gridEl" class="grid int-grid">
-      <EntityCard v-for="e in visible" :key="e.id" :entity="e" />
-    </div>
-    <EmptyState
-      v-else
-      icon-name="search"
-      title="Chưa tìm thấy mục phù hợp"
-      :message="emptyMessage"
-    >
-      <template #actions>
-        <button
-          v-if="activeFilterCount > 0"
-          type="button"
-          class="btn btn-outline"
-          @click="clearFilters"
-        >
-          <IconLine name="repeat" aria-hidden="true" /> Xóa bộ lọc
-        </button>
-        <NuxtLink to="/du-lich" class="btn btn-outline">
-          <IconLine name="leaf" aria-hidden="true" /> Khám phá du lịch
-        </NuxtLink>
-        <NuxtLink to="/san-pham" class="btn btn-outline">
-          <IconLine name="gift" aria-hidden="true" /> Đặc sản & OCOP
-        </NuxtLink>
-      </template>
-    </EmptyState>
-    <button
-      v-if="filtered.length && visibleCount < filtered.length"
-      type="button"
-      class="btn btn-ghost catalog-more"
-      @click="visibleCount += PAGE_SIZE"
-    >
-      {{ loadMoreLabel }}
-      <IconLine name="arrow-down" class="int-more-icon" />
-    </button>
-    </section>
-
-    <!-- Cross-links -->
     <CatalogCrossLinks
       title="Đi tiếp"
       subtitle="Khám phá theo hình thức khác"
@@ -92,11 +158,10 @@
 </template>
 
 <script setup lang="ts">
-import type { Entity } from '~/types'
-import { AREA_META, CURRENT_AREA_META, INTEREST_META, TYPE_META } from '~/composables/useConstants'
+import { INTEREST_META, TYPE_META } from '~/composables/useConstants'
+import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
 
 useReveal()
-
 const route = useRoute()
 const interest = route.params.interest as string
 
@@ -106,6 +171,64 @@ if (!resolvedInterestMeta) {
 }
 
 const interestMeta = computed(() => resolvedInterestMeta)
+const gridEl = ref<HTMLElement | null>(null)
+const interestTypes = resolvedInterestMeta.types
+
+const {
+  qInput,
+  typeFilter,
+  subBucket,
+  sortBy,
+  page,
+  perPage,
+  entities,
+  total,
+  facets,
+  status,
+  fetchError,
+  refresh,
+  subBucketOptions,
+  activeFilterCount,
+  applyQueryNow,
+  buildPageTo,
+  setType,
+  setSubBucket,
+  setSort,
+  setPage,
+  setPerPage,
+  clearFilters,
+} = await useCategoryCatalogPagination({
+  key: `kham-pha-${interest}`,
+  fixedType: interestTypes.length === 1 ? interestTypes[0] : null,
+  allowedTypes: interestTypes,
+  allowSeasonQuery: false,
+  scrollTargetRef: gridEl,
+})
+
+const breadcrumbItems = computed(() => [
+  { label: 'Trang chủ', to: '/' },
+  { label: interestMeta.value.label },
+])
+
+const typeBreakdown = computed(() => {
+  const byType = facets.value?.by_type
+  return interestTypes
+    .map((t) => {
+      const count = byType ? Number(byType[t] || 0) : null
+      return {
+        type: t,
+        count,
+        label: TYPE_META[t]?.label || t,
+      }
+    })
+    .filter(item => item.count === null || item.count > 0 || typeFilter.value === item.type)
+})
+
+const emptyMessage = computed(() => {
+  const typeName = typeFilter.value !== 'all' ? (TYPE_META[typeFilter.value]?.label || '') : ''
+  if (typeName) return `Chưa có “${typeName.toLowerCase()}” trong chuyên mục ${interestMeta.value.label.toLowerCase()} của tỉnh Vĩnh Long.`
+  return 'Không tìm thấy kết quả phù hợp.'
+})
 
 const interestCrossLinks = computed(() => [
   ...(interestMeta.value.relatedRoutes?.length ? [{
@@ -135,138 +258,6 @@ const interestCrossLinks = computed(() => [
   },
 ])
 
-// SIGNATURE 1: per-interest tint token — drives the hero wash, icon halo,
-// intro card and cross-link ribbon so each interest feels like its own
-// curated space. Maps to existing brand RGB tokens (no new colours).
-const INTEREST_TINT: Record<string, string> = {
-  'am-thuc': 'var(--color-brand-rgb)',
-  'thien-nhien': 'var(--color-success-rgb)',
-  'van-hoa': 'var(--color-brand-rgb)',
-  'lang-nghe': 'var(--color-warning-rgb)',
-  'mua-sam': 'var(--color-action-rgb)',
-}
-const interestTintRgb = computed(() => INTEREST_TINT[interest] || 'var(--color-brand-rgb)')
-
-const INTEREST_COVER: Record<string, string> = {
-  'am-thuc': '/img/cat-am-thuc.webp',
-  'lang-nghe': '/img/entities/lo-gach-mang-thit.webp',
-  'van-hoa': '/img/entities/chua-ang.webp',
-  'thien-nhien': '/img/spread/cu-lao-an-binh-640.webp',
-  'mua-sam': '/img/cat-ocop.webp',
-}
-const interestCover = computed(() => INTEREST_COVER[interest] || '/img/hero.webp')
-
-// KHÔNG có `pages/kham-pha/index.vue` — thư mục chỉ chứa `[interest].vue`. Mắt
-// giữa trước đây trỏ `/kham-pha/am-thuc`, tức một LÁ ANH-EM đội lốt tổ tiên; và
-// trên chính trang /kham-pha/am-thuc nó thành link tự-trỏ-chính-mình được trình
-// bày như cấp trên. Đường dẫn phân cấp mà nói sai quan hệ thì tệ hơn là không có
-// mắt đó. Bỏ hẳn thay vì trỏ bừa sang /du-lich: đó sẽ là một khẳng định phân cấp
-// mới mà không gì trong repo chứng minh.
-const breadcrumbItems = computed(() => [
-  { label: 'Trang chủ', to: '/' },
-  { label: interestMeta.value.label },
-])
-
-const areaFilter = ref('all')
-const typeFilter = ref('all')
-useFilterUrl({ vung: areaFilter, loai: typeFilter }, { vung: 'all', loai: 'all' })
-
-const activeFilterCount = computed(() => (areaFilter.value !== 'all' ? 1 : 0) + (typeFilter.value !== 'all' ? 1 : 0))
-
-const activeAreaLabel = computed(() => {
-  if (areaFilter.value === 'all') return ''
-  return CURRENT_AREA_META[areaFilter.value]?.name || AREA_META[areaFilter.value]?.name || areaFilter.value
-})
-
-const activeTypeLabel = computed(() => {
-  if (typeFilter.value === 'all') return ''
-  return TYPE_META[typeFilter.value]?.label || typeFilter.value
-})
-
-function clearFilters() {
-  areaFilter.value = 'all'
-  typeFilter.value = 'all'
-}
-
-const interestTypes = resolvedInterestMeta.types
-
-const { data, error: fetchError } = await useAsyncData(`interest-${interest}`, () =>
-  apiFetch<{ entities: Entity[]; total: number }>(`/api/entities?type=${interestTypes.join(',')}&limit=500`)
-)
-
-const interestItems = computed<Entity[]>(() => data.value?.entities || [])
-
-// SIGNATURE 3: breakdown of the interest's own types, with live counts,
-// for the "Theo loại" segmented filter (only render when >1 type present).
-const typeBreakdown = computed(() => {
-  const counts = new Map<string, number>()
-  for (const e of interestItems.value) counts.set(e.type, (counts.get(e.type) || 0) + 1)
-  return interestMeta.value.types
-    .filter(t => counts.has(t))
-    .map(t => ({
-      type: t,
-      count: counts.get(t) || 0,
-      icon: TYPE_META[t]?.icon || 'pin',
-      label: TYPE_META[t]?.label || t,
-    }))
-})
-
-// Live-count visual weight: the type with the most items gets a size bump in
-// the "Theo loại" row so the row itself communicates "this is where the depth is".
-const maxTypeCount = computed(() => Math.max(0, ...typeBreakdown.value.map(t => t.count)))
-
-const filtered = computed(() => {
-  let list = interestItems.value
-  if (typeFilter.value !== 'all') {
-    list = list.filter((e: Entity) => e.type === typeFilter.value)
-  }
-  if (areaFilter.value !== 'all') {
-    list = list.filter((e: Entity) => entityMatchesAreaScope(e, areaFilter.value))
-  }
-  return list
-})
-
-// Curiosity empty-state — names the active narrowing instead of a bare "no match."
-const emptyMessage = computed(() => {
-  const typeName = typeFilter.value !== 'all' ? (TYPE_META[typeFilter.value]?.label || '') : ''
-  const areaName = areaFilter.value !== 'all' ? (CURRENT_AREA_META[areaFilter.value]?.name || AREA_META[areaFilter.value]?.name || '') : ''
-  if (typeName && areaName) return `Chưa có “${typeName.toLowerCase()}” tại ${areaName} trong chuyên mục ${interestMeta.value.label.toLowerCase()} — thử chọn toàn tỉnh?`
-  if (typeName) return `Chưa có “${typeName.toLowerCase()}” trong chuyên mục ${interestMeta.value.label.toLowerCase()} của tỉnh Vĩnh Long.`
-  if (areaName) return `Chuyên mục ${interestMeta.value.label.toLowerCase()} đang tiếp tục được cập nhật trên địa bàn ${areaName}.`
-  return 'Không tìm thấy kết quả phù hợp.'
-})
-
-// Client-side pagination: bound hydration cost on the full filterable grid
-// (perf audit P2). First PAGE_SIZE render on the server for SEO/first-paint;
-// "Xem thêm" reveals more without a refetch. Reset happens in the existing
-// watch([areaFilter, typeFilter], ...) below.
-const PAGE_SIZE = 24
-const visibleCount = ref(PAGE_SIZE)
-const visible = computed(() => filtered.value.slice(0, visibleCount.value))
-
-const loadMoreLabel = computed(() => {
-  const remaining = filtered.value.length - visibleCount.value
-  if (remaining <= 0) return ''
-  return `Xem thêm (${remaining} mục còn lại)`
-})
-
-// Polish: smooth scroll the results into view when a filter changes, so the
-// user is not left staring at the controls panel after narrowing.
-const gridEl = ref<HTMLElement | null>(null)
-function scrollToResults() {
-  if (!import.meta.client || !gridEl.value) return
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-  const top = gridEl.value.getBoundingClientRect().top + window.scrollY - 80
-  window.scrollTo({ top, behavior: 'smooth' })
-}
-let _filtersTouched = false
-watch([areaFilter, typeFilter], () => {
-  visibleCount.value = PAGE_SIZE
-  // skip the initial URL-sync run; only react to genuine user changes
-  if (!_filtersTouched) { _filtersTouched = true; return }
-  nextTick(scrollToResults)
-})
-
 useSeoMeta({
   title: `${interestMeta.value.label} — Khám phá Vĩnh Long — vinhlong360`,
   description: interestMeta.value.description,
@@ -281,9 +272,9 @@ const interestSchema = computed(() =>
     interestKey: interest,
     title: `${interestMeta.value.label} — Khám phá Vĩnh Long`,
     description: interestMeta.value.description,
-    totalCount: filtered.value.length,
-    items: filtered.value,
-  })
+    totalCount: total.value || entities.value.length,
+    items: entities.value,
+  }),
 )
 
 useHead(() => ({
@@ -297,64 +288,11 @@ useHead(() => ({
 </script>
 
 <style scoped>
-/* ============================================================
-   Interest nav & compact controls (DESIGN.md v4.0)
-   ============================================================ */
-.interest-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
-.interest-nav .chip { transition: transform .35s var(--ease-out-expo), box-shadow .3s var(--ease-out), background .3s var(--ease-out), border-color .3s var(--ease-out); }
-.interest-nav .chip:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
-.interest-nav .chip:active { transform: scale(.95); transition-duration: .08s; }
-.interest-nav .chip.active { box-shadow: var(--shadow-sm); }
-/* Polish: explicit focus-visible rings on the interest nav chips so keyboard
-   focus is always visible, including on the active (filled) chip */
-.interest-nav .chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.interest-nav .chip.active:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-
-@media (max-width: 840px) { .interest-nav { flex-wrap: wrap; overflow-x: visible; } }
-/* Polish: roomier tap targets on narrow screens (>=48px, comfortable padding) */
-@media (max-width: 640px) {
-  .interest-nav .chip { min-height: 48px; padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.interest-nav {
+  margin-block: var(--space-4) var(--space-2);
 }
 
-.result-meta { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-3); }
-
-/* ============================================================
-   TYPE FILMSTRIP — "Theo loại" row. Live counts carry visual weight
-   (the deepest type nudges up in size) + a thin category-color
-   underline draws in on hover/focus, evoking flipping through
-   indexed photo negatives.
-   ============================================================ */
-.int-filmstrip-chip { position: relative; overflow: hidden; transition: font-size .3s var(--ease-out), transform .35s var(--ease-out-expo), box-shadow .3s var(--ease-out), background .3s var(--ease-out), border-color .3s var(--ease-out); }
-.int-filmstrip-chip.int-chip-deep { font-size: calc(var(--text-sm) * 1.08); font-weight: var(--weight-bold); }
-.int-filmstrip-chip::after {
-  content: ""; position: absolute; left: var(--space-4); right: var(--space-4); bottom: 5px;
-  height: 2px; border-radius: 2px;
-  background: var(--color-action);
-  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out-expo);
-}
-.int-filmstrip-chip:hover::after, .int-filmstrip-chip:focus-visible::after, .int-filmstrip-chip.active::after { transform: scaleX(1); }
-
-.dark .interest-nav .chip { background: var(--bg-alt); }
-.dark .interest-nav .chip:hover { border-color: rgba(var(--white-rgb),.15); }
-.dark .interest-nav .chip.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
-.dark .result-meta { color: var(--ink-tertiary); }
-
-/* Reduced motion — drop every page-local transform/animation */
-@media (prefers-reduced-motion: reduce) {
-  .interest-nav .chip:hover { transform: none; }
-  .interest-nav .chip:active { transform: none; }
-  .int-filmstrip-chip { transition: none; }
-  .int-filmstrip-chip::after { transition: none; }
-  .catalog-more:hover .int-more-icon { transform: none; }
-}
-
-.int-more-icon {
-  display: inline-block;
-  margin-left: var(--space-1);
-  font-size: .95rem;
-  transition: transform var(--duration-fast) var(--ease-out-expo);
-}
-.catalog-more:hover .int-more-icon {
-  transform: translateY(2px);
+.interest-nav a {
+  text-decoration: none;
 }
 </style>

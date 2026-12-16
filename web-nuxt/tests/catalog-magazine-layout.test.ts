@@ -24,7 +24,7 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
     })
 
     it('implements unified Clean Utility grid across accommodation (luu-tru) and products (san-pham)', () => {
-      expect(luuTruVue).toContain('class="grid"')
+      expect(luuTruVue).toContain("'grid'")
       expect(luuTruVue).toContain('catalog-sticky-bar')
       expect(luuTruVue).not.toContain('grid--asymmetric')
 

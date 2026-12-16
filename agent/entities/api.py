@@ -48,6 +48,7 @@ from auth_middleware import (
 import knowledge
 from data_quality import entity_quality
 from database import canonical_verified_at, db
+from ocop import is_ocop_certified, ocop_display_label, ocop_tier
 from search_contract import SearchFilters, coerce_query_int, rank_public_entity_catalog, search_public_entities
 from control_plane.clock import system_clock
 from features import HAS_AUTOCORRECT, HAS_RECOMMENDER, autocorrect, recommend
@@ -259,6 +260,201 @@ def _to_minimal(entity: dict) -> dict:
     return out
 
 
+_SEASON_MONTHS = {
+    "flood": [8, 9, 10, 11],
+    "dry": [12, 1, 2, 3, 4],
+}
+_CARD_ATTR_KEYS = (
+    "heritage_level", "hours", "address", "price_range", "admission",
+    "rating", "review_count",
+)
+_PROVENANCE_TYPES = {"product", "craft_village"}
+_MD_HEADING_RE = re.compile(r"^\s*#{1,6}\s+", re.MULTILINE)
+_MD_QUOTE_RE = re.compile(r"^\s*>\s?", re.MULTILINE)
+_MD_BULLET_RE = re.compile(r"^\s*[-*+]\s+", re.MULTILINE)
+_MD_IMG_RE = re.compile(r"!\[([^\]]*)\]\([^)]*\)")
+_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+_MD_BOLD_RE = re.compile(r"(\*\*|__)(.+?)\1")
+_MD_ITALIC_STAR_RE = re.compile(r"(^|[^\w])\*([^*\n]+)\*(?!\w)")
+_MD_ITALIC_UND_RE = re.compile(r"(^|[^\w])_([^_\n]+)_(?!\w)")
+_MD_CODE_RE = re.compile(r"`([^`]+)`")
+_MD_HR_RE = re.compile(r"^([-*_])\1{2,}$")
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?…])\s")
+
+
+def _strip_markdown_teaser(raw: str) -> str:
+    if not raw:
+        return ""
+    s = str(raw).replace("\r\n", "\n").replace("\r", "\n")
+    s = _MD_HEADING_RE.sub("", s)
+    s = _MD_QUOTE_RE.sub("", s)
+    s = _MD_BULLET_RE.sub("", s)
+    s = _MD_IMG_RE.sub(r"\1", s)
+    s = _MD_LINK_RE.sub(r"\1", s)
+    s = _MD_BOLD_RE.sub(r"\2", s)
+    s = _MD_ITALIC_STAR_RE.sub(r"\1\2", s)
+    s = _MD_ITALIC_UND_RE.sub(r"\1\2", s)
+    s = _MD_CODE_RE.sub(r"\1", s)
+    s = re.sub(r"\n+", " ", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip()
+
+
+def _first_prose_sentence(raw: str) -> str:
+    lines = [line.strip() for line in str(raw or "").replace("\r\n", "\n").replace("\r", "\n").split("\n") if line.strip()]
+    if not lines:
+        return ""
+    prose_line = next(
+        (line for line in lines if not re.match(r"^#{1,6}\s+", line) and not _MD_HR_RE.match(line)),
+        lines[0],
+    )
+    cleaned = _strip_markdown_teaser(prose_line)
+    if not cleaned:
+        return ""
+    return _SENTENCE_SPLIT_RE.split(cleaned)[0].strip() or cleaned
+
+
+def _strip_leading_entity_name(teaser: str, name: str) -> str:
+    nm = str(name or "").strip()
+    if not nm or len(teaser) <= len(nm):
+        return teaser
+    out = re.sub(rf"^{re.escape(nm)}\s*[—:·-]\s*", "", teaser).strip()
+    return out or teaser
+
+
+def _unwrap_str(raw) -> str:
+    if isinstance(raw, list):
+        raw = raw[0] if raw else ""
+    return str(raw).strip() if raw is not None else ""
+
+
+def _first_str(*values) -> str:
+    for raw in values:
+        text = _unwrap_str(raw)
+        if text:
+            return text
+    return ""
+
+
+def _prepend_provenance_place(teaser: str, entity: dict, attrs: dict) -> str:
+    if entity.get("type") not in _PROVENANCE_TYPES:
+        return teaser
+    place = _first_str(entity.get("place_name"), entity.get("placeName"), attrs.get("origin"), attrs.get("maker"))
+    if place and place not in teaser:
+        return f"{place} — {teaser}"
+    return teaser
+
+
+def _build_card_teaser(entity: dict) -> str:
+    attrs = entity.get("attributes") if isinstance(entity.get("attributes"), dict) else {}
+    raw_hook = _first_str(attrs.get("hook"), attrs.get("highlight"), attrs.get("famous_for"), attrs.get("signature_dish"))
+    teaser = _strip_markdown_teaser(raw_hook)
+    if not teaser:
+        teaser = _first_prose_sentence(entity.get("description") or "")
+    if not teaser:
+        teaser = _strip_markdown_teaser(str(entity.get("summary") or ""))
+    if not teaser:
+        return ""
+    teaser = _strip_leading_entity_name(teaser, entity.get("name") or "")
+    return _prepend_provenance_place(teaser, entity, attrs)
+
+
+def _extract_card_attrs(entity: dict, attrs: dict) -> dict:
+    card_attrs = {}
+    for k in _CARD_ATTR_KEYS:
+        val = attrs.get(k)
+        if val not in (None, ""):
+            card_attrs[k] = val
+    if entity.get("type") == "accommodation" and attrs.get("star_rating") not in (None, ""):
+        card_attrs["star_rating"] = attrs["star_rating"]
+    return card_attrs
+
+
+def _to_card(entity: dict) -> dict:
+    attrs = entity.get("attributes") if isinstance(entity.get("attributes"), dict) else {}
+    card_attrs = _extract_card_attrs(entity, attrs)
+    descriptors = entity.get("image_descriptors")
+    return {
+        "id": entity.get("id"),
+        "name": entity.get("name", ""),
+        "type": entity.get("type", ""),
+        "sub_category": _first_str(entity.get("sub_category"), attrs.get("sub_category")) or None,
+        "summary": entity.get("summary", ""),
+        "placeId": entity.get("placeId"),
+        "place": entity.get("place"),
+        "place_name": _first_str(entity.get("place_name"), entity.get("place")),
+        "place_area": _first_str(entity.get("place_area"), entity.get("area")),
+        "area": _first_str(entity.get("area"), entity.get("place_area")),
+        "coordinates": entity.get("coordinates"),
+        "season": entity.get("season"),
+        "updatedAt": entity.get("updatedAt"),
+        "image_descriptors": descriptors[:2] if isinstance(descriptors, list) else [],
+        "card_teaser": _build_card_teaser(entity),
+        "ocop_certified": is_ocop_certified(entity),
+        "ocop_stars": ocop_tier(entity),
+        "ocop_label": ocop_display_label(entity),
+        "rating": attrs.get("rating"),
+        "review_count": attrs.get("review_count", 0),
+        "card_attrs": card_attrs,
+        "attributes": card_attrs,
+    }
+
+
+def _parse_sub_categories(raw: Optional[str]) -> list[str] | None:
+    if not raw:
+        return None
+    clean = [part.strip() for part in str(raw).split(",") if part.strip()][:40]
+    return clean or None
+
+
+def _relationship_counts_map() -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for rel in db.all_relationships():
+        src = rel.get("from")
+        dst = rel.get("to")
+        if src:
+            counts[src] = counts.get(src, 0) + 1
+        if dst:
+            counts[dst] = counts.get(dst, 0) + 1
+    return counts
+
+
+def _name_sort_key(entity: dict) -> tuple[str, str]:
+    return (str(entity.get("name") or "").casefold(), str(entity.get("id") or ""))
+
+
+def _newest_sort_key(entity: dict) -> tuple[str, str]:
+    return (str(entity.get("updatedAt") or ""), str(entity.get("id") or ""))
+
+
+def _rating_sort_key(entity: dict) -> tuple[float, str]:
+    attrs = entity.get("attributes") if isinstance(entity.get("attributes"), dict) else {}
+    raw = attrs.get("rating")
+    try:
+        val = float(raw) if raw not in (None, "") else -1.0
+    except (TypeError, ValueError):
+        val = -1.0
+    return (val, str(entity.get("id") or ""))
+
+
+def _popular_sort_key(entity: dict, rel_counts: dict[str, int]) -> tuple[int, float, str]:
+    eid = str(entity.get("id") or "")
+    return (rel_counts.get(eid, 0), float(entity.get("confidence") or 0.0), eid)
+
+
+def _sort_entities_in_memory(items: list[dict], sort: Optional[str]) -> list[dict]:
+    if sort == "name":
+        return sorted(items, key=_name_sort_key)
+    if sort == "newest":
+        return sorted(items, key=_newest_sort_key, reverse=True)
+    if sort == "rating":
+        return sorted(items, key=_rating_sort_key, reverse=True)
+    if sort == "popular":
+        rel_counts = _relationship_counts_map()
+        return sorted(items, key=lambda e: _popular_sort_key(e, rel_counts), reverse=True)
+    return items
+
+
 def _entity_card_shape(entity: dict, *, score: float | None = None, reason_vi: str = "") -> dict:
     projected = _project_public_entity_media(entity, limit=2)
     area = projected.get("place_area") or projected.get("area") or projected.get("legacyArea") or ""
@@ -301,6 +497,102 @@ def _similar_reason_vi(reason: str) -> str:
     return "Phù hợp để khám phá tiếp"
 
 
+def _build_search_filters(
+    *,
+    single_type: Optional[str],
+    area: Optional[str],
+    entity_types: list[str] | None,
+    month: Optional[int],
+    months: list[int] | None,
+    sub_categories: list[str] | None,
+) -> SearchFilters:
+    return SearchFilters(
+        entity_type=single_type,
+        area=area,
+        entity_types=tuple(entity_types or ()),
+        month=month,
+        public_only=True,
+        sub_categories=tuple(sub_categories or ()),
+        months=tuple(months or ()),
+    )
+
+
+def _apply_ocop_filter(rows: list[dict], ocop_only: bool, ocop_min_star: Optional[int]) -> list[dict]:
+    if ocop_only:
+        rows = [e for e in rows if is_ocop_certified(e)]
+    if ocop_min_star is not None:
+        rows = [e for e in rows if ocop_tier(e) >= ocop_min_star]
+    return rows
+
+
+def _query_search_full(
+    q: str,
+    filters: SearchFilters,
+    *,
+    ocop_only: bool,
+    ocop_min_star: Optional[int],
+    sort: Optional[str],
+    limit: int,
+    offset: int,
+):
+    matched, truncated = rank_public_entity_catalog(q, filters=filters)
+    matched = _apply_ocop_filter(matched, ocop_only, ocop_min_star)
+    if sort and sort != "relevant":
+        matched = _sort_entities_in_memory(matched, sort)
+    return matched[offset:offset + limit], len(matched), {"truncated": truncated, "ranking_version": "search-v1"}
+
+
+def _query_ocop_page(
+    *,
+    single_type: Optional[str],
+    area: Optional[str],
+    entity_types: list[str] | None,
+    db_sort: Optional[str],
+    db_month: Optional[int],
+    sub_categories: list[str] | None,
+    months: list[int] | None,
+    ocop_only: bool,
+    ocop_min_star: Optional[int],
+    limit: int,
+    offset: int,
+):
+    rows = db.list_entities(
+        entity_type=single_type,
+        area=area,
+        limit=2000,
+        offset=0,
+        entity_types=entity_types,
+        public_only=True,
+        sort=db_sort,
+        month=db_month,
+        sub_categories=sub_categories,
+        months=months,
+    )
+    rows = _apply_ocop_filter(rows, ocop_only, ocop_min_star)
+    return rows[offset:offset + limit], len(rows), None
+
+
+async def _fetch_search_page(
+    q: str,
+    *,
+    filters: SearchFilters,
+    ocop_only: bool,
+    ocop_min_star: Optional[int],
+    sort: Optional[str],
+    limit: int,
+    offset: int,
+):
+    needs_python_ocop = bool(ocop_only or ocop_min_star is not None)
+    needs_python_sort = bool(sort and sort != "relevant")
+    if not needs_python_ocop and not needs_python_sort:
+        page = await asyncio.to_thread(search_public_entities, q, offset=offset, limit=limit, filters=filters)
+        return page.items, page.total, page
+    return await asyncio.to_thread(
+        _query_search_full, q, filters,
+        ocop_only=ocop_only, ocop_min_star=ocop_min_star, sort=sort, limit=limit, offset=offset,
+    )
+
+
 async def _fetch_entities_page(
     q: Optional[str],
     *,
@@ -308,104 +600,252 @@ async def _fetch_entities_page(
     area: Optional[str],
     entity_types: list[str] | None,
     month: Optional[int],
+    months: list[int] | None,
+    sub_categories: list[str] | None,
+    ocop_only: bool,
+    ocop_min_star: Optional[int],
     sort: Optional[str],
     limit: int,
     offset: int,
 ):
-    """Fetch one public entity page while keeping search/list semantics aligned."""
-    db_sort = sort if sort in ("rating", "name", "newest") else None
+    """Fetch one public entity page while keeping search/list/OCOP/sort semantics aligned."""
+    db_sort = sort if sort in ("popular", "rating", "name", "newest") else None
     db_month = month if month else None
     if q:
-        page = await asyncio.to_thread(
-            search_public_entities,
-            q,
-            offset=offset,
-            limit=limit,
-            filters=SearchFilters(
-                entity_type=single_type,
-                area=area,
-                entity_types=tuple(entity_types or ()),
-                month=db_month,
-                public_only=True,
-            ),
+        filters = _build_search_filters(
+            single_type=single_type, area=area, entity_types=entity_types,
+            month=db_month, months=months, sub_categories=sub_categories,
         )
-        return page.items, page.total, page
+        return await _fetch_search_page(
+            q, filters=filters, ocop_only=ocop_only, ocop_min_star=ocop_min_star,
+            sort=sort, limit=limit, offset=offset,
+        )
+
+    if ocop_only or ocop_min_star is not None:
+        return await asyncio.to_thread(
+            _query_ocop_page,
+            single_type=single_type, area=area, entity_types=entity_types,
+            db_sort=db_sort, db_month=db_month, sub_categories=sub_categories,
+            months=months, ocop_only=ocop_only, ocop_min_star=ocop_min_star,
+            limit=limit, offset=offset,
+        )
 
     results = await asyncio.to_thread(
         db.list_entities,
-        entity_type=single_type,
-        area=area,
-        limit=limit,
-        offset=offset,
-        entity_types=entity_types,
-        public_only=True,
-        sort=db_sort,
-        month=db_month,
+        entity_type=single_type, area=area, limit=limit, offset=offset,
+        entity_types=entity_types, public_only=True, sort=db_sort,
+        month=db_month, sub_categories=sub_categories, months=months,
     )
     total = await asyncio.to_thread(
         db.count_entities_filtered,
-        entity_type=single_type,
-        area=area,
-        entity_types=entity_types,
-        public_only=True,
-        month=db_month,
+        entity_type=single_type, area=area, entity_types=entity_types,
+        public_only=True, month=db_month, sub_categories=sub_categories, months=months,
     )
     return results, total, None
 
 
+def _parse_type_list(raw: Optional[str]) -> tuple[Optional[str], list[str] | None]:
+    if not raw:
+        return None, None
+    if "," in raw:
+        items = [t.strip() for t in str(raw).split(",") if t.strip()][:20]
+        return (None, items) if items else (None, None)
+    clean = str(raw).strip()
+    return (clean or None), None
+
+
+def _load_ocop_facet_rows(
+    *,
+    single_type: Optional[str],
+    entity_types: list[str] | None,
+    area: Optional[str],
+    month: Optional[int],
+    months: list[int] | None,
+    q: Optional[str],
+) -> list[dict]:
+    if q:
+        filters = _build_search_filters(
+            single_type=single_type, area=area, entity_types=entity_types,
+            month=month, months=months, sub_categories=None,
+        )
+        rows, _ = rank_public_entity_catalog(q, filters=filters)
+        return rows
+    return db.list_entities(
+        entity_type=single_type, area=area, limit=2000, offset=0,
+        entity_types=entity_types, public_only=True, month=month, months=months,
+    )
+
+
+def _tally_ocop_stars(star_counts: dict[str, int], tier: int) -> None:
+    for threshold in (5, 4, 3):
+        if tier >= threshold:
+            star_counts[str(threshold)] += 1
+
+
+def _compute_ocop_facets(
+    *,
+    single_type: Optional[str],
+    entity_types: list[str] | None,
+    area: Optional[str],
+    month: Optional[int],
+    months: list[int] | None,
+    q: Optional[str],
+) -> dict:
+    rows = _load_ocop_facet_rows(
+        single_type=single_type, entity_types=entity_types, area=area,
+        month=month, months=months, q=q,
+    )
+    certified = [e for e in rows if is_ocop_certified(e)]
+    by_type: dict[str, int] = {}
+    by_sub: dict[str, int] = {}
+    by_type_sub: dict[str, dict[str, int]] = {}
+    star_counts = {"5": 0, "4": 0, "3": 0}
+    for e in certified:
+        etype = str(e.get("type") or "")
+        by_type[etype] = by_type.get(etype, 0) + 1
+        attrs = e.get("attributes") if isinstance(e.get("attributes"), dict) else {}
+        sc = _first_str(e.get("sub_category"), attrs.get("sub_category"))
+        if sc:
+            by_sub[sc] = by_sub.get(sc, 0) + 1
+            bucket = by_type_sub.setdefault(etype, {})
+            bucket[sc] = bucket.get(sc, 0) + 1
+        _tally_ocop_stars(star_counts, ocop_tier(e))
+    return {
+        "total": len(certified),
+        "by_type": by_type,
+        "by_sub_category": by_sub,
+        "by_type_sub_category": by_type_sub,
+        "by_ocop_star": star_counts,
+    }
+
+
+def _project_entity_fields(results: list[dict], fields: Optional[str]) -> list[dict]:
+    projected = [_project_public_entity_media(entity) for entity in results]
+    if fields == "minimal":
+        return [_to_minimal(e) for e in projected]
+    if fields == "card":
+        return [_to_card(e) for e in projected]
+    return projected
+
+
+def _extract_page_meta(page) -> tuple[bool, Optional[str]]:
+    if not page:
+        return False, None
+    if isinstance(page, dict):
+        return bool(page.get("truncated")), page.get("ranking_version")
+    return bool(getattr(page, "truncated", False)), getattr(page, "ranking_version", None)
+
+
+async def _resolve_list_facets(
+    *,
+    include_facets: bool,
+    facet_types: Optional[str],
+    single_type: Optional[str],
+    entity_types: list[str] | None,
+    ocop_only: bool,
+    area: Optional[str],
+    month: Optional[int],
+    months: list[int] | None,
+    q: Optional[str],
+) -> Optional[dict]:
+    if not include_facets:
+        return None
+    f_single, f_types = _parse_type_list(facet_types) if facet_types else (single_type, entity_types)
+    norm_month = month if month else None
+    norm_q = q or None
+    if ocop_only:
+        return await asyncio.to_thread(
+            _compute_ocop_facets,
+            single_type=f_single, entity_types=f_types, area=area,
+            month=norm_month, months=months, q=norm_q,
+        )
+    return await asyncio.to_thread(
+        db.count_entity_facets,
+        entity_type=f_single, entity_types=f_types, area=area,
+        public_only=True, month=norm_month, months=months, q=norm_q,
+    )
+
+
 @router.get("/entities", response_model=EntityListResponse,
             summary="List entities",
-            description="Returns a paginated list of public entities. Supports filtering by type, area, search query, month, and sorting by rating/name/newest.")
+            description="Returns a paginated list of public entities. Supports filtering by type, facet_types, sub_category, area, search query, month/season, OCOP, facets, and sorting.")
 async def list_entities(
     response: Response,
-    type: Optional[str] = Query(None, max_length=100),
+    type: Optional[str] = Query(None, max_length=200),
+    facet_types: Optional[str] = Query(None, max_length=200),
+    sub_category: Optional[str] = Query(None, max_length=400),
     area: Optional[str] = Query(None, max_length=50),
     q: Optional[str] = Query(None, max_length=200),
     month: Optional[int] = Query(None, ge=1, le=12),
-    sort: Optional[str] = Query(None, pattern="^(rating|newest|name)$"),
-    fields: Optional[str] = Query(None, pattern="^(minimal|full)$"),
+    season: Optional[str] = Query(None, pattern="^(flood|dry)$"),
+    ocop_only: bool = Query(False),
+    ocop_min_star: Optional[int] = Query(None, ge=3, le=5),
+    sort: Optional[str] = Query(None, pattern="^(relevant|popular|rating|newest|name)$"),
+    fields: Optional[str] = Query(None, pattern="^(minimal|card|full)$"),
+    include_facets: bool = Query(False),
     limit: int = Query(50, ge=1, le=1000),
     offset: int = Query(0, ge=0, le=10000),
 ):
-    """Trả danh sách entity công khai đã phân trang kèm tổng số, lọc theo type/area/q/month và sort.
-
-    type nhận nhiều giá trị phân tách bằng dấu phẩy (tối đa 10). Có q thì tìm bằng
-    db.search_entities, không có thì liệt kê bằng db.list_entities. fields=minimal rút
-    mỗi entity về tập trường tối thiểu.
-
-    Hai điểm dễ hiểu nhầm: `sort` CHỈ có tác dụng ở nhánh không có q (db.search_entities
-    không nhận tham số sort), và `type=place` không bao giờ khớp vì db.list_entities loại
-    cứng `e.type != 'place'`.
-    """
+    """Trả danh sách entity công khai đã phân trang kèm tổng số và facets tùy chọn."""
     response.headers["Cache-Control"] = "public, max-age=60, stale-while-revalidate=120"
-    entity_types: list[str] | None = None
-    single_type = type
-    if type and "," in type:
-        entity_types = [t.strip() for t in type.split(",") if t.strip()][:10]
-        single_type = None
+    single_type, entity_types = _parse_type_list(type)
+    sub_categories = _parse_sub_categories(sub_category)
+    months = _SEASON_MONTHS.get(season) if season else None
 
     results, total, page = await _fetch_entities_page(
         q,
-        single_type=single_type,
-        area=area,
-        entity_types=entity_types,
-        month=month,
-        sort=sort,
-        limit=limit,
-        offset=offset,
+        single_type=single_type, area=area, entity_types=entity_types,
+        month=month, months=months, sub_categories=sub_categories,
+        ocop_only=ocop_only, ocop_min_star=ocop_min_star,
+        sort=sort, limit=limit, offset=offset,
     )
     await asyncio.to_thread(_enrich_place, results)
-    results = [_project_public_entity_media(entity) for entity in results]
-    if fields == "minimal":
-        results = [_to_minimal(e) for e in results]
+    results = _project_entity_fields(results, fields)
+    facets = await _resolve_list_facets(
+        include_facets=include_facets, facet_types=facet_types,
+        single_type=single_type, entity_types=entity_types,
+        ocop_only=ocop_only, area=area, month=month, months=months, q=q,
+    )
+    truncated, ranking_version = _extract_page_meta(page)
     return {
         "total": total,
         "entities": results,
         "offset": offset,
         "limit": limit,
-        "truncated": bool(page.truncated) if page else False,
-        "ranking_version": page.ranking_version if page else None,
+        "truncated": truncated,
+        "ranking_version": ranking_version,
+        "facets": facets,
     }
+
+
+@router.get("/entities/facets",
+            summary="Get public entity category and sub-category facet counts",
+            description="Returns counts grouped by public entity type and sub_category for catalog pagination controls.")
+async def get_entity_facets(
+    response: Response,
+    type: Optional[str] = Query(None, max_length=200),
+    area: Optional[str] = Query(None, max_length=50),
+    month: Optional[int] = Query(None, ge=1, le=12),
+    season: Optional[str] = Query(None, pattern="^(flood|dry)$"),
+    q: Optional[str] = Query(None, max_length=200),
+):
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
+    entity_types: list[str] | None = None
+    single_type = type
+    if type and "," in type:
+        entity_types = [t.strip() for t in type.split(",") if t.strip()][:20]
+        single_type = None
+    months = _SEASON_MONTHS.get(season) if season else None
+    return await asyncio.to_thread(
+        db.count_entity_facets,
+        entity_type=single_type,
+        entity_types=entity_types,
+        area=area,
+        public_only=True,
+        month=month if month else None,
+        months=months,
+        q=q or None,
+    )
 
 
 @router.get("/entities/{entity_id}/relationships",

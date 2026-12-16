@@ -68,8 +68,7 @@ describe('Multi-Province Clone Clean UI & Schema Portability Gate', () => {
     expect(layoutSrc).not.toContain('vinhlong360-current-hour')
 
     const areaSrc = readSrc('pages/khu-vuc/[area].vue')
-    expect(areaSrc).toContain('getProvinceAreaTone')
-    expect(areaSrc).toContain('getProvinceAreaRgb')
+    expect(areaSrc).toContain('PROVINCE_CONFIG')
     expect(areaSrc).toContain('PROVINCE_CANONICAL_AREA_SLUG')
 
     const mapSrc = readSrc('pages/ban-do.vue')

@@ -156,7 +156,8 @@ useReveal()
 const { get: ss } = useSiteSettings()
 
 const HERO_QUICK_LINKS = [
-  { label: 'Điểm đến', to: '/dia-diem', icon: 'compass' },
+  { label: 'Du lịch', to: '/du-lich', icon: 'compass' },
+  { label: 'Địa điểm', to: '/dia-diem', icon: 'pin' },
   { label: 'Ẩm thực', to: '/am-thuc', icon: 'bowl' },
   { label: 'Đặc sản OCOP', to: '/ocop', icon: 'gift' },
   { label: 'Lưu trú', to: '/luu-tru', icon: 'home' },
@@ -171,7 +172,7 @@ const CATEGORY_TABS: readonly {
   seeAllTo: string
   seeAllLabel: string
 }[] = [
-  { key: 'places', label: 'Điểm đến', icon: 'compass', seeAllTo: '/du-lich', seeAllLabel: 'Xem tất cả điểm đến' },
+  { key: 'places', label: 'Điểm đến du lịch', icon: 'compass', seeAllTo: '/du-lich', seeAllLabel: 'Xem tất cả du lịch' },
   { key: 'food', label: 'Ẩm thực', icon: 'bowl', seeAllTo: '/am-thuc', seeAllLabel: 'Xem tất cả ẩm thực' },
   { key: 'ocop', label: 'Đặc sản OCOP', icon: 'gift', seeAllTo: '/ocop', seeAllLabel: 'Xem tất cả OCOP' },
   { key: 'stays', label: 'Lưu trú', icon: 'home', seeAllTo: '/luu-tru', seeAllLabel: 'Xem tất cả lưu trú' },

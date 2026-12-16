@@ -4,34 +4,40 @@
 
     <header class="catalog-head">
       <h1>{{ pc('hero_title', 'Du lịch Vĩnh Long') }}</h1>
-      <p>{{ pc('hero_subtitle', 'Điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú tại Vĩnh Long.') }}</p>
+      <p>{{ pc('hero_subtitle', 'Điểm tham quan, di tích lịch sử, thiên nhiên sông nước, làng nghề và trải nghiệm tại Vĩnh Long.') }}</p>
     </header>
 
-    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc điểm đến">
+    <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc điểm du lịch">
       <div class="catalog-sticky-inner">
         <div class="catalog-search-field">
           <IconLine name="search" aria-hidden="true" />
           <input
-            v-model="q"
+            v-model="qInput"
             type="search"
             enterkeyhint="search"
             class="catalog-search-input"
-            placeholder="Tìm điểm đến, làng nghề, món ngon…"
+            placeholder="Tìm điểm tham quan, di tích, làng nghề…"
             aria-label="Tìm kiếm du lịch"
+            @keyup.enter="applyQueryNow"
           />
         </div>
         <div class="catalog-filter-controls">
-          <select v-model="typeFilter" class="catalog-select" aria-label="Lọc theo loại hình">
-            <option v-for="opt in typeFilterOptions" :key="opt.key" :value="opt.key">
-              {{ opt.key === 'all' ? 'Tất cả loại hình' : opt.label }}
-            </option>
-          </select>
-          <select v-model="seasonFilter" class="catalog-select" aria-label="Lọc theo thời điểm">
+          <select
+            :value="seasonFilter"
+            class="catalog-select"
+            aria-label="Lọc theo thời điểm"
+            @change="setSeason(($event.target as HTMLSelectElement).value)"
+          >
             <option v-for="opt in seasonFilterOptions" :key="opt.key" :value="opt.key">
               {{ opt.key === 'all' ? 'Mọi thời điểm' : opt.label }}
             </option>
           </select>
-          <select v-model="sortBy" class="catalog-select" aria-label="Sắp xếp">
+          <select
+            :value="sortBy"
+            class="catalog-select"
+            aria-label="Sắp xếp"
+            @change="setSort(($event.target as HTMLSelectElement).value as CatalogSortOption)"
+          >
             <option value="relevant">Phù hợp nhất</option>
             <option value="popular">Phổ biến</option>
             <option value="newest">Mới nhất</option>
@@ -39,19 +45,70 @@
           </select>
         </div>
         <div class="catalog-sticky-trailing">
-          <p class="catalog-result-count" aria-live="polite">{{ filtered.length }} kết quả</p>
+          <p class="catalog-result-count" aria-live="polite">{{ total }} kết quả</p>
           <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
             <IconLine name="x" aria-hidden="true" /> Đặt lại
           </button>
+          <NuxtLink :to="mapHref" class="catalog-map-link">
+            <IconLine name="map" aria-hidden="true" />
+            <span>Bản đồ</span>
+          </NuxtLink>
           <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'" title="Dạng lưới" aria-label="Dạng lưới"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
-            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'" title="Dạng danh sách" aria-label="Dạng danh sách"><IconLine name="list" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'grid' }]" :aria-pressed="viewMode === 'grid'" title="Dạng lưới" aria-label="Dạng lưới" @click="viewMode = 'grid'"><IconLine name="layout-dashboard" aria-hidden="true" /></button>
+            <button type="button" :class="['vt-btn', { active: viewMode === 'list' }]" :aria-pressed="viewMode === 'list'" title="Dạng danh sách" aria-label="Dạng danh sách" @click="viewMode = 'list'"><IconLine name="list" aria-hidden="true" /></button>
           </div>
+        </div>
+      </div>
+
+      <div class="catalog-pill-rails">
+        <div class="horizontal-pill-scroller" role="group" aria-label="Lọc theo loại hình">
+          <button
+            type="button"
+            :class="['catalog-cat-pill', { active: typeFilter === 'all' }]"
+            :aria-pressed="typeFilter === 'all'"
+            @click="setType('all')"
+          >
+            <span>Tất cả</span>
+            <span v-if="facets" class="catalog-pill-count">({{ facets.total }})</span>
+          </button>
+          <button
+            v-for="t in typeChips"
+            :key="t.key"
+            type="button"
+            :class="['catalog-cat-pill', { active: typeFilter === t.key }]"
+            :aria-pressed="typeFilter === t.key"
+            @click="setType(typeFilter === t.key ? 'all' : t.key)"
+          >
+            <span>{{ t.label }}</span>
+            <span v-if="t.count !== null" class="catalog-pill-count">({{ t.count }})</span>
+          </button>
+        </div>
+
+        <div v-if="subBucketOptions.length" class="horizontal-pill-scroller catalog-sub-pills" role="group" aria-label="Lọc theo nhóm chi tiết">
+          <button
+            type="button"
+            :class="['catalog-sub-pill', { active: subBucket === 'all' }]"
+            :aria-pressed="subBucket === 'all'"
+            @click="setSubBucket('all')"
+          >
+            Tất cả nhóm
+          </button>
+          <button
+            v-for="b in subBucketOptions"
+            :key="b.key"
+            type="button"
+            :class="['catalog-sub-pill', { active: subBucket === b.key }]"
+            :aria-pressed="subBucket === b.key"
+            @click="setSubBucket(subBucket === b.key ? 'all' : b.key)"
+          >
+            <span>{{ b.label }}</span>
+            <span class="catalog-pill-count">({{ b.count }})</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="catalog-results block" data-catalog-section="results" aria-label="Danh sách điểm đến">
+    <section ref="gridSection" class="catalog-results block" data-catalog-section="results" aria-label="Danh sách điểm đến">
       <SkeletonGrid v-if="status === 'pending' && !allEntities.length" :count="6" />
       <EmptyState v-else-if="fetchError && !allEntities.length" icon-name="alert-triangle" tone="error" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
@@ -65,7 +122,7 @@
       >
         <div :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid']">
           <div
-            v-for="e in visible"
+            v-for="e in allEntities"
             :key="e.id"
             class="catalog-result-item"
             :data-entity-contract="catalogEntityContract(e)"
@@ -75,9 +132,9 @@
           </div>
         </div>
       </PageState>
-      <div v-else-if="filtered.length" :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid']">
+      <div v-else-if="entities.length" :class="['catalog-result-surface', viewMode === 'list' ? 'list-view' : 'grid']">
         <div
-          v-for="e in visible"
+          v-for="e in entities"
           :key="e.id"
           class="catalog-result-item"
           :data-entity-contract="catalogEntityContract(e)"
@@ -94,18 +151,19 @@
       <EmptyState v-else icon-name="search" title="Không tìm thấy kết quả" message="Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
-          <NuxtLink to="/theo-mua" class="btn btn-outline"><IconLine name="calendar" aria-hidden="true" /> Xem theo mùa</NuxtLink>
-          <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" aria-hidden="true" /> Đặc sản</NuxtLink>
+          <NuxtLink to="/dia-diem" class="btn btn-outline"><IconLine name="compass" aria-hidden="true" /> Toàn bộ địa điểm</NuxtLink>
+          <NuxtLink to="/am-thuc" class="btn btn-outline"><IconLine name="bowl" aria-hidden="true" /> Ẩm thực</NuxtLink>
         </template>
       </EmptyState>
-      <button
-        v-if="filtered.length && visibleCount < filtered.length"
-        type="button"
-        class="btn btn-ghost catalog-more"
-        @click="visibleCount += PAGE_SIZE"
-      >
-        Xem thêm ({{ filtered.length - visibleCount }} còn lại)
-      </button>
+
+      <CatalogPagination
+        :total="total"
+        :current-page="page"
+        :per-page="perPage"
+        :build-page-to="buildPageTo"
+        @update:page="setPage"
+        @update:per-page="setPerPage"
+      />
     </section>
 
     <CatalogFaqAccordion
@@ -116,141 +174,60 @@
   </div>
 </template>
 
-<script lang="ts">
-const MONTH_ABBR = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12']
-const VI_DATE_FORMATTER = new Intl.DateTimeFormat('vi-VN', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  timeZone: 'Asia/Ho_Chi_Minh',
-})
-const VI_COLLATOR = new Intl.Collator('vi-VN')
-</script>
-
 <script setup lang="ts">
 import type { Entity } from '~/types'
-import type { RegionalAccent } from '~/utils/regionalColor'
-import { resolveFreshnessStatus, resolveSourceTier } from '~/utils/regionalColor'
 import { TYPE_META, TOURISM_TYPES } from '~/composables/useConstants'
-import { inSeason, relevanceScore } from '~/composables/useSeason'
 import { TOURISM_CATALOG_FAQS } from '~/composables/useSeoHelpers'
+import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
 import PageState from '~/components/public/PageState.vue'
 
 useReveal()
 const { f: pc } = usePageContent('du_lich')
 const TYPES = TOURISM_TYPES as readonly string[]
-function typeMeta(type: string) {
-  return TYPE_META[type] || { label: type, cat: type, icon: 'compass' }
-}
-
-const typeChips = TYPES.map(t => ({
-  value: t,
-  label: typeMeta(t).label,
-}))
-
-const q = ref('')
-const typeFilter = ref('all')
-const seasonFilter = ref('all')
-
-type DiscoveryMode = {
-  key: string
-  icon: string
-  label: string
-  line: string
-  sub: string
-  filterType: string
-  accent: RegionalAccent
-}
-
-const heroModes: readonly DiscoveryMode[] = [
-  { key: 'trai-nghiem', icon: 'compass', label: 'Trải nghiệm', line: 'Miệt vườn, cù lao và hoạt động địa phương theo mùa.', sub: 'Chọn điểm đến gắn với mùa trái cây, làng nghề và sinh hoạt vùng.', filterType: 'experience', accent: 'leaf' },
-  { key: 'am-thuc', icon: 'bowl', label: 'Ẩm thực', line: 'Món ngon địa phương và quán ăn tiêu biểu.', sub: 'Tra cứu món ăn đặc trưng cùng địa chỉ và thông tin cập nhật.', filterType: 'dish', accent: 'amber' },
-  { key: 'lang-nghe', icon: 'vase', label: 'Làng nghề', line: 'Làng gốm, chiếu lác và các nghề thủ công truyền thống.', sub: 'Các cơ sở nghề và không gian sản xuất có thể ghé tham quan.', filterType: 'craft_village', accent: 'clay' },
-  { key: 'luu-tru', icon: 'home', label: 'Lưu trú', line: 'Chỗ nghỉ gần điểm tham quan và thuận tiện di chuyển.', sub: 'Nhà vườn, homestay và điểm nghỉ ven sông tại Vĩnh Long.', filterType: 'accommodation', accent: 'river' },
-]
-const overviewMode: DiscoveryMode = {
-  key: 'tat-ca',
-  icon: 'compass',
-  label: 'Tất cả loại hình',
-  line: 'Tổng hợp điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú.',
-  sub: 'Lọc theo loại hình, tháng trong năm hoặc tìm trực tiếp theo tên địa điểm.',
-  filterType: 'all',
-  accent: 'river',
-}
-const filterAccents: Readonly<Record<string, RegionalAccent>> = {
-  experience: 'leaf',
-  attraction: 'leaf',
-  nature: 'leaf',
-  dish: 'amber',
-  craft_village: 'clay',
-  history: 'clay',
-  accommodation: 'river',
-}
-const activeMode = computed<DiscoveryMode>(() => {
-  const effectiveType = typeFilter.value
-  const mode = heroModes.find(candidate => candidate.filterType === effectiveType)
-  if (mode) return mode
-  if (effectiveType === 'all') return overviewMode
-
-  const meta = typeMeta(effectiveType)
-  return {
-    key: `type-${effectiveType}`,
-    icon: meta.icon,
-    label: meta.label,
-    line: `Danh sách ${meta.label.toLocaleLowerCase('vi-VN')} hiện có.`,
-    sub: 'Kết quả được lọc trực tiếp theo loại hình bạn đang chọn.',
-    filterType: effectiveType,
-    accent: filterAccents[effectiveType] || 'river',
-  }
-})
-const activeModeKey = computed(() => activeMode.value.key)
-
-function selectDiscoveryMode(mode: DiscoveryMode) {
-  typeFilter.value = mode.filterType
-}
-
-const typeFilterOptions = [
-  { key: 'all', label: 'Tất cả' },
-  ...TYPES.map(t => ({ key: t, label: typeMeta(t).label })),
-]
-const seasonFilterOptions = [
-  { key: 'all', label: 'Tất cả' },
-  ...Array.from({ length: 12 }, (_, i) => ({ key: String(i + 1), label: `T${i + 1}` })),
-  { key: 'flood', label: 'Mùa nước nổi' },
-]
-const sortBy = ref('relevant')
-const sortLabels: Record<string, string> = { popular: 'Phổ biến', newest: 'Mới nhất', name: 'Tên A-Z' }
-const viewMode = ref('grid')
+const gridSection = ref<HTMLElement | null>(null)
 const currentMonthNumber = new Date().getMonth() + 1
 
-useFilterUrl({ q, type: typeFilter, mua: seasonFilter, sort: sortBy }, { q: '', type: 'all', mua: 'all', sort: 'relevant' })
-const { sortByRegion } = useRegionPref()
-
-onMounted(() => {
-  const h = (e: KeyboardEvent) => {
-    if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as Element)?.tagName)) {
-      e.preventDefault()
-      document.querySelector<HTMLInputElement>('.search-row input[type="search"]')?.focus()
-    }
-  }
-  document.addEventListener('keydown', h)
-  onUnmounted(() => document.removeEventListener('keydown', h))
+const {
+  qInput,
+  typeFilter,
+  subBucket,
+  seasonFilter,
+  sortBy,
+  page,
+  perPage,
+  viewMode,
+  entities,
+  total,
+  facets,
+  status,
+  fetchError,
+  refresh,
+  subBucketOptions,
+  activeFilterCount,
+  applyQueryNow,
+  buildPageTo,
+  setType,
+  setSubBucket,
+  setSeason,
+  setSort,
+  setPage,
+  setPerPage,
+  clearFilters,
+} = await useCategoryCatalogPagination({
+  key: 'du-lich',
+  asyncDataKey: 'catalog-tourism',
+  allowedTypes: TYPES,
+  scrollTargetRef: gridSection,
 })
-
-const catalogAsyncData = useAsyncData('catalog-tourism', () =>
-  apiFetch<{ entities: Entity[]; total: number }>(`/api/entities?type=${TYPES.join(',')}&limit=500`)
-)
-const { data, error: fetchError, status, refresh } = catalogAsyncData
 
 const catalogOnline = ref(true)
 const lastSuccessfulCatalog = ref<Entity[]>([])
-watch(data, (value) => {
-  if (Array.isArray(value?.entities)) lastSuccessfulCatalog.value = value.entities
+watch(entities, (value) => {
+  if (value.length) lastSuccessfulCatalog.value = value
 }, { immediate: true })
 
 const allEntities = computed(() => {
-  const raw = data.value
-  if (Array.isArray(raw?.entities)) return raw.entities
+  if (entities.value.length) return entities.value
   return fetchError.value ? lastSuccessfulCatalog.value : []
 })
 
@@ -279,76 +256,26 @@ onBeforeUnmount(() => {
   window.removeEventListener('offline', updateCatalogConnectivity)
 })
 
-await catalogAsyncData
+const typeChips = computed(() =>
+  TYPES.map((t) => {
+    const count = facets.value?.by_type ? Number(facets.value.by_type[t] || 0) : null
+    return {
+      key: t,
+      label: TYPE_META[t]?.label || t,
+      count,
+    }
+  }).filter(item => item.count === null || item.count > 0 || typeFilter.value === item.key),
+)
 
-const activeFilterCount = computed(() => {
-  let n = 0
-  if (typeFilter.value !== 'all') n++
-  if (seasonFilter.value !== 'all') n++
-  if (q.value.trim()) n++
-  return n
-})
+const seasonFilterOptions = [
+  { key: 'all', label: 'Tất cả' },
+  ...Array.from({ length: 12 }, (_, i) => ({ key: String(i + 1), label: `Tháng ${i + 1}` })),
+  { key: 'flood', label: 'Mùa nước nổi' },
+]
 
-function clearFilters() {
-  typeFilter.value = 'all'
-  seasonFilter.value = 'all'
-  q.value = ''
-  sortBy.value = 'relevant'
-}
-
-const filtered = computed(() => {
-  let list = allEntities.value
-
-  if (typeFilter.value !== 'all') {
-    list = list.filter((e: Entity) => e.type === typeFilter.value)
-  }
-
-  if (seasonFilter.value !== 'all') {
-    list = list.filter((e: Entity) => inSeason(e, seasonFilter.value))
-  }
-
-  if (q.value.trim()) {
-    const query = q.value.toLowerCase()
-    list = list.filter((e: Entity) =>
-      (e.name || '').toLowerCase().includes(query) ||
-      (e.summary || '').toLowerCase().includes(query)
-    )
-  }
-
-  list = [...list]
-  switch (sortBy.value) {
-    case 'popular':
-      list.sort((a: Entity, b: Entity) => (b.relationship_total || 0) - (a.relationship_total || 0))
-      break
-    case 'newest':
-      list.sort((a: Entity, b: Entity) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))
-      break
-    case 'name':
-      list.sort((a: Entity, b: Entity) => VI_COLLATOR.compare(a.name || '', b.name || ''))
-      break
-    default:
-      if (seasonFilter.value !== 'all') {
-        list.sort((a: Entity, b: Entity) => (relevanceScore(b, seasonFilter.value) || 0) - (relevanceScore(a, seasonFilter.value) || 0))
-      }
-      break
-  }
-  return sortByRegion(list)
-})
-
-// Client-side pagination: bound hydration cost on the full filtered grid
-// (perf audit P2). First PAGE_SIZE render on the server for SEO/first-paint;
-// "Xem thêm" reveals more without a refetch. Resets whenever a filter/search/
-// sort input changes so the visible window always starts from the top.
-const PAGE_SIZE = 24
-const visibleCount = ref(PAGE_SIZE)
-const visible = computed(() => filtered.value.slice(0, visibleCount.value))
-const evidenceEntities = computed(() => visible.value.slice(0, 3))
-watch([q, typeFilter, seasonFilter, sortBy], () => { visibleCount.value = PAGE_SIZE })
-
-function firstText(...values: unknown[]): string {
-  const value = values.find(item => typeof item === 'string' && item.trim())
-  return typeof value === 'string' ? value.trim() : ''
-}
+const mapHref = computed(() =>
+  typeFilter.value !== 'all' ? `/ban-do?type=${encodeURIComponent(typeFilter.value)}` : '/ban-do',
+)
 
 function hasCatalogMedia(entity: Entity): boolean {
   return Boolean(
@@ -364,32 +291,6 @@ function catalogEntityContract(entity: Entity): 'entity-row' | 'entity-tile' {
   return viewMode.value === 'grid' && hasCatalogMedia(entity) ? 'entity-tile' : 'entity-row'
 }
 
-function entitySourceTier(entity: Entity) {
-  return resolveSourceTier(entity.source_freshness?.source_tier || entity.quality?.source_tier)
-}
-
-function entitySourceTitle(entity: Entity): string {
-  return firstText(entity.source_freshness?.source_title, entity.quality?.source_title, entity.source?.[0]?.name)
-}
-
-function entitySourceUrl(entity: Entity): string {
-  return firstText(entity.source_freshness?.source_url, entity.quality?.source_url, entity.source?.[0]?.url)
-}
-
-function entityVerifiedAt(entity: Entity): string {
-  return firstText(entity.source_freshness?.verified_at, entity.quality?.verified_at)
-}
-
-function entityFreshnessStatus(entity: Entity) {
-  return resolveFreshnessStatus(entity.source_freshness?.freshness_status)
-}
-
-function catalogUpdatedLabel(entity: Entity): string {
-  const value = firstText(entity.source_freshness?.updated_at, entity.updatedAt)
-  if (!value || !Number.isFinite(Date.parse(value))) return ''
-  return `Cập nhật ${VI_DATE_FORMATTER.format(new Date(value))}`
-}
-
 useSeoMeta({
   title: () => pc('seo_title'),
   description: () => pc('seo_description'),
@@ -402,13 +303,13 @@ useSeoMeta({
 useHead(() => {
   const pageUrl = canonicalUrl('/du-lich')
   const schemaGraph = omitGraphBreadcrumb(buildTourismCatalogSchemaGraph({
-    items: filtered.value.map((e: Entity) => ({
+    items: entities.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
       summary: e.summary,
       type: e.type,
     })),
-    totalCount: allEntities.value.length,
+    totalCount: total.value || entities.value.length,
     currentMonth: currentMonthNumber,
     canonicalUrl: pageUrl,
   }))

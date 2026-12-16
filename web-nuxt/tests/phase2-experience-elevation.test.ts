@@ -44,7 +44,8 @@ describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
 
     it('applies unified grid class to discovery and destination catalog pages', () => {
       expect(khamPhaVue).toContain('class="grid int-grid"')
-      expect(diaDiemVue).toContain('class="grid dd-grid"')
+      expect(diaDiemVue).toContain('dd-grid')
+      expect(diaDiemVue).toContain("'grid'")
     })
   })
 

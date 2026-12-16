@@ -71,14 +71,16 @@ describe('Milestone 142: Product Catalog Market Shelf, Tactile Ergonomics & Sche
   describe('pages/san-pham.vue Ergonomics & Design Tokens', () => {
     it('enforces purpose-based radius tokens and Stitch tactile ergonomics', () => {
       const pageSrc = readFileSync(resolve(root, 'pages/san-pham.vue'), 'utf8')
+      const catalogCss = readFileSync(resolve(root, 'assets/css/catalog.css'), 'utf8')
 
       // R30.8 Radius Token Law: no --radius-full
       expect(pageSrc).not.toContain('var(--radius-full)')
-      expect(pageSrc).toContain('var(--radius-pill, 999px)')
+      expect(pageSrc).toContain('<CatalogPagination')
+      expect(catalogCss).toContain('var(--radius-pill, 999px)')
 
-      // Tactile physics & touch target ergonomics on reset chip
-      expect(pageSrc).toContain('min-height: 44px')
-      expect(pageSrc).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+      // Tactile physics & touch target ergonomics on reset chip & pills
+      expect(catalogCss).toContain('min-height: 44px')
+      expect(catalogCss).toContain('var(--ease-out)')
 
       // Zero raw hex in stylesheet
       const styleMatches = pageSrc.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []

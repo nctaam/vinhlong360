@@ -929,9 +929,12 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       const ws = buildWebSiteSchema()
       expect(ws.potentialAction?.['@type']).toBe('SearchAction')
 
-      // /am-thuc includes restaurants, omits deleted area-filter copy, and deduplicates WebSite
+      // /am-thuc includes dishes, products, restaurants and cafes, omits deleted area-filter copy, and deduplicates WebSite
       const amThuc = doc('pages/am-thuc.vue')
-      expect(amThuc).toContain('/api/entities?type=dish,product,restaurant')
+      expect(amThuc).toContain("'dish'")
+      expect(amThuc).toContain("'product'")
+      expect(amThuc).toContain("'restaurant'")
+      expect(amThuc).toContain('useCategoryCatalogPagination')
       expect(amThuc).not.toContain('bộ lọc vùng')
       expect(amThuc).toContain("key: 'site-website-jsonld'")
 
@@ -1007,7 +1010,8 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(doc('pages/bai-viet/[id].vue')).not.toContain('https://vinhlong360.vn')
       expect(doc('pages/lich-trinh/index.vue')).not.toContain("ogImage: '/icons/icon-512.png'")
       expect(doc('pages/khu-vuc/[area].vue')).toContain("ogType: 'website'")
-      expect(doc('pages/khu-vuc/[area].vue')).toContain('limit=250')
+      expect(doc('pages/khu-vuc/[area].vue')).toContain('useCategoryCatalogPagination')
+      expect(doc('pages/khu-vuc/[area].vue')).toContain('<CatalogPagination')
 
       // 4. Duplicate entity canonicalization on /dia-diem/[id] (while preserving centralized launch-head robots authority)
       const detail = doc('pages/dia-diem/[id].vue')

@@ -78,14 +78,14 @@ export interface InterestDef {
 }
 export const INTEREST_META: Record<string, InterestDef> = {
   'am-thuc': { emoji: '🍲', icon: 'bowl', label: 'Ẩm thực', description: 'Món ngon địa phương — từ bún nước lèo, bánh xèo đến đặc sản trái cây theo mùa.', types: ['dish', 'product'], relatedRoutes: ['vong-am-thuc-mien-tay'] },
-  'thien-nhien': { emoji: '🌿', icon: 'leaf', label: 'Thiên nhiên', description: 'Miệt vườn sông nước, cù lao xanh mát, vườn trái cây và đồng lúa bát ngàn.', types: ['experience', 'attraction'], relatedRoutes: ['vong-trai-cay-vinh-long', 'vong-mua-nuoc-noi'] },
-  'van-hoa': { emoji: '🛕', icon: 'landmark', label: 'Văn hóa', description: 'Di tích lịch sử, chùa Khmer cổ, lễ hội truyền thống và đời sống địa phương.', types: ['attraction', 'craft_village'], relatedRoutes: ['vong-chua-khmer-tra-vinh'] },
+  'thien-nhien': { emoji: '🌿', icon: 'leaf', label: 'Thiên nhiên', description: 'Miệt vườn sông nước, cù lao xanh mát, rừng ngập mặn và vườn cây ăn trái.', types: ['nature', 'experience', 'attraction'], relatedRoutes: ['vong-trai-cay-vinh-long', 'vong-mua-nuoc-noi'] },
+  'van-hoa': { emoji: '🛕', icon: 'landmark', label: 'Văn hóa', description: 'Di tích lịch sử, chùa Khmer cổ, lễ hội truyền thống và làng nghề địa phương.', types: ['history', 'attraction', 'craft_village', 'event'], relatedRoutes: ['vong-chua-khmer-tra-vinh'] },
   'lang-nghe': { emoji: '🏺', icon: 'vase', label: 'Làng nghề', description: 'Gốm Mang Thít, kẹo dừa, chiếu lác, bánh tráng — nghề truyền thống hàng trăm năm.', types: ['craft_village', 'organization'], relatedRoutes: ['vong-lang-nghe-mang-thit'] },
   'mua-sam': { emoji: '🛍️', icon: 'gift', label: 'Mua sắm & OCOP', description: 'Sản phẩm OCOP, đặc sản làm quà, trái cây tươi và hàng thủ công mỹ nghệ.', types: ['product'] },
 }
 
-export const CARD_TYPES = ['experience', 'product', 'dish', 'craft_village', 'attraction', 'accommodation', 'nature', 'history', 'event'] as const
-export const TOURISM_TYPES = ['experience', 'attraction', 'accommodation', 'craft_village', 'dish', 'nature', 'history'] as const
+export const CARD_TYPES = ['experience', 'product', 'dish', 'restaurant', 'cafe', 'craft_village', 'attraction', 'accommodation', 'nature', 'history', 'event'] as const
+export const TOURISM_TYPES = ['attraction', 'experience', 'nature', 'history', 'craft_village', 'event'] as const
 export const PRODUCT_TYPES = ['product'] as const
 
 export const REL_FWD: Record<string, string> = {

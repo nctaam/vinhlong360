@@ -270,7 +270,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(directory).toContain("twitterCard: 'summary_large_image'")
     expect(directory).toContain("ogUrl: canonicalUrl('/dia-diem')")
     expect(directory).toContain('safeJsonLd({')
-    expect(directory).toContain('<IconLine v-if="!loadingMore" name="arrow-down" class="dd-more-icon"')
+    expect(directory).toContain('<CatalogPagination')
     expect(directory).not.toContain('kể cả gần ${teaseName} →')
   })
 

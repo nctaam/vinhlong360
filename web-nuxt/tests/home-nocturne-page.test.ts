@@ -214,6 +214,7 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
     expect(wrapper.get('.hero-quick-index').findAll('a').map(link => link.attributes('href'))).toEqual([
+      '/du-lich',
       '/dia-diem',
       '/am-thuc',
       '/ocop',

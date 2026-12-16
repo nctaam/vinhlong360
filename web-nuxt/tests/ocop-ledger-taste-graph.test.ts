@@ -73,7 +73,7 @@ describe('Milestone 141: OCOP Honor Ledger Taste, Tactile Ergonomics & Schema Gr
       // R30.8 Radius Token Law: no --radius-full; uses Clean Utility sticky bar & bands
       expect(pageSrc).not.toContain('var(--radius-full)')
       expect(pageSrc).toContain('catalog-sticky-bar')
-      expect(pageSrc).toContain('var(--radius-sheet)')
+      expect(pageSrc).toContain('<CatalogPagination')
 
       // Zero raw hex in stylesheet
       const styleMatches = pageSrc.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []

@@ -213,20 +213,30 @@ describe('Clean Utility v4.0 public discovery composition', () => {
   })
 
   it('hydrates catalog filter from the effective deep-linked type query', async () => {
-    apiFetchMock.mockResolvedValue(catalogFixture())
+    const fixture = catalogFixture()
+    apiFetchMock.mockImplementation((url: unknown) => {
+      const u = new URL(String(url), 'http://localhost')
+      const typeParam = u.searchParams.get('type') || ''
+      const types = typeParam ? typeParam.split(',') : []
+      const entities = types.length === 1
+        ? fixture.entities.filter(e => e.type === types[0])
+        : fixture.entities
+      return Promise.resolve({ entities, total: entities.length })
+    })
 
     const wrapper = await mountSuspended(TourismPage, {
-      route: '/du-lich?type=accommodation',
+      route: '/du-lich?type=craft_village',
       global: { stubs: catalogStubs },
     })
     wrappers.push(wrapper)
     await flushUi()
 
-    const typeSelect = wrapper.get<HTMLSelectElement>('select[aria-label="Lọc theo loại hình"]')
-    expect(typeSelect.element.value).toBe('accommodation')
+    const craftPill = wrapper.findAll('.catalog-cat-pill').find(btn => btn.text().includes('Làng nghề'))!
+    expect(craftPill).toBeTruthy()
+    expect(craftPill.attributes('aria-pressed')).toBe('true')
     expect(wrapper.find('.catalog-reset-btn').exists()).toBe(true)
-    expect(wrapper.get('[data-catalog-section="results"]').text()).toContain('Nhà vườn Cù Lao An Bình')
-    expect(wrapper.get('[data-catalog-section="results"]').text()).not.toContain('Làng gốm Mang Thít')
+    expect(wrapper.get('[data-catalog-section="results"]').text()).toContain('Làng gốm Mang Thít')
+    expect(wrapper.get('[data-catalog-section="results"]').text()).not.toContain('Nhà vườn Cù Lao An Bình')
   })
 
   it('uses vector icons for catalog view toggles instead of glyph buttons', async () => {
