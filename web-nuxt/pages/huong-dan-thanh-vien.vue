@@ -4,17 +4,16 @@
 
     <header class="guide-hero">
       <span class="guide-hero-icon" aria-hidden="true"><IconLine name="award" /></span>
-      <div>
-        <p class="dateline-eyebrow">CỘNG ĐỒNG · CẤP BẬC &amp; HUY HIỆU</p>
+      <div class="guide-hero-copy">
         <h1>Hướng dẫn thành viên</h1>
         <p>Tìm hiểu hệ thống cấp bậc, điểm danh tiếng và huy hiệu trên vinhlong360.</p>
       </div>
     </header>
 
     <!-- Levels -->
-    <section class="guide-section reveal sediment-head">
+    <section class="guide-section sediment-head">
       <h2>Hệ thống cấp bậc</h2>
-      <p class="guide-intro editorial-body">Cấp bậc phản ánh mức độ đóng góp tổng thể của bạn. Điểm được tính từ nhiều hoạt động — không thể đạt cấp cao chỉ bằng một loại đóng góp duy nhất.</p>
+      <p class="guide-intro editorial-body">Cấp bậc phản ánh mức độ đóng góp tổng thể của bạn. Điểm được tính từ nhiều hoạt động, không thể đạt cấp cao chỉ bằng một loại đóng góp duy nhất.</p>
       <div class="level-grid">
         <div v-for="lv in levels" :key="lv.level" class="level-card" :class="`level-${lv.level}`">
           <span class="lv-icon" aria-hidden="true"><IconLine :name="lv.icon" /></span>
@@ -28,9 +27,9 @@
     </section>
 
     <!-- Points -->
-    <section class="guide-section reveal sediment-head">
+    <section class="guide-section sediment-head">
       <h2>Cách tính điểm danh tiếng</h2>
-      <p class="guide-intro editorial-body">Điểm được tính tự động từ các đóng góp đã duyệt. Để tránh lạm phát, mỗi loại hoạt động có <strong>giới hạn tối đa</strong> — điểm giảm dần khi số lượng tăng lên.</p>
+      <p class="guide-intro editorial-body">Điểm được tính tự động từ các đóng góp đã duyệt. Để tránh lạm phát, mỗi loại hoạt động có <strong>giới hạn tối đa</strong>: điểm giảm dần khi số lượng tăng lên.</p>
       <div class="points-table-wrap" role="region" aria-label="Bảng tính điểm danh tiếng" tabindex="0">
         <table class="points-table" aria-label="Bảng tính điểm danh tiếng">
           <thead>
@@ -59,12 +58,12 @@
         </table>
       </div>
       <div class="guide-note">
-        <strong>Ví dụ:</strong> Một thành viên có 8 đánh giá, 5 bài viết, 3 ảnh, 12 người theo dõi, 4 địa điểm và 15 lượt thích sẽ có khoảng <strong>{{ examplePoints }} điểm</strong> — đạt cấp <strong>{{ exampleLevel }}</strong>.
+        <strong>Ví dụ:</strong> Một thành viên có 8 đánh giá, 5 bài viết, 3 ảnh, 12 người theo dõi, 4 địa điểm và 15 lượt thích sẽ có khoảng <strong>{{ examplePoints }} điểm</strong>, đạt cấp <strong>{{ exampleLevel }}</strong>.
       </div>
     </section>
 
     <!-- Badges -->
-    <section class="guide-section reveal sediment-head">
+    <section class="guide-section sediment-head">
       <h2>Huy hiệu</h2>
       <p class="guide-intro editorial-body">Huy hiệu ghi nhận thành tích cụ thể. Chúng được trao tự động khi bạn đạt đủ điều kiện.</p>
       <div class="badge-grid">
@@ -79,7 +78,7 @@
     </section>
 
     <!-- Tips -->
-    <section class="guide-section reveal sediment-head">
+    <section class="guide-section sediment-head">
       <h2>Mẹo tăng điểm hiệu quả</h2>
       <div class="tips-list">
         <div v-for="(tip, i) in tips" :key="i" class="tip-item">
@@ -97,9 +96,9 @@
 
 <script lang="ts">
 const levels = [
-  { level: 1, icon: 'sprout', label: 'Người mới', req: '0 – 19 điểm' },
-  { level: 2, icon: 'users', label: 'Người đóng góp', req: '20 – 79 điểm' },
-  { level: 3, icon: 'star', label: 'Đóng góp tích cực', req: '80 – 199 điểm' },
+  { level: 1, icon: 'sprout', label: 'Người mới', req: '0 đến 19 điểm' },
+  { level: 2, icon: 'users', label: 'Người đóng góp', req: '20 đến 79 điểm' },
+  { level: 3, icon: 'star', label: 'Đóng góp tích cực', req: '80 đến 199 điểm' },
   { level: 4, icon: 'award', label: 'Đại sứ', req: '200+ điểm' },
 ]
 
@@ -129,20 +128,18 @@ const tips = [
   { title: 'Đa dạng hóa đóng góp', desc: 'Điểm giảm dần khi tập trung một loại. Kết hợp đánh giá, ảnh và khám phá nhiều địa điểm để tăng nhanh nhất.' },
   { title: 'Viết đánh giá chất lượng', desc: 'Đánh giá mang lại nhiều điểm nhất (5 điểm/bài cho 10 bài đầu). Chia sẻ trải nghiệm thực tế, mẹo hay và lưu ý.' },
   { title: 'Đính kèm ảnh', desc: 'Ảnh vừa tăng điểm ảnh (3 điểm/bài), vừa giúp bài viết nhận nhiều lượt thích hơn.' },
-  { title: 'Khám phá nhiều nơi', desc: 'Đánh giá ở nhiều địa điểm khác nhau thay vì lặp lại một chỗ — mỗi địa điểm mới mang thêm 2 điểm.' },
+  { title: 'Khám phá nhiều nơi', desc: 'Đánh giá ở nhiều địa điểm khác nhau thay vì lặp lại một chỗ; mỗi địa điểm mới mang thêm 2 điểm.' },
 ]
 </script>
 
 <script setup lang="ts">
-useReveal()
-
 // Schema graph unified with '@type': 'WebPage' and Member Guide FAQs
 const guideSchema = computed(() => buildMemberGuideSchemaGraph())
 
 useSeoMeta({
-  title: 'Hướng dẫn thành viên — Hệ thống cấp bậc & điểm danh tiếng — vinhlong360',
+  title: 'Hướng dẫn thành viên: Hệ thống cấp bậc & điểm danh tiếng | vinhlong360',
   description: 'Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng vinhlong360.',
-  ogTitle: 'Hướng dẫn thành viên — vinhlong360',
+  ogTitle: 'Hướng dẫn thành viên | vinhlong360',
   ogDescription: 'Cách tính điểm danh tiếng, cấp bậc và huy hiệu trên vinhlong360.',
   ogUrl: () => canonicalUrl('/huong-dan-thanh-vien'),
   twitterCard: 'summary_large_image',
@@ -158,61 +155,137 @@ useHead(() => ({
 </script>
 
 <style scoped>
-.guide-page { max-width: 760px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-10); }
+.guide-page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-6) var(--container-pad) var(--space-12);
+}
 
-/* Hero — Open Architectural Editorial Masthead */
 .guide-hero {
-  display: flex; align-items: flex-start; gap: var(--space-4);
-  padding: var(--space-4) 0 var(--space-6); margin-bottom: var(--space-8);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) 0 var(--space-5);
+  margin-bottom: var(--space-8);
   background: transparent;
-  border-radius: 0; border: 0; border-block-end: 1.5px solid var(--ink);
+  border-radius: 0;
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
 }
-.guide-hero-icon { font-size: 2rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--color-brand); margin-top: var(--space-1); }
-/* Local page masthead eyebrow — small-caps dateline, matches the site's
-   area/ward eyebrow pattern but scoped here (not promoted global). */
-.dateline-eyebrow {
-  font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700;
-  text-transform: uppercase; letter-spacing: var(--tracking-caps);
-  color: var(--muted); margin: 0 0 var(--space-1); padding-left: var(--space-3);
-  position: relative;
-}
-.dateline-eyebrow::before {
-  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: var(--space-2); height: 1.5px; background: var(--color-brand);
-}
-.guide-hero h1 { margin: 0 0 var(--space-1); font-family: var(--font-editorial); font-size: var(--text-2xl); font-weight: 600; letter-spacing: var(--tracking-tight); }
-.guide-hero p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
 
-/* Sections */
-.guide-section { margin-bottom: var(--space-8); }
-.guide-section h2 { font-size: var(--text-xl); font-weight: var(--weight-bold); margin: 0 0 var(--space-2); padding-bottom: var(--space-2); border-bottom: .5px solid var(--line); }
-.guide-intro { color: var(--muted); font-size: var(--text-sm); margin: 0 0 var(--space-5); line-height: var(--leading-relaxed); }
+.guide-hero-icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand);
+  margin-top: var(--space-1);
+}
+
+.guide-hero-copy {
+  max-width: var(--measure-read);
+  min-width: 0;
+}
+
+.guide-hero h1 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+}
+
+.guide-hero p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.guide-section {
+  margin-bottom: var(--space-10);
+}
+
+.guide-section h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  margin: 0 0 var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.guide-intro {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0 0 var(--space-5);
+  line-height: var(--leading-relaxed);
+  max-width: var(--measure-read);
+}
 
 /* Levels — Open Architectural 4-Tier Honor Strip */
 .level-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
-  border-block: 1px solid var(--line);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  background: var(--color-surface);
 }
+
 .level-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2);
-  padding: var(--space-4) var(--space-3); border-radius: 0;
-  border: 0; border-block-start: 2px solid var(--level-color, var(--color-brand));
-  border-inline-start: 1px solid var(--line); background: transparent;
-  transition: background-color .25s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: 0;
+  border: 0;
+  border-block-start: 2px solid var(--level-color, var(--color-brand));
+  border-inline-start: 1px solid var(--color-border);
+  background: transparent;
 }
-.level-card:first-child { border-inline-start: 0; }
-.level-card:hover { background: color-mix(in srgb, var(--bg-warm) 55%, transparent); }
-.lv-icon { font-size: 1.35rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--level-color, var(--color-brand)); }
-.lv-info { flex: 1; min-width: 0; }
-.lv-name { display: block; font-family: var(--font-editorial); font-weight: var(--weight-semibold); color: var(--ink); }
-.lv-req { font-size: var(--text-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.level-card:first-child {
+  border-inline-start: 0;
+}
+
+.lv-icon {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--level-color, var(--color-brand));
+}
+
+.lv-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lv-name {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.lv-req {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .lv-tag {
-  font-family: var(--font-editorial); font-style: italic;
-  font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
   color: var(--level-color, var(--color-action));
-  background: transparent; padding: 0; border-radius: 0; white-space: nowrap;
+  white-space: nowrap;
 }
 
 .level-1 { --level-color: var(--color-success); }
@@ -221,86 +294,213 @@ useHead(() => ({
 .level-4 { --level-color: var(--color-brand); }
 
 /* Points table */
-.points-table-wrap { overflow-x: auto; margin-bottom: var(--space-4); }
-.points-table-wrap:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-surface); }
-.points-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.points-table th { text-align: left; padding: var(--space-2) var(--space-3); font-weight: var(--weight-semibold); color: var(--muted); border-bottom: 1.5px solid var(--line); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .04em; }
-.points-table td { padding: var(--space-3); border-bottom: .5px solid var(--line); }
-.points-table tbody tr:hover { background: var(--bg-warm); }
-.cat-icon { margin-right: var(--space-2); display: inline-flex; align-items: center; vertical-align: middle; color: var(--color-action); }
-.cat-formula { color: var(--muted); font-size: var(--text-xs); }
-.cat-max { text-align: right; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-brand); }
-.points-table tfoot td { border-bottom: none; padding-top: var(--space-3); }
+.points-table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.points-table-wrap:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-surface);
+}
+
+.points-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.points-table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.points-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.points-table tbody tr:hover {
+  background: var(--color-surface-subtle);
+}
+
+.cat-icon {
+  margin-right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  color: var(--color-action);
+}
+
+.cat-formula {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-max {
+  text-align: right;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand);
+}
+
+.points-table tfoot td {
+  border-bottom: none;
+  padding: var(--space-3) var(--space-4);
+}
 
 .guide-note {
-  background: transparent; border-radius: 0; padding: var(--space-3) 0 var(--space-3) var(--space-4);
-  font-size: var(--text-sm); color: var(--ink-secondary, var(--ink)); line-height: var(--leading-relaxed);
-  border: 0; border-inline-start: 2px solid var(--color-material-amber);
+  max-width: var(--measure-read);
+  background: transparent;
+  border-radius: 0;
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary, var(--color-text));
+  line-height: var(--leading-relaxed);
+  border: 0;
+  border-inline-start: 2px solid var(--color-material-amber);
 }
 
 /* Badges — Open Architectural Merit Ledger */
 .badge-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 0 var(--space-6);
   counter-reset: badge-ledger;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--color-border);
 }
+
 .badge-card {
-  display: flex; align-items: baseline; gap: var(--space-3);
-  padding: var(--space-3h, 0.875rem) 0; border-radius: 0;
-  border: 0; border-block-end: 1px solid var(--line); background: transparent;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3h, 0.875rem) 0;
+  border-radius: 0;
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
+  background: transparent;
   counter-increment: badge-ledger;
-  transition: background-color .2s var(--ease-out);
 }
+
 .badge-card::before {
   content: counter(badge-ledger, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: var(--text-sm);
-  color: var(--color-material-amber);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
-.badge-icon { font-size: 1.15rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--color-brand); transform: translateY(2px); }
-.badge-info { flex: 1; min-width: 0; }
-.badge-info strong { display: block; font-size: var(--text-sm); color: var(--ink); }
-.badge-req { font-size: var(--text-xs); color: var(--muted); }
 
-/* Tips — Open 4-Chapter Editorial Notes Ledger */
+.badge-icon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brand);
+  transform: translateY(2px);
+}
+
+.badge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.badge-info strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.badge-req {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Tips */
 .tips-list {
-  display: flex; flex-direction: column; gap: 0;
-  border-block-start: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: var(--measure-read);
+  border-block-start: 1px solid var(--color-border);
 }
+
 .tip-item {
-  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline;
-  padding: var(--space-4) 0; border-radius: 0;
-  background: transparent; border: 0; border-block-end: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
 }
+
 .tip-num {
-  width: auto; height: auto;
   display: inline-block;
-  border-radius: 0; background: transparent; color: var(--color-brand);
-  font-family: var(--font-editorial); font-style: italic;
-  font-size: var(--text-xl); font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums; line-height: 1;
-}
-.tip-item strong { display: block; margin-bottom: var(--space-1); font-family: var(--font-editorial); color: var(--ink); }
-.tip-item p { margin: 0; font-size: var(--text-sm); color: var(--muted); line-height: var(--leading-relaxed); }
-
-/* Dark */
-.dark .guide-hero { background: transparent; border-block-end-color: var(--line); }
-.dark .guide-note { background: transparent; }
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .level-card:hover, .level-card:active, .badge-card:hover, .badge-card:active, .tip-item:hover { transform: none; }
+  color: var(--color-brand);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-/* Mobile */
+.tip-item strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.tip-item p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+@media (max-width: 820px) {
+  .level-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .level-card:nth-child(3) {
+    border-inline-start: 0;
+  }
+}
+
 @media (max-width: 600px) {
-  .guide-hero { flex-direction: column; text-align: center; padding: var(--space-5); }
-  .level-grid, .badge-grid { grid-template-columns: 1fr; }
-  .points-table { font-size: var(--text-xs); }
+  .guide-hero {
+    flex-direction: column;
+    text-align: left;
+    padding: var(--space-4) 0;
+  }
+  .level-grid,
+  .badge-grid {
+    grid-template-columns: 1fr;
+  }
+  .level-card {
+    border-inline-start: 0;
+  }
+  .points-table {
+    font-size: var(--text-xs);
+  }
 }
 </style>

@@ -115,10 +115,10 @@ function onPhoneConsentChanged(consent: boolean) {
 }
 
 useSeoMeta({
-  title: 'Yêu cầu sửa thông tin — vinhlong360',
+  title: 'Yêu cầu sửa thông tin | vinhlong360',
   description: 'Báo thông tin chưa đúng trên vinhlong360 và nhận mã tra cứu tiến trình xử lý.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Yêu cầu sửa thông tin — vinhlong360',
+  ogTitle: 'Yêu cầu sửa thông tin | vinhlong360',
   ogUrl: () => canonicalUrl('/yeu-cau/sua-thong-tin'),
   twitterCard: 'summary_large_image',
 })
@@ -132,111 +132,137 @@ useHead(() => ({
   <section class="case-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Yêu cầu sửa thông tin' }]" :json-ld="true" />
 
-    <header class="case-header">
-      <h1>Yêu cầu sửa thông tin</h1>
-      <p class="case-trust-note">
-        Yêu cầu được ghi nhận có mã tra cứu, có hạn phản hồi, và bạn có thể kiểm tra
-        tiến trình bất kỳ lúc nào. Chúng tôi chỉ hỏi những gì cần cho việc sửa.
-      </p>
-    </header>
+    <div class="case-shell">
+      <header class="case-header">
+        <h1>Yêu cầu sửa thông tin</h1>
+        <p class="case-trust-note">
+          Yêu cầu được ghi nhận có mã tra cứu, có hạn phản hồi, và bạn có thể kiểm tra
+          tiến trình bất kỳ lúc nào. Chúng tôi chỉ hỏi những gì cần cho việc sửa.
+        </p>
+      </header>
 
-    <PageState
-      v-if="entityId && entityError"
-      :state="{ kind: 'error', retry: { label: 'Thử lại' } }"
-      title="Không tải được thông tin địa điểm"
-      :retry="refreshEntity"
-    />
-
-    <div v-else-if="!entityId || !entity" class="case-missing" aria-live="polite">
-      <p>
-        Hãy mở trang của địa điểm cần sửa và bấm “Báo thông tin chưa đúng” để bắt đầu —
-        như vậy yêu cầu gắn đúng vào trang đó.
-      </p>
-      <NuxtLink to="/danh-ba" class="btn btn-outline">Tìm địa điểm trong danh bạ</NuxtLink>
-    </div>
-
-    <template v-else>
-      <p v-if="failure" class="case-failure" role="alert">{{ failure }}</p>
-      <div v-if="problem" class="case-problem" data-role="correction-problem" role="status">
-        <span>Mã lỗi: {{ problem.code }}</span>
-        <span v-if="problem.field">Trường cần kiểm tra: {{ problem.field }}</span>
-      </div>
-
-      <div v-if="receipt" ref="receiptPanelRef" class="receipt-panel" tabindex="-1">
-        <CaseReceiptCard
-          :receipt="receipt"
-          @forget="cases.forgetCapability()"
-        />
-      </div>
-      <CorrectionIntakeForm
-        v-else
-        :entity-id="entity.id"
-        :entity-name="entity.name"
-        :base-entity-revision="entity.revision"
-        :initial-field-path="fieldHint"
-        :assisted-hours="assistedHours || null"
-        :busy="busy"
-        :server-problem="problem"
-        :verification-receipt="verificationReceipt"
-        :phone-verified="phoneVerified"
-        :verified-phone="verifiedPhone"
-        :verification-error="verificationError"
-        :verification-busy="verificationBusy"
-        @submit="submit"
-        @request-phone-verification="startPhoneVerification"
-        @verify-phone="verifyPhoneCode"
-        @phone-consent-changed="onPhoneConsentChanged"
+      <PageState
+        v-if="entityId && entityError"
+        :state="{ kind: 'error', retry: { label: 'Thử lại' } }"
+        title="Không tải được thông tin địa điểm"
+        :retry="refreshEntity"
       />
-    </template>
+
+      <div v-else-if="!entityId || !entity" class="case-missing" aria-live="polite">
+        <p>
+          Hãy mở trang của địa điểm cần sửa và bấm “Báo thông tin chưa đúng” để bắt đầu,
+          nhờ vậy yêu cầu gắn đúng vào trang đó.
+        </p>
+        <NuxtLink to="/danh-ba" class="btn btn-outline">Tìm địa điểm trong danh bạ</NuxtLink>
+      </div>
+
+      <template v-else>
+        <p v-if="failure" class="case-failure" role="alert">{{ failure }}</p>
+        <div v-if="problem" class="case-problem" data-role="correction-problem" role="status">
+          <span>Mã lỗi: {{ problem.code }}</span>
+          <span v-if="problem.field">Trường cần kiểm tra: {{ problem.field }}</span>
+        </div>
+
+        <div v-if="receipt" ref="receiptPanelRef" class="receipt-panel" tabindex="-1">
+          <CaseReceiptCard
+            :receipt="receipt"
+            @forget="cases.forgetCapability()"
+          />
+        </div>
+        <CorrectionIntakeForm
+          v-else
+          :entity-id="entity.id"
+          :entity-name="entity.name"
+          :base-entity-revision="entity.revision"
+          :initial-field-path="fieldHint"
+          :assisted-hours="assistedHours || null"
+          :busy="busy"
+          :server-problem="problem"
+          :verification-receipt="verificationReceipt"
+          :phone-verified="phoneVerified"
+          :verified-phone="verifiedPhone"
+          :verification-error="verificationError"
+          :verification-busy="verificationBusy"
+          @submit="submit"
+          @request-phone-verification="startPhoneVerification"
+          @verify-phone="verifyPhoneCode"
+          @phone-consent-changed="onPhoneConsentChanged"
+        />
+      </template>
+    </div>
   </section>
 </template>
 
 <style scoped>
 .case-page {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-5);
   grid-template-columns: minmax(0, 1fr);
-  max-inline-size: 42rem;
+  max-inline-size: var(--maxw);
   margin-inline: auto;
-  padding: 1rem;
+  padding: var(--space-6) var(--container-pad) var(--space-12);
+}
+.case-shell {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--measure-read);
+  inline-size: 100%;
+}
+.case-header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
 }
 .case-header h1 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  line-height: 1.2;
 }
 .case-trust-note {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
 }
 .case-failure {
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
   border: 1px solid var(--color-error);
   background: color-mix(in srgb, var(--color-error) 8%, transparent);
-  color: var(--ink);
+  color: var(--color-text);
   font-size: var(--text-sm);
 }
 .case-problem {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-surface);
+  background: var(--color-surface);
   font-size: var(--text-xs);
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 .case-missing {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-5) 0;
   background: transparent;
   border: 0;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--color-border);
   border-radius: 0;
 }
 .case-missing p {
   margin: 0;
   line-height: var(--leading-relaxed);
   color: var(--ink-secondary);
+}
+.case-missing .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  box-shadow: none;
 }
 .receipt-panel {
   display: grid;

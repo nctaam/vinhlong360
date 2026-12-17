@@ -68,10 +68,10 @@ async function signOut() {
 onMounted(refresh)
 
 useSeoMeta({
-  title: 'Trạng thái yêu cầu — vinhlong360',
+  title: 'Trạng thái yêu cầu | vinhlong360',
   description: 'Theo dõi tiến trình xử lý yêu cầu sửa thông tin trên vinhlong360.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Trạng thái yêu cầu — vinhlong360',
+  ogTitle: 'Trạng thái yêu cầu | vinhlong360',
   ogUrl: () => canonicalUrl('/yeu-cau/trang-thai'),
   twitterCard: 'summary_large_image',
 })
@@ -85,38 +85,38 @@ useHead(() => ({
   <section class="case-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Trạng thái yêu cầu' }]" :json-ld="true" />
 
-    <header class="case-header">
-      <h1>Trạng thái yêu cầu</h1>
-      <p class="case-trust-note">
-        Theo dõi tiến trình xử lý và phản hồi từ ban biên tập vinhlong360.
-      </p>
-    </header>
+    <div class="case-shell">
+      <header class="case-header">
+        <h1>Trạng thái yêu cầu</h1>
+        <p class="case-trust-note">
+          Theo dõi tiến trình xử lý và phản hồi từ ban biên tập vinhlong360.
+        </p>
+      </header>
 
-    <p v-if="loading" aria-live="polite">Đang tải trạng thái…</p>
+      <p v-if="loading" aria-live="polite">Đang tải trạng thái…</p>
 
-    <template v-else-if="cases.status.value">
-      <p v-if="failure" class="case-failure" role="alert">{{ failure }}</p>
-      <p v-if="reviewRequested" class="case-note" aria-live="polite" data-role="review-sent">
-        Đã ghi nhận yêu cầu xem xét lại. Kết quả sẽ có trong lần cập nhật kế tiếp.
-      </p>
+      <template v-else-if="cases.status.value">
+        <p v-if="failure" class="case-failure" role="alert">{{ failure }}</p>
+        <p v-if="reviewRequested" class="case-note" aria-live="polite" data-role="review-sent">
+          Đã ghi nhận yêu cầu xem xét lại. Kết quả sẽ có trong lần cập nhật kế tiếp.
+        </p>
 
-      <!-- Rotation mints a new one-time key, shown through the same one-time
-           card as the original receipt, with the same warning. -->
-      <CaseReceiptCard v-if="rotated" :receipt="rotated" @forget="rotated = null" />
+        <CaseReceiptCard v-if="rotated" :receipt="rotated" @forget="rotated = null" />
 
-      <CaseStatusTimeline :status="cases.status.value" @request-review="requestReview" />
+        <CaseStatusTimeline :status="cases.status.value" @request-review="requestReview" />
 
-      <div class="case-session-actions">
-        <button type="button" class="btn btn-outline" data-role="rotate" @click="rotate">Đổi mã tra cứu mới</button>
-        <button type="button" class="btn btn-ghost" data-role="sign-out" @click="signOut">Đóng phiên tra cứu</button>
+        <div class="case-session-actions">
+          <button type="button" class="btn btn-outline" data-role="rotate" @click="rotate">Đổi mã tra cứu mới</button>
+          <button type="button" class="btn btn-ghost" data-role="sign-out" @click="signOut">Đóng phiên tra cứu</button>
+        </div>
+      </template>
+
+      <div v-else class="case-missing">
+        <p class="case-failure" role="alert">
+          {{ failure || 'Phiên tra cứu chưa mở hoặc đã kết thúc.' }}
+        </p>
+        <NuxtLink to="/yeu-cau/tra-cuu" class="btn btn-outline">Mở lại bằng mã trên biên nhận</NuxtLink>
       </div>
-    </template>
-
-    <div v-else class="case-missing">
-      <p class="case-failure" role="alert">
-        {{ failure || 'Phiên tra cứu chưa mở hoặc đã kết thúc.' }}
-      </p>
-      <NuxtLink to="/yeu-cau/tra-cuu" class="btn btn-outline">Mở lại bằng mã trên biên nhận</NuxtLink>
     </div>
   </section>
 </template>
@@ -124,26 +124,40 @@ useHead(() => ({
 <style scoped>
 .case-page {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-5);
   grid-template-columns: minmax(0, 1fr);
-  max-inline-size: 42rem;
+  max-inline-size: var(--maxw);
   margin-inline: auto;
-  padding: 1rem;
+  padding: var(--space-6) var(--container-pad) var(--space-12);
+}
+.case-shell {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--measure-read);
+  inline-size: 100%;
+}
+.case-header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
 }
 .case-header h1 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  line-height: 1.2;
 }
 .case-trust-note {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
 }
 .case-failure {
-  padding: 0.75rem 0 0.75rem 1rem;
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
   border: 0;
   border-inline-start: 2px solid var(--color-error);
   background: transparent;
-  color: var(--ink);
+  color: var(--color-text);
   font-size: var(--text-sm);
 }
 .case-note {
@@ -153,16 +167,25 @@ useHead(() => ({
 .case-session-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-3);
+}
+.case-session-actions .btn,
+.case-missing .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  box-shadow: none;
 }
 .case-missing {
   --case-missing-radius: var(--radius-surface);
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-5) 0;
   background: transparent;
   border: 0;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--color-border);
   border-radius: 0;
 }
 </style>

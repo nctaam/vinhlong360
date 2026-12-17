@@ -2,7 +2,6 @@
   <div class="page contact-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Liên hệ' }]" :json-ld="true" />
 
-    <!-- Brand masthead — same river→clay wash family as Giới thiệu. -->
     <section class="brand-masthead contact-masthead">
       <div class="bm-inner">
         <div class="bm-header-seal">
@@ -10,7 +9,7 @@
           <SourceMark tier="official" />
         </div>
         <p class="bm-sub">{{ (pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ': ') }}</p>
-        <p class="bm-sla">Người thật đọc từng tin nhắn, không phải chatbot. Yêu cầu sửa thông tin có mã tra cứu và hạn cập nhật riêng.</p>
+        <p class="bm-sla">Người thật đọc từng tin nhắn, không phải hệ thống tự động. Yêu cầu sửa thông tin có mã tra cứu và hạn cập nhật riêng.</p>
       </div>
     </section>
 
@@ -65,7 +64,7 @@
       <section class="contact-card card-report">
         <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="flag" /></span></div>
         <h2>Báo cáo vi phạm</h2>
-        <p>Dùng nút <strong>Báo cáo</strong> ngay trên mỗi bài đăng/bình luận. Đội kiểm duyệt xem xét theo thứ tự tiếp nhận.</p>
+        <p>Dùng nút <strong>Báo cáo</strong> ngay trên mỗi bài đăng hoặc bình luận. Đội kiểm duyệt xem xét theo thứ tự tiếp nhận.</p>
       </section>
 
       <section class="contact-card card-privacy">
@@ -81,7 +80,6 @@
 <script setup lang="ts">
 import privacyPolicy from '#privacy-policy'
 
-useReveal()
 const accountErasureDeadlineDays = privacyPolicy.accountErasureDeadlineDays
 const { get: ss } = useSiteSettings()
 const { f: pc } = usePageContent('lien_he')
@@ -128,19 +126,47 @@ useHead(() => ({
 
 <style src="~/assets/css/legal.css"></style>
 <style scoped>
-.contact-page { max-width: 760px; }
-
-/* Response-time SLA badge — published up front, not buried in card copy. */
-.bm-sla {
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  font-family: var(--font-sans); font-size: var(--text-xs); font-weight: var(--weight-semibold);
-  color: var(--color-action); margin: 0;
+.contact-page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-6) var(--container-pad) var(--space-12);
 }
-.bm-sla span { color: var(--color-material-leaf); font-size: var(--text-2xs); }
+
+.brand-masthead.contact-masthead {
+  margin-inline: 0;
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  box-shadow: none;
+}
+
+.bm-inner {
+  max-width: var(--measure-read);
+}
+
+.bm-sla {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-action);
+  margin: 0;
+  line-height: var(--leading-normal);
+}
 
 .contact-quote {
   max-width: var(--measure-read);
-  margin: 0 auto var(--space-8);
+  margin: 0 0 var(--space-8);
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-block: 0;
+  border-inline-start: 2px solid var(--color-brand);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
 }
 
 .contact-cards {
@@ -155,12 +181,13 @@ useHead(() => ({
   counter-increment: contact-channel;
   background: transparent;
   border: 0;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--color-border);
   border-radius: 0;
   padding: var(--space-5) 0 var(--space-3);
   box-shadow: none;
-  transition: border-color .2s var(--ease-out);
+  transition: border-color .2s var(--ease-ui, ease);
 }
+
 .contact-card::before {
   content: "KÊNH " counter(contact-channel, decimal-leading-zero);
   display: block;
@@ -172,16 +199,21 @@ useHead(() => ({
   letter-spacing: var(--tracking-caps);
   color: var(--color-text-muted);
 }
+
 .contact-card:hover {
   border-block-start-color: var(--color-brand);
 }
-/* Inert info cards (no CTA) should not signal interactivity */
-.card-report, .card-privacy { cursor: default; }
-.card-report:hover, .card-privacy:hover {
-  border-block-start-color: var(--line);
+
+.card-report,
+.card-privacy {
+  cursor: default;
 }
 
-/* Clean semantic icon badge */
+.card-report:hover,
+.card-privacy:hover {
+  border-block-start-color: var(--color-border);
+}
+
 .card-icon {
   position: relative;
   display: inline-flex;
@@ -193,37 +225,71 @@ useHead(() => ({
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   margin-bottom: var(--space-3);
-  transition: border-color .2s var(--ease-out);
+  transition: border-color .2s var(--ease-ui, ease);
 }
+
 .card-icon-vector {
   display: inline-flex;
   font-size: 1.2rem;
   color: var(--color-action);
-  transition: color .2s var(--ease-out);
+  transition: color .2s var(--ease-ui, ease);
 }
-.contact-card:hover .card-icon { border-color: var(--color-action); }
-.card-report:hover, .card-report:hover .card-icon, .card-privacy:hover, .card-privacy:hover .card-icon { border-color: var(--color-border); }
+
+.contact-card:hover .card-icon {
+  border-color: var(--color-action);
+}
+
+.card-report:hover .card-icon,
+.card-privacy:hover .card-icon {
+  border-color: var(--color-border);
+}
 
 .contact-card h2 {
+  font-family: var(--font-sans);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
-  margin-bottom: var(--space-2);
+  margin: 0 0 var(--space-2);
 }
 
 .contact-card p {
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure-read);
 }
-.contact-card p:last-child { margin-bottom: 0; }
 
-.card-action { margin: var(--space-4) 0 var(--space-3); }
-.card-action .btn { min-height: 44px; }
+.contact-card p:last-child {
+  margin-bottom: 0;
+}
+
+.card-action {
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.card-action .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-shadow: none;
+  transition: background-color .2s var(--ease-ui, ease), border-color .2s var(--ease-ui, ease);
+}
+
+.card-action .btn-primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.card-action .btn-primary:hover:not(:disabled) {
+  background: var(--color-action-hover);
+  box-shadow: none;
+}
 
 .contact-card .card-note {
   font-size: var(--text-xs);
-  color: var(--muted);
+  color: var(--color-text-muted);
   margin: var(--space-2) 0 0;
 }
 
@@ -248,6 +314,7 @@ useHead(() => ({
   margin-bottom: var(--space-3);
   flex-wrap: wrap;
 }
+
 .correction-card-header .card-icon {
   margin-bottom: 0;
 }
@@ -279,40 +346,40 @@ useHead(() => ({
   min-height: 44px;
 }
 
-@media (min-width: 640px) {
-  /* Intentional hierarchy: primary claim and correction cards full-width, then a row of
-     actionable cards (general + partner), then a row of informational
-     cards (report + privacy). 6-col base lets thirds & halves coexist. */
+@media (min-width: 720px) {
   .contact-cards {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: var(--space-5);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-6);
   }
-  .card-claim, .card-correction { grid-column: 1 / -1; }
-  .card-general, .card-partner { grid-column: span 3; }
-  .card-report, .card-privacy { grid-column: span 3; }
+  .card-claim,
+  .card-correction {
+    grid-column: 1 / -1;
+  }
+  .card-general,
+  .card-partner,
+  .card-report,
+  .card-privacy {
+    grid-column: span 3;
+  }
 }
+
 @media (max-width: 600px) {
-  .brand-masthead { flex-direction: column; text-align: center; padding-block: var(--space-6); }
-  .bm-inner { max-width: none; }
-  .bm-sla { display: inline-flex; }
+  .brand-masthead.contact-masthead {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    padding: var(--space-5);
+  }
+  .bm-inner {
+    max-width: none;
+  }
 }
 
-/* Focus & accessibility */
-.contact-card a:focus-visible, .card-action .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-control); }
-.card-action .btn { transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo), background .3s var(--ease-out); }
-.card-action .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-.card-action .btn:active { transform: scale(.96); transition-duration: .08s; }
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .contact-card:hover,
-  .contact-card:active,
-  .contact-card:hover .card-icon,
-  .contact-card:hover .card-icon-vector,
-  .card-action .btn:hover,
-  .card-action .btn:active {
-    transform: none;
-  }
+.contact-card a:focus-visible,
+.card-action .btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
 }
 </style>

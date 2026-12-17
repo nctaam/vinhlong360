@@ -36,10 +36,10 @@ async function open() {
 }
 
 useSeoMeta({
-  title: 'Tra cứu yêu cầu — vinhlong360',
+  title: 'Tra cứu yêu cầu | vinhlong360',
   description: 'Tra cứu tiến trình xử lý yêu cầu sửa thông tin bằng mã trên biên nhận.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Tra cứu yêu cầu — vinhlong360',
+  ogTitle: 'Tra cứu yêu cầu | vinhlong360',
   ogUrl: () => canonicalUrl('/yeu-cau/tra-cuu'),
   twitterCard: 'summary_large_image',
 })
@@ -53,107 +53,138 @@ useHead(() => ({
   <section class="case-page" data-color-system="tri-region-v1">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Tra cứu yêu cầu' }]" :json-ld="true" />
 
-    <header class="case-header">
-      <h1>Tra cứu yêu cầu</h1>
-      <p class="case-trust-note">Dùng hai mã trên biên nhận bạn đã lưu khi gửi yêu cầu.</p>
-    </header>
+    <div class="case-shell">
+      <header class="case-header">
+        <h1>Tra cứu yêu cầu</h1>
+        <p class="case-trust-note">Dùng hai mã trên biên nhận bạn đã lưu khi gửi yêu cầu.</p>
+      </header>
 
-    <form class="case-lookup" novalidate @submit.prevent="open">
-      <p v-if="failure" class="case-failure" role="alert" data-role="lookup-failure">
-        {{ failure }}
-      </p>
+      <form class="case-lookup" novalidate @submit.prevent="open">
+        <p v-if="failure" class="case-failure" role="alert" data-role="lookup-failure">
+          {{ failure }}
+        </p>
 
-      <div class="case-field">
-        <label for="lookup-reference">Mã tra cứu</label>
-        <input
-          id="lookup-reference"
-          v-model="reference"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          required
-        >
-      </div>
-      <div class="case-field">
-        <label for="lookup-capability">Mã một lần</label>
-        <!-- A password field in behaviour, not in meaning: hidden from
-             shoulders, excluded from autofill and password managers. -->
-        <input
-          id="lookup-capability"
-          v-model="capability"
-          type="password"
-          autocomplete="off"
-          spellcheck="false"
-          required
-        >
-      </div>
+        <div class="case-field">
+          <label for="lookup-reference">Mã tra cứu</label>
+          <input
+            id="lookup-reference"
+            v-model="reference"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+        </div>
+        <div class="case-field">
+          <label for="lookup-capability">Mã một lần</label>
+          <!-- A password field in behaviour, not in meaning: hidden from
+               shoulders, excluded from autofill and password managers. -->
+          <input
+            id="lookup-capability"
+            v-model="capability"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+        </div>
 
-      <div class="case-actions">
-        <button
-          type="submit"
-          class="btn btn-primary"
-          :disabled="busy || !reference.trim() || !capability.trim()"
-        >
-          {{ busy ? 'Đang mở…' : 'Mở yêu cầu' }}
-        </button>
-      </div>
-    </form>
+        <div class="case-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            :disabled="busy || !reference.trim() || !capability.trim()"
+          >
+            {{ busy ? 'Đang mở…' : 'Mở yêu cầu' }}
+          </button>
+        </div>
+      </form>
+    </div>
   </section>
 </template>
 
 <style scoped>
 .case-page {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-5);
   grid-template-columns: minmax(0, 1fr);
-  max-inline-size: 42rem;
+  max-inline-size: var(--maxw);
   margin-inline: auto;
-  padding: 1rem;
+  padding: var(--space-6) var(--container-pad) var(--space-12);
+}
+.case-shell {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--measure-read);
+  inline-size: 100%;
+}
+.case-header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
 }
 .case-header h1 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  line-height: 1.2;
 }
 .case-trust-note {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
 }
 .case-lookup {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 .case-field {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space-1h, 6px);
 }
 .case-field label {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  color: var(--ink);
+  color: var(--color-text);
 }
 .case-field input {
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border-input, var(--line));
+  border: 1px solid var(--border-input, var(--color-border));
   border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
   font-size: var(--text-base);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-ui, ease);
 }
 .case-field input:focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 .case-failure {
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
   border: 1px solid var(--color-error);
   background: color-mix(in srgb, var(--color-error) 8%, transparent);
-  color: var(--ink);
+  color: var(--color-text);
   font-size: var(--text-sm);
 }
 .case-actions {
   margin-top: var(--space-1);
+}
+.case-actions .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+.case-actions .btn-primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.case-actions .btn-primary:hover:not(:disabled) {
+  background: var(--color-action-hover);
+  box-shadow: none;
 }
 </style>
