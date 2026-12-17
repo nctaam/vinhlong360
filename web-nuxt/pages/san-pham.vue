@@ -166,19 +166,12 @@
         @update:per-page="setPerPage"
       />
     </section>
-
-    <CatalogFaqAccordion
-      :items="PRODUCT_CATALOG_FAQS"
-      title="Câu hỏi thường gặp về đặc sản Vĩnh Long"
-      kicker="Hỏi đáp"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { inSeason } from '~/composables/useSeason'
-import { PRODUCT_CATALOG_FAQS } from '~/composables/useSeoHelpers'
 import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
 
 useReveal()

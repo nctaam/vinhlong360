@@ -434,7 +434,7 @@ describe.sequential('home route state evidence', () => {
     mockHome(() => Promise.resolve(homeFixture()), true)
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
     expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Vườn ven sông')
-    expect(wrapper.findAll('a[href="/du-lich"]').some(link => link.text().includes('Xem tất cả du lịch'))).toBe(true)
+    expect(wrapper.findAll('a[href="/du-lich"]').some(link => link.text().includes('Xem tất cả điểm đến'))).toBe(true)
   })
 
   stateIt('home', 'stale', async () => {

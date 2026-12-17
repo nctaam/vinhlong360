@@ -274,9 +274,9 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(directory).not.toContain('kể cả gần ${teaseName} →')
   })
 
-  it('Home utility cards use IconLine vector arrows instead of raw unicode glyphs', () => {
+  it('Home navigation links use IconLine vector arrows instead of raw unicode glyphs', () => {
     const home = doc('pages/index.vue')
-    expect(home).toContain('<IconLine name="arrow-right" class="home-utility-card__arrow"')
+    expect(home).toContain('<IconLine name="arrow-right" aria-hidden="true" />')
     expect(home).not.toContain('Đọc thêm chuyện người đi trước →')
     expect(home).not.toContain('Xem thành viên tích cực →')
   })

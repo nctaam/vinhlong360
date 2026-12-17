@@ -162,15 +162,6 @@
             </NuxtLink>
           </div>
         </details>
-
-        <!-- FAQ -->
-        <div v-if="s.faqs?.length" class="faq-block">
-          <h3 class="faq-heading">Câu hỏi thường gặp: {{ plainCopy(s.title) }}</h3>
-          <details v-for="(faq, i) in s.faqs" :key="i" class="faq-item">
-            <summary><IconLine name="chevron-right" class="faq-chevron" aria-hidden="true" /><span>{{ plainCopy(faq.q) }}</span></summary>
-            <p>{{ plainCopy(faq.a) }}</p>
-          </details>
-        </div>
       </section>
 
       <p v-if="search && !filteredSections.length" class="no-results">
@@ -305,7 +296,6 @@ const filteredSections = computed(() => {
       if (
         s.title.toLowerCase().includes(q) ||
         s.intro.toLowerCase().includes(q) ||
-        s.faqs?.some(f => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q)) ||
         topics.length
       ) {
         return { ...s, topics: topics.length ? topics : s.topics }
@@ -409,7 +399,7 @@ useHead({
 /* Topics (collapsible) */
 .guide-topic { max-width: var(--measure-read); margin-bottom: 0; border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; background: transparent; scroll-margin-top: calc(var(--header-h) + 0.5rem); }
 .topic-summary { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-3) var(--space-1); cursor: pointer; list-style: none; font-size: var(--text-sm); font-weight: var(--weight-bold); user-select: none; border-radius: var(--radius-control); }
-.topic-summary:focus-visible, .faq-item > summary:focus-visible, .mobile-toc-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.topic-summary:focus-visible, .mobile-toc-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .topic-summary::-webkit-details-marker { display: none; }
 .topic-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--color-brand); }
 .topic-title { flex: 1; }
@@ -458,17 +448,6 @@ useHead({
 .topic-link-icon { width: 14px; height: 14px; transition: transform .2s var(--ease-ui, ease); }
 .topic-link:hover .topic-link-icon { transform: translateX(3px); }
 
-/* FAQ */
-.faq-block { max-width: var(--measure-read); margin-top: var(--space-4); }
-.faq-heading { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0 0 var(--space-3); }
-.faq-item { border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; }
-.faq-item:first-of-type { border-block-start: 1px solid var(--color-border); }
-.faq-item > summary { padding: var(--space-3) 0; min-height: 44px; cursor: pointer; font-size: var(--text-sm); font-weight: var(--weight-semibold); list-style: none; display: flex; align-items: center; gap: var(--space-2); }
-.faq-chevron { width: 14px; height: 14px; color: var(--color-text-muted); flex-shrink: 0; transition: transform .2s var(--ease-ui, ease); }
-.faq-item[open] > summary .faq-chevron { transform: rotate(90deg); }
-.faq-item > summary::-webkit-details-marker { display: none; }
-.faq-item > p { padding: 0 0 var(--space-4) var(--space-5); margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-relaxed); }
-
 .troubleshoot-item { padding: var(--space-3) 0; }
 .troubleshoot-item + .troubleshoot-item { border-top: 1px dashed var(--color-border); }
 .ts-symptom, .ts-cause { font-size: var(--text-sm); margin: 0 0 var(--space-1); }
@@ -482,7 +461,7 @@ useHead({
 .guide-updated { color: var(--ink-tertiary); font-size: var(--text-xs); margin-top: var(--space-4); font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  .topic-chevron, .faq-chevron, .topic-link:hover .topic-link-icon { transition: none; transform: none; }
+  .topic-chevron, .topic-link:hover .topic-link-icon { transition: none; transform: none; }
 }
 
 @media (max-width: 900px) {

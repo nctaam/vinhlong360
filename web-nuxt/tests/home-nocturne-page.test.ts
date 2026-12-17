@@ -185,25 +185,17 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(contrast(rgba(getComputedStyle(nearby.element).color), islandBackground)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('switches cleanly between Điểm đến, Ẩm thực, Đặc sản OCOP, and Lưu trú tabs', async () => {
+  it('renders 4 independent homepage sections for Điểm đến, Ẩm thực, Đặc sản OCOP, and Lưu trú without tab switching', async () => {
     mockHomepageApi()
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('.home-featured-grid').text()).toContain('Vườn ven sông')
-
-    await wrapper.get('#home-tab-food').trigger('click')
-    expect(wrapper.get('#home-tab-food').attributes('aria-selected')).toBe('true')
-    expect(wrapper.get('.home-featured-grid').text()).toContain('Cá tai tượng chiên xù')
-
-    await wrapper.get('#home-tab-ocop').trigger('click')
-    expect(wrapper.get('#home-tab-ocop').attributes('aria-selected')).toBe('true')
-    expect(wrapper.get('.home-featured-grid').text()).toContain('Gốm đỏ Mang Thít')
-
-    await wrapper.get('#home-tab-stays').trigger('click')
-    expect(wrapper.get('#home-tab-stays').attributes('aria-selected')).toBe('true')
-    expect(wrapper.get('.home-featured-grid').text()).toContain('Homestay Út Trinh')
+    expect(wrapper.find('[role="tablist"]').exists()).toBe(false)
+    expect(wrapper.get('[data-home-section="destinations"]').text()).toContain('Vườn ven sông')
+    expect(wrapper.get('[data-home-section="cuisine"]').text()).toContain('Cá tai tượng chiên xù')
+    expect(wrapper.get('[data-home-section="ocop"]').text()).toContain('Gốm đỏ Mang Thít')
+    expect(wrapper.get('[data-home-section="stays"]').text()).toContain('Homestay Út Trinh')
   })
 
   it('keeps navigation and retry available when the homepage request fails', async () => {
@@ -261,10 +253,14 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.find('[data-home-aeo-plaque]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="community"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="for-you"]').exists()).toBe(false)
-    expect(wrapper.findAll('.home-utility-card')).toHaveLength(4)
+    expect(wrapper.find('[data-home-section="live-context"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="events-craft"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="utilities"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="wards"]').exists()).toBe(false)
+    expect(wrapper.findAll('.home-hub-card')).toHaveLength(4)
   })
 
-  it('preserves the stable 8-section order across dark and light modes', async () => {
+  it('preserves the stable 7-section order across dark and light modes', async () => {
     mockHomepageApi()
 
     document.documentElement.classList.add('dark')
@@ -284,11 +280,10 @@ describe('homepage Search-First Clean Utility v4', () => {
       'context',
       'editorial-lead',
       'hubs',
-      'live-context',
-      'featured',
-      'events-craft',
-      'utilities',
-      'wards',
+      'destinations',
+      'cuisine',
+      'ocop',
+      'stays',
     ])
   })
 

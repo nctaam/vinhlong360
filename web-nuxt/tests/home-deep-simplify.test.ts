@@ -94,9 +94,10 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshIndexVue).not.toContain('import HomeTravelCompanion')
   })
 
-  it('Task 15: Homepage category tabs enforce unified pill border-radius token', () => {
+  it('Task 15: Homepage hero quick links enforce unified pill border-radius token without legacy tab strip', () => {
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(freshNocturneCss).toMatch(/\.home-tab\s*\{[^}]*border-radius:\s*var\(--radius-pill\);/)
+    expect(freshNocturneCss).toMatch(/\.hero-quick-link\s*\{[^}]*border-radius:\s*var\(--radius-pill\);/)
+    expect(freshNocturneCss).not.toContain('.home-tab')
   })
 
   it('Task 16: Catalog AEO Plaque CTA button enforces unified border-radius control token', () => {
@@ -129,9 +130,10 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(aeoVue).toMatch(/\.catalog-aeo-plaque__cta:active\s*\{[^}]*transform:\s*scale\(0\.98\);/)
   })
 
-  it('Task 21: Homepage utility card animates directional arrow on hover', () => {
+  it('Task 21: Homepage hub card animates media zoom on hover and omits dead utility cards', () => {
     const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(nocturneCss).toMatch(/\.home-utility-card:hover\s+\.home-utility-card__arrow\s*\{[^}]*transform:\s*translateX\(2px\);/)
+    expect(nocturneCss).toMatch(/\.home-hub-card:hover\s+\.home-hub-card__media\s+img\s*\{[^}]*transform:\s*scale\(1\.03\);/)
+    expect(nocturneCss).not.toContain('.home-utility-card')
   })
 
   it('Task 23: Section header counts enforce tabular-nums and showcase supports card-level hover directional arrow animation', () => {

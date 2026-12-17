@@ -70,25 +70,19 @@ describe('CatalogFaqAccordion & Structured FAQ Surface (Moc 151)', () => {
     expect(eventFaq.mainEntity[0]!.name).toBe(EVENT_CATALOG_FAQS[0]!.q)
   })
 
-  it('four key catalog pages visually render CatalogFaqAccordion with their domain FAQs', () => {
-    const tourism = readSource('pages/du-lich.vue')
-    expect(tourism).toContain('<CatalogFaqAccordion')
-    expect(tourism).toContain(':items="TOURISM_CATALOG_FAQS"')
-    expect(tourism).toContain('TOURISM_CATALOG_FAQS')
+  it('catalog and guide pages omit visible FAQ blocks while keeping schema helpers intact', () => {
+    for (const relPath of [
+      'pages/du-lich.vue',
+      'pages/am-thuc.vue',
+      'pages/san-pham.vue',
+      'pages/luu-tru.vue',
+      'pages/su-kien.vue',
+    ]) {
+      expect(readSource(relPath)).not.toContain('<CatalogFaqAccordion')
+    }
 
-    const product = readSource('pages/san-pham.vue')
-    expect(product).toContain('<CatalogFaqAccordion')
-    expect(product).toContain(':items="PRODUCT_CATALOG_FAQS"')
-    expect(product).toContain('PRODUCT_CATALOG_FAQS')
-
-    const stay = readSource('pages/luu-tru.vue')
-    expect(stay).toContain('<CatalogFaqAccordion')
-    expect(stay).toContain(':items="STAY_CATALOG_FAQS"')
-    expect(stay).toContain('STAY_CATALOG_FAQS')
-
-    const event = readSource('pages/su-kien.vue')
-    expect(event).toContain('<CatalogFaqAccordion')
-    expect(event).toContain(':items="EVENT_CATALOG_FAQS"')
-    expect(event).toContain('EVENT_CATALOG_FAQS')
+    const guide = readSource('pages/huong-dan.vue')
+    expect(guide).not.toContain('class="faq-block"')
+    expect(guide).not.toContain('Câu hỏi thường gặp:')
   })
 })

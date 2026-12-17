@@ -82,7 +82,9 @@ function homeFixture() {
         quality: { source_tier: 'official' },
       },
     ],
-    products: [],
+    products: [
+      { id: 'product-1', name: 'Bưởi Năm Roi Bình Minh', type: 'product', summary: 'Đặc sản trái cây.' },
+    ],
     upcoming_events: [
       {
         id: 'event-1',
@@ -117,7 +119,9 @@ function homeFixture() {
       { id: 'season-1', name: 'Chôm chôm Bình Hòa Phước', type: 'product' },
       { id: 'season-2', name: 'Bưởi Năm Roi', type: 'product' },
     ],
-    top_dishes: [],
+    top_dishes: [
+      { id: 'dish-1', name: 'Bún nước lèo Trà Vinh', type: 'dish', summary: 'Đặc sản ẩm thực.' },
+    ],
     itineraries: [],
     area_counts: { 'long-ho': 1 },
   }
@@ -151,10 +155,16 @@ function catalogFixture() {
 }
 
 describe('Clean Utility v4.0 public discovery composition', () => {
-  it('orders homepage context, search-first hero, featured category showcase, and practical utility strip cleanly', async () => {
+  it('orders homepage context, search-first hero, visual hubs, and 4 independent bentre-style domain blocks cleanly', async () => {
     apiFetchMock.mockImplementation((url: unknown) => {
       const path = String(url)
       if (path === '/api/homepage') return Promise.resolve(homeFixture())
+      if (path.startsWith('/api/entities?type=accommodation')) {
+        return Promise.resolve({
+          entities: [{ id: 'stay-1', name: 'Nhà vườn Cù Lao An Bình', type: 'accommodation', summary: 'Nghỉ giữa vườn cây.' }],
+          total: 1,
+        })
+      }
       if (path.startsWith('/api/entities?')) return Promise.resolve({ entities: [] })
       return Promise.resolve({})
     })
@@ -171,18 +181,21 @@ describe('Clean Utility v4.0 public discovery composition', () => {
       'context',
       'editorial-lead',
       'hubs',
-      'live-context',
-      'featured',
-      'events-craft',
-      'utilities',
-      'wards',
+      'destinations',
+      'cuisine',
+      'ocop',
+      'stays',
     ])
     expect(wrapper.findAll('[data-legacy-media-feature]')).toHaveLength(0)
     expect(wrapper.find('.spot-visual').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="live-context"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="events-craft"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="utilities"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="wards"]').exists()).toBe(false)
 
-    const utilityLinks = wrapper.get('[data-home-section="utilities"]').findAll('a')
-    expect(utilityLinks).toHaveLength(4)
-    expect(utilityLinks.every(link => /^\/(?!\/)/.test(link.attributes('href') || ''))).toBe(true)
+    const hubLinks = wrapper.get('[data-home-section="hubs"] .home-hub-grid').findAll('a')
+    expect(hubLinks).toHaveLength(4)
+    expect(hubLinks.every(link => /^\/(?!\/)/.test(link.attributes('href') || ''))).toBe(true)
   })
 
   it('keeps degraded homepage data free of fabricated metrics', async () => {

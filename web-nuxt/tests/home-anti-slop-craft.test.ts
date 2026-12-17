@@ -31,9 +31,10 @@ describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
     expect(homeCss).toContain('.hero-nearby')
   })
 
-  it('prunes orphaned category-index and nocturne ledger CSS in favor of River Teal utility cards', () => {
+  it('prunes orphaned category-index and utility card CSS in favor of River Teal hub cards', () => {
     expect(homeCss).not.toContain('.home-category-index__card')
-    expect(homeCss).toContain('.home-utility-card')
+    expect(homeCss).not.toContain('.home-utility-card')
+    expect(homeCss).toContain('.home-hub-card')
     expect(homeCss).toContain('var(--color-action)')
   })
 

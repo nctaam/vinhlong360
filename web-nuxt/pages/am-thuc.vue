@@ -176,11 +176,6 @@
         @update:per-page="setPerPage"
       />
     </section>
-
-    <CatalogFaqAccordion
-      :items="CUISINE_CATALOG_FAQS"
-      :title="`Câu hỏi thường gặp về ẩm thực ${PROVINCE_CONFIG.identity.provinceName}`"
-    />
   </section>
 </template>
 

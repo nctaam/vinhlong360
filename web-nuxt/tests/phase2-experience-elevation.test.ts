@@ -24,15 +24,15 @@ describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
       expect(featureDossierVue).toMatch(/v-else[^>]*class="[^"]*home-feature-dossier__coords[^"]*"/)
     })
 
-    it('styles home-utility-card and nearby link with hover & focus-visible states', () => {
-      expect(homeNocturneCss).toMatch(/\.home-utility-card:hover/)
-      expect(homeNocturneCss).toMatch(/\.home-utility-card:focus-visible/)
+    it('styles home-hub-card and nearby link with hover & focus-visible states', () => {
+      expect(homeNocturneCss).toMatch(/\.home-hub-card:hover/)
+      expect(homeNocturneCss).toMatch(/\.home-hub-card:focus-visible/)
       expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby:focus-visible/)
     })
 
     it('links homepage directly to nearby map discovery (/ban-do?near=1)', () => {
       expect(indexVue).toContain('to="/ban-do?near=1"')
-      expect(indexVue).toContain("to: '/ban-do'")
+      expect(indexVue).toContain("to: '/ban-do?near=1'")
     })
   })
 

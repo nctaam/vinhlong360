@@ -785,13 +785,13 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
   })
 
   describe('Phase 4 — 2026 SEO / GEO / AIO / AEO Standards & Stage 10 Anti-Slop', () => {
-    it('gives /am-thuc complete canonical, OG/Twitter, CollectionPage+ItemList+FAQPage JSON-LD, visible FAQ, and clickable simplified showcase tiles', () => {
+    it('gives /am-thuc complete canonical, OG/Twitter, CollectionPage+ItemList+FAQPage JSON-LD without visible FAQ accordion or redundant showcase tiles', () => {
       const amThuc = doc('pages/am-thuc.vue')
       expect(amThuc).toContain("canonicalUrl('/am-thuc')")
       expect(amThuc).toContain("ogType: 'website'")
       expect(amThuc).toContain("twitterCard: 'summary_large_image'")
       expect(amThuc).toContain('buildCuisineCatalogSchemaGraph')
-      expect(amThuc).toContain('<CatalogFaqAccordion')
+      expect(amThuc).not.toContain('<CatalogFaqAccordion')
       expect(amThuc).not.toContain('areaFilter')
       expect(amThuc).not.toContain('cuisine-tile-icon')
 

@@ -217,19 +217,12 @@
         @update:per-page="setPerPage"
       />
     </section>
-
-    <CatalogFaqAccordion
-      :items="TOURISM_CATALOG_FAQS"
-      title="Câu hỏi thường gặp về du lịch Vĩnh Long"
-      kicker="Hỏi đáp"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { TYPE_META, TOURISM_TYPES } from '~/composables/useConstants'
-import { TOURISM_CATALOG_FAQS } from '~/composables/useSeoHelpers'
 import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
 import PageState from '~/components/public/PageState.vue'
 

@@ -27,7 +27,7 @@ describe('Community Feed Editorial Field Notes Craft', () => {
 
   it('enforces focus-visible rings on homepage interactive cards and quick links', () => {
     expect(homeCss).toMatch(/\.hero-quick-link:focus-visible/)
-    expect(homeCss).toMatch(/\.home-utility-card:focus-visible/)
+    expect(homeCss).toMatch(/\.home-hub-card:focus-visible/)
   })
 
   it('prunes legacy community seed card CSS and uses clean utility border-radius tokens', () => {

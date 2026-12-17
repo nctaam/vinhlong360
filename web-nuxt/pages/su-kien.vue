@@ -207,12 +207,6 @@
       <p>Ngoài các lễ hội truyền thống, các vùng của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre và Trà Vinh trước 7-2025) ngày càng có nhiều sự kiện văn hoá, thể thao và du lịch hiện đại. Hội chợ nông sản, festival ẩm thực, giải chạy marathon, triển lãm nghệ thuật và các chương trình xúc tiến du lịch được tổ chức thường xuyên, đặc biệt vào dịp cuối tuần và các ngày lễ lớn.</p>
     </section>
 
-    <CatalogFaqAccordion
-      :items="EVENT_CATALOG_FAQS"
-      title="Hỏi đáp sự kiện & hội chợ Vĩnh Long"
-      kicker="Hỏi đáp · Cẩm nang sự kiện"
-    />
-
     <!-- Cross-links -->
     <CatalogCrossLinks />
   </div>
@@ -225,7 +219,6 @@ import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { AREA_META } from '~/composables/useConstants'
 import { solarToLunar } from '~/composables/useLunar'
 import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
-import { EVENT_CATALOG_FAQS } from '~/composables/useSeoHelpers'
 import { useId } from 'vue'
 
 const { f: pc } = usePageContent('su_kien')

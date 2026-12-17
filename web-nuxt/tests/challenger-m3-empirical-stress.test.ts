@@ -58,10 +58,10 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       expect(showcaseContent).toMatch(/\.home-curated-satellite__link:active/)
     })
 
-    it('enforces min-height >= 44px on pages/index.vue quick links, nearby action, and category tabs', () => {
-      const tabMatch = homeNocturneCss.match(/\.home-tab\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(tabMatch).not.toBeNull()
-      expect(parseInt(tabMatch![1], 10)).toBeGreaterThanOrEqual(44)
+    it('enforces min-height >= 44px on pages/index.vue quick links, nearby action, and section see-all links', () => {
+      const seeAllMatch = homeNocturneCss.match(/\.home-section__head\s+\.see-all\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
+      expect(seeAllMatch).not.toBeNull()
+      expect(parseInt(seeAllMatch![1], 10)).toBeGreaterThanOrEqual(44)
 
       const quickLinkMatch = homeNocturneCss.match(/\.hero-quick-link\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
       expect(quickLinkMatch).not.toBeNull()

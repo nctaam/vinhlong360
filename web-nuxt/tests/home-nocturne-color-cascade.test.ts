@@ -66,16 +66,17 @@ function cascadeFixture(tokens: Record<string, string>) {
           ]),
         ]),
       ]),
-      h('section', { class: 'home-section home-utilities' }, [
-        h('div', { class: 'home-tabs', role: 'tablist' }, [
-          h('button', { type: 'button', role: 'tab', class: 'home-tab active', 'aria-selected': 'true' }, 'Điểm đến'),
-          h('button', { type: 'button', role: 'tab', class: 'home-tab', 'aria-selected': 'false' }, 'Ẩm thực'),
+      h('section', { class: 'home-section home-hubs' }, [
+        h('div', { class: 'home-section__head' }, [
+          h('h2', 'Khám phá theo chuyên mục'),
+          h('a', { class: 'see-all', href: '/dia-diem' }, 'Xem toàn bộ'),
         ]),
-        h('nav', { class: 'home-utility-grid' }, [
-          h('a', { class: 'home-utility-card', href: '/ban-do' }, [
-            h('div', { class: 'home-utility-card__body' }, [
-              h('h3', 'Bản đồ'),
-              h('p', 'Tìm điểm đến theo khu vực.'),
+        h('nav', { class: 'home-hub-grid' }, [
+          h('a', { class: 'home-hub-card', href: '/du-lich' }, [
+            h('div', { class: 'home-hub-card__body' }, [
+              h('h3', 'Điểm đến & Di tích'),
+              h('p', 'Chùa cổ, cù lao sông nước và làng nghề truyền thống.'),
+              h('span', { class: 'home-hub-card__meta' }, 'Khám phá'),
             ]),
           ]),
         ]),
@@ -118,7 +119,7 @@ describe('Homepage Clean Utility computed color cascade', () => {
       text: [241, 244, 243] as [number, number, number],
       muted: [163, 174, 172] as [number, number, number],
     },
-  ])('keeps rendered hero and utility text AA/AAA on $theme surfaces', async ({ theme, canvas, heroStageBg, surface, heroText, text, muted }) => {
+  ])('keeps rendered hero and hub card text AA/AAA on $theme surfaces', async ({ theme, canvas, heroStageBg, surface, heroText, text, muted }) => {
     document.documentElement.classList.add(theme)
     const wrapper = await mountCascade({})
 
@@ -126,20 +127,20 @@ describe('Homepage Clean Utility computed color cascade', () => {
     const stageStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hero-stage').element)
     const islandStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hero__search-island').element)
     const h1Style = getComputedStyle(wrapper.get<HTMLElement>('h1').element)
-    const utilityCardStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-utility-card').element)
-    const utilityHeadingStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-utility-card h3').element)
-    const utilityCopyStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-utility-card p').element)
+    const hubCardStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hub-card').element)
+    const hubHeadingStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hub-card h3').element)
+    const hubCopyStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hub-card p').element)
 
     expect(rgb(mainStyle.backgroundColor)).toEqual(canvas)
     expect(rgb(stageStyle.backgroundColor)).toEqual(heroStageBg)
     expect(rgb(islandStyle.backgroundColor)).toEqual(surface)
     expect(rgb(h1Style.color)).toEqual(heroText)
-    expect(rgb(utilityCardStyle.backgroundColor)).toEqual(surface)
-    expect(rgb(utilityHeadingStyle.color)).toEqual(text)
-    expect(rgb(utilityCopyStyle.color)).toEqual(muted)
+    expect(rgb(hubCardStyle.backgroundColor)).toEqual(surface)
+    expect(rgb(hubHeadingStyle.color)).toEqual(text)
+    expect(rgb(hubCopyStyle.color)).toEqual(muted)
     expect(contrast(rgb(h1Style.color), rgb(stageStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
-    expect(contrast(rgb(utilityHeadingStyle.color), rgb(utilityCardStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
-    expect(contrast(rgb(utilityCopyStyle.color), rgb(utilityCardStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(rgb(hubHeadingStyle.color), rgb(hubCardStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
+    expect(contrast(rgb(hubCopyStyle.color), rgb(hubCardStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
   })
 
   it.each([
@@ -155,7 +156,7 @@ describe('Homepage Clean Utility computed color cascade', () => {
       action: [94, 177, 192] as [number, number, number],
       onAction: [13, 17, 16] as [number, number, number],
     },
-  ])('keeps active hero search, River Teal tab, and nearby link high-contrast in $theme', async ({ theme, surface, action, onAction }) => {
+  ])('keeps active hero search, River Teal links, and nearby action high-contrast in $theme', async ({ theme, surface, action, onAction }) => {
     document.documentElement.classList.add(theme)
     const wrapper = await mountCascade({})
 
@@ -169,10 +170,12 @@ describe('Homepage Clean Utility computed color cascade', () => {
 
     expect(['', 'none']).toContain(getComputedStyle(wrapper.get<HTMLElement>('.hero-nearby').element).textShadow)
 
-    const activeTabStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-tab.active').element)
-    expect(rgb(activeTabStyle.backgroundColor)).toEqual(action)
-    expect(rgb(activeTabStyle.color)).toEqual(onAction)
-    expect(contrast(rgb(activeTabStyle.color), rgb(activeTabStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
+    const seeAllStyle = getComputedStyle(wrapper.get<HTMLElement>('.see-all').element)
+    expect(rgb(seeAllStyle.color)).toEqual(action)
+
+    const hubMetaStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hub-card__meta').element)
+    expect(rgb(hubMetaStyle.color)).toEqual(action)
+    expect(contrast(rgb(hubMetaStyle.color), surface)).toBeGreaterThanOrEqual(4.5)
 
     const nearby = wrapper.get<HTMLElement>('.hero-nearby').element
     nearby.focus()

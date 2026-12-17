@@ -138,18 +138,11 @@
         @update:per-page="setPerPage"
       />
     </section>
-
-    <CatalogFaqAccordion
-      :items="STAY_CATALOG_FAQS"
-      title="Hỏi đáp lưu trú &amp; homestay Vĩnh Long"
-      kicker="Hỏi đáp"
-    />
   </section>
 </template>
 
 <script setup lang="ts">
 import type { Entity } from '~/types'
-import { STAY_CATALOG_FAQS } from '~/composables/useSeoHelpers'
 import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
 
 useReveal()

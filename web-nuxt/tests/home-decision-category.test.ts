@@ -5,8 +5,8 @@ import { resolve } from 'node:path'
 describe('Home Utility Strip and Category Tabs', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
-  it('contains utility card hover styles and prunes dead category-index shadows', () => {
-    expect(homeCss).toContain('.home-utility-card:hover')
+  it('contains hub card hover styles and prunes dead category-index shadows', () => {
+    expect(homeCss).toContain('.home-hub-card:hover')
     expect(homeCss).not.toContain('--shadow-card-hover')
   })
 
@@ -15,10 +15,10 @@ describe('Home Utility Strip and Category Tabs', () => {
     expect(homeCss).toContain('@media (prefers-reduced-motion: reduce)')
   })
 
-  it('enforces focus-visible ring and 44px touch targets on utility links and category tabs', () => {
-    expect(homeCss).toMatch(/\.home-utility-card:focus-visible/)
-    expect(homeCss).toMatch(/\.home-tab:focus-visible/)
-    expect(homeCss).toMatch(/\.home-utility-card\s*\{[^}]*min-height:\s*44px/)
+  it('enforces focus-visible ring and 44px touch targets on hub links and section see-all links', () => {
+    expect(homeCss).toMatch(/\.home-hub-card:focus-visible/)
+    expect(homeCss).toMatch(/\.home-section__head\s+\.see-all:focus-visible/)
+    expect(homeCss).toMatch(/\.home-section__head\s+\.see-all\s*\{[^}]*min-height:\s*44px/)
   })
 })
 

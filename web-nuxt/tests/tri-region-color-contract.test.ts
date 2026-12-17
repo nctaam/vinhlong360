@@ -151,17 +151,17 @@ describe('Tri-Region color contract', () => {
     )
   })
 
-  it('uses Warm Editorial surface and focus tokens for homepage search island and utility cards', async () => {
+  it('uses Warm Editorial surface and focus tokens for homepage search island and hub cards', async () => {
     const css = await readHomeNocturneCss()
     const searchIsland = readCssBlock(css, '.home-hero__search-island {')
     const nearby = readCssBlock(css, '.home .hero-nearby {')
     const nearbyFocus = readCssBlock(css, '.home .hero-nearby:focus-visible {')
-    const utilityCard = readCssBlock(css, '.home-utility-card {')
+    const hubCard = readCssBlock(css, '.home-hub-card {')
 
     expect(searchIsland).toMatch(/background:\s*var\(--color-surface\)/)
     expect(nearby).toMatch(/color:\s*var\(--color-action\)/)
     expect(nearbyFocus).toMatch(/outline:\s*2px solid var\(--color-focus\)/)
-    expect(utilityCard).toMatch(/border:\s*1px solid var\(--color-border\)/)
+    expect(hubCard).toMatch(/border:\s*1px solid var\(--color-border\)/)
   })
 
   it('lets a nested neutral material reset an inherited page accent', async () => {

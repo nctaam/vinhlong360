@@ -7,21 +7,23 @@ function readPage(relPath: string): string {
 }
 
 describe('Secondary Discovery Hubs — AEO Plaque & Visual Depth (Moc 125)', () => {
-  it('streamlines san-pham.vue with Clean Utility catalog header and FAQ schema', () => {
+  it('streamlines san-pham.vue with Clean Utility catalog header and FAQ schema (without visible FAQ accordion)', () => {
     const product = readPage('pages/san-pham.vue')
     const helper = readPage('composables/useSeoHelpers.ts')
     expect(product).not.toContain('<CatalogAeoPlaque')
+    expect(product).not.toContain('<CatalogFaqAccordion')
     expect(product).toContain('catalog-sticky-bar')
-    expect(product).toContain('PRODUCT_CATALOG_FAQS')
+    expect(product).toContain('buildProductCatalogSchemaGraph')
     expect(helper).toMatch(/buildProductCatalogSchemaGraph[\s\S]*?\.catalog-aeo-plaque__title/)
     expect(helper).toMatch(/buildProductCatalogSchemaGraph[\s\S]*?\.catalog-aeo-plaque__dek/)
   })
 
-  it('streamlines luu-tru.vue by removing boilerplate CatalogAeoPlaque while preserving FAQ & schema', () => {
+  it('streamlines luu-tru.vue by removing boilerplate CatalogAeoPlaque & visible FAQ while preserving schema', () => {
     const lodging = readPage('pages/luu-tru.vue')
     const helper = readPage('composables/useSeoHelpers.ts')
     expect(lodging).not.toContain('<CatalogAeoPlaque')
-    expect(lodging).toContain('STAY_CATALOG_FAQS')
+    expect(lodging).not.toContain('<CatalogFaqAccordion')
+    expect(lodging).toContain('buildStayCatalogSchemaGraph')
     expect(helper).toMatch(/buildStayCatalogSchemaGraph[\s\S]*?\.catalog-aeo-plaque__title/)
     expect(helper).toMatch(/buildStayCatalogSchemaGraph[\s\S]*?\.catalog-aeo-plaque__dek/)
   })

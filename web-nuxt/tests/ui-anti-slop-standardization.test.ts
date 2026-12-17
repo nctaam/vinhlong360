@@ -247,7 +247,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(indexVue).not.toContain('AtmosphereMode')
     expect(indexVue).not.toContain('data-atmosphere')
     expect(indexVue).not.toContain('editorial-italic-accent')
-    expect(indexVue).toContain('<h2 id="home-featured-title">Nổi bật tại Vĩnh Long</h2>')
+    expect(indexVue).toContain('<h2 id="home-destinations-title">Điểm đến nổi bật</h2>')
 
     const settingsVue = readWeb('pages/cai-dat.vue')
     expect(settingsVue).not.toContain('Parchment sáng')
@@ -1682,7 +1682,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const nocturneCss = readWeb('assets/css/home-nocturne.css')
     expect(nocturneCss).not.toContain('.home-season-row__body::before')
     expect(nocturneCss).not.toContain('.hero-kicker::before')
-    expect(nocturneCss).toContain('.home-featured-grid')
+    expect(nocturneCss).toContain('.home-bento-1-5')
     expect(readWeb('components/home/HomeCuratedShowcase.vue')).not.toContain('home-curated-showcase__eyebrow')
     const commFeed = readWeb('components/home/HomeCommunityFeed.vue')
     expect(commFeed).toContain('Hướng dẫn cho:')
