@@ -1310,9 +1310,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/components.css')).not.toContain('.why-this-control')
   })
 
-  it('Stage 27: enforces DESIGN.md Clean Utility architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
+  it('Stage 27: enforces DESIGN.md architecture, purges decorative textures/seals/interstitials, plain-Vietnamese copy, and dead CSS', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('Clean Utility')
+    expect(designMd).toContain('Warm Editorial Parchment')
 
     // Clean Utility: search input precedes result grid in source order on unified catalogs
     for (const relPath of [
@@ -1364,9 +1364,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/base.css')).not.toContain('.topbar-inner')
   })
 
-  it('Stage 28: enforces DESIGN.md v4.0 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
+  it('Stage 28: enforces DESIGN.md v6.0 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1407,9 +1407,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('assets/css/events.css')).not.toContain('.etiquette-box')
   })
 
-  it('Stage 29: enforces DESIGN.md v4.0 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
+  it('Stage 29: enforces DESIGN.md v6.0 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1450,9 +1450,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(darkOverridesCss).not.toContain('.type-name')
   })
 
-  it('Stage 30: enforces DESIGN.md v4.0 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
+  it('Stage 30: enforces DESIGN.md v6.0 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--grain')
@@ -1498,9 +1498,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/dia-diem/[id].vue')).toMatch(/desc-toggle-icon[\s\S]*?<IconLine\s+name="chevron-down"/)
   })
 
-  it('Stage 31: enforces DESIGN.md v4.0 crisp opaque surfaces, zero flat-surface glassmorphism, and flat card borders', () => {
+  it('Stage 31: enforces DESIGN.md v6.0 crisp opaque surfaces, zero flat-surface glassmorphism, and flat card borders', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
 
     const catalogCss = readWeb('assets/css/catalog.css')
     expect(catalogCss).toMatch(/\.catalog-stats\s*\{[^}]*box-shadow:\s*none;/s)
@@ -1523,9 +1523,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/danh-ba.vue')).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
   })
 
-  it('Stage 32: enforces DESIGN.md v4.0 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
+  it('Stage 32: enforces DESIGN.md v6.0 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"4\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--hero-motif-waves')
@@ -1642,9 +1642,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/community/CommunitySidebar.vue')).not.toMatch(/\.sidebar-kicker\s*\{[^}]*font-style:\s*italic/)
   })
 
-  it('Stage 33: enforces DESIGN.md v4.0 shell/logo/search fix, compact catalog heads, flat 3-tier cards, single-color active chips, and zero remaining rainbow/italic/slop artifacts', () => {
+  it('Stage 33: enforces DESIGN.md v6.0 shell/logo/search fix, banner catalog heads, 3-tier cards, single-color active chips, and zero remaining rainbow/italic/slop artifacts', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "4.0"')
+    expect(designMd).toContain('version: "6.0"')
 
     // 1. Shell logo deduplication ("Vĩnh Long 360 - " -> "Vĩnh Long 360.vn"), Vietnamese footer normalization & non-overlapping search
     const layoutVue = readWeb('layouts/default.vue')
@@ -1797,9 +1797,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/tuyen-duong.vue')).toContain('position: absolute; left: -31px; top: 1px;')
   })
 
-  it('Stage 34: enforces DESIGN.md v4.0 browser-audited contrast, 44px touch targets, hydration safety, SSR legal titles/H1s, markdown-free cards, zero decorative counters & clean above-the-fold layouts', () => {
+  it('Stage 34: enforces DESIGN.md v6.0 browser-audited contrast, 44px touch targets, hydration safety, SSR legal titles/H1s, markdown-free cards, zero decorative counters & clean above-the-fold layouts', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "4.0"')
+    expect(designMd).toContain('version: "6.0"')
 
     // 1. WCAG 2.2 AA contrast fixes (.badge.ocop-5 & .auth-user-loading)
     const cardsCss = readWeb('assets/css/cards.css')

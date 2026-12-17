@@ -7,37 +7,82 @@
   >
     <div class="sr-only" role="region" data-home-section="context" aria-label="Địa bàn tra cứu">Địa bàn tra cứu: Vĩnh Long</div>
 
-    <!-- 1. Compact Search-First Hero (<=320px desktop) -->
+    <!-- 1. Framed Photographic Editorial Hero (bentre.net inspiration) -->
     <section class="home-hero" aria-label="Tìm kiếm và truy cập nhanh" data-home-section="editorial-lead">
-      <div class="home-hero__inner">
-        <h1>{{ heroTitle }}</h1>
-        <p class="hero-lead">{{ heroSubtitle }}</p>
+      <div class="home-hero-stage" :class="{ 'home-hero-stage--fallback': heroImgError }">
+        <NuxtImg
+          v-if="!heroImgError && heroShowcase.isRemote"
+          :src="heroShowcase.url"
+          :alt="heroShowcase.alt"
+          class="home-hero-stage__img"
+          width="1280"
+          height="520"
+          sizes="sm:100vw md:100vw lg:1280px"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          @error="heroImgError = true"
+        />
+        <img
+          v-else-if="!heroImgError"
+          :src="heroShowcase.url"
+          :alt="heroShowcase.alt"
+          class="home-hero-stage__img"
+          width="1280"
+          height="520"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          @error="heroImgError = true"
+        />
+        <div class="home-hero-stage__scrim" aria-hidden="true" />
 
-        <search class="home-hero__search-wrap" aria-label="Tìm kiếm địa điểm">
-          <div class="home-hero__search-row">
-            <SearchAutocomplete
-              class="hero-search hero-ac"
-              data-color-role="action-primary"
-              :placeholder="ss('homepage.search_placeholder', 'Tìm điểm đến, đặc sản, lịch trình…')"
-            />
-            <NuxtLink to="/ban-do?near=1" class="hero-nearby">
-              <IconLine name="pin" aria-hidden="true" />
-              <span>Tìm quanh tôi</span>
-            </NuxtLink>
+        <div class="home-hero__inner">
+          <div class="home-hero__content">
+            <h1>{{ heroTitle }}</h1>
+            <p class="hero-lead">{{ heroSubtitle }}</p>
+
+            <search class="home-hero__search-wrap" aria-label="Tìm kiếm địa điểm">
+              <div class="home-hero__search-island">
+                <div class="home-hero__search-row">
+                  <SearchAutocomplete
+                    class="hero-search hero-ac"
+                    data-color-role="action-primary"
+                    :placeholder="ss('homepage.search_placeholder', 'Tìm điểm đến, đặc sản, lịch trình…')"
+                  />
+                  <NuxtLink to="/ban-do?near=1" class="hero-nearby">
+                    <IconLine name="pin" aria-hidden="true" />
+                    <span>Tìm quanh tôi</span>
+                  </NuxtLink>
+                </div>
+              </div>
+            </search>
+
+            <nav class="hero-quick-index" aria-label="Lối tắt tra cứu nhanh">
+              <NuxtLink
+                v-for="item in HERO_QUICK_LINKS"
+                :key="item.to"
+                :to="item.to"
+                class="hero-quick-link"
+              >
+                <IconLine :name="item.icon" aria-hidden="true" />
+                <span>{{ item.label }}</span>
+              </NuxtLink>
+            </nav>
           </div>
-        </search>
 
-        <nav class="hero-quick-index" aria-label="Lối tắt tra cứu nhanh">
           <NuxtLink
-            v-for="item in HERO_QUICK_LINKS"
-            :key="item.to"
-            :to="item.to"
-            class="hero-quick-link"
+            v-if="heroShowcase.id && heroShowcase.name"
+            :to="entityPath(heroShowcase.id)"
+            class="home-hero__caption"
           >
-            <IconLine :name="item.icon" aria-hidden="true" />
-            <span>{{ item.label }}</span>
+            <span class="home-hero__caption-text">
+              <strong>{{ heroShowcase.name }}</strong>
+              <span v-if="heroShowcase.place">{{ heroShowcase.place }}</span>
+            </span>
+            <IconLine name="arrow-right" aria-hidden="true" />
           </NuxtLink>
-        </nav>
+        </div>
       </div>
     </section>
 
@@ -486,6 +531,7 @@ const FEATURED_WARDS = [
 const activeTab = ref<CategoryTabKey>('places')
 const selectedDayPart = ref<DayPartKey>('auto')
 const clientAutoDayPart = ref<Exclude<DayPartKey, 'auto'> | null>(null)
+const heroImgError = ref(false)
 
 const { favorites } = useFavorites()
 const { isLoggedIn } = useAuth()
@@ -529,6 +575,34 @@ const staysAll = computed<Entity[]>(() => homeData.value?.stays || [])
 const craftsAll = computed<Entity[]>(() => homeData.value?.crafts || [])
 const seasonalAll = computed<Entity[]>(() => homeData.value?.seasonal || [])
 const upcomingEvents = computed<any[]>(() => homeData.value?.upcoming_events || [])
+
+const heroShowcase = computed(() => {
+  const featured = experiences.value.find(e => !isOcopTagged(e) && resolveEntityThumb(e).url)
+    || experiences.value.find(e => resolveEntityThumb(e).url)
+  if (featured) {
+    const thumb = resolveEntityThumb(featured)
+    return {
+      id: featured.id,
+      name: featured.name,
+      place: cleanPlainText((featured as Record<string, any>).placeName || featured.place_name || ''),
+      url: thumb.url || '/img/entities/cu-lao-an-binh.webp',
+      alt: thumb.alt || featured.name,
+      isRemote: thumb.isRemote,
+    }
+  }
+  return {
+    id: 'cu-lao-an-binh',
+    name: 'Cù lao An Bình',
+    place: 'Xã An Bình, tỉnh Vĩnh Long',
+    url: '/img/entities/cu-lao-an-binh.webp',
+    alt: 'Khung cảnh sông nước miệt vườn Vĩnh Long',
+    isRemote: false,
+  }
+})
+
+watch(() => heroShowcase.value.url, () => {
+  heroImgError.value = false
+})
 
 const heroTitle = computed(() => {
   const custom = ss<string>('homepage.hero_title', '')

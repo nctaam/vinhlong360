@@ -44,12 +44,17 @@
         </p>
       </div>
       <p v-if="storyTeaser" class="summary card-teaser">{{ storyTeaser }}</p>
-      <div
-        v-if="activeDescriptor.url && !imgError"
-        :class="['card-footer', { 'card-footer--sr-only': !displayDescriptor.short_label && !displayDescriptor.credit }]"
-      >
-        <span class="cover-disclosure cover-disclosure--meta" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
+      <div class="card-footer">
+        <span
+          v-if="activeDescriptor.url && !imgError"
+          :class="['cover-disclosure', 'cover-disclosure--meta', { 'sr-only': !displayDescriptor.short_label && !displayDescriptor.credit }]"
+          :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined"
+        >
           <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
+        </span>
+        <span class="card-cta-cue" aria-hidden="true">
+          <span>Chi tiết</span>
+          <IconLine name="arrow-right" />
         </span>
       </div>
     </NuxtLink>
@@ -226,11 +231,11 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
   gap: 4px;
 }
 .card-name {
-  font-family: var(--font-sans);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-base);
-  letter-spacing: -0.01em;
-  line-height: 1.35;
+  font-family: var(--font-editorial);
+  font-weight: var(--weight-bold);
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
   overflow-wrap: break-word;
   text-wrap: pretty;
   display: -webkit-box;
@@ -250,25 +255,29 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
 }
 .card-footer {
   margin-top: auto;
-  padding-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
   min-width: 0;
 }
-.card-footer--sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0;
-  padding: 0;
+.card-cta-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  color: var(--color-action);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
 }
 .cover-disclosure--meta {
   position: static;
   max-width: 100%;
   pointer-events: auto;
+  min-width: 0;
 }
 .cover-disclosure--meta :deep(.image-disclosure) {
   padding: 0;

@@ -18,9 +18,10 @@ describe('Platform-Wide Typography Anti-Slop Discipline', () => {
     }
   })
 
-  it('enforces unified Be Vietnam Pro font stack across --font-sans and --font-editorial', () => {
+  it('enforces editorial Lora + Be Vietnam Pro font stacks in variables.css (DESIGN.md v6.0)', () => {
     const vars = readFileSync(resolve(__dirname, '../assets/css/variables.css'), 'utf8')
     expect(vars).toMatch(/--font-sans:\s*'Be Vietnam Pro'/)
-    expect(vars).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
+    expect(vars).toMatch(/--font-serif:\s*'Lora'/)
+    expect(vars).toMatch(/--font-editorial:\s*var\(--font-serif\)/)
   })
 })

@@ -1,11 +1,11 @@
 ---
-name: VinhLong360 Clean Utility Local Discovery Constitution
-version: "4.0"
+name: VinhLong360 Warm Editorial Parchment & River Teal Constitution
+version: "6.0"
 project_id: "5074017185594308685"
 title: "VinhLong360 - Cổng thông tin Du lịch, Địa điểm & Sản phẩm Vĩnh Long"
-date: "2026-12-15"
+date: "2026-12-17"
 status: "active"
-standard: "Clean Utility UI / WCAG 2.2 AA-AAA / Core Web Vitals"
+standard: "Warm Editorial Parchment / River Teal / WCAG 2.2 AA-AAA / Core Web Vitals"
 invariants:
   - "B1: Database Immutable"
   - "B6: Sha256 Match"
@@ -18,14 +18,14 @@ colors:
   primary-hover: "#00434E"
   accent-dark: "#5EB1C0"
   success: "#1E6B42"
-  warning: "#925E0C"
-  error: "#C13533"
-  canvas-light: "#F7F8F7"
+  warning: "#8A5608"
+  error: "#B92E2C"
+  canvas-light: "#FAF7F0"
   surface-light: "#FFFFFF"
-  surface-subtle-light: "#F1F3F2"
-  text-light: "#111817"
-  text-muted-light: "#4B5755"
-  border-light: "#E2E6E5"
+  surface-subtle-light: "#F3EDE2"
+  text-light: "#1C1917"
+  text-muted-light: "#57534E"
+  border-light: "#E7DFD2"
   canvas-dark: "#0D1110"
   surface-dark: "#141918"
   surface-raised-dark: "#1D2423"
@@ -36,6 +36,7 @@ colors:
   glare-ink: "#000000"
   glare-border: "#12100E"
 typography:
+  display-font: "Lora"
   primary-font: "Be Vietnam Pro"
   metadata-font: "ui-monospace"
   elder-scale: 1.25
@@ -46,17 +47,17 @@ spacing:
   max-width: 1280px
   measure-read: 68ch
 radii:
-  control: 8px
-  surface: 12px
-  sheet: 20px
+  control: 10px
+  surface: 16px
+  sheet: 24px
   pill: 999px
 ---
 
-# Hiến Pháp Thiết Kế Vĩnh Long 360 v4.0 — Clean Utility & Tối Giản Chuẩn Mực
+# Hiến Pháp Thiết Kế Vĩnh Long 360 v6.0 — Giấy Ấm Tạp Chí & River Teal
 
-> **Phiên bản:** 4.0 (Cập nhật v5.0: 2026-12-16)  
+> **Phiên bản:** 6.0 (2026-12-17)  
 > **Trạng thái:** Hoạt động (Active) — Nguồn quy chuẩn duy nhất cho giao diện Vĩnh Long 360.  
-> **Định hướng:** Hiện đại, đơn giản, tiện ích tra cứu địa phương (Search-First Local Discovery & Utility).  
+> **Định hướng:** Giao diện tạp chí địa phương ấm áp (tham khảo bố cục `bentre.net`), giữ bản sắc River Teal Vĩnh Long, phân trang SSR `12/24` và chuẩn WCAG 2.2 AA/AAA.  
 > **Ranh giới phương tiện:** Không tự phát audio hay video; trải nghiệm dựa trên bố cục sạch, chữ rõ, tốc độ tải nhanh.
 
 ---
@@ -70,45 +71,45 @@ radii:
 
 ---
 
-## 2. Bảng Màu Clean Utility & Chế Độ Sáng/Tối
+## 2. Bảng Màu Giấy Ấm & River Teal
 
-### 2.1. Mặc định sáng thuần khiết & Tối trung tính
-- **Chế độ sáng mặc định (`light` / `#FFFFFF` & `#F7F8F7`):** Khởi tạo ngay từ SSR, nền tổng thể `#F7F8F7`, bề mặt thẻ/bảng `#FFFFFF`, viền mảnh `#E2E6E5`, chữ chính `#111817`, chữ phụ `#4B5755`.
+### 2.1. Mặc định giấy ấm (`#FAF7F0`) & Tối trung tính (`#0D1110`)
+- **Chế độ sáng mặc định (`light` / `#FAF7F0`, `#F3EDE2`, `#FFFFFF`):** Khởi tạo ngay từ SSR, nền tổng thể giấy ấm `#FAF7F0`, bề mặt phụ cát ấm `#F3EDE2`, thẻ nổi `#FFFFFF`, viền mảnh `#E7DFD2`, chữ chính `#1C1917`, chữ phụ `#57534E`.
 - **Chế độ tối trung tính (`dark` / `#0D1110` & `#141918`):** Chuyển chủ động qua nút trên thanh điều hướng hoặc `/cai-dat` — không tự đổi theo giờ. Nền `#0D1110`, bề mặt `#141918`, bề mặt nổi `#1D2423`, viền `#252D2B`, chữ chính `#F1F4F3`, chữ phụ `#A3AEAC`.
 
 ### 2.2. Một màu nhấn chính duy nhất: River Teal
 - **Hành động & Thương hiệu (`--color-action` / `--color-brand`):** River Teal `#035A69` (hover `#00434E`) ở nền sáng, `#5EB1C0` ở nền tối. Mọi nút chính, chip đang chọn, tab hoạt động, liên kết nhấn và vòng tiêu điểm thống nhất dùng River Teal.
-- **Màu trạng thái ngữ nghĩa (chỉ dùng cho thông báo/huy hiệu):** Thành công (`--color-success`: `#1E6B42`), Cảnh báo (`--color-warning`: `#925E0C`), Lỗi (`--color-error`: `#C13533`).
+- **Màu trạng thái ngữ nghĩa (chỉ dùng cho thông báo/huy hiệu):** Thành công (`--color-success`: `#1E6B42`), Cảnh báo (`--color-warning`: `#8A5608`), Lỗi (`--color-error`: `#B92E2C`).
 - **Hợp đồng token màu:** Mọi màu hiển thị đi qua semantic token (`--color-*`) khai báo trong `assets/css/variables.css` (kết hợp lớp nguyên thủy `oklch()` và `color-mix(in oklch, ...)` cho trình duyệt hiện đại cùng fallback sRGB), 0 mã màu hex thô trong component `.vue` hoặc CSS khác (`check-tri-region-color-debt.mjs` = 0 nợ).
-- **Nhịp chuyển động (`--ease-ui`):** Dùng `cubic-bezier(0.23, 1, 0.32, 1)` dưới 220ms cho phản hồi bật/mở; viền `1px` phẳng thay cho bóng đổ nặng.
+- **Nhịp chuyển động (`--ease-ui`) & Bo góc mềm:** Dùng `cubic-bezier(0.23, 1, 0.32, 1)` dưới 220ms cho phản hồi bật/mở; thang 4 token R30.8 (`control: 10px`, `surface: 16px`, `sheet: 24px`, `pill: 999px`) kết hợp viền `1px` phẳng.
 
 ---
 
-## 3. Hệ Thống Chữ (Single-Font `Be Vietnam Pro`)
+## 3. Hệ Thống Chữ Tạp Chí (`Lora` + `Be Vietnam Pro`)
 
-1. **Họ chữ duy nhất (`Be Vietnam Pro` — `--font-sans`):** Dùng cho toàn bộ giao diện, tiêu đề lớn, thẻ, biểu mẫu, bảng biểu, số liệu và nội dung đọc (tự host qua `@nuxt/fonts` với các weight `400, 500, 600, 700`). Đã gỡ hoàn toàn `Lora` khỏi `@nuxt/fonts` và `variables.css`. Số liệu dùng `font-variant-numeric: tabular-nums`.
-2. **Mã kỹ thuật (`ui-monospace` — `--font-mono`):** Dùng cho mã kỹ thuật, tọa độ hoặc bảng nhật ký trong AdminCP.
-3. **Độ rộng dòng đọc & Chống từ mồ côi:** Khống chế `--measure-read: 68ch`, `--leading-heading: 1.2`, `--leading-body: 1.6`, `text-wrap: balance` cho tiêu đề, `text-wrap: pretty` cho đoạn văn. Thống nhất khung nội dung `--maxw: 1280px` trên toàn bộ shell, trang chủ, danh mục và chi tiết.
+1. **Chữ hiển thị & tiêu đề (`Lora` — `--font-editorial` / `--font-display`):** Tự host qua `@nuxt/fonts` (`500, 600, 700`), dùng cho H1/H2/H3, thương hiệu đầu trang, tiêu đề bài viết và tên thẻ địa điểm nhằm tạo sắc thái ấm áp, có chiều sâu như báo/tạp chí địa phương. Không dùng `Fraunces`.
+2. **Chữ giao diện & nội dung đọc (`Be Vietnam Pro` — `--font-sans`):** Tự host (`400, 500, 600, 700`), dùng cho toàn bộ điều hướng, bộ lọc, nhãn thẻ, biểu mẫu, bảng biểu và đoạn văn dài (`font-variant-numeric: tabular-nums` cho số liệu).
+3. **Mã kỹ thuật (`ui-monospace` — `--font-mono`):** Dùng cho mã kỹ thuật, tọa độ hoặc bảng nhật ký trong AdminCP.
+4. **Độ rộng dòng đọc & Chống từ mồ côi:** Khống chế `--measure-read: 68ch`, `--leading-heading: 1.2`, `--leading-body: 1.6`, `text-wrap: balance` cho tiêu đề, `text-wrap: pretty` cho đoạn văn. Thống nhất khung nội dung `--maxw: 1280px` trên toàn bộ shell, trang chủ, danh mục và chi tiết.
 
 ---
 
 ## 4. Kiến Trúc Màn Hình Trọng Tâm
 
-1. **Thanh đầu trang & Chân trang (`layouts/default.vue`):**
-   - Header 1 hàng gọn (`64–68px`, `--shell-public-header-height: 68px`, khung `1280px`) gồm thương hiệu `vinhlong360.vn`, 5 mục điều hướng chính (`Khám phá`, `Điểm đến`, `Ẩm thực & OCOP`, `Lịch trình`, `Bản đồ`), menu mở nhanh `Tiện ích` (`/theo-mua`, `/le-hoi`, `/danh-ba`, `/lich-van-nien`, `/tuyen-duong`), thanh tìm kiếm nhanh (`>= 44px`, `⌘K`), nút chuyển sáng/tối, trợ năng và đăng nhập/tài khoản. Không bọc khung viên thuốc cồng kềnh quanh nhóm điều hướng.
-   - Footer chuẩn 3 cột gọn (`Khám phá`, `Tiện ích & Bản đồ`, `Thông tin & Hỗ trợ`) kèm vùng chạm liên kết `>= 44px`, kết thúc bằng hàng bản quyền, lưu ý tham khảo và liên kết pháp lý/quản trị.
+1. **Thanh đầu trang viên thuốc & Chân trang (`layouts/default.vue`):**
+   - Header 1 hàng (`68px`, khung `1280px`) gồm thương hiệu `vinhlong360.vn` (`Lora`), cụm điều hướng viên thuốc (`.public-shell-nav-capsule`) bọc 5 mục chính (`Khám phá`, `Điểm đến`, `Ẩm thực & OCOP`, `Lịch trình`, `Bản đồ`) và nút `Tiện ích` (`/theo-mua`, `/le-hoi`, `/danh-ba`, `/lich-van-nien`, `/tuyen-duong`), thanh tìm kiếm pill (`>= 44px`, `⌘K`), nút chuyển sáng/tối, trợ năng và đăng nhập/tài khoản.
+   - Footer chuẩn 3 cột gọn (`Khám phá`, `Tiện ích & Bản đồ`, `Thông tin & Hỗ trợ`) trên nền cát ấm `#F3EDE2` (sáng) kèm vùng chạm liên kết `>= 44px`, kết thúc bằng hàng bản quyền, lưu ý tham khảo và liên kết pháp lý/quản trị.
    - Thanh điều hướng đáy di động (`PublicBottomNav.vue`) gồm 5 lối vào trực tiếp (`Trang chủ`, `Du lịch`, `Địa điểm`, `Bản đồ`, `Cá nhân`), vùng chạm `>= 48px` (`52px`), tách lớp rõ với nút trợ lý AI và thanh hành động trang chi tiết.
-2. **Trang chủ Search-First 4 khối (`pages/index.vue`):**
-   - Khối 1: Hero gọn với tiêu đề rõ, ô tìm kiếm trung tâm (`SearchAutocomplete`) + `Tìm quanh tôi` + 4 lối tắt chuyên mục (`Điểm đến`, `Ẩm thực`, `Đặc sản OCOP`, `Lưu trú`).
-   - Khối 2: Điểm nổi bật theo 4 tab chuyển nhanh (`Điểm đến`, `Ẩm thực`, `Đặc sản OCOP`, `Lưu trú`), hiển thị lưới 4 thẻ `EntityCard` cân đối.
-   - Khối 3: Dải tiện ích thực tế 4 mục (`Bản đồ địa điểm`, `Lịch trình gợi ý`, `Theo mùa & Lễ hội`, `Danh bạ hành chính`).
-   - Khối 4: Chân trang tối giản.
-3. **Trang danh mục thống nhất & `EntityCard` 3 tầng:**
-   - Mọi trang danh mục dùng cấu trúc: **Breadcrumb → Đầu trang gọn (H1 + mô tả 1 dòng) → Thanh lọc 1 hàng cố định khi cuộn (Tìm kiếm + bộ lọc chính + sắp xếp + đổi lưới/danh sách) → Lưới kết quả**.
-   - `EntityCard.vue` hiển thị đúng 3 tầng: (1) Ảnh `4:3` kèm tối đa 1 nhãn ngắn và nút lưu; (2) Tiêu đề + địa điểm; (3) Trích đoạn 1 dòng. Thông tin nguồn/độ mới và thông số chi tiết đặt trong trang chi tiết.
+2. **Trang chủ ảnh khung lớn & Portal (`pages/index.vue`):**
+   - Khối 1: Khung ảnh lớn bo góc `24px` (`.home-hero-stage`) cùng lớp phủ tối đa tầng đảm bảo tương phản chữ trắng, tiêu đề `Lora`, mô tả 1 dòng, thanh tìm kiếm nổi + `Tìm quanh tôi`, lối tắt tra cứu nhanh và nhãn điểm đến tiêu biểu.
+   - Khối 2: 4 thẻ Cửa ngõ thị giác (`Điểm đến & Di tích`, `Ẩm thực`, `Đặc sản OCOP`, `Lưu trú`).
+   - Khối 3: Dải ngữ cảnh `Lúc này ở Vĩnh Long` + Điểm nổi bật theo 4 tab chuyển nhanh + Sự kiện & Làng nghề + Dải tiện ích & 124 xã, phường.
+3. **Banner danh mục cát ấm & Lưới tiêu điểm `2:1` (`Catalog` & `EntityCard`):**
+   - Mọi trang danh mục dùng cấu trúc: **Breadcrumb -> Banner cát ấm bo `24px` (H1 `Lora` + mô tả) -> Thanh lọc pill cố định khi cuộn -> Lưới kết quả có thẻ tiêu điểm đầu `2:1` trên màn hình lớn + Phân trang SSR `12/24`**.
+   - `EntityCard.vue` hiển thị 3 tầng cân bằng: ảnh `4:3` (tối đa 1 nhãn và nút lưu `>= 44px`), tiêu đề `Lora` + địa điểm, trích đoạn 1 dòng và chân thẻ có dấu chỉ `Chi tiết ->`.
 4. **Chi tiết địa điểm, Tài khoản, Cài đặt & AdminCP:**
-   - Trang chi tiết loại bỏ thuộc tính slug nội bộ thô (`core_anchor`), chống trùng lặp danh sách liên kết/gợi ý, thu gọn phần đánh giá khi hệ thống cộng đồng chưa kết nối, và giữ đầy đủ bảng thông tin đối chiếu nguồn/độ mới.
-   - `/tai-khoan`, `/cai-dat` và `/admin/*` đồng nhất token màu Clean Utility, phông `Be Vietnam Pro`, viền mảnh rõ ràng và tiếng Việt phổ thông tự nhiên.
+   - Khung ảnh bìa chi tiết bo `24px` nằm gọn trong `1280px` trên nền `#FAF7F0`, cột đọc `2/3` đi kèm thanh tác vụ bên `1/3` bo `18px`, bỏ nhãn địa danh sai/lỗi thời và giữ đầy đủ bảng thông tin đối chiếu nguồn/độ mới.
+   - `/tai-khoan`, `/cai-dat` và `/admin/*` đồng nhất token màu, viền mảnh rõ ràng và tiếng Việt phổ thông tự nhiên.
 
 ---
 

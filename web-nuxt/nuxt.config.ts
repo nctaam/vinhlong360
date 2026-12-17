@@ -41,11 +41,12 @@ export default defineNuxtConfig({
   // Public theme is explicit: Light-first (parchment) by default, Dark (nocturne) only by user choice.
   colorMode: { classSuffix: '', preference: 'light', fallback: 'light', storageKey: `${provinceStoragePrefix}-color-mode` },
 
-  // Self-host font (bỏ Google CDN) — 1 họ chữ chuẩn duy nhất (Be Vietnam Pro).
+  // Self-host fonts (bỏ Google CDN) — Lora (tiêu đề/biên tập) + Be Vietnam Pro (UI/nội dung).
   fonts: {
     defaults: { weights: [400, 500, 600, 700], subsets: ['vietnamese', 'latin', 'latin-ext'] },
     families: [
       { name: 'Be Vietnam Pro', provider: 'google' },
+      { name: 'Lora', provider: 'google', weights: [500, 600, 700] },
     ],
   },
 

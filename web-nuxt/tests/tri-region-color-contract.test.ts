@@ -151,14 +151,14 @@ describe('Tri-Region color contract', () => {
     )
   })
 
-  it('uses Clean Utility surface and focus tokens for homepage search and utility cards', async () => {
+  it('uses Warm Editorial surface and focus tokens for homepage search island and utility cards', async () => {
     const css = await readHomeNocturneCss()
-    const homeHero = readCssBlock(css, '.home-hero {')
+    const searchIsland = readCssBlock(css, '.home-hero__search-island {')
     const nearby = readCssBlock(css, '.home .hero-nearby {')
     const nearbyFocus = readCssBlock(css, '.home .hero-nearby:focus-visible {')
     const utilityCard = readCssBlock(css, '.home-utility-card {')
 
-    expect(homeHero).toMatch(/background:\s*var\(--color-surface\)/)
+    expect(searchIsland).toMatch(/background:\s*var\(--color-surface\)/)
     expect(nearby).toMatch(/color:\s*var\(--color-action\)/)
     expect(nearbyFocus).toMatch(/outline:\s*2px solid var\(--color-focus\)/)
     expect(utilityCard).toMatch(/border:\s*1px solid var\(--color-border\)/)
@@ -280,7 +280,7 @@ describe('Tri-Region color contract', () => {
     const outputNames = stdout.trim().split(/\r?\n/).map(line => line.split(/\s+/)[0])
 
     expect(outputNames).toEqual(expectedNames)
-    expect(stdout).toContain('body-light 16.90 7.0')
+    expect(stdout).toContain('body-light 16.35 7.0')
     expect(stdout).toContain('filled-action-light-srgb 7.86 4.5')
     expect(stdout).toContain('filled-action-dark-srgb 7.72 4.5')
   })

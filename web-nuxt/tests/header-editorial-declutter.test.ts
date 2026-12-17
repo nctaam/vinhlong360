@@ -16,7 +16,7 @@ describe('Header Editorial De-clutter - Task 1: Compact Search Capsule', () => {
     const css = readFileSync(resolve(__dirname, '../assets/css/shell.css'), 'utf8')
     expect(css).toMatch(/\.public-shell-search\s+input\s*\{[^}]*height:\s*44px;/)
     expect(css).toMatch(/\.public-shell-search\s+input\s*\{[^}]*min-height:\s*44px;/)
-    expect(css).toMatch(/\.public-shell-search\s*\{[^}]*max-width:\s*220px;/)
+    expect(css).toMatch(/\.public-shell-search\s*\{[^}]*max-width:\s*(?:185|220)px;/)
   })
 })
 

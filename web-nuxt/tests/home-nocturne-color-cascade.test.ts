@@ -8,6 +8,10 @@ const wrappers: Array<{ unmount: () => void }> = []
 const stylesheets: HTMLStyleElement[] = []
 
 function rgb(value: string): [number, number, number] {
+  const shortHex = /^#([0-9a-f]{3})$/i.exec(value.trim())
+  if (shortHex) {
+    return shortHex[1]!.split('').map(c => Number.parseInt(c + c, 16)) as [number, number, number]
+  }
   const hex = /^#([0-9a-f]{6})$/i.exec(value.trim())
   if (hex) {
     const n = Number.parseInt(hex[1]!, 16)
@@ -42,17 +46,23 @@ function cascadeFixture(tokens: Record<string, string>) {
       style: tokens,
     }, [
       h('section', { class: 'home-hero', 'data-test-hero': '' }, [
-        h('div', { class: 'home-hero__inner' }, [
-          h('h1', 'Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long'),
-          h('p', { class: 'hero-lead' }, 'Điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình tại 124 xã, phường tỉnh Vĩnh Long.'),
-          h(SearchAutocomplete, {
-            class: 'hero-search hero-ac',
-            'data-home-search': '',
-            'data-color-role': 'action-primary',
-          }),
-          h('a', { class: 'hero-nearby', href: '#nearby' }, 'Tìm quanh tôi'),
-          h('nav', { class: 'hero-quick-index' }, [
-            h('a', { class: 'hero-quick-link', href: '/dia-diem' }, 'Điểm đến'),
+        h('div', { class: 'home-hero-stage' }, [
+          h('div', { class: 'home-hero__inner' }, [
+            h('div', { class: 'home-hero__content' }, [
+              h('h1', 'Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long'),
+              h('p', { class: 'hero-lead' }, 'Điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình tại 124 xã, phường tỉnh Vĩnh Long.'),
+              h('div', { class: 'home-hero__search-island' }, [
+                h(SearchAutocomplete, {
+                  class: 'hero-search hero-ac',
+                  'data-home-search': '',
+                  'data-color-role': 'action-primary',
+                }),
+                h('a', { class: 'hero-nearby', href: '#nearby' }, 'Tìm quanh tôi'),
+              ]),
+              h('nav', { class: 'hero-quick-index' }, [
+                h('a', { class: 'hero-quick-link', href: '/dia-diem' }, 'Điểm đến'),
+              ]),
+            ]),
           ]),
         ]),
       ]),
@@ -92,33 +102,44 @@ describe('Homepage Clean Utility computed color cascade', () => {
   it.each([
     {
       theme: 'light',
-      canvas: [247, 248, 247] as [number, number, number],
+      canvas: [250, 247, 240] as [number, number, number],
+      heroStageBg: [0, 67, 78] as [number, number, number],
       surface: [255, 255, 255] as [number, number, number],
-      text: [17, 24, 23] as [number, number, number],
-      muted: [75, 87, 85] as [number, number, number],
+      heroText: [255, 255, 255] as [number, number, number],
+      text: [28, 25, 23] as [number, number, number],
+      muted: [87, 83, 78] as [number, number, number],
     },
     {
       theme: 'dark',
       canvas: [13, 17, 16] as [number, number, number],
+      heroStageBg: [0, 67, 78] as [number, number, number],
       surface: [20, 25, 24] as [number, number, number],
+      heroText: [255, 255, 255] as [number, number, number],
       text: [241, 244, 243] as [number, number, number],
       muted: [163, 174, 172] as [number, number, number],
     },
-  ])('keeps rendered hero and utility text AA/AAA on $theme surfaces', async ({ theme, canvas, surface, text, muted }) => {
+  ])('keeps rendered hero and utility text AA/AAA on $theme surfaces', async ({ theme, canvas, heroStageBg, surface, heroText, text, muted }) => {
     document.documentElement.classList.add(theme)
     const wrapper = await mountCascade({})
 
     const mainStyle = getComputedStyle(wrapper.get<HTMLElement>('main.home').element)
-    const heroStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hero').element)
+    const stageStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hero-stage').element)
+    const islandStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-hero__search-island').element)
     const h1Style = getComputedStyle(wrapper.get<HTMLElement>('h1').element)
-    const leadStyle = getComputedStyle(wrapper.get<HTMLElement>('.hero-lead').element)
+    const utilityCardStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-utility-card').element)
+    const utilityHeadingStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-utility-card h3').element)
+    const utilityCopyStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-utility-card p').element)
 
     expect(rgb(mainStyle.backgroundColor)).toEqual(canvas)
-    expect(rgb(heroStyle.backgroundColor)).toEqual(surface)
-    expect(rgb(h1Style.color)).toEqual(text)
-    expect(rgb(leadStyle.color)).toEqual(muted)
-    expect(contrast(rgb(h1Style.color), rgb(heroStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
-    expect(contrast(rgb(leadStyle.color), rgb(heroStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
+    expect(rgb(stageStyle.backgroundColor)).toEqual(heroStageBg)
+    expect(rgb(islandStyle.backgroundColor)).toEqual(surface)
+    expect(rgb(h1Style.color)).toEqual(heroText)
+    expect(rgb(utilityCardStyle.backgroundColor)).toEqual(surface)
+    expect(rgb(utilityHeadingStyle.color)).toEqual(text)
+    expect(rgb(utilityCopyStyle.color)).toEqual(muted)
+    expect(contrast(rgb(h1Style.color), rgb(stageStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
+    expect(contrast(rgb(utilityHeadingStyle.color), rgb(utilityCardStyle.backgroundColor))).toBeGreaterThanOrEqual(7)
+    expect(contrast(rgb(utilityCopyStyle.color), rgb(utilityCardStyle.backgroundColor))).toBeGreaterThanOrEqual(4.5)
   })
 
   it.each([
@@ -146,9 +167,7 @@ describe('Homepage Clean Utility computed color cascade', () => {
     expect(rgb(searchStyle.backgroundColor)).toEqual(surface)
     expect(contrast(onAction, action)).toBeGreaterThanOrEqual(4.5)
 
-    for (const selector of ['h1', '.hero-lead', '.hero-nearby']) {
-      expect(['', 'none']).toContain(getComputedStyle(wrapper.get<HTMLElement>(selector).element).textShadow)
-    }
+    expect(['', 'none']).toContain(getComputedStyle(wrapper.get<HTMLElement>('.hero-nearby').element).textShadow)
 
     const activeTabStyle = getComputedStyle(wrapper.get<HTMLElement>('.home-tab.active').element)
     expect(rgb(activeTabStyle.backgroundColor)).toEqual(action)

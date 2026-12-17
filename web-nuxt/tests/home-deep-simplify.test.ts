@@ -94,9 +94,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshIndexVue).not.toContain('import HomeTravelCompanion')
   })
 
-  it('Task 15: Homepage category tabs and utility icons enforce unified border-radius control token', () => {
+  it('Task 15: Homepage category tabs enforce unified pill border-radius token', () => {
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(freshNocturneCss).toMatch(/\.home-tab\s*\{[^}]*border-radius:\s*var\(--radius-control\);/)
+    expect(freshNocturneCss).toMatch(/\.home-tab\s*\{[^}]*border-radius:\s*var\(--radius-pill\);/)
   })
 
   it('Task 16: Catalog AEO Plaque CTA button enforces unified border-radius control token', () => {

@@ -5,20 +5,20 @@
 
 :root {
   color-scheme: light;  /* native UI (thanh cuộn, form, ô chọn) khớp theme sáng */
-  /* ── CLEAN UTILITY PALETTE: pure light + neutral dark + single River Teal accent ── */
-  --alluvial-paper: #F7F8F7;
+  /* ── WARM EDITORIAL PARCHMENT PALETTE: warm paper #FAF7F0 + River Teal accent + neutral dark ── */
+  --alluvial-paper: #FAF7F0;
   --surface-white: #FFFFFF;
-  --mekong-ink: #111817;
-  --mekong-muted: #4B5755;
+  --mekong-ink: #1C1917;
+  --mekong-muted: #57534E;
   --river-700: #00434E;
   --mangthit-600: #035A69;
   --mangthit-700: #00434E;
   --orchard-600: #1E6B42;
   --harvest-600: #B07A20;
-  --harvest-700: #925E0C;
-  --coral-error: #C13533;
-  --alluvial-line: #E2E6E5;
-  --alluvial-line-strong: #C8D0CE;
+  --harvest-700: #8A5608;
+  --coral-error: #B92E2C;
+  --alluvial-line: #E7DFD2;
+  --alluvial-line-strong: #CFC4B2;
   --night-canvas: #0D1110;
   --night-surface: #141918;
   --night-raised: #1D2423;
@@ -37,7 +37,7 @@
   /* Semantic roles consumed by all new shell and component work. */
   --color-canvas: var(--alluvial-paper);
   --color-surface: var(--surface-white);
-  --color-surface-subtle: #F1F3F2;
+  --color-surface-subtle: #F3EDE2;
   --color-surface-raised: #FFFFFF;
   --color-text: var(--mekong-ink);
   --color-text-muted: var(--mekong-muted);
@@ -95,11 +95,11 @@
   --color-shell-scrim: rgba(0, 0, 0, .52);
 
   /* Shell/component contracts (R30.8 4-token radii: control / surface / sheet / pill). */
-  --radius-control: 8px;
-  --radius-control-refined: 10px;
-  --radius-surface: 12px;
-  --radius-surface-refined: 14px;
-  --radius-sheet: 20px;
+  --radius-control: 10px;
+  --radius-control-refined: 12px;
+  --radius-surface: 16px;
+  --radius-surface-refined: 18px;
+  --radius-sheet: 24px;
   --radius-pill: 999px;
   --shell-public-header-height: 68px;
   --shell-public-bottom-nav-reserved-height: max(64px, calc(64px + env(safe-area-inset-bottom, 0px)));
@@ -132,14 +132,14 @@
   --river-600: #035A69;
   --river-400: var(--night-river);
   /* Sand / neutral surface steps */
-  --sand-50:  #FAFBFB;
-  --sand-100: #F4F6F5;
-  --sand-200: #EEF1F0;
-  --sand-300: #E2E6E5;
-  --sand-400: #C8D0CE;
-  --ink-700:  #4B5755;
-  --ink-800:  #2C3634;
-  --ink-900:  #111817;
+  --sand-50:  #FCF9F3;
+  --sand-100: #F3EDE2;
+  --sand-200: #EBE3D5;
+  --sand-300: #E7DFD2;
+  --sand-400: #CFC4B2;
+  --ink-700:  #57534E;
+  --ink-800:  #332F2B;
+  --ink-900:  #1C1917;
   --white:    #FFFFFF;
   --black:    #000000;
 
@@ -188,7 +188,7 @@
   --ink-tertiary: #6B6B70;
   --line: var(--color-border);
   --border: var(--sand-400);
-  --border-input: #8F8676; /* viền control (input/select) — WCAG 1.4.11 ≥3:1 trên nền trắng */
+  --border-input: #78716C; /* viền control (input/select) — WCAG 1.4.11 >=3:1 trên nền #FAF7F0/#FFFFFF */
   --card: var(--color-surface);
   --surface-translucent: rgba(255, 255, 255, .94); /* topbar/journey-bar/save-btn (blur) */
   /* alias semantic rõ nghĩa (tiện dùng dần ở component mới) */
@@ -327,11 +327,12 @@
 
   /* ── Computed shades (color-mix) ── */
 
-  /* ── Single-font typography (Be Vietnam Pro, base 16px) ── */
+  /* ── Dual-font editorial typography (Lora display + Be Vietnam Pro UI/body) ── */
   --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --font-display: var(--font-sans);
-  --font-editorial: var(--font-sans);
+  --font-display: var(--font-serif);
+  --font-editorial: var(--font-serif);
   --font-optical-sizing-policy: normal;
   --typography-glyph-fixture: 'Ệ ộ Ẵ ữ Ề Ậ';
   --scrim-hero: linear-gradient(to top, rgba(8, 9, 12, .84) 0%, rgba(8, 9, 12, .40) 46%, rgba(8, 9, 12, .10) 100%);
@@ -656,10 +657,10 @@
   --admin-table-row-height: 40px;
 
   /* ── Badge colors ── */
-  --badge-season-bg: #EEF4F5;
-  --badge-ocop-bg: #EAF4EE;
-  --badge-year-bg: #F1F3F2;
-  --nav-hover: #EEF1F0;
+  --badge-season-bg: #EAF3F4;
+  --badge-ocop-bg: #E8F3EC;
+  --badge-year-bg: #F3EDE2;
+  --nav-hover: #EFE8DB;
 
   /* ── Legacy aliases (giữ tới khi bỏ frontend legacy) ── */
   --green: var(--secondary);
@@ -689,21 +690,21 @@
    remain the computed floor for stale Android and in-app Zalo webviews. */
 @supports (color: oklch(0% 0 0)) {
   :root {
-    --alluvial-paper: oklch(97.7% 0.003 160);
+    --alluvial-paper: oklch(97.5% 0.011 85);
     --surface-white: oklch(100% 0 0);
-    --mekong-ink: oklch(20% 0.01 175);
-    --mekong-muted: oklch(44% 0.015 175);
+    --mekong-ink: oklch(21% 0.008 65);
+    --mekong-muted: oklch(44% 0.011 65);
     --river-600: oklch(43% 0.075 215);
     --river-700: oklch(35% 0.06 215);
     --mangthit-600: oklch(43% 0.075 215);
     --mangthit-700: oklch(35% 0.06 215);
     --orchard-600: oklch(45% 0.095 152);
     --harvest-600: oklch(62% 0.12 75);
-    --harvest-700: oklch(49% 0.105 75);
-    --coral-error: oklch(53% 0.16 25);
-    --alluvial-line: oklch(91.5% 0.005 175);
-    --alluvial-line-strong: oklch(85.2% 0.008 175);
-    --color-surface-subtle: oklch(96.1% 0.003 160);
+    --harvest-700: oklch(47% 0.105 72);
+    --coral-error: oklch(50% 0.165 25);
+    --alluvial-line: oklch(90.3% 0.014 82);
+    --alluvial-line-strong: oklch(82% 0.02 80);
+    --color-surface-subtle: oklch(94.5% 0.016 82);
     --color-border-subtle: color-mix(in oklch, var(--color-border) 60%, transparent);
     --color-action-surface-hover: color-mix(in oklch, var(--color-action) 16%, transparent);
     --color-brand-surface: color-mix(in oklch, var(--color-brand) 10%, transparent);
@@ -764,7 +765,7 @@
   --color-material-river: var(--river-600);
   --color-material-amber: var(--harvest-600);
   --color-material-neutral: var(--mekong-muted);
-  --font-interface-heading: var(--font-sans);
+  --font-interface-heading: var(--font-serif);
   --font-body: var(--font-sans);
   --font-editorial-display: var(--font-editorial);
   --framed-dossier-border: var(--color-border);

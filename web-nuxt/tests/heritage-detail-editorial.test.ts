@@ -19,9 +19,10 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
       expect(detailCss).toMatch(/\.detail-main\s+\.lead::first-letter\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
     })
 
-    it('guarantees --font-editorial maps to single-font var(--font-sans) (Be Vietnam Pro)', () => {
+    it('guarantees --font-editorial maps to var(--font-serif) (Lora) alongside Be Vietnam Pro sans', () => {
       expect(variablesCss).toMatch(/--font-sans:\s*'Be Vietnam Pro'/)
-      expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
+      expect(variablesCss).toMatch(/--font-serif:\s*'Lora'/)
+      expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-serif\)/)
     })
   })
 

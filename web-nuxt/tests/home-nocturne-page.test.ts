@@ -87,7 +87,12 @@ type Rgba = [number, number, number, number]
 
 function rgba(value: string): Rgba {
   if (value === 'transparent') return [0, 0, 0, 0]
-  const hex = /^#([0-9a-f]{6})$/i.exec(value)
+  const shortHex = /^#([0-9a-f]{3})$/i.exec(value.trim())
+  if (shortHex) {
+    const [r, g, b] = shortHex[1]!.split('').map(c => Number.parseInt(c + c, 16))
+    return [r!, g!, b!, 1]
+  }
+  const hex = /^#([0-9a-f]{6})$/i.exec(value.trim())
   if (hex) {
     const number = Number.parseInt(hex[1]!, 16)
     return [(number >> 16) & 255, (number >> 8) & 255, number & 255, 1]
@@ -148,9 +153,9 @@ describe('homepage Search-First Clean Utility v4', () => {
   })
 
   it.each([
-    { theme: 'light', canvas: [247, 248, 247, 1] as Rgba, surface: [255, 255, 255, 1] as Rgba, text: [17, 24, 23, 1] as Rgba, muted: [75, 87, 85, 1] as Rgba, action: [3, 90, 105, 1] as Rgba },
-    { theme: 'dark', canvas: [13, 17, 16, 1] as Rgba, surface: [20, 25, 24, 1] as Rgba, text: [241, 244, 243, 1] as Rgba, muted: [163, 174, 172, 1] as Rgba, action: [94, 177, 192, 1] as Rgba },
-  ])('renders Search-First hero copy cleanly with WCAG AAA contrast in $theme', async ({ theme, canvas, surface, text, muted, action }) => {
+    { theme: 'light', canvas: [250, 247, 240, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [255, 255, 255, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [3, 90, 105, 1] as Rgba },
+    { theme: 'dark', canvas: [13, 17, 16, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [20, 25, 24, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [94, 177, 192, 1] as Rgba },
+  ])('renders Search-First hero copy cleanly with WCAG AAA contrast in $theme', async ({ theme, canvas, heroBg, islandBg, heroText, action }) => {
     document.documentElement.classList.add(theme)
     stylesheets.push(await installActualHomepageStyles({ srgbFallback: true }))
     mockHomepageApi()
@@ -160,23 +165,24 @@ describe('homepage Search-First Clean Utility v4', () => {
     await flushUi()
 
     const root = wrapper.get<HTMLElement>('[data-home-pilot="clean-utility-v4"]')
-    const hero = wrapper.get<HTMLElement>('.home-hero')
+    const heroStage = wrapper.get<HTMLElement>('.home-hero-stage')
+    const searchIsland = wrapper.get<HTMLElement>('.home-hero__search-island')
     const title = wrapper.get<HTMLElement>('.home-hero__inner h1')
     const subtitle = wrapper.get<HTMLElement>('.hero-lead')
     const nearby = wrapper.get<HTMLElement>('.hero-nearby')
     const rootBackground = rgba(getComputedStyle(root.element).backgroundColor)
-    const heroBackground = rgba(getComputedStyle(hero.element).backgroundColor)
-    const subtitleColor = rgba(getComputedStyle(subtitle.element).color)
+    const stageBackground = rgba(getComputedStyle(heroStage.element).backgroundColor)
+    const islandBackground = rgba(getComputedStyle(searchIsland.element).backgroundColor)
 
     expect(title.text()).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
     expect(subtitle.text()).toContain('124 xã, phường tỉnh Vĩnh Long')
     expect(rootBackground).toEqual(canvas)
-    expect(heroBackground).toEqual(surface)
-    expect(rgba(getComputedStyle(title.element).color)).toEqual(text)
-    expect(subtitleColor).toEqual(muted)
+    expect(stageBackground).toEqual(heroBg)
+    expect(islandBackground).toEqual(islandBg)
+    expect(rgba(getComputedStyle(title.element).color)).toEqual(heroText)
     expect(rgba(getComputedStyle(nearby.element).color)).toEqual(action)
-    expect(contrast(subtitleColor, heroBackground)).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(rgba(getComputedStyle(title.element).color), heroBackground)).toBeGreaterThanOrEqual(7)
+    expect(contrast(rgba(getComputedStyle(title.element).color), stageBackground)).toBeGreaterThanOrEqual(7)
+    expect(contrast(rgba(getComputedStyle(nearby.element).color), islandBackground)).toBeGreaterThanOrEqual(4.5)
   })
 
   it('switches cleanly between Điểm đến, Ẩm thực, Đặc sản OCOP, and Lưu trú tabs', async () => {

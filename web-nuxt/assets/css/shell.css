@@ -14,9 +14,11 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-  transition: box-shadow var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+  border-bottom: 1px solid transparent;
+  background: color-mix(in oklch, var(--color-canvas) 94%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
   padding-top: env(safe-area-inset-top, 0px);
 }
 
@@ -43,6 +45,8 @@
 }
 
 .public-shell-chrome.scrolled {
+  border-bottom-color: var(--color-border);
+  background: color-mix(in oklch, var(--color-canvas) 97%, transparent);
   box-shadow: var(--elevation-sticky);
 }
 
@@ -70,10 +74,11 @@
 }
 
 .public-shell .brand .logo {
+  font-family: var(--font-editorial);
   color: var(--color-text);
-  font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: -.035em;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .public-shell .brand .logo .dot {
@@ -84,16 +89,15 @@
   color: var(--color-text-muted);
   font-size: var(--text-xs);
   font-weight: 600;
-  opacity: 0.8;
+  opacity: 1;
   margin-inline-start: 1px;
 }
 
 .public-shell-search {
-  flex: 1 1 160px;
-  min-width: 96px;
-  max-width: 220px;
+  flex: 0 1 168px;
+  min-width: 112px;
+  max-width: 185px;
   margin-inline: 0;
-  margin-inline-start: auto;
   transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               visibility 0.3s ease;
@@ -217,11 +221,11 @@
   position: relative;
   height: 44px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: var(--radius-control, 8px);
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid var(--color-action-border);
   background: transparent;
   color: var(--color-action);
@@ -274,8 +278,8 @@
   padding: 2px;
   min-height: 44px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface-subtle);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-surface);
 }
 
 .theme-mode-control button {
@@ -289,7 +293,7 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--radius-control) - 2px);
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
@@ -398,11 +402,11 @@
 .display-settings-trigger {
   position: relative;
   min-height: var(--touch-min, 44px);
-  padding: 0 12px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill, 999px);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text-muted);
@@ -769,12 +773,25 @@
   }
 }
 
-/* ── Unified Primary Inline Navigation (Desktop) ── */
+/* ── Floating Capsule Primary Navigation (Desktop — bentre.net inspiration) ── */
+.public-shell-nav-capsule {
+  margin-inline: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
 .public-shell-inline-nav {
   display: flex;
   align-items: center;
   gap: 2px;
-  margin-inline-start: var(--space-2);
+  margin-inline-start: 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -784,13 +801,13 @@
 .public-shell-inline-nav a {
   position: relative;
   min-height: 44px;
-  padding: 8px 10px;
+  padding: 8px 11px;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill, 999px);
   border: 0;
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -803,14 +820,14 @@
 
 .public-shell-inline-nav a:hover {
   color: var(--color-text);
-  background: var(--color-surface-subtle);
+  background: color-mix(in oklch, var(--color-surface) 82%, transparent);
 }
 
 .public-shell-inline-nav a.active {
   color: var(--color-action);
   font-weight: 600;
-  background: var(--color-action-surface);
-  box-shadow: none;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
 .public-shell-inline-nav a:focus-visible {
@@ -822,7 +839,7 @@
   transform: scale(0.97);
 }
 
-/* ── Header Utilities Popover (v5.0) ── */
+/* ── Header Utilities Popover (v5.0/v6.0) ── */
 .public-shell-utilities {
   position: relative;
   flex: 0 0 auto;
@@ -832,14 +849,14 @@
 
 .public-shell-utilities-trigger {
   min-height: 44px;
-  padding: 8px 10px;
+  padding: 8px 11px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill, 999px);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -854,13 +871,14 @@
 .public-shell-utilities-trigger:hover,
 .public-shell-utilities-trigger.is-open {
   color: var(--color-text);
-  background: var(--color-surface-subtle);
+  background: color-mix(in oklch, var(--color-surface) 82%, transparent);
 }
 
 .public-shell-utilities-trigger.active {
   color: var(--color-action);
   font-weight: 600;
-  background: var(--color-action-surface);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
 .public-shell-utilities-trigger:focus-visible {
@@ -960,23 +978,27 @@
     gap: var(--space-1);
   }
 
+  .public-shell-nav-capsule {
+    padding: 3px 4px;
+  }
+
   .public-shell-inline-nav {
     gap: 2px;
-    margin-inline-start: var(--space-1);
+    margin-inline-start: 0;
     padding: 0;
   }
 
   .public-shell-inline-nav a,
   .public-shell-utilities-trigger {
-    padding: 8px 8px;
+    padding: 8px 9px;
     font-size: var(--text-xs);
   }
 
   .public-shell-chrome:not(.is-home-page) .public-shell-search,
   .public-shell-chrome.scrolled .public-shell-search {
-    flex: 1 1 132px;
-    min-width: 112px;
-    max-width: 200px;
+    flex: 0 1 142px;
+    min-width: 108px;
+    max-width: 165px;
   }
 }
 
@@ -998,9 +1020,15 @@
 }
 
 @media (max-width: 960px) {
+  .public-shell-nav-capsule,
   .public-shell-inline-nav,
   .public-shell-utilities {
     display: none;
+  }
+
+  .public-shell-search,
+  .public-shell-chrome.is-home-page:not(.scrolled) .auth-area {
+    margin-inline-start: auto;
   }
 
   .public-shell-menu-button {
@@ -1115,12 +1143,20 @@
   display: none;
 }
 
-/* ── Public footer: minimal clean utility colophon ── */
+/* ── Public footer: warm editorial sand colophon ── */
 .public-shell .site-footer {
   border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-surface-subtle);
   background-image: none;
   color: var(--color-text);
+}
+
+.dark .public-shell .site-footer {
+  background: var(--color-surface);
+}
+
+.public-shell .footer-logo .logo {
+  font-family: var(--font-editorial);
 }
 
 html[data-density="compact"] .public-shell-command-row {

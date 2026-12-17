@@ -26,58 +26,60 @@
             <span class="tld">{{ ss('branding.logo_suffix', PROVINCE_CONFIG.identity.logoSuffix) }}</span>
           </NuxtLink>
 
-          <nav class="public-shell-inline-nav" aria-label="Điều hướng chính">
-            <NuxtLink
-              v-for="item in primaryNavItems"
-              :key="item.to"
-              :to="item.to"
-              :class="{ active: isPrimaryActive(item.to) }"
-              :aria-current="isPrimaryActive(item.to) ? 'page' : undefined"
-            >
-              {{ item.label }}
-            </NuxtLink>
-          </nav>
-
-          <div ref="utilitiesRoot" class="public-shell-utilities">
-            <button
-              ref="utilitiesTriggerRef"
-              type="button"
-              class="public-shell-utilities-trigger"
-              :class="{ 'is-open': utilitiesOpen, active: isUtilityActive }"
-              :aria-expanded="utilitiesOpen"
-              aria-haspopup="true"
-              aria-controls="public-utilities-popover"
-              @click="toggleUtilities"
-            >
-              <span>Tiện ích</span>
-              <IconLine name="chevron-down" class="utilities-caret" :class="{ 'is-rotated': utilitiesOpen }" aria-hidden="true" />
-            </button>
-            <Transition name="popover-fade">
-              <div
-                v-if="utilitiesOpen"
-                id="public-utilities-popover"
-                class="public-shell-utilities-popover"
-                role="region"
-                aria-label="Tiện ích tra cứu"
-                @keydown.esc.stop="closeUtilities(true)"
+          <div class="public-shell-nav-capsule">
+            <nav class="public-shell-inline-nav" aria-label="Điều hướng chính">
+              <NuxtLink
+                v-for="item in primaryNavItems"
+                :key="item.to"
+                :to="item.to"
+                :class="{ active: isPrimaryActive(item.to) }"
+                :aria-current="isPrimaryActive(item.to) ? 'page' : undefined"
               >
-                <NuxtLink
-                  v-for="u in utilityNavItems"
-                  :key="u.to"
-                  :to="u.to"
-                  class="public-shell-utilities-link"
-                  :class="{ active: route.path === u.to || route.path.startsWith(u.to + '/') }"
-                  :aria-current="route.path === u.to ? 'page' : undefined"
-                  @click="closeUtilities(false)"
+                {{ item.label }}
+              </NuxtLink>
+            </nav>
+
+            <div ref="utilitiesRoot" class="public-shell-utilities">
+              <button
+                ref="utilitiesTriggerRef"
+                type="button"
+                class="public-shell-utilities-trigger"
+                :class="{ 'is-open': utilitiesOpen, active: isUtilityActive }"
+                :aria-expanded="utilitiesOpen"
+                aria-haspopup="true"
+                aria-controls="public-utilities-popover"
+                @click="toggleUtilities"
+              >
+                <span>Tiện ích</span>
+                <IconLine name="chevron-down" class="utilities-caret" :class="{ 'is-rotated': utilitiesOpen }" aria-hidden="true" />
+              </button>
+              <Transition name="popover-fade">
+                <div
+                  v-if="utilitiesOpen"
+                  id="public-utilities-popover"
+                  class="public-shell-utilities-popover"
+                  role="region"
+                  aria-label="Tiện ích tra cứu"
+                  @keydown.esc.stop="closeUtilities(true)"
                 >
-                  <IconLine :name="u.icon" aria-hidden="true" />
-                  <span class="utilities-link-text">
-                    <span class="utilities-link-title">{{ u.label }}</span>
-                    <span class="utilities-link-desc">{{ u.desc }}</span>
-                  </span>
-                </NuxtLink>
-              </div>
-            </Transition>
+                  <NuxtLink
+                    v-for="u in utilityNavItems"
+                    :key="u.to"
+                    :to="u.to"
+                    class="public-shell-utilities-link"
+                    :class="{ active: route.path === u.to || route.path.startsWith(u.to + '/') }"
+                    :aria-current="route.path === u.to ? 'page' : undefined"
+                    @click="closeUtilities(false)"
+                  >
+                    <IconLine :name="u.icon" aria-hidden="true" />
+                    <span class="utilities-link-text">
+                      <span class="utilities-link-title">{{ u.label }}</span>
+                      <span class="utilities-link-desc">{{ u.desc }}</span>
+                    </span>
+                  </NuxtLink>
+                </div>
+              </Transition>
+            </div>
           </div>
 
           <search class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">

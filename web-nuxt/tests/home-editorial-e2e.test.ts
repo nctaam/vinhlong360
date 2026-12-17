@@ -175,9 +175,10 @@ describe('Tier 1: Feature Coverage — R4: Google Stitch MCP Visual Grounding', 
     expect(projectDocs).toContain('5074017185594308685')
   })
 
-  it('F4.2: enforces single-font Be Vietnam Pro typography across --font-sans and --font-editorial', () => {
+  it('F4.2: enforces Be Vietnam Pro and Lora editorial typography tokens in variables.css', () => {
     expect(variablesCss).toMatch(/--font-sans:\s*['"]?Be Vietnam Pro['"]?/)
-    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
+    expect(variablesCss).toMatch(/--font-serif:\s*['"]?Lora['"]?/)
+    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-serif\)/)
   })
 
   it('F4.3: provides mobile fieldwork thumb-zone ergonomics in layout rules', () => {
@@ -471,9 +472,10 @@ describe('Tier 3: Cross-Feature Combinations & Invariants', () => {
     }
   })
 
-  it('X3.3: verifies R2 Showcase typography adheres to R4 Clean Utility Design System', () => {
+  it('X3.3: verifies R2 Showcase typography adheres to DESIGN.md v6.0 System', () => {
     expect(variablesCss).toMatch(/--font-sans:\s*['"]?Be Vietnam Pro['"]?/)
-    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
+    expect(variablesCss).toMatch(/--font-serif:\s*['"]?Lora['"]?/)
+    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-serif\)/)
     expect(variablesCss).toMatch(/--space-fib-[1-6]:/)
   })
 

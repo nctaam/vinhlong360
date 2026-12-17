@@ -653,7 +653,7 @@ describe('UserCP regressions', () => {
     expect(page).not.toContain('HomeRegionalDirectoryStrip')
     expect(page).not.toContain('<JourneyActionRail')
     expect(page).not.toContain('homeDecisionCards')
-    expect(homeCss).toContain('letter-spacing: -0.025em')
+    expect(homeCss).toContain('letter-spacing: -0.02em')
     expect(homeCss).not.toContain('letter-spacing: -1.4px')
   })
 
@@ -798,7 +798,7 @@ describe('UserCP regressions', () => {
     expect(entityCard).toContain('card-identity')
     expect(entityCard).toContain('card-teaser')
     expect(entityCard).not.toContain('cover-grain')
-    expect(entityCard).toContain('font-family: var(--font-sans)')
+    expect(entityCard).toContain('font-family: var(--font-editorial)')
     expect(src('components/NotificationBell.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('encodePathId(n.id)')

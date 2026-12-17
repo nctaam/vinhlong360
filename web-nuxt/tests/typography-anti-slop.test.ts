@@ -7,14 +7,16 @@ describe('Typography Anti-Slop & Editorial Constitution Verification', () => {
   const nuxtConfig = readFileSync(resolve(root, 'nuxt.config.ts'), 'utf8')
   const variablesCss = readFileSync(resolve(root, 'assets/css/variables.css'), 'utf8')
 
-  it('declares Be Vietnam Pro in @nuxt/fonts configuration and omits Lora serif', () => {
+  it('declares Be Vietnam Pro and Lora in @nuxt/fonts configuration and omits Fraunces', () => {
     expect(nuxtConfig).toMatch(/\{\s*name:\s*'Be Vietnam Pro',\s*provider:\s*'google'\s*\}/)
-    expect(nuxtConfig).not.toContain("'Lora'")
+    expect(nuxtConfig).toMatch(/\{\s*name:\s*'Lora',\s*provider:\s*'google'/)
+    expect(nuxtConfig).not.toContain("'Fraunces'")
   })
 
-  it('enforces single-font Be Vietnam Pro via --font-editorial in variables.css (DESIGN.md v4.0)', () => {
+  it('enforces dual-font Lora + Be Vietnam Pro tokens in variables.css (DESIGN.md v6.0)', () => {
     expect(variablesCss).toMatch(/--font-sans:\s*'Be Vietnam Pro'/)
-    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-sans\)/)
+    expect(variablesCss).toMatch(/--font-serif:\s*'Lora'/)
+    expect(variablesCss).toMatch(/--font-editorial:\s*var\(--font-serif\)/)
   })
 
   it('strictly bans Times New Roman from typography variables', () => {
