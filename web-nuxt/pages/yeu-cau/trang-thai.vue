@@ -130,6 +130,12 @@ useHead(() => ({
   margin-inline: auto;
   padding: var(--space-6) var(--container-pad) var(--space-12);
 }
+.case-page > :deep(.breadcrumb) {
+  inline-size: 100%;
+  justify-self: stretch;
+  margin: 0;
+  padding: 0;
+}
 .case-shell {
   display: grid;
   gap: var(--space-5);

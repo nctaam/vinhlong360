@@ -228,6 +228,8 @@ useHead(() => ({
 .bxh-page :deep(.empty-rule) { background: var(--color-border); }
 .bxh-page :deep(.btn-primary),
 .bxh-page :deep(.btn-outline) { background-image: none; box-shadow: none; min-height: 44px; }
+.bxh-page :deep(.btn-primary) { background-color: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.bxh-page :deep(.btn-primary:hover:not(:disabled)) { background-color: var(--color-action-hover); border-color: var(--color-action-hover); }
 .bxh-self { padding: var(--space-2) var(--space-3); background: var(--color-brand-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); margin-bottom: var(--space-3); font-size: var(--text-sm); color: var(--color-text); }
 .bxh-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-block-start: 1px solid var(--color-border); }
 .bxh-list li.is-self .bxh-row { outline: 2px solid var(--color-focus); outline-offset: -1px; }

@@ -938,10 +938,26 @@ useHead(() => ({
 }
 .lvn-form .lvn-h3 { margin-top: 0; }
 .lvn-inputs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.lvn-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
-.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px; position: relative; cursor: pointer; accent-color: var(--color-action); }
-.lvn-check input::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
-.lvn-check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.lvn-check { display: flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
+.lvn-check input {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  margin: 0; padding: 0; border: 0; background: transparent;
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+.lvn-check input::before {
+  content: ""; grid-area: 1 / 1; width: 20px; height: 20px;
+  border: 1.5px solid var(--border-input, var(--color-border-strong));
+  border-radius: var(--radius-control); background: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-ui), background-color var(--duration-fast) var(--ease-ui);
+}
+.lvn-check input:checked::before { border-color: var(--color-action); background: var(--color-action); }
+.lvn-check input:checked::after {
+  content: ""; grid-area: 1 / 1; width: 6px; height: 10px;
+  border-inline-end: 2px solid var(--color-on-action); border-block-end: 2px solid var(--color-on-action);
+  transform: translateY(-1px) rotate(45deg);
+}
+.lvn-check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; border-radius: var(--radius-control); }
 .lvn-out {
   display: block; width: 100%; padding: var(--space-2h) 0;
   border-block-start: 1px solid var(--color-border);

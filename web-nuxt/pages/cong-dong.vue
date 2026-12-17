@@ -922,6 +922,8 @@ useHead(() => {
 
 .threads-page :deep(.btn-primary),
 .threads-page :deep(.btn-outline) { background-image: none; box-shadow: none; }
+.threads-page :deep(.btn-primary) { background-color: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.threads-page :deep(.btn-primary:hover:not(:disabled)) { background-color: var(--color-action-hover); border-color: var(--color-action-hover); }
 .feed-error {
   text-align: center;
   padding: var(--space-5);

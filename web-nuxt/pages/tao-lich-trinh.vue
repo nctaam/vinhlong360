@@ -1015,6 +1015,7 @@ await plannerAsyncData
 .picker-list::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
 .picker-item {
   width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+  flex-shrink: 0;
   min-height: 44px;
   display: flex; align-items: center; gap: var(--space-3);
   padding: var(--space-3); border-radius: var(--radius-control);
@@ -1037,9 +1038,16 @@ await plannerAsyncData
 .stop-item.drag-over .stop-card { border-color: var(--color-action); outline: 2px solid var(--color-action); outline-offset: -2px; box-shadow: none; background: var(--color-action-surface); }
 :deep(.step-dot) { box-shadow: none !important; }
 :deep(.planner-picker) { box-shadow: none; }
+.btn-primary,
 :deep(.btn-primary),
+.btn-ghost,
 :deep(.btn-ghost),
+.btn-outline,
 :deep(.btn-outline) { background-image: none; box-shadow: none; }
+.btn-primary,
+:deep(.btn-primary) { background-color: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.btn-primary:hover:not(:disabled),
+:deep(.btn-primary:hover:not(:disabled)) { background-color: var(--color-action-hover); border-color: var(--color-action-hover); }
 .planner-summary-toggle { min-height: 44px; }
 .stop-num { width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand); color: var(--color-on-action); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: 1; box-shadow: none; }
 .stop-connector { position: absolute; left: 13px; top: 28px; bottom: -12px; width: 2px; background: var(--color-border-strong); }
@@ -1081,8 +1089,12 @@ await plannerAsyncData
   .pw-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .pw-tab.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); font-weight: var(--weight-bold); box-shadow: none; }
   .planner-layout { padding-bottom: var(--space-16); }
-  .planner-wizard-step-action { padding: var(--space-3) 0; }
+  .planner-wizard-step-action { padding: var(--space-3) 0; flex-shrink: 0; }
   .planner-wizard-step-action .btn-wizard-next { width: 100%; min-height: 44px; }
+  .planner-picker { position: static; max-height: none; }
+  .planner-picker .chip-row-spaced,
+  .planner-picker .search-row-spaced { flex-shrink: 0; }
+  .picker-list { min-height: 240px; max-height: 55dvh; }
   .planner-layout[data-active-step="1"] .planner-builder { display: none; }
   .planner-layout[data-active-step="2"] .planner-picker, .planner-layout[data-active-step="3"] .planner-picker { display: none; }
 }

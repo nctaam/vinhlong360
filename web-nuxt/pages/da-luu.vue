@@ -591,6 +591,17 @@ useHead(() => ({
   background-image: none;
   box-shadow: none;
 }
+.saved-page .btn-primary,
+.saved-page :deep(.btn-primary) {
+  background-color: var(--color-action);
+  color: var(--color-on-action);
+  border-color: var(--color-action);
+}
+.saved-page .btn-primary:hover:not(:disabled),
+.saved-page :deep(.btn-primary:hover:not(:disabled)) {
+  background-color: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
 .saved-page :deep(.save-btn-sm) {
   box-shadow: none;
   min-width: 44px;

@@ -1243,7 +1243,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/planner/PlannerSmartStopCard.vue')).toContain('class="ps-box" role="region" aria-label="Gợi ý thay thế"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.ps-serif a\s*\{[\s\S]*?min-height:\s*44px;/)
     expect(readWeb('pages/huong-dan.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.see-also-link,\s*\.topic-link\s*\{\s*min-height:\s*44px;/)
-    expect(readWeb('pages/lich-van-nien.vue')).toContain('.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px;')
+    expect(readWeb('pages/lich-van-nien.vue')).toMatch(/\.lvn-check input\s*\{[\s\S]*?min-width:\s*44px;\s*min-height:\s*44px;/)
   })
 
   it('Stage 25: fixes populated-SSR /lich-trinh heading-order, /cong-dong coarse targets, EntityReviews sr-only & eliminates all generic div/span aria-label repo-wide', () => {
