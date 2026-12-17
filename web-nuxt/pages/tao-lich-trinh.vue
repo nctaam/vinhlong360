@@ -2,17 +2,10 @@
   <section class="page" data-color-system="tri-region-v1" data-page-recipe="planner">
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Lịch trình', to: '/lich-trinh' }, { label: 'Tạo lịch trình' }]" :json-ld="true" />
 
-    <!-- Hero: chrome-only CE pass — masthead eyebrow + serif H1, builder/picker logic untouched -->
-    <section class="catalog-hero cat-itinerary">
-      <div class="catalog-hero-inner planner-hero-inner">
-        <span class="dateline-eyebrow">Lập lịch trình · 124 xã, phường tỉnh Vĩnh Long</span>
-        <h1>Tạo lịch trình</h1>
-        <p>Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.</p>
-        <div class="planner-hero-water">
-          <MekongWaterBadge :interactive="false" show-description />
-        </div>
-      </div>
-    </section>
+    <header class="planner-head">
+      <h1>Tạo lịch trình</h1>
+      <p>Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.</p>
+    </header>
 
     <!-- Guided flow indicator -->
     <div class="smart-upgrade-callout" role="region" aria-label="Trình lập lịch trình tự động"><span>Cần gợi ý nhanh tuyến đi theo ngân sách, nhịp độ và con nước?</span><NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="wand" aria-hidden="true" /> Mở trình lập tự động</NuxtLink></div>
@@ -22,10 +15,10 @@
     <!-- Mobile Wizard Stepper Nav -->
     <div class="planner-wizard-nav" role="tablist" aria-label="Các bước tạo lịch trình">
       <button type="button" role="tab" :aria-selected="activeStep === 1" :tabindex="activeStep === 1 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 1 }]" @click="activeStep = 1" @keydown="onWizardTabKeydown($event, 1)">
-        1. Chọn điểm ({{ stops.length }})
+        1. Chọn ({{ stops.length }})
       </button>
       <button type="button" role="tab" :aria-selected="activeStep === 2" :tabindex="activeStep === 2 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 2 }]" @click="activeStep = 2" @keydown="onWizardTabKeydown($event, 2)">
-        2. Sắp xếp &amp; Phương tiện
+        2. Sắp xếp
       </button>
       <button type="button" role="tab" :aria-selected="activeStep === 3" :tabindex="activeStep === 3 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 3 }]" @click="activeStep = 3" @keydown="onWizardTabKeydown($event, 3)">
         3. Xem &amp; Lưu
@@ -87,7 +80,7 @@
         </div>
         <div class="planner-wizard-step-action">
           <button type="button" class="btn btn-primary btn-wizard-next" :disabled="!stops.length" @click="activeStep = 2">
-            Tiếp tục sang bước 2 ({{ stops.length }} điểm) →
+            Tiếp tục sang bước 2 ({{ stops.length }} điểm) <IconLine name="arrow-right" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -362,7 +355,6 @@ import PlannerFrictionNotice from '~/components/planner/PlannerFrictionNotice.vu
 import PlannerOptimizationPreview from '~/components/planner/PlannerOptimizationPreview.vue'
 import PlannerSummary from '~/components/planner/PlannerSummary.vue'
 import ActionDock from '~/components/public/ActionDock.vue'
-import MekongWaterBadge from '~/components/MekongWaterBadge.vue'
 import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransitWarning.vue'
 import PocketPassModal from '~/components/PocketPassModal.vue'
 import type { PlanStop, SavedPlan } from '~/utils/plannerSnapshots'
@@ -387,7 +379,7 @@ const plannerSchema = computed(() => ({
   '@type': 'WebApplication',
   '@id': canonicalUrl('/tao-lich-trinh') + '#webapp',
   url: canonicalUrl('/tao-lich-trinh'),
-  name: 'Tạo lịch trình khám phá — vinhlong360',
+  name: 'Tạo lịch trình khám phá - vinhlong360',
   applicationCategory: 'TravelApplication',
   operatingSystem: 'All',
   description: 'Công cụ lập kế hoạch và tối ưu lộ trình du lịch tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
@@ -395,10 +387,10 @@ const plannerSchema = computed(() => ({
 }))
 
 useSeoMeta({
-  title: 'Tạo lịch trình — vinhlong360',
+  title: 'Tạo lịch trình - vinhlong360',
   description: 'Công cụ lập kế hoạch chuyến đi tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Tạo lịch trình — vinhlong360',
+  ogTitle: 'Tạo lịch trình - vinhlong360',
   ogDescription: 'Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.',
   ogUrl: () => canonicalUrl('/tao-lich-trinh'),
   twitterCard: 'summary_large_image',
@@ -969,122 +961,155 @@ await plannerAsyncData
 </script>
 
 <style scoped>
-/* ── Masthead: chrome-only CE consistency pass (builder/picker logic untouched) ──
-   .dateline-eyebrow is defined locally (not global — same convention as
-   tim-kiem.vue/ban-do.vue's scoped copies) per this unit's edit boundary. */
-.planner-hero-inner { display: flex; flex-direction: column; align-items: flex-start; }
-.planner-hero-inner .dateline-eyebrow { display: block; font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted); margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: .5px solid var(--line); width: 100%; }
-.dark .planner-hero-inner .dateline-eyebrow { border-bottom-color: var(--line); }
+/* ── Clean Utility Planner Header (DESIGN.md v5.0) ── */
+.planner-head {
+  padding-block: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+}
+.planner-head h1 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+.planner-head p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  max-width: var(--measure-read);
+}
+
+.search-row input,
+.builder-title,
+.planner-budget input,
+.stop-time-input,
+.stop-note-input {
+  min-height: 44px;
+}
+.transport-mode .chip,
+.optimize-route-btn,
+.smart-upgrade-callout .btn,
+.picker-empty .btn,
+.planner-action-dock .btn {
+  min-height: 44px;
+}
 
 .builder-title-wrap { position: relative; flex: 1; min-width: 0; }
-.title-counter { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: var(--text-xs); color: var(--muted); pointer-events: none; }
-.title-counter.warn { color: var(--error); font-weight: var(--weight-semibold); }
-.max-stops-warn { font-size: var(--text-sm); color: var(--warning); margin: var(--space-2) 0; }
-.optimization-status { margin: calc(var(--space-2) * -1) 0 var(--space-4); color: var(--muted); font-size: var(--text-sm); line-height: 1.55; }
+.title-counter { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: var(--text-xs); color: var(--color-text-muted); pointer-events: none; }
+.title-counter.warn { color: var(--color-error); font-weight: var(--weight-semibold); }
+.max-stops-warn { font-size: var(--text-sm); color: var(--color-warning); margin: var(--space-2) 0; }
+.optimization-status { margin: calc(var(--space-2) * -1) 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.55; }
 .optimize-route-btn { white-space: nowrap; }
 .stop-card-actions .btn-icon-sm { min-width: 44px; min-height: 44px; }
 @media (pointer: coarse) { .stop-card-actions .btn-icon-sm { min-width: 44px; min-height: 44px; } }
-.picker-list { max-height: 50vh; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.picker-list { max-height: 50vh; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
 .picker-list::-webkit-scrollbar { width: 6px; }
 .picker-list::-webkit-scrollbar-track { background: transparent; }
-.picker-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--radius-control); }
-.picker-list::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.picker-list::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: var(--radius-control); }
+.picker-list::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
 .picker-item {
   width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+  min-height: 44px;
   display: flex; align-items: center; gap: var(--space-3);
   padding: var(--space-3); border-radius: var(--radius-control);
   cursor: pointer;
-  transition: background .3s var(--ease-out), transform .35s var(--ease-out-expo);
+  transition: background-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
 }
-.picker-item:hover { background: var(--bg-warm); }
-.picker-item:active { transform: scale(.98); transition-duration: .08s; }
+.picker-item:hover { background: var(--color-surface-subtle); }
+.picker-item:active { transform: scale(.98); transition-duration: var(--duration-instant); }
 .picker-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-surface); }
-.picker-thumb, .stop-thumb { width: 44px; height: 44px; border-radius: var(--radius-control); object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; background: var(--bg-warm); }
-.picker-emoji { font-size: var(--text-lg); flex-shrink: 0; }
+.picker-thumb, .stop-thumb { width: 44px; height: 44px; border-radius: var(--radius-control); object-fit: cover; border: 1px solid var(--color-border); flex-shrink: 0; background: var(--color-surface-subtle); }
+.picker-emoji { font-size: var(--text-lg); flex-shrink: 0; color: var(--color-text-muted); }
 .picker-info { flex: 1; min-width: 0; }
-.picker-info strong { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.picker-info small { color: var(--muted); font-size: var(--text-xs); }
-.picker-empty { text-align: center; padding: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+.picker-info strong { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text); }
+.picker-info small { color: var(--color-text-muted); font-size: var(--text-xs); }
+.picker-empty { text-align: center; padding: var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); }
 .builder-header { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
 .builder-actions { display: flex; gap: var(--space-2); }
-.stop-item { display: flex; gap: var(--space-3); position: relative; animation: stopIn .3s var(--ease-out) both; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
+.stop-item { display: flex; gap: var(--space-3); position: relative; transition: opacity var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
 .stop-item.is-dragging { opacity: .45; transform: scale(.985); }
-.stop-item.drag-over .stop-card { border-color: var(--color-action); box-shadow: 0 0 0 2px rgba(var(--color-action-rgb), .25), var(--shadow-sm); background: color-mix(in srgb, var(--color-action) 3%, var(--card)); }
-@keyframes stopIn { from { opacity: 0; transform: translateY(6px); } }
-.planner-hero-water { margin-top: var(--space-3); }
+.stop-item.drag-over .stop-card { border-color: var(--color-action); outline: 2px solid var(--color-action); outline-offset: -2px; box-shadow: none; background: var(--color-action-surface); }
+:deep(.step-dot) { box-shadow: none !important; }
+:deep(.planner-picker) { box-shadow: none; }
+:deep(.btn-primary),
+:deep(.btn-ghost),
+:deep(.btn-outline) { background-image: none; box-shadow: none; }
 .planner-summary-toggle { min-height: 44px; }
-.stop-num { width: 28px; height: 28px; border-radius: 50%; background: var(--mangthit-600); color: var(--color-on-action, var(--white)); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: 1; box-shadow: 0 0 0 2px color-mix(in srgb, var(--mangthit-600) 25%, transparent); }
-.stop-connector { position: absolute; left: 13px; top: 28px; bottom: -12px; width: 2px; background: var(--mangthit-500, var(--color-material-clay)); opacity: .35; }
-.dark .stop-connector { background: var(--mangthit-500, var(--color-material-clay)); opacity: .45; }
-.stop-mangthit-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-2xs); font-weight: var(--weight-semibold); color: var(--mangthit-600); background: color-mix(in srgb, var(--mangthit-600) 10%, transparent); border: 1px solid color-mix(in srgb, var(--mangthit-600) 25%, transparent); border-radius: var(--radius-pill, 999px); padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dark .stop-mangthit-badge { background: color-mix(in srgb, var(--mangthit-600) 16%, transparent); border-color: color-mix(in srgb, var(--mangthit-600) 35%, transparent); }
-.stop-card { flex: 1; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--space-3) 0 var(--space-4); margin-bottom: 0; box-shadow: none; transition: border-color .25s var(--ease-out), background-color .25s var(--ease-out); }
-.stop-card:hover { border-color: var(--border); box-shadow: none; }
+.stop-num { width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand); color: var(--color-on-action); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: 1; box-shadow: none; }
+.stop-connector { position: absolute; left: 13px; top: 28px; bottom: -12px; width: 2px; background: var(--color-border-strong); }
+.stop-mangthit-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-brand); background: var(--color-brand-surface); border: 1px solid var(--color-action-border); border-radius: var(--radius-pill); padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stop-card { flex: 1; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--space-3) 0 var(--space-4); margin-bottom: 0; box-shadow: none; transition: border-color var(--duration-fast) var(--ease-ui), background-color var(--duration-fast) var(--ease-ui); }
+.stop-card:hover { border-color: var(--color-border-strong); box-shadow: none; }
 .stop-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .stop-card-head { display: flex; align-items: center; gap: var(--space-3); }
-.stop-emoji { font-size: var(--text-lg); }
+.stop-emoji { font-size: var(--text-lg); color: var(--color-text-muted); }
 .stop-card-info { flex: 1; min-width: 0; }
-.stop-card-info strong { display: block; font-size: var(--text-sm); overflow-wrap: break-word; word-break: break-word; }
-.stop-card-info small { color: var(--muted); font-size: var(--text-xs); overflow-wrap: break-word; }
-.stop-access-fact { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-2xs); color: var(--color-material-river); background: color-mix(in srgb, var(--color-material-river) 10%, transparent); border: 1px solid color-mix(in srgb, var(--color-material-river) 22%, transparent); border-radius: var(--radius-pill, 999px); padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stop-access-fact.is-restricted { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 12%, transparent); border-color: color-mix(in srgb, var(--color-warning) 30%, transparent); font-weight: var(--weight-semibold); }
-.dark .stop-access-fact { color: var(--night-river); background: color-mix(in srgb, var(--night-river) 14%, transparent); border-color: color-mix(in srgb, var(--night-river) 25%, transparent); }
-.dark .stop-access-fact.is-restricted { color: var(--night-amber); background: color-mix(in srgb, var(--night-amber) 16%, transparent); border-color: color-mix(in srgb, var(--night-amber) 32%, transparent); }
+.stop-card-info strong { display: block; font-size: var(--text-sm); overflow-wrap: break-word; word-break: break-word; color: var(--color-text); }
+.stop-card-info small { color: var(--color-text-muted); font-size: var(--text-xs); overflow-wrap: break-word; }
+.stop-access-fact { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-action); background: var(--color-action-surface); border: 1px solid var(--color-action-border); border-radius: var(--radius-pill); padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stop-access-fact.is-restricted { color: var(--color-warning); background: var(--color-surface-subtle); border-color: var(--color-warning); font-weight: var(--weight-semibold); }
 .scheduled-interval { display: block; margin-top: var(--space-2); color: var(--color-action); font-size: var(--text-xs); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .stop-card-actions { display: flex; gap: var(--space-1); }
 .stop-list { margin-bottom: var(--space-4); }
-.stop-card-actions button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-control); transition: background .3s var(--ease-out), transform .35s var(--ease-out-expo); }
-.stop-card-actions button:hover { background: var(--bg-warm); } .stop-card-actions button:active { transform: scale(.88); transition-duration: .08s; } .stop-card-actions button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.dark .picker-item:hover { background: var(--glass-light); }
-.dark .stop-card { background: transparent; border-color: var(--line); }
-.dark .stop-card-actions button:hover { background: rgba(var(--white-rgb),.06); }
-.dark .stop-card:hover { border-color: var(--border); }
-.dark .picker-list::-webkit-scrollbar-thumb { background: var(--glass-medium); }
-.dark .picker-list::-webkit-scrollbar-thumb:hover { background: rgba(var(--white-rgb),.2); }
-.dark .route-leg-info, .dark .route-total { background: rgba(var(--white-rgb),.04); }
-.dark .builder-title, .dark .stop-time-input, .dark .stop-note-input { background: var(--bg-alt); border-color: var(--line); color: var(--ink); }
+.stop-card-actions button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-control); transition: background-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
+.stop-card-actions button:hover { background: var(--color-surface-subtle); }
+.stop-card-actions button:active { transform: scale(.94); transition-duration: var(--duration-instant); }
+.stop-card-actions button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.dark .picker-item:hover { background: var(--color-surface-raised); }
+.dark .stop-card { background: transparent; border-color: var(--color-border); }
+.dark .stop-card-actions button:hover { background: var(--color-surface-raised); }
+.dark .stop-card:hover { border-color: var(--color-border-strong); }
+.dark .route-leg-info, .dark .route-total { background: var(--color-surface-raised); }
+.dark .builder-title, .dark .stop-time-input, .dark .stop-note-input { background: var(--color-surface-raised); border-color: var(--color-border); color: var(--color-text); }
 
-.smart-upgrade-callout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); }
+.smart-upgrade-callout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); box-shadow: none; }
 
 /* ── Mobile-first 3-step wizard stepper ── */
 .planner-wizard-nav { display: none; }
 @media (max-width: 900px) {
-  .planner-wizard-nav { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); overflow-x: auto; scrollbar-width: none; }
-  .planner-wizard-nav::-webkit-scrollbar { display: none; }
-  .pw-tab { flex: 1; min-height: 44px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-surface-refined, 14px); border: 1px solid var(--border-liquid-glass, var(--line)); background: var(--card); color: var(--muted); font-size: var(--text-xs); font-weight: var(--weight-medium); white-space: nowrap; cursor: pointer; box-shadow: var(--shadow-card-ambient, var(--shadow-xs)); transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-  .pw-tab:hover { border-color: color-mix(in srgb, var(--color-action) 35%, var(--line)); color: var(--ink); }
+  :deep(.planner-steps) { display: none; }
+  .planner-wizard-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin-bottom: var(--space-4); }
+  .pw-tab { min-width: 0; min-height: 44px; padding: var(--space-2) var(--space-1); border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1.25; text-align: center; cursor: pointer; box-shadow: none; transition: background-color var(--duration-fast) var(--ease-ui), color var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
+  .pw-tab:hover { border-color: var(--color-action); color: var(--color-text); }
   .pw-tab:active { transform: scale(0.97); }
-  .pw-tab.active { background: var(--color-action); color: var(--color-on-action, var(--surface-white)); border-color: var(--color-action); font-weight: var(--weight-bold); box-shadow: 0 4px 14px rgba(var(--color-action-rgb), 0.28); }
+  .pw-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .pw-tab.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); font-weight: var(--weight-bold); box-shadow: none; }
+  .planner-layout { padding-bottom: var(--space-16); }
   .planner-wizard-step-action { padding: var(--space-3) 0; }
   .planner-wizard-step-action .btn-wizard-next { width: 100%; min-height: 44px; }
   .planner-layout[data-active-step="1"] .planner-builder { display: none; }
   .planner-layout[data-active-step="2"] .planner-picker, .planner-layout[data-active-step="3"] .planner-picker { display: none; }
 }
 
-/* ── Clean picker empty state surface (DESIGN.md v3.6) ───────────────────── */
-.premium-empty-state { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); padding: var(--space-6) var(--space-4); position: relative; overflow: hidden; }
+/* ── Clean picker empty state surface ── */
+.premium-empty-state { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); padding: var(--space-6) var(--space-4); position: relative; overflow: hidden; box-shadow: none; }
 .premium-empty-state > * { position: relative; z-index: 1; }
 .dark .premium-empty-state { background: var(--color-surface); border-color: var(--color-border); }
 
 /* ── Picker item: brief highlight when added ──────────────── */
-.picker-item.adding { background: rgba(var(--color-action-rgb), .12); transform: scale(1.02); }
+.picker-item.adding { background: var(--color-action-surface-hover); }
 
 /* ── Move buttons: draggable affordance on hover ──────────── */
-.stop-card-actions button.move:hover { background: var(--bg-warm); border-radius: var(--radius-pill, 999px); }
+.stop-card-actions button.move:hover { background: var(--color-surface-subtle); border-radius: var(--radius-control); }
 
 /* ── Save button: smooth deceleration feedback on save ─────── */
-.save-pulse { animation: save-pop .24s var(--ease-out-expo); }
-@keyframes save-pop { 0% { transform: scale(1); } 40% { transform: scale(.97); } 100% { transform: scale(1); } }
+.save-pulse { animation: save-pop .2s var(--ease-ui); }
+@keyframes save-pop { 0% { transform: scale(1); } 40% { transform: scale(.98); } 100% { transform: scale(1); } }
 
 /* ── Route loading: pulsing text while computing ──────────── */
-.route-loading { animation: route-loading-pulse 1.2s var(--ease-out) infinite; }
-@keyframes route-loading-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.route-loading { animation: route-loading-pulse 1.2s var(--ease-ui) infinite; }
+@keyframes route-loading-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .picker-item:hover, .picker-item:active, .picker-item.adding, .stop-card:hover { transform: none; }
-  .stop-item { animation: none; }
   .save-pulse { animation: none; }
-  .route-loading { animation: none; opacity: .7; }
+  .route-loading { animation: none; opacity: .75; }
 }
 </style>

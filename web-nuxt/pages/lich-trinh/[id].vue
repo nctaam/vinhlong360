@@ -8,35 +8,26 @@
       </template>
     </Breadcrumb>
 
-    <section class="catalog-hero cat-itinerary">
-      <div class="catalog-hero-inner">
-        <span class="catalog-hero-icon" aria-hidden="true"><IconLine name="calendar" /></span>
-        <div>
-          <span class="itin-eyebrow"><IconLine :name="areaMeta.icon" /> {{ areaMeta.name }} · {{ itinerary.duration }}</span>
-          <h1>{{ itineraryTitle }}</h1>
-          <p>{{ itinerary.stops?.length || 0 }} điểm dừng được sắp xếp theo khung giờ trong ngày để dễ theo dõi và di chuyển.</p>
-          <div class="itin-water-badge-row">
-            <MekongWaterBadge :interactive="false" show-description />
-          </div>
-        </div>
+    <header class="itin-head">
+      <div class="itin-head-main">
+        <h1>{{ itineraryTitle }}</h1>
+        <p class="itin-head-meta">{{ areaMeta.name }} · {{ itinerary.duration }} · {{ itinerary.stops?.length || 0 }} điểm dừng</p>
       </div>
 
-      <!-- Signature: sun-arc rail — populated hero version of the day-arc
-           strip (lich-trinh/index.vue). Real per-stop dots positioned by
-           parsed stop.time along the dawn→dusk gradient: before reading a
-           single stop, the shape of the day is visible (front-loaded
-           morning, siesta gap at noon, golden-hour finish — §2/§10). -->
+      <!-- Sun-arc rail: real per-stop dots positioned by parsed stop.time -->
       <div v-if="sunArcDots.length" class="day-arc day-arc-hero" role="img" :aria-label="`Hình dạng ngày: ${sunArcDots.length} điểm dừng từ sáng tới tối`">
-        <span class="day-arc-track" aria-hidden="true"></span>
-        <span v-for="(d, i) in sunArcDots" :key="i" class="day-arc-dot" :style="{ left: d.pct + '%' }" :title="d.name">
-          <span class="day-arc-dot-num" aria-hidden="true">{{ i + 1 }}</span>
-        </span>
+        <div class="day-arc-rail">
+          <span class="day-arc-track" aria-hidden="true"></span>
+          <span v-for="(d, i) in sunArcDots" :key="i" class="day-arc-dot" :style="{ left: d.pct + '%' }" :title="d.name">
+            <span class="day-arc-dot-num" aria-hidden="true">{{ i + 1 }}</span>
+          </span>
+        </div>
         <div class="day-arc-legend" aria-hidden="true">
           <span><IconLine name="cloud-sun" /> Sáng sớm</span><span><IconLine name="sun" /> Trưa</span><span><IconLine name="haze" /> Hoàng hôn</span>
         </div>
       </div>
-    </section>
-    <p class="lead lead-flush">{{ itinerary.summary || itinerary.description || '' }}</p>
+    </header>
+    <p v-if="itinerarySummaryText" class="lead lead-flush">{{ itinerarySummaryText }}</p>
 
     <div class="itin-actions">
       <ClientOnly>
@@ -73,7 +64,7 @@
             <span class="pocket-pass-badge"><IconLine name="ticket" aria-hidden="true" /> Thẻ hành trình bỏ túi</span>
             <span class="pocket-pass-offline-tag"><IconLine name="wifi" aria-hidden="true" /> Hoạt động ngoại tuyến</span>
           </div>
-          <h2 class="pocket-pass-title">{{ itineraryTitle }}</h2>
+          <h2 class="pocket-pass-title">Thẻ tra cứu hành trình ngoại tuyến</h2>
           <p class="pocket-pass-subtitle">{{ itinerary.stops?.length || 0 }} chặng dừng chân · {{ PROVINCE_CONFIG.identity.provinceFullName }}</p>
         </div>
         <div class="pocket-pass-qr-wrap">
@@ -141,7 +132,7 @@
                   <span>Di sản Mang Thít</span>
                 </span>
               </div>
-              <p v-if="stop.summary" class="summary">{{ stop.summary }}</p>
+              <p v-if="cleanDisplayText(stop.summary)" class="summary">{{ cleanDisplayText(stop.summary) }}</p>
               <p v-if="cleanStopNote(stop)" class="step-note-callout"><IconLine name="bulb" class="tnc-icon" aria-hidden="true" /><span>{{ cleanStopNote(stop) }}</span></p>
             </div>
           </div>
@@ -161,7 +152,7 @@
 
     <!-- Route map -->
     <ClientOnly>
-      <div v-if="stopsWithCoords.length >= 2" class="route-map-section reveal">
+      <div v-if="stopsWithCoords.length >= 2" class="route-map-section">
         <h3>Bản đồ lộ trình</h3>
         <!-- declutter-3 T4: route-total dời từ panel transport-mode xuống đây —
              số liệu lộ trình đứng cạnh bản đồ, hết tranh chỗ với chips phương tiện -->
@@ -178,7 +169,7 @@
     </ClientOnly>
 
     <!-- Related itineraries -->
-    <div class="reveal">
+    <div>
       <NuxtErrorBoundary>
         <ClientOnly>
           <LazySmartRecommendations v-if="itinerary.area" context="itinerary" title="Khám phá thêm" :limit="4" />
@@ -226,11 +217,8 @@ import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { fetchRoute, formatDistance, formatDuration, type TransportMode, type RouteResult, type RouteLeg } from '~/composables/useRouting'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 import { downloadItineraryIcs } from '~/utils/itineraryIcal'
-import MekongWaterBadge from '~/components/MekongWaterBadge.vue'
 import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransitWarning.vue'
 import PocketPassModal from '~/components/PocketPassModal.vue'
-
-useReveal()
 
 const route = useRoute()
 const id = normalizeRouteParam(route.params.id)
@@ -281,7 +269,8 @@ const itineraryAsyncData = useAsyncData(`itinerary-${id}`, () =>
 )
 const { data: itinerary, error: fetchError, status } = itineraryAsyncData
 const pending = computed(() => status.value === 'pending')
-const itineraryTitle = computed(() => itinerary.value?.title || itinerary.value?.name || 'Lịch trình')
+const itineraryTitle = computed(() => cleanDisplayText(itinerary.value?.title || itinerary.value?.name || 'Lịch trình'))
+const itinerarySummaryText = computed(() => cleanDisplayText(itinerary.value?.summary || itinerary.value?.description || ''))
 
 const areaMeta = computed(() => {
   const area = itinerary.value?.area
@@ -315,14 +304,19 @@ function stopIdentity(stop: ItineraryStopView | null | undefined): string {
   return String(stop?.id || stop?.entityId || stop?.entity_id || '')
 }
 
+function cleanDisplayText(raw?: string | null): string {
+  if (!raw) return ''
+  return String(raw).replace(/\s*—\s*/g, ', ').replace(/\s+/g, ' ').trim()
+}
+
 function cleanStopNote(stop: ItineraryStopView | null | undefined): string {
   const note = typeof stop?.note === 'string' ? stop.note.trim() : ''
   if (!note || note === stop?.summary) return ''
   const sid = stopIdentity(stop)
   if (sid && note.includes(sid) && stop?.name) {
-    return note.replaceAll(sid, stop.name)
+    return cleanDisplayText(note.replaceAll(sid, stop.name))
   }
-  return note
+  return cleanDisplayText(note)
 }
 
 // ── Time-of-day parsing (signature moment, §10 sun-arc rail + timeline
@@ -587,9 +581,9 @@ if (itinerary.value && !itinerary.value.error) {
   const itTitle = it.title || it.name || ''
   const itDesc = it.summary || it.description || ''
   useSeoMeta({
-    title: `${itTitle} — vinhlong360`,
+    title: `${itTitle} - vinhlong360`,
     description: itDesc,
-    ogTitle: `${itTitle} — vinhlong360`,
+    ogTitle: `${itTitle} - vinhlong360`,
     ogDescription: itDesc,
     ogUrl: () => itineraryUrl(String(it.id || id)),
     twitterCard: 'summary_large_image',
@@ -617,78 +611,82 @@ if (itinerary.value && !itinerary.value.error) {
 
 <style scoped>
 /* ══════════════════════════════════════════════════════════════════════
-   Sun-arc rail — signature moment (§10). Populated hero version of the
-   day-arc strip on lich-trinh/index.vue: real per-stop dots positioned by
-   parsed stop.time along a dawn→dusk gradient. Shows the SHAPE of the day
-   before a single stop is read. Horizontal + time-of-day axis — distinct
-   from tuyen-duong's vertical per-card .route-rail (a route path, not a
-   day's rhythm).
+   Clean Utility Itinerary Detail (DESIGN.md v5.0)
    ══════════════════════════════════════════════════════════════════════ */
-/* Local eyebrow — events.css's shared .dateline-eyebrow is page-scoped to
-   le-hoi/su-kien only (not global), so this page carries its own copy of the
-   same recipe rather than importing shared CSS out of scope. */
-.itin-eyebrow {
-  display: block; font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: var(--weight-bold);
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted);
+.itin-head {
+  padding-block: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+}
+.itin-head-main h1 {
   margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
-.day-arc { position: relative; margin-top: var(--space-6); }
-.day-arc-hero { height: 64px; }
+.itin-head-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  max-width: var(--measure-read);
+}
+.lead-flush {
+  max-width: var(--measure-read);
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+:deep(.bc-back) {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-arc { position: relative; margin-top: var(--space-5); }
+.day-arc-hero { min-height: 58px; }
+.day-arc-rail { position: relative; height: 28px; margin-inline: 14px; }
 .day-arc-track {
-  position: absolute; left: 0; right: 0; top: 22px; height: 3px; border-radius: var(--radius-pill, 999px);
-  background: linear-gradient(90deg,
-    var(--color-material-river) 0%,
-    color-mix(in srgb, var(--color-material-river) 40%, var(--color-material-amber) 60%) 30%,
-    var(--color-material-amber) 50%,
-    color-mix(in srgb, var(--color-material-amber) 45%, var(--color-material-clay) 55%) 72%,
-    var(--color-material-clay) 100%);
-  /* one-time left-to-right draw-on, "a day unfolding" */
+  position: absolute; left: 0; right: 0; top: 13px; height: 2px; border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
   transform-origin: left center;
-  animation: dayArcDraw .6s var(--ease-out-expo) both;
-  animation-delay: .1s;
 }
-@keyframes dayArcDraw { from { transform: scaleX(0); } }
 .day-arc-dot {
-  position: absolute; top: 14px; transform: translateX(-50%);
+  position: absolute; top: 3px; transform: translateX(-50%);
   display: flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--card); color: var(--color-brand);
-  box-shadow: 0 0 0 2px var(--color-brand) inset, var(--shadow-xs);
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--color-surface); color: var(--color-brand);
+  border: 2px solid var(--color-brand);
+  box-shadow: none;
   font-size: var(--text-2xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
   cursor: default;
-  animation: dayArcDotIn .4s var(--ease-out) both;
-  transition: transform .25s var(--ease-out-expo);
+  transition: transform var(--duration-fast) var(--ease-ui);
 }
-.day-arc-dot:hover { transform: translateX(-50%) scale(1.18); }
-@supports (animation-delay: calc(sibling-index() * 0.1s)) {
-  .day-arc-dot { animation-delay: min(calc(sibling-index() * 0.04s + 0.10s), 0.34s); }
-}
-@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
-  .day-arc-dot:nth-child(2) { animation-delay: .18s; }
-  .day-arc-dot:nth-child(3) { animation-delay: .22s; }
-  .day-arc-dot:nth-child(4) { animation-delay: .26s; }
-  .day-arc-dot:nth-child(5) { animation-delay: .30s; }
-  .day-arc-dot:nth-child(n+6) { animation-delay: .34s; }
-}
-@keyframes dayArcDotIn { from { opacity: 0; transform: translateX(-50%) translateY(4px); } }
+.day-arc-dot:hover { transform: translateX(-50%) scale(1.1); }
 .day-arc-dot-num { line-height: 1; }
 .day-arc-legend {
-  position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between;
-  font-size: var(--text-2xs); color: var(--muted); text-transform: uppercase; letter-spacing: var(--tracking-caps);
-  font-weight: var(--weight-semibold);
-}
-.dark .day-arc-dot { background: var(--card); box-shadow: 0 0 0 2px var(--color-brand) inset, 0 1px 3px rgba(var(--black-rgb),.4); }
-
-.itin-water-badge-row {
-  margin-top: var(--space-3);
-  display: flex;
-  align-items: center;
+  display: flex; justify-content: space-between; margin-top: var(--space-2);
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
 }
 
 .itin-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-4) 0; }
-.itin-actions .btn { min-height: 44px; min-width: 44px; transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo); }
-.itin-actions .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
-.itin-actions .btn:active { transform: scale(.95); transition-duration: .08s; }
+.itin-actions .btn { min-height: 44px; min-width: 44px; box-shadow: none; background-image: none; transition: border-color var(--duration-fast) var(--ease-ui), background-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
+.itin-actions :deep(.btn),
+.itin-actions :deep(.save-btn-sm) { min-height: 44px; min-width: 44px; box-shadow: none; background-image: none; }
+:deep(.planner-river-transit) { box-shadow: none; }
+.transport-mode .chip.active { box-shadow: none; }
+.itin-actions .btn:hover { transform: translateY(-1px); box-shadow: none; }
+.itin-actions .btn:active { transform: scale(.97); transition-duration: var(--duration-instant); }
 .itin-actions .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .btn-export-pass {
@@ -700,21 +698,22 @@ if (itinerary.value && !itinerary.value.error) {
 .pocket-pass-section { margin: var(--space-4) 0 var(--space-6); }
 .pocket-pass-card {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  padding: var(--space-4) 0;
-  background: transparent;
-  border: 0;
-  border-block: 1.5px solid var(--color-brand);
-  border-radius: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  box-shadow: none;
 }
 .pocket-pass-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--color-action); }
-.pocket-pass-offline-tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-2xs); color: var(--color-text-muted); margin-left: var(--space-3); }
-.pocket-pass-title { font-family: var(--font-editorial); font-size: var(--text-base); margin: var(--space-1) 0; }
+.pocket-pass-offline-tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-muted); margin-left: var(--space-3); }
+.pocket-pass-title { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); margin: var(--space-1) 0; color: var(--color-text); }
 .pocket-pass-subtitle { font-size: var(--text-xs); color: var(--color-text-muted); margin: 0; }
 .pocket-pass-qr-wrap { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
 .pocket-pass-qr { width: 48px; height: 48px; color: var(--color-text); }
 .pocket-pass-qr .qr-svg { width: 100%; height: 100%; }
+.btn-open-pass { min-height: 44px; }
 @media (max-width: 640px) {
-  .pocket-pass-card { flex-direction: column; align-items: flex-start; }
+  .pocket-pass-card { flex-direction: column; align-items: flex-start; padding: var(--space-4); }
   .pocket-pass-qr-wrap { width: 100%; justify-content: space-between; margin-top: var(--space-2); }
 }
 
@@ -728,59 +727,52 @@ if (itinerary.value && !itinerary.value.error) {
   padding: var(--space-3) 0;
   background: transparent;
   border: 0;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--color-border);
   border-radius: 0;
   box-shadow: none;
-  /* Reserve height so client-only mount doesn't shift layout (CLS) */
   min-height: 56px;
 }
-.transport-mode .chip { transition: transform .35s var(--ease-out-expo), box-shadow .3s var(--ease-out), background .3s var(--ease-out), border-color .3s var(--ease-out); }
-.transport-mode .chip:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
-.transport-mode .chip:active { transform: scale(.95); transition-duration: .08s; }
+.transport-mode .chip { min-height: 44px; box-shadow: none; transition: background-color var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
+.transport-mode .chip:hover { transform: translateY(-1px); box-shadow: none; }
+.transport-mode .chip:active { transform: scale(.97); transition-duration: var(--duration-instant); }
 .transport-mode .chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Section head introducing the timeline (WCAG 1.3.1: was h1→h3, this restores h2) */
+/* Section head introducing the timeline */
 .timeline-head { margin: var(--space-5) 0 var(--space-2); }
 .timeline-head h2 {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: var(--text-xl);
   font-weight: var(--weight-bold);
-  line-height: 1.24;
+  line-height: var(--leading-heading);
   color: var(--color-text);
   letter-spacing: -0.01em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; position: relative; }
-/* Branded vertical journey spine */
 .timeline::before {
   content: "";
   position: absolute;
   left: 6px;
   top: 6px;
   bottom: 6px;
-  width: 3px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--mangthit-500, var(--color-brand)) 0%, rgba(var(--color-brand-rgb), .35) 100%);
-  opacity: .5;
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
 }
-/* ── Timeline chapter divider — "chapters of the day" (§3). Quiet hairline +
-   small serif label, reusing the sediment-head tick recipe so it reads as
-   the same editorial system as the rest of the site, not a new device. ── */
 .timeline-chapter { position: relative; margin: var(--space-6) 0 var(--space-3); padding-left: var(--space-1); }
 .timeline-chapter:first-child { margin-top: 0; }
 .tc-label {
   position: relative; display: inline-flex; align-items: center; gap: var(--space-2);
-  font-family: var(--font-editorial); font-size: var(--text-2xs); font-weight: 600;
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--muted);
+  font-family: var(--font-sans); font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
   padding-left: var(--space-3);
 }
 .tc-label::before {
   content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 3px; height: .95em; border-radius: var(--radius-pill, 999px);
+  width: 3px; height: .95em; border-radius: var(--radius-pill);
   background: var(--color-action);
 }
-.dark .tc-label::before { background: var(--color-action); }
 
 .step { position: relative; }
 .step-time {
@@ -799,25 +791,25 @@ if (itinerary.value && !itinerary.value.error) {
 .step-index {
   display: inline-flex;
   align-items: baseline;
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
   font-size: var(--text-lg);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--mangthit-500, var(--color-material-clay));
+  color: var(--color-brand);
 }
-/* Connector dot anchoring each step to the spine */
 .step::before {
   content: "";
   position: absolute;
-  left: -19.5px;
-  top: 22px;
-  width: 9px;
-  height: 9px;
+  left: -20px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--mangthit-500, var(--color-material-clay));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mangthit-500) 30%, transparent);
+  background: var(--color-brand);
+  border: 2px solid var(--color-canvas);
+  box-shadow: none;
   z-index: 1;
 }
 .step-card {
@@ -830,13 +822,13 @@ if (itinerary.value && !itinerary.value.error) {
   border-block-end: 1px solid var(--line);
   border-radius: 0;
   box-shadow: none;
-  transition: border-color .25s var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-ui);
 }
 .step-card:hover { border-color: var(--color-brand); }
-.step-emoji { font-size: 1.6rem; line-height: 1; transition: transform .25s var(--ease-out-expo); }
-.step-card:hover .step-emoji { transform: scale(1.06); }
+.step-emoji { font-size: 1.5rem; line-height: 1; color: var(--color-action); padding-top: var(--space-2); }
+.step-content { min-width: 0; flex: 1; }
 .step-content h3 {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   line-height: 1.3;
@@ -844,9 +836,17 @@ if (itinerary.value && !itinerary.value.error) {
   overflow-wrap: break-word;
   margin: 0 0 var(--space-1);
 }
-.stop-link { color: var(--ink); font-weight: var(--weight-semibold); transition: color .3s var(--ease-out); border-radius: var(--radius-control); }
+.stop-link {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+  transition: color var(--duration-fast) var(--ease-ui);
+}
 .stop-link:hover { color: var(--color-action); }
-.stop-link:active { opacity: .7; }
+.stop-link:active { opacity: .75; }
 .stop-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .step-badge-row {
@@ -857,94 +857,86 @@ if (itinerary.value && !itinerary.value.error) {
   margin-bottom: var(--space-1);
 }
 
-/* Type label as scannable badge pill */
 .step-type-label,
 .step-place-label {
-  background: var(--bg-alt);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
   padding: 2px var(--space-2);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-pill);
   line-height: 1.4;
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
+  color: var(--color-text);
 }
 .step-place-label {
   color: var(--color-text-muted);
 }
 .dark .step-type-label,
-.dark .step-place-label { background: rgba(var(--white-rgb),.06); }
+.dark .step-place-label {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
+}
 
 .step-mangthit-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  color: var(--mangthit-500);
-  background: color-mix(in srgb, var(--mangthit-500) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--mangthit-500) 25%, transparent);
-  border-radius: var(--radius-pill, 999px);
+  color: var(--color-brand);
+  background: var(--color-brand-surface);
+  border: 1px solid var(--color-action-border);
+  border-radius: var(--radius-pill);
   padding: 1px var(--space-2);
 }
-.dark .step-mangthit-badge {
-  background: color-mix(in srgb, var(--mangthit-500) 16%, transparent);
-  border-color: color-mix(in srgb, var(--mangthit-500) 35%, transparent);
+
+.step-card .summary {
+  max-width: var(--measure-read);
+  color: var(--color-text-muted);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
 }
 
-/* Summary contrast lift in dark mode */
-.dark .step-card .summary { color: rgba(var(--white-rgb),.72); }
-
-/* ── Note callout — respectful etiquette/context notes (§8: chùa Khmer,
-   seasonal caveats) surfaced as an open left-rule editorial note. ── */
 .step-note-callout {
   display: flex; align-items: flex-start; gap: var(--space-2);
   margin: var(--space-2) 0 0; padding: var(--space-1) 0 var(--space-1) var(--space-3);
   background: transparent;
-  border: 0; border-inline-start: 2px solid var(--color-material-amber);
+  border: 0; border-inline-start: 2px solid var(--color-warning);
   border-radius: 0; font-size: var(--text-sm); line-height: var(--leading-normal);
-  color: var(--ink);
+  color: var(--color-text);
+  max-width: var(--measure-read);
 }
-.tnc-icon { flex-shrink: 0; color: var(--color-material-amber); font-size: 1.1em; line-height: 1.4; }
+.tnc-icon { flex-shrink: 0; color: var(--color-warning); font-size: 1.1em; line-height: 1.4; }
 
 .transport-mode-spaced .chip { display: inline-flex; align-items: center; gap: var(--space-1); }
 .transport-mode-spaced .chip .line-icon { font-size: 1.05em; }
 
 .route-leg { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0 var(--space-2) var(--space-6); }
-.route-leg-line { width: 1.5px; height: 18px; background: var(--line); transition: background .3s var(--ease-out); }
-.route-leg-info { font-family: var(--font-editorial); font-style: italic; font-size: var(--text-xs); color: var(--muted); }
-/* Narrative bridge — the next stop's name whispered inline, so a distance
-   stat becomes a handoff between two moments in the day (§5/§7). */
+.route-leg-line { width: 1.5px; height: 18px; background: var(--color-border-strong); }
+.route-leg-info { font-family: var(--font-sans); font-style: normal; font-size: var(--text-xs); color: var(--color-text-muted); }
 .route-leg-next { color: var(--color-brand); font-weight: var(--weight-medium); }
 .rl-arrow { font-size: .85em; vertical-align: -.05em; margin: 0 var(--space-1); }
 
 .route-map-section { margin-top: var(--space-6); }
-/* Branded accent on the map section title */
 .route-map-section h3 {
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   margin-bottom: var(--space-3);
+  color: var(--color-text);
 }
-.route-map { height: clamp(240px, 50vh, 400px); height: clamp(240px, 50dvh, 400px); border-radius: var(--radius-sheet); overflow: hidden; border: .5px solid var(--line); box-shadow: var(--shadow-sm); transition: box-shadow .35s var(--ease-out-expo); }
+.route-map { height: clamp(240px, 50vh, 400px); height: clamp(240px, 50dvh, 400px); border-radius: var(--radius-surface); overflow: hidden; border: 1px solid var(--color-border); box-shadow: none; }
 .route-map-wrap { position: relative; }
-/* Designed loading placeholder: shimmer surface + gentle pulse */
 .route-map-loading {
   position: absolute; inset: 0; z-index: 1;
   display: flex; align-items: center; justify-content: center; gap: var(--space-2);
-  color: var(--muted); border-radius: var(--radius-sheet); font-size: var(--text-sm);
-  background: linear-gradient(90deg, rgba(var(--color-action-rgb),.06) 25%, rgba(var(--color-action-rgb),.12) 50%, rgba(var(--color-action-rgb),.06) 75%);
-  background-size: 200% 100%;
-  animation: routeMapShimmer 1.5s var(--ease-in-out) infinite;
+  color: var(--color-text-muted); border-radius: var(--radius-surface); font-size: var(--text-sm);
+  background: var(--color-surface-subtle);
+  animation: routePulse 1.5s var(--ease-in-out) infinite;
 }
-@keyframes routeMapShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-.route-map:hover { box-shadow: var(--shadow-md); }
 @media (max-width: 640px) { .route-map { height: clamp(200px, 45vh, 300px); height: clamp(200px, 45dvh, 300px); } }
 
-/* Route loading shimmer */
-/* Nâng đáy opacity .6 → .82: ở .6 thì --muted trộn với nền tối tụt dưới ngưỡng
-   tương phản, axe bắt serious ngay tại khoảnh khắc "Đang tính..." (2026-08-06).
-   Nhịp thở vẫn còn (.82 ↔ 1) nhưng chữ đọc được ở mọi pha. */
 .route-loading { opacity: .82; animation: routePulse 1.5s var(--ease-in-out) infinite; }
 @keyframes routePulse { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
-/* Route total: Wave 12 Open Left-Rule Summary Strip (unboxed from pill-in-pill) */
 .route-total {
   display: inline-flex;
   align-items: center;
@@ -960,30 +952,20 @@ if (itinerary.value && !itinerary.value.error) {
   border-radius: 0;
   box-shadow: none;
 }
-/* Error variant: warm, designed messaging */
 .route-total[role="status"] {
   color: var(--color-brand);
   font-weight: var(--weight-semibold);
 }
-.route-total[role="status"] .chip { font-weight: var(--weight-semibold); }
+.route-total[role="status"] .chip { font-weight: var(--weight-semibold); min-height: 44px; min-width: 44px; }
 
-/* Dark mode */
-.dark .route-leg-line { background: rgba(var(--white-rgb),.1); }
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .step-card:hover { transform: none; }
   .step-card:active { transform: none; }
-  .step-card:hover .step-emoji { transform: none; }
-  .step:hover::before { transform: none; }
   .itin-actions .btn:hover { transform: none; }
   .itin-actions .btn:active { transform: none; }
   .transport-mode .chip:hover { transform: none; }
   .transport-mode .chip:active { transform: none; }
-  .route-loading { animation: none; }
-  .route-map-loading { animation: none; background: var(--bg-alt); }
-  .day-arc-track { animation: none; transform: none; }
-  .day-arc-dot { animation: none; }
+  .route-loading, .route-map-loading { animation: none; }
   .day-arc-dot:hover { transform: translateX(-50%); }
 }
 @media (max-width: 640px) {
@@ -993,24 +975,34 @@ if (itinerary.value && !itinerary.value.error) {
 @media print {
   .itin-actions, .transport-mode-spaced, .route-map-section, .day-arc-hero { display: none; }
   .step-card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
-  .step-card:hover { transform: none; }
   .timeline { padding-left: var(--space-4); }
-  .timeline::before { background: var(--ink-tertiary); }
+  .timeline::before { background: var(--color-text-muted); }
   .timeline-chapter { break-after: avoid; }
-  .step-note-callout { background: none; border-left: 1px solid var(--ink-tertiary); }
+  .step-note-callout { background: none; border-left: 1px solid var(--color-text-muted); }
 }
 
-:deep(.route-marker .rm-num) {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--mangthit-500, var(--color-material-clay));
-  color: var(--white);
+:deep(.route-marker) {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: var(--text-2xs);
-  box-shadow: 0 1px 3px rgba(var(--black-rgb), 0.3);
+  cursor: pointer;
+}
+:deep(.route-marker .rm-num) {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-action);
+  border: 2px solid var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xs);
+  box-shadow: none;
 }
 </style>
