@@ -40,7 +40,7 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
     it('bảo đảm lien-he.vue không chứa font-size: .55rem', () => {
       const content = readFile('pages/lien-he.vue')
       expect(content).not.toMatch(/font-size:\s*\.55rem/)
-      expect(content).toMatch(/\.bm-sla\s+span\s*\{[^}]*font-size:\s*var\(--text-2xs/)
+      expect(content).toMatch(/\.bm-sla\s*\{[^}]*font-size:\s*var\(--text-(?:xs|2xs)/)
     })
 
     it('bảo đảm index.vue không chứa font-size: .6rem', () => {

@@ -1247,7 +1247,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
   })
 
   it('Stage 25: fixes populated-SSR /lich-trinh heading-order, /cong-dong coarse targets, EntityReviews sr-only & eliminates all generic div/span aria-label repo-wide', () => {
-    expect(readWeb('pages/lich-trinh/[id].vue')).toContain('<h2 class="pocket-pass-title">{{ itineraryTitle }}</h2>')
+    expect(readWeb('pages/lich-trinh/[id].vue')).toContain('<h2 class="pocket-pass-title">Thẻ tra cứu hành trình ngoại tuyến</h2>')
     expect(readWeb('components/community/CommunitySidebar.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.mention-link,\s*\.sidebar-more,\s*\.lb-row\s*\{\s*min-height:\s*44px;/)
     expect(readWeb('components/EntityReviews.vue')).toContain('class="rf-image-input sr-only"')
 

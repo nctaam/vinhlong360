@@ -265,7 +265,7 @@ function submit() {
       class="intake-item"
       :data-role="`item-card-${index}`"
     >
-      <legend>Nội dung cần sửa {{ items.length > 1 ? index + 1 : '' }} — {{ entityName }}</legend>
+      <legend>Nội dung cần sửa{{ items.length > 1 ? ` ${index + 1}` : '' }}: {{ entityName }}</legend>
 
       <div class="intake-field">
         <label :for="`item-${index}-field`">Thông tin nào chưa đúng?</label>
@@ -565,21 +565,73 @@ fieldset {
 .intake-consent,
 .intake-privacy label {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;
   align-items: center;
   min-height: 44px;
   cursor: pointer;
 }
 .intake-consent input,
 .intake-privacy input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.intake-consent input::before,
+.intake-privacy input::before {
+  content: '';
+  grid-area: 1 / 1;
   inline-size: 20px;
   block-size: 20px;
-  cursor: pointer;
+  border: 1.5px solid var(--border-input, var(--line));
+  background: var(--surface);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+.intake-consent input::before {
+  border-radius: var(--radius-control);
+}
+.intake-privacy input::before {
+  border-radius: 50%;
+}
+.intake-consent input:checked::before {
+  border-color: var(--color-action);
+  background: var(--color-action);
+}
+.intake-consent input:checked::after {
+  content: '';
+  grid-area: 1 / 1;
+  inline-size: 6px;
+  block-size: 10px;
+  border-inline-end: 2px solid var(--color-on-action);
+  border-block-end: 2px solid var(--color-on-action);
+  transform: translateY(-1px) rotate(45deg);
+}
+.intake-privacy input:checked::before {
+  border-color: var(--color-action);
+}
+.intake-privacy input:checked::after {
+  content: '';
+  grid-area: 1 / 1;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--color-action);
 }
 .intake-consent input:focus-visible,
 .intake-privacy input:focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: -4px;
+  border-radius: var(--radius-control);
 }
 .intake-actions {
   position: sticky;
