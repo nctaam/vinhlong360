@@ -16,18 +16,20 @@
       </NuxtLink>
     </header>
 
-    <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time,
-         not a horizontal scroll-row — a calendar of upcoming ritual time deserves
-         the same narrative weight as an itinerary. -->
-    <section v-if="upcoming.length" class="block reveal">
+    <!-- Register toggle: ancestral (lễ hội, here) vs contemporary (sự kiện) -->
+    <section class="block">
+      <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
+        <NuxtLink to="/le-hoi" class="register-toggle-tab is-active tone-leaf" aria-current="page"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
+        <NuxtLink to="/su-kien" class="register-toggle-tab tone-amber"><IconLine name="megaphone" /> Sự kiện &amp; hội chợ</NuxtLink>
+      </div>
+    </section>
+
+    <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time -->
+    <section v-if="upcoming.length" class="block">
       <div class="sediment-head">
         <h2>Sắp diễn ra</h2>
       </div>
       <ul class="ledger" aria-label="Lễ hội sắp diễn ra, theo thứ tự gần nhất">
-        <!-- ul/li: role="listitem" đặt thẳng lên NuxtLink làm thẻ <a> MẤT vai trò
-             link (ARIA ghi đè vai trò ngầm) và mất luôn tên khả truy cập, vì
-             listitem là name-from-author. Trình đọc màn hình đọc các hàng này là
-             "mục danh sách" trống thay vì đọc tên và cho biết bấm được. -->
         <li v-for="e in upcoming" :key="e.id" class="ledger-item">
         <NuxtLink
           :to="entityPath(e.id)"
@@ -51,8 +53,8 @@
       </button>
     </section>
 
-    <!-- Off-season mini-preview (no upcoming festivals): whets appetite instead of dead-ending -->
-    <section v-else-if="data && !fetchError && allEvents.length" class="block reveal">
+    <!-- Off-season mini-preview (no upcoming festivals) -->
+    <section v-else-if="data && !fetchError && allEvents.length" class="block">
       <p class="lehoi-offseason"><IconLine name="moon" /> Mùa lễ hội sẽ quay lại. Xem lịch bên dưới để biết các mùa lễ hội trong năm.</p>
       <div v-if="offseasonNext.length" class="offseason-preview">
         <p v-for="e in offseasonNext" :key="e.id" class="offseason-preview-item">
@@ -62,23 +64,12 @@
       </div>
     </section>
 
-    <!-- Register toggle: ancestral (lễ hội, here) vs contemporary (sự kiện) — leaf ↔ amber -->
-    <section class="block reveal">
-      <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
-        <!-- aria-current, KHÔNG phải aria-pressed: đây là link điều hướng
-             (<a>), mà aria-pressed chỉ hợp lệ với role="button" — axe bắt
-             critical `aria-allowed-attr` (2026-08-05). -->
-        <NuxtLink to="/le-hoi" class="register-toggle-tab is-active tone-leaf" aria-current="page"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
-        <NuxtLink to="/su-kien" class="register-toggle-tab tone-amber"><IconLine name="megaphone" /> Sự kiện &amp; hội chợ</NuxtLink>
-      </div>
-    </section>
-
     <!-- Region quick-picks — shown only when events span multiple distinct areas -->
-    <section v-if="allEvents.length > 0 && areaCounts.length > 1" class="block band reveal">
+    <section v-if="allEvents.length > 0 && areaCounts.length > 1" class="block">
       <div class="sediment-head">
         <h2>Chọn theo khu vực</h2>
       </div>
-      <div class="quick-picks blob-picks">
+      <div class="quick-picks">
         <button type="button"
           v-for="(meta, key) in AREA_META" :key="key"
           :class="['quick-pick', { active: areaFilter === key }]"
@@ -93,7 +84,7 @@
     </section>
 
     <!-- Controls + Content -->
-    <section ref="controlsSection" class="block reveal" aria-label="Duyệt tất cả lễ hội">
+    <section ref="controlsSection" class="block" aria-label="Duyệt tất cả lễ hội">
     <div class="controls">
       <div class="search-row">
         <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm lễ hội…" aria-label="Tìm lễ hội" />
@@ -152,7 +143,7 @@
           <div class="event-info">
             <span v-if="eventStatus(e)" class="lehoi-status" :class="`status-${eventStatus(e)}`">{{ STATUS_LABEL[eventStatus(e)] }}</span>
             <h3>{{ e.name }}</h3>
-            <p v-if="e.summary" class="event-summary">{{ truncateText(e.summary, 120) }}</p>
+            <p v-if="e.summary" class="event-summary">{{ truncateText(cleanSummary(e.summary), 120) }}</p>
             <div class="event-meta">
               <span v-if="e.place_name" class="event-place"><IconLine name="pin" /> {{ e.place_name }}</span>
               <span v-if="getArea(e)" class="event-area"><IconLine :name="AREA_META[getArea(e)]?.icon || 'pin'" /> {{ AREA_META[getArea(e)]?.name }}</span>
@@ -216,7 +207,7 @@
     </section>
 
     <!-- Editorial -->
-    <section v-once class="page-article reveal">
+    <section v-once class="page-article">
       <div class="sediment-head sediment-head-first"><h2>Văn hoá lễ hội Vĩnh Long</h2></div>
       <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) là nơi hội tụ lễ hội truyền thống của ba cộng đồng Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt từ đình miếu ven sông, chùa Khmer đến hội quán và các dịp giỗ kỵ danh nhân.</p>
 
@@ -243,7 +234,6 @@ import { solarToLunar } from '~/composables/useLunar'
 import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
 import { useId } from 'vue'
 
-useReveal()
 const { f: pc } = usePageContent('le_hoi')
 
 const q = ref('')
@@ -264,7 +254,7 @@ const statusFilterOptions = [
   { key: 'all', label: 'Tất cả' },
   { key: 'now', label: 'Đang diễn ra', iconName: 'flame' },
   { key: 'soon', label: 'Sắp khai mạc', iconName: 'clock' },
-  { key: 'concluded', label: 'Hẹn mùa hội 2027', iconName: 'calendar' },
+  { key: 'concluded', label: 'Đã qua mùa hội', iconName: 'calendar' },
 ]
 
 const activeFilterCount = computed(() => {
@@ -375,6 +365,16 @@ const formatMonth = formatEventMonth
 const formatDay = formatEventDay
 const dateRange = eventDateRange
 
+function cleanSummary(text?: string | null): string {
+  return (text || '')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s*—\s*/g, ', ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
 function hideImageError(ev: Event | string) {
   if (typeof ev === 'string') return
   const target = ev.target as HTMLImageElement | null
@@ -397,7 +397,7 @@ function eventStatus(e: Entity): '' | 'now' | 'soon' | 'concluded' {
 const STATUS_LABEL: Record<string, string> = {
   now: 'Đang diễn ra',
   soon: 'Sắp khai mạc',
-  concluded: 'Đã qua mùa 2026 · Hẹn mùa hội 2027',
+  concluded: 'Đã qua mùa hội',
 }
 
 
@@ -580,13 +580,6 @@ useHead(() => {
   background: var(--color-brand);
 }
 
-/* Clean solid opaque hero surface (DESIGN.md v3.6) */
-.catalog-hero.cat-festival {
-  position: relative;
-  background: var(--color-surface);
-  background-image: none;
-}
-
 /* Time-aware status label above an event name */
 .lehoi-status {
   display: inline-block;
@@ -594,7 +587,7 @@ useHead(() => {
   font-weight: var(--weight-bold);
   line-height: 1.3;
   letter-spacing: .02em;
-  padding: 1px var(--space-2);
+  padding: 2px var(--space-2);
   border-radius: var(--radius-pill, 999px);
   margin-bottom: var(--space-1);
   overflow-wrap: break-word;
@@ -606,21 +599,13 @@ useHead(() => {
 .lehoi-status.status-now {
   background: var(--color-action);
   color: var(--color-on-action);
-  /* Settle-then-still: a multi-day festival can stay "Đang diễn ra" for days —
-     pulsing the whole time would blow the motion budget. Play the attention-cue
-     3× (~8.4s) on first paint, then rest still like every other settled badge. */
-  animation: lehoi-status-pulse 2.8s var(--ease-out-expo) 3;
 }
 .lehoi-status.status-concluded {
-  background: var(--bg-alt);
-  color: var(--text-muted);
-}
-@keyframes lehoi-status-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--color-action-rgb), .0); }
-  50% { box-shadow: 0 0 0 4px rgba(var(--color-action-rgb), .12); }
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
 }
 
-/* Off-season note when there are no upcoming festivals — Open Hairline Ledger Note */
+/* Off-season note when there are no upcoming festivals */
 .lehoi-offseason {
   margin: 0;
   padding: var(--space-4) 0;
@@ -633,10 +618,6 @@ useHead(() => {
 }
 
 /* Thumbnail placeholder colour if image fails / while loading */
-.event-thumb { background: var(--bg-alt); border-radius: var(--radius-surface, 12px); }
-
-@media (prefers-reduced-motion: reduce) {
-  .lehoi-status.status-now { animation: none; }
-}
+.event-thumb { background: var(--color-surface-subtle); border-radius: var(--radius-surface, 12px); }
 
 </style>

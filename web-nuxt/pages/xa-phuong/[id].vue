@@ -43,15 +43,12 @@
     <!-- Hero -->
     <header class="wp-hero ward-header" data-detail-region="identity" :class="`area-${data.place.area}`">
       <div class="wp-hero-inner">
-        <div class="wp-hero-eyebrow-row">
-          <VernacularGlyph :name="terroirGlyphName" size="20" class="wp-hero-glyph" aria-hidden="true" />
-          <span class="wp-level">{{ data.place.level === 'phuong' ? 'Phường' : 'Xã' }}</span>
-        </div>
         <h1>
           <span>{{ data.place.name }}</span>
         </h1>
         <p class="wp-region">
-          <IconLine class="wp-region-icon" name="landmark" aria-hidden="true" />
+          <VernacularGlyph :name="terroirGlyphName" size="20" class="wp-hero-glyph" aria-hidden="true" />
+          <span class="wp-level">{{ data.place.level === 'phuong' ? 'Phường' : 'Xã' }} thuộc</span>
           <NuxtLink to="/danh-ba">Tỉnh Vĩnh Long</NuxtLink>
         </p>
       </div>
@@ -189,15 +186,19 @@
       </aside>
 
       <div class="wp-main" data-detail-region="narrative">
-        <div v-if="data.place.summary" class="wp-summary-wrap">
-          <p class="wp-summary">
-            {{ data.place.summary }}
+        <div v-if="wardSummaryText || wardDescriptionSections.length || wardAdminHistoryText" class="wp-summary-wrap">
+          <p v-if="wardSummaryText" class="wp-summary">
+            {{ wardSummaryText }}
           </p>
-          <p v-if="data.place.description && data.place.description !== data.place.summary && data.place.description !== attrs.administrative_history" class="wp-admin-history">
-            {{ data.place.description }}
-          </p>
-          <p v-if="attrs.administrative_history && attrs.administrative_history !== data.place.summary" class="wp-admin-history">
-            {{ attrs.administrative_history }}
+          <div v-if="wardDescriptionSections.length" class="wp-desc-sections">
+            <template v-for="(section, si) in wardDescriptionSections" :key="si">
+              <h2 v-if="section.level === 2" class="wp-desc-h2">{{ section.heading }}</h2>
+              <h3 v-else-if="section.level === 3" class="wp-desc-h3">{{ section.heading }}</h3>
+              <p v-for="(para, pi) in section.paragraphs" :key="`${si}-${pi}`" class="wp-admin-history">{{ para }}</p>
+            </template>
+          </div>
+          <p v-if="wardAdminHistoryText" class="wp-admin-history">
+            {{ wardAdminHistoryText }}
           </p>
         </div>
 
@@ -213,29 +214,28 @@
         <div data-detail-region="related">
           <section v-if="data.tourism?.length" class="wp-sec">
             <h2>Địa điểm tham quan <span class="cnt">({{ data.tourism.length }})</span></h2>
-            <div class="wp-grid grid grid--asymmetric">
+            <div class="wp-grid">
               <EntityCard v-for="e in data.tourism" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
             </div>
           </section>
 
-          <section v-if="data.lodging?.length" class="wp-sec reveal">
+          <section v-if="data.lodging?.length" class="wp-sec">
             <div class="wp-divider" aria-hidden="true"></div>
             <h2>Lưu trú <span class="cnt">({{ data.lodging.length }})</span></h2>
-            <div class="wp-grid grid grid--asymmetric">
+            <div class="wp-grid">
               <EntityCard v-for="e in data.lodging" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
             </div>
           </section>
 
-          <section v-if="data.products?.length" class="wp-sec reveal">
+          <section v-if="data.products?.length" class="wp-sec">
             <div class="wp-divider" aria-hidden="true"></div>
             <h2>Đặc sản &amp; sản phẩm <span class="cnt">({{ data.products.length }})</span></h2>
-            <div class="wp-grid grid grid--asymmetric">
+            <div class="wp-grid">
               <EntityCard v-for="e in data.products" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
             </div>
           </section>
 
           <div v-if="!totalContent" class="wp-empty-card" data-ward-unvisited-state>
-            <div class="wp-empty-motif" aria-hidden="true"></div>
             <IconLine class="wp-empty-icon" name="compass" aria-hidden="true" />
             <p class="wp-empty-title">Thông tin địa bàn đang được cập nhật</p>
             <p class="wp-empty-msg">Chưa có điểm tham quan hay đặc sản nào được đăng tải tại {{ data.place.name }}. Ban biên tập đang tiếp tục bổ sung dữ liệu địa phương.</p>
@@ -260,15 +260,13 @@ import type { DetailFetchResolution } from '~/utils/detailExperience'
 import { OFFICE_KIND } from '~/composables/useConstants'
 import { trackContactView } from '~/composables/useContactBeacon'
 import { isCurrentLaunchResult } from '~/composables/useLaunchSafety'
-import { resolveDetailAction, resolveDetailFetchError } from '~/utils/detailExperience'
+import { parseDescriptionSections, resolveDetailAction, resolveDetailFetchError } from '~/utils/detailExperience'
 import { describeEntityImages } from '~/utils/imageDescriptors'
 import { resolveFreshnessStatus, resolveSourceTier } from '~/utils/regionalColor'
 import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
 import VernacularGlyph from '~/components/VernacularGlyph.vue'
 import { useWardDetailMap } from '~/composables/useWardDetailMap'
-
-useReveal()
 
 interface WardOverviewCounts {
   tourism?: number
@@ -488,6 +486,42 @@ if (import.meta.server && wardFetchResolution.value?.kind === 'not_found') {
 }
 
 const attrs = computed(() => data.value?.place?.attributes || {})
+
+function stripInlineMarkdown(s: string): string {
+  return (s || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/(^|[^\w])\*([^*\n]+)\*(?!\w)/g, '$1$2')
+    .replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .trim()
+}
+
+const wardSummaryText = computed(() => stripInlineMarkdown(String(data.value?.place?.summary || '')))
+
+const wardDescriptionSections = computed(() => {
+  const desc = data.value?.place?.description
+  const summary = data.value?.place?.summary
+  const adminHistory = attrs.value.administrative_history
+  if (!desc || typeof desc !== 'string' || desc === summary || desc === adminHistory) return []
+  const normalized = desc.replace(/\r\n?/g, '\n').replace(/\n(#{2,3}\s+)/g, '\n\n$1')
+  return parseDescriptionSections(normalized, typeof summary === 'string' ? summary : null).map(sec => ({
+    level: sec.level,
+    heading: stripInlineMarkdown(sec.heading),
+    paragraphs: sec.paragraphs.map(p => stripInlineMarkdown(p)).filter(Boolean),
+  })).filter(sec => sec.heading || sec.paragraphs.length)
+})
+
+const wardAdminHistoryText = computed(() => {
+  const raw = attrs.value.administrative_history
+  const summary = data.value?.place?.summary
+  if (!raw || typeof raw !== 'string' || raw === summary) return ''
+  return stripInlineMarkdown(raw)
+})
 const totalContent = computed(() => {
   const c = data.value?.counts || {}
   return (c.tourism || 0) + (c.lodging || 0) + (c.products || 0)
@@ -573,7 +607,7 @@ const terroirGlyphName = computed(() => {
 function formatPop(n: number | string) {
   const value = typeof n === 'number' ? n : Number(n)
   if (!Number.isFinite(value)) return String(n)
-  return value >= 1000 ? (value / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(value)
+  return value >= 1000 ? (value / 1000).toFixed(1).replace(/\.0$/, '') + ' nghìn' : String(value)
 }
 
 function attr(f: Entity, k: string) { return (f.attributes || {})[k] }
@@ -603,9 +637,9 @@ const representativeImageMeta = computed(() => buildImageMeta(representativeImag
 
 const placeName = computed(() => data.value?.place?.name || 'Xã/Phường')
 useSeoMeta({
-  title: () => data.value?.place?.name ? `${data.value.place.name} — tỉnh Vĩnh Long — vinhlong360` : 'Xã phường — vinhlong360',
+  title: () => data.value?.place?.name ? `${data.value.place.name}, tỉnh Vĩnh Long | vinhlong360` : 'Xã phường | vinhlong360',
   description: () => data.value?.place?.summary || `Tổng hợp địa điểm du lịch, cơ sở lưu trú, sản phẩm đặc sản và danh bạ hành chính của ${placeName.value}, tỉnh Vĩnh Long.`,
-  ogTitle: () => `${placeName.value} — vinhlong360`,
+  ogTitle: () => `${placeName.value} | vinhlong360`,
   ogDescription: () => data.value?.place?.summary || `Du lịch, đặc sản & danh bạ ${placeName.value}.`,
   ogImage: () => representativeImageMeta.value.ogImage,
   ogImageAlt: () => representativeImageMeta.value.ogImageAlt,
@@ -655,7 +689,7 @@ const placeJsonLd = computed(() => {
     '@type': 'WebPage',
     '@id': `${placeUrl}#webpage`,
     url: placeUrl,
-    name: `${p.name} — tỉnh Vĩnh Long — vinhlong360`,
+    name: `${p.name}, tỉnh Vĩnh Long | vinhlong360`,
     description: p.summary || `Khám phá địa điểm du lịch, ẩm thực, đặc sản và danh bạ hành chính tại ${p.name}.`,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -736,177 +770,196 @@ useHead({
 <style src="~/assets/css/detail.css"></style>
 
 <style scoped>
-.wp { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--space-4) var(--space-16); }
+.wp { max-width: var(--maxw); margin: 0 auto; padding: var(--space-8) var(--container-pad) var(--space-16); }
 .ward-recovery-page { display: grid; gap: var(--space-4); }
 .ward-recovery-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
-/* Hero */
-.wp-hero { border-radius: var(--radius-sheet); padding: var(--space-8) var(--space-6); margin-top: var(--space-2); color: var(--text-on-dark, var(--white)); position: relative; overflow: hidden; }
-.wp-hero.area-vinh-long { background: linear-gradient(135deg, var(--color-material-clay) 0%, color-mix(in srgb, var(--color-material-clay), var(--clay-400)) 50%, var(--clay-400) 100%); }
-.wp-hero.area-ben-tre { background: linear-gradient(135deg, var(--leaf-700) 0%, var(--color-material-leaf) 50%, color-mix(in srgb, var(--color-material-leaf) 65%, var(--white)) 100%); }
-.wp-hero.area-tra-vinh { background: linear-gradient(135deg, color-mix(in srgb, var(--color-material-river) 80%, var(--black)) 0%, var(--color-material-river) 50%, color-mix(in srgb, var(--color-material-river) 65%, var(--white)) 100%); }
-/* Dark mode: darken bottom stop for 4.5:1 AA on white text */
-.dark .wp-hero.area-vinh-long { background: linear-gradient(135deg, color-mix(in srgb, var(--color-material-clay) 75%, var(--black)) 0%, var(--clay-700) 50%, color-mix(in srgb, var(--clay-700) 88%, var(--black)) 100%); }
-.dark .wp-hero.area-ben-tre { background: linear-gradient(135deg, color-mix(in srgb, var(--leaf-700) 70%, var(--black)) 0%, color-mix(in srgb, var(--leaf-700) 85%, var(--black)) 50%, color-mix(in srgb, var(--leaf-700) 72%, var(--black)) 100%); }
-.dark .wp-hero.area-tra-vinh { background: linear-gradient(135deg, color-mix(in srgb, var(--color-material-river) 55%, var(--black)) 0%, color-mix(in srgb, var(--color-material-river) 70%, var(--black)) 50%, color-mix(in srgb, var(--color-material-river) 58%, var(--black)) 100%); }
-
-/* Cinematic scrim: lift text legibility + add owned-by-region radial glow */
-.wp-hero::before {
-  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(var(--white-rgb),.16), transparent 55%),
-    linear-gradient(to bottom, transparent 0%, rgba(var(--black-rgb),.12) 100%);
+/* Hero (Clean Utility flat header, zero multi-stop gradients) */
+.wp-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-5) var(--space-6);
+  margin-top: var(--space-4);
+  color: var(--color-text);
+  box-shadow: none;
 }
-.dark .wp-hero::before {
-  background:
-    radial-gradient(circle at 12% 0%, rgba(var(--white-rgb),.10), transparent 55%),
-    linear-gradient(to bottom, transparent 0%, rgba(var(--black-rgb),.28) 100%);
-}
-.wp-hero-inner { position: relative; z-index: 1; }
-.wp-hero-eyebrow-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-1);
-}
+.wp-hero-inner { position: relative; }
 .wp-hero-glyph {
-  color: currentColor;
-  opacity: .9;
+  color: var(--color-action);
   flex-shrink: 0;
 }
-.wp-level { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .06em; opacity: .85; font-weight: var(--weight-bold); }
-.wp-hero h1 { margin: var(--space-1) 0 var(--space-1); font-family: var(--font-editorial); font-size: clamp(1.7rem, 4.4vw, 2.2rem); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.25; text-wrap: balance; overflow-wrap: break-word; }
-.wp-region { margin: 0; opacity: .9; font-size: var(--text-sm); }
-.wp-region a { color: var(--text-on-dark, var(--white)); text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-control); }
-.wp-region a:focus-visible { outline: 2px solid var(--text-on-dark, var(--white)); outline-offset: 2px; }
-.wp-region-icon { margin-inline-end: var(--space-1); }
+.wp-level {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.wp-hero h1 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+  color: var(--color-text);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.wp-region {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1h);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.wp-region a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--color-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+.wp-region a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* Summary */
 .wp-summary-wrap {
   position: relative;
-  margin: var(--space-5) 0 var(--space-2);
+  margin: 0 0 var(--space-4);
 }
-.wp-summary { max-width: 72ch; font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--ink); margin: 0; }
-.wp-admin-history { max-width: 72ch; font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--muted); margin: var(--space-2) 0 0; }
+.wp-summary { max-width: var(--measure-read); font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--color-text); margin: 0; }
+.wp-desc-sections { margin-top: var(--space-4); }
+.wp-desc-h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-text); margin: var(--space-4) 0 var(--space-2); }
+.wp-desc-h3 { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text); margin: var(--space-3) 0 var(--space-1); }
+.wp-admin-history { max-width: var(--measure-read); font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-text-muted); margin: var(--space-2) 0 0; }
 
 /* Map */
-.wp-map-sec { margin: var(--space-5) 0 var(--space-2); }
-.wp-map-container { position: relative; width: 100%; height: 380px; border-radius: var(--radius-sheet); overflow: hidden; border: .5px solid var(--line); box-shadow: var(--shadow-sm); transition: box-shadow .35s var(--ease-out-expo); }
-.wp-map-loading { background: linear-gradient(100deg, var(--bg-warm) 30%, var(--line) 50%, var(--bg-warm) 70%); background-size: 200% 100%; animation: wp-shimmer 1.4s var(--ease-out) infinite; }
-@keyframes wp-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-:deep(.wp-marker) { width: 1rem; height: 1rem; cursor: pointer; background: var(--color-brand); border: 2px solid var(--text-on-dark, var(--white)); border-radius: 50% 50% 50% 0; box-shadow: 0 1px 3px rgba(var(--black-rgb),.4); transform: rotate(-45deg); transition: transform .35s var(--ease-out-expo); }
-:deep(.wp-marker:hover) { transform: rotate(-45deg) scale(1.25); }
+.wp-map-sec { margin: var(--space-5) 0 var(--space-4); }
+.wp-map-container { position: relative; width: 100%; height: 380px; border-radius: var(--radius-surface); overflow: hidden; border: 1px solid var(--color-border); box-shadow: none; }
+.wp-map-loading { background: var(--sk-base); }
+:deep(.wp-marker) {
+  width: 44px; height: 44px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; box-shadow: none;
+}
+:deep(.wp-marker::after) {
+  content: ""; width: 1rem; height: 1rem;
+  background: var(--color-brand); border: 2px solid var(--color-on-action);
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  transition: transform .2s var(--ease-ui);
+}
+:deep(.wp-marker:hover::after) { transform: rotate(-45deg) scale(1.2); }
+:deep(.maplibregl-popup-content) {
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border); border-radius: var(--radius-surface);
+  box-shadow: none;
+}
+:deep(.maplibregl-popup-content strong) { color: var(--color-text); }
+:deep(.maplibregl-popup-content small) { color: var(--color-text-muted); }
+:deep(.maplibregl-popup-content a) { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); }
+:deep(.maplibregl-popup-tip) { border-top-color: var(--color-surface); }
 
 /* Body layout */
 .wp-body {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
   grid-template-areas: 'main aside';
   gap: var(--space-6);
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
   align-items: start;
-  contain: layout style;
 }
 .wp-main { grid-area: main; min-width: 0; }
 
 /* Sections */
 .wp-sec { margin-bottom: var(--space-6); }
-.wp-divider { height: 0; border-top: .5px dashed var(--line); margin: var(--space-8) 0 var(--space-6); }
-.wp-sec h2 { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
-.cnt { color: rgba(var(--color-action-rgb), .7); font-weight: var(--weight-medium); font-size: var(--text-sm); }
-.dark .cnt { color: rgba(var(--color-action-rgb), .85); }
+.wp-divider { height: 0; border-top: 1px solid var(--color-border); margin: var(--space-8) 0 var(--space-6); }
+.wp-sec h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); color: var(--color-text); margin: 0 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+.cnt { color: var(--color-text-muted); font-weight: var(--weight-medium); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .ce-ward .wp-sec h2::before {
   content: ""; flex: 0 0 auto; width: 3px; height: 1.05em; border-radius: 0;
   background: var(--color-action);
 }
-.dark .ce-ward .wp-sec h2::before { background: var(--color-action); }
-/* Place intro reads as an editorial lede, matching the region + home voice. */
-.ce-ward .wp-summary { font-family: var(--font-editorial); font-size: clamp(1.02rem, .98rem + .3vw, 1.15rem); }
-.wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-4); }
-[data-detail-region="related"] > .wp-sec:nth-child(n+2) { content-visibility: auto; contain-intrinsic-size: auto 480px; }
-.wp-grid > *:nth-child(n+7) { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+.ce-ward .wp-summary { font-family: var(--font-sans); font-size: clamp(1rem, .96rem + .25vw, 1.125rem); }
+.wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: var(--space-5); }
 
-/* Designed empty-state ledger — Wave 9 Open Architectural Empty State */
+/* Designed empty-state ledger */
 .wp-empty-card {
-  position: relative; overflow: hidden; text-align: center;
-  background: transparent; border: 0; border-block: 1px solid var(--line);
-  border-radius: 0; padding: var(--space-8) var(--space-4);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-8) var(--space-4);
   margin-top: var(--space-2);
-}
-.wp-empty-motif {
-  position: absolute; inset: auto 0 0 0; height: 60px; pointer-events: none; opacity: .06;
-  background:
-    radial-gradient(circle at 20% 100%, var(--color-brand) 0 2px, transparent 3px),
-    radial-gradient(circle at 50% 100%, var(--color-brand) 0 2px, transparent 3px),
-    radial-gradient(circle at 80% 100%, var(--color-brand) 0 2px, transparent 3px);
+  box-shadow: none;
 }
 .wp-empty-icon {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 72px; height: 72px; font-size: 2.2rem; border-radius: var(--radius-pill, 999px);
-  background: radial-gradient(circle, rgba(var(--color-brand-rgb), .12), rgba(var(--color-brand-rgb), .04) 70%, transparent);
-  margin-bottom: var(--space-3); position: relative; z-index: 1;
+  width: 56px; height: 56px; font-size: 1.75rem; border-radius: var(--radius-pill, 999px);
+  background: var(--color-action-surface);
+  color: var(--color-action);
+  margin-bottom: var(--space-3);
 }
-.wp-empty-title { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--ink); margin: 0 0 var(--space-2); position: relative; z-index: 1; }
-.wp-empty-msg { color: var(--ink-secondary, var(--muted)); font-size: var(--text-sm); line-height: var(--leading-relaxed); max-width: 52ch; margin: 0 auto var(--space-4); position: relative; z-index: 1; }
-.wp-empty-actions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); position: relative; z-index: 1; }
+.wp-empty-title { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--color-text); margin: 0 0 var(--space-2); }
+.wp-empty-msg { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); max-width: 52ch; margin: 0 auto var(--space-4); }
+.wp-empty-actions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 
 /* Sidebar specification ledger — Wave 9 Open Architectural Ledger */
-.wp-aside { grid-area: aside; display: flex; flex-direction: column; gap: var(--space-4); padding-inline-end: var(--space-5); border-inline-end: 1px solid var(--line); position: sticky; top: 78px; max-height: calc(100vh - 78px); max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain; contain: layout style; }
+.wp-aside { grid-area: aside; display: flex; flex-direction: column; gap: var(--space-4); padding-inline-end: var(--space-5); border-inline-end: 1px solid var(--color-border); position: sticky; top: 84px; align-self: start; }
 .wp-aside :deep(.entity-trust-panel) { margin: 0; }
 .ward-action-dock { margin: 0; }
 .ward-action-dock :deep(.action-dock__primary) { flex: 1 1 100%; }
-.ward-primary-action { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); color: var(--text-on-dark, var(--white)); font-weight: var(--weight-bold); text-align: center; background: var(--color-action); border-radius: var(--radius-control); }
+.ward-primary-action { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); color: var(--color-on-action); font-weight: var(--weight-bold); text-align: center; background: var(--color-action); border-radius: var(--radius-control); }
 .ward-primary-action:hover { background: var(--color-action-hover); }
 .ward-primary-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.wp-card { position: relative; background: transparent; border: 0; border-block-start: 1px solid var(--line); border-radius: 0; padding: var(--space-4) 0 0; box-shadow: none; }
-.wp-card h2, .wp-card h3 { font-family: var(--font-editorial); font-size: var(--text-base); font-weight: var(--weight-semibold); margin: 0 0 var(--space-3); position: relative; z-index: 1; }
-.wp-card .wp-contact, .wp-card .wp-fac-list { position: relative; z-index: 1; }
+.wp-card { position: relative; background: transparent; border: 0; border-block-start: 1px solid var(--color-border); border-radius: 0; padding: var(--space-4) 0 0; box-shadow: none; }
+.wp-card h2, .wp-card h3 { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0 0 var(--space-3); }
 .wp-fact-evidence { display: none; }
 .wp-facts { display: grid; gap: var(--space-2); margin: 0; }
-.wp-facts > div { display: grid; grid-template-columns: minmax(5rem, .8fr) minmax(0, 1.2fr); gap: var(--space-3); padding-block: var(--space-2); border-bottom: .5px solid var(--line); }
+.wp-facts > div { display: grid; grid-template-columns: minmax(5rem, .8fr) minmax(0, 1.2fr); gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
 .wp-facts > div:last-child { border-bottom: 0; }
-.wp-facts dt { color: var(--muted); font-size: var(--text-sm); }
-.wp-facts dd { margin: 0; color: var(--ink); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+.wp-facts dt { color: var(--color-text-muted); font-size: var(--text-sm); }
+.wp-facts dd { margin: 0; color: var(--color-text); font-weight: var(--weight-semibold); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .wp-facts + .wp-contact,
 .wp-facts + h3,
-.wp-contact + h3 { margin-top: var(--space-4); padding-top: var(--space-4); border-top: .5px solid var(--line); }
+.wp-contact + h3 { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 
 /* Contact list */
 .wp-contact { display: flex; flex-direction: column; gap: var(--space-3); }
-.wp-contact-item { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) 0; border-bottom: .5px solid var(--line); }
+.wp-contact-item { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
 .wp-contact-item:last-child { border-bottom: none; padding-bottom: 0; }
 .wp-contact-main { background: transparent; border-radius: 0; padding: var(--space-1) 0 var(--space-1) var(--space-3); border: 0; border-inline-start: 2px solid var(--color-action); margin-bottom: 2px; }
-.wp-contact-label { font-size: var(--text-xs); color: var(--muted); }
+.wp-contact-label { font-size: var(--text-xs); color: var(--color-text-muted); }
 .wp-phone { font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--color-action); min-height: 44px; padding: var(--space-2) var(--space-3); margin-inline-start: calc(var(--space-3) * -1); display: inline-flex; align-items: center; border-radius: var(--radius-control); }
 .wp-phone:hover { text-decoration: underline; }
 .wp-phone:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* Facilities — Wave 12 Open Hairline Administrative Ledger */
-.wp-fac-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-block-start: .5px solid var(--line); }
-.wp-fac { padding: var(--space-2h, 10px) 0; border-bottom: .5px solid var(--line); border-radius: 0; margin: 0; background: transparent; }
-.wp-fac strong { display: block; font-family: var(--font-editorial); font-weight: 600; color: var(--ink); }
+.wp-fac-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-block-start: 1px solid var(--color-border); }
+.wp-fac { padding: var(--space-2h, 10px) 0; border-bottom: 1px solid var(--color-border); border-radius: 0; margin: 0; background: transparent; }
+.wp-fac strong { display: block; font-family: var(--font-sans); font-weight: var(--weight-semibold); color: var(--color-text); }
 .wp-fac-kind { font-size: var(--text-xs); color: var(--color-action); display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: 2px; }
 .wp-fac-icon { font-size: 1.1rem; line-height: 1; flex-shrink: 0; }
-.wp-fac-row { font-size: var(--text-sm); color: var(--muted); margin-top: 2px; }
-.wp-fac-row a { color: var(--color-action); }
+.wp-fac-row { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: 2px; }
+.wp-fac-row a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); font-weight: var(--weight-medium); }
 .wp-fac-row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 
 /* Responsive */
 @media (max-width: 840px) {
   .wp-body { grid-template-columns: 1fr; grid-template-areas: 'aside' 'main'; gap: var(--space-5); }
-  .wp-aside { position: static; max-height: none; overflow-y: visible; margin-top: 0; padding-inline-end: 0; border-inline-end: 0; }
+  .wp-aside { position: static; margin-top: 0; padding-inline-end: 0; border-inline-end: 0; }
   .ward-action-dock[data-detail-action-safe-area] { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 480px) {
-  .wp-hero { padding: var(--space-6) var(--space-5); border-radius: var(--radius-surface); }
-  .wp-hero h1 { font-size: 1.4rem; }
+  .wp-hero { padding: var(--space-4); border-radius: var(--radius-surface); }
   .wp-map-container { height: 260px; border-radius: var(--radius-control); }
-  .wp-empty-card { padding: var(--space-8) var(--space-5) var(--space-6); }
+  .wp-empty-card { padding: var(--space-6) var(--space-4); }
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .wp-map-loading { animation: none; }
-  :deep(.wp-marker:hover) { transform: none; }
+  :deep(.wp-marker:hover::after) { transform: rotate(-45deg); }
 }
 </style>

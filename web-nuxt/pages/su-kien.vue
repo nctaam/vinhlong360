@@ -16,8 +16,8 @@
       </NuxtLink>
     </header>
 
-    <!-- Register toggle: contemporary (sự kiện, here) vs ancestral (lễ hội) — amber ↔ leaf -->
-    <section class="block reveal">
+    <!-- Register toggle: contemporary (sự kiện, here) vs ancestral (lễ hội) -->
+    <section class="block">
       <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
         <!-- aria-current, KHÔNG phải aria-pressed — xem ghi chú ở le-hoi.vue. -->
         <NuxtLink to="/le-hoi" class="register-toggle-tab tone-leaf"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
@@ -25,9 +25,8 @@
       </div>
     </section>
 
-    <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time,
-         not a horizontal scroll-row — the same narrative weight le-hoi gives its calendar. -->
-    <section v-if="upcoming.length" class="block reveal">
+    <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time -->
+    <section v-if="upcoming.length" class="block">
       <div class="sediment-head">
         <h2>Sắp diễn ra</h2>
       </div>
@@ -60,12 +59,12 @@
       </button>
     </section>
 
-    <!-- Region quick-picks — blob shapes gesture at real geography without map tiles -->
-    <section class="block band reveal">
+    <!-- Region quick-picks -->
+    <section v-if="allEvents.length > 0 && areaCounts.length > 1" class="block">
       <div class="sediment-head">
         <h2>Chọn theo khu vực</h2>
       </div>
-      <div class="quick-picks blob-picks">
+      <div class="quick-picks">
         <button type="button"
           v-for="(meta, key) in AREA_META" :key="key"
           :class="['quick-pick', { active: areaFilter === key }]"
@@ -80,7 +79,7 @@
     </section>
 
     <!-- Controls + Content -->
-    <section class="block reveal" aria-label="Duyệt tất cả sự kiện">
+    <section class="block" aria-label="Duyệt tất cả sự kiện">
     <div class="controls">
       <div class="search-row">
         <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
@@ -140,7 +139,7 @@
           <div class="event-info">
             <span v-if="e.attributes?.category === 'mua'" class="cat-badge cat-mua"><IconLine name="sprout" /> Mùa vụ</span>
             <h3>{{ e.name }}</h3>
-            <p v-if="e.summary" class="event-summary">{{ truncateText(e.summary, 120) }}</p>
+            <p v-if="e.summary" class="event-summary">{{ truncateText(cleanSummary(e.summary), 120) }}</p>
             <div class="event-meta">
               <span v-if="e.place_name" class="event-place"><IconLine name="pin" /> {{ e.place_name }}</span>
               <span v-if="getArea(e)" class="event-area"><IconLine :name="AREA_META[getArea(e)]?.icon || 'pin'" /> {{ AREA_META[getArea(e)]?.name }}</span>
@@ -202,8 +201,8 @@
     </template>
     </section>
 
-    <!-- Editorial: the contemporary register — same land, modern calendar -->
-    <section v-once class="page-article reveal">
+    <!-- Editorial -->
+    <section v-once class="page-article">
       <div class="sediment-head sediment-head-first"><h2>Sự kiện tại Vĩnh Long</h2></div>
       <p>Ngoài các lễ hội truyền thống, các vùng của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre và Trà Vinh trước 7-2025) ngày càng có nhiều sự kiện văn hoá, thể thao và du lịch hiện đại. Hội chợ nông sản, festival ẩm thực, giải chạy marathon, triển lãm nghệ thuật và các chương trình xúc tiến du lịch được tổ chức thường xuyên, đặc biệt vào dịp cuối tuần và các ngày lễ lớn.</p>
     </section>
@@ -229,7 +228,6 @@ import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDe
 import { EVENT_CATALOG_FAQS } from '~/composables/useSeoHelpers'
 import { useId } from 'vue'
 
-useReveal()
 const { f: pc } = usePageContent('su_kien')
 
 const q = ref('')
@@ -334,6 +332,16 @@ const getArea = getEntityArea
 const formatMonth = formatEventMonth
 const formatDay = formatEventDay
 const dateRange = eventDateRange
+
+function cleanSummary(text?: string | null): string {
+  return (text || '')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s*—\s*/g, ', ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
 
 function fadeEventImageError(ev: Event | string) {
   if (typeof ev === 'string') return

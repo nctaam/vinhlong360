@@ -3,7 +3,6 @@
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Lịch vạn niên' }]" :json-ld="true" />
 
     <header class="lvn-head">
-      <p class="lvn-eyebrow"><IconLine name="calendar" /><span>Công cụ tra cứu</span></p>
       <h1>{{ pc('hero_title', 'Lịch vạn niên') }}</h1>
       <p class="lvn-lede">{{ pc('hero_subtitle', 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí. Toàn bộ con số trên trang được tính tại chỗ theo thuật toán thiên văn, không tra bảng chép sẵn.') }}</p>
     </header>
@@ -85,7 +84,7 @@
                 <IconLine name="alert-triangle" />
                 <span>
                   Năm {{ viewYear }} có hai đáp án. Trang hiển thị theo <strong>lịch nhà nước</strong>
-                  (UTC+7, dùng ở miền Bắc từ 1968). Miền Nam — trong đó có Vĩnh Long — khi ấy theo
+                  (UTC+7, dùng ở miền Bắc từ 1968). Miền Nam, trong đó có Vĩnh Long, khi ấy theo
                   UTC+8 tới 1975, nên một số ngày lệch nhau đúng một ngày, kể cả mùng 1 Tết.
                 </span>
               </p>
@@ -144,7 +143,7 @@
         </section>
 
         <!-- Chi tiết ngày đang chọn -->
-        <section v-if="viewInRange && selectedFacts" class="block band lvn-block" data-lvn-detail>
+        <section v-if="viewInRange && selectedFacts" class="block lvn-block" data-lvn-detail>
           <h2 class="lvn-h2">Ngày {{ pad(selected.day) }}/{{ pad(selected.month) }}/{{ selected.year }}</h2>
           <dl class="lvn-dl">
             <div class="lvn-dl-row">
@@ -275,7 +274,7 @@
         </section>
 
         <!-- 24 tiết khí của năm đang xem -->
-        <section v-if="viewInRange" class="block band lvn-block">
+        <section v-if="viewInRange" class="block lvn-block">
           <h2 class="lvn-h2">24 tiết khí năm {{ viewYear }}</h2>
           <p class="lvn-note-inline">
             Tiết khí chia một vòng quay của Trái Đất quanh Mặt Trời thành 24 chặng 15 độ.
@@ -302,14 +301,14 @@
     <section v-once class="block lvn-block lvn-scope">
       <h2 class="lvn-h2">Trang này tính gì</h2>
       <p>
-        Âm lịch, can chi ngày — tháng — năm, tiết khí và tháng nhuận đều là phép tính thiên văn
+        Âm lịch, can chi ngày, tháng, năm, tiết khí và tháng nhuận đều là phép tính thiên văn
         xác định: vị trí điểm sóc và kinh độ Mặt Trời, quy về múi giờ UTC+7 mà lịch Việt Nam dùng
         từ năm 1968. Cùng một ngày sẽ luôn cho cùng một kết quả, và kết quả đó đối chiếu được với
         bất kỳ bảng lịch nào tính theo cùng quy ước.
       </p>
       <h2 class="lvn-h2">Và cố ý không nói gì</h2>
       <p>
-        Lịch vạn niên truyền thống thường kèm ngày tốt — ngày xấu, giờ hoàng đạo, sao tốt — sao xấu.
+        Lịch vạn niên truyền thống thường kèm ngày tốt hay xấu, giờ hoàng đạo, sao tốt hay xấu.
         Đó là <strong>quan niệm dân gian</strong>, không phải điều kiểm chứng được, và các sách lịch
         khác nhau cho kết quả khác nhau cho cùng một ngày. Trang này không hiển thị những mục đó,
         và cũng không đưa ra lời khuyên nên hay không nên làm việc gì vào ngày nào.
@@ -319,12 +318,12 @@
         Bản chạy trên trang được đối chiếu từng ngày với bản chuẩn Python cùng thuật toán: kiểm tra từng
         ngày trên các năm mẫu, và toàn bộ ngày âm 2020–2030 theo chiều ngược. Ngoài các năm
         mẫu đó, bộ kiểm thử chỉ kiểm bất biến cấu trúc. Phép đối chiếu này chứng minh hai bản khớp nhau,
-        <strong>không</strong> chứng minh thuật toán gốc đúng — một sai sót nằm trong thuật toán sẽ xuất
+        <strong>không</strong> chứng minh thuật toán gốc đúng; một sai sót nằm trong thuật toán sẽ xuất
         hiện y hệt ở cả hai bên.
       </p>
     </section>
 
-    <section class="block band lvn-block lvn-cross">
+    <section class="block lvn-block lvn-cross">
       <h2 class="lvn-h2">Xem thêm theo lịch</h2>
       <div class="lvn-cross-links">
         <NuxtLink to="/le-hoi" class="lvn-cross-card">
@@ -620,7 +619,7 @@ const lunarToSolarResult = computed(() => {
     return {
       error: leap
         ? `Năm âm ${y} không có tháng ${m} nhuận, hoặc tháng đó không có ngày ${d}.`
-        : `Năm âm ${y} không có ngày ${d} tháng ${m} — tháng âm thiếu chỉ có 29 ngày.`,
+        : `Năm âm ${y} không có ngày ${d} tháng ${m}, vì tháng âm thiếu chỉ có 29 ngày.`,
       text: '', extra: '',
     }
   }
@@ -646,7 +645,7 @@ function goToConverted(which: 'solar' | 'lunar') {
   void focusSelected()
 }
 
-const lvnTitle = computed(() => pc('seo_title', 'Lịch vạn niên — âm lịch, can chi, tiết khí | vinhlong360'))
+const lvnTitle = computed(() => pc('seo_title', 'Lịch vạn niên: âm lịch, can chi, tiết khí | vinhlong360'))
 const lvnDesc = computed(() => pc('seo_description', 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí.'))
 
 const lvnSchema = computed(() => {
@@ -725,46 +724,61 @@ useHead(() => ({
 </script>
 
 <style scoped>
-/* Trang này là một dụng cụ tra cứu, không phải catalog: không hero ảnh, không
-   lưới card. Nội dung là bảng và danh sách nên trình bày bằng bảng và danh sách. */
-.lvn-head { padding: var(--space-8) 0 var(--space-4); }
-.lvn-eyebrow {
-  display: flex; align-items: center; gap: var(--space-1h);
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-xs); letter-spacing: var(--tracking-wide);
-  text-transform: uppercase; color: var(--ink-tertiary);
+/* Trang này là công cụ tra cứu, trình bày theo bố cục Clean Utility 1280px. */
+.lvn-page > .block { padding-inline: 0; }
+.lvn-page > .block + .block::before { left: 0; right: 0; }
+
+.lvn-head { padding: var(--space-4) 0 var(--space-3); border-bottom: 1px solid var(--color-border); }
+.lvn-head h1 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
-.lvn-head h1 { margin: 0; font-family: var(--font-editorial); font-size: var(--text-4xl); line-height: 1.24; text-wrap: balance; overflow-wrap: break-word; }
 .lvn-lede {
   max-width: var(--measure-read);
-  margin: var(--space-3) 0 0;
-  color: var(--ink-secondary); line-height: var(--leading-relaxed);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
 }
 
-/* Giọng chữ riêng cho mọi con số âm lịch — dùng lại đúng một họ chữ trên cả trang. */
-.lvn-lunar-voice { font-family: var(--font-editorial); font-style: italic; }
+.lvn-lunar-voice { font-family: var(--font-sans); font-style: normal; }
 
 .lvn-today {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3);
   padding: var(--space-3) 0;
-  border-block: .5px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 .lvn-today-label {
-  font-size: var(--text-2xs); text-transform: uppercase;
-  letter-spacing: var(--tracking-caps); color: var(--ink-tertiary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
 }
-.lvn-today-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1h); margin: 0; }
-.lvn-sep { color: var(--ink-tertiary); }
+.lvn-today-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1h); margin: 0; color: var(--color-text); }
+.lvn-sep { color: var(--color-text-muted); }
 
-.lvn-block { padding-block: var(--space-8); }
-.lvn-h2 { margin: 0 0 var(--space-3); font-family: var(--font-editorial); font-size: var(--text-xl); line-height: 1.28; text-wrap: balance; overflow-wrap: break-word; }
-.lvn-h3 { margin: var(--space-6) 0 var(--space-2); font-family: var(--font-editorial); font-size: var(--text-base); line-height: 1.32; text-wrap: balance; overflow-wrap: break-word; }
+.lvn-block { padding-block: var(--space-6); }
+.lvn-h2 { margin: 0 0 var(--space-3); font-family: var(--font-sans); font-size: var(--text-xl); font-weight: var(--weight-semibold); line-height: 1.28; color: var(--color-text); text-wrap: balance; overflow-wrap: break-word; }
+.lvn-h3 { margin: var(--space-6) 0 var(--space-2); font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); line-height: 1.32; color: var(--color-text); text-wrap: balance; overflow-wrap: break-word; }
 .lvn-note-inline {
   max-width: var(--measure-read);
-  margin: 0 0 var(--space-3); color: var(--ink-secondary); font-size: var(--text-sm);
+  margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm);
 }
 
 /* --- Lịch --- */
+.lvn-cal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-5);
+  box-shadow: none;
+}
 .lvn-cal-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: var(--space-3); margin-bottom: var(--space-3);
@@ -773,81 +787,87 @@ useHead(() => ({
 .lvn-nav {
   width: 44px; height: 44px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: .5px solid var(--line); border-radius: var(--radius-pill, 999px);
-  background: var(--bg); color: var(--ink); cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); cursor: pointer;
+  box-shadow: none;
+  transition: background var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
 }
-.lvn-nav:hover:not(:disabled) { background: var(--bg-alt); }
-.lvn-nav:active:not(:disabled) { transform: scale(.94); }
+.lvn-nav:hover:not(:disabled) { background: var(--color-surface-subtle); border-color: var(--color-action); }
+.lvn-nav:active:not(:disabled) { transform: scale(.96); }
 .lvn-nav:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .lvn-nav:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .lvn-picker { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); }
-.lvn-field { display: flex; flex-direction: column; gap: 2px; }
-.lvn-field-label { font-size: var(--text-2xs); color: var(--ink-tertiary); }
+.lvn-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.lvn-field-label { font-size: var(--text-xs); color: var(--color-text-muted); }
 .lvn-field select,
 .lvn-field input {
   min-height: 44px; padding: 0 var(--space-2);
-  border: .5px solid var(--border-input, var(--line)); border-radius: var(--radius-control);
-  background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: var(--text-sm);
+  border: 1px solid var(--color-border-strong, var(--color-border)); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); font-family: var(--font-sans); font-size: var(--text-sm);
 }
 .lvn-field input[type="number"] { width: 6.5rem; }
 .lvn-field select:focus-visible,
-.lvn-field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.lvn-field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-action); }
 
 .lvn-btn {
   min-height: 44px; padding: 0 var(--space-3);
-  border: .5px solid var(--line); border-radius: var(--radius-control);
-  background: var(--bg-alt); color: var(--ink); font-family: var(--font-sans); font-size: var(--text-sm);
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-surface-subtle); color: var(--color-text); font-family: var(--font-sans); font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  box-shadow: none;
   cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  transition: background var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
 }
-.lvn-btn:hover { background: var(--state-hover); }
+.lvn-btn:hover { background: var(--state-hover); border-color: var(--color-action); color: var(--color-action); }
 .lvn-btn:active { transform: scale(.97); }
 .lvn-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.lvn-cal-caption { margin: 0 0 var(--space-2); color: var(--ink-secondary); font-size: var(--text-sm); }
+.lvn-cal-caption { margin: 0 0 var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); }
 
 .lvn-range-error {
   display: flex; gap: var(--space-2); align-items: flex-start;
   max-width: var(--measure-read);
-  padding: var(--space-3); border-inline-start: 2px solid var(--error);
-  background: rgba(var(--color-error-rgb), .06);
-  color: var(--ink); font-size: var(--text-sm); line-height: var(--leading-relaxed);
+  padding: var(--space-3);
+  border: 1px solid var(--error-border);
+  border-inline-start: 3px solid var(--color-error);
+  border-radius: var(--radius-control);
+  background: var(--error-bg);
+  color: var(--color-text); font-size: var(--text-sm); line-height: var(--leading-relaxed);
 }
 
 /* Không đổ cột trên màn hẹp: giữ 7 cột, cho khung tự cuộn ngang. */
-.lvn-grid { overflow-x: auto; overscroll-behavior-x: contain; border-block-start: .5px solid var(--line); }
+.lvn-grid { overflow-x: auto; overscroll-behavior-x: contain; border-block-start: 1px solid var(--color-border); }
 .lvn-row { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); min-width: 336px; }
 .lvn-dow {
-  padding: var(--space-1h) var(--space-1); text-align: center;
-  font-size: var(--text-2xs); font-weight: var(--weight-semibold);
-  color: var(--ink-tertiary); text-transform: uppercase;
+  padding: var(--space-2) var(--space-1); text-align: center;
+  font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
 }
 .lvn-dow abbr { text-decoration: none; }
-.lvn-dow.is-weekend { color: var(--ink-secondary); }
+.lvn-dow.is-weekend { color: var(--color-text); }
 
 .lvn-cell {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 56px; padding: var(--space-1);
-  border-block-start: .5px solid var(--line);
-  border-inline-start: .5px solid var(--line);
+  border-block-start: 1px solid var(--color-border);
+  border-inline-start: 1px solid var(--color-border);
   cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  transition: background var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
 }
-.lvn-row > .lvn-cell:last-child { border-inline-end: .5px solid var(--line); }
-.lvn-row:last-child > .lvn-cell { border-block-end: .5px solid var(--line); }
-.lvn-cell.is-blank { cursor: default; background: var(--bg-alt); }
-.lvn-cell:not(.is-blank):hover { background: rgba(var(--color-action-rgb), .06); }
-.lvn-cell:not(.is-blank):active { transform: scale(.95); }
+.lvn-row > .lvn-cell:last-child { border-inline-end: 1px solid var(--color-border); }
+.lvn-row:last-child > .lvn-cell { border-block-end: 1px solid var(--color-border); }
+.lvn-cell.is-blank { cursor: default; background: var(--color-surface-subtle); }
+.lvn-cell:not(.is-blank):hover { background: var(--color-action-surface); }
+.lvn-cell:not(.is-blank):active { transform: scale(.96); }
 .lvn-cell:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.lvn-cell.is-weekend .lvn-num { color: var(--ink-secondary); }
-.lvn-cell.is-today { background: rgba(var(--color-action-rgb), .1); }
+.lvn-cell.is-weekend .lvn-num { color: var(--color-text); }
+.lvn-cell.is-today { background: var(--color-action-surface); }
 .lvn-cell.is-today .lvn-lunar { color: var(--ink-secondary); }
-.lvn-cell.is-selected { box-shadow: inset 0 0 0 2px var(--color-action); }
-.lvn-num { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--ink); }
-.lvn-lunar { font-size: var(--text-2xs); color: var(--ink-tertiary); }
-.lvn-cell.is-first .lvn-lunar { color: var(--error); font-weight: var(--weight-semibold); }
+.lvn-cell.is-selected { outline: 2px solid var(--color-action); outline-offset: -2px; background: var(--color-action-surface); }
+.lvn-num { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.lvn-lunar { font-size: var(--text-2xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.lvn-cell.is-first .lvn-lunar { color: var(--color-error); font-weight: var(--weight-semibold); }
 .lvn-cell.is-full .lvn-lunar { color: var(--harvest-700); font-weight: var(--weight-semibold); }
 .dark .lvn-cell.is-full .lvn-lunar { color: var(--color-material-amber); }
 .lvn-cell.is-first .lvn-lunar::before { content: '•'; margin-inline-end: 1px; }
@@ -855,146 +875,131 @@ useHead(() => ({
 
 .lvn-legend {
   display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4);
-  margin: var(--space-2) 0 0; font-size: var(--text-2xs); color: var(--ink-tertiary);
+  margin: var(--space-3) 0 0; font-size: var(--text-xs); color: var(--color-text-muted);
 }
-.lvn-key-first { color: var(--error); }
+.lvn-key-first { color: var(--color-error); }
 .lvn-key-full { color: var(--harvest-700); }
 .dark .lvn-key-full { color: var(--color-material-amber); }
 .lvn-key-today {
   display: inline-block; width: 10px; height: 10px; vertical-align: -1px;
-  background: rgba(var(--color-action-rgb), .35);
+  background: var(--color-action-surface); border: 1px solid var(--color-action);
 }
 .lvn-legend-note { flex-basis: 100%; }
 
 /* --- Chi tiết ngày: bảng định nghĩa, không phải card --- */
-.lvn-dl { margin: 0; border-block-start: .5px solid var(--line); }
+.lvn-dl { margin: 0; border-block-start: 1px solid var(--color-border); }
 .lvn-dl-row {
   display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: var(--space-3);
-  padding: var(--space-2h) 0; border-block-end: .5px solid var(--line);
+  padding: var(--space-2h) 0; border-block-end: 1px solid var(--color-border);
 }
-.lvn-dl-row dt { color: var(--ink-tertiary); font-size: var(--text-sm); }
-.lvn-dl-row dd { margin: 0; color: var(--ink); }
-.lvn-hint { display: block; margin-top: 2px; color: var(--ink-tertiary); font-size: var(--text-2xs); }
+.lvn-dl-row dt { color: var(--color-text-muted); font-size: var(--text-sm); }
+.lvn-dl-row dd { margin: 0; color: var(--color-text); }
+.lvn-hint { display: block; margin-top: 2px; color: var(--color-text-muted); font-size: var(--text-xs); }
 .lvn-tag {
-  display: inline-block; margin-inline-start: var(--space-1h); padding: 0 var(--space-1h);
-  border: .5px solid var(--line); border-radius: var(--radius-pill, 999px);
-  font-size: var(--text-2xs); color: var(--ink-secondary);
+  display: inline-block; margin-inline-start: var(--space-1h); padding: 1px var(--space-2);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill, 999px);
+  font-size: var(--text-2xs); color: var(--color-text-muted);
 }
-.lvn-tag-first { color: var(--error); border-color: currentColor; }
-.lvn-tag-full { color: var(--color-material-amber); border-color: currentColor; }
+.lvn-tag-first { color: var(--color-error); border-color: currentColor; }
+.lvn-tag-full { color: var(--color-warning); border-color: currentColor; }
 
 /* Wave 7: Open Astronomical Almanac Ledgers — 12 Canh Giờ & 24 Tiết Khí */
 .lvn-hours {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0 var(--space-4); margin: 0; padding: 0; list-style: none;
   counter-reset: lunar-hour;
-  border-block-start: .5px solid var(--line);
+  border-block-start: 1px solid var(--color-border);
 }
 .lvn-hour {
   display: grid; grid-template-columns: 1.5rem 1fr auto; align-items: baseline; gap: var(--space-2);
-  padding: var(--space-1h) 0; border-block-end: .5px solid var(--line);
+  padding: var(--space-2) 0; border-block-end: 1px solid var(--color-border);
   font-size: var(--text-sm);
   counter-increment: lunar-hour;
 }
 .lvn-hour::before {
   content: counter(lunar-hour, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: var(--text-2xs);
-  color: var(--color-material-amber);
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.lvn-hour-range { color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+.lvn-hour-range { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .lvn-hour.is-now { font-weight: var(--weight-semibold); }
 .lvn-hour.is-now .lvn-hour-range { color: var(--color-action); }
 
 /* --- Đổi ngày --- */
 .lvn-convert { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: var(--space-6); }
-.lvn-form { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.lvn-form {
+  display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+}
 .lvn-form .lvn-h3 { margin-top: 0; }
 .lvn-inputs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.lvn-check { display: flex; align-items: center; gap: var(--space-1h); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
-.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px; cursor: pointer; accent-color: var(--color-action); }
+.lvn-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
+.lvn-check input { width: 24px; height: 24px; min-width: 24px; min-height: 24px; position: relative; cursor: pointer; accent-color: var(--color-action); }
+.lvn-check input::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .lvn-check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .lvn-out {
   display: block; width: 100%; padding: var(--space-2h) 0;
-  border-block-start: .5px solid var(--line);
-  font-size: var(--text-lg); color: var(--ink);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--text-lg); color: var(--color-text);
 }
-.lvn-out.is-error { font-size: var(--text-sm); color: var(--error); }
+.lvn-out.is-error { font-size: var(--text-sm); color: var(--color-error); }
 
 /* --- Tiết khí --- */
 .lvn-terms {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0 var(--space-4); margin: 0; padding: 0; list-style: none;
   counter-reset: solar-term;
-  border-block-start: .5px solid var(--line);
+  border-block-start: 1px solid var(--color-border);
 }
 .lvn-term {
-  display: grid; grid-template-columns: 1.5rem auto 1fr; align-items: baseline; gap: var(--space-2); padding: var(--space-1h) 0;
-  border-block-end: .5px solid var(--line); font-size: var(--text-sm);
+  display: grid; grid-template-columns: 1.5rem auto 1fr; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0;
+  border-block-end: 1px solid var(--color-border); font-size: var(--text-sm);
   counter-increment: solar-term;
 }
 .lvn-term::before {
   content: counter(solar-term, decimal-leading-zero);
-  font-family: var(--font-editorial);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: var(--text-2xs);
-  color: var(--color-material-river);
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.lvn-term-date { color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+.lvn-term-date { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .lvn-term.is-current { font-weight: var(--weight-semibold); }
 .lvn-term.is-current .lvn-term-date { color: var(--color-action); }
 
 /* --- Ranh giới trung thực --- */
-.lvn-scope p { max-width: var(--measure-read); color: var(--ink-secondary); line-height: var(--leading-relaxed); }
-.lvn-source { font-size: var(--text-sm); color: var(--ink-tertiary); }
+.lvn-scope p { max-width: var(--measure-read); color: var(--color-text-muted); line-height: var(--leading-relaxed); }
+.lvn-source { font-size: var(--text-sm); color: var(--color-text-muted); }
 
-/* --- Trích dẫn tạp san --- */
-.pull-quote {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem);
-  line-height: var(--leading-snug);
-  color: var(--ink);
-  border-left: 1.5px solid var(--color-material-amber);
-  padding: var(--space-3) 0 var(--space-3) var(--space-4);
-  margin: var(--space-6) 0;
-  background: transparent;
-  border-radius: 0;
-}
-
-.pull-quote cite {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-style: normal;
-  color: var(--ink-secondary);
-  margin-top: var(--space-2);
-}
-
-/* --- Cross links: hàng, không phải card bo tròn --- */
-.lvn-cross-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 var(--space-6); }
+/* --- Cross links --- */
+.lvn-cross-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-3); }
 .lvn-cross-card {
-  display: flex; align-items: center; gap: var(--space-2);
-  padding: var(--space-3) 0; min-height: 44px;
-  border-block-end: .5px solid var(--line); color: var(--ink); text-decoration: none;
-  transition: transform var(--duration-fast) var(--ease-out);
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); min-height: 52px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  color: var(--color-text); text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-ui), background var(--duration-fast) var(--ease-ui);
 }
+.lvn-cross-card:hover { border-color: var(--color-action); }
 .lvn-cross-card:hover strong { text-decoration: underline; }
-.lvn-cross-card:active { transform: translateX(2px); }
 .lvn-cross-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
-.lvn-cross-card small { display: block; color: var(--ink-tertiary); font-size: var(--text-2xs); }
+.lvn-cross-card small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); }
 
 /* --- Khung chờ dựng lịch (chỉ hiện trước khi client tiếp quản) --- */
 .lvn-boot { padding-block: var(--space-8); }
 .lvn-boot-bar { height: 44px; margin-bottom: var(--space-3); background: var(--sk-base); border-radius: var(--radius-control); }
-.lvn-boot-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5px; }
+.lvn-boot-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
 .lvn-boot-grid span { display: block; min-height: 56px; background: var(--sk-base); }
 
 @media (max-width: 640px) {
-  .lvn-head h1 { font-size: var(--text-3xl); }
+  .lvn-cal { padding: var(--space-3); }
   .lvn-cell { min-height: 52px; }
   .lvn-dl-row { grid-template-columns: 1fr; gap: 2px; }
 }
