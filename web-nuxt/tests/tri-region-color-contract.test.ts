@@ -151,17 +151,17 @@ describe('Tri-Region color contract', () => {
     )
   })
 
-  it('uses Warm Editorial surface and focus tokens for homepage search island and hub cards', async () => {
+  it('uses Warm Editorial surface and focus tokens for homepage search island and nearby actions', async () => {
     const css = await readHomeNocturneCss()
     const searchIsland = readCssBlock(css, '.home-hero__search-island {')
     const nearby = readCssBlock(css, '.home .hero-nearby {')
     const nearbyFocus = readCssBlock(css, '.home .hero-nearby:focus-visible {')
-    const hubCard = readCssBlock(css, '.home-hub-card {')
+    const heroCaption = readCssBlock(css, '.home-hero__caption {')
 
     expect(searchIsland).toMatch(/background:\s*var\(--color-surface\)/)
     expect(nearby).toMatch(/color:\s*var\(--color-action\)/)
     expect(nearbyFocus).toMatch(/outline:\s*2px solid var\(--color-focus\)/)
-    expect(hubCard).toMatch(/border:\s*1px solid var\(--color-border\)/)
+    expect(heroCaption).toContain('1px solid')
   })
 
   it('lets a nested neutral material reset an inherited page accent', async () => {
@@ -282,7 +282,7 @@ describe('Tri-Region color contract', () => {
     expect(outputNames).toEqual(expectedNames)
     expect(stdout).toContain('body-light 16.35 7.0')
     expect(stdout).toContain('filled-action-light-srgb 7.86 4.5')
-    expect(stdout).toContain('filled-action-dark-srgb 7.72 4.5')
+    expect(stdout).toContain('filled-action-dark-srgb 8.55 4.5')
   })
 
   it('fails closed when an audited numeric token parses as non-finite', { timeout: contrastSubprocessTimeout }, async () => {

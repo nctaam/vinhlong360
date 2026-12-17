@@ -34,27 +34,59 @@ function firstSentence(s: string): string {
   return (m || t).trim()
 }
 
+function isNoisyProse(s: string): boolean {
+  if (!s) return true
+  const lower = s.toLowerCase()
+  return (
+    lower.includes('được dữ liệu địa bàn ghi nhận')
+    || /\(theo\s+/i.test(s)
+    || /\([^)]{70,}\)/.test(s)
+  )
+}
+
+function cleanNarrativePhrase(s: string): string {
+  return s
+    .replace(/,?\s*được dữ liệu địa bàn ghi nhận\s*/gi, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
 // Many auto-imported summaries are literally "{name} — {address}". The name already
 // shows as the card <h3>, so drop a leading, full-name + separator prefix to avoid the echo.
 function stripLeadingName(teaser: string, name: string): string {
   const nm = (name || '').trim()
   if (!nm || teaser.length <= nm.length) return teaser
   const esc = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const out = teaser.replace(new RegExp('^' + esc + '\\s*[—:·-]\\s*'), '').trim()
+  const out = teaser
+    .replace(new RegExp('^' + esc + '\\s*[—:·-]\\s*', 'i'), '')
+    .replace(new RegExp('^' + esc + '\\s+(?=nằm|tọa lạc|thuộc|chảy|là|có)\\b', 'i'), '')
+    .trim()
   return out || teaser
 }
 
-/** One-line story hook. '' when nothing usable. Provenance-prefixed for product/craft_village. */
-export function entityStoryTeaser(entity: Record<string, any>): string {
+/** One-line story hook. '' when nothing usable. Provenance-prefixed for product/craft_village by default. */
+export function entityStoryTeaser(
+  entity: Record<string, any>,
+  options: { includeProvenancePrefix?: boolean } = {},
+): string {
   const a = entity?.attributes || {}
+  const entityName = (entity?.name || '').toString().trim()
   const rawHook = a.hook || a.highlight || a.famous_for || a.signature_dish || ''
-  let teaser = stripMarkdown((Array.isArray(rawHook) ? rawHook[0] || '' : rawHook).toString())
-  if (!teaser) teaser = firstSentence(entity?.description || '')
-  if (!teaser) teaser = stripMarkdown((entity?.summary || '').toString())
+  let teaser = cleanNarrativePhrase(stripMarkdown((Array.isArray(rawHook) ? rawHook[0] || '' : rawHook).toString()))
+  if (entityName && teaser.toLowerCase() === entityName.toLowerCase()) teaser = ''
+  const cleanSummary = cleanNarrativePhrase(stripMarkdown((entity?.summary || '').toString()))
+  if (!teaser) {
+    const descFirst = cleanNarrativePhrase(firstSentence(entity?.description || ''))
+    teaser = (!descFirst || (isNoisyProse(descFirst) && cleanSummary && !isNoisyProse(cleanSummary)))
+      ? cleanSummary
+      : descFirst
+  }
+  if (!teaser) teaser = cleanSummary
   if (!teaser) return ''
-  teaser = stripLeadingName(teaser, entity?.name || '')
-  // provenance-first (place before price/anything): prefix maker/place if not already named
-  if (PROVENANCE_TYPES.has(entity?.type)) {
+  teaser = stripLeadingName(teaser, entityName)
+  if (entityName && teaser.toLowerCase() === entityName.toLowerCase()) return ''
+  // provenance-first (place before price/anything): prefix maker/place if requested and not already named
+  if (options.includeProvenancePrefix !== false && PROVENANCE_TYPES.has(entity?.type)) {
     const place = (entity?.place_name || entity?.placeName || a.origin || a.maker || '').toString().trim()
     if (place && !teaser.includes(place)) teaser = `${place} — ${teaser}`
   }

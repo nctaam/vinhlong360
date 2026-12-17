@@ -58,14 +58,14 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       expect(showcaseContent).toMatch(/\.home-curated-satellite__link:active/)
     })
 
-    it('enforces min-height >= 44px on pages/index.vue quick links, nearby action, and section see-all links', () => {
+    it('enforces min-height >= 44px on pages/index.vue hero caption, nearby action, and section see-all links', () => {
       const seeAllMatch = homeNocturneCss.match(/\.home-section__head\s+\.see-all\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
       expect(seeAllMatch).not.toBeNull()
       expect(parseInt(seeAllMatch![1], 10)).toBeGreaterThanOrEqual(44)
 
-      const quickLinkMatch = homeNocturneCss.match(/\.hero-quick-link\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(quickLinkMatch).not.toBeNull()
-      expect(parseInt(quickLinkMatch![1], 10)).toBeGreaterThanOrEqual(44)
+      const captionMatch = homeNocturneCss.match(/\.home-hero__caption\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
+      expect(captionMatch).not.toBeNull()
+      expect(parseInt(captionMatch![1], 10)).toBeGreaterThanOrEqual(44)
 
       const heroNearbyMatch = homeNocturneCss.match(/\.home\s+\.hero-nearby\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
       expect(heroNearbyMatch).not.toBeNull()
@@ -108,10 +108,10 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
 
   // ─── STRESS TEST 4: Clean Utility Search-First Hero (No Tidal or Pill Clutter) ───
   describe('Stress Test 4: Clean Utility Search-First Hero (No Tidal or Pill Clutter)', () => {
-    it('verifies pages/index.vue hero uses Search-First Clean Utility layout without tidal clutter', () => {
+    it('verifies pages/index.vue hero uses Search-First Clean Utility layout without tidal or quick-link pill clutter', () => {
       expect(indexContent).not.toContain('hero-cognitive-chip--tide')
       expect(indexContent).toContain('home-hero__search-wrap')
-      expect(indexContent).toContain('hero-quick-index')
+      expect(indexContent).not.toContain('hero-quick-index')
     })
   })
 

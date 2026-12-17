@@ -202,6 +202,12 @@
   justify-content: center;
 }
 
+@media (min-width: 821px) {
+  .public-shell-command-row .auth-user-loading {
+    min-width: 112px;
+  }
+}
+
 .public-shell-command-row .auth-user-name {
   max-width: 10ch;
   overflow: hidden;
@@ -1243,6 +1249,25 @@ html[data-density="compact"] .public-bottom-nav-item {
     }
   }
 
+  /* WCAG 2.2 SC 1.4.10 Reflow at 320px: keep logo + theme + auth + menu inside 296px row */
+  @media (max-width: 374px) {
+    .public-shell-command-row {
+      gap: var(--space-1);
+    }
+
+    .public-shell-command-row .brand .logo {
+      font-size: 1.05rem;
+    }
+
+    .public-shell-command-row .brand .tld {
+      display: none;
+    }
+
+    .public-shell-command-row .auth-area {
+      gap: var(--space-1);
+    }
+  }
+
   .public-shell-catalog {
     position: fixed;
     top: calc(61px + env(safe-area-inset-top, 0px));
@@ -1298,7 +1323,11 @@ html[data-density="compact"] .public-bottom-nav-item {
      Khối này thuần về thanh dưới và phần đệm nội dung dành chỗ cho nó, nên nâng
      ngưỡng không kéo theo quy tắc mobile nào khác. */
   html {
-    scroll-padding-bottom: calc(var(--shell-public-bottom-nav-reserved-height) + var(--space-2));
+    scroll-padding-bottom: calc(var(--shell-public-bottom-nav-reserved-height) + var(--space-3));
+  }
+
+  html:has(.journey-bar) {
+    scroll-padding-bottom: calc(var(--shell-public-bottom-nav-reserved-height) + 56px + var(--space-3));
   }
 
   .public-shell main {
@@ -1361,7 +1390,7 @@ html[data-density="compact"] .public-bottom-nav-item {
   }
 
   .public-shell .site-footer {
-    padding-bottom: calc(var(--space-16) + var(--shell-public-bottom-nav-reserved-height));
+    padding-bottom: calc(var(--space-8) + var(--shell-public-bottom-nav-reserved-height));
   }
 
   body:has(.journey-bar) .public-shell main {
@@ -1369,7 +1398,7 @@ html[data-density="compact"] .public-bottom-nav-item {
   }
 
   body:has(.journey-bar) .public-shell .site-footer {
-    padding-bottom: calc(var(--space-16) + var(--shell-public-bottom-nav-reserved-height) + 56px);
+    padding-bottom: calc(var(--shell-public-bottom-nav-reserved-height) + var(--space-8) + 56px);
   }
 }
 

@@ -93,6 +93,10 @@ select:-webkit-autofill {
    scroll-margin-top chừa chỗ = chiều cao header để phần-tử focus/anchor luôn hiện đủ.
    Dùng :where() để specificity = 0 (không đè scroll-margin riêng nếu có). */
 :root { --header-h: var(--shell-public-header-height, 70px); }
+html {
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  scroll-padding-bottom: calc(var(--shell-public-bottom-nav-reserved-height, 64px) + 1rem);
+}
 :where(a[href], button, input, select, textarea, summary,
        [tabindex]:not([tabindex="-1"]), :target, h2, h3) {
   scroll-margin-top: calc(var(--header-h) + 0.5rem);
@@ -551,6 +555,7 @@ html.js .reveal { opacity: 1; transform: none; }
 
 .footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); min-width: 0; }
 .footer-col { min-width: 0; }
+.footer-col h2,
 .footer-col h4 {
   margin: 0 0 var(--space-2);
   font-size: var(--text-sm);

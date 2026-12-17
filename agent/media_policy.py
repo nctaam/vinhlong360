@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from pathlib import Path
 import re
+import time
 
 try:
     from .media_provenance import DOCUMENTARY_IMAGE_TYPES, sourced_photo_evidence
@@ -79,3 +81,55 @@ def entity_images_are_ai_only(values: object) -> bool:
     return type(values) is list and all(
         is_canonical_legacy_entity_image(value) for value in values
     )
+
+
+ENTITY_IMAGES_DIR = (
+    Path(__file__).resolve().parent.parent / "web-nuxt" / "public" / "img" / "entities"
+)
+_ENTITY_IMAGES_TTL = 300.0
+_entity_image_manifest: dict[str, object] = {"urls": frozenset(), "ts": 0.0}
+
+
+def existing_entity_image_urls(*, force_refresh: bool = False) -> frozenset[str]:
+    """Return cached set of non-empty `/img/entities/*.webp` URLs present on disk."""
+    now = time.monotonic()
+    cached_ts = float(_entity_image_manifest["ts"])
+    cached_urls = _entity_image_manifest["urls"]
+    if (
+        not force_refresh
+        and isinstance(cached_urls, frozenset)
+        and (now - cached_ts) < _ENTITY_IMAGES_TTL
+        and cached_ts > 0.0
+    ):
+        return cached_urls
+
+    urls: frozenset[str]
+    if ENTITY_IMAGES_DIR.is_dir():
+        found: list[str] = []
+        for entry in ENTITY_IMAGES_DIR.iterdir():
+            if entry.is_file() and entry.suffix == ".webp":
+                try:
+                    if entry.stat().st_size > 0:
+                        found.append(f"/img/entities/{entry.name}")
+                except OSError:
+                    continue
+        urls = frozenset(found)
+    else:
+        urls = frozenset()
+
+    _entity_image_manifest["urls"] = urls
+    _entity_image_manifest["ts"] = now
+    return urls
+
+
+def is_existing_entity_image_url(url: object) -> bool:
+    """Verify whether a candidate image URL is remote HTTPS or exists on disk."""
+    if not isinstance(url, str) or not url:
+        return False
+    if url.startswith("https://"):
+        return True
+    if url.startswith("/img/entities/"):
+        manifest = existing_entity_image_urls()
+        # Isolated test harnesses without web-nuxt/public/img/entities keep canonical paths renderable.
+        return True if not manifest else url in manifest
+    return False

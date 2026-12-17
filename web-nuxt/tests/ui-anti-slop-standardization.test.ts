@@ -247,7 +247,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(indexVue).not.toContain('AtmosphereMode')
     expect(indexVue).not.toContain('data-atmosphere')
     expect(indexVue).not.toContain('editorial-italic-accent')
-    expect(indexVue).toContain('<h2 id="home-destinations-title">Điểm đến nổi bật</h2>')
+    expect(indexVue).toContain('<h2 id="home-destinations-title">Điểm đến và Di tích</h2>')
 
     const settingsVue = readWeb('pages/cai-dat.vue')
     expect(settingsVue).not.toContain('Parchment sáng')
@@ -290,8 +290,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
 
     const themeControl = readWeb('components/shell/ThemeModeControl.vue')
-    expect(themeControl).toContain("label: 'Nền sáng mặc định'")
-    expect(themeControl).toContain("label: 'Nền tối'")
+    expect(themeControl).toContain("label: 'Giao diện sáng'")
+    expect(themeControl).toContain("label: 'Giao diện tối'")
     expect(themeControl).not.toContain("label: 'Nocturne'")
 
     const leaderboard = readWeb('pages/bang-xep-hang.vue')
@@ -1606,7 +1606,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const shellCss = readWeb('assets/css/shell.css')
     expect(shellCss).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*?\.public-shell-menu-button\s*\{[\s\S]*?display:\s*inline-flex;/)
     expect(shellCss).toContain('@media (max-width: 1240px) and (min-width: 961px)')
-    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm kiếm…"')
+    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm điểm đến, món ăn, xã, phường…"')
 
     expect(catalogCss).toContain('.catalog-sticky-bar')
     expect(catalogCss).not.toContain('.block .empty-state::before')
@@ -1649,7 +1649,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 1. Shell logo deduplication ("Vĩnh Long 360 - " -> "Vĩnh Long 360.vn"), Vietnamese footer normalization & non-overlapping search
     const layoutVue = readWeb('layouts/default.vue')
     expect(layoutVue).toContain(".replace(/[-–—\\s]+$/g, '')")
-    expect(layoutVue).toContain("link.label.trim().toLowerCase() === 'admin'")
+    expect(layoutVue).toContain('PUBLIC_LEGAL_ROUTES')
     expect(layoutVue).toContain('footerDisclaimer')
     const shellCss = readWeb('assets/css/shell.css')
     expect(shellCss).toMatch(/\.public-shell-search\s+input\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*0;[^}]*box-sizing:\s*border-box;/s)
@@ -1682,7 +1682,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const nocturneCss = readWeb('assets/css/home-nocturne.css')
     expect(nocturneCss).not.toContain('.home-season-row__body::before')
     expect(nocturneCss).not.toContain('.hero-kicker::before')
-    expect(nocturneCss).toContain('.home-bento-1-5')
+    expect(nocturneCss).toContain('.home-bento-1-4')
     expect(readWeb('components/home/HomeCuratedShowcase.vue')).not.toContain('home-curated-showcase__eyebrow')
     const commFeed = readWeb('components/home/HomeCommunityFeed.vue')
     expect(commFeed).toContain('Hướng dẫn cho:')

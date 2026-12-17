@@ -78,6 +78,9 @@ function homeFixture() {
       { id: 'dish-1', name: 'Cá tai tượng chiên xù', attributes: { rating: 4.8, review_count: 12 } },
       { id: 'dish-2', name: 'Bánh xèo hến', attributes: { rating: 4.6, review_count: 8 } },
     ],
+    stays: [
+      { id: 'stay-1', name: 'Homestay Út Trinh', type: 'accommodation', summary: 'Nghỉ giữa vườn cây.' },
+    ],
     itineraries: [{ id: 'plan-1', title: 'Một ngày ven sông' }],
     area_counts: { 'long-ho': 2, 'mang-thit': 1 },
   }
@@ -154,7 +157,7 @@ describe('homepage Search-First Clean Utility v4', () => {
 
   it.each([
     { theme: 'light', canvas: [250, 247, 240, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [255, 255, 255, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [3, 90, 105, 1] as Rgba },
-    { theme: 'dark', canvas: [13, 17, 16, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [20, 25, 24, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [94, 177, 192, 1] as Rgba },
+    { theme: 'dark', canvas: [13, 17, 16, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [20, 25, 24, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [103, 186, 201, 1] as Rgba },
   ])('renders Search-First hero copy cleanly with WCAG AAA contrast in $theme', async ({ theme, canvas, heroBg, islandBg, heroText, action }) => {
     document.documentElement.classList.add(theme)
     stylesheets.push(await installActualHomepageStyles({ srgbFallback: true }))
@@ -174,8 +177,8 @@ describe('homepage Search-First Clean Utility v4', () => {
     const stageBackground = rgba(getComputedStyle(heroStage.element).backgroundColor)
     const islandBackground = rgba(getComputedStyle(searchIsland.element).backgroundColor)
 
-    expect(title.text()).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
-    expect(subtitle.text()).toContain('124 xã, phường tỉnh Vĩnh Long')
+    expect(title.text()).toContain('Cẩm nang du lịch và đặc sản Vĩnh Long')
+    expect(subtitle.text()).toContain('Thông tin 124 xã, phường:')
     expect(rootBackground).toEqual(canvas)
     expect(stageBackground).toEqual(heroBg)
     expect(islandBackground).toEqual(islandBg)
@@ -211,12 +214,8 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.get('.hero-search')).toBeTruthy()
     expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
-    expect(wrapper.get('.hero-quick-index').findAll('a').map(link => link.attributes('href'))).toEqual([
-      '/ban-do?near=1',
-      '/theo-mua',
-      '/ocop',
-      '/danh-ba',
-    ])
+    expect(wrapper.find('.hero-quick-index').exists()).toBe(false)
+    expect(wrapper.get('.hero-nearby').attributes('href')).toBe('/ban-do?near=1')
   })
 
   it('shows homepage empty state recovery action when catalog lists are empty', async () => {
@@ -227,6 +226,7 @@ describe('homepage Search-First Clean Utility v4', () => {
         experiences: [],
         products: [],
         top_dishes: [],
+        stays: [],
         itineraries: [],
         upcoming_events: [],
         area_counts: {},
@@ -242,7 +242,7 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.get('[data-empty-state] a[href="/du-lich"]').text()).toContain('Khám phá điểm đến')
   })
 
-  it('renders 4-block structure without legacy EntityFeature, StorySpread, AEO plaque, or community blocks', async () => {
+  it('renders 4-block structure without legacy EntityFeature, StorySpread, AEO plaque, hubs, or community blocks', async () => {
     mockHomepageApi()
     const wrapper = await mountSuspended(HomePage, { global: { stubs: pageStubs } })
     wrappers.push(wrapper)
@@ -251,16 +251,18 @@ describe('homepage Search-First Clean Utility v4', () => {
     expect(wrapper.find('[data-existing-entity-feature]').exists()).toBe(false)
     expect(wrapper.find('[data-existing-story-spread]').exists()).toBe(false)
     expect(wrapper.find('[data-home-aeo-plaque]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="context"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="hubs"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="community"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="for-you"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="live-context"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="events-craft"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="utilities"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="wards"]').exists()).toBe(false)
-    expect(wrapper.findAll('.home-hub-card')).toHaveLength(4)
+    expect(wrapper.findAll('.home-hub-card')).toHaveLength(0)
   })
 
-  it('preserves the stable 7-section order across dark and light modes', async () => {
+  it('preserves the stable 5-section order across dark and light modes', async () => {
     mockHomepageApi()
 
     document.documentElement.classList.add('dark')
@@ -277,9 +279,7 @@ describe('homepage Search-First Clean Utility v4', () => {
     await nextTick()
     expect(sectionOrder()).toEqual(darkOrder)
     expect(darkOrder).toEqual([
-      'context',
       'editorial-lead',
-      'hubs',
       'destinations',
       'cuisine',
       'ocop',

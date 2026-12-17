@@ -122,6 +122,9 @@ function homeFixture() {
     top_dishes: [
       { id: 'dish-1', name: 'Bún nước lèo Trà Vinh', type: 'dish', summary: 'Đặc sản ẩm thực.' },
     ],
+    stays: [
+      { id: 'stay-1', name: 'Nhà vườn Cù Lao An Bình', type: 'accommodation', summary: 'Nghỉ giữa vườn cây.' },
+    ],
     itineraries: [],
     area_counts: { 'long-ho': 1 },
   }
@@ -155,16 +158,10 @@ function catalogFixture() {
 }
 
 describe('Clean Utility v4.0 public discovery composition', () => {
-  it('orders homepage context, search-first hero, visual hubs, and 4 independent bentre-style domain blocks cleanly', async () => {
+  it('orders search-first hero and 4 distinct bentre-style domain blocks cleanly without redundant hubs/context strips', async () => {
     apiFetchMock.mockImplementation((url: unknown) => {
       const path = String(url)
       if (path === '/api/homepage') return Promise.resolve(homeFixture())
-      if (path.startsWith('/api/entities?type=accommodation')) {
-        return Promise.resolve({
-          entities: [{ id: 'stay-1', name: 'Nhà vườn Cù Lao An Bình', type: 'accommodation', summary: 'Nghỉ giữa vườn cây.' }],
-          total: 1,
-        })
-      }
       if (path.startsWith('/api/entities?')) return Promise.resolve({ entities: [] })
       return Promise.resolve({})
     })
@@ -178,9 +175,7 @@ describe('Clean Utility v4.0 public discovery composition', () => {
       .map(node => node.attributes('data-home-section'))
 
     expect(anatomy).toEqual([
-      'context',
       'editorial-lead',
-      'hubs',
       'destinations',
       'cuisine',
       'ocop',
@@ -188,14 +183,17 @@ describe('Clean Utility v4.0 public discovery composition', () => {
     ])
     expect(wrapper.findAll('[data-legacy-media-feature]')).toHaveLength(0)
     expect(wrapper.find('.spot-visual').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="context"]').exists()).toBe(false)
+    expect(wrapper.find('[data-home-section="hubs"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="live-context"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="events-craft"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="utilities"]').exists()).toBe(false)
     expect(wrapper.find('[data-home-section="wards"]').exists()).toBe(false)
 
-    const hubLinks = wrapper.get('[data-home-section="hubs"] .home-hub-grid').findAll('a')
-    expect(hubLinks).toHaveLength(4)
-    expect(hubLinks.every(link => /^\/(?!\/)/.test(link.attributes('href') || ''))).toBe(true)
+    const sectionLinks = wrapper.findAll('.home-section__head a.see-all')
+    expect(sectionLinks).toHaveLength(4)
+    expect(sectionLinks.every(link => /^\/(?!\/)/.test(link.attributes('href') || ''))).toBe(true)
+    expect(wrapper.find('.hero-quick-index').exists()).toBe(false)
   })
 
   it('keeps degraded homepage data free of fabricated metrics', async () => {

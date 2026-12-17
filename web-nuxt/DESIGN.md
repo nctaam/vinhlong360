@@ -97,13 +97,12 @@ radii:
 ## 4. Kiến Trúc Màn Hình Trọng Tâm
 
 1. **Thanh đầu trang viên thuốc & Chân trang (`layouts/default.vue`):**
-   - Header 1 hàng (`68px`, khung `1280px`) gồm thương hiệu `vinhlong360.vn` (`Lora`), cụm điều hướng viên thuốc (`.public-shell-nav-capsule`) bọc 5 mục chính (`Khám phá`, `Điểm đến`, `Ẩm thực & OCOP`, `Lịch trình`, `Bản đồ`) và nút `Tiện ích` (`/theo-mua`, `/le-hoi`, `/danh-ba`, `/lich-van-nien`, `/tuyen-duong`), thanh tìm kiếm pill (`>= 44px`, `⌘K`), nút chuyển sáng/tối, trợ năng và đăng nhập/tài khoản.
-   - Footer chuẩn 3 cột gọn (`Khám phá`, `Tiện ích & Bản đồ`, `Thông tin & Hỗ trợ`) trên nền cát ấm `#F3EDE2` (sáng) kèm vùng chạm liên kết `>= 44px`, kết thúc bằng hàng bản quyền, lưu ý tham khảo và liên kết pháp lý/quản trị.
-   - Thanh điều hướng đáy di động (`PublicBottomNav.vue`) gồm 5 lối vào trực tiếp (`Trang chủ`, `Du lịch`, `Địa điểm`, `Bản đồ`, `Cá nhân`), vùng chạm `>= 48px` (`52px`), tách lớp rõ với nút trợ lý AI và thanh hành động trang chi tiết.
-2. **Trang chủ ảnh khung lớn & Portal (`pages/index.vue`):**
-   - Khối 1: Khung ảnh lớn bo góc `24px` (`.home-hero-stage`) cùng lớp phủ tối đa tầng đảm bảo tương phản chữ trắng, tiêu đề `Lora`, mô tả 1 dòng, thanh tìm kiếm nổi + `Tìm quanh tôi`, lối tắt tra cứu nhanh và nhãn điểm đến tiêu biểu.
-   - Khối 2: 4 thẻ Cửa ngõ thị giác (`Điểm đến & Di tích`, `Ẩm thực`, `Đặc sản OCOP`, `Lưu trú`).
-   - Khối 3: Dải ngữ cảnh `Lúc này ở Vĩnh Long` + Điểm nổi bật theo 4 tab chuyển nhanh + Sự kiện & Làng nghề + Dải tiện ích & 124 xã, phường.
+   - Header 1 hàng (`68px`, khung `1280px`) gồm thương hiệu `vinhlong360.vn` (`Lora`), cụm điều hướng viên thuốc (`.public-shell-nav-capsule`) bọc 5 mục chính (`Du lịch`, `Địa điểm`, `Ẩm thực và OCOP`, `Lịch trình`, `Bản đồ`) và nút `Tiện ích` (`/theo-mua`, `/le-hoi`, `/danh-ba`, `/lich-van-nien`, `/tuyen-duong`), thanh tìm kiếm pill (`>= 44px`, `/`), nút chuyển sáng/tối, hiển thị cỡ chữ và đăng nhập/tài khoản, không tràn ngang ở reflow `320px`.
+   - Footer chuẩn 3 cột (`Khám phá`, `Bản đồ và Tiện ích`, `Hỗ trợ`) trên nền cát ấm `#F3EDE2` (sáng) kèm vùng chạm liên kết `>= 44px`, kết thúc bằng hàng bản quyền, lưu ý tham khảo và liên kết pháp lý công khai (`Bảo mật`, `Điều khoản`).
+   - Thanh điều hướng đáy di động (`PublicBottomNav.vue`) gồm 5 lối vào trực tiếp (`Trang chủ`, `Du lịch`, `Địa điểm`, `Bản đồ`, `Tài khoản`), vùng chạm `>= 48px` (`52px`), tách lớp rõ với nút trợ lý AI và thanh hành động trang chi tiết.
+2. **Trang chủ tối giản v8 & 4 khối chuyên mục (`pages/index.vue`):**
+   - Khối 1: Khung ảnh lớn bo góc `24px` (`.home-hero-stage`) cùng lớp phủ tối đa tầng đảm bảo tương phản chữ trắng, tiêu đề `Lora`, mô tả 1 dòng, thanh tìm kiếm nổi + `Gần bạn` (không gắn các pill lối tắt thừa bên trong khung ảnh), và nhãn điểm đến tiêu biểu khác thực thể đầu khối 2.
+   - 4 khối chuyên mục độc lập nối tiếp với 4 hình học lưới khác biệt (tổng 16 thẻ `EntityCard` ở chế độ `surface="home"` ẩn chrome thừa, nút lưu dịu nền trên ảnh, thứ tự Tab đi qua tên thẻ trước nút lưu): **Điểm đến và Di tích** (Bento `1+4` trên lưới 4 cột), **Món ngon và Quán ăn** (Split `1+3`), **Đặc sản OCOP** (Grid 4 cột), **Nơi lưu trú** (Trio 3 cột tỷ lệ `16:10`), kèm 1 dòng chú thích nguồn ảnh tách viền mỏng ở cuối trang.
 3. **Banner danh mục cát ấm & Lưới tiêu điểm `2:1` (`Catalog` & `EntityCard`):**
    - Mọi trang danh mục dùng cấu trúc: **Breadcrumb -> Banner cát ấm bo `24px` (H1 `Lora` + mô tả) -> Thanh lọc pill cố định khi cuộn -> Lưới kết quả có thẻ tiêu điểm đầu `2:1` trên màn hình lớn + Phân trang SSR `12/24`**.
    - `EntityCard.vue` hiển thị 3 tầng cân bằng: ảnh `4:3` (tối đa 1 nhãn và nút lưu `>= 44px`), tiêu đề `Lora` + địa điểm, trích đoạn 1 dòng và chân thẻ có dấu chỉ `Chi tiết ->`.

@@ -284,6 +284,9 @@ class HomepageResponse(ApiModel):
     experiences: list = []
     products: list = []
     top_dishes: list = []
+    stays: list = []
+    stays_total: int | None = None
+    hero_showcase: dict | None = None
     trending: list = []
     itineraries: list = []
     upcoming_events: list = []

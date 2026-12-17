@@ -23,7 +23,7 @@ const items = [
   { to: '/du-lich', label: 'Du lịch', icon: 'compass' },
   { to: '/dia-diem', label: 'Địa điểm', icon: 'pin' },
   { to: '/ban-do', label: 'Bản đồ', icon: 'map' },
-  { to: '/tai-khoan', label: 'Cá nhân', icon: 'user' },
+  { to: '/tai-khoan', label: 'Tài khoản', icon: 'user' },
 ] as const
 
 function isActive(path: string) {

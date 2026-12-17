@@ -5,18 +5,18 @@ import { resolve } from 'node:path'
 describe('Home Utility Strip and Category Tabs', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
-  it('contains hub card hover styles and prunes dead category-index shadows', () => {
-    expect(homeCss).toContain('.home-hub-card:hover')
+  it('contains hero caption and nearby hover styles and prunes dead category-index shadows', () => {
+    expect(homeCss).toContain('.home-hero__caption:hover')
     expect(homeCss).not.toContain('--shadow-card-hover')
   })
 
-  it('enforces fast ease-out transitions and reduced-motion guards on utility cards', () => {
+  it('enforces fast ease-out transitions and reduced-motion guards on hero actions', () => {
     expect(homeCss).toContain('var(--duration-fast) var(--ease-out)')
     expect(homeCss).toContain('@media (prefers-reduced-motion: reduce)')
   })
 
-  it('enforces focus-visible ring and 44px touch targets on hub links and section see-all links', () => {
-    expect(homeCss).toMatch(/\.home-hub-card:focus-visible/)
+  it('enforces focus-visible ring and 44px touch targets on hero nearby and section see-all links', () => {
+    expect(homeCss).toMatch(/\.home\s+\.hero-nearby:focus-visible/)
     expect(homeCss).toMatch(/\.home-section__head\s+\.see-all:focus-visible/)
     expect(homeCss).toMatch(/\.home-section__head\s+\.see-all\s*\{[^}]*min-height:\s*44px/)
   })

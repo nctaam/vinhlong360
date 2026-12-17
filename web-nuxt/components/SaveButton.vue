@@ -1,6 +1,6 @@
 <template>
   <button type="button"
-    :class="['save-btn', { saved: saved, 'save-btn-sm': size === 'sm', 'save-pop': popping }]"
+    :class="['save-btn', { saved: saved, 'save-btn-sm': size === 'sm', 'save-btn--subtle': subtle, 'save-pop': popping }]"
     :title="actionLabel"
     :aria-label="actionLabel"
     :aria-pressed="saved"
@@ -25,6 +25,7 @@ const props = defineProps<{
   entity: Record<string, any>
   size?: 'sm' | 'md'
   showLabel?: boolean
+  subtle?: boolean
 }>()
 
 const { isSaved, toggle } = useFavorites()
@@ -82,6 +83,27 @@ function onToggle() {
 }
 
 .save-btn-sm { padding: var(--space-1) var(--space-2); min-height: 44px; min-width: 44px; font-size: var(--text-xs); }
+
+.save-btn--subtle {
+  background: rgba(var(--nocturne-ink-rgb), 0.68);
+  color: var(--text-on-dark);
+  border-color: rgba(var(--white-rgb), 0.24);
+}
+.save-btn--subtle:hover {
+  background: rgba(var(--nocturne-ink-rgb), 0.82);
+  color: var(--text-on-dark);
+  border-color: var(--text-on-dark);
+}
+.save-btn--subtle:focus-visible {
+  outline: 2px solid var(--text-on-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(var(--nocturne-ink-rgb), 0.88);
+}
+.save-btn--subtle.saved {
+  background: var(--color-surface);
+  color: var(--save-red);
+  border-color: color-mix(in srgb, var(--save-red) 35%, var(--line));
+}
 
 .save-icon {
   width: 18px; height: 18px; flex-shrink: 0;

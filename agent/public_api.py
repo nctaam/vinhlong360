@@ -99,10 +99,12 @@ else:
 
 if __package__:
     from .launch_evidence import current_policy_evidence
+    from .media_policy import is_existing_entity_image_url
     from .province_config import load_province_config
     from .profile_access import resolve_profile_access
 else:
     from launch_evidence import current_policy_evidence  # noqa: F401  (be mat va cua test — mien entity sang goi rieng 2026-08-28)
+    from media_policy import is_existing_entity_image_url
     from province_config import load_province_config
     from profile_access import resolve_profile_access
 
@@ -2000,16 +2002,73 @@ def _resolve_seasonal_tagline(month: int) -> str:
     return seasonal_tagline
 
 
+_HOMEPAGE_VISUAL_EXCLUDE_IDS = frozenset({
+    "bao-tang-vinh-long",
+    "tom-su-nuong-than-binh-dai",
+    "ca-lang-ho-nhung-giam",
+    "khach-san-kim-chi-hoang-gia",
+})
+
+
+def _homepage_visual_allowed(pool: list[dict]) -> list[dict]:
+    """Lọc tạm các thực thể ảnh lệch ngữ cảnh trên trang chủ khi còn ứng viên khác."""
+    filtered = [e for e in pool if e.get("id") not in _HOMEPAGE_VISUAL_EXCLUDE_IDS]
+    return filtered or pool
+
+
+def _entity_has_disk_image(entity: dict) -> bool:
+    descriptors = _project_public_entity_media(entity, limit=1)["image_descriptors"]
+    return any(is_existing_entity_image_url(d.get("url")) for d in descriptors)
+
+
+def _disk_media_score_key(entity: dict) -> tuple[int, float]:
+    """Ưu tiên thực thể có ảnh .webp tồn tại trên đĩa trước khi xếp theo _score."""
+    return (int(_entity_has_disk_image(entity)), entity.get("_score", 0))
+
+
+def _dish_rating_key(entity: dict) -> tuple[int, float, int]:
+    """Xếp hạng món ăn: có ảnh trên đĩa → điểm rating → số lượt đánh giá."""
+    attrs = entity.get("attributes") or {}
+    return (
+        int(_entity_has_disk_image(entity)),
+        attrs.get("rating", 0),
+        attrs.get("review_count", 0),
+    )
+
+
+def _is_rated_dish(entity: dict) -> bool:
+    """Kiểm tra món ăn đủ rating số thực và tối thiểu 3 lượt đánh giá."""
+    attrs = entity.get("attributes") or {}
+    return (
+        entity.get("type") == "dish"
+        and isinstance(attrs.get("rating"), (int, float))
+        and attrs.get("review_count", 0) >= 3
+    )
+
+
+def _backfill_top_dishes(public: list[dict], picked: list[dict]) -> list[dict]:
+    """Bù đủ tối đa 6 mục ẩm thực từ dish/restaurant/cafe khi thiếu món đạt ngưỡng."""
+    picked_ids = {e.get("id") for e in picked if e.get("id")}
+    raw_fallback = sorted(
+        (
+            e for e in public
+            if e.get("type") in ("dish", "restaurant", "cafe")
+            and e.get("id") not in picked_ids
+        ),
+        key=_disk_media_score_key,
+        reverse=True,
+    )
+    clean_fallback = [e for e in raw_fallback if e.get("id") not in _HOMEPAGE_VISUAL_EXCLUDE_IDS]
+    fallback = clean_fallback or ([] if picked else raw_fallback)
+    return _dedup_by_name(picked + fallback, limit=6)
+
+
 def _select_top_dishes(public: list[dict]) -> list[dict]:
-    dishes_pool = [e for e in public
-                   if e["type"] == "dish"
-                   and isinstance((e.get("attributes") or {}).get("rating"), (int, float))
-                   and (e.get("attributes") or {}).get("review_count", 0) >= 3]
-    dishes_pool.sort(key=lambda e: (
-        (e.get("attributes") or {}).get("rating", 0),
-        (e.get("attributes") or {}).get("review_count", 0),
-    ), reverse=True)
-    return _dedup_by_name(dishes_pool, limit=6)
+    dishes_pool = _homepage_visual_allowed(
+        sorted((e for e in public if _is_rated_dish(e)), key=_dish_rating_key, reverse=True)
+    )
+    picked = _dedup_by_name(dishes_pool, limit=6)
+    return picked if len(picked) >= 4 else _backfill_top_dishes(public, picked)
 
 
 _TRENDING_ENTITY_KEYS = ("id", "name", "type", "summary", "images", "place_name", "place_area")
@@ -2357,6 +2416,61 @@ def _build_masthead(now_vn: datetime) -> dict:
     }
 
 
+def _hero_showcase_key(entity: dict) -> tuple[int, int, int, float]:
+    """Ưu tiên ảnh hero có .webp trên đĩa, không phải làng nghề/OCOP và điểm cao."""
+    return (
+        int(_entity_has_disk_image(entity)),
+        int(entity.get("type") != "craft_village"),
+        int(not is_ocop_certified(entity)),
+        entity.get("_score", 0),
+    )
+
+
+def _bento_lead_id(experiences: list[dict]) -> str | None:
+    """Lấy id thẻ mở đầu khối Bento Điểm đến & Di tích để tránh trùng với ảnh Hero."""
+    for entity in experiences:
+        if not is_ocop_certified(entity) and entity.get("type") != "craft_village":
+            return entity.get("id")
+    return experiences[0].get("id") if experiences else None
+
+
+def _project_homepage_lead(entity: dict | None) -> dict | None:
+    """Chuẩn hóa media descriptor và gỡ _score nội bộ khỏi thực thể dẫn trang chủ."""
+    if not entity:
+        return None
+    return _project_public_entity_media({k: v for k, v in entity.items() if k != "_score"})
+
+
+def _select_hero_showcase(tourism: list[dict], experiences: list[dict]) -> dict | None:
+    """Chọn thực thể minh họa Hero sao cho tách biệt với thẻ đầu của Bento Điểm đến."""
+    lead_id = _bento_lead_id(experiences)
+    candidates = _homepage_visual_allowed(sorted(
+        (e for e in tourism if e.get("id") != lead_id),
+        key=_hero_showcase_key,
+        reverse=True,
+    ))
+    chosen = candidates[0] if candidates else next(
+        (e for e in experiences if e.get("id") != lead_id),
+        None,
+    )
+    return _project_homepage_lead(chosen)
+
+
+def _pick_homepage_pools(
+    public: list[dict], exclude_ids: set[str]
+) -> tuple[list[dict], list[dict], list[dict], int, list[dict], int]:
+    """Chọn các nhóm du lịch, đặc sản OCOP và nơi lưu trú ưu tiên thực thể có ảnh đĩa."""
+    tourism = _homepage_visual_allowed(
+        sorted((e for e in public if e["type"] in _TOURISM_TYPES), key=_disk_media_score_key, reverse=True)
+    )
+    experiences = _diverse_pick(tourism, max_per_type=2, max_per_area=4, limit=8, exclude_ids=exclude_ids)
+    products_pool = sorted((e for e in public if e["type"] == "product"), key=_disk_media_score_key, reverse=True)
+    products = _dedup_by_name(products_pool, limit=8)
+    stays_all = sorted((e for e in public if e.get("type") == "accommodation"), key=_disk_media_score_key, reverse=True)
+    stays = _dedup_by_name(_homepage_visual_allowed(stays_all), limit=6)
+    return tourism, experiences, products, len(products_pool), stays, len(stays_all)
+
+
 async def _build_homepage_payload(month: int) -> dict:
     all_ents = await asyncio.to_thread(
         db.list_entities, limit=_FULL_SCAN_LIMIT, offset=0, public_only=True)
@@ -2389,16 +2503,9 @@ async def _build_homepage_payload(month: int) -> dict:
     upcoming_ids = {e["id"] for e in upcoming_events}
     exclude_from_exp = seasonal_ids | upcoming_ids
 
-    # Experiences: tourism types, diverse, excluding seasonal + upcoming event dupes
-    tourism = [e for e in public if e["type"] in _TOURISM_TYPES]
-    tourism.sort(key=lambda e: e.get("_score", 0), reverse=True)
-    experiences = _diverse_pick(tourism, max_per_type=2, max_per_area=4, limit=8,
-                                exclude_ids=exclude_from_exp)
-
-    # Products fallback (when seasonal is empty)
-    products_pool = [e for e in public if e["type"] == "product"]
-    products_pool.sort(key=lambda e: e.get("_score", 0), reverse=True)
-    products = _dedup_by_name(products_pool, limit=8)
+    tourism, experiences, products, products_total, stays, stays_total = _pick_homepage_pools(
+        public, exclude_from_exp
+    )
 
     # Itineraries: score by seasonal relevance + area diversity
     all_itineraries = await asyncio.to_thread(db.list_itineraries)
@@ -2414,7 +2521,7 @@ async def _build_homepage_payload(month: int) -> dict:
     # Top dishes by rating (social proof for "Tinh hoa" section)
     top_dishes = _select_top_dishes(public)
 
-    _finalize_homepage_sections([seasonal, experiences, products, top_dishes], upcoming_events)
+    _finalize_homepage_sections([seasonal, experiences, products, top_dishes, stays], upcoming_events)
 
     # Trending: entities with highest chat/search hit counts
     trending = await asyncio.to_thread(_build_homepage_trending, public)
@@ -2422,7 +2529,7 @@ async def _build_homepage_payload(month: int) -> dict:
     # Tin chính đặc sản: loại trùng seasonal[] và upcoming_events[] để mục này
     # không nói lại thứ vừa hiện ngay trên nó.
     product_lead = _select_product_lead(public, month, exclude_ids=seasonal_ids | upcoming_ids)
-    products_total = sum(1 for e in public if e.get("type") == "product")
+    hero_showcase = _select_hero_showcase(tourism, experiences)
 
     (
         seasonal,
@@ -2431,6 +2538,7 @@ async def _build_homepage_payload(month: int) -> dict:
         top_dishes,
         trending,
         upcoming_events,
+        stays,
     ) = _project_public_entity_media_sections(
         seasonal,
         experiences,
@@ -2438,6 +2546,7 @@ async def _build_homepage_payload(month: int) -> dict:
         top_dishes,
         trending,
         upcoming_events,
+        stays,
     )
     _mark_signal_lead(upcoming_events, seasonal)
 
@@ -2446,6 +2555,9 @@ async def _build_homepage_payload(month: int) -> dict:
         "experiences": experiences,
         "products": products,
         "top_dishes": top_dishes,
+        "stays": stays,
+        "stays_total": stays_total,
+        "hero_showcase": hero_showcase,
         "trending": trending,
         "itineraries": itineraries,
         "stats": stats,
@@ -2454,9 +2566,7 @@ async def _build_homepage_payload(month: int) -> dict:
         "upcoming_events": upcoming_events,
         "seasonal_tagline": seasonal_tagline,
         "masthead": _build_masthead(_today_vietnam()),
-        "product_lead": _project_public_entity_media(
-            {k: v for k, v in product_lead.items() if k != "_score"}
-        ) if product_lead else None,
+        "product_lead": _project_homepage_lead(product_lead),
         "products_total": products_total,
     }
 

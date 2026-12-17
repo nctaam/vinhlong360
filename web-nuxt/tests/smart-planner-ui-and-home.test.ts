@@ -56,12 +56,12 @@ describe('Wave 15-16 Smart Planner UI, Home Upgrades & Map Sync Contract', () =>
     expect(banDo).toContain('routeStopsIds')
   })
 
-  it('adds showcase category tabs and Cmd+K search shortcut cleanly', () => {
+  it('adds showcase category tabs and cross-platform search shortcut cleanly', () => {
     const showcase = doc('components/home/HomeCuratedShowcase.vue')
     const layoutVue = doc('layouts/default.vue')
     expect(showcase).toContain('SHOWCASE_TABS')
     expect(showcase).toContain('selectShowcaseTab')
-    expect(layoutVue).toContain('shortcut-hint="⌘K"')
+    expect(layoutVue).toContain('shortcut-hint="/"')
     expect(layoutVue).toContain("e.key.toLowerCase() === 'k'")
   })
 })

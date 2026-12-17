@@ -8,14 +8,12 @@
       `flow-${tide.waterFlowState}`
     ]"
   >
-    <a href="#main-content" class="skip-link">Bỏ qua điều hướng</a>
+    <a href="#main-content" class="skip-link">Vào nội dung chính</a>
     <div class="public-shell-chrome" :class="{ scrolled: topbarScrolled, 'is-home-page': route.path === '/' }">
       <div
         class="sr-only"
         data-public-context-line
         :data-location-mode="envelope.location.mode"
-        role="region"
-        aria-label="Ngữ cảnh địa bàn"
       >
         {{ PROVINCE_CONFIG.identity.provinceFullName }}
       </div>
@@ -83,7 +81,7 @@
           </div>
 
           <search class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
-            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm kiếm…" shortcut-hint="⌘K" />
+            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm điểm đến, món ăn, xã, phường…" shortcut-hint="/" />
           </search>
 
           <div class="auth-area">
@@ -168,7 +166,7 @@
           </div>
           <div class="footer-nav" aria-label="Liên kết chuyên mục">
             <section v-for="col in footerColumns" :key="col.title" class="footer-col">
-              <h4>{{ col.title }}</h4>
+              <h2 class="footer-col-title">{{ col.title }}</h2>
               <nav :aria-label="col.title">
                 <NuxtLink v-for="link in col.links" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
               </nav>
@@ -238,8 +236,8 @@ onMounted(() => {
 
 const DEFAULT_NAV_GROUPS: Array<{ label: string; to?: string; children?: { to: string; label: string }[] }> = [
   { label: 'Khám phá', children: [
-    { to: '/dia-diem', label: 'Tất cả địa điểm' },
-    { to: '/du-lich', label: 'Du lịch & trải nghiệm' },
+    { to: '/dia-diem', label: 'Địa điểm' },
+    { to: '/du-lich', label: 'Du lịch' },
     { to: '/luu-tru', label: 'Lưu trú' },
     { to: '/theo-mua', label: 'Đặc sản theo mùa' },
     { to: '/ban-do', label: 'Bản đồ' },
@@ -266,9 +264,9 @@ const DEFAULT_NAV_GROUPS: Array<{ label: string; to?: string; children?: { to: s
 ]
 const navGroups = computed(() => ss('navigation.nav_groups', DEFAULT_NAV_GROUPS) as typeof DEFAULT_NAV_GROUPS)
 const primaryNavItems = [
-  { to: '/du-lich', label: 'Khám phá' },
-  { to: '/dia-diem', label: 'Điểm đến' },
-  { to: '/am-thuc', label: 'Ẩm thực & OCOP' },
+  { to: '/du-lich', label: 'Du lịch' },
+  { to: '/dia-diem', label: 'Địa điểm' },
+  { to: '/am-thuc', label: 'Ẩm thực và OCOP' },
   { to: '/lich-trinh', label: 'Lịch trình' },
   { to: '/ban-do', label: 'Bản đồ' },
 ] as const
@@ -276,9 +274,9 @@ const primaryNavItems = [
 const utilityNavItems = [
   { to: '/theo-mua', label: 'Đặc sản theo mùa', desc: 'Mùa trái cây và lễ hội theo tháng', icon: 'calendar' },
   { to: '/le-hoi', label: 'Lễ hội truyền thống', desc: 'Sự kiện văn hóa tiêu biểu', icon: 'lantern' },
-  { to: '/danh-ba', label: 'Danh bạ 124 xã, phường', desc: 'Tra cứu đơn vị hành chính mới', icon: 'book' },
+  { to: '/danh-ba', label: 'Danh bạ 124 xã, phường', desc: 'Thông tin trụ sở và địa bàn hành chính', icon: 'book' },
   { to: '/lich-van-nien', label: 'Lịch vạn niên', desc: 'Âm lịch và ngày lễ địa phương', icon: 'clock' },
-  { to: '/tuyen-duong', label: 'Tuyến đường gợi ý', desc: 'Cung đường tham quan kết nối', icon: 'route' },
+  { to: '/tuyen-duong', label: 'Tuyến đường gợi ý', desc: 'Tuyến tham quan liên vùng', icon: 'route' },
 ] as const
 
 const utilitiesOpen = ref(false)
@@ -313,11 +311,16 @@ function isPrimaryActive(path: string) {
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 
-const footerColumns = [
+interface FooterColumn {
+  title: string
+  links: Array<{ to: string; label: string }>
+}
+
+const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Khám phá',
     links: [
-      { to: '/du-lich', label: 'Du lịch & trải nghiệm' },
+      { to: '/du-lich', label: 'Du lịch' },
       { to: '/dia-diem', label: 'Địa điểm' },
       { to: '/am-thuc', label: 'Ẩm thực' },
       { to: '/ocop', label: 'Đặc sản OCOP' },
@@ -325,7 +328,7 @@ const footerColumns = [
     ],
   },
   {
-    title: 'Tiện ích & Bản đồ',
+    title: 'Bản đồ và Tiện ích',
     links: [
       { to: '/ban-do', label: 'Bản đồ địa điểm' },
       { to: '/lich-trinh', label: 'Lịch trình gợi ý' },
@@ -335,36 +338,61 @@ const footerColumns = [
     ],
   },
   {
-    title: 'Thông tin & Hỗ trợ',
+    title: 'Hỗ trợ',
     links: [
       { to: '/tuyen-duong', label: 'Tuyến đường gợi ý' },
       { to: '/lich-van-nien', label: 'Lịch vạn niên' },
       { to: '/da-luu', label: 'Đã lưu' },
       { to: '/huong-dan', label: 'Hướng dẫn sử dụng' },
+      { to: '/gioi-thieu', label: 'Về chúng tôi' },
       { to: '/lien-he', label: 'Liên hệ' },
     ],
   },
-] as const
+]
 
+function normalizeFooterLabel(label: string): string {
+  return String(label || '')
+    .replace(/\s*&\s*/g, ' và ')
+    .replace(/^Du lịch\s+và\s+trải nghiệm$/i, 'Du lịch')
+    .trim()
+}
+
+const footerColumns = computed<FooterColumn[]>(() => {
+  const configured = ss<FooterColumn[]>('footer.columns', DEFAULT_FOOTER_COLUMNS)
+  if (!Array.isArray(configured) || !configured.length) return DEFAULT_FOOTER_COLUMNS
+  const cols = configured
+    .map(col => ({
+      title: normalizeFooterLabel(col?.title || ''),
+      links: Array.isArray(col?.links)
+        ? col.links
+            .filter(l => l && l.to && l.to !== '/admin')
+            .map(l => ({ to: l.to, label: normalizeFooterLabel(l.label || '') }))
+        : [],
+    }))
+    .filter(col => col.title && col.links.length)
+  return cols.length ? cols : DEFAULT_FOOTER_COLUMNS
+})
+
+const PUBLIC_LEGAL_ROUTES = new Set(['/chinh-sach-bao-mat', '/dieu-khoan-su-dung'])
 const DEFAULT_FOOTER_LEGAL = [
-  { to: '/gioi-thieu', label: 'Về chúng tôi' },
   { to: '/chinh-sach-bao-mat', label: 'Bảo mật' },
   { to: '/dieu-khoan-su-dung', label: 'Điều khoản' },
-  { to: '/lien-he', label: 'Liên hệ' },
-  { to: '/admin', label: 'Quản trị' },
 ]
 const footerLegalLinks = computed(() => {
   const links = ss('footer.legal_links', DEFAULT_FOOTER_LEGAL) as typeof DEFAULT_FOOTER_LEGAL
-  return links.map(link => (link.to === '/admin' && link.label.trim().toLowerCase() === 'admin'
-    ? { ...link, label: 'Quản trị' }
-    : link))
+  if (!Array.isArray(links)) return DEFAULT_FOOTER_LEGAL
+  const filtered = links.filter(link => link && PUBLIC_LEGAL_ROUTES.has(link.to))
+  return filtered.length ? filtered : DEFAULT_FOOTER_LEGAL
 })
 const footerTagline = computed(() => {
   const raw = String(ss('footer.tagline', PROVINCE_CONFIG.identity.footerTagline) || PROVINCE_CONFIG.identity.footerTagline)
   return raw.replace(/theo cách của người bản địa/gi, 'từ dữ liệu địa phương').replace(/người bản địa/gi, 'người địa phương')
 })
 const footerDisclaimer = computed(() => {
-  const raw = String(ss('footer.disclaimer', 'Thông tin mùa vụ, giá và địa điểm mang tính tham khảo, vui lòng xác nhận với địa phương trước khi sử dụng.'))
+  const raw = String(ss('footer.disclaimer', 'Thông tin mùa vụ, giá cả và giờ mở cửa chỉ mang tính tham khảo; vui lòng liên hệ cơ sở trước khi đến.'))
+  if (raw.includes('giá & địa điểm mang tính tham khảo')) {
+    return 'Thông tin mùa vụ, giá cả và giờ mở cửa chỉ mang tính tham khảo; vui lòng liên hệ cơ sở trước khi đến.'
+  }
   return raw.replace(/\s*[—–]\s*/g, ', ')
 })
 const footerCopyright = computed(() => {

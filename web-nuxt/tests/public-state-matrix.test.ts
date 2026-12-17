@@ -231,13 +231,18 @@ function homeFixture(options: { staleEvent?: boolean } = {}) {
     ] : [],
     seasonal: [],
     top_dishes: [],
+    stays: [{
+      id: 'stay-1',
+      name: 'Homestay Út Trinh',
+      type: 'accommodation',
+    }],
     itineraries: [],
     area_counts: {},
   }
 }
 
 function emptyHomeFixture() {
-  return { month: 8, experiences: [], products: [], upcoming_events: [], seasonal: [], top_dishes: [], itineraries: [], area_counts: {} }
+  return { month: 8, experiences: [], products: [], upcoming_events: [], seasonal: [], top_dishes: [], stays: [], itineraries: [], area_counts: {} }
 }
 
 function catalogFixture(options: { stale?: boolean } = {}) {
@@ -427,14 +432,14 @@ describe.sequential('home route state evidence', () => {
   stateIt('home', 'ready', async () => {
     mockHome(() => Promise.resolve(homeFixture()))
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
-    expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long')
+    expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Cẩm nang du lịch và đặc sản Vĩnh Long')
   })
 
   stateIt('home', 'partial', async () => {
     mockHome(() => Promise.resolve(homeFixture()), true)
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
     expect(wrapper.get('[data-page-recipe="homepage"]').text()).toContain('Vườn ven sông')
-    expect(wrapper.findAll('a[href="/du-lich"]').some(link => link.text().includes('Xem tất cả điểm đến'))).toBe(true)
+    expect(wrapper.findAll('a[href="/du-lich"]').some(link => link.text().includes('Xem tất cả'))).toBe(true)
   })
 
   stateIt('home', 'stale', async () => {

@@ -32,6 +32,21 @@ describe('entityStoryTeaser', () => {
     // no double-prefix when hook already names the place
     expect(entityStoryTeaser({ type: 'product', attributes: { hook: 'Vườn bưởi Bình Minh trồng theo lối xưa.' }, place_name: 'Vườn bưởi Bình Minh' }))
       .toBe('Vườn bưởi Bình Minh trồng theo lối xưa.')
+    // stops echoing exact entity name as a teaser
+    expect(entityStoryTeaser({ name: 'Chợ nổi Trà Ôn', type: 'place', attributes: { summary: 'Chợ nổi Trà Ôn' }, place_name: 'Xã Trà Ôn' }))
+      .toBe('')
+    // homepage mode suppresses provenance prefix when location_name is already shown separately
+    expect(entityStoryTeaser(
+      { name: 'Bánh tét Trà Cuôn', type: 'dish', attributes: { hook: 'Nhân đậu xanh thịt mỡ dẻo thơm.' }, place_name: 'Xã Kim Hòa' },
+      { includeProvenancePrefix: false },
+    )).toBe('Nhân đậu xanh thịt mỡ dẻo thơm.')
+    // falls back to concise summary when description first sentence leaks internal phrasing or long citation
+    expect(entityStoryTeaser({
+      name: 'Khách sạn Kim Chi Hoàng Gia',
+      type: 'accommodation',
+      description: 'Khách sạn Kim Chi Hoàng Gia, được dữ liệu địa bàn ghi nhận nằm trên tuyến đường Phạm Thái Bường (theo Tạp chí địa phương dài dòng).',
+      summary: 'Cơ sở lưu trú gần trung tâm Phường Phước Hậu.',
+    })).toBe('Cơ sở lưu trú gần trung tâm Phường Phước Hậu.')
   })
   it('strips raw markdown headings, bold, italic, images, blockquotes, horizontal rules and links from entity descriptions', () => {
     expect(entityStoryTeaser({

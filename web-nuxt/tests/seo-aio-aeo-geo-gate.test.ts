@@ -192,7 +192,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(webpage).toBeDefined()
       expect(webpage.speakable.cssSelector).toContain('h1')
       expect(webpage.speakable.cssSelector).toContain('.hero-lead')
-      expect(webpage.speakable.cssSelector).toContain('.home-section-sub')
+      expect(webpage.speakable.cssSelector).toContain('.home-section__head')
 
       const dataset = homeGraph['@graph'].find((n: any) => n['@type'] === 'Dataset')
       expect(dataset).toBeDefined()

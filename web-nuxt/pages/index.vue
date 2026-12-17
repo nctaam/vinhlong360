@@ -5,70 +5,60 @@
     data-color-system="tri-region-v1"
     data-page-recipe="homepage"
   >
-    <div class="sr-only" role="region" data-home-section="context" aria-label="Địa bàn tra cứu">Địa bàn tra cứu: Vĩnh Long</div>
-
-    <!-- 1. Framed Photographic Editorial Hero (bentre.net inspiration) -->
+    <!-- 1. Framed Photographic Editorial Hero -->
     <section class="home-hero" aria-label="Tìm kiếm và truy cập nhanh" data-home-section="editorial-lead">
       <div class="home-hero-stage" :class="{ 'home-hero-stage--fallback': heroImgError }">
-        <NuxtImg
-          v-if="!heroImgError && heroShowcase.isRemote"
-          :src="heroShowcase.url"
-          :alt="heroShowcase.alt"
-          class="home-hero-stage__img"
-          width="1280"
-          height="520"
-          sizes="sm:100vw md:100vw lg:1280px"
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-          @error="heroImgError = true"
-        />
-        <img
-          v-else-if="!heroImgError"
-          :src="heroShowcase.url"
-          :alt="heroShowcase.alt"
-          class="home-hero-stage__img"
-          width="1280"
-          height="520"
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-          @error="heroImgError = true"
-        />
-        <div class="home-hero-stage__scrim" aria-hidden="true" />
+        <div class="home-hero-stage__backdrop" aria-hidden="true">
+          <NuxtImg
+            v-if="!heroImgError && heroShowcase.isRemote"
+            ref="heroImgRef"
+            :src="heroShowcase.url"
+            :alt="heroShowcase.alt"
+            class="home-hero-stage__img"
+            width="1280"
+            height="440"
+            sizes="sm:100vw md:100vw lg:1280px"
+            fetchpriority="high"
+            loading="eager"
+            decoding="sync"
+            @error="heroImgError = true"
+          />
+          <img
+            v-else-if="!heroImgError"
+            ref="heroImgRef"
+            :src="heroShowcase.url"
+            :alt="heroShowcase.alt"
+            class="home-hero-stage__img"
+            width="1280"
+            height="440"
+            fetchpriority="high"
+            loading="eager"
+            decoding="sync"
+            @error="heroImgError = true"
+          />
+          <div class="home-hero-stage__scrim" aria-hidden="true" />
+        </div>
 
         <div class="home-hero__inner">
           <div class="home-hero__content">
             <h1>{{ heroTitle }}</h1>
             <p class="hero-lead">{{ heroSubtitle }}</p>
 
-            <search class="home-hero__search-wrap" aria-label="Tìm kiếm địa điểm">
+            <search class="home-hero__search-wrap" aria-label="Tìm kiếm trên trang">
               <div class="home-hero__search-island">
                 <div class="home-hero__search-row">
                   <SearchAutocomplete
                     class="hero-search hero-ac"
                     data-color-role="action-primary"
-                    :placeholder="ss('homepage.search_placeholder', 'Tìm điểm đến, đặc sản, lịch trình…')"
+                    :placeholder="heroSearchPlaceholder"
                   />
                   <NuxtLink to="/ban-do?near=1" class="hero-nearby">
                     <IconLine name="pin" aria-hidden="true" />
-                    <span>Tìm quanh tôi</span>
+                    <span>Gần bạn</span>
                   </NuxtLink>
                 </div>
               </div>
             </search>
-
-            <nav class="hero-quick-index" aria-label="Lối tắt tra cứu nhanh">
-              <NuxtLink
-                v-for="item in HERO_QUICK_LINKS"
-                :key="item.to"
-                :to="item.to"
-                class="hero-quick-link"
-              >
-                <IconLine :name="item.icon" aria-hidden="true" />
-                <span>{{ item.label }}</span>
-              </NuxtLink>
-            </nav>
           </div>
 
           <NuxtLink
@@ -86,145 +76,78 @@
       </div>
     </section>
 
-    <!-- 2. 4-Col Visual Hub Strip -->
-    <section class="home-section home-hubs" aria-labelledby="home-hubs-title" data-home-section="hubs">
-      <div class="home-section__head">
-        <div>
-          <h2 id="home-hubs-title">Khám phá theo chuyên mục</h2>
-          <p class="home-section-sub">Truy cập nhanh các nhóm nội dung trọng tâm của Vĩnh Long.</p>
-        </div>
-        <NuxtLink class="see-all" to="/dia-diem">
-          <span>Xem toàn bộ địa điểm</span>
-          <IconLine name="arrow-right" aria-hidden="true" />
-        </NuxtLink>
-      </div>
-
-      <nav class="home-hub-grid" aria-label="Chuyên mục chính">
-        <NuxtLink
-          v-for="hub in visualHubs"
-          :key="hub.to"
-          :to="hub.to"
-          class="home-hub-card"
-        >
-          <div class="home-hub-card__media" :class="{ 'home-hub-card__media--empty': !hub.thumbUrl || hubImgErrors[hub.to] }">
-            <NuxtImg
-              v-if="hub.thumbUrl && !hubImgErrors[hub.to] && hub.isRemote"
-              :src="hub.thumbUrl"
-              :alt="hub.thumbAlt"
-              loading="lazy"
-              width="400"
-              height="300"
-              sizes="sm:100vw md:50vw lg:320px"
-              decoding="async"
-              @error="hubImgErrors[hub.to] = true"
-            />
-            <img
-              v-else-if="hub.thumbUrl && !hubImgErrors[hub.to]"
-              :src="hub.thumbUrl"
-              :alt="hub.thumbAlt"
-              loading="lazy"
-              width="400"
-              height="300"
-              decoding="async"
-              @error="hubImgErrors[hub.to] = true"
-            />
-            <span v-else class="home-hub-card__placeholder" aria-hidden="true">
-              <IconLine :name="hub.icon" />
-            </span>
-          </div>
-          <div class="home-hub-card__body">
-            <h3>{{ hub.title }}</h3>
-            <p>{{ hub.desc }}</p>
-            <span class="home-hub-card__meta">
-              <span v-if="hub.countLabel" class="home-hub-card__count">{{ hub.countLabel }}</span>
-              <span v-else>Khám phá</span>
-              <IconLine name="arrow-right" aria-hidden="true" />
-            </span>
-          </div>
-        </NuxtLink>
-      </nav>
-    </section>
-
-    <!-- 3-6. 4 Independent Editorial Sections (bentre.net rhythm) -->
+    <!-- 2-5. 4 Independent Minimalist Editorial Sections (16 cards, 4 distinct grids) -->
     <template v-if="!homeFailed">
       <section v-if="homeLoadingSkeleton" class="home-section" aria-labelledby="home-destinations-title" data-home-section="destinations">
         <div class="home-section__head">
-          <div>
-            <h2 id="home-destinations-title">Điểm đến nổi bật</h2>
-            <p class="home-section-sub">Chùa cổ, cù lao sông nước, điểm sinh thái và làng nghề tiêu biểu.</p>
-          </div>
-          <NuxtLink class="see-all" to="/du-lich">
-            <span>Xem tất cả điểm đến</span>
+          <h2 id="home-destinations-title">Điểm đến và Di tích</h2>
+          <NuxtLink class="see-all" to="/du-lich" aria-label="Xem tất cả điểm đến">
+            <span>Xem tất cả</span>
             <IconLine name="arrow-right" aria-hidden="true" />
           </NuxtLink>
         </div>
-        <SkeletonGrid :count="6" />
+        <SkeletonGrid :count="5" />
       </section>
 
       <template v-else>
-        <!-- 3. Điểm đến nổi bật (Bento 1+5) -->
+        <!-- 2. Điểm đến và Di tích (Bento 1+4 = 5 cards) -->
         <section v-if="destinationItems.length" class="home-section" aria-labelledby="home-destinations-title" data-home-section="destinations">
           <div class="home-section__head">
             <div>
-              <h2 id="home-destinations-title">Điểm đến nổi bật</h2>
-              <p class="home-section-sub">Chùa cổ, cù lao sông nước, điểm sinh thái và làng nghề tiêu biểu.</p>
+              <h2 id="home-destinations-title">Điểm đến và Di tích</h2>
               <FreshnessLine
                 v-if="staleDestinationDate !== null"
                 status="stale"
                 :updated-label="staleDestinationDate"
               />
             </div>
-            <NuxtLink class="see-all" to="/du-lich">
-              <span>Xem tất cả điểm đến</span>
+            <NuxtLink class="see-all" to="/du-lich" aria-label="Xem tất cả điểm đến">
+              <span>Xem tất cả</span>
               <IconLine name="arrow-right" aria-hidden="true" />
             </NuxtLink>
           </div>
 
-          <div :class="['home-bento-1-5', { 'home-bento-1-5--full': destinationItems.length >= 6 }]">
+          <div :class="['home-bento-1-4', { 'home-bento-1-4--full': destinationItems.length >= 5 }]">
             <EntityCard
               v-for="item in destinationItems"
               :key="item.id"
               :entity="item"
+              surface="home"
             />
           </div>
         </section>
 
-        <!-- 4. Ẩm thực địa phương (Split 1+3) -->
+        <!-- 3. Món ngon và Quán ăn (Split 1+3 = 4 cards) -->
         <section v-if="cuisineItems.length" class="home-section" aria-labelledby="home-cuisine-title" data-home-section="cuisine">
           <div class="home-section__head">
-            <div>
-              <h2 id="home-cuisine-title">Ẩm thực địa phương</h2>
-              <p class="home-section-sub">Món ngon miệt vườn, đặc sản ẩm thực và quán ăn được yêu thích.</p>
-            </div>
-            <NuxtLink class="see-all" to="/am-thuc">
-              <span>Xem tất cả ẩm thực</span>
+            <h2 id="home-cuisine-title">Món ngon và Quán ăn</h2>
+            <NuxtLink class="see-all" to="/am-thuc" aria-label="Xem tất cả món ngon">
+              <span>Xem tất cả</span>
               <IconLine name="arrow-right" aria-hidden="true" />
             </NuxtLink>
           </div>
 
           <div :class="['home-split-1-3', { 'home-split-1-3--single': !cuisineStack.length }]">
             <div v-if="cuisineLead" class="home-split-1-3__lead">
-              <EntityCard :entity="cuisineLead" />
+              <EntityCard :entity="cuisineLead" surface="home" />
             </div>
             <div v-if="cuisineStack.length" class="home-split-1-3__stack">
               <EntityCard
                 v-for="item in cuisineStack"
                 :key="item.id"
                 :entity="item"
+                surface="home"
               />
             </div>
           </div>
         </section>
 
-        <!-- 5. Đặc sản OCOP Vĩnh Long (Grid 4) -->
+        <!-- 4. Đặc sản OCOP (Grid 4-col = 4 cards) -->
         <section v-if="ocopItems.length" class="home-section" aria-labelledby="home-ocop-title" data-home-section="ocop">
           <div class="home-section__head">
-            <div>
-              <h2 id="home-ocop-title">Đặc sản OCOP Vĩnh Long</h2>
-              <p class="home-section-sub">Trái cây theo mùa, sản phẩm thủ công và đặc sản đạt chứng nhận OCOP.</p>
-            </div>
-            <NuxtLink class="see-all" to="/ocop">
-              <span>Xem tất cả OCOP</span>
+            <h2 id="home-ocop-title">Đặc sản OCOP</h2>
+            <NuxtLink class="see-all" to="/ocop" aria-label="Xem tất cả đặc sản OCOP">
+              <span>Xem tất cả</span>
               <IconLine name="arrow-right" aria-hidden="true" />
             </NuxtLink>
           </div>
@@ -234,40 +157,34 @@
               v-for="item in ocopItems"
               :key="item.id"
               :entity="item"
+              surface="home"
             />
           </div>
         </section>
 
-        <!-- 6. Lưu trú & Homestay (Grid 2+4) -->
+        <!-- 5. Nơi lưu trú (Trio 3-col = 3 cards) -->
         <section v-if="stayItems.length" class="home-section" aria-labelledby="home-stays-title" data-home-section="stays">
           <div class="home-section__head">
-            <div>
-              <h2 id="home-stays-title">Lưu trú &amp; Homestay</h2>
-              <p class="home-section-sub">Nhà vườn miệt sông, khu nghỉ dưỡng sinh thái và khách sạn trung tâm.</p>
-            </div>
-            <NuxtLink class="see-all" to="/luu-tru">
-              <span>Xem tất cả lưu trú</span>
+            <h2 id="home-stays-title">Nơi lưu trú</h2>
+            <NuxtLink class="see-all" to="/luu-tru" aria-label="Xem tất cả nơi lưu trú">
+              <span>Xem tất cả</span>
               <IconLine name="arrow-right" aria-hidden="true" />
             </NuxtLink>
           </div>
 
-          <div class="home-stays-layout">
-            <div class="home-stays-lead-grid">
-              <EntityCard
-                v-for="item in stayLeadItems"
-                :key="item.id"
-                :entity="item"
-              />
-            </div>
-            <div v-if="stayCompactItems.length" class="home-stays-compact-grid">
-              <EntityCard
-                v-for="item in stayCompactItems"
-                :key="item.id"
-                :entity="item"
-              />
-            </div>
+          <div class="home-stays-trio">
+            <EntityCard
+              v-for="item in stayItems"
+              :key="item.id"
+              :entity="item"
+              surface="home"
+            />
           </div>
         </section>
+
+        <p class="home-media-colophon">
+          Hình ảnh trên trang hiện là ảnh minh họa; ảnh chụp thực tế tại địa phương đang được bổ sung dần.
+        </p>
       </template>
     </template>
 
@@ -294,18 +211,36 @@ import { computed, ref, watch, onMounted } from 'vue'
 import { describeEntityImages } from '~/utils/imageDescriptors'
 import { ocopBadgeLabel } from '~/utils/ocop'
 
-useReveal()
 const { get: ss } = useSiteSettings()
 
-const HERO_QUICK_LINKS = [
-  { label: 'Bản đồ gần tôi', to: '/ban-do?near=1', icon: 'pin' },
-  { label: 'Mùa trái cây', to: '/theo-mua', icon: 'fruit' },
-  { label: 'Đặc sản OCOP', to: '/ocop', icon: 'gift' },
-  { label: '124 xã, phường', to: '/danh-ba', icon: 'building' },
-] as const
+const HERO_OLD_TITLES = new Set([
+  'Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long',
+])
+
+const HERO_OLD_PLACEHOLDERS = new Set([
+  'Tìm điểm đến, món ngon, lịch trình…',
+  'Tìm điểm đến, đặc sản, lịch trình…',
+  'Tìm điểm đến, món ăn, xã phường…',
+])
 
 const heroImgError = ref(false)
-const hubImgErrors = ref<Record<string, boolean>>({})
+const heroImgRef = ref<HTMLImageElement | { $el?: HTMLImageElement } | null>(null)
+
+function checkHydratedHeroImg() {
+  const raw = heroImgRef.value
+  const el = raw && '$el' in raw ? raw.$el : raw
+  if (
+    el instanceof HTMLImageElement
+    && el.complete
+    && el.naturalWidth === 0
+    && Boolean(el.currentSrc)
+    && typeof performance !== 'undefined'
+    && typeof performance.getEntriesByName === 'function'
+    && performance.getEntriesByName(el.currentSrc).length > 0
+  ) {
+    heroImgError.value = true
+  }
+}
 
 const { favorites } = useFavorites()
 const { isLoggedIn } = useAuth()
@@ -322,30 +257,66 @@ if (import.meta.client) {
   })
 }
 
-const homeAsyncData = useAsyncData('homepage', async () => {
-  const [homepage, stays, foodFallback] = await Promise.all([
-    apiFetch<any>('/api/homepage'),
-    apiFetch<{ entities?: Entity[]; total?: number }>('/api/entities?type=accommodation&limit=6').catch(() => ({ entities: [], total: 0 })),
-    apiFetch<{ entities?: Entity[] }>('/api/entities?type=restaurant,cafe,dish&limit=8').catch(() => ({ entities: [] })),
-  ])
-  return {
-    ...homepage,
-    stays: stays?.entities || [],
-    staysTotal: typeof stays?.total === 'number' ? stays.total : 0,
-    foodFallback: foodFallback?.entities || [],
-  }
-})
+const homeAsyncData = useAsyncData('homepage', () => apiFetch<any>('/api/homepage'))
 const { data: homeData, error: homeError, pending: homePending, refresh: refreshHome } = homeAsyncData
 
 const experiences = computed<Entity[]>(() => homeData.value?.experiences || [])
 const topDishes = computed<Entity[]>(() => homeData.value?.top_dishes || [])
-const foodFallbackEntities = computed<Entity[]>(() => homeData.value?.foodFallback || [])
 const productsAll = computed<Entity[]>(() => homeData.value?.products || [])
 const staysAll = computed<Entity[]>(() => homeData.value?.stays || [])
 const upcomingEvents = computed<any[]>(() => homeData.value?.upcoming_events || [])
 
+function cleanPlainText(value: unknown): string {
+  return String(value ?? '').replace(/\s*[—–]\s*/g, ' · ').trim()
+}
+
+function resolveEntityThumb(entity: Entity | undefined): { url: string | null; alt: string; isRemote: boolean } {
+  if (!entity) return { url: null, alt: '', isRemote: false }
+  const descriptor = describeEntityImages(entity).find(d => d.url !== null)
+  if (!descriptor?.url) return { url: null, alt: entity.name || '', isRemote: false }
+  return {
+    url: descriptor.url,
+    alt: descriptor.alt || entity.name || '',
+    isRemote: isRemoteUrl(descriptor.url),
+  }
+}
+
+function isOcopTagged(entity: Entity): boolean {
+  if (entity.type === 'product') return true
+  if (entity.ocop_label || entity.ocop_stars) return true
+  return Boolean(ocopBadgeLabel(entity as any))
+}
+
+const destinationItems = computed<Entity[]>(() => {
+  const cleanTourism = experiences.value.filter(item => !isOcopTagged(item))
+  const preferredTourism = cleanTourism.filter(item => item.type !== 'craft_village')
+  const nonProduct = experiences.value.filter(item => item.type !== 'product')
+  const seen = new Set<string>()
+  const picked: Entity[] = []
+
+  for (const item of [...preferredTourism, ...cleanTourism, ...nonProduct]) {
+    if (!item?.id || seen.has(String(item.id))) continue
+    seen.add(String(item.id))
+    picked.push(item)
+    if (picked.length >= 5) break
+  }
+  return picked
+})
+
+const cuisineItems = computed<Entity[]>(() => topDishes.value.slice(0, 4))
+const cuisineLead = computed<Entity | null>(() => cuisineItems.value[0] || null)
+const cuisineStack = computed<Entity[]>(() => cuisineItems.value.slice(1, 4))
+
+const ocopItems = computed<Entity[]>(() => productsAll.value.slice(0, 4))
+
+const stayItems = computed<Entity[]>(() => staysAll.value.slice(0, 3))
+
 const heroShowcase = computed(() => {
-  const featured = experiences.value.find(e => !isOcopTagged(e) && resolveEntityThumb(e).url)
+  const leadId = destinationItems.value[0]?.id
+  const fromApi = homeData.value?.hero_showcase as Entity | undefined
+  const featured = (fromApi && fromApi.id !== leadId && resolveEntityThumb(fromApi).url ? fromApi : null)
+    || experiences.value.find(e => e.id !== leadId && !isOcopTagged(e) && e.type !== 'craft_village' && resolveEntityThumb(e).url)
+    || experiences.value.find(e => e.id !== leadId && resolveEntityThumb(e).url)
     || experiences.value.find(e => resolveEntityThumb(e).url)
   if (featured) {
     const thumb = resolveEntityThumb(featured)
@@ -373,134 +344,24 @@ watch(() => heroShowcase.value.url, () => {
 })
 
 const heroTitle = computed(() => {
-  const custom = ss<string>('homepage.hero_title', '')
-  if (custom && custom.trim()) return custom.trim()
-  return 'Tra cứu du lịch, ẩm thực và đặc sản Vĩnh Long'
+  const custom = ss<string>('homepage.hero_title', '').trim()
+  if (custom && !HERO_OLD_TITLES.has(custom)) return custom
+  return 'Cẩm nang du lịch và đặc sản Vĩnh Long'
 })
 
 const heroSubtitle = computed(() => {
-  const val = ss<string>('homepage.hero_subtitle', '')
-  if (val && val.trim() && val !== 'Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp') {
-    return val.trim()
+  const val = ss<string>('homepage.hero_subtitle', '').trim()
+  if (val && !val.startsWith('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp')) {
+    return val
   }
-  return 'Điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình tại 124 xã, phường tỉnh Vĩnh Long.'
+  return 'Thông tin 124 xã, phường: di tích, món ăn địa phương, sản phẩm OCOP và chỗ nghỉ.'
 })
 
-function cleanPlainText(value: unknown): string {
-  return String(value ?? '').replace(/\s*[—–]\s*/g, ' · ').trim()
-}
-
-function resolveEntityThumb(entity: Entity | undefined): { url: string | null; alt: string; isRemote: boolean } {
-  if (!entity) return { url: null, alt: '', isRemote: false }
-  const descriptor = describeEntityImages(entity).find(d => d.url !== null)
-  if (!descriptor?.url) return { url: null, alt: entity.name || '', isRemote: false }
-  return {
-    url: descriptor.url,
-    alt: descriptor.alt || entity.name || '',
-    isRemote: isRemoteUrl(descriptor.url),
-  }
-}
-
-function isOcopTagged(entity: Entity): boolean {
-  if (entity.type === 'product') return true
-  if (entity.ocop_label || entity.ocop_stars) return true
-  return Boolean(ocopBadgeLabel(entity as any))
-}
-
-const visualHubs = computed(() => {
-  const productsCount = Number(homeData.value?.products_total || 0)
-  const staysCount = Number(homeData.value?.staysTotal || 0)
-
-  const placesSample = experiences.value.find(e => !isOcopTagged(e) && resolveEntityThumb(e).url) || experiences.value[0]
-  const foodSample = topDishes.value.find(e => resolveEntityThumb(e).url)
-    || foodFallbackEntities.value.find(e => resolveEntityThumb(e).url)
-    || productsAll.value.find(e => resolveEntityThumb(e).url)
-    || topDishes.value[0]
-    || foodFallbackEntities.value[0]
-  const ocopSample = productsAll.value.find(e => resolveEntityThumb(e).url) || productsAll.value[0]
-  const staySample = staysAll.value.find(e => resolveEntityThumb(e).url) || staysAll.value[0]
-
-  return [
-    {
-      title: 'Điểm đến & Di tích',
-      desc: 'Chùa cổ, cù lao sông nước, khu du lịch và làng nghề truyền thống.',
-      to: '/du-lich',
-      icon: 'compass',
-      countLabel: '',
-      sample: placesSample,
-    },
-    {
-      title: 'Ẩm thực',
-      desc: 'Bún nước lèo, cá tai tượng, bánh xèo và quán ngon địa phương.',
-      to: '/am-thuc',
-      icon: 'bowl',
-      countLabel: '',
-      sample: foodSample,
-    },
-    {
-      title: 'Đặc sản OCOP',
-      desc: 'Trái cây theo mùa, sản vật địa phương và sản phẩm đạt chứng nhận sao.',
-      to: '/ocop',
-      icon: 'gift',
-      countLabel: productsCount > 0 ? `${productsCount} sản phẩm` : '',
-      sample: ocopSample,
-    },
-    {
-      title: 'Lưu trú',
-      desc: 'Homestay nhà vườn, khu nghỉ dưỡng ven sông và khách sạn trung tâm.',
-      to: '/luu-tru',
-      icon: 'home',
-      countLabel: staysCount > 0 ? `${staysCount} cơ sở` : '',
-      sample: staySample,
-    },
-  ].map((hub) => {
-    const thumb = resolveEntityThumb(hub.sample)
-    return {
-      ...hub,
-      thumbUrl: thumb.url,
-      thumbAlt: thumb.alt || hub.title,
-      isRemote: thumb.isRemote,
-    }
-  })
+const heroSearchPlaceholder = computed(() => {
+  const val = ss<string>('homepage.search_placeholder', '').trim()
+  if (val && !HERO_OLD_PLACEHOLDERS.has(val)) return val
+  return 'Tìm điểm đến, món ăn, xã, phường…'
 })
-
-const destinationItems = computed<Entity[]>(() => {
-  const cleanTourism = experiences.value.filter(item => !isOcopTagged(item))
-  const preferredTourism = cleanTourism.filter(item => item.type !== 'craft_village')
-  const nonProduct = experiences.value.filter(item => item.type !== 'product')
-  const seen = new Set<string>()
-  const picked: Entity[] = []
-
-  for (const item of [...preferredTourism, ...cleanTourism, ...nonProduct]) {
-    if (!item?.id || seen.has(String(item.id))) continue
-    seen.add(String(item.id))
-    picked.push(item)
-    if (picked.length >= 6) break
-  }
-  return picked
-})
-
-const cuisineItems = computed<Entity[]>(() => {
-  const seen = new Set<string>()
-  const picked: Entity[] = []
-
-  for (const item of [...topDishes.value, ...foodFallbackEntities.value]) {
-    if (!item?.id || seen.has(String(item.id))) continue
-    seen.add(String(item.id))
-    picked.push(item)
-    if (picked.length >= 4) break
-  }
-  return picked
-})
-
-const cuisineLead = computed<Entity | null>(() => cuisineItems.value[0] || null)
-const cuisineStack = computed<Entity[]>(() => cuisineItems.value.slice(1, 4))
-
-const ocopItems = computed<Entity[]>(() => productsAll.value.slice(0, 4))
-
-const stayItems = computed<Entity[]>(() => staysAll.value.slice(0, 6))
-const stayLeadItems = computed<Entity[]>(() => stayItems.value.slice(0, 2))
-const stayCompactItems = computed<Entity[]>(() => stayItems.value.slice(2, 6))
 
 const staleDestinationDate = computed<string | null>(() => {
   const stale = destinationItems.value.find(item => item.source_freshness?.freshness_status === 'stale')
@@ -509,21 +370,22 @@ const staleDestinationDate = computed<string | null>(() => {
 })
 
 const hasHomepageContent = computed(
-  () => !!(experiences.value.length || topDishes.value.length || foodFallbackEntities.value.length || productsAll.value.length || staysAll.value.length),
+  () => !!(experiences.value.length || topDishes.value.length || productsAll.value.length || staysAll.value.length),
 )
 const homeFailed = computed(() => !homePending.value && (!!homeError.value || (!!homeData.value && !hasHomepageContent.value)))
 const homeLoadingSkeleton = computed(() => !hasHomepageContent.value && !homeFailed.value)
 
 onMounted(() => {
+  checkHydratedHeroImg()
   if (homeError.value || !hasHomepageContent.value) refreshHome()
 })
 
 await homeAsyncData
 
 useSeoMeta({
-  title: ss('seo.default_title', 'vinhlong360 - Du lịch & Sản phẩm địa phương'),
+  title: ss('seo.default_title', 'VinhLong360: Du lịch và sản phẩm địa phương'),
   description: ss('seo.default_description', 'Cổng thông tin du lịch, ẩm thực, sản phẩm OCOP, bản đồ và lịch trình tỉnh Vĩnh Long.'),
-  ogTitle: ss('seo.default_title', 'vinhlong360 - Du lịch & Sản phẩm địa phương'),
+  ogTitle: ss('seo.default_title', 'VinhLong360: Du lịch và sản phẩm địa phương'),
   ogDescription: ss('seo.default_description', 'Cổng thông tin du lịch, ẩm thực, sản phẩm OCOP, bản đồ và lịch trình tỉnh Vĩnh Long.'),
   ogImage: ss('branding.og_image', 'https://vinhlong360.vn/img/og-default.jpg'),
   ogType: 'website',
@@ -536,17 +398,22 @@ const homeSchema = computed(() => buildHomeSchemaGraph({
 }))
 
 useHead({
-  link: [
-    { rel: 'canonical', href: canonicalUrl('/') },
-  ],
+  link: computed(() => [
+    { rel: 'canonical' as const, href: canonicalUrl('/') },
+    ...(!heroImgError.value && heroShowcase.value.url
+      ? [{
+          rel: 'preload' as const,
+          as: 'image' as const,
+          href: heroShowcase.value.url,
+          fetchpriority: 'high' as const,
+        }]
+      : []),
+  ]),
   script: computed(() => [
     {
       key: 'site-website-jsonld',
       type: 'application/ld+json',
-      innerHTML: safeJsonLd({
-        ...homeSchema.value,
-        areaServed: 'Tỉnh Vĩnh Long',
-      }),
+      innerHTML: safeJsonLd(homeSchema.value),
     },
   ]),
 })

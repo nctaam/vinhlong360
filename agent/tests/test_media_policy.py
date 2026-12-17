@@ -278,3 +278,18 @@ def test_entity_search_has_image_uses_public_media_presence(monkeypatch):
 
     assert [item["id"] for item in with_image["entities"]] == ["ai"]
     assert [item["id"] for item in without_image["entities"]] == ["empty", "ugc"]
+
+
+def test_is_existing_entity_image_url_filters_missing_disk_assets(monkeypatch, tmp_path):
+    media_policy = _policy()
+    monkeypatch.setattr(media_policy, "ENTITY_IMAGES_DIR", tmp_path)
+    (tmp_path / "real-place.webp").write_bytes(b"RIFF")
+    media_policy.existing_entity_image_urls(force_refresh=True)
+    try:
+        assert media_policy.is_existing_entity_image_url("/img/entities/real-place.webp") is True
+        assert media_policy.is_existing_entity_image_url("/img/entities/missing-place.webp") is False
+        assert media_policy.is_existing_entity_image_url("https://cdn.example/remote.webp") is True
+        assert media_policy.is_existing_entity_image_url("/uploads/ugc.webp") is False
+    finally:
+        media_policy._entity_image_manifest["ts"] = 0.0
+        media_policy._entity_image_manifest["urls"] = frozenset()

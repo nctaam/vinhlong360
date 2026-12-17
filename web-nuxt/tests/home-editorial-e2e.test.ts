@@ -56,7 +56,7 @@ describe('Tier 1: Feature Coverage — R1: Tourism-First Discovery Architecture'
 
   it('F1.2: defines core category quick links and practical utility destinations on homepage', () => {
     const requiredLinks = [
-      '/dia-diem',
+      '/du-lich',
       '/am-thuc',
       '/ocop',
       '/luu-tru',

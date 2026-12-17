@@ -47,13 +47,21 @@ describe('§1.6 — bề mặt máy đọc phải nói đúng tỉnh hợp nhấ
   it('areaServed là MỘT đơn vị hành chính, không phải ba', () => {
     // Liệt kê ba tỉnh trong areaServed là khai với Google rằng ba tỉnh đó còn
     // tồn tại — chúng đã hợp nhất từ 7-2025.
-    for (const rel of ['pages/index.vue', 'pages/gioi-thieu.vue']) {
-      const src = doc(rel)
-      const m = src.match(/areaServed:\s*([^\n]*)/)
-      expect(m, `${rel}: không tìm thấy areaServed`).toBeTruthy()
-      expect(TEN_CU.test(m![1]!), `${rel}: areaServed còn liệt kê tỉnh cũ — ${m![1]}`).toBe(false)
-      expect(m![1]).toContain('Vĩnh Long')
-    }
+    const gioiThieu = doc('pages/gioi-thieu.vue')
+    const m = gioiThieu.match(/areaServed:\s*([^\n]*)/)
+    expect(m, 'pages/gioi-thieu.vue: không tìm thấy areaServed').toBeTruthy()
+    expect(TEN_CU.test(m![1]!), `pages/gioi-thieu.vue: areaServed còn liệt kê tỉnh cũ — ${m![1]}`).toBe(false)
+    expect(m![1]).toContain('Vĩnh Long')
+
+    const indexSrc = doc('pages/index.vue')
+    expect(indexSrc).toContain('buildHomeSchemaGraph')
+    expect(indexSrc).toContain('safeJsonLd(homeSchema.value)')
+
+    const seoSrc = doc('composables/useSeoHelpers.ts')
+    expect(seoSrc).toContain('areaServed: Object.freeze({')
+    expect(seoSrc).toContain('name: PROVINCE_FULL_NAME')
+    expect(PROVINCE_CONFIG.identity.provinceFullName).toContain('Vĩnh Long')
+    expect(TEN_CU.test(PROVINCE_CONFIG.identity.provinceFullName)).toBe(false)
   })
 
   it('footer tagline không liệt kê ba tỉnh', () => {

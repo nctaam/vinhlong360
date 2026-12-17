@@ -661,12 +661,16 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     '@type': 'WebPage',
     '@id': `${SITE_URL}/#webpage`,
     url: `${SITE_URL}/`,
-    name: `${BRAND_NAME} — Cổng Thông Tin Du Lịch & Văn Hóa ${PROVINCE_NAME}`,
+    name: `${BRAND_NAME}: Cổng thông tin du lịch và đặc sản ${PROVINCE_NAME}`,
     description: PROVINCE_CONFIG.identity.seoDescription || `Cổng thông tin du lịch thông minh, đặc sản OCOP, di tích văn hóa và làng nghề truyền thống ${PROVINCE_NAME}.`,
     inLanguage: 'vi-VN',
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/img/og-default.jpg`,
+    },
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
-    speakable: buildSpeakableSpecification(['h1', '.hero-lead', '.home-section-sub']),
+    speakable: buildSpeakableSpecification(['h1', '.hero-lead', '.home-section__head']),
   }
 
   const websiteNode = {

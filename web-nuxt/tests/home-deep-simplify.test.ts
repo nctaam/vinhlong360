@@ -8,17 +8,18 @@ describe('Deep & Simple Homepage UI Refinements', () => {
   const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
   it('Task 1: Hero subtitle uses plain direct Vietnamese without flowery phrasing or filler words', () => {
-    expect(indexVue).toContain('Điểm đến, món ngon, sản phẩm OCOP, bản đồ và lịch trình tại 124 xã, phường tỉnh Vĩnh Long.')
+    expect(indexVue).toContain('Thông tin 124 xã, phường: di tích, món ăn địa phương, sản phẩm OCOP và chỗ nghỉ.')
     expect(indexVue).not.toContain('Di sản cù lao, làng gốm trăm năm')
     expect(indexVue).not.toContain('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp cho chuyến về xứ cù lao Vĩnh Long hôm nay.')
     // Verify absence of banned voice words (R50.2)
     expect(indexVue).not.toMatch(/miền Tây|sông nước hữu tình|thiên đường|hidden gem|must-see|không thể bỏ lỡ|đắm chìm|hòa mình vào|điểm đến lý tưởng/)
   })
 
-  it('Task 1: Hero quick index enforces touch targets and plain editorial lead without cognitive pill clutter', () => {
-    expect(nocturneCss).toContain('.hero-quick-link')
+  it('Task 1: Hero caption & nearby action enforce touch targets and plain editorial lead without pill clutter', () => {
+    expect(nocturneCss).toContain('.home-hero__caption')
     expect(nocturneCss).toContain('.hero-lead')
     expect(nocturneCss).not.toContain('.hero-cognitive-banner')
+    expect(nocturneCss).not.toContain('.hero-quick-link')
   })
 
   it('Task 2: Culinary trail config displays verified dish slugs', () => {
@@ -94,10 +95,11 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshIndexVue).not.toContain('import HomeTravelCompanion')
   })
 
-  it('Task 15: Homepage hero quick links enforce unified pill border-radius token without legacy tab strip', () => {
+  it('Task 15: Homepage nearby action enforces control border-radius token without legacy tab strip or hero quick links', () => {
     const freshNocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(freshNocturneCss).toMatch(/\.hero-quick-link\s*\{[^}]*border-radius:\s*var\(--radius-pill\);/)
+    expect(freshNocturneCss).toMatch(/\.home\s+\.hero-nearby\s*\{[^}]*border-radius:\s*var\(--radius-control\);/)
     expect(freshNocturneCss).not.toContain('.home-tab')
+    expect(freshNocturneCss).not.toContain('.hero-quick-link')
   })
 
   it('Task 16: Catalog AEO Plaque CTA button enforces unified border-radius control token', () => {
@@ -130,9 +132,11 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(aeoVue).toMatch(/\.catalog-aeo-plaque__cta:active\s*\{[^}]*transform:\s*scale\(0\.98\);/)
   })
 
-  it('Task 21: Homepage hub card animates media zoom on hover and omits dead utility cards', () => {
+  it('Task 21: Card cover image hover zoom is scoped to pointer devices and dead utility/hub cards remain pruned', () => {
     const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    expect(nocturneCss).toMatch(/\.home-hub-card:hover\s+\.home-hub-card__media\s+img\s*\{[^}]*transform:\s*scale\(1\.03\);/)
+    const cardsCss = readFileSync(resolve(__dirname, '../assets/css/cards.css'), 'utf8')
+    expect(cardsCss).toMatch(/@media\s*\(hover:\s*hover\)\s+and\s*\(pointer:\s*fine\)\s*\{\s*\.card:hover\s+\.cover-img\s+img\s*\{[^}]*transform:\s*scale\(/)
+    expect(nocturneCss).not.toContain('.home-hub-card')
     expect(nocturneCss).not.toContain('.home-utility-card')
   })
 
@@ -189,8 +193,8 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(showcaseVue).not.toContain('bestTime:')
     expect(showcaseVue).not.toContain('highlight:')
 
-    // 4. Hero Gateway: streamlined chapter quick index without colloquial "Rẽ lối lẹ" filler
-    expect(freshIndexVue).toContain('hero-quick-index')
+    // 4. Hero Gateway: streamlined without extra pill strip or colloquial "Rẽ lối lẹ" filler
+    expect(freshIndexVue).not.toContain('hero-quick-index')
     expect(freshIndexVue).not.toContain('Rẽ lối lẹ')
   })
 

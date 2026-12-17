@@ -6,12 +6,12 @@
       :class="{ 'has-active': hasActiveMode, 'is-open': isOpen }"
       :aria-expanded="isOpen"
       aria-haspopup="dialog"
-      aria-label="Tùy chọn hiển thị và trợ năng (Alt+E, Alt+S)"
+      aria-label="Tùy chọn cỡ chữ và hiển thị (Alt+E, Alt+S)"
       :title="triggerTooltip"
       @click="toggleOpen"
     >
       <VernacularGlyph name="field-compass" :size="16" aria-hidden="true" />
-      <span class="display-settings-trigger-text sr-only-md-down">Trợ năng</span>
+      <span class="display-settings-trigger-text sr-only-md-down">Hiển thị</span>
       <span v-if="hasActiveMode" class="display-settings-counter" aria-hidden="true">
         {{ activeCount }}
       </span>
@@ -24,12 +24,12 @@
         class="display-settings-card"
         role="dialog"
         aria-modal="false"
-        aria-label="Bảng điều khiển hiển thị và trợ năng"
+        aria-label="Bảng tùy chọn cỡ chữ và hiển thị"
         @keydown.esc="closePopover"
       >
         <div class="display-settings-header">
           <div class="display-settings-titles">
-            <span class="display-settings-title">Hiển thị & Trợ năng</span>
+            <span class="display-settings-title">Cỡ chữ và hiển thị</span>
             <span class="display-settings-subtitle">Tùy chỉnh cỡ chữ và độ tương phản</span>
           </div>
           <button
@@ -42,7 +42,7 @@
           </button>
         </div>
 
-        <div class="display-settings-list" role="group" aria-label="Danh sách tính năng trợ năng">
+        <div class="display-settings-list" role="group" aria-label="Danh sách tùy chọn hiển thị">
           <!-- 1. Chữ lớn dễ đọc -->
           <div class="display-settings-item" :class="{ 'is-active': isElderMode }">
             <div class="display-settings-icon-box">
@@ -53,14 +53,14 @@
                 <span class="display-settings-item-name">Chữ lớn dễ đọc</span>
                 <kbd class="display-settings-badge-kbd">Alt+E</kbd>
               </div>
-              <p class="display-settings-item-desc">Phóng to cỡ chữ 125% và giãn dòng để dễ đọc hơn</p>
+              <p class="display-settings-item-desc">Tăng cỡ chữ và khoảng cách dòng để dễ đọc hơn</p>
             </div>
             <button
               type="button"
               class="display-settings-toggle-btn"
               :class="{ 'is-checked': isElderMode }"
               :aria-pressed="isElderMode"
-              aria-label="Bật hoặc tắt chế độ chữ lớn 125% (Alt+E)"
+              aria-label="Bật hoặc tắt chế độ chữ lớn (Alt+E)"
               @click="toggleElderMode()"
             >
               <span class="toggle-rail">
@@ -154,9 +154,9 @@ const hasActiveMode = computed(() => activeCount.value > 0)
 
 const triggerTooltip = computed(() => {
   if (hasActiveMode.value) {
-    return `Đang bật ${activeCount.value} chế độ hỗ trợ (Alt+E, Alt+S)`
+    return `Đang bật ${activeCount.value} tùy chọn hiển thị (Alt+E, Alt+S)`
   }
-  return 'Tùy chọn hiển thị và trợ năng (Alt+E, Alt+S)'
+  return 'Tùy chọn cỡ chữ và hiển thị (Alt+E, Alt+S)'
 })
 
 function toggleOpen() {

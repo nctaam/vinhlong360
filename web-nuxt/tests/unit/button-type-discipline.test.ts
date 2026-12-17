@@ -49,7 +49,7 @@ describe('HTML <button>, <img> decoding, and route metadata discipline (QW-39 & 
     expect(offenders).toEqual([])
   })
 
-  it('requires every <img> in components/ and pages/ to declare decoding="async"', () => {
+  it('requires every <img> in components/ and pages/ to declare decoding="async" (or sync with fetchpriority="high")', () => {
     const offenders: string[] = []
     const imgTagRe = /<img\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gs
 
@@ -58,7 +58,9 @@ describe('HTML <button>, <img> decoding, and route metadata discipline (QW-39 & 
       let match: RegExpExecArray | null
       while ((match = imgTagRe.exec(content)) !== null) {
         const attrs = match[1] || ''
-        if (!/\bdecoding\s*=\s*["']async["']/.test(attrs)) {
+        const hasAsync = /\bdecoding\s*=\s*["']async["']/.test(attrs)
+        const isHeroSyncLcp = /\bfetchpriority\s*=\s*["']high["']/.test(attrs) && /\bdecoding\s*=\s*["']sync["']/.test(attrs)
+        if (!hasAsync && !isHeroSyncLcp) {
           const line = content.slice(0, match.index).split('\n').length
           offenders.push(`${relative(root, file).replace(/\\/g, '/')}:${line}`)
         }

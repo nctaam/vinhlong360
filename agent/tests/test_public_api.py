@@ -721,3 +721,190 @@ def test_list_areas_excludes_stale_merger_communes(monkeypatch):
     assert "xa-trung-thanh" not in ids
     assert ids == ["p-cai-von", "p-dong-thanh"]
 
+
+def test_homepage_payload_includes_stays_and_distinct_hero_showcase(monkeypatch):
+    import asyncio
+    import public_api
+    import media_policy
+
+    sample_rows = [
+        {
+            "id": "dest-1",
+            "name": "Chùa Âng",
+            "type": "attraction",
+            "area": "tra-vinh",
+            "verified": True,
+            "summary": "Di tích kiến trúc Khmer tại Phường Nguyệt Hóa.",
+            "images": ["/img/entities/dest-1.webp"],
+            "attributes": {"rating": 4.9, "review_count": 30},
+        },
+        {
+            "id": "dest-2",
+            "name": "Cồn Phụng",
+            "type": "attraction",
+            "area": "ben-tre",
+            "verified": True,
+            "summary": "Điểm du lịch sinh thái trên sông Tiền.",
+            "images": ["/img/entities/dest-2.webp"],
+            "attributes": {"rating": 4.8, "review_count": 20},
+        },
+        {
+            "id": "dish-1",
+            "name": "Bún nước lèo",
+            "type": "dish",
+            "area": "tra-vinh",
+            "verified": True,
+            "summary": "Món đặc sản nổi tiếng với nước dùng mắm bò hóc.",
+            "images": ["/img/entities/dish-1.webp"],
+            "attributes": {"rating": 4.9, "review_count": 25},
+        },
+        {
+            "id": "prod-1",
+            "name": "Bưởi Năm Roi",
+            "type": "product",
+            "area": "vinh-long",
+            "verified": True,
+            "summary": "Đặc sản trái cây vùng Bình Minh.",
+            "images": ["/img/entities/prod-1.webp"],
+            "attributes": {"rating": 4.7, "ocop_star": 4},
+        },
+        {
+            "id": "stay-1",
+            "name": "Homestay Út Trinh",
+            "type": "accommodation",
+            "area": "vinh-long",
+            "verified": True,
+            "summary": "Nhà vườn lưu trú ven sông tại Cù lao An Bình.",
+            "images": ["/img/entities/stay-1.webp"],
+            "attributes": {"rating": 4.8, "review_count": 15},
+        },
+        {
+            "id": "stay-broken-img",
+            "name": "Homestay Ảnh Thiếu",
+            "type": "accommodation",
+            "area": "vinh-long",
+            "verified": True,
+            "summary": "Nhà vườn lưu trú có ảnh bị thiếu trên đĩa.",
+            "images": ["/img/entities/missing-stay.webp"],
+            "attributes": {"rating": 5.0, "review_count": 99},
+        },
+    ]
+
+    valid_urls = {
+        "/img/entities/dest-1.webp",
+        "/img/entities/dest-2.webp",
+        "/img/entities/dish-1.webp",
+        "/img/entities/prod-1.webp",
+        "/img/entities/stay-1.webp",
+    }
+    monkeypatch.setattr(public_api, "is_existing_entity_image_url", lambda url: url in valid_urls)
+    monkeypatch.setattr(media_policy, "is_existing_entity_image_url", lambda url: url in valid_urls)
+    monkeypatch.setattr(public_api.db, "list_entities", lambda **_kwargs: [dict(row) for row in sample_rows])
+    monkeypatch.setattr(public_api.db, "all_entities", lambda: [dict(row) for row in sample_rows])
+    monkeypatch.setattr(public_api.db, "list_itineraries", lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(public_api.db, "stats", lambda: {})
+    monkeypatch.setattr(public_api, "_build_homepage_trending", lambda _pub: [])
+    monkeypatch.setattr(public_api, "_resolve_seasonal_tagline", lambda _month: "")
+
+    payload = asyncio.run(public_api._build_homepage_payload(8))
+    assert payload["stays_total"] == 2
+    assert payload["stays"][0]["id"] == "stay-1"
+    assert payload["hero_showcase"] is not None
+    assert payload["experiences"]
+    assert payload["hero_showcase"]["id"] != payload["experiences"][0]["id"]
+
+
+def test_homepage_excludes_mismatched_visual_ids_when_alternatives_exist(monkeypatch):
+    import asyncio
+    import public_api
+    import media_policy
+
+    sample_rows = [
+        {
+            "id": "bao-tang-vinh-long",
+            "name": "Bảo tàng Vĩnh Long",
+            "type": "attraction",
+            "area": "vinh-long",
+            "verified": True,
+            "summary": "Bảo tàng tại Phường Long Châu.",
+            "images": ["/img/entities/bao-tang-vinh-long.webp"],
+            "attributes": {"rating": 5.0, "review_count": 90},
+        },
+        {
+            "id": "dest-clean",
+            "name": "Chùa Âng",
+            "type": "attraction",
+            "area": "tra-vinh",
+            "verified": True,
+            "summary": "Di tích kiến trúc Khmer.",
+            "images": ["/img/entities/dest-clean.webp"],
+            "attributes": {"rating": 4.8, "review_count": 20},
+        },
+        {
+            "id": "dest-clean-2",
+            "name": "Cồn Phụng",
+            "type": "attraction",
+            "area": "ben-tre",
+            "verified": True,
+            "summary": "Điểm tham quan trên sông Tiền.",
+            "images": ["/img/entities/dest-clean-2.webp"],
+            "attributes": {"rating": 4.7, "review_count": 15},
+        },
+        {
+            "id": "tom-su-nuong-than-binh-dai",
+            "name": "Tôm sú nướng than",
+            "type": "dish",
+            "area": "ben-tre",
+            "verified": True,
+            "summary": "Món nướng đặc sản.",
+            "images": ["/img/entities/tom-su.webp"],
+            "attributes": {"rating": 5.0, "review_count": 50},
+        },
+        {
+            "id": "dish-clean",
+            "name": "Bún nước lèo",
+            "type": "dish",
+            "area": "tra-vinh",
+            "verified": True,
+            "summary": "Đặc sản Trà Vinh.",
+            "images": ["/img/entities/dish-clean.webp"],
+            "attributes": {"rating": 4.8, "review_count": 10},
+        },
+        {
+            "id": "khach-san-kim-chi-hoang-gia",
+            "name": "Khách sạn Kim Chi",
+            "type": "accommodation",
+            "area": "vinh-long",
+            "verified": True,
+            "summary": "Cơ sở lưu trú.",
+            "images": ["/img/entities/kim-chi.webp"],
+            "attributes": {"rating": 5.0, "review_count": 40},
+        },
+        {
+            "id": "stay-clean",
+            "name": "Homestay Út Trinh",
+            "type": "accommodation",
+            "area": "vinh-long",
+            "verified": True,
+            "summary": "Nhà vườn ven sông.",
+            "images": ["/img/entities/stay-clean.webp"],
+            "attributes": {"rating": 4.7, "review_count": 12},
+        },
+    ]
+
+    valid_urls = {row["images"][0] for row in sample_rows}
+    monkeypatch.setattr(public_api, "is_existing_entity_image_url", lambda url: url in valid_urls)
+    monkeypatch.setattr(media_policy, "is_existing_entity_image_url", lambda url: url in valid_urls)
+    monkeypatch.setattr(public_api.db, "list_entities", lambda **_kwargs: [dict(row) for row in sample_rows])
+    monkeypatch.setattr(public_api.db, "all_entities", lambda: [dict(row) for row in sample_rows])
+    monkeypatch.setattr(public_api.db, "list_itineraries", lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(public_api.db, "stats", lambda: {})
+    monkeypatch.setattr(public_api, "_build_homepage_trending", lambda _pub: [])
+    monkeypatch.setattr(public_api, "_resolve_seasonal_tagline", lambda _month: "")
+
+    payload = asyncio.run(public_api._build_homepage_payload(12))
+    assert payload["hero_showcase"]["id"] != "bao-tang-vinh-long"
+    assert [e["id"] for e in payload["experiences"]] and "bao-tang-vinh-long" not in [e["id"] for e in payload["experiences"]]
+    assert [d["id"] for d in payload["top_dishes"]] == ["dish-clean"]
+    assert [s["id"] for s in payload["stays"]] == ["stay-clean"]
+

@@ -18,8 +18,8 @@
 
 <script setup lang="ts">
 const modes = [
-  { value: 'light', label: 'Nền sáng mặc định', description: 'Chế độ nền sáng mặc định' },
-  { value: 'dark', label: 'Nền tối', description: 'Chế độ nền tối dịu mắt' },
+  { value: 'light', label: 'Giao diện sáng', description: 'Chế độ giao diện sáng' },
+  { value: 'dark', label: 'Giao diện tối', description: 'Chế độ giao diện tối' },
 ] as const
 
 type Mode = (typeof modes)[number]['value']

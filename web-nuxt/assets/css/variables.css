@@ -24,8 +24,8 @@
   --night-raised: #1D2423;
   --night-line-strong: #323B39;
   --night-text: #F1F4F3;
-  --night-muted: #A3AEAC;
-  --night-river: #5EB1C0;
+  --night-muted: #AEB9B7;
+  --night-river: #67BAC9;
   --night-river-hover: #7DC4D1;
   --night-clay: #5EB1C0;
   --night-leaf: #6EB48B;
@@ -716,8 +716,8 @@
     --night-raised: oklch(25.5% 0.008 175);
     --night-line-strong: oklch(34.5% 0.008 175);
     --night-text: oklch(96% 0.004 175);
-    --night-muted: oklch(74% 0.012 175);
-    --night-river: oklch(71% 0.08 210);
+    --night-muted: oklch(77% 0.012 175);
+    --night-river: oklch(74% 0.088 205);
     --night-river-hover: oklch(78% 0.075 210);
     --night-clay: oklch(71% 0.08 210);
     --night-leaf: oklch(70% 0.075 152);
@@ -1014,13 +1014,13 @@
     --color-surface-subtle: oklch(23% 0.007 175);
     --color-surface-raised: oklch(25.5% 0.008 175);
     --color-text: oklch(96% 0.004 175);
-    --color-text-muted: oklch(74% 0.012 175);
+    --color-text-muted: oklch(77% 0.012 175);
     --color-border: oklch(29% 0.008 175);
     --color-border-subtle: color-mix(in oklch, var(--color-border) 65%, transparent);
     --color-border-strong: var(--night-line-strong);
-    --color-action: oklch(71% 0.08 210);
+    --color-action: oklch(74% 0.088 205);
     --color-action-hover: oklch(78% 0.075 210);
-    --color-brand: oklch(71% 0.08 210);
+    --color-brand: oklch(74% 0.088 205);
     --color-focus: var(--night-river);
     --color-success: oklch(70% 0.075 152);
     --color-warning: oklch(76% 0.09 75);

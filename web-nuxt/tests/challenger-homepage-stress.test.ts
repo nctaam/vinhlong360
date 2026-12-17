@@ -154,8 +154,8 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
       expect(shellCss).toMatch(/\.public-bottom-nav-item\s*\{[\s\S]*?min-height:\s*52px;/)
     })
 
-    it('asserts hero quick links, section links, and nearby action meet min-height >= 44px', () => {
-      expect(homeNocturneCss).toMatch(/\.hero-quick-link\s*\{[\s\S]*?min-height:\s*44px;/)
+    it('asserts hero caption, section links, and nearby action meet min-height >= 44px', () => {
+      expect(homeNocturneCss).toMatch(/\.home-hero__caption\s*\{[\s\S]*?min-height:\s*44px;/)
       expect(homeNocturneCss).toMatch(/\.home-section__head\s+\.see-all\s*\{[\s\S]*?min-height:\s*44px;/)
       expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby\s*\{[\s\S]*?min-height:\s*44px;/)
     })
@@ -247,14 +247,14 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
   })
 
   describe('Adversarial Test 8: Clean Utility Tab & Card Focus Ergonomics', () => {
-    it('enforces focus-visible indicator on homepage quick links and section links', () => {
-      expect(homeNocturneCss).toMatch(/\.hero-quick-link:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+    it('enforces focus-visible indicator on homepage caption and section links', () => {
+      expect(homeNocturneCss).toMatch(/\.home-hero__caption:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--text-on-dark\)/)
       expect(homeNocturneCss).toMatch(/\.home-section__head\s+\.see-all:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
     })
 
-    it('enforces focus-visible indicator and hover feedback on homepage hub cards', () => {
-      expect(homeNocturneCss).toMatch(/\.home-hub-card:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
-      expect(homeNocturneCss).toMatch(/\.home-hub-card:hover\s*\{[^}]*border-color:\s*var\(--color-action\)/)
+    it('enforces focus-visible indicator and hover feedback on homepage hero caption and nearby button', () => {
+      expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+      expect(homeNocturneCss).toMatch(/\.home-hero__caption:hover\s*\{[^}]*border-color:\s*var\(--text-on-dark\)/)
     })
   })
 
@@ -272,9 +272,11 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
       expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
     })
 
-    it('enforces subtle media scale shift on hub card hover and removes dead utility CSS', () => {
-      expect(homeNocturneCss).toMatch(/\.home-hub-card:hover\s+\.home-hub-card__media\s+img\s*\{[^}]*transform:\s*scale\(1\.03\)/)
+    it('guards card hover zoom to pointer devices and keeps dead utility and hub CSS pruned', () => {
+      const cardsCss = readFileSync(resolve(webNuxt, 'assets/css/cards.css'), 'utf8')
+      expect(cardsCss).toMatch(/\.card:hover\s+\.cover-img\s+img\s*\{[^}]*transform:\s*scale\(/)
       expect(homeNocturneCss).not.toContain('.home-utility-card')
+      expect(homeNocturneCss).not.toContain('.home-hub-card')
     })
   })
 

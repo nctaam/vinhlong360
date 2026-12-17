@@ -652,7 +652,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(search).toContain("twitterCard: 'summary_large_image'")
 
     const home = doc('pages/index.vue')
-    expect(home).toContain('safeJsonLd({')
+    expect(home).toContain('safeJsonLd(homeSchema.value)')
     expect(home).not.toContain('innerHTML: JSON.stringify({')
 
     const planner = doc('pages/tao-lich-trinh.vue')

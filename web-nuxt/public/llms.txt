@@ -10,15 +10,14 @@ Từ tháng 7-2025, các địa bàn Vĩnh Long, Bến Tre và Trà Vinh đã **
 
 ## Toàn Văn Dữ Liệu Máy Đọc (Full Documentation)
 
-- [llms-full.txt](https://vinhlong360.vn/llms-full.txt): Bách khoa toàn thư tri thức máy đọc chi tiết chứa toàn bộ 539 thực thể kèm trạng thái hình ảnh và nguồn đối chiếu, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội AEO.
+- [llms-full.txt](https://vinhlong360.vn/llms-full.txt): Tệp dữ liệu chi tiết chứa toàn bộ 539 thực thể, 32 tuyến lộ trình, 124 xã/phường, lịch mùa vụ và lễ hội.
 - [entity-index.json](https://vinhlong360.vn/data/entity-index.json): Tệp chỉ mục JSON cấu trúc của toàn bộ thực thể du lịch, địa danh và đặc sản.
 - [sitemap-index.xml](https://vinhlong360.vn/sitemap-index.xml): Sơ đồ trang XML chuẩn hóa gồm danh mục trang và sơ đồ ảnh.
 
 ## Thống Kê Nền Tảng
 
 - **Tổng số thực thể dữ liệu**: 539 điểm đến, di tích, ẩm thực, làng nghề, nhân vật, sản phẩm.
-- **Thực thể có ảnh tư liệu ghi nguồn kiểm chứng**: 531 thực thể (trong đó 3 thực thể có đầy đủ hồ sơ quyền và đường dẫn truy vết).
-- **Minh họa AI**: 0 thực thể; **minh họa đồ họa**: 0 thực thể.
+- **Kho hình ảnh địa phương (tệp `.webp`)**: 548 hình ảnh minh họa do hệ thống tạo và gắn nhãn công khai là ảnh minh họa AI; ảnh chụp thực tế tại địa phương đang được bổ sung dần.
 - **Lộ trình du lịch liên vùng gợi ý**: 32 tuyến chuyên đề (1–3 ngày).
 - **Đơn vị hành chính cấp cơ sở**: 124 xã/phường.
 

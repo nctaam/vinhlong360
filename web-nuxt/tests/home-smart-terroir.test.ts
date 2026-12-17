@@ -7,15 +7,15 @@ describe('Homepage Smart Terroir Elevation & Ergonomics', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
   const dossierVue = readFileSync(resolve(__dirname, '../components/home/HomeFeatureDossier.vue'), 'utf8')
 
-  it('renders clean architectural quick-links in the hero section', () => {
-    expect(indexVue).toContain('hero-quick-index')
-    expect(indexVue).toContain('hero-quick-link')
+  it('keeps hero free of quick-link or terroir pill clutter', () => {
+    expect(indexVue).not.toContain('hero-quick-index')
+    expect(indexVue).not.toContain('hero-quick-link')
     expect(indexVue).not.toContain('hero-terroir-chips')
   })
 
-  it('provides hover, focus-visible, and smooth transition for hero quick links', () => {
-    expect(homeCss).toContain('.hero-quick-link')
-    expect(homeCss).toMatch(/\.hero-quick-link:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
+  it('provides hover, focus-visible, and smooth transition for hero caption', () => {
+    expect(homeCss).toContain('.home-hero__caption')
+    expect(homeCss).toMatch(/\.home-hero__caption:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--text-on-dark\)/)
   })
 
   it('removes decorative Terroir Heritage Stamp pill from the Feature Dossier', () => {

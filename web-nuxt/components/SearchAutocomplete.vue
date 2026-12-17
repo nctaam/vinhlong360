@@ -1,5 +1,5 @@
 <template>
-  <div class="search-ac" :class="{ active: showDropdown }">
+  <div ref="rootEl" class="search-ac" :class="{ active: showDropdown }" @focusout="onFocusOut">
     <form @submit.prevent="onSubmit">
       <input
         ref="inputEl"
@@ -131,7 +131,7 @@
       <!-- Empty state -->
       <div v-if="query.trim() && !suggestions.length && !loading && !fetchFailed" class="ac-empty" role="status">
         <span class="ac-empty-icon" aria-hidden="true"><IconLine name="search" /></span>
-        <p class="ac-empty-title">Chưa tìm thấy nơi nào khớp</p>
+        <p class="ac-empty-title">Không tìm thấy kết quả phù hợp</p>
         <p class="ac-empty-hint">Thử từ khóa khác, hoặc xem gợi ý theo danh mục:</p>
         <div class="ac-chips ac-empty-chips">
           <NuxtLink v-for="c in quickCategories" :key="c.to" :to="c.to" class="ac-chip" @mousedown.prevent="goCategory(c.to)" @keydown.enter.prevent="goCategory(c.to)" @keydown.space.prevent="goCategory(c.to)">
@@ -158,7 +158,7 @@ import type { Entity } from '~/types'
 import { TYPE_META } from '~/composables/useConstants'
 
 withDefaults(defineProps<{ placeholder?: string; shortcutHint?: string }>(), {
-  placeholder: 'Tìm điểm đến, món ngon…',
+  placeholder: 'Tìm điểm đến, món ăn, xã, phường…',
   shortcutHint: '/',
 })
 
@@ -171,6 +171,7 @@ const loading = ref(false)
 const fetchFailed = ref(false)
 const showLoading = ref(false)
 let loadingTimer: ReturnType<typeof setTimeout> | null = null
+const rootEl = ref<HTMLElement | null>(null)
 const inputEl = ref<HTMLInputElement | null>(null)
 let debounceTimer: ReturnType<typeof setTimeout> | null = null
 let fetchAbort: AbortController | null = null
@@ -180,9 +181,9 @@ const { recentSearches, loadRecents, saveRecent, removeRecent, clearRecents } = 
 
 const quickCategories = [
   { to: '/du-lich', icon: 'leaf', label: 'Du lịch' },
-  { to: '/san-pham', icon: 'fruit', label: 'Đặc sản' },
-  { to: '/luu-tru', icon: 'home', label: 'Lưu trú' },
+  { to: '/am-thuc', icon: 'utensils', label: 'Món ngon' },
   { to: '/ocop', icon: 'star', label: 'OCOP' },
+  { to: '/luu-tru', icon: 'home', label: 'Lưu trú' },
 ]
 
 function goCategory(to: string) {
@@ -264,6 +265,13 @@ function onFocus() {
 function close() {
   showDropdown.value = false
   highlightIndex.value = -1
+}
+
+function onFocusOut(event: FocusEvent) {
+  const nextTarget = event.relatedTarget as Node | null
+  if (!nextTarget || !rootEl.value?.contains(nextTarget)) {
+    close()
+  }
 }
 
 function clearQuery() {

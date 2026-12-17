@@ -47,8 +47,8 @@ describe('Header Smart Editorial Refinement - Task 1: Theme Micro-Toggle', () =>
     const darkBtn = wrapper.get('button[data-theme-mode="dark"]')
     const lightBtn = wrapper.get('button[data-theme-mode="light"]')
 
-    expect(darkBtn.text()).toContain('Nền tối')
-    expect(lightBtn.text()).toContain('Nền sáng mặc định')
+    expect(darkBtn.text()).toContain('Giao diện tối')
+    expect(lightBtn.text()).toContain('Giao diện sáng')
 
     // Nhãn chữ được bọc trong class sr-only để triệt tiêu text rườm rà trên thanh điều hướng
     expect(darkBtn.find('.theme-mode-label').classes()).toContain('sr-only')

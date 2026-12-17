@@ -67,8 +67,8 @@ DEFAULTS: dict[str, dict] = {
     "navigation.nav_groups": {
         "value": [
             {"label": "Khám phá", "children": [
-                {"to": "/dia-diem", "label": "Tất cả địa điểm"},
-                {"to": "/du-lich", "label": "Du lịch & trải nghiệm"},
+                {"to": "/dia-diem", "label": "Địa điểm"},
+                {"to": "/du-lich", "label": "Du lịch"},
                 {"to": "/luu-tru", "label": "Lưu trú"},
                 {"to": "/theo-mua", "label": "Đặc sản theo mùa"},
                 {"to": "/ban-do", "label": "Bản đồ"},
@@ -105,33 +105,31 @@ DEFAULTS: dict[str, dict] = {
     },
     "footer.columns": {
         "value": [
-            # declutter-2 A3b: 7 link -> 4 curated (đồng bộ DEFAULT_FOOTER_COLUMNS FE).
-            {"title": "Gợi ý nhanh", "links": [
-                {"to": "/du-lich", "label": "Du lịch & trải nghiệm"},
-                {"to": "/san-pham", "label": "Sản phẩm địa phương"},
+            {"title": "Khám phá", "links": [
+                {"to": "/du-lich", "label": "Du lịch"},
+                {"to": "/dia-diem", "label": "Địa điểm"},
+                {"to": "/am-thuc", "label": "Ẩm thực"},
+                {"to": "/ocop", "label": "Đặc sản OCOP"},
+                {"to": "/luu-tru", "label": "Lưu trú"},
+            ]},
+            {"title": "Bản đồ và Tiện ích", "links": [
+                {"to": "/ban-do", "label": "Bản đồ địa điểm"},
+                {"to": "/lich-trinh", "label": "Lịch trình gợi ý"},
                 {"to": "/theo-mua", "label": "Đặc sản theo mùa"},
                 {"to": "/le-hoi", "label": "Lễ hội truyền thống"},
+                {"to": "/danh-ba", "label": "Danh bạ 124 xã, phường"},
             ]},
-            {"title": "Công cụ", "links": [
-                {"to": "/ban-do", "label": "Bản đồ"},
-                {"to": "/lich-trinh", "label": "Lịch trình gợi ý"},
-                {"to": "/tao-lich-trinh", "label": "Tạo lịch trình"},
-                {"to": "/danh-ba", "label": "Danh bạ hành chính"},
+            {"title": "Hỗ trợ", "links": [
+                {"to": "/tuyen-duong", "label": "Tuyến đường gợi ý"},
                 {"to": "/lich-van-nien", "label": "Lịch vạn niên"},
-                {"to": "/cong-dong", "label": "Cộng đồng"},
+                {"to": "/da-luu", "label": "Đã lưu"},
                 {"to": "/huong-dan", "label": "Hướng dẫn sử dụng"},
-            ]},
-            {"title": "Khu vực", "links": [
-                {"to": f"/khu-vuc/{area.slug}", "label": area.name}
-                for area in _PROVINCE.areas
-            ]},
-            {"title": "Dành cho cơ sở", "links": [
-                {"to": "/lien-he?ref=claim", "label": "Đăng ký quản lý trang"},
-                {"to": "/lien-he", "label": "Hợp tác quảng bá"},
+                {"to": "/gioi-thieu", "label": "Về chúng tôi"},
+                {"to": "/lien-he", "label": "Liên hệ"},
             ]},
         ],
         "category": "footer", "label": "Cột footer", "input_type": "json",
-        "description": "Cấu trúc 4 cột footer (mảng JSON gồm title + links)",
+        "description": "Cấu trúc 3 cột footer (mảng JSON gồm title + links)",
     },
     "footer.copyright": {
         "value": _PROVINCE.copyright,
@@ -139,17 +137,14 @@ DEFAULTS: dict[str, dict] = {
         "description": "Dòng bản quyền cuối trang",
     },
     "footer.disclaimer": {
-        "value": "Thông tin mùa vụ, giá & địa điểm mang tính tham khảo — vui lòng xác nhận với địa phương trước khi sử dụng.",
+        "value": "Thông tin mùa vụ, giá cả và giờ mở cửa chỉ mang tính tham khảo; vui lòng liên hệ cơ sở trước khi đến.",
         "category": "footer", "label": "Tuyên bố miễn trừ", "input_type": "textarea",
         "description": "Dòng disclaimer cuối trang",
     },
     "footer.legal_links": {
         "value": [
-            {"to": "/gioi-thieu", "label": "Về chúng tôi"},
             {"to": "/chinh-sach-bao-mat", "label": "Bảo mật"},
             {"to": "/dieu-khoan-su-dung", "label": "Điều khoản"},
-            {"to": "/lien-he", "label": "Liên hệ"},
-            {"to": "/admin", "label": "Admin"},
         ],
         "category": "footer", "label": "Liên kết pháp lý (đáy trang)", "input_type": "json",
         "description": "Hàng liên kết nhỏ ở đáy footer (mảng JSON gồm to + label)",
@@ -163,12 +158,12 @@ DEFAULTS: dict[str, dict] = {
 
     # ── Homepage ──
     "homepage.hero_subtitle": {
-        "value": _PROVINCE.hero_subtitle,
+        "value": "Thông tin 124 xã, phường: di tích, món ăn địa phương, sản phẩm OCOP và chỗ nghỉ.",
         "category": "homepage", "label": "Hero subtitle", "input_type": "textarea",
         "description": "Dòng mô tả dưới thanh tìm kiếm trang chủ",
     },
     "homepage.search_placeholder": {
-        "value": "Tìm điểm đến, món ngon, lịch trình…",
+        "value": "Tìm điểm đến, món ăn, xã, phường…",
         "category": "homepage", "label": "Placeholder tìm kiếm", "input_type": "text",
         "description": "Placeholder cho ô tìm kiếm trang chủ",
     },

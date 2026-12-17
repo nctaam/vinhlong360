@@ -1,6 +1,7 @@
 <template>
   <article
-    :class="['card', `cat-${typeMeta.cat}`]"
+    :class="['card', `cat-${typeMeta.cat}`, surface === 'home' ? 'card--home' : undefined]"
+    :data-surface="surface"
     :data-color-recipe="colorRecipe || undefined"
     :data-material-accent="cardMaterialAccent"
   >
@@ -19,7 +20,7 @@
           <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
         </span>
       </template>
-      <template v-if="allDescriptors.length > 1">
+      <template v-if="allDescriptors.length > 1 && surface !== 'home'">
         <button v-if="activeSlide > 0" type="button" class="card-arrow card-arrow-prev" aria-label="Ảnh trước" @click.prevent="activeSlide--">
           <IconLine name="chevron-left" aria-hidden="true" />
         </button>
@@ -30,10 +31,9 @@
           <span v-for="(_, i) in allDescriptors.slice(0, 5)" :key="i" :class="['card-dot', { active: i === activeSlide }]" />
         </div>
       </template>
-      <span v-if="singleTag" :class="['card-tag', `card-tag--${singleTag.tone}`]">
+      <span v-if="singleTag && surface !== 'home'" :class="['card-tag', `card-tag--${singleTag.tone}`]">
         {{ singleTag.label }}
       </span>
-      <ClientOnly><SaveButton class="card-save" :entity="entity" size="sm" /></ClientOnly>
     </div>
     <NuxtLink :to="cardPath" class="card-b card-body-link">
       <div class="card-identity">
@@ -44,7 +44,7 @@
         </p>
       </div>
       <p v-if="storyTeaser" class="summary card-teaser">{{ storyTeaser }}</p>
-      <div class="card-footer">
+      <div v-if="surface !== 'home'" class="card-footer">
         <span
           v-if="activeDescriptor.url && !imgError"
           :class="['cover-disclosure', 'cover-disclosure--meta', { 'sr-only': !displayDescriptor.short_label && !displayDescriptor.credit }]"
@@ -58,6 +58,10 @@
         </span>
       </div>
     </NuxtLink>
+    <span v-if="surface === 'home' && activeDescriptor.url && !imgError" class="sr-only">
+      <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
+    </span>
+    <ClientOnly><SaveButton class="card-save" :entity="entity" size="sm" :subtle="surface === 'home'" /></ClientOnly>
   </article>
 </template>
 
@@ -77,11 +81,14 @@ import type { ImageDescriptor } from '~/types/image'
 import { resolveRegionalAccent } from '~/utils/regionalColor'
 import { useId } from 'vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   entity: Record<string, any>
   seasonFilter?: string | null
   colorRecipe?: 'tri-region-v1'
-}>()
+  surface?: 'home' | 'catalog'
+}>(), {
+  surface: 'catalog',
+})
 
 const imgError = ref(false)
 const activeSlide = ref(0)
@@ -144,8 +151,8 @@ const cardSummary = computed(() => {
 const storyTeaser = computed(() => {
   const raw = typeof props.entity.card_teaser === 'string'
     ? props.entity.card_teaser
-    : (entityStoryTeaser(props.entity) || cardSummary.value)
-  return raw ? raw.replace(/\s*[—–]\s*/g, ' · ').trim() : ''
+    : (entityStoryTeaser(props.entity, { includeProvenancePrefix: false }) || cardSummary.value)
+  return raw ? raw.replace(/\s*—\s*/g, ' · ').trim() : ''
 })
 
 const ocopBadge = computed(() => {
@@ -232,7 +239,7 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
 }
 .card-name {
   font-family: var(--font-editorial);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   font-size: 1.0625rem;
   letter-spacing: -0.015em;
   line-height: 1.32;

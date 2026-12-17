@@ -11,13 +11,13 @@ describe('Homepage World-Class Editorial Benchmark & Anti-AI-Slop', () => {
     expect(dossierVue).toMatch(/10\.254°\s*N,\s*105\.972°\s*E|data-geo-coordinates/)
   })
 
-  it('enforces responsive multi-column grid and single-column mobile collapse for destination, cuisine, and hub sections', () => {
-    expect(homeCss).toContain('.home-bento-1-5')
-    expect(homeCss).toMatch(/\.home-bento-1-5\s*\{[^}]*display:\s*grid/)
+  it('enforces responsive multi-column grid and single-column mobile collapse across destination, cuisine, and stays sections', () => {
+    expect(homeCss).toContain('.home-bento-1-4')
+    expect(homeCss).toMatch(/\.home-bento-1-4\s*\{[^}]*display:\s*grid/)
     expect(homeCss).toContain('.home-split-1-3')
     expect(homeCss).toMatch(/\.home-split-1-3\s*\{[^}]*display:\s*grid/)
-    expect(homeCss).toContain('.home-hub-grid')
-    expect(homeCss).toMatch(/\.home-hub-grid\s*\{[^}]*display:\s*grid/)
+    expect(homeCss).toContain('.home-stays-trio')
+    expect(homeCss).toMatch(/\.home-stays-trio\s*\{[^}]*display:\s*grid/)
   })
 
   it('employs fluid macro-rhythm breathability spacing for major sections', () => {
