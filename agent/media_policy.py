@@ -88,6 +88,9 @@ def entity_images_are_ai_only(values: object) -> bool:
 ENTITY_IMAGES_DIR = (
     Path(__file__).resolve().parent.parent / "web-nuxt" / "public" / "img" / "entities"
 )
+ENTITY_OUTPUT_IMAGES_DIR = (
+    Path(__file__).resolve().parent.parent / "web-nuxt" / ".output" / "public" / "img" / "entities"
+)
 ENTITY_IMAGE_MANIFEST_PATH = (
     Path(__file__).resolve().parent.parent / "config" / "entity-image-manifest.json"
 )
@@ -108,12 +111,12 @@ def _load_entity_image_manifest_file() -> frozenset[str]:
     )
 
 
-def _scan_entity_images_dir() -> frozenset[str]:
-    """Scan local public/img/entities for non-empty .webp assets."""
-    if not ENTITY_IMAGES_DIR.is_dir():
+def _scan_entity_images_dir(directory: Path = ENTITY_IMAGES_DIR) -> frozenset[str]:
+    """Scan an entity image directory for non-empty .webp assets."""
+    if not directory.is_dir():
         return frozenset()
     found: list[str] = []
-    for entry in ENTITY_IMAGES_DIR.iterdir():
+    for entry in directory.iterdir():
         if entry.is_file() and entry.suffix == ".webp":
             try:
                 if entry.stat().st_size > 0:
@@ -124,7 +127,7 @@ def _scan_entity_images_dir() -> frozenset[str]:
 
 
 def existing_entity_image_urls(*, force_refresh: bool = False) -> frozenset[str]:
-    """Return cached set of non-empty `/img/entities/*.webp` URLs present on disk or manifest."""
+    """Return cached set of non-empty `/img/entities/*.webp` URLs actually served."""
     now = time.monotonic()
     cached_ts = float(_entity_image_manifest["ts"])
     cached_urls = _entity_image_manifest["urls"]
@@ -136,7 +139,12 @@ def existing_entity_image_urls(*, force_refresh: bool = False) -> frozenset[str]
     ):
         return cached_urls
 
-    urls = _scan_entity_images_dir() or _load_entity_image_manifest_file()
+    # Served-truth order: built Nitro .output dir -> versioned manifest -> local public dir.
+    urls = (
+        _scan_entity_images_dir(ENTITY_OUTPUT_IMAGES_DIR)
+        or _load_entity_image_manifest_file()
+        or _scan_entity_images_dir(ENTITY_IMAGES_DIR)
+    )
     _entity_image_manifest["urls"] = urls
     _entity_image_manifest["ts"] = now
     return urls

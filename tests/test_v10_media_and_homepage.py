@@ -12,11 +12,25 @@ import media_policy  # noqa: E402
 import public_api  # noqa: E402
 
 
-def test_media_policy_uses_manifest_and_fails_closed_in_production(monkeypatch):
+def test_media_policy_uses_manifest_and_fails_closed_in_production(monkeypatch, tmp_path):
     urls = media_policy.existing_entity_image_urls(force_refresh=True)
     assert len(urls) > 500
     assert "/img/entities/lo-gach-mang-thit.webp" in urls
 
+    # Built .output directory takes precedence over stale files in public/img/entities.
+    stale_pub = tmp_path / "public_entities"
+    out_dir = tmp_path / "output_entities"
+    stale_pub.mkdir()
+    out_dir.mkdir()
+    (stale_pub / "stale-only.webp").write_bytes(b"RIFFdata")
+    (out_dir / "served-only.webp").write_bytes(b"RIFFdata")
+    monkeypatch.setattr(media_policy, "ENTITY_IMAGES_DIR", stale_pub)
+    monkeypatch.setattr(media_policy, "ENTITY_OUTPUT_IMAGES_DIR", out_dir)
+    monkeypatch.setattr(media_policy, "ENTITY_IMAGE_MANIFEST_PATH", tmp_path / "missing.json")
+    resolved = media_policy.existing_entity_image_urls(force_refresh=True)
+    assert resolved == frozenset({"/img/entities/served-only.webp"})
+
+    monkeypatch.setattr(media_policy, "ENTITY_OUTPUT_IMAGES_DIR", Path("nonexistent_output_v10"))
     monkeypatch.setattr(media_policy, "ENTITY_IMAGES_DIR", Path("nonexistent_dir_v10"))
     monkeypatch.setattr(media_policy, "ENTITY_IMAGE_MANIFEST_PATH", Path("nonexistent_manifest_v10.json"))
     media_policy.existing_entity_image_urls(force_refresh=True)
