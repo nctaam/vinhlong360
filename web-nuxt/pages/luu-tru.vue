@@ -113,6 +113,7 @@
     </section>
 
     <section ref="gridSection" class="catalog-results block" aria-label="Danh sách lưu trú">
+      <h2 class="sr-only">Danh sách cơ sở lưu trú</h2>
       <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại trang." hint="Nếu vẫn chưa tải được, vui lòng thử lại sau ít phút.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refresh()">Thử lại</button>
@@ -215,9 +216,9 @@ watch([subBucketOptions, facets, mobileFiltersOpen], () => { nextTick(syncAllRai
 
 useSeoMeta({
   ogType: 'website',
-  title: () => pc('seo_title') || 'Lưu trú Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) — vinhlong360',
+  title: () => pc('seo_title') || 'Lưu trú Vĩnh Long | vinhlong360',
   description: () => pc('seo_description') || 'Homestay, nhà vườn, khách sạn và nơi nghỉ ở Vĩnh Long.',
-  ogTitle: () => pc('og_title') || 'Lưu trú — vinhlong360',
+  ogTitle: () => pc('og_title') || 'Lưu trú Vĩnh Long | vinhlong360',
   ogDescription: () => pc('og_description') || 'Tìm chỗ ở phù hợp cho chuyến đi Vĩnh Long.',
   ogUrl: () => canonicalUrl('/luu-tru'),
   twitterCard: 'summary_large_image',
@@ -225,7 +226,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/luu-tru')
-  const schemaGraph = omitGraphBreadcrumb(buildStayCatalogSchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildStayCatalogSchemaGraph({
     items: entities.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -235,7 +236,7 @@ useHead(() => {
     })),
     totalCount: total.value || entities.value.length,
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

@@ -1481,7 +1481,7 @@
 
 .catalog-sticky-bar {
   position: sticky;
-  top: var(--shell-nav-offset, 68px);
+  top: var(--shell-nav-offset, var(--header-h, 70px));
   z-index: 20;
   background: color-mix(in oklch, var(--color-canvas) 95%, transparent);
   -webkit-backdrop-filter: blur(10px);

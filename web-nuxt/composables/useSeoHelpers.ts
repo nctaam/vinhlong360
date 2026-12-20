@@ -359,6 +359,18 @@ export function omitGraphBreadcrumb<T extends Record<string, any>>(graph: T): T 
   }
 }
 
+/**
+ * Strip FAQPage nodes from a JSON-LD @graph when a route intentionally omits
+ * visible FAQ markup (Google Structured Data Policy: no invisible FAQPage).
+ */
+export function omitGraphFaq<T extends Record<string, any>>(graph: T): T {
+  if (!graph || !Array.isArray(graph['@graph'])) return graph
+  return {
+    ...graph,
+    '@graph': graph['@graph'].filter((node: any) => node?.['@type'] !== 'FAQPage'),
+  }
+}
+
 import { normalizeCoords } from './useCoords'
 import { ocopBadgeLabel } from '../utils/ocop'
 

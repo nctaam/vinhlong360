@@ -76,3 +76,41 @@ def test_homepage_cap_by_place_limits_duplicates():
     ]
     picked = public_api._cap_by_place(entities, max_per_place=2, limit=3)
     assert [e["id"] for e in picked] == ["a1", "a2", "b1"]
+
+
+def test_select_hero_gallery_prioritizes_curated_scenic_and_excludes_blurry_indoor(monkeypatch):
+    monkeypatch.setattr(public_api, "_entity_has_disk_image", lambda entity: bool(entity.get("images")))
+    preferred = [
+        {"id": slug, "name": slug, "type": "attraction", "images": [f"/img/entities/{slug}.webp"], "_score": 1.0}
+        for slug in public_api._HERO_SHOWCASE_PREFERRED_IDS
+    ]
+    blurry = {
+        "id": "khu-luu-niem-tran-dai-nghia",
+        "name": "Khu lưu niệm Trần Đại Nghĩa",
+        "type": "history",
+        "images": ["/img/entities/khu-luu-niem-tran-dai-nghia.webp"],
+        "_score": 999.0,
+    }
+    extra = {
+        "id": "lo-gach-mang-thit",
+        "name": "Lò gạch Mang Thít",
+        "type": "attraction",
+        "images": ["/img/entities/lo-gach-mang-thit.webp"],
+        "_score": 500.0,
+    }
+    public = [blurry, extra, *preferred]
+    tourism = [blurry, extra, *preferred]
+    experiences = [extra]
+
+    gallery = public_api._select_hero_gallery(public, tourism, experiences, limit=6)
+    ids = [item["id"] for item in gallery]
+    assert len(ids) == 6
+    assert len(set(ids)) == 6
+    assert "khu-luu-niem-tran-dai-nghia" not in ids
+    assert ids == list(public_api._HERO_SHOWCASE_PREFERRED_IDS)
+
+    # Fallback fills cleanly without the excluded blurry indoor photo.
+    short_gallery = public_api._select_hero_gallery([blurry, *preferred[:2]], [blurry, *preferred[:2]], [], limit=6)
+    short_ids = [item["id"] for item in short_gallery]
+    assert "khu-luu-niem-tran-dai-nghia" not in short_ids
+    assert short_ids == list(public_api._HERO_SHOWCASE_PREFERRED_IDS[:2])

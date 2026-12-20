@@ -5,38 +5,65 @@
     data-color-system="tri-region-v1"
     data-page-recipe="homepage"
   >
-    <!-- 1. Framed Photographic Editorial Hero -->
+    <!-- 1. Framed Photographic Editorial Hero (v12 Tri-Region Showcase) -->
     <section class="home-hero" aria-label="Giới thiệu và tìm kiếm" data-home-section="editorial-lead">
-      <div class="home-hero-stage" :class="{ 'home-hero-stage--fallback': heroImgError }">
+      <div class="home-hero-stage" :class="{ 'home-hero-stage--fallback': activeHeroFailed }">
         <div class="home-hero-stage__backdrop" aria-hidden="true">
           <NuxtImg
-            v-if="!heroImgError && heroShowcase.isRemote"
+            v-if="!activeHeroFailed && activeHero.isRemote"
+            :key="activeHero.url"
             ref="heroImgRef"
-            :src="heroShowcase.url"
-            :alt="heroShowcase.alt"
+            :src="activeHero.url"
+            :alt="activeHero.alt"
             class="home-hero-stage__img"
             width="1280"
-            height="440"
+            height="620"
             sizes="sm:100vw md:100vw lg:1280px"
             fetchpriority="high"
             loading="eager"
             decoding="sync"
-            @error="heroImgError = true"
+            @error="markHeroImgFailed(activeHero.url)"
           />
           <img
-            v-else-if="!heroImgError"
+            v-else-if="!activeHeroFailed"
+            :key="activeHero.url"
             ref="heroImgRef"
-            :src="heroShowcase.url"
-            :alt="heroShowcase.alt"
+            :src="activeHero.url"
+            :alt="activeHero.alt"
             class="home-hero-stage__img"
             width="1280"
-            height="440"
+            height="620"
             fetchpriority="high"
             loading="eager"
             decoding="sync"
-            @error="heroImgError = true"
+            @error="markHeroImgFailed(activeHero.url)"
           />
           <div class="home-hero-stage__scrim" aria-hidden="true" />
+        </div>
+
+        <div class="home-hero__topbar">
+          <div class="home-hero__meta">
+            <span v-if="activeHero.regionLabel" class="home-hero__region">{{ activeHero.regionLabel }}</span>
+            <span v-if="heroSlides.length > 1" class="home-hero__counter">{{ heroCounterLabel }}</span>
+          </div>
+          <div v-if="heroSlides.length > 1" class="home-hero__nav">
+            <button
+              type="button"
+              class="home-hero__nav-btn"
+              aria-label="Điểm đến trước"
+              @click="stepHeroSlide(-1)"
+            >
+              <IconLine name="chevron-left" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="home-hero__nav-btn"
+              aria-label="Điểm đến tiếp theo"
+              @click="stepHeroSlide(1)"
+            >
+              <IconLine name="chevron-right" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div class="home-hero__inner">
@@ -62,16 +89,48 @@
           </div>
 
           <NuxtLink
-            v-if="heroShowcase.id && heroShowcase.name"
-            :to="entityPath(heroShowcase.id)"
+            v-if="activeHero.id && activeHero.name"
+            :to="entityPath(activeHero.id)"
             class="home-hero__caption"
           >
             <span class="home-hero__caption-text">
-              <strong>{{ heroShowcase.name }}</strong>
-              <span v-if="heroShowcase.place">{{ heroShowcase.place }}</span>
+              <strong>{{ activeHero.name }}</strong>
+              <span v-if="activeHero.place">{{ activeHero.place }}</span>
+              <span v-if="activeHero.summary" class="home-hero__caption-desc">{{ activeHero.summary }}</span>
             </span>
             <IconLine name="arrow-right" aria-hidden="true" />
           </NuxtLink>
+        </div>
+
+        <div
+          v-if="heroSlides.length > 1"
+          class="home-hero__rail"
+          role="group"
+          aria-label="Điểm đến nổi bật trên ảnh bìa"
+        >
+          <button
+            v-for="(slide, idx) in heroSlides"
+            :key="slide.id"
+            type="button"
+            :class="['home-hero__tile', { 'is-active': idx === activeHeroIndex }]"
+            :aria-pressed="idx === activeHeroIndex"
+            @click="selectHeroSlide(idx)"
+          >
+            <span class="home-hero__tile-media">
+              <img
+                :src="slide.url"
+                :alt="slide.alt"
+                width="192"
+                height="120"
+                :loading="idx < 3 ? 'eager' : 'lazy'"
+                decoding="async"
+              />
+            </span>
+            <span class="home-hero__tile-body">
+              <strong class="home-hero__tile-name">{{ slide.name }}</strong>
+              <span v-if="slide.place" class="home-hero__tile-place">{{ slide.place }}</span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -255,6 +314,7 @@ function trimHomepagePayload(raw: any): Record<string, any> {
   if (!raw || typeof raw !== 'object') return {}
   return {
     hero_showcase: raw.hero_showcase ? trimHomepageEntity(raw.hero_showcase) : null,
+    hero_gallery: Array.isArray(raw.hero_gallery) ? raw.hero_gallery.slice(0, 6).map(trimHomepageEntity) : [],
     experiences: Array.isArray(raw.experiences) ? raw.experiences.slice(0, 8).map(trimHomepageEntity) : [],
     top_dishes: Array.isArray(raw.top_dishes) ? raw.top_dishes.slice(0, 4).map(trimHomepageEntity) : [],
     products: Array.isArray(raw.products) ? raw.products.slice(0, 4).map(trimHomepageEntity) : [],
@@ -271,8 +331,64 @@ function trimHomepagePayload(raw: any): Record<string, any> {
   }
 }
 
-const heroImgError = ref(false)
+interface HeroSlide {
+  id: string
+  name: string
+  place: string
+  regionLabel: string
+  summary: string
+  url: string
+  alt: string
+  isRemote: boolean
+}
+
+const AREA_LABELS: Record<string, string> = {
+  'vinh-long': 'Vĩnh Long',
+  'ben-tre': 'Bến Tre',
+  'tra-vinh': 'Trà Vinh',
+}
+
+const HERO_STATIC_FALLBACKS: readonly HeroSlide[] = [
+  {
+    id: 'chua-ang',
+    name: 'Chùa Âng',
+    place: 'Phường Nguyệt Hóa',
+    regionLabel: 'Trà Vinh',
+    summary: 'Quần thể chùa Khmer cổ soi bóng bên mặt nước ao sen.',
+    url: '/img/entities/chua-ang.webp',
+    alt: 'Kiến trúc vàng của Chùa Âng soi bóng mặt nước',
+    isRemote: false,
+  },
+  {
+    id: 'con-phu-da',
+    name: 'Cồn Phú Đa',
+    place: 'Xã Phú Phụng',
+    regionLabel: 'Bến Tre',
+    summary: 'Con rạch rợp bóng dừa nước cùng xuồng chèo trên sông.',
+    url: '/img/entities/con-phu-da.webp',
+    alt: 'Xuồng du lịch qua rạch dừa nước Cồn Phú Đa',
+    isRemote: false,
+  },
+  {
+    id: 'nha-co-cai-cuong',
+    name: 'Nhà cổ Cai Cường',
+    place: 'Xã An Bình',
+    regionLabel: 'Vĩnh Long',
+    summary: 'Ngôi nhà gỗ kết hợp kiến trúc Đông Tây trên cù lao An Bình.',
+    url: '/img/entities/nha-co-cai-cuong.webp',
+    alt: 'Mặt tiền Nhà cổ Cai Cường trên cù lao An Bình',
+    isRemote: false,
+  },
+]
+
+const failedHeroUrls = ref<Record<string, boolean>>({})
+const activeHeroIndex = ref(0)
 const heroImgRef = ref<HTMLImageElement | { $el?: HTMLImageElement } | null>(null)
+
+function markHeroImgFailed(url: string) {
+  if (!url || failedHeroUrls.value[url]) return
+  failedHeroUrls.value = { ...failedHeroUrls.value, [url]: true }
+}
 
 function checkHydratedHeroImg() {
   const raw = heroImgRef.value
@@ -286,7 +402,7 @@ function checkHydratedHeroImg() {
     && typeof performance.getEntriesByName === 'function'
     && performance.getEntriesByName(el.currentSrc).length > 0
   ) {
-    heroImgError.value = true
+    markHeroImgFailed(el.getAttribute('src') || el.currentSrc)
   }
 }
 
@@ -363,37 +479,83 @@ const ocopItems = computed<Entity[]>(() => productsAll.value.slice(0, 4))
 
 const stayItems = computed<Entity[]>(() => staysAll.value.slice(0, 3))
 
-const heroShowcase = computed(() => {
-  const leadId = destinationItems.value[0]?.id
-  const fromApi = homeData.value?.hero_showcase as Entity | undefined
-  const featured = (fromApi && fromApi.id !== leadId && resolveEntityThumb(fromApi).url ? fromApi : null)
-    || experiences.value.find(e => e.id !== leadId && !isOcopTagged(e) && e.type !== 'craft_village' && resolveEntityThumb(e).url)
-    || experiences.value.find(e => e.id !== leadId && resolveEntityThumb(e).url)
-    || experiences.value.find(e => resolveEntityThumb(e).url)
-  if (featured) {
-    const thumb = resolveEntityThumb(featured)
-    return {
-      id: featured.id,
-      name: featured.name,
-      place: cleanPlainText((featured as Record<string, any>).placeName || featured.place_name || ''),
-      url: thumb.url || '/img/entities/cu-lao-an-binh.webp',
-      alt: thumb.alt || featured.name,
-      isRemote: thumb.isRemote,
-    }
-  }
+function shortenHeroSummary(value: unknown): string {
+  const clean = cleanPlainText(value)
+  if (!clean) return ''
+  return clean.length > 96 ? `${clean.slice(0, 93).replace(/\s+\S*$/, '')}…` : clean
+}
+
+function toHeroSlide(entity: Entity | undefined): HeroSlide | null {
+  if (!entity?.id || !entity?.name) return null
+  const thumb = resolveEntityThumb(entity)
+  if (!thumb.url) return null
+  const rec = entity as Record<string, any>
+  const rawArea = String(rec.place_area || rec.area || '').trim()
   return {
-    id: 'cu-lao-an-binh',
-    name: 'Cù lao An Bình',
-    place: 'Xã An Bình, tỉnh Vĩnh Long',
-    url: '/img/entities/cu-lao-an-binh.webp',
-    alt: 'Khung cảnh sông nước miệt vườn Vĩnh Long',
-    isRemote: false,
+    id: String(entity.id),
+    name: String(entity.name),
+    place: cleanPlainText(rec.placeName || rec.place_name || ''),
+    regionLabel: AREA_LABELS[rawArea] || '',
+    summary: shortenHeroSummary(rec.summary || rec.card_teaser || rec.attributes?.hook),
+    url: thumb.url,
+    alt: thumb.alt || String(entity.name),
+    isRemote: thumb.isRemote,
   }
+}
+
+const heroSlides = computed<HeroSlide[]>(() => {
+  const apiGallery = Array.isArray(homeData.value?.hero_gallery)
+    ? (homeData.value.hero_gallery as Entity[])
+    : []
+  const apiLead = homeData.value?.hero_showcase as Entity | undefined
+  const pool: Entity[] = [
+    ...apiGallery,
+    ...(apiLead ? [apiLead] : []),
+    ...experiences.value.filter(e => !isOcopTagged(e) && e.type !== 'craft_village'),
+    ...experiences.value,
+  ]
+  const seen = new Set<string>()
+  const slides: HeroSlide[] = []
+  for (const candidate of pool) {
+    const slide = toHeroSlide(candidate)
+    if (!slide || seen.has(slide.id)) continue
+    seen.add(slide.id)
+    slides.push(slide)
+    if (slides.length >= 6) break
+  }
+  return slides.length ? slides : [...HERO_STATIC_FALLBACKS]
 })
 
-watch(() => heroShowcase.value.url, () => {
-  heroImgError.value = false
+const activeHero = computed<HeroSlide>(() => {
+  const list = heroSlides.value
+  const safeIndex = activeHeroIndex.value >= 0 && activeHeroIndex.value < list.length ? activeHeroIndex.value : 0
+  return list[safeIndex] || HERO_STATIC_FALLBACKS[0]!
 })
+
+const activeHeroFailed = computed(() => Boolean(failedHeroUrls.value[activeHero.value.url]))
+
+const heroCounterLabel = computed(() => {
+  const total = heroSlides.value.length
+  const current = Math.min(activeHeroIndex.value, Math.max(total - 1, 0)) + 1
+  return `${String(current).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
+})
+
+function selectHeroSlide(index: number) {
+  const total = heroSlides.value.length
+  if (!total) return
+  activeHeroIndex.value = ((index % total) + total) % total
+}
+
+function stepHeroSlide(delta: number) {
+  selectHeroSlide(activeHeroIndex.value + delta)
+}
+
+watch(
+  () => heroSlides.value.length,
+  (len) => {
+    if (activeHeroIndex.value >= len) activeHeroIndex.value = 0
+  },
+)
 
 const heroTitle = computed(() => {
   const custom = ss<string>('homepage.hero_title', '').trim()
@@ -460,11 +622,11 @@ const homeSchema = computed(() => buildHomeSchemaGraph({
 useHead({
   link: computed(() => [
     { rel: 'canonical' as const, href: canonicalUrl('/') },
-    ...(!heroImgError.value && heroShowcase.value.url
+    ...(heroSlides.value[0]?.url && !failedHeroUrls.value[heroSlides.value[0].url]
       ? [{
           rel: 'preload' as const,
           as: 'image' as const,
-          href: heroShowcase.value.url,
+          href: heroSlides.value[0].url,
           fetchpriority: 'high' as const,
         }]
       : []),

@@ -47,7 +47,7 @@
             </select>
           </div>
           <div class="catalog-sticky-trailing">
-            <p class="catalog-result-count" aria-live="polite">{{ total }} món &amp; quán</p>
+            <p class="catalog-result-count" aria-live="polite">{{ total }} món và quán</p>
             <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
               <IconLine name="x" aria-hidden="true" /> Đặt lại
             </button>
@@ -147,6 +147,7 @@
     </section>
 
     <section ref="gridSection" class="catalog-results block" data-catalog-section="results" aria-label="Danh sách món ngon và đặc sản">
+      <h2 class="sr-only">Danh sách ẩm thực và quán ăn</h2>
       <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu ẩm thực" message="Kết nối đang chậm. Vui lòng thử tải lại trang.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refresh()">Thử lại</button>
@@ -162,7 +163,7 @@
       <EmptyState v-else icon-name="search" title="Không tìm thấy món ăn phù hợp" message="Thử đổi từ khóa hoặc chọn phân loại khác.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="clearFilters"><IconLine name="x" aria-hidden="true" /> Xóa bộ lọc</button>
-          <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" /> Đặc sản &amp; OCOP</NuxtLink>
+          <NuxtLink to="/san-pham" class="btn btn-outline"><IconLine name="gift" /> Đặc sản OCOP</NuxtLink>
           <NuxtLink to="/theo-mua" class="btn btn-outline"><IconLine name="calendar" /> Xem theo mùa</NuxtLink>
         </template>
       </EmptyState>
@@ -278,31 +279,32 @@ const mapHref = computed(() =>
     : '/ban-do?type=restaurant',
 )
 
-const culinaryTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} — Đặc sản và món ngon địa phương`
+const culinaryTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName}: Món ngon và đặc sản địa phương | vinhlong360`
+const culinaryOgTitle = `Ẩm thực ${PROVINCE_CONFIG.identity.provinceName} | vinhlong360`
 const culinaryDesc = PROVINCE_CONFIG.home.culinaryTrail.subtitle
 
 useSeoMeta({
   title: culinaryTitle,
   description: culinaryDesc,
-  ogTitle: culinaryTitle,
+  ogTitle: culinaryOgTitle,
   ogDescription: culinaryDesc,
   ogType: 'website',
   ogUrl: () => canonicalUrl('/am-thuc'),
   ogImage: PROVINCE_DEFAULT_OG,
   ogImageAlt: culinaryTitle,
   twitterCard: 'summary_large_image',
-  twitterTitle: culinaryTitle,
+  twitterTitle: culinaryOgTitle,
   twitterDescription: culinaryDesc,
   twitterImage: PROVINCE_DEFAULT_OG,
   twitterImageAlt: culinaryTitle,
 })
 
-const schemaGraph = computed(() => buildCuisineCatalogSchemaGraph({
+const schemaGraph = computed(() => omitGraphFaq(omitGraphBreadcrumb(buildCuisineCatalogSchemaGraph({
   items: entities.value.map(e => ({ id: e.id, name: e.name, summary: e.summary, type: e.type })),
   totalCount: total.value || entities.value.length,
   canonicalUrl: canonicalUrl('/am-thuc'),
   faqs: CUISINE_CATALOG_FAQS,
-}))
+}))))
 
 useHead({
   link: [{ rel: 'canonical', href: canonicalUrl('/am-thuc') }],

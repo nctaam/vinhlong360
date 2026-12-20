@@ -97,7 +97,7 @@ onUnmounted(() => { if (copyTimer) clearTimeout(copyTimer) })
 /* Desktop: sticky Open Architectural Margin Ledger */
 .cw {
   position: sticky;
-  top: calc(var(--header-height, 60px) + var(--space-4));
+  top: calc(var(--shell-nav-offset, var(--header-h, 70px)) + var(--space-4));
   z-index: var(--z-sticky);
   width: var(--contact-widget-width);
   background: transparent;

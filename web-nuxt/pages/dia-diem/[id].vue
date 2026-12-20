@@ -39,8 +39,8 @@
            cùng dạng lỗi với .season-timeline ở theo-mua.vue. Nhãn ảnh minh hoạ
            nay do chính EntityHeroPlaceholder mang (nó đã có role="img" +
            aria-label từ descriptor), nên bỏ luôn aria-hidden của nó. -->
-      <NuxtImg v-if="hasEntityImages && heroDescriptor.url && isRemoteUrl(heroDescriptor.url)" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" width="1200" height="600" sizes="sm:100vw md:100vw lg:960px xl:1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`${heroDescriptor.alt} — Xem ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
-      <img v-else-if="hasEntityImages && heroDescriptor.url" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" decoding="async" width="1200" height="600" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`${heroDescriptor.alt} — Xem ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
+      <NuxtImg v-if="hasEntityImages && heroDescriptor.url && isRemoteUrl(heroDescriptor.url)" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" width="1200" height="600" sizes="sm:100vw md:100vw lg:960px xl:1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
+      <img v-else-if="hasEntityImages && heroDescriptor.url" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" decoding="async" width="1200" height="600" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
       <EntityHeroPlaceholder v-else :id="entity.id" :cat="typeMeta.cat" :label="typeMeta.label" :descriptor="heroDescriptor" :material-accent="detailMaterialAccent" class="dc-placeholder" />
       <div v-if="coverImage" class="dc-overlay"></div>
       <div v-if="coverImage" class="dc-vignette" aria-hidden="true"></div>
@@ -233,7 +233,7 @@
             </section>
 
             <section v-if="hasVisitFacts" class="fact-group">
-              <h3 class="fg-label">Tham quan & Tiếp cận</h3>
+              <h3 class="fg-label">Tham quan và tiếp cận</h3>
               <dl>
                 <div v-if="entity.attributes?.suggested_duration" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="clock" aria-hidden="true" /><span>Thời gian tham quan</span></dt>
@@ -348,7 +348,7 @@
         <!-- Key historical and archival facts -->
         <section v-if="entity.attributes?.key_facts?.length" class="detail-key-facts reveal" aria-labelledby="key-facts-heading">
           <h2 id="key-facts-heading" class="section-subtitle sediment-head">
-            <IconLine name="landmark" aria-hidden="true" /> Tư liệu & Dấu mốc lịch sử
+            <IconLine name="landmark" aria-hidden="true" /> Tư liệu và dấu mốc lịch sử
           </h2>
           <ul class="key-facts-list">
             <li v-for="(fact, fi) in entity.attributes.key_facts" :key="fi" class="key-fact-item">
@@ -362,7 +362,7 @@
 
         <section v-if="sourceCitations.length" class="detail-key-facts detail-source-citations reveal" aria-labelledby="source-citations-heading">
           <h2 id="source-citations-heading" class="section-subtitle sediment-head">
-            <IconLine name="file-text" aria-hidden="true" /> Nguồn dẫn &amp; Tư liệu chính thống
+            <IconLine name="file-text" aria-hidden="true" /> Nguồn dẫn và tư liệu
           </h2>
           <ul class="key-facts-list">
             <li v-for="(cit, ci) in sourceCitations" :key="ci" class="key-fact-item">
@@ -1084,7 +1084,7 @@ async function reportTrustIssue() {
 // attributes.verifiedAt (người đặt tay); hiện chưa entity nào có → mặc định
 // "chưa kiểm chứng thực địa".
 const bylineText = computed(() => sourceFreshness.value?.verified_at
-  ? `Biên tập & kiểm tra trực tiếp · ${formatDateVN(sourceFreshness.value.verified_at)}`
+  ? `Biên tập và kiểm tra trực tiếp · ${formatDateVN(sourceFreshness.value.verified_at)}`
   : 'Tổng hợp từ nguồn công khai, chưa kiểm chứng thực địa')
 
 // GĐ10.4: normalizeCoords gom vào composables/useCoords.ts (Nuxt auto-import).
@@ -1114,9 +1114,9 @@ const canonicalTargetId = computed(() => {
 
 useSeoMeta({
   ogType: 'article',
-  title: () => entity.value ? `${entity.value.name} — ${typeMeta.value.label} — vinhlong360` : 'Địa điểm — vinhlong360',
+  title: () => entity.value ? `${entity.value.name} (${typeMeta.value.label}) | vinhlong360` : 'Địa điểm | vinhlong360',
   description: () => seoDesc.value,
-  ogTitle: () => entity.value ? `${entity.value.name} — vinhlong360` : 'Địa điểm — vinhlong360',
+  ogTitle: () => entity.value ? `${entity.value.name} | vinhlong360` : 'Địa điểm | vinhlong360',
   ogDescription: () => seoDesc.value,
   ogUrl: () => entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem'),
   articleModifiedTime: () => trustUpdatedAt.value || undefined,
@@ -1145,8 +1145,9 @@ const fallbackJsonLdScripts = computed(() => {
     heroDescriptor: heroDescriptor.value,
     typeBreadcrumbUrl: typeBreadcrumbUrl.value,
   })
+  const cleaned = graph ? omitGraphFaq(graph) : null
 
-  return graph ? [{ type: 'application/ld+json' as const, innerHTML: safeJsonLd(graph) }] : []
+  return cleaned ? [{ type: 'application/ld+json' as const, innerHTML: safeJsonLd(cleaned) }] : []
 })
 
 function normalizeJsonLdPayload(payload: JsonLdPayload | null | undefined) {
@@ -1157,10 +1158,12 @@ function normalizeJsonLdPayload(payload: JsonLdPayload | null | undefined) {
 // Backend /seo/jsonld/{id} (agent/seo.py:519 `_build_breadcrumb`) vẫn phát mắt xích
 // `area` cũ (/khu-vuc/...) và payload backend được ưu tiên hơn fallback dưới đây —
 // chuẩn hoá tại chỗ để structured-data không lệch breadcrumb hiển thị.
-const backendJsonLdScripts = computed(() => normalizeJsonLdPayload(backendJsonLd.value).map(item => ({
-  type: 'application/ld+json' as const,
-  innerHTML: safeJsonLd(withAdminUnitBreadcrumb(item, adminUnitBreadcrumb.value)),
-})))
+const backendJsonLdScripts = computed(() => normalizeJsonLdPayload(backendJsonLd.value)
+  .filter(item => item?.['@type'] !== 'FAQPage')
+  .map(item => ({
+    type: 'application/ld+json' as const,
+    innerHTML: safeJsonLd(omitGraphFaq(withAdminUnitBreadcrumb(item, adminUnitBreadcrumb.value))),
+  })))
 
 // P1-3: nếu backend /seo/jsonld fail/rỗng → dùng fallback (BreadcrumbList + entity schema + FAQ)
 const jsonLdScripts = computed<Array<{ key?: string; type: 'application/ld+json'; innerHTML: string }>>(() =>

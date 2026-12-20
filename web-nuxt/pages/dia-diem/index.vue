@@ -147,6 +147,7 @@
     </section>
 
     <section class="catalog-results block" aria-label="Danh sách địa điểm">
+      <h2 class="sr-only">Danh sách địa điểm</h2>
       <SkeletonGrid v-if="status === 'pending' && !entities.length" :count="9" />
 
       <EmptyState
@@ -287,21 +288,21 @@ const emptyMessage = computed(() => {
 
 useSeoMeta({
   title: () => activeTypeLabel.value
-    ? `${activeTypeLabel.value} — Danh bạ địa điểm — vinhlong360`
-    : 'Danh bạ địa điểm — Tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) — vinhlong360',
+    ? `${activeTypeLabel.value} | Danh bạ địa điểm | vinhlong360`
+    : 'Danh bạ địa điểm Vĩnh Long | vinhlong360',
   description: () => 'Khám phá toàn bộ điểm đến, ẩm thực, quán ăn, cà phê, đặc sản OCOP, làng nghề, lưu trú và di tích của tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-  ogTitle: 'Danh bạ địa điểm — vinhlong360',
+  ogTitle: 'Danh bạ địa điểm Vĩnh Long | vinhlong360',
   ogDescription: 'Toàn bộ điểm đến, ẩm thực, đặc sản, làng nghề, lưu trú và di tích tỉnh Vĩnh Long hợp nhất.',
   ogUrl: canonicalUrl('/dia-diem'),
   twitterCard: 'summary_large_image',
 })
 
-const directorySchema = computed(() => omitGraphBreadcrumb(buildCatalogDirectorySchemaGraph({
+const directorySchema = computed(() => omitGraphFaq(omitGraphBreadcrumb(buildCatalogDirectorySchemaGraph({
   total: total.value,
   items: entities.value,
   activeType: typeFilter.value,
   activeArea: 'all',
-})))
+}))))
 
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/dia-diem') }],

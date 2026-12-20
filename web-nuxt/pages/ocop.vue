@@ -148,6 +148,7 @@
     </section>
 
     <section ref="gridSection" class="catalog-results block" aria-label="Danh sách sản phẩm OCOP">
+      <h2 class="sr-only">Danh sách sản phẩm OCOP</h2>
       <EmptyState v-if="fetchError && !entities.length" icon-name="alert-triangle" title="Không thể tải sản phẩm OCOP" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refresh()"><IconLine name="repeat" aria-hidden="true" /> Thử lại</button>
@@ -289,7 +290,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/ocop')
-  const schemaGraph = omitGraphBreadcrumb(buildOcopLedgerSchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildOcopLedgerSchemaGraph({
     items: entities.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -300,7 +301,7 @@ useHead(() => {
     totalCount: total.value || entities.value.length,
     topStarTier: topStarTier.value,
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

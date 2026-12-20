@@ -68,12 +68,12 @@ def _require_rollout(name: str) -> None:
 if __package__:
     from .ai_disclosure import load_ai_disclosure
     from .image_descriptor import describe_entity_images
-    from .media_policy import is_renderable_entity_descriptor
+    from .media_policy import is_existing_entity_image_url, is_renderable_entity_descriptor
     from .publication_status import PUBLISHED_V1_EXCLUSIONS
 else:
     from ai_disclosure import load_ai_disclosure
     from image_descriptor import describe_entity_images
-    from media_policy import is_renderable_entity_descriptor
+    from media_policy import is_existing_entity_image_url, is_renderable_entity_descriptor
     from publication_status import PUBLISHED_V1_EXCLUSIONS
 
 
@@ -868,7 +868,10 @@ def _gallery_editorial_images(entity: dict) -> list[dict]:
         disclosure=_GALLERY_DISCLOSURE,
     ):
         serialized = dict(vars(descriptor))
-        if is_renderable_entity_descriptor(serialized):
+        if (
+            is_renderable_entity_descriptor(serialized)
+            and is_existing_entity_image_url(serialized.get("url"))
+        ):
             images.append(serialized)
     return images
 

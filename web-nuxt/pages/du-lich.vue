@@ -161,6 +161,7 @@
     </section>
 
     <section ref="gridSection" class="catalog-results block" data-catalog-section="results" aria-label="Danh sách điểm đến">
+      <h2 class="sr-only">Danh sách điểm đến du lịch</h2>
       <SkeletonGrid v-if="status === 'pending' && !allEntities.length" :count="6" />
       <EmptyState v-else-if="fetchError && !allEntities.length" icon-name="alert-triangle" tone="error" title="Không thể tải dữ liệu" message="Kết nối đang chậm. Vui lòng thử tải lại.">
         <template #actions>
@@ -379,7 +380,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/du-lich')
-  const schemaGraph = omitGraphBreadcrumb(buildTourismCatalogSchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildTourismCatalogSchemaGraph({
     items: entities.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -389,7 +390,7 @@ useHead(() => {
     totalCount: total.value || entities.value.length,
     currentMonth: currentMonthNumber,
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

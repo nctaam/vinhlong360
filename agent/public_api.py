@@ -2007,7 +2007,17 @@ _HOMEPAGE_VISUAL_EXCLUDE_IDS = frozenset({
     "tom-su-nuong-than-binh-dai",
     "ca-lang-ho-nhung-giam",
     "khach-san-kim-chi-hoang-gia",
+    "khu-luu-niem-tran-dai-nghia",
 })
+
+_HERO_SHOWCASE_PREFERRED_IDS = (
+    "chua-ang",
+    "con-phu-da",
+    "nha-co-cai-cuong",
+    "cho-noi-dua-song-thom-mo-cay",
+    "khu-luu-niem-thu-tuong-vo-van-kiet",
+    "ao-ba-om",
+)
 
 
 def _homepage_visual_allowed(pool: list[dict]) -> list[dict]:
@@ -2501,6 +2511,52 @@ def _select_hero_showcase(tourism: list[dict], experiences: list[dict]) -> dict 
     return _project_homepage_lead(chosen)
 
 
+def _pick_preferred_hero_entities(
+    public: list[dict], exclude_id: str | None, limit: int
+) -> list[dict]:
+    by_id = {str(e.get("id")): e for e in public if e.get("id")}
+    picked: list[dict] = []
+    for slug in _HERO_SHOWCASE_PREFERRED_IDS:
+        entity = by_id.get(slug)
+        if entity and slug != exclude_id and _entity_has_disk_image(entity):
+            picked.append(entity)
+            if len(picked) >= limit:
+                break
+    return picked
+
+
+def _select_hero_gallery(
+    public: list[dict],
+    tourism: list[dict],
+    experiences: list[dict],
+    *,
+    limit: int = 6,
+) -> list[dict]:
+    """Chọn bộ 6 điểm đến cảnh quan sắc nét đa vùng cho Hero trang chủ."""
+    lead_id = _bento_lead_id(experiences)
+    picked = _pick_preferred_hero_entities(public, lead_id, limit)
+    seen = {str(e.get("id")) for e in picked}
+    if len(picked) < limit:
+        ranked = sorted(
+            (
+                e for e in tourism
+                if e.get("id") != lead_id
+                and str(e.get("id")) not in seen
+                and e.get("id") not in _HOMEPAGE_VISUAL_EXCLUDE_IDS
+            ),
+            key=_hero_showcase_key,
+            reverse=True,
+        )
+        for entity in ranked:
+            if not _entity_has_disk_image(entity):
+                continue
+            picked.append(entity)
+            seen.add(str(entity.get("id")))
+            if len(picked) >= limit:
+                break
+    return [proj for item in picked if (proj := _project_homepage_lead(item))]
+
+
 def _pick_homepage_pools(
     public: list[dict], exclude_ids: set[str]
 ) -> tuple[list[dict], list[dict], list[dict], int, list[dict], int]:
@@ -2575,7 +2631,8 @@ async def _build_homepage_payload(month: int) -> dict:
     # Tin chính đặc sản: loại trùng seasonal[] và upcoming_events[] để mục này
     # không nói lại thứ vừa hiện ngay trên nó.
     product_lead = _select_product_lead(public, month, exclude_ids=seasonal_ids | upcoming_ids)
-    hero_showcase = _select_hero_showcase(tourism, experiences)
+    hero_gallery = _select_hero_gallery(public, tourism, experiences, limit=6)
+    hero_showcase = hero_gallery[0] if hero_gallery else _select_hero_showcase(tourism, experiences)
 
     (
         seasonal,
@@ -2604,6 +2661,7 @@ async def _build_homepage_payload(month: int) -> dict:
         "stays": stays,
         "stays_total": stays_total,
         "hero_showcase": hero_showcase,
+        "hero_gallery": hero_gallery,
         "trending": trending,
         "itineraries": itineraries,
         "stats": stats,
