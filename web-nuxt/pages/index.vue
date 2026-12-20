@@ -41,31 +41,6 @@
           <div class="home-hero-stage__scrim" aria-hidden="true" />
         </div>
 
-        <div class="home-hero__topbar">
-          <div class="home-hero__meta">
-            <span v-if="activeHero.regionLabel" class="home-hero__region">{{ activeHero.regionLabel }}</span>
-            <span v-if="heroSlides.length > 1" class="home-hero__counter">{{ heroCounterLabel }}</span>
-          </div>
-          <div v-if="heroSlides.length > 1" class="home-hero__nav">
-            <button
-              type="button"
-              class="home-hero__nav-btn"
-              aria-label="Điểm đến trước"
-              @click="stepHeroSlide(-1)"
-            >
-              <IconLine name="chevron-left" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              class="home-hero__nav-btn"
-              aria-label="Điểm đến tiếp theo"
-              @click="stepHeroSlide(1)"
-            >
-              <IconLine name="chevron-right" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
         <div class="home-hero__inner">
           <div class="home-hero__content">
             <h1>{{ heroTitle }}</h1>
@@ -96,7 +71,6 @@
             <span class="home-hero__caption-text">
               <strong>{{ activeHero.name }}</strong>
               <span v-if="activeHero.place">{{ activeHero.place }}</span>
-              <span v-if="activeHero.summary" class="home-hero__caption-desc">{{ activeHero.summary }}</span>
             </span>
             <IconLine name="arrow-right" aria-hidden="true" />
           </NuxtLink>
@@ -120,16 +94,13 @@
               <img
                 :src="slide.url"
                 :alt="slide.alt"
-                width="192"
-                height="120"
+                width="48"
+                height="36"
                 :loading="idx < 3 ? 'eager' : 'lazy'"
                 decoding="async"
               />
             </span>
-            <span class="home-hero__tile-body">
-              <strong class="home-hero__tile-name">{{ slide.name }}</strong>
-              <span v-if="slide.place" class="home-hero__tile-place">{{ slide.place }}</span>
-            </span>
+            <span class="home-hero__tile-name">{{ slide.name }}</span>
           </button>
         </div>
       </div>
@@ -335,26 +306,16 @@ interface HeroSlide {
   id: string
   name: string
   place: string
-  regionLabel: string
-  summary: string
   url: string
   alt: string
   isRemote: boolean
-}
-
-const AREA_LABELS: Record<string, string> = {
-  'vinh-long': 'Vĩnh Long',
-  'ben-tre': 'Bến Tre',
-  'tra-vinh': 'Trà Vinh',
 }
 
 const HERO_STATIC_FALLBACKS: readonly HeroSlide[] = [
   {
     id: 'chua-ang',
     name: 'Chùa Âng',
-    place: 'Phường Nguyệt Hóa',
-    regionLabel: 'Trà Vinh',
-    summary: 'Quần thể chùa Khmer cổ soi bóng bên mặt nước ao sen.',
+    place: 'Phường Long Đức',
     url: '/img/entities/chua-ang.webp',
     alt: 'Kiến trúc vàng của Chùa Âng soi bóng mặt nước',
     isRemote: false,
@@ -363,8 +324,6 @@ const HERO_STATIC_FALLBACKS: readonly HeroSlide[] = [
     id: 'con-phu-da',
     name: 'Cồn Phú Đa',
     place: 'Xã Phú Phụng',
-    regionLabel: 'Bến Tre',
-    summary: 'Con rạch rợp bóng dừa nước cùng xuồng chèo trên sông.',
     url: '/img/entities/con-phu-da.webp',
     alt: 'Xuồng du lịch qua rạch dừa nước Cồn Phú Đa',
     isRemote: false,
@@ -373,8 +332,6 @@ const HERO_STATIC_FALLBACKS: readonly HeroSlide[] = [
     id: 'nha-co-cai-cuong',
     name: 'Nhà cổ Cai Cường',
     place: 'Xã An Bình',
-    regionLabel: 'Vĩnh Long',
-    summary: 'Ngôi nhà gỗ kết hợp kiến trúc Đông Tây trên cù lao An Bình.',
     url: '/img/entities/nha-co-cai-cuong.webp',
     alt: 'Mặt tiền Nhà cổ Cai Cường trên cù lao An Bình',
     isRemote: false,
@@ -479,24 +436,15 @@ const ocopItems = computed<Entity[]>(() => productsAll.value.slice(0, 4))
 
 const stayItems = computed<Entity[]>(() => staysAll.value.slice(0, 3))
 
-function shortenHeroSummary(value: unknown): string {
-  const clean = cleanPlainText(value)
-  if (!clean) return ''
-  return clean.length > 96 ? `${clean.slice(0, 93).replace(/\s+\S*$/, '')}…` : clean
-}
-
 function toHeroSlide(entity: Entity | undefined): HeroSlide | null {
   if (!entity?.id || !entity?.name) return null
   const thumb = resolveEntityThumb(entity)
   if (!thumb.url) return null
   const rec = entity as Record<string, any>
-  const rawArea = String(rec.place_area || rec.area || '').trim()
   return {
     id: String(entity.id),
     name: String(entity.name),
     place: cleanPlainText(rec.placeName || rec.place_name || ''),
-    regionLabel: AREA_LABELS[rawArea] || '',
-    summary: shortenHeroSummary(rec.summary || rec.card_teaser || rec.attributes?.hook),
     url: thumb.url,
     alt: thumb.alt || String(entity.name),
     isRemote: thumb.isRemote,
@@ -534,20 +482,10 @@ const activeHero = computed<HeroSlide>(() => {
 
 const activeHeroFailed = computed(() => Boolean(failedHeroUrls.value[activeHero.value.url]))
 
-const heroCounterLabel = computed(() => {
-  const total = heroSlides.value.length
-  const current = Math.min(activeHeroIndex.value, Math.max(total - 1, 0)) + 1
-  return `${String(current).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
-})
-
 function selectHeroSlide(index: number) {
   const total = heroSlides.value.length
   if (!total) return
   activeHeroIndex.value = ((index % total) + total) % total
-}
-
-function stepHeroSlide(delta: number) {
-  selectHeroSlide(activeHeroIndex.value + delta)
 }
 
 watch(
