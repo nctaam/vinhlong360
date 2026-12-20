@@ -164,9 +164,9 @@ def test_seed_nav_footer_synchronized_and_emoji_free():
 
     footer_cols = defaults["footer.columns"]["value"]
     titles = [c["title"] for c in footer_cols]
-    assert titles == ["Gợi ý nhanh", "Công cụ", "Khu vực", "Dành cho cơ sở"]
+    assert titles == ["Khám phá", "Bản đồ và tiện ích", "Hỗ trợ"]
 
     legal_links = defaults["footer.legal_links"]["value"]
-    assert legal_links[0] == {"to": "/gioi-thieu", "label": "Về chúng tôi"}
+    assert legal_links[0] == {"to": "/chinh-sach-bao-mat", "label": "Bảo mật"}
 
 

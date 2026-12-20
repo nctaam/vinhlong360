@@ -46,12 +46,12 @@ def test_vinhlong_default_config_matches_runtime_contracts(monkeypatch):
         "ben-tre": "Bến Tre",
         "tra-vinh": "Trà Vinh",
     }
-    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == "vinhlong360"
+    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == "VinhLong360"
     assert seed_site_settings.DEFAULTS["contact.email"]["value"] == "lienhe@vinhlong360.vn"
-    assert seed_site_settings.DEFAULTS["footer.columns"]["value"][2]["links"] == [
-        {"to": "/khu-vuc/vinh-long", "label": "Vĩnh Long"},
-        {"to": "/khu-vuc/ben-tre", "label": "Bến Tre"},
-        {"to": "/khu-vuc/tra-vinh", "label": "Trà Vinh"},
+    assert [c["title"] for c in seed_site_settings.DEFAULTS["footer.columns"]["value"]] == [
+        "Khám phá",
+        "Bản đồ và tiện ích",
+        "Hỗ trợ",
     ]
 
 
@@ -69,11 +69,9 @@ def test_active_province_config_matches_runtime_contracts(monkeypatch):
     assert set(realtime.AREA_COORDS) == {area.slug for area in cfg.areas}
     assert seo.SITE == cfg.site_url
     assert seo.AREA_NAMES == cfg.area_names
-    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == cfg.brand_name
+    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == cfg.brand_display_name
     assert seed_site_settings.DEFAULTS["contact.email"]["value"] == cfg.contact_email
-    assert seed_site_settings.DEFAULTS["footer.columns"]["value"][2]["links"] == [
-        {"to": f"/khu-vuc/{area.slug}", "label": area.name} for area in cfg.areas
-    ]
+    assert len(seed_site_settings.DEFAULTS["footer.columns"]["value"]) == 3
 
 
 def test_dongthap_example_supports_two_regions_and_env_override(monkeypatch):

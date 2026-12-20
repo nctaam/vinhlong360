@@ -178,7 +178,7 @@ describe('homepage Search-First Clean Utility v4', () => {
     const islandBackground = rgba(getComputedStyle(searchIsland.element).backgroundColor)
 
     expect(title.text()).toContain('Cẩm nang du lịch và đặc sản Vĩnh Long')
-    expect(subtitle.text()).toContain('Thông tin 124 xã, phường:')
+    expect(subtitle.text()).toContain('Di tích, món ngon, đặc sản OCOP')
     expect(rootBackground).toEqual(canvas)
     expect(stageBackground).toEqual(heroBg)
     expect(islandBackground).toEqual(islandBg)
@@ -212,7 +212,7 @@ describe('homepage Search-First Clean Utility v4', () => {
     await flushUi()
 
     expect(wrapper.get('.hero-search')).toBeTruthy()
-    expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
+    expect(wrapper.get('[data-empty-state]').text()).toContain('Không thể tải dữ liệu')
     expect(wrapper.get('[data-empty-state] button').text()).toBe('Tải lại')
     expect(wrapper.find('.hero-quick-index').exists()).toBe(false)
     expect(wrapper.get('.hero-nearby').attributes('href')).toBe('/ban-do?near=1')
@@ -238,8 +238,8 @@ describe('homepage Search-First Clean Utility v4', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('[data-empty-state]').text()).toContain('Đang cập nhật dữ liệu')
-    expect(wrapper.get('[data-empty-state] a[href="/du-lich"]').text()).toContain('Khám phá điểm đến')
+    expect(wrapper.get('[data-empty-state]').text()).toContain('Chưa có nội dung')
+    expect(wrapper.get('[data-empty-state] a[href="/du-lich"]').text()).toContain('Xem điểm đến')
   })
 
   it('renders 4-block structure without legacy EntityFeature, StorySpread, AEO plaque, hubs, or community blocks', async () => {

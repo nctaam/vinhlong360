@@ -302,7 +302,7 @@ describe('Challenger M5: Empirical Adversarial Stress Test Suite', () => {
       const shellVue = defaultVue + readFileSync(resolve(root, 'components/shell/DisplaySettingsPopover.vue'), 'utf-8')
       expect(shellVue).toMatch(/toggleEcoMode\(\)/)
       expect(shellVue).toMatch(/class="[^"]*eco-mode-toggle[^"]*"/)
-      expect(shellVue).toMatch(/:aria-pressed="isEcoTerroir"/)
+      expect(shellVue).toMatch(/:aria-checked="isEcoTerroir"/)
     })
   })
 

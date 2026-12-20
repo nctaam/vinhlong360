@@ -25,7 +25,7 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
   it('QW-54: SearchAutocomplete uses unique instanceId for ARIA combobox/listbox and supports @click on recent searches', () => {
     const searchAutocomplete = readWebFile('components/SearchAutocomplete.vue')
     expect(searchAutocomplete).toContain('const instanceId = useId()')
-    expect(searchAutocomplete).toContain(':aria-controls="`${instanceId}-listbox`"')
+    expect(searchAutocomplete).toContain(':aria-controls="showDropdown ? `${instanceId}-listbox` : undefined"')
     expect(searchAutocomplete).toContain('@click="useRecent(term)"')
   })
 
@@ -97,7 +97,7 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(PROVINCE_CONFIG.home.riversideStays.title).toBe('Nhà vườn & Đêm ven sông')
     expect(communityFeed).toContain('featuredPost')
     expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
-    expect(offlinePanel).toContain('Lịch con nước thủy triều (tính toán ngoại tuyến)')
+    expect(offlinePanel).toContain('Lịch con nước (tính toán ngoại tuyến)')
   })
 
   it('QW-71 & QW-72: Declutters seasonal duplicates, standardizes Vietnamese amenity/bookmark labels, and removes transition: all in map/routes/pocket-pass', () => {

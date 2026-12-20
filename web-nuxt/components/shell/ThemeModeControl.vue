@@ -1,31 +1,28 @@
 <template>
-  <div class="theme-mode-control" data-theme-control role="group" aria-label="Chọn giao diện">
+  <div class="theme-mode-control" data-theme-control>
     <button
-      v-for="mode in modes"
-      :key="mode.value"
       type="button"
-      :data-theme-mode="mode.value"
-      :aria-pressed="isActive(mode.value)"
-      :aria-label="mode.label"
-      :title="mode.description"
-      @click="selectMode(mode.value, $event)"
+      data-theme-toggle
+      :data-theme-mode="selectedMode"
+      :aria-pressed="selectedMode === 'dark'"
+      :aria-label="nextModeLabel"
+      :title="nextModeLabel"
+      @click="toggleMode"
     >
-      <IconLine :name="mode.value === 'dark' ? 'moon' : 'sun'" aria-hidden="true" />
-      <span class="theme-mode-label sr-only">{{ mode.label }}</span>
+      <IconLine :name="selectedMode === 'dark' ? 'sun' : 'moon'" aria-hidden="true" />
+      <span class="theme-mode-label sr-only">{{ nextModeLabel }}</span>
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
-const modes = [
-  { value: 'light', label: 'Giao diện sáng', description: 'Chế độ giao diện sáng' },
-  { value: 'dark', label: 'Giao diện tối', description: 'Chế độ giao diện tối' },
-] as const
-
-type Mode = (typeof modes)[number]['value']
+type Mode = 'light' | 'dark'
 const colorMode = useColorMode()
 const accessibility = useAccessibilityProfile({ colorMode, autoHydrate: false })
 const selectedMode = computed<Mode>(() => accessibility.profile.value.theme === 'nocturne' ? 'dark' : 'light')
+const nextModeLabel = computed(() =>
+  selectedMode.value === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối',
+)
 
 watch(() => colorMode.preference, (preference) => {
   const nextTheme = preference === 'dark' ? 'nocturne' : 'parchment'
@@ -36,12 +33,7 @@ onMounted(() => {
   accessibility.hydrate()
 })
 
-function isActive(mode: Mode) {
-  return selectedMode.value === mode
-}
-
-function selectMode(mode: Mode, event: MouseEvent) {
-  accessibility.setProfile({ theme: mode === 'light' ? 'parchment' : 'nocturne' })
-  ;(event.currentTarget as HTMLButtonElement).focus()
+function toggleMode() {
+  accessibility.setProfile({ theme: selectedMode.value === 'dark' ? 'parchment' : 'nocturne' })
 }
 </script>

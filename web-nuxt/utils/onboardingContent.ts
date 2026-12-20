@@ -40,12 +40,12 @@ export function resolveOnboardingIcon(raw: string | undefined, fallback = 'spark
 
 export const DEFAULT_ONBOARDING: OnboardingContent = {
   emoji: 'leaf',
-  title: 'Chào mừng đến vinhlong360',
-  intro: 'Khám phá tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) — thông tin gọn rõ, dễ tra cứu.',
+  title: 'Chào mừng đến Vĩnh Long 360',
+  intro: 'Cẩm nang du lịch, ẩm thực, đặc sản OCOP và nơi lưu trú tại 124 xã, phường tỉnh Vĩnh Long.',
   features: [
-    { icon: 'map', title: '1.400+ địa điểm & đặc sản', desc: 'Trải nghiệm miệt vườn, làng nghề, món ngon — cập nhật liên tục từ cộng đồng.' },
-    { icon: 'calendar', title: 'Lịch trình gợi ý theo mùa', desc: 'Lộ trình chi tiết với bản đồ, đặc sản mùa nào, lễ hội sắp diễn ra.' },
-    { icon: 'message', title: 'Hỏi đáp nhanh', desc: 'Đặt câu hỏi trực tiếp để gợi ý điểm đi và lịch trình nhanh chóng.' },
+    { icon: 'map', title: 'Địa điểm và đặc sản', desc: 'Miệt vườn, di tích, làng nghề và món ngon địa phương dễ tra cứu.' },
+    { icon: 'calendar', title: 'Lịch trình gợi ý theo mùa', desc: 'Lộ trình chi tiết kèm bản đồ, mùa trái cây và lễ hội sắp diễn ra.' },
+    { icon: 'message', title: 'Hỏi đáp nhanh', desc: 'Đặt câu hỏi trực tiếp để nhận gợi ý điểm đến và lịch trình.' },
   ],
   cta_primary_label: 'Bắt đầu xem',
   cta_primary_to: '/du-lich',

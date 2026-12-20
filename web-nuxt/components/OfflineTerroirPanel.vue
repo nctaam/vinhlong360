@@ -52,7 +52,7 @@
         <section class="offline-section" aria-labelledby="offline-tide-heading">
           <h2 id="offline-tide-heading" class="offline-section-title">
             <VernacularGlyph name="barringtonia-flower" :size="16" accent="silt" />
-            <span>Lịch con nước thủy triều (tính toán ngoại tuyến)</span>
+            <span>Lịch con nước (tính toán ngoại tuyến)</span>
           </h2>
 
           <div class="tide-almanac-card">
@@ -76,7 +76,7 @@
         <section class="offline-section" aria-labelledby="offline-nav-heading">
           <h2 id="offline-nav-heading" class="offline-section-title">
             <IconLine name="compass" aria-hidden="true" />
-            <span>Chỉ dẫn qua sông &amp; thông tin khẩn cấp</span>
+            <span>Chỉ dẫn qua sông và thông tin khẩn cấp</span>
           </h2>
 
           <div class="offline-nav-card">
@@ -96,7 +96,7 @@
         <section class="offline-section" aria-labelledby="offline-emergency-heading">
           <h2 id="offline-emergency-heading" class="offline-section-title">
             <IconLine name="phone" aria-hidden="true" />
-            <span>Số điện thoại cứu hộ đường thủy &amp; khẩn cấp</span>
+            <span>Số điện thoại cứu hộ đường thủy và khẩn cấp</span>
           </h2>
 
           <div class="emergency-contacts-grid">

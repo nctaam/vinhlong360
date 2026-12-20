@@ -114,7 +114,7 @@ describe('entity image descriptor producers', () => {
     expect(describeEntityImages({ id: 'entity-1', name: 'Điểm đến', images: ['/img/entities/diem-den.webp'] })).toEqual([
       expect.objectContaining({
         url: '/img/entities/diem-den.webp',
-        alt: 'Điểm đến — ảnh minh họa',
+        alt: 'Ảnh minh họa Điểm đến',
         source_class: 'ai-generated',
         source_kind: 'entity-editorial',
         disclosure_key: 'entity-ai',

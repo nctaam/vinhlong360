@@ -27,7 +27,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 <style scoped>
 .scroll-top {
   position: fixed;
-  bottom: var(--scroll-top-bottom, calc(86px + env(safe-area-inset-bottom)));
+  bottom: var(--scroll-top-bottom, calc(var(--bottom-dock-offset, 0px) + 76px + env(safe-area-inset-bottom, 0px)));
   right: calc(var(--space-6) + 2px + env(safe-area-inset-right));
   z-index: var(--z-floating);
   width: 44px;
@@ -68,7 +68,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 @media (max-width: 820px) {
   .scroll-top {
-    bottom: var(--scroll-top-bottom, calc(var(--shell-public-bottom-nav-reserved-height) + 72px));
+    bottom: var(--scroll-top-bottom, calc(var(--bottom-dock-offset, var(--shell-public-bottom-nav-reserved-height)) + 72px));
     right: calc(var(--space-4) + 2px + env(safe-area-inset-right));
   }
 }

@@ -287,7 +287,7 @@ describe('Empirical Challenger M3 Remediation Stress Suite', () => {
 
       // Should show authentic empty state, NOT arbitrary curated suggestions
       expect(wrapper.find('.search-drawer-empty-state').exists()).toBe(true)
-      expect(wrapper.text()).toContain('Chưa tìm thấy di sản hay tọa độ phù hợp')
+      expect(wrapper.text()).toContain('Không tìm thấy kết quả phù hợp')
       expect(wrapper.text()).toContain('xyz_khong_ton_tai_99999')
       expect(wrapper.find('.search-drawer-plaques').exists()).toBe(false)
 

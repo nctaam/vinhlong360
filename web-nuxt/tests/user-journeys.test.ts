@@ -313,7 +313,7 @@ describe('Luồng người dùng: khám phá', () => {
 // ── Luồng 3: Chi tiết ────────────────────────────────────────────────────────
 describe('Luồng người dùng: mở trang chi tiết', () => {
   it('thấy tên, nhãn nguồn tin và nhãn ảnh minh hoạ AI', async () => {
-    const hero = aiImage('/img/entities/chua-vam-ray.webp', 'Chùa Vàm Ray — ảnh minh họa')
+    const hero = aiImage('/img/entities/chua-vam-ray.webp', 'Ảnh minh họa Chùa Vàm Ray')
     backend = (url) => {
       if (url.startsWith('/seo/jsonld/')) return null
       if (url === '/api/entities/chua-vam-ray/gallery') return { images: [hero] }
@@ -351,7 +351,7 @@ describe('Luồng người dùng: mở trang chi tiết', () => {
     // 3. Nhãn ảnh minh hoạ AI — thấy nhãn ngắn, và mô tả đầy đủ được gắn vào ảnh.
     const heroFigure = wrapper.get('[data-entity-hero]')
     const heroImage = heroFigure.get('img')
-    expect(heroImage.attributes('alt')).toBe('Chùa Vàm Ray — ảnh minh họa')
+    expect(heroImage.attributes('alt')).toBe('Ảnh minh họa Chùa Vàm Ray')
     expect(heroFigure.text()).toContain(aiDisclosure.entity_ai.short_label)
     expect(describedText(wrapper, heroImage.attributes('aria-describedby')))
       .toBe(aiDisclosure.entity_ai.full_disclosure)

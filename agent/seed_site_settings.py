@@ -21,7 +21,7 @@ _PROVINCE = load_province_config()
 DEFAULTS: dict[str, dict] = {
     # ── Branding ──
     "branding.site_name": {
-        "value": _PROVINCE.brand_name,
+        "value": _PROVINCE.brand_display_name,
         "category": "branding", "label": "Tên trang", "input_type": "text",
         "description": "Tên hiển thị trên logo và tiêu đề",
     },
@@ -67,12 +67,14 @@ DEFAULTS: dict[str, dict] = {
     "navigation.nav_groups": {
         "value": [
             {"label": "Khám phá", "children": [
-                {"to": "/dia-diem", "label": "Địa điểm"},
                 {"to": "/du-lich", "label": "Du lịch"},
+                {"to": "/dia-diem", "label": "Địa điểm"},
+                {"to": "/am-thuc", "label": "Ẩm thực"},
+                {"to": "/ocop", "label": "Đặc sản OCOP"},
                 {"to": "/luu-tru", "label": "Lưu trú"},
                 {"to": "/theo-mua", "label": "Đặc sản theo mùa"},
                 {"to": "/ban-do", "label": "Bản đồ"},
-                {"to": "/danh-ba", "label": "Danh bạ hành chính"},
+                {"to": "/danh-ba", "label": "Danh bạ 124 xã, phường"},
                 {"to": "/tuyen-duong", "label": "Tuyến đường gợi ý"},
                 {"to": "/le-hoi", "label": "Lễ hội truyền thống"},
                 {"to": "/su-kien", "label": "Sự kiện"},
@@ -80,7 +82,7 @@ DEFAULTS: dict[str, dict] = {
             ]},
             {"label": "Đặc sản", "children": [
                 {"to": "/san-pham", "label": "Sản phẩm địa phương"},
-                {"to": "/ocop", "label": "Sản phẩm OCOP"},
+                {"to": "/ocop", "label": "Đặc sản OCOP"},
             ]},
             {"label": "Lịch trình", "children": [
                 {"to": "/lich-trinh", "label": "Lịch trình gợi ý"},
@@ -112,7 +114,7 @@ DEFAULTS: dict[str, dict] = {
                 {"to": "/ocop", "label": "Đặc sản OCOP"},
                 {"to": "/luu-tru", "label": "Lưu trú"},
             ]},
-            {"title": "Bản đồ và Tiện ích", "links": [
+            {"title": "Bản đồ và tiện ích", "links": [
                 {"to": "/ban-do", "label": "Bản đồ địa điểm"},
                 {"to": "/lich-trinh", "label": "Lịch trình gợi ý"},
                 {"to": "/theo-mua", "label": "Đặc sản theo mùa"},
@@ -158,12 +160,12 @@ DEFAULTS: dict[str, dict] = {
 
     # ── Homepage ──
     "homepage.hero_subtitle": {
-        "value": "Thông tin 124 xã, phường: di tích, món ăn địa phương, sản phẩm OCOP và chỗ nghỉ.",
+        "value": "Di tích, món ngon, đặc sản OCOP và nơi lưu trú khắp 124 xã, phường tỉnh Vĩnh Long.",
         "category": "homepage", "label": "Hero subtitle", "input_type": "textarea",
         "description": "Dòng mô tả dưới thanh tìm kiếm trang chủ",
     },
     "homepage.search_placeholder": {
-        "value": "Tìm điểm đến, món ăn, xã, phường…",
+        "value": "Tìm địa điểm, món ngon, OCOP…",
         "category": "homepage", "label": "Placeholder tìm kiếm", "input_type": "text",
         "description": "Placeholder cho ô tìm kiếm trang chủ",
     },
@@ -377,8 +379,36 @@ DEFAULTS: dict[str, dict] = {
     },
 }
 
+V10_SYNC_KEYS = (
+    "branding.site_name",
+    "seo.default_title",
+    "seo.default_description",
+    "navigation.nav_groups",
+    "footer.tagline",
+    "footer.columns",
+    "homepage.hero_subtitle",
+    "homepage.search_placeholder",
+)
+
+
+def sync_v10_settings() -> int:
+    """Upsert v10 canonical UI/SEO site_settings keys into Postgres."""
+    from site_settings import upsert as upsert_setting
+
+    updated = 0
+    for key in V10_SYNC_KEYS:
+        if key in DEFAULTS:
+            upsert_setting(key, DEFAULTS[key]["value"], actor="seed_v10")
+            updated += 1
+    return updated
+
+
 if __name__ == "__main__":
     from site_settings import seed_defaults
-    count = seed_defaults(DEFAULTS)
-    print(f"Seeded {count} settings (skipped existing).")
-    print(f"Total defined: {len(DEFAULTS)}")
+    if "--sync-v10" in sys.argv[1:]:
+        synced = sync_v10_settings()
+        print(f"Synced {synced} v10 site_settings keys.")
+    else:
+        count = seed_defaults(DEFAULTS)
+        print(f"Seeded {count} settings (skipped existing).")
+        print(f"Total defined: {len(DEFAULTS)}")

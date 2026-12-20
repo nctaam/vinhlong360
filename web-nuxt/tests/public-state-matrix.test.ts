@@ -452,7 +452,7 @@ describe.sequential('home route state evidence', () => {
   stateIt('home', 'empty', async () => {
     mockHome(() => Promise.resolve(emptyHomeFixture()))
     const wrapper = await mountPage(HomePage, { global: { stubs: homeStubs } })
-    expect(wrapper.get('[data-home-section="recovery"]').text()).toContain('Đang cập nhật dữ liệu')
+    expect(wrapper.get('[data-home-section="recovery"]').text()).toContain('Chưa có nội dung')
   })
 
   stateIt('home', 'error', async () => {

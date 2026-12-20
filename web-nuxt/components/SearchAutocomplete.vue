@@ -7,10 +7,10 @@
         type="search"
         enterkeyhint="search"
         :placeholder="placeholder"
-        aria-label="Tìm kiếm"
+        aria-label="Từ khóa tìm kiếm"
         role="combobox"
         aria-autocomplete="list"
-        :aria-controls="`${instanceId}-listbox`"
+        :aria-controls="showDropdown ? `${instanceId}-listbox` : undefined"
         :aria-expanded="showDropdown"
         :aria-activedescendant="highlightIndex >= 0 ? `${instanceId}-opt-${highlightIndex}` : undefined"
         autocomplete="off"
@@ -29,10 +29,7 @@
     <Transition name="menu-pop">
     <div
       v-if="showDropdown"
-      :id="`${instanceId}-listbox`"
       class="ac-dropdown"
-      :role="hasListboxOptions ? 'listbox' : 'region'"
-      :aria-label="hasListboxOptions ? 'Gợi ý tìm kiếm' : 'Gợi ý danh mục'"
     >
       <!-- Initial-state hint: categories when no query (and no recents) -->
       <div v-if="!query.trim() && !recentSearches.length" class="ac-hint-section" role="group" aria-label="Tìm theo danh mục">
@@ -53,73 +50,81 @@
           <span class="ac-section-title">Gần đây</span>
           <button type="button" class="ac-section-clear" @click="clearRecents">Xóa</button>
         </div>
-        <div
-          v-for="(term, i) in recentSearches"
-          :key="'r-' + i"
-          class="ac-recent-row"
-          role="none"
-        >
-          <span class="ac-emoji" aria-hidden="true"><IconLine name="clock" /></span>
+        <div :id="`${instanceId}-listbox`" role="listbox" aria-label="Tìm kiếm gần đây">
           <div
-            class="ac-item ac-recent"
-            :id="`${instanceId}-opt-${i}`"
-            :class="{ highlighted: i === highlightIndex }"
-            role="option"
-            :aria-selected="i === highlightIndex"
-            @mousedown.prevent="useRecent(term)"
-            @click="useRecent(term)"
+            v-for="(term, i) in recentSearches"
+            :key="'r-' + i"
+            class="ac-recent-row"
+            role="none"
           >
-            <span class="ac-info"><span class="ac-name">{{ term }}</span></span>
+            <span class="ac-emoji" aria-hidden="true"><IconLine name="clock" /></span>
+            <div
+              class="ac-item ac-recent"
+              :id="`${instanceId}-opt-${i}`"
+              :class="{ highlighted: i === highlightIndex }"
+              role="option"
+              :aria-selected="i === highlightIndex"
+              @mousedown.prevent="useRecent(term)"
+              @click="useRecent(term)"
+            >
+              <span class="ac-info"><span class="ac-name">{{ term }}</span></span>
+            </div>
+            <button
+              type="button"
+              class="ac-remove-recent"
+              aria-label="Xóa khỏi lịch sử"
+              @mousedown.stop.prevent="removeRecent(i)"
+              @click.stop="removeRecent(i)"
+              @keydown.enter.stop.prevent="removeRecent(i)"
+              @keydown.space.stop.prevent="removeRecent(i)"
+            >
+              <IconLine name="x" aria-hidden="true" />
+            </button>
           </div>
-          <button
-            type="button"
-            class="ac-remove-recent"
-            aria-label="Xóa khỏi lịch sử"
-            @mousedown.stop.prevent="removeRecent(i)"
-            @click.stop="removeRecent(i)"
-            @keydown.enter.stop.prevent="removeRecent(i)"
-            @keydown.space.stop.prevent="removeRecent(i)"
-          >
-            <IconLine name="x" aria-hidden="true" />
-          </button>
         </div>
       </div>
 
-      <!-- Suggestions -->
-      <NuxtLink
-        v-for="(item, i) in suggestions"
-        :key="item.id"
-        :to="entityPath(item.id)"
-        class="ac-item"
-        :id="`${instanceId}-opt-${recentOffset + i}`"
-        :class="{ highlighted: recentOffset + i === highlightIndex }"
-        role="option"
-        :aria-selected="recentOffset + i === highlightIndex"
-        @mousedown.prevent="goTo(item)"
+      <!-- Suggestions listbox -->
+      <div
+        v-if="query.trim() && (suggestions.length || query.trim())"
+        :id="`${instanceId}-listbox`"
+        role="listbox"
+        aria-label="Gợi ý tìm kiếm"
       >
-        <span class="ac-emoji" aria-hidden="true"><IconLine :name="typeIcon(item.type)" /></span>
-        <span class="ac-info">
-          <span class="ac-name" v-html="highlightMatch(item.name)"></span>
-          <span class="ac-meta">
-            <span v-if="typeLabel(item.type)" class="ac-type">{{ typeLabel(item.type) }}</span>
-            <span v-if="item.place_name" class="ac-place">{{ item.place_name }}</span>
+        <NuxtLink
+          v-for="(item, i) in suggestions"
+          :key="item.id"
+          :to="entityPath(item.id)"
+          class="ac-item"
+          :id="`${instanceId}-opt-${recentOffset + i}`"
+          :class="{ highlighted: recentOffset + i === highlightIndex }"
+          role="option"
+          :aria-selected="recentOffset + i === highlightIndex"
+          @mousedown.prevent="goTo(item)"
+        >
+          <span class="ac-emoji" aria-hidden="true"><IconLine :name="typeIcon(item.type)" /></span>
+          <span class="ac-info">
+            <span class="ac-name" v-html="highlightMatch(item.name)"></span>
+            <span class="ac-meta">
+              <span v-if="typeLabel(item.type)" class="ac-type">{{ typeLabel(item.type) }}</span>
+              <span v-if="item.place_name" class="ac-place">{{ item.place_name }}</span>
+            </span>
           </span>
-        </span>
-      </NuxtLink>
+        </NuxtLink>
 
-      <!-- See all -->
-      <NuxtLink
-        v-if="query.trim()"
-        :to="`/tim-kiem?q=${encodeURIComponent(query.trim())}`"
-        class="ac-item ac-all"
-        :id="`${instanceId}-opt-${totalItems - 1}`"
-        :class="{ highlighted: highlightIndex === totalItems - 1 }"
-        role="option"
-        :aria-selected="highlightIndex === totalItems - 1"
-        @mousedown.prevent="onSubmit"
-      >
-        <IconLine name="search" /> Xem tất cả kết quả cho "{{ query.trim() }}"
-      </NuxtLink>
+        <!-- See all -->
+        <NuxtLink
+          :to="`/tim-kiem?q=${encodeURIComponent(query.trim())}`"
+          class="ac-item ac-all"
+          :id="`${instanceId}-opt-${totalItems - 1}`"
+          :class="{ highlighted: highlightIndex === totalItems - 1 }"
+          role="option"
+          :aria-selected="highlightIndex === totalItems - 1"
+          @mousedown.prevent="onSubmit"
+        >
+          <IconLine name="search" /> Xem tất cả kết quả cho “{{ query.trim() }}”
+        </NuxtLink>
+      </div>
 
       <!-- Fetch error -->
       <div v-if="fetchFailed && !loading && query.trim()" class="ac-empty" role="status">
@@ -158,7 +163,7 @@ import type { Entity } from '~/types'
 import { TYPE_META } from '~/composables/useConstants'
 
 withDefaults(defineProps<{ placeholder?: string; shortcutHint?: string }>(), {
-  placeholder: 'Tìm điểm đến, món ăn, xã, phường…',
+  placeholder: 'Tìm địa điểm, món ngon, OCOP…',
   shortcutHint: '/',
 })
 
@@ -181,7 +186,7 @@ const { recentSearches, loadRecents, saveRecent, removeRecent, clearRecents } = 
 
 const quickCategories = [
   { to: '/du-lich', icon: 'leaf', label: 'Du lịch' },
-  { to: '/am-thuc', icon: 'utensils', label: 'Món ngon' },
+  { to: '/am-thuc', icon: 'utensils', label: 'Ẩm thực' },
   { to: '/ocop', icon: 'star', label: 'OCOP' },
   { to: '/luu-tru', icon: 'home', label: 'Lưu trú' },
 ]

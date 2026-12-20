@@ -8,7 +8,7 @@ describe('Deep & Simple Homepage UI Refinements', () => {
   const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
 
   it('Task 1: Hero subtitle uses plain direct Vietnamese without flowery phrasing or filler words', () => {
-    expect(indexVue).toContain('Thông tin 124 xã, phường: di tích, món ăn địa phương, sản phẩm OCOP và chỗ nghỉ.')
+    expect(indexVue).toContain('Di tích, món ngon, đặc sản OCOP và nơi lưu trú khắp 124 xã, phường tỉnh Vĩnh Long.')
     expect(indexVue).not.toContain('Di sản cù lao, làng gốm trăm năm')
     expect(indexVue).not.toContain('Tìm điểm đến, món ngon, lễ hội và lịch trình phù hợp cho chuyến về xứ cù lao Vĩnh Long hôm nay.')
     // Verify absence of banned voice words (R50.2)

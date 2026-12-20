@@ -1,7 +1,7 @@
 <template>
   <ClientOnly>
     <div v-if="ff('chat_widget') && !isEntityDetail" class="chat-widget">
-      <button type="button" class="chat-fab" data-color-role="action" :class="{ open }" @click="open = !open" :aria-expanded="open" aria-controls="chat-panel" aria-label="Chat AI">
+      <button type="button" class="chat-fab" data-color-role="action" :class="{ open }" @click="open = !open" :aria-expanded="open" aria-controls="chat-panel" aria-label="Hỏi đáp về Vĩnh Long">
         <IconLine :name="open ? 'x' : 'message'" />
       </button>
 
@@ -15,7 +15,7 @@
         :aria-modal="isMobileSheet ? 'true' : undefined"
       >
         <div class="chat-panel-head">
-          <h3>{{ chatTitle }}</h3>
+          <h2>{{ chatTitle }}</h2>
           <button type="button" class="cp-close" aria-label="Đóng chat" @click="open = false"><IconLine name="x" /></button>
         </div>
 

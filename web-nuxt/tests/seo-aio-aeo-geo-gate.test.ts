@@ -186,7 +186,7 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(types).toContain('Organization')
       expect(types).toContain('WebPage')
       expect(types).toContain('ItemList')
-      expect(types).toContain('FAQPage')
+      expect(types).not.toContain('FAQPage')
 
       const webpage = homeGraph['@graph'].find((n: any) => n['@type'] === 'WebPage')
       expect(webpage).toBeDefined()

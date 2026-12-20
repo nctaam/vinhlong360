@@ -2441,18 +2441,63 @@ def _project_homepage_lead(entity: dict | None) -> dict | None:
     return _project_public_entity_media({k: v for k, v in entity.items() if k != "_score"})
 
 
+def _cap_by_place(entities: list[dict], *, max_per_place: int = 2, limit: int = 8) -> list[dict]:
+    """Giữ đa dạng địa bàn bằng cách giới hạn số thực thể cùng place_name."""
+    picked: list[dict] = []
+    counts: dict[str, int] = {}
+    overflow: list[dict] = []
+    for entity in entities:
+        place_key = str(entity.get("place_name") or entity.get("placeName") or "").strip().lower()
+        if place_key and counts.get(place_key, 0) >= max_per_place:
+            overflow.append(entity)
+            continue
+        if place_key:
+            counts[place_key] = counts.get(place_key, 0) + 1
+        picked.append(entity)
+        if len(picked) >= limit:
+            return picked
+    for entity in overflow:
+        picked.append(entity)
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def _is_mang_thit_theme(entity: dict) -> bool:
+    haystack = " ".join(
+        str(entity.get(k) or "") for k in ("id", "name", "place_name", "placeName")
+    ).lower()
+    return "mang thít" in haystack or "mang-thit" in haystack
+
+
+def _entity_place_key(entity: dict | None) -> str:
+    if not entity:
+        return ""
+    return str(entity.get("place_name") or entity.get("placeName") or "").strip().lower()
+
+
+def _is_diverse_hero_candidate(
+    entity: dict, lead_place: str, lead_is_mang_thit: bool
+) -> bool:
+    if lead_place and _entity_place_key(entity) == lead_place:
+        return False
+    return not (lead_is_mang_thit and _is_mang_thit_theme(entity))
+
+
 def _select_hero_showcase(tourism: list[dict], experiences: list[dict]) -> dict | None:
-    """Chọn thực thể minh họa Hero sao cho tách biệt với thẻ đầu của Bento Điểm đến."""
+    """Chọn thực thể minh họa Hero sao cho tách biệt chủ đề và xã với thẻ đầu Bento."""
     lead_id = _bento_lead_id(experiences)
-    candidates = _homepage_visual_allowed(sorted(
+    lead = next((e for e in experiences if e.get("id") == lead_id), None)
+    lead_place = _entity_place_key(lead)
+    lead_is_mang_thit = _is_mang_thit_theme(lead) if lead else False
+    ranked = _homepage_visual_allowed(sorted(
         (e for e in tourism if e.get("id") != lead_id),
         key=_hero_showcase_key,
         reverse=True,
     ))
-    chosen = candidates[0] if candidates else next(
-        (e for e in experiences if e.get("id") != lead_id),
-        None,
-    )
+    diverse = [e for e in ranked if _is_diverse_hero_candidate(e, lead_place, lead_is_mang_thit)]
+    fallback = next((e for e in experiences if e.get("id") != lead_id), None)
+    chosen = diverse[0] if diverse else (ranked[0] if ranked else fallback)
     return _project_homepage_lead(chosen)
 
 
@@ -2463,11 +2508,12 @@ def _pick_homepage_pools(
     tourism = _homepage_visual_allowed(
         sorted((e for e in public if e["type"] in _TOURISM_TYPES), key=_disk_media_score_key, reverse=True)
     )
-    experiences = _diverse_pick(tourism, max_per_type=2, max_per_area=4, limit=8, exclude_ids=exclude_ids)
+    raw_experiences = _diverse_pick(tourism, max_per_type=2, max_per_area=4, limit=16, exclude_ids=exclude_ids)
+    experiences = _cap_by_place(raw_experiences, max_per_place=2, limit=8)
     products_pool = sorted((e for e in public if e["type"] == "product"), key=_disk_media_score_key, reverse=True)
-    products = _dedup_by_name(products_pool, limit=8)
+    products = _cap_by_place(_dedup_by_name(products_pool, limit=16), max_per_place=2, limit=8)
     stays_all = sorted((e for e in public if e.get("type") == "accommodation"), key=_disk_media_score_key, reverse=True)
-    stays = _dedup_by_name(_homepage_visual_allowed(stays_all), limit=6)
+    stays = _cap_by_place(_dedup_by_name(_homepage_visual_allowed(stays_all), limit=12), max_per_place=2, limit=6)
     return tourism, experiences, products, len(products_pool), stays, len(stays_all)
 
 

@@ -19,15 +19,14 @@ afterEach(() => {
 })
 
 describe('public theme mode control', () => {
-  it('offers explicit Light-first Parchment and Nocturne choices', async () => {
+  it('offers explicit Light-first Parchment and Nocturne toggle button', async () => {
     const wrapper = await mountSuspended(ThemeModeControl, { attachTo: document.body })
     wrappers.push(wrapper)
-    const control = wrapper.get('[data-theme-control]')
-    expect(control.attributes('aria-label')).toBe('Chọn giao diện')
-    expect(wrapper.get('button[data-theme-mode="light"]').text()).toContain('Giao diện sáng')
-    expect(wrapper.get('button[data-theme-mode="dark"]').text()).toContain('Giao diện tối')
-    expect(wrapper.findAll('button')).toHaveLength(2)
-    expect(wrapper.get('button[data-theme-mode="light"]').attributes('aria-pressed')).toBe('true')
+    const toggle = wrapper.get('button[data-theme-toggle]')
+    expect(wrapper.findAll('button')).toHaveLength(1)
+    expect(toggle.attributes('data-theme-mode')).toBe('light')
+    expect(toggle.attributes('aria-pressed')).toBe('false')
+    expect(toggle.attributes('aria-label')).toBe('Chuyển sang giao diện tối')
     expect(document.documentElement.dataset.theme).toBe('parchment')
   })
 
@@ -36,20 +35,25 @@ describe('public theme mode control', () => {
     colorMode.preference = 'unknown'
     const wrapper = await mountSuspended(ThemeModeControl)
     wrappers.push(wrapper)
-    expect(wrapper.get('button[data-theme-mode="light"]').attributes('aria-pressed')).toBe('true')
-    expect(wrapper.get('button[data-theme-mode="dark"]').attributes('aria-pressed')).toBe('false')
+    const toggle = wrapper.get('button[data-theme-toggle]')
+    expect(toggle.attributes('data-theme-mode')).toBe('light')
+    expect(toggle.attributes('aria-pressed')).toBe('false')
     expect(document.documentElement.dataset.theme).toBe('parchment')
   })
 
   it('persists the selected mode through the accessibility profile and keeps focus', async () => {
     const wrapper = await mountSuspended(ThemeModeControl, { attachTo: document.body })
     wrappers.push(wrapper)
-    const dark = wrapper.get<HTMLButtonElement>('button[aria-label="Giao diện tối"]')
-    await dark.trigger('click')
+    const toggle = wrapper.get<HTMLButtonElement>('button[data-theme-toggle]')
+    toggle.element.focus()
+    await toggle.trigger('click')
     expect(colorMode.preference).toBe('dark')
     expect(document.documentElement.dataset.theme).toBe('nocturne')
+    expect(toggle.attributes('data-theme-mode')).toBe('dark')
+    expect(toggle.attributes('aria-pressed')).toBe('true')
+    expect(toggle.attributes('aria-label')).toBe('Chuyển sang giao diện sáng')
     expect(JSON.parse(localStorage.getItem(ACCESSIBILITY_STORAGE_KEY) || '{}')).toMatchObject({ theme: 'nocturne' })
-    expect(document.activeElement).toBe(dark.element)
+    expect(document.activeElement).toBe(toggle.element)
   })
 
   it('hydrates the explicit Nocturne choice even when legacy color-mode storage disagrees', async () => {
@@ -64,8 +68,9 @@ describe('public theme mode control', () => {
 
     expect(colorMode.preference).toBe('dark')
     expect(document.documentElement.dataset.theme).toBe('nocturne')
-    expect(wrapper.get('button[data-theme-mode="dark"]').attributes('aria-pressed')).toBe('true')
-    expect(wrapper.get('button[data-theme-mode="light"]').attributes('aria-pressed')).toBe('false')
+    const toggle = wrapper.get('button[data-theme-toggle]')
+    expect(toggle.attributes('data-theme-mode')).toBe('dark')
+    expect(toggle.attributes('aria-pressed')).toBe('true')
   })
 
   it('shares the selected profile with a second mounted consumer without remounting', async () => {
@@ -82,7 +87,7 @@ describe('public theme mode control', () => {
     const wrapper = await mountSuspended(Harness, { attachTo: document.body })
     wrappers.push(wrapper)
 
-    await wrapper.get('button[data-theme-mode="dark"]').trigger('click')
+    await wrapper.get('button[data-theme-toggle]').trigger('click')
 
     expect(settingsConsumer?.profile.value.theme).toBe('nocturne')
     expect(wrapper.get('[data-settings-theme]').attributes('data-settings-theme')).toBe('nocturne')

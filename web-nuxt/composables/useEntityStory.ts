@@ -24,23 +24,37 @@ function stripMarkdown(s: string): string {
     .trim()
 }
 
+const VI_ABBREV_RE = /(?:^|[\s,(])(?:TP|P|Q|TX|TT|ThS|TS|PGS|GS|KCN|CCN|QL|ĐT|TL)$/i
+
 function firstSentence(s: string): string {
   const lines = (s || '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim()).filter(Boolean)
   // Skip standalone Markdown heading lines ("## Vị trí tại...") and horizontal rules ("---") when body prose follows
   const proseLine = lines.find(l => !/^#{1,6}\s+/.test(l) && !/^([-*_])\1{2,}$/.test(l)) || lines[0] || ''
   const t = stripMarkdown(proseLine)
   if (!t) return ''
-  const m = t.split(/(?<=[.!?…])\s/)[0]
-  return (m || t).trim()
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i]
+    if ((ch === '.' || ch === '!' || ch === '?' || ch === '…') && (i + 1 >= t.length || /\s/.test(t[i + 1]!))) {
+      if (ch === '.' && VI_ABBREV_RE.test(t.slice(Math.max(0, i - 8), i))) continue
+      return t.slice(0, i + 1).trim()
+    }
+  }
+  return t.trim()
 }
 
-function isNoisyProse(s: string): boolean {
+function isNoisyProse(s: string, entityName = ''): boolean {
   if (!s) return true
   const lower = s.toLowerCase()
+  const nameLower = entityName.trim().toLowerCase()
   return (
     lower.includes('được dữ liệu địa bàn ghi nhận')
     || /\(theo\s+/i.test(s)
     || /\([^)]{70,}\)/.test(s)
+    || /\bphường\s+\d+\b/i.test(s)
+    || /\bhuyện\s+/i.test(s)
+    || /\bTP\.\s+/i.test(s)
+    || s.length > 180
+    || (Boolean(nameLower) && lower.startsWith(`${nameLower} gắn với`))
   )
 }
 
@@ -51,17 +65,27 @@ function cleanNarrativePhrase(s: string): string {
     .trim()
 }
 
+function capitalizeLeading(s: string): string {
+  if (!s) return ''
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
 // Many auto-imported summaries are literally "{name} — {address}". The name already
 // shows as the card <h3>, so drop a leading, full-name + separator prefix to avoid the echo.
 function stripLeadingName(teaser: string, name: string): string {
   const nm = (name || '').trim()
   if (!nm || teaser.length <= nm.length) return teaser
   const esc = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const out = teaser
+  let out = teaser
     .replace(new RegExp('^' + esc + '\\s*[—:·-]\\s*', 'i'), '')
-    .replace(new RegExp('^' + esc + '\\s+(?=nằm|tọa lạc|thuộc|chảy|là|có)\\b', 'i'), '')
+    .replace(new RegExp('^' + esc + '\\s+là\\s+', 'i'), '')
+    .replace(new RegExp('^' + esc + '\\s+(?=(?:nằm|tọa lạc|thuộc|chảy|có|giữ|được|gắn)(?:\\s|$))', 'i'), '')
     .trim()
-  return out || teaser
+  if (/^là\s+/i.test(out)) {
+    out = out.replace(/^là\s+/i, '').trim()
+  }
+  if (!out) return teaser
+  return capitalizeLeading(out)
 }
 
 /** One-line story hook. '' when nothing usable. Provenance-prefixed for product/craft_village by default. */
@@ -77,7 +101,7 @@ export function entityStoryTeaser(
   const cleanSummary = cleanNarrativePhrase(stripMarkdown((entity?.summary || '').toString()))
   if (!teaser) {
     const descFirst = cleanNarrativePhrase(firstSentence(entity?.description || ''))
-    teaser = (!descFirst || (isNoisyProse(descFirst) && cleanSummary && !isNoisyProse(cleanSummary)))
+    teaser = (!descFirst || (isNoisyProse(descFirst, entityName) && cleanSummary && !isNoisyProse(cleanSummary, entityName)))
       ? cleanSummary
       : descFirst
   }

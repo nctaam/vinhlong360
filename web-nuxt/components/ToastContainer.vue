@@ -39,7 +39,12 @@ function iconNameFor(type?: string) {
 
 <style scoped>
 .toast-container {
-  position: fixed; top: max(var(--space-4), env(safe-area-inset-top, 0px)); right: max(var(--space-4), env(safe-area-inset-right, 0px)); z-index: var(--z-toast);
+  position: fixed;
+  top: calc(var(--toast-top, 82px) + env(safe-area-inset-top, 0px));
+  right: max(var(--space-4), env(safe-area-inset-right, 0px));
+  left: auto;
+  transform: none;
+  z-index: var(--z-toast);
   display: flex; flex-direction: column; gap: var(--space-2);
   max-width: 380px; width: calc(100% - var(--space-8));
   pointer-events: none;
@@ -117,11 +122,12 @@ function iconNameFor(type?: string) {
 
 @media (max-width: 480px) {
   .toast-container {
-    top: max(var(--space-2), env(safe-area-inset-top, 0px));
-    right: max(var(--space-2), env(safe-area-inset-right, 0px));
-    left: max(var(--space-2), env(safe-area-inset-left, 0px));
+    top: calc(var(--toast-top, 82px) + env(safe-area-inset-top, 0px));
+    right: max(var(--space-3), env(safe-area-inset-right, 0px));
+    left: max(var(--space-3), env(safe-area-inset-left, 0px));
     max-width: none;
     width: auto;
+    transform: none;
   }
 }
 

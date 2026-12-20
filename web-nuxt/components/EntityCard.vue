@@ -7,15 +7,11 @@
   >
     <div class="cover cover-img" :class="{ 'cover-generated': !activeDescriptor.url || imgError, [`cat-${typeMeta.cat}`]: true }" :style="(!activeDescriptor.url || imgError) ? { backgroundImage: placeholderBg } : undefined">
       <template v-if="activeDescriptor.url && !imgError">
-        <NuxtLink :to="cardPath" class="card-cover-link" tabindex="-1" aria-hidden="true">
-          <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
-          <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
-        </NuxtLink>
+        <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+        <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
       </template>
       <template v-else>
-        <NuxtLink :to="cardPath" class="card-cover-link" tabindex="-1" aria-hidden="true">
-          <span class="cover-svg-icon" v-html="placeholderSvg" />
-        </NuxtLink>
+        <span class="cover-svg-icon" aria-hidden="true" v-html="placeholderSvg" />
         <span class="cover-disclosure" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
           <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
         </span>
@@ -152,7 +148,11 @@ const storyTeaser = computed(() => {
   const raw = typeof props.entity.card_teaser === 'string'
     ? props.entity.card_teaser
     : (entityStoryTeaser(props.entity, { includeProvenancePrefix: false }) || cardSummary.value)
-  return raw ? raw.replace(/\s*—\s*/g, ' · ').trim() : ''
+  if (!raw) return ''
+  return raw
+    .replace(/\b(đông|tây|nam|bắc)\s*[—–]\s*(đông|tây|nam|bắc)\b/gi, '$1 – $2')
+    .replace(/\s*—\s*/g, ' · ')
+    .trim()
 })
 
 const ocopBadge = computed(() => {

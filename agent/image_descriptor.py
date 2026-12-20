@@ -181,6 +181,7 @@ def describe_entity_image(
     entity_name: object,
     index: object,
     disclosure: object,
+    total: int | None = None,
 ) -> ImageDescriptor | None:
     """Describe one current editorial entity image as disclosed AI media."""
     loaded_disclosure = _require_disclosure(disclosure)
@@ -197,9 +198,15 @@ def describe_entity_image(
     if url is None:
         return None
     copy = loaded_disclosure.entity_ai
+    clean_name = entity_name.strip()
+    alt_text = (
+        f"Ảnh minh họa {clean_name}"
+        if total == 1
+        else f"Ảnh minh họa {clean_name} ({index + 1})"
+    )
     return ImageDescriptor(
         url=url,
-        alt=f"{entity_name} — ảnh minh họa {index + 1}",
+        alt=alt_text,
         source_class="ai-generated",
         source_kind="entity-editorial",
         disclosure_key="entity-ai",
@@ -363,6 +370,7 @@ def describe_entity_images(
     if type(images) not in {list, tuple}:
         return ()
 
+    valid_count = sum(1 for raw in images if is_canonical_legacy_entity_image(raw))
     descriptors: list[ImageDescriptor] = []
     for index, raw in enumerate(images):
         descriptor = describe_entity_image(
@@ -370,6 +378,7 @@ def describe_entity_images(
             entity_name=entity_name,
             index=index,
             disclosure=loaded_disclosure,
+            total=valid_count,
         )
         if descriptor is not None:
             descriptors.append(descriptor)

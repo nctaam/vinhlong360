@@ -43,7 +43,7 @@ export default defineNuxtConfig({
 
   // Self-host fonts (bỏ Google CDN) — Lora (tiêu đề/biên tập) + Be Vietnam Pro (UI/nội dung).
   fonts: {
-    defaults: { weights: [400, 500, 600, 700], subsets: ['vietnamese', 'latin', 'latin-ext'] },
+    defaults: { weights: [400, 500, 600, 700], styles: ['normal'], subsets: ['vietnamese', 'latin', 'latin-ext'] },
     families: [
       { name: 'Be Vietnam Pro', provider: 'google' },
       { name: 'Lora', provider: 'google', weights: [500, 600, 700] },
@@ -105,8 +105,8 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: provinceOgImage },
         { property: 'og:image:alt', content: provinceIdentity.seoTitle },
-        { property: 'og:image:width', content: '1536' },
-        { property: 'og:image:height', content: '1024' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:site', content: provinceIdentity.twitterHandle },
         { name: 'twitter:title', content: provinceIdentity.seoTitle },
@@ -292,6 +292,8 @@ export default defineNuxtConfig({
     },
     routeRules: {
       '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/img/**': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
+      '/icons/**': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
       // Every URL in MapLibre's split graph is stable. Revalidate the complete
       // graph so a deploy cannot mix main, shared, worker, loader, or CSS versions.
       '/maplibre-gl-loader.mjs': { headers: { 'cache-control': 'no-cache, must-revalidate' } },
@@ -306,6 +308,8 @@ export default defineNuxtConfig({
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'geolocation=(self), microphone=(), camera=(), payment=()',
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+          'Cross-Origin-Opener-Policy': 'same-origin',
+          'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
         },
       },
     },

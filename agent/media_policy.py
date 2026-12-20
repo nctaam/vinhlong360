@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+import json
+import os
 from pathlib import Path
 import re
 import time
@@ -86,12 +88,43 @@ def entity_images_are_ai_only(values: object) -> bool:
 ENTITY_IMAGES_DIR = (
     Path(__file__).resolve().parent.parent / "web-nuxt" / "public" / "img" / "entities"
 )
+ENTITY_IMAGE_MANIFEST_PATH = (
+    Path(__file__).resolve().parent.parent / "config" / "entity-image-manifest.json"
+)
 _ENTITY_IMAGES_TTL = 300.0
 _entity_image_manifest: dict[str, object] = {"urls": frozenset(), "ts": 0.0}
 
 
+def _load_entity_image_manifest_file() -> frozenset[str]:
+    """Load precomputed entity image URLs from config/entity-image-manifest.json."""
+    try:
+        raw = json.loads(ENTITY_IMAGE_MANIFEST_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return frozenset()
+    if not isinstance(raw, list):
+        return frozenset()
+    return frozenset(
+        item for item in raw if isinstance(item, str) and item.startswith("/img/entities/")
+    )
+
+
+def _scan_entity_images_dir() -> frozenset[str]:
+    """Scan local public/img/entities for non-empty .webp assets."""
+    if not ENTITY_IMAGES_DIR.is_dir():
+        return frozenset()
+    found: list[str] = []
+    for entry in ENTITY_IMAGES_DIR.iterdir():
+        if entry.is_file() and entry.suffix == ".webp":
+            try:
+                if entry.stat().st_size > 0:
+                    found.append(f"/img/entities/{entry.name}")
+            except OSError:
+                continue
+    return frozenset(found)
+
+
 def existing_entity_image_urls(*, force_refresh: bool = False) -> frozenset[str]:
-    """Return cached set of non-empty `/img/entities/*.webp` URLs present on disk."""
+    """Return cached set of non-empty `/img/entities/*.webp` URLs present on disk or manifest."""
     now = time.monotonic()
     cached_ts = float(_entity_image_manifest["ts"])
     cached_urls = _entity_image_manifest["urls"]
@@ -103,33 +136,22 @@ def existing_entity_image_urls(*, force_refresh: bool = False) -> frozenset[str]
     ):
         return cached_urls
 
-    urls: frozenset[str]
-    if ENTITY_IMAGES_DIR.is_dir():
-        found: list[str] = []
-        for entry in ENTITY_IMAGES_DIR.iterdir():
-            if entry.is_file() and entry.suffix == ".webp":
-                try:
-                    if entry.stat().st_size > 0:
-                        found.append(f"/img/entities/{entry.name}")
-                except OSError:
-                    continue
-        urls = frozenset(found)
-    else:
-        urls = frozenset()
-
+    urls = _scan_entity_images_dir() or _load_entity_image_manifest_file()
     _entity_image_manifest["urls"] = urls
     _entity_image_manifest["ts"] = now
     return urls
 
 
 def is_existing_entity_image_url(url: object) -> bool:
-    """Verify whether a candidate image URL is remote HTTPS or exists on disk."""
+    """Verify whether a candidate image URL is remote HTTPS or exists on disk/manifest."""
     if not isinstance(url, str) or not url:
         return False
     if url.startswith("https://"):
         return True
     if url.startswith("/img/entities/"):
         manifest = existing_entity_image_urls()
-        # Isolated test harnesses without web-nuxt/public/img/entities keep canonical paths renderable.
-        return True if not manifest else url in manifest
+        if not manifest:
+            # Fail-closed in production when neither disk dir nor manifest is available.
+            return os.environ.get("ENVIRONMENT", "").strip().lower() != "production"
+        return url in manifest
     return False

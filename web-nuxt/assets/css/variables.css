@@ -101,7 +101,10 @@
   --radius-surface-refined: 18px;
   --radius-sheet: 24px;
   --radius-pill: 999px;
-  --shell-public-header-height: 68px;
+  --shell-public-header-height: 70px;
+  --header-h: var(--shell-public-header-height);
+  --toast-top: calc(var(--header-h) + 12px);
+  --bottom-dock-offset: 0px;
   --shell-public-bottom-nav-reserved-height: max(64px, calc(64px + env(safe-area-inset-bottom, 0px)));
   --contact-widget-mobile-reserved-height: calc(var(--contact-cta-height) + var(--space-6) + 1px);
   --shell-mobile-fixed-stack-reserved-height: calc(var(--shell-public-bottom-nav-reserved-height) + var(--contact-widget-mobile-reserved-height));
@@ -211,7 +214,7 @@
      Spec §4.3 nêu đích danh #dc2626 phải resolve về token; giữ nguyên màu,
      đưa về rgb-triplet đúng idiom của file (như --white-rgb/--gray-rgb) để
      --save-red-bg/-border dùng chung một nguồn thay vì chép lại con số. */
-  --save-red-rgb: 220, 38, 38;
+  --save-red-rgb: 166, 27, 27;
   --save-red: rgb(var(--save-red-rgb));
   /* Huy chương xếp hạng: MỘT nguồn cho cả /bang-xep-hang lẫn sidebar
      /cong-dong. Trước đây mỗi trang tự khai một bộ (--rank-* và --lb-*),

@@ -247,7 +247,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(indexVue).not.toContain('AtmosphereMode')
     expect(indexVue).not.toContain('data-atmosphere')
     expect(indexVue).not.toContain('editorial-italic-accent')
-    expect(indexVue).toContain('<h2 id="home-destinations-title">Điểm đến và Di tích</h2>')
+    expect(indexVue).toContain('<h2 id="home-destinations-title">Điểm đến và di tích</h2>')
 
     const settingsVue = readWeb('pages/cai-dat.vue')
     expect(settingsVue).not.toContain('Parchment sáng')
@@ -290,8 +290,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
 
     const themeControl = readWeb('components/shell/ThemeModeControl.vue')
-    expect(themeControl).toContain("label: 'Giao diện sáng'")
-    expect(themeControl).toContain("label: 'Giao diện tối'")
+    expect(themeControl).toContain("Chuyển sang giao diện sáng")
+    expect(themeControl).toContain("Chuyển sang giao diện tối")
     expect(themeControl).not.toContain("label: 'Nocturne'")
 
     const leaderboard = readWeb('pages/bang-xep-hang.vue')
@@ -441,7 +441,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 11: enforces Web Interface Guidelines scroll containment, explicit img dimensions, typographic ellipses, semantic sheet radii & post-merger directory hygiene', () => {
     const baseCss = readWeb('assets/css/base.css')
-    expect(baseCss).toContain('[role="dialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-messages {')
+    expect(baseCss).toContain('[role="dialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-msgs {')
     expect(baseCss).toContain('overscroll-behavior: contain;')
 
     for (const rel of [
@@ -923,7 +923,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(searchDrawer).not.toContain('<header class="search-drawer-header">')
     expect(searchDrawer).not.toContain('<footer class="search-drawer-footer">')
     expect(searchDrawer).not.toContain('closeBtnRef')
-    expect(searchDrawer).toContain('Chỉ mục điểm đến &amp; khu vực')
+    expect(searchDrawer).toContain('Tìm kiếm địa điểm và khu vực')
 
     const confirmDialog = readWeb('components/ConfirmDialog.vue')
     expect(confirmDialog).toContain('useModalA11y(isOpen, boxRef,')
@@ -956,7 +956,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 2. Web Interface Guidelines: native dark <select>, :focus-visible, dvh, popover origin/reduced-motion, semantic radius & dead code cleanup
     const baseCss = readWeb('assets/css/base.css')
     expect(baseCss).toContain('select option, select optgroup { background-color: var(--card); color: var(--ink); }')
-    expect(baseCss).toContain('max-height: min(85dvh, calc(100dvh - 140px));')
+    expect(baseCss).toContain('max-height: min(85dvh, calc(100dvh - 140px - var(--bottom-dock-offset, 0px)));')
     expect(baseCss).toContain('transform-origin: top right;')
     expect(baseCss).toContain('transform-origin: bottom left;')
     expect(baseCss).toContain('.thread-menu, .thread-repost-menu, .chat-panel-msgs .cmsg { animation: none; }')
@@ -1606,7 +1606,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const shellCss = readWeb('assets/css/shell.css')
     expect(shellCss).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*?\.public-shell-menu-button\s*\{[\s\S]*?display:\s*inline-flex;/)
     expect(shellCss).toContain('@media (max-width: 1240px) and (min-width: 961px)')
-    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm điểm đến, món ăn, xã, phường…"')
+    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm địa điểm, món ngon, OCOP…"')
 
     expect(catalogCss).toContain('.catalog-sticky-bar')
     expect(catalogCss).not.toContain('.block .empty-state::before')

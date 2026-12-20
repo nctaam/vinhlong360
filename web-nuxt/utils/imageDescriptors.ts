@@ -501,7 +501,7 @@ type EntityImageLike = {
 
 function descriptorAlt(entity: EntityImageLike): string {
   const name = typeof entity.name === 'string' && entity.name.trim() ? entity.name.trim() : 'Địa điểm'
-  return `${name} — ảnh minh họa`
+  return `Ảnh minh họa ${name}`
 }
 
 function suppliedEntityDescriptors(entity: EntityImageLike): {

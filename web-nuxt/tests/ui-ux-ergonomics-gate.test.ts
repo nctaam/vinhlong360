@@ -28,7 +28,8 @@ describe("Mốc 103: UI/UX Ergonomics, WCAG 2.2 Touch Targets & EmptyState Gover
   it("JourneyBar.vue quản lý body state has-journey-bar và nâng tầng .scroll-top", () => {
     const content = readFileSync(resolve(root, "components/JourneyBar.vue"), "utf8")
     expect(content).toContain("has-journey-bar")
-    expect(content).toMatch(/body\.has-journey-bar\s+\.scroll-top/)
+    const scrollTop = readFileSync(resolve(root, "components/ScrollToTop.vue"), "utf8")
+    expect(scrollTop).toContain("--bottom-dock-offset")
   })
 
   it("EmptyState.vue tự động bao bọc an toàn cả #actions và default slot trong .empty-actions", () => {

@@ -346,6 +346,9 @@ if [ "$HAS_MEDIA_TAR" = 1 ]; then
   fi
   mv "${APP_DIR}/web-nuxt/public/img/entities.next" "${APP_DIR}/web-nuxt/public/img/entities"
   rm -rf "${APP_DIR}/web-nuxt/public/img/entities.prev"
+  echo "  -> Regenerating config/entity-image-manifest.json"
+  mkdir -p "${APP_DIR}/config"
+  "$VENV_PY" -c "import json, pathlib; d = pathlib.Path('${APP_DIR}/web-nuxt/public/img/entities'); out = pathlib.Path('${APP_DIR}/config/entity-image-manifest.json'); urls = sorted(f'/img/entities/{p.name}' for p in d.iterdir() if p.is_file() and p.suffix == '.webp' and p.stat().st_size > 0); out.write_text(json.dumps(urls, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'); print(f'     manifest entries: {len(urls)}')"
 fi
 
 rollback_output() {

@@ -54,7 +54,9 @@ describe('WCAG 2.2 AAA Double-Ring Focus & Ergonomics Quality Gate', () => {
   })
 
   it('5. base.css chừa scroll-margin-bottom để thanh đáy mobile không che khuất phần tử nhận focus (SC 2.4.12)', () => {
-    expect(baseCss).toMatch(/scroll-margin-bottom:\s*calc\(var\(--shell-public-bottom-nav-reserved-height/i)
+    expect(baseCss).toMatch(/scroll-margin-bottom:\s*calc\(var\(--bottom-dock-offset/i)
+    const shellCss = readFileSync(resolve(root, 'assets/css/shell.css'), 'utf8')
+    expect(shellCss).toContain('--bottom-dock-offset: var(--shell-public-bottom-nav-reserved-height);')
   })
 
   // ───────────────────────────────────────────────────────────────────────────

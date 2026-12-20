@@ -13,7 +13,7 @@ import type { ImageDescriptor } from '../types/image'
 
 const aiDescriptor: ImageDescriptor = {
   url: '/img/entities/entity.webp',
-  alt: 'Điểm đến — ảnh minh họa',
+  alt: 'Ảnh minh họa Điểm đến',
   source_class: 'ai-generated',
   source_kind: 'entity-editorial',
   disclosure_key: 'entity-ai',

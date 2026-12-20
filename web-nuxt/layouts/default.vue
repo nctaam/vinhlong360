@@ -80,8 +80,19 @@
             </div>
           </div>
 
-          <search class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
-            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm điểm đến, món ăn, xã, phường…" shortcut-hint="/" />
+          <button
+            v-if="route.path === '/'"
+            type="button"
+            class="topbar-search-trigger"
+            :class="{ 'is-visible': topbarScrolled }"
+            aria-label="Mở tìm kiếm"
+            title="Tìm kiếm (phím /)"
+            @click="searchDrawerOpen = true"
+          >
+            <IconLine name="search" aria-hidden="true" />
+          </button>
+          <search v-else class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
+            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm địa điểm, món ngon, OCOP…" shortcut-hint="/" />
           </search>
 
           <div class="auth-area">
@@ -120,9 +131,24 @@
           <section v-for="g in navGroups" :key="g.label" class="public-shell-catalog-group">
             <NuxtLink v-if="g.to" :to="g.to" class="public-shell-catalog-heading" :class="{ active: isActive(g) }" :aria-current="isActive(g) ? 'page' : undefined" @click="closeAll">{{ g.label }}</NuxtLink>
             <template v-else>
-              <h2>{{ g.label }}</h2>
+              <p class="public-shell-catalog-label">{{ g.label }}</p>
               <NuxtLink v-for="c in g.children" :key="c.to" :to="c.to" :class="{ active: route.path === c.to }" :aria-current="route.path === c.to ? 'page' : undefined" @click="closeAll">{{ c.label }}</NuxtLink>
             </template>
+          </section>
+          <section class="public-shell-catalog-group public-shell-catalog-display" aria-label="Cỡ chữ và hiển thị">
+            <p class="public-shell-catalog-label">Cỡ chữ và hiển thị</p>
+            <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isElderMode" @click="toggleElderMode()">
+              <span>Chữ lớn dễ đọc</span>
+              <span class="public-shell-display-state">{{ isElderMode ? 'Bật' : 'Tắt' }}</span>
+            </button>
+            <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isHighGlare" @click="toggleHighGlare()">
+              <span>Tương phản ngoài trời</span>
+              <span class="public-shell-display-state">{{ isHighGlare ? 'Bật' : 'Tắt' }}</span>
+            </button>
+            <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isEcoTerroir" @click="toggleEcoMode()">
+              <span>Tiết kiệm dữ liệu</span>
+              <span class="public-shell-display-state">{{ isEcoTerroir ? 'Bật' : 'Tắt' }}</span>
+            </button>
           </section>
         </nav>
       </header>
@@ -196,7 +222,7 @@ const route = useRoute()
 const { envelope } = usePublicContextEnvelope()
 const { isLoggedIn, user } = useAuth()
 const { get: ss } = useSiteSettings()
-const { tide, isOffline, isEcoTerroir, toggleElderMode, toggleHighGlare } = useCognitiveTerroir()
+const { tide, isOffline, isElderMode, isHighGlare, isEcoTerroir, toggleElderMode, toggleHighGlare, toggleEcoMode } = useCognitiveTerroir()
 const searchDrawerOpen = ref(false)
 const topbarSearchRef = ref<{ focusInput?: () => void } | null>(null)
 
@@ -236,12 +262,14 @@ onMounted(() => {
 
 const DEFAULT_NAV_GROUPS: Array<{ label: string; to?: string; children?: { to: string; label: string }[] }> = [
   { label: 'Khám phá', children: [
-    { to: '/dia-diem', label: 'Địa điểm' },
     { to: '/du-lich', label: 'Du lịch' },
+    { to: '/dia-diem', label: 'Địa điểm' },
+    { to: '/am-thuc', label: 'Ẩm thực' },
+    { to: '/ocop', label: 'Đặc sản OCOP' },
     { to: '/luu-tru', label: 'Lưu trú' },
     { to: '/theo-mua', label: 'Đặc sản theo mùa' },
     { to: '/ban-do', label: 'Bản đồ' },
-    { to: '/danh-ba', label: 'Danh bạ hành chính' },
+    { to: '/danh-ba', label: 'Danh bạ 124 xã, phường' },
     { to: '/tuyen-duong', label: 'Tuyến đường gợi ý' },
     { to: '/le-hoi', label: 'Lễ hội truyền thống' },
     { to: '/su-kien', label: 'Sự kiện' },
@@ -249,7 +277,7 @@ const DEFAULT_NAV_GROUPS: Array<{ label: string; to?: string; children?: { to: s
   ] },
   { label: 'Đặc sản', children: [
     { to: '/san-pham', label: 'Sản phẩm địa phương' },
-    { to: '/ocop', label: 'Sản phẩm OCOP' },
+    { to: '/ocop', label: 'Đặc sản OCOP' },
   ] },
   { label: 'Lịch trình', children: [
     { to: '/lich-trinh', label: 'Lịch trình gợi ý' },
@@ -262,11 +290,21 @@ const DEFAULT_NAV_GROUPS: Array<{ label: string; to?: string; children?: { to: s
     { to: '/huong-dan', label: 'Hướng dẫn sử dụng' },
   ] },
 ]
-const navGroups = computed(() => ss('navigation.nav_groups', DEFAULT_NAV_GROUPS) as typeof DEFAULT_NAV_GROUPS)
+const navGroups = computed(() => {
+  const configured = ss('navigation.nav_groups', DEFAULT_NAV_GROUPS) as typeof DEFAULT_NAV_GROUPS
+  if (!Array.isArray(configured) || !configured.length) return DEFAULT_NAV_GROUPS
+  return configured.map(group => ({
+    ...group,
+    label: normalizeFooterLabel(group?.label || ''),
+    children: Array.isArray(group?.children)
+      ? group.children.map(c => ({ ...c, label: normalizeFooterLabel(c?.label || '') }))
+      : undefined,
+  }))
+})
 const primaryNavItems = [
   { to: '/du-lich', label: 'Du lịch' },
   { to: '/dia-diem', label: 'Địa điểm' },
-  { to: '/am-thuc', label: 'Ẩm thực và OCOP' },
+  { to: '/am-thuc', label: 'Ẩm thực' },
   { to: '/lich-trinh', label: 'Lịch trình' },
   { to: '/ban-do', label: 'Bản đồ' },
 ] as const
@@ -328,7 +366,7 @@ const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: 'Bản đồ và Tiện ích',
+    title: 'Bản đồ và tiện ích',
     links: [
       { to: '/ban-do', label: 'Bản đồ địa điểm' },
       { to: '/lich-trinh', label: 'Lịch trình gợi ý' },

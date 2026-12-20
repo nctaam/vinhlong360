@@ -23,7 +23,7 @@
             <div class="search-drawer-title-group">
               <div class="search-drawer-eyebrow">
                 <VernacularGlyph name="mekong-boat-eye" :size="18" accent="silt" />
-                <span id="search-drawer-desc">Chỉ mục điểm đến &amp; khu vực</span>
+                <span id="search-drawer-desc">Tìm kiếm địa điểm và khu vực</span>
               </div>
               <h2 id="search-drawer-title" class="search-drawer-heading">
                 Tìm kiếm nhanh
@@ -51,7 +51,7 @@
               v-model="searchQuery"
               type="search"
               class="search-drawer-input"
-              placeholder="Tìm di sản, lò gạch, cù lao, món ngon…"
+              placeholder="Tìm địa điểm, món ngon, OCOP…"
               aria-label="Nhập từ khóa tìm kiếm"
               enterkeyhint="search"
               @keydown.enter="onSearchEnter"
@@ -190,7 +190,7 @@
               <div class="empty-state-icon-halo" aria-hidden="true">
                 <VernacularGlyph name="three-plank-sampan" :size="36" accent="clay" />
               </div>
-              <h4 class="empty-state-title">Chưa tìm thấy di sản hay tọa độ phù hợp</h4>
+              <h4 class="empty-state-title">Không tìm thấy kết quả phù hợp</h4>
               <p class="empty-state-desc">
                 <template v-if="searchQuery.trim()">
                   Không tìm thấy kết quả phù hợp với từ khóa <em>“{{ searchQuery.trim() }}”</em> theo tiêu chí lọc hiện tại.
@@ -206,7 +206,7 @@
                 @click="resetFilters"
               >
                 <IconLine name="repeat" aria-hidden="true" />
-                <span>Đặt lại bộ lọc &amp; xem tất cả</span>
+                <span>Đặt lại bộ lọc</span>
               </button>
             </div>
           </div>
@@ -219,7 +219,7 @@
               @click="executeSearch"
             >
               <IconLine name="search" aria-hidden="true" />
-              <span>Xem kết quả toàn cảnh</span>
+              <span>Xem tất cả kết quả</span>
             </button>
           </div>
         </div>
@@ -287,7 +287,7 @@ const CURATED_SUGGESTIONS = [
     season: 'all',
     tide: 'rong_can',
     category: 'Di sản Làng nghề',
-    title: 'Quần thể Lò gạch gốm đỏ Mang Thít & Kênh Thầy Cai',
+    title: 'Quần thể lò gạch gốm đỏ Mang Thít và kênh Thầy Cai',
     snippet: 'Hơn 1.000 lò nung gạch thủ công hình vòm tròn trải dài ven kênh Thầy Cai, rực đỏ sắc gạch nung dưới nắng sớm.',
     coords: '10.223° N, 106.068° E',
     to: '/dia-diem/lang-nghe-gom-do-mang-thit',
@@ -300,7 +300,7 @@ const CURATED_SUGGESTIONS = [
     season: 'trai_cay',
     tide: 'lon',
     category: 'Sinh thái Miệt vườn',
-    title: 'Cù lao An Bình — Vườn chôm chôm & Nhãn xuồng',
+    title: 'Cù lao An Bình: vườn chôm chôm và nhãn xuồng',
     snippet: 'Vùng cù lao xanh mát giữa hai nhánh sông Tiền và Cổ Chiên, nổi tiếng với vườn chôm chôm, nhãn xuồng và homestay nhà vườn.',
     coords: '10.271° N, 105.989° E',
     to: '/dia-diem/cu-lao-an-binh',
@@ -313,7 +313,7 @@ const CURATED_SUGGESTIONS = [
     season: 'nuoc_noi',
     tide: 'rong',
     category: 'Hành trình Sông nước',
-    title: 'Tuyến đò ngang sông Cổ Chiên & Bến phà Đình Khao',
+    title: 'Tuyến đò ngang sông Cổ Chiên và bến phà Đình Khao',
     snippet: 'Xuôi dòng nước lớn ngắm rặng bần ven sông, ăn canh chua cá linh bông điên điển mùa nước nổi.',
     coords: '10.260° N, 106.012° E',
     to: '/tuyen-duong',

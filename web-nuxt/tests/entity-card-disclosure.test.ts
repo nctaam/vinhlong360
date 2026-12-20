@@ -64,7 +64,7 @@ const globals = {
 }
 
 describe('EntityCard image disclosure', () => {
-  it('renders two encoded navigation surfaces inside an article card without outer link ownership', async () => {
+  it('renders one clean encoded stretched navigation link inside an article card with accessible image alt', async () => {
     const wrapper = await mountSuspended(EntityCard, {
       props: {
         entity: entity({
@@ -81,14 +81,8 @@ describe('EntityCard image disclosure', () => {
     expect(wrapper.classes()).toContain('cat-craft')
 
     const links = wrapper.findAll('a')
-    expect(links).toHaveLength(2)
-    expect([
-      wrapper.get('a.card-cover-link').attributes('href'),
-      wrapper.get('a.card-body-link').attributes('href'),
-    ]).toEqual([
-      '/dia-diem/craft%2Fplace%201',
-      '/dia-diem/craft%2Fplace%201',
-    ])
+    expect(links).toHaveLength(1)
+    expect(wrapper.get('a.card-body-link').attributes('href')).toBe('/dia-diem/craft%2Fplace%201')
     expect(wrapper.element.querySelector('a a')).toBeNull()
   })
 

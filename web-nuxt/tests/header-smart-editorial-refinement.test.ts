@@ -40,23 +40,15 @@ afterEach(() => {
 })
 
 describe('Header Smart Editorial Refinement - Task 1: Theme Micro-Toggle', () => {
-  it('renders compact micro-toggle while preserving accessible text labels for screen readers', async () => {
+  it('renders single compact toggle button while preserving accessible text label for screen readers', async () => {
     const wrapper = await mountSuspended(ThemeModeControl, { attachTo: document.body })
     wrappers.push(wrapper)
 
-    const darkBtn = wrapper.get('button[data-theme-mode="dark"]')
-    const lightBtn = wrapper.get('button[data-theme-mode="light"]')
-
-    expect(darkBtn.text()).toContain('Giao diện tối')
-    expect(lightBtn.text()).toContain('Giao diện sáng')
-
-    // Nhãn chữ được bọc trong class sr-only để triệt tiêu text rườm rà trên thanh điều hướng
-    expect(darkBtn.find('.theme-mode-label').classes()).toContain('sr-only')
-    expect(lightBtn.find('.theme-mode-label').classes()).toContain('sr-only')
-
-    // Cả 2 nút đều có icon trực quan
-    expect(darkBtn.find('.line-icon').exists()).toBe(true)
-    expect(lightBtn.find('.line-icon').exists()).toBe(true)
+    const toggleBtn = wrapper.get('button[data-theme-toggle]')
+    expect(toggleBtn.attributes('aria-pressed')).toBeDefined()
+    expect(toggleBtn.find('.theme-mode-label').classes()).toContain('sr-only')
+    expect(toggleBtn.find('.line-icon').exists()).toBe(true)
+    expect(wrapper.findAll('button')).toHaveLength(1)
   })
 })
 

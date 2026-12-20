@@ -661,8 +661,8 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     '@type': 'WebPage',
     '@id': `${SITE_URL}/#webpage`,
     url: `${SITE_URL}/`,
-    name: `${BRAND_NAME}: Cổng thông tin du lịch và đặc sản ${PROVINCE_NAME}`,
-    description: PROVINCE_CONFIG.identity.seoDescription || `Cổng thông tin du lịch thông minh, đặc sản OCOP, di tích văn hóa và làng nghề truyền thống ${PROVINCE_NAME}.`,
+    name: `${BRAND_NAME}: Du lịch và đặc sản ${PROVINCE_NAME}`,
+    description: PROVINCE_CONFIG.identity.seoDescription || `Cẩm nang du lịch, ẩm thực, đặc sản OCOP và nơi lưu trú tại 124 xã, phường tỉnh ${PROVINCE_NAME}.`,
     inLanguage: 'vi-VN',
     primaryImageOfPage: {
       '@type': 'ImageObject',
@@ -686,23 +686,23 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
   }
 
   const catalogHubs = [
-    { name: 'Điểm đến du lịch', url: `${SITE_URL}/du-lich` },
-    { name: `Ẩm thực địa phương ${PROVINCE_NAME}`, url: `${SITE_URL}/am-thuc` },
-    { name: 'Khách sạn & Lưu trú', url: `${SITE_URL}/luu-tru` },
+    { name: 'Điểm đến và di tích', url: `${SITE_URL}/du-lich` },
+    { name: `Món ngon và quán ăn ${PROVINCE_NAME}`, url: `${SITE_URL}/am-thuc` },
+    { name: 'Nơi lưu trú', url: `${SITE_URL}/luu-tru` },
     { name: 'Sản phẩm địa phương', url: `${SITE_URL}/san-pham` },
     { name: `Đặc sản OCOP ${PROVINCE_NAME}`, url: `${SITE_URL}/ocop` },
     { name: 'Lễ hội truyền thống', url: `${SITE_URL}/le-hoi` },
-    { name: 'Sự kiện nổi bật', url: `${SITE_URL}/su-kien` },
+    { name: 'Sự kiện sắp tới', url: `${SITE_URL}/su-kien` },
     { name: 'Du lịch theo mùa', url: `${SITE_URL}/theo-mua` },
-    { name: 'Tuyến đường du lịch', url: `${SITE_URL}/tuyen-duong` },
-    { name: 'Bản đồ số du lịch', url: `${SITE_URL}/ban-do` },
-    { name: 'Danh bạ cơ sở dịch vụ', url: `${SITE_URL}/danh-ba` },
+    { name: 'Tuyến đường gợi ý', url: `${SITE_URL}/tuyen-duong` },
+    { name: 'Bản đồ địa điểm', url: `${SITE_URL}/ban-do` },
+    { name: 'Danh bạ 124 xã, phường', url: `${SITE_URL}/danh-ba` },
   ]
 
   const itemList = {
     '@type': 'ItemList',
     '@id': `${SITE_URL}/#catalog-hubs`,
-    name: `Danh mục Du lịch & Đặc sản ${PROVINCE_NAME}`,
+    name: `Danh mục du lịch và đặc sản ${PROVINCE_NAME}`,
     numberOfItems: catalogHubs.length,
     itemListElement: catalogHubs.map((hub, index) => ({
       '@type': 'ListItem',
@@ -712,32 +712,12 @@ export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string
     })),
   }
 
-  const faqNode = buildFaqPageSchema([
-    {
-      q: `Cổng thông tin ${BRAND_NAME} cung cấp những tiện ích du lịch gì?`,
-      a: `${BRAND_NAME} cung cấp thông tin tra cứu điểm đến, cơ sở lưu trú, sản phẩm OCOP đạt chuẩn, tuyến đường du lịch, lịch vạn niên và công cụ tạo lịch trình thông minh tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
-    },
-    {
-      q: `Du lịch ${PROVINCE_NAME} vào mùa nào đẹp nhất trong năm?`,
-      a: `${PROVINCE_NAME} đẹp quanh năm với mùa trái cây, mùa nước nổi và chuỗi lễ hội truyền thống phân bổ qua ${AREA_COUNT} vùng (${AREA_NAMES_SUMMARY}).`,
-    },
-    {
-      q: `Làm thế nào để tìm mua sản phẩm OCOP chính gốc tại ${PROVINCE_NAME}?`,
-      a: `Du khách có thể tra cứu danh mục OCOP trên ${BRAND_NAME} để xem hạng sao (3-5 sao), địa chỉ cơ sở sản xuất đạt chuẩn, và số điện thoại liên hệ trực tiếp với chủ thể sản phẩm.`,
-    },
-    {
-      q: `${BRAND_NAME} có hỗ trợ lập kế hoạch và lịch trình tham quan không?`,
-      a: `Có, tính năng Tạo Lịch Trình trên ${BRAND_NAME} giúp du khách gợi ý lộ trình tự động theo sở thích, số ngày lưu trú và kết nối bản đồ số thông minh.`,
-    },
-  ], `${SITE_URL}/#faq`)
-
   const nodes = [
     websiteNode,
     buildOrganizationSchema(),
     webpageNode,
     buildDatasetSchema(),
     itemList,
-    faqNode,
   ]
 
   if (options?.upcomingEvents && options.upcomingEvents.length > 0) {

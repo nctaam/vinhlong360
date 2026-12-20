@@ -46,14 +46,14 @@ beforeEach(() => {
 })
 
 describe('stale chat selector recovery', () => {
-  it('keeps Chat AI accessible as the primary global action while toggling the dialog', async () => {
+  it('keeps Chat accessible as the primary global action while toggling the dialog', async () => {
     const wrapper = await mountSuspended(ChatWidget, {
       global: { stubs: { ClientOnly: false, IconLine: true } },
     })
 
     const chat = wrapper.get('button.chat-fab')
     expect(chat.attributes('type')).toBe('button')
-    expect(chat.attributes('aria-label')).toBe('Chat AI')
+    expect(chat.attributes('aria-label')).toBe('Hỏi đáp về Vĩnh Long')
     expect(chat.attributes('data-color-role')).toBe('action')
     expect(chat.attributes('aria-expanded')).toBe('false')
 

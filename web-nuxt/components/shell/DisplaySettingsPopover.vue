@@ -1,17 +1,18 @@
 <template>
   <div ref="popoverRoot" class="display-settings-wrapper">
     <button
+      ref="triggerRef"
       type="button"
       class="display-settings-trigger theme-mode-btn"
       :class="{ 'has-active': hasActiveMode, 'is-open': isOpen }"
       :aria-expanded="isOpen"
       aria-haspopup="dialog"
-      aria-label="Tùy chọn cỡ chữ và hiển thị (Alt+E, Alt+S)"
+      aria-label="Cỡ chữ và hiển thị (Alt+E, Alt+S)"
       :title="triggerTooltip"
       @click="toggleOpen"
     >
       <VernacularGlyph name="field-compass" :size="16" aria-hidden="true" />
-      <span class="display-settings-trigger-text sr-only-md-down">Hiển thị</span>
+      <span class="display-settings-trigger-text sr-only-md-down">Cỡ chữ và hiển thị</span>
       <span v-if="hasActiveMode" class="display-settings-counter" aria-hidden="true">
         {{ activeCount }}
       </span>
@@ -25,7 +26,6 @@
         role="dialog"
         aria-modal="false"
         aria-label="Bảng tùy chọn cỡ chữ và hiển thị"
-        @keydown.esc="closePopover"
       >
         <div class="display-settings-header">
           <div class="display-settings-titles">
@@ -33,10 +33,11 @@
             <span class="display-settings-subtitle">Tùy chỉnh cỡ chữ và độ tương phản</span>
           </div>
           <button
+            ref="closeBtnRef"
             type="button"
             class="display-settings-close-btn"
             aria-label="Đóng bảng tùy chọn"
-            @click="closePopover"
+            @click="closePopover(true)"
           >
             <IconLine name="chevron-up" aria-hidden="true" />
           </button>
@@ -59,7 +60,8 @@
               type="button"
               class="display-settings-toggle-btn"
               :class="{ 'is-checked': isElderMode }"
-              :aria-pressed="isElderMode"
+              role="switch"
+              :aria-checked="isElderMode"
               aria-label="Bật hoặc tắt chế độ chữ lớn (Alt+E)"
               @click="toggleElderMode()"
             >
@@ -85,7 +87,8 @@
               type="button"
               class="display-settings-toggle-btn"
               :class="{ 'is-checked': isHighGlare }"
-              :aria-pressed="isHighGlare"
+              role="switch"
+              :aria-checked="isHighGlare"
               aria-label="Bật hoặc tắt chế độ tương phản ngoài trời (Alt+S)"
               @click="toggleHighGlare()"
             >
@@ -103,7 +106,6 @@
             <div class="display-settings-info">
               <div class="display-settings-name-row">
                 <span class="display-settings-item-name">Tiết kiệm dữ liệu</span>
-                <span class="display-settings-badge-tag">Nhẹ tải</span>
               </div>
               <p class="display-settings-item-desc">Giảm hiệu ứng và tải dữ liệu nền khi sóng yếu</p>
             </div>
@@ -111,7 +113,8 @@
               type="button"
               class="display-settings-toggle-btn eco-mode-toggle"
               :class="{ 'is-checked': isEcoTerroir }"
-              :aria-pressed="isEcoTerroir"
+              role="switch"
+              :aria-checked="isEcoTerroir"
               aria-label="Bật hoặc tắt chế độ tiết kiệm dữ liệu"
               @click="toggleEcoMode()"
             >
@@ -127,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
 
 const {
@@ -140,6 +143,8 @@ const {
 } = useCognitiveTerroir()
 
 const popoverRoot = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLButtonElement | null>(null)
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
 const isOpen = ref(false)
 
 const activeCount = computed(() => {
@@ -156,29 +161,45 @@ const triggerTooltip = computed(() => {
   if (hasActiveMode.value) {
     return `Đang bật ${activeCount.value} tùy chọn hiển thị (Alt+E, Alt+S)`
   }
-  return 'Tùy chọn cỡ chữ và hiển thị (Alt+E, Alt+S)'
+  return 'Cỡ chữ và hiển thị (Alt+E, Alt+S)'
 })
 
 function toggleOpen() {
-  isOpen.value = !isOpen.value
+  if (isOpen.value) {
+    closePopover(false)
+    return
+  }
+  isOpen.value = true
+  nextTick(() => closeBtnRef.value?.focus())
 }
 
-function closePopover() {
+function closePopover(restoreFocus = false) {
+  if (!isOpen.value) return
   isOpen.value = false
+  if (restoreFocus) nextTick(() => triggerRef.value?.focus())
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && isOpen.value) {
+    event.preventDefault()
+    closePopover(true)
+  }
 }
 
 function handleClickOutside(event: MouseEvent) {
   if (!isOpen.value) return
   if (popoverRoot.value && !popoverRoot.value.contains(event.target as Node)) {
-    closePopover()
+    closePopover(false)
   }
 }
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeydown)
 })
 
 onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeydown)
 })
 </script>

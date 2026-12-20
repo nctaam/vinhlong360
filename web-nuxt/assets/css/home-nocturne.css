@@ -474,16 +474,18 @@
   right: var(--space-2);
 }
 
-.home-split-1-3__stack > .card .save-btn--subtle {
-  background: transparent;
-  border-color: transparent;
-  color: var(--color-text-muted);
-}
+@media (min-width: 561px) {
+  .home-split-1-3__stack > .card .save-btn--subtle {
+    background: transparent;
+    border-color: transparent;
+    color: var(--color-text-muted);
+  }
 
-.home-split-1-3__stack > .card .save-btn--subtle:hover {
-  background: var(--color-surface-subtle);
-  border-color: var(--color-border);
-  color: var(--save-red);
+  .home-split-1-3__stack > .card .save-btn--subtle:hover {
+    background: var(--color-surface-subtle);
+    border-color: var(--color-border);
+    color: var(--save-red);
+  }
 }
 
 @media (max-width: 959px) {
@@ -555,6 +557,12 @@
   .home-stays-trio {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Modern CSS Containment (below-the-fold sections only, never Hero) ── */
+.home-section:not([data-home-section="editorial-lead"]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }
 
 /* ── Editorial Image Colophon ── */
