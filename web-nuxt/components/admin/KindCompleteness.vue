@@ -61,32 +61,3 @@ async function load() {
 
 watch(() => props.kind, load, { immediate: true })
 </script>
-
-<style scoped>
-.kc-panel { margin: var(--space-3) 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: var(--space-2) var(--space-3); }
-.kc-summary { cursor: pointer; font-weight: 600; font-size: .92rem; display: flex; align-items: center; gap: var(--space-2); }
-.kc-total { font-weight: 500; font-size: .8rem; color: var(--ink-700); }
-.kc-loading { padding: var(--space-3); color: var(--ink-700); font-size: .85rem; }
-.kc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-2) var(--space-4); padding: var(--space-3) 0; }
-.kc-field { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--space-2); align-items: center; font-size: .82rem; }
-.kc-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kc-scope { font-style: normal; opacity: .6; font-size: .72rem; margin-left: 4px; }
-.kc-pct { font-weight: 700; font-variant-numeric: tabular-nums; }
-.kc-pct.kc-low { color: rgb(var(--danger-rgb)); }
-.kc-pct.kc-mid { color: var(--color-warning); }
-.kc-pct.kc-high { color: rgb(var(--success-rgb)); }
-.kc-bar { grid-column: 1 / -1; height: 4px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
-.kc-bar i { display: block; height: 100%; border-radius: var(--radius-full); }
-.kc-bar i.kc-low { background: rgb(var(--danger-rgb)); }
-.kc-bar i.kc-mid { background: var(--color-warning); }
-.kc-bar i.kc-high { background: rgb(var(--sys-green-rgb)); }
-.kc-worst { border-top: 1px dashed var(--line); padding-top: var(--space-2); }
-.kc-worst h4 { margin: 0 0 var(--space-2); font-size: .84rem; }
-.kc-worst-item { display: flex; gap: var(--space-2); align-items: baseline; width: 100%; text-align: left; background: none; border: 0; padding: 4px 6px; border-radius: var(--radius-control); cursor: pointer; font-size: .82rem; color: var(--ink); }
-.kc-worst-item:hover { background: var(--color-action-surface); }
-.kc-worst-n { color: rgb(var(--danger-rgb)); font-weight: 600; white-space: nowrap; }
-.kc-worst-keys { color: var(--ink-700); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (pointer: coarse) {
-  .kc-summary, .kc-worst-item { min-height: 44px; align-items: center; }
-}
-</style>

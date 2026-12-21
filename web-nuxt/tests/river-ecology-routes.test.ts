@@ -35,16 +35,16 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
       expect(src).toContain('PROVINCE_CONFIG.seo?.areaAeoDigest')
       const digests = JSON.stringify(PROVINCE_CONFIG.seo?.areaAeoDigest ?? {})
       // ben-tre
-      expect(digests).toContain('Đặc trưng tự nhiên & văn hóa khu vực Bến Tre (cũ)')
-      expect(digests).toContain('Chợ Lách — Vùng hoa kiểng Cái Mơn')
+      expect(digests).toContain('Đặc trưng tự nhiên và văn hóa khu vực Bến Tre (cũ)')
+      expect(digests).toContain('Chợ Lách: vùng hoa kiểng Cái Mơn')
       // tra-vinh
-      expect(digests).toContain('Đặc trưng tự nhiên & văn hóa khu vực Trà Vinh (cũ)')
-      expect(digests).toContain('Quần thể 140+ Chùa Khmer Cổ kính')
-      expect(digests).toContain('Dừa sáp Cầu Kè & Biển Ba Động')
+      expect(digests).toContain('Đặc trưng tự nhiên và văn hóa khu vực Trà Vinh (cũ)')
+      expect(digests).toContain('Quần thể 140+ chùa Khmer cổ kính')
+      expect(digests).toContain('Dừa sáp Cầu Kè và biển Ba Động')
       // vinh-long
-      expect(digests).toContain('Đặc trưng tự nhiên & văn hóa khu vực Vĩnh Long')
-      expect(digests).toContain('Cù lao An Bình & Bình Hòa Phước')
-      expect(digests).toContain('Di sản Đương đại Mang Thít')
+      expect(digests).toContain('Đặc trưng tự nhiên và văn hóa khu vực Vĩnh Long')
+      expect(digests).toContain('Cù lao An Bình và Bình Hòa Phước')
+      expect(digests).toContain('Di sản gốm đỏ Mang Thít')
     })
 
     it('includes speakable selectors in Schema.org LD+JSON graph', () => {

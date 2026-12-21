@@ -7,7 +7,7 @@
   >
     <header class="ward-terroir-digest__header">
       <h2 :id="headingId" class="ward-terroir-digest__title">
-        Thông tin địa phương &amp; Lưu ý đi lại · {{ placeName }}
+        Thông tin địa phương và lưu ý đi lại · {{ placeName }}
       </h2>
       <p class="ward-terroir-digest__dek">
         Đặc sản OCOP tiêu biểu, lưu ý di chuyển và số liên hệ khẩn cấp tại địa bàn.
@@ -15,15 +15,15 @@
     </header>
 
     <div class="ward-terroir-digest__grid">
-      <!-- Cột 1: Đặc sản & OCOP -->
+      <!-- Cột 1: Đặc sản và OCOP -->
       <article class="ward-terroir-digest__card ward-terroir-digest__card--ocop">
         <div class="ward-terroir-digest__card-head">
           <span class="ward-terroir-digest__card-icon" aria-hidden="true">
             <IconLine name="award" />
           </span>
           <div class="ward-terroir-digest__head-text">
-            <span class="ward-terroir-digest__kicker">Nông sản &amp; Thủ công</span>
-            <h3 class="ward-terroir-digest__card-title">Đặc sản &amp; OCOP chủ lực</h3>
+            <span class="ward-terroir-digest__kicker">Nông sản và thủ công</span>
+            <h3 class="ward-terroir-digest__card-title">Đặc sản và OCOP chủ lực</h3>
           </div>
         </div>
 
@@ -44,7 +44,7 @@
         </ul>
       </article>
 
-      <!-- Cột 2: Di chuyển & Đò giang -->
+      <!-- Cột 2: Di chuyển và đường sông -->
       <article class="ward-terroir-digest__card ward-terroir-digest__card--transit">
         <div class="ward-terroir-digest__card-head">
           <span class="ward-terroir-digest__card-icon" aria-hidden="true">
@@ -52,7 +52,7 @@
           </span>
           <div class="ward-terroir-digest__head-text">
             <span class="ward-terroir-digest__kicker">{{ transitGuide.kicker }}</span>
-            <h3 class="ward-terroir-digest__card-title">Di chuyển &amp; lưu ý đường sông</h3>
+            <h3 class="ward-terroir-digest__card-title">Di chuyển và lưu ý đường sông</h3>
           </div>
         </div>
 
@@ -72,7 +72,7 @@
         </div>
       </article>
 
-      <!-- Cột 3: Hỗ trợ khẩn cấp & Hotline -->
+      <!-- Cột 3: Hỗ trợ khẩn cấp và đường dây nóng -->
       <article class="ward-terroir-digest__card ward-terroir-digest__card--rescue">
         <div class="ward-terroir-digest__card-head">
           <span class="ward-terroir-digest__card-icon" aria-hidden="true">
@@ -108,7 +108,7 @@
           <div class="ward-terroir-digest__contact-row">
             <div class="ward-terroir-digest__contact-meta">
               <span class="ward-terroir-digest__contact-label">{{ supportHotline.name }}</span>
-              <span class="ward-terroir-digest__contact-sub">Hỗ trợ thông tin &amp; Sự cố</span>
+              <span class="ward-terroir-digest__contact-sub">Hỗ trợ thông tin và sự cố</span>
             </div>
             <a
               :href="telHref(supportHotlineTel)"
@@ -128,7 +128,7 @@
           <div v-if="healthPhone" class="ward-terroir-digest__contact-row">
             <div class="ward-terroir-digest__contact-meta">
               <span class="ward-terroir-digest__contact-label">Trạm Y tế địa bàn</span>
-              <span class="ward-terroir-digest__contact-sub">Sơ cấp cứu &amp; Y tế dự phòng</span>
+              <span class="ward-terroir-digest__contact-sub">Sơ cấp cứu và y tế dự phòng</span>
             </div>
             <a
               :href="telHref(healthPhone)"
@@ -147,7 +147,7 @@
 
           <div class="ward-terroir-digest__contact-row">
             <div class="ward-terroir-digest__contact-meta">
-              <span class="ward-terroir-digest__contact-label">Cấp cứu Y tế &amp; Cứu nạn</span>
+              <span class="ward-terroir-digest__contact-label">Cấp cứu y tế và cứu nạn</span>
               <span class="ward-terroir-digest__contact-sub">Điều phối 115 / BV Đa khoa</span>
             </div>
             <a
@@ -268,7 +268,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         season: 'Tháng 10 – Giêng âm lịch',
       },
       {
-        title: 'Dưa lưới & Chuối xiêm hữu cơ',
+        title: 'Dưa lưới và chuối xiêm hữu cơ',
         desc: 'Đặc sản trái cây vườn cồn chín ngọt quanh năm.',
         badge: 'Đặc sản',
       },
@@ -316,7 +316,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         badge: 'Đặc sản',
       },
       {
-        title: 'Sầu riêng Ri6 & Mật ong hoa nhãn',
+        title: 'Sầu riêng Ri6 và mật ong hoa nhãn',
         desc: 'Thương hiệu sầu riêng Vĩnh Long cùng mật ong hoa nhãn nguyên chất tại các vườn homestay.',
         badge: 'OCOP',
       },
@@ -337,7 +337,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         badge: 'OCOP',
       },
       {
-        title: 'Nấm rơm & Nông sản hữu cơ',
+        title: 'Nấm rơm và nông sản hữu cơ',
         desc: 'Mô hình ủ rơm truyền thống mang lại sản phẩm sạch, thơm ngon cho bữa cơm gia đình.',
         badge: 'OCOP',
       },
@@ -353,12 +353,12 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         season: 'Thu hoạch tháng 11 – 3',
       },
       {
-        title: 'Hành lá & Rau màu chuyên canh',
+        title: 'Hành lá và rau màu chuyên canh',
         desc: 'Vựa rau màu lớn nhất tỉnh cung ứng hành lá, ớt, đậu tươi mới mỗi sớm mai cho cả vùng.',
         badge: 'OCOP',
       },
       {
-        title: 'Dưa hấu & Nông sản Bình Tân',
+        title: 'Dưa hấu và nông sản Bình Tân',
         desc: 'Dưa hấu vỏ mỏng ruột đỏ mọng nước cùng rau màu chuyên canh ven sông Hậu.',
         badge: 'Đặc sản',
       },
@@ -424,17 +424,17 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
   if (area === 'ben-tre') {
     return [
       {
-        title: 'Kẹo dừa & Sản phẩm từ dừa',
+        title: 'Kẹo dừa và sản phẩm từ dừa',
         desc: 'Đặc sản truyền thống chế biến từ nước cốt dừa tươi vùng Bến Tre cũ, đóng gói tiện mang làm quà.',
         badge: 'OCOP',
       },
       {
-        title: 'Bưởi da xanh & Trái cây miệt vườn',
+        title: 'Bưởi da xanh và trái cây miệt vườn',
         desc: 'Vườn cây ăn trái quanh năm dọc sông Tiền và sông Hàm Luông với bưởi da xanh, chôm chôm, sầu riêng.',
         badge: 'Chỉ dẫn PGI',
       },
       {
-        title: 'Bánh tráng Mỹ Lồng & Bánh phồng Sơn Đốc',
+        title: 'Bánh tráng Mỹ Lồng và bánh phồng Sơn Đốc',
         desc: 'Hai làng nghề bánh truyền thống hơn trăm năm tuổi nổi tiếng khắp vùng sông nước.',
         badge: 'Di sản Quốc gia',
       },
@@ -449,12 +449,12 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         badge: 'Chỉ dẫn PGI',
       },
       {
-        title: 'Bánh tét Trà Cuôn & Bún nước lèo',
+        title: 'Bánh tét Trà Cuôn và bún nước lèo',
         desc: 'Ẩm thực kết hợp Kinh – Khmer – Hoa đặc trưng của khu vực Trà Vinh cũ.',
         badge: 'Đặc sản',
       },
       {
-        title: 'Cốm dẹp & Nông sản vùng giồng cát',
+        title: 'Cốm dẹp và nông sản vùng giồng cát',
         desc: 'Sản phẩm gắn với lễ hội Ok Om Bok cùng đậu phộng, quýt đường và thủy sản ven biển.',
         badge: 'OCOP',
       },
@@ -504,7 +504,7 @@ const transitGuide = computed<TransitGuide>(() => {
 
   if (isIsland) {
     return {
-      kicker: 'Sông nước & Cù lao',
+      kicker: 'Sông nước và cù lao',
       detail:
         'Khu vực cù lao sông Cổ Chiên và sông Hậu: Cần qua phà An Bình (hoạt động 24/7), đò khách ven bến hoặc phà Đình Khao. Đường đan nông thôn 1.5–2.5m rợp bóng cây; thuận tiện nhất cho xe máy và xe đạp dạo vườn trái cây.',
       vehicle: 'Xe máy · Xe đạp · Đò máy',
@@ -524,7 +524,7 @@ const transitGuide = computed<TransitGuide>(() => {
 
   if (loc === 'binh-minh' || loc === 'binh-tan') {
     return {
-      kicker: 'Cửa ngõ Cầu Cần Thơ & QL1A',
+      kicker: 'Cửa ngõ Cầu Cần Thơ và QL1A',
       detail:
         'Kết nối nhanh qua Quốc lộ 1A, Quốc lộ 54 và cầu Cần Thơ. Tuyến giao thông huyết mạch phẳng phiu, xe du lịch từ 4 đến 45 chỗ lưu thông thuận lợi đến tận các vùng trồng chuyên canh bưởi Năm Roi, khoai tím và làng nghề.',
       vehicle: 'Ô tô 4–45 chỗ · Xe máy đường dài',
@@ -558,12 +558,12 @@ const transitGuide = computed<TransitGuide>(() => {
       detail:
         'Kết nối thông suốt qua Quốc lộ 53, Quốc lộ 54 và Quốc lộ 60 giữa hai nhánh sông Cổ Chiên – Cung Hầu hướng ra biển Đông. Đường rợp bóng cây cổ thụ trăm năm, thuận lợi cho cả ô tô đoàn và xe máy khám phá quần thể chùa Khmer.',
       vehicle: 'Ô tô · Xe máy · Xe đạp dưới tán cổ thụ',
-      tide: 'Gió biển & thuỷ triều cửa sông',
+      tide: 'Gió biển và thủy triều cửa sông',
     }
   }
 
   return {
-    kicker: 'Trung tâm Đô thị & Kết nối',
+    kicker: 'Trung tâm đô thị và kết nối',
     detail:
       'Hạ tầng đô thị hoàn chỉnh, đường nhựa rộng thoáng kết nối thẳng tới các điểm di tích, bến tàu du lịch và chợ trung tâm. Dễ dàng gọi taxi hoặc thuê xe máy tự lái để bắt đầu chuyến du ngoạn miệt vườn ven sông.',
     vehicle: 'Taxi · Xe máy · Xe buýt nội tỉnh',

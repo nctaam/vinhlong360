@@ -26,7 +26,7 @@ describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
     it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/lich-trinh/[id].vue')
       expect(src).not.toContain('<CatalogAeoPlaque')
-      expect(src).toContain('pocket-pass-card')
+      expect(src).toContain('<PocketPassModal')
     })
 
     it('injects speakable AEO selectors into buildItineraryDetailSchemaGraph', () => {
@@ -42,10 +42,11 @@ describe('Itinerary, Community Ergonomics & Hall of Honor (Moc 130)', () => {
       expect(lineCount).toBeLessThan(1500)
     })
 
-    it('provides pocket travel pass view in lich-trinh/[id].vue', () => {
+    it('provides pocket travel pass modal in lich-trinh/[id].vue without duplicate inline pass card', () => {
       const src = readPage('pages/lich-trinh/[id].vue')
-      expect(src).toContain('pocket-pass-card')
-      expect(src).toContain('pocket-pass-qr')
+      expect(src).toContain('<PocketPassModal')
+      expect(src).toContain('btn-export-pass')
+      expect(src).not.toContain('pocket-pass-card')
     })
   })
 

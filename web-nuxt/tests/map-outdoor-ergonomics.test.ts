@@ -58,12 +58,12 @@ describe('/ban-do — Outdoor ergonomics & Riverine/Pottery presets', () => {
 
     const presetButtons = wrapper.findAll('.map-quick-preset-btn')
     expect(presetButtons.length).toBe(3)
-    expect(wrapper.text()).toContain('Cù lao & Ven sông')
+    expect(wrapper.text()).toContain('Cù lao và ven sông')
     const expectedPrimaryPreset = PROVINCE_CONFIG.identity.slug === 'vinhlong360'
       ? 'Lò gốm Mang Thít'
       : (PROVINCE_CONFIG.areas.items[0]?.hub || 'Điểm di sản & Làng nghề')
     expect(wrapper.text()).toContain(expectedPrimaryPreset)
-    expect(wrapper.text()).toContain('Bến phà & Đò ngang')
+    expect(wrapper.text()).toContain('Bến phà và đò ngang')
   })
 
   it('strictly adheres to design tokens with zero raw hex in ban-do.vue', () => {

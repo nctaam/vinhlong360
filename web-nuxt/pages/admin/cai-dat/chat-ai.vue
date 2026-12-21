@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-cai-dat-chat-ai">
     <div class="admin-head-row">
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
@@ -49,8 +49,3 @@ async function reload() {
 }
 onMounted(reload)
 </script>
-
-<style scoped>
-.cs-section { margin-bottom: var(--space-8); }
-.cs-section-title { font-size: 1rem; font-weight: 600; margin-bottom: var(--space-4); }
-</style>

@@ -36,10 +36,10 @@ async function open() {
 }
 
 useSeoMeta({
-  title: 'Tra cứu yêu cầu | vinhlong360',
+  title: 'Tra cứu yêu cầu | Vĩnh Long 360',
   description: 'Tra cứu tiến trình xử lý yêu cầu sửa thông tin bằng mã trên biên nhận.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Tra cứu yêu cầu | vinhlong360',
+  ogTitle: 'Tra cứu yêu cầu | Vĩnh Long 360',
   ogUrl: () => canonicalUrl('/yeu-cau/tra-cuu'),
   twitterCard: 'summary_large_image',
 })
@@ -60,7 +60,7 @@ useHead(() => ({
       </header>
 
       <form class="case-lookup" novalidate @submit.prevent="open">
-        <p v-if="failure" class="case-failure" role="alert" data-role="lookup-failure">
+        <p v-if="failure" id="lookup-failure" class="case-failure" role="alert" data-role="lookup-failure">
           {{ failure }}
         </p>
 
@@ -73,6 +73,8 @@ useHead(() => ({
             autocomplete="off"
             spellcheck="false"
             required
+            :aria-invalid="Boolean(failure) || undefined"
+            :aria-describedby="failure ? 'lookup-failure' : undefined"
           >
         </div>
         <div class="case-field">
@@ -86,6 +88,8 @@ useHead(() => ({
             autocomplete="off"
             spellcheck="false"
             required
+            :aria-invalid="Boolean(failure) || undefined"
+            :aria-describedby="failure ? 'lookup-failure' : undefined"
           >
         </div>
 
@@ -166,6 +170,9 @@ useHead(() => ({
 .case-field input:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+.case-field input[aria-invalid="true"] {
+  border-color: var(--color-error);
 }
 .case-failure {
   padding: var(--space-3) var(--space-4);

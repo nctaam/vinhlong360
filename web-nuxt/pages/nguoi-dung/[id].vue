@@ -159,7 +159,7 @@
            một phần profile-stats phía trên. -->
 
       <div v-if="profile.is_private" class="profile-private-notice">
-        <p><IconLine name="eye-off" /> Hồ sơ riêng tư — theo dõi để xem nội dung.</p>
+        <p><IconLine name="eye-off" /> Hồ sơ riêng tư. Hãy theo dõi để xem nội dung.</p>
       </div>
 
       <!-- Lịch sử đóng góp theo ngày trong 1 năm qua -->
@@ -615,10 +615,10 @@ const profileSchema = computed(() => {
     '@type': 'ProfilePage',
     '@id': canonicalUrl(publicProfilePath.value) + '#webpage',
     url: canonicalUrl(publicProfilePath.value),
-    name: `${profile.value.display_name || 'Người dùng'} — Hồ sơ thành viên`,
+    name: `${profile.value.display_name || 'Người dùng'} | Hồ sơ thành viên`,
     mainEntity: {
       '@type': 'Person',
-      name: profile.value.display_name || profile.value.username || 'Thành viên vinhlong360',
+      name: profile.value.display_name || profile.value.username || 'Thành viên Vĩnh Long 360',
       description: profile.value.bio || undefined,
       image: profile.value.avatar || undefined,
       url: canonicalUrl(publicProfilePath.value),
@@ -627,11 +627,11 @@ const profileSchema = computed(() => {
 })
 
 useSeoMeta({
-  title: () => `${profile.value?.display_name || 'Người dùng'} — vinhlong360`,
-  description: () => `Trang cá nhân của ${profile.value?.display_name || 'thành viên'} trên cộng đồng vinhlong360.`,
+  title: () => `${profile.value?.display_name || 'Người dùng'} | Vĩnh Long 360`,
+  description: () => `Trang cá nhân của ${profile.value?.display_name || 'thành viên'} trên cộng đồng Vĩnh Long 360.`,
   robots: () => (profile.value?.is_private || profileNotFound.value) ? 'noindex, nofollow' : 'index, follow',
-  ogTitle: () => `${profile.value?.display_name || 'Người dùng'} — vinhlong360`,
-  ogDescription: () => `Trang cá nhân của ${profile.value?.display_name || 'thành viên'} trên cộng đồng vinhlong360.`,
+  ogTitle: () => `${profile.value?.display_name || 'Người dùng'} | Vĩnh Long 360`,
+  ogDescription: () => `Trang cá nhân của ${profile.value?.display_name || 'thành viên'} trên cộng đồng Vĩnh Long 360.`,
   ogUrl: () => canonicalUrl(publicProfilePath.value),
   ogImage: () => profileOgImage([profile.value?.cover_url || profile.value?.avatar].filter(Boolean) as string[]),
   twitterCard: 'summary_large_image',
@@ -649,8 +649,8 @@ const userProfileSchema = computed(() => {
       '@type': 'ProfilePage',
       '@id': `${pageUrl}#profile`,
       url: pageUrl,
-      name: `${p.display_name || 'Người dùng'} — vinhlong360`,
-      description: p.bio || `Trang cá nhân của ${p.display_name || 'thành viên'} trên cộng đồng vinhlong360.`,
+      name: `${p.display_name || 'Người dùng'} | Vĩnh Long 360`,
+      description: p.bio || `Trang cá nhân của ${p.display_name || 'thành viên'} trên cộng đồng Vĩnh Long 360.`,
       mainEntity: {
         '@type': 'Person',
         '@id': `${pageUrl}#person`,

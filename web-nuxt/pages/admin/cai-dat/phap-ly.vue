@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-cai-dat-phap-ly">
     <div class="admin-head-row">
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
@@ -80,31 +80,3 @@ async function reload() {
 
 onMounted(reload)
 </script>
-
-<style scoped>
-.cs-form-wrap { max-width: 680px; }
-
-.cs-help {
-  max-width: 680px; margin-bottom: var(--space-5); padding: var(--space-4);
-  background: rgba(var(--color-brand-rgb),.04); border: .5px solid var(--line); border-radius: var(--radius-surface);
-  font-size: .82rem; color: var(--muted); line-height: 1.6; overflow-wrap: break-word;
-}
-.cs-help p { margin: 0 0 var(--space-2); }
-.cs-help pre {
-  margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); white-space: pre-wrap;
-  background: var(--bg); border: .5px solid var(--line);
-  font-family: var(--font-mono); font-size: .76rem; line-height: 1.5; color: var(--ink);
-}
-
-.legal-doc { margin-bottom: var(--space-8); padding-bottom: var(--space-8); border-bottom: .5px solid var(--line); }
-.legal-doc:last-child { border-bottom: none; }
-.legal-doc-title { display: flex; align-items: center; gap: var(--space-2); font-size: 1.05rem; font-weight: 600; line-height: 1.35; margin-bottom: var(--space-4); overflow-wrap: break-word; }
-
-.cs-skeleton { max-width: 680px; display: flex; flex-direction: column; gap: 2px; }
-.cs-skel-item { height: 64px; border-radius: var(--radius-surface); background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
-.cs-skel-item:nth-child(even) { animation-delay: .2s; }
-.dark .cs-help { background: rgba(var(--color-brand-rgb),.08); }
-@media (prefers-reduced-motion: reduce) {
-  .cs-skel-item { animation: none; }
-}
-</style>

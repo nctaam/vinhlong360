@@ -236,7 +236,7 @@ describe('Milestone M5: Green Web WSG, Core Web Vitals & Sovereign Privacy Suite
       expect(rightsSection).toBeDefined()
       expect(rightsSection?.body).toContain('Truy cập / chỉnh sửa')
       expect(rightsSection?.body).toContain('Rút lại đồng ý')
-      expect(rightsSection?.body).toContain('Xoá tài khoản & dữ liệu')
+      expect(rightsSection?.body).toContain('Xóa tài khoản và dữ liệu')
     })
   })
 

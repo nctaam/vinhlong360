@@ -76,7 +76,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
   it('Exploration category title does not prepend decorative emojis in SEO title', () => {
     const interest = doc('pages/kham-pha/[interest].vue')
     expect(interest).not.toMatch(/title:\s*`\$\{interestMeta\.value\.emoji\}/)
-    expect(interest).toContain('title: `${interestMeta.value.label} — Khám phá Vĩnh Long — vinhlong360`')
+    expect(interest).toContain('title: `${interestMeta.value.label} | Khám phá Vĩnh Long | Vĩnh Long 360`')
   })
 
   it('AI search assistant has stroke-consistent vectors and purpose-driven radius-control', () => {
@@ -134,6 +134,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('Admin itinerary editor uses stroke-consistent vectors and purpose-driven radius tokens', () => {
     const itinerary = doc('pages/admin/lich-trinh.vue')
+    const adminBundle = doc('public/css/admin-bundle.css')
     expect(itinerary).not.toContain('&#128205;')
     expect(itinerary).not.toContain('&#9650;')
     expect(itinerary).not.toContain('&#9660;')
@@ -141,8 +142,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(itinerary).toContain('<IconLine name="pin" class="lt-stops-empty-icon"')
     expect(itinerary).toContain('<IconLine name="chevron-up"')
     expect(itinerary).toContain('<IconLine name="chevron-down"')
-    expect(itinerary).toContain('var(--radius-control)')
-    expect(itinerary).toContain('var(--radius-surface)')
+    expect(adminBundle).toMatch(/\.admin-page-lich-trinh[\s\S]*?var\(--radius-control\)/)
+    expect(adminBundle).toMatch(/\.admin-page-lich-trinh[\s\S]*?var\(--radius-surface\)/)
   })
 
   it('Entity detail page includes full OpenGraph metadata, Twitter card, and Schema.org hasMap', () => {
@@ -576,7 +577,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(routes).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
     expect(routes).toContain("ogUrl: () => canonicalUrl('/tuyen-duong')")
     expect(routes).toContain("twitterCard: 'summary_large_image'")
-    expect(routes).toContain('<span class="route-emoji" aria-hidden="true"><IconLine :name="routeIcon(r)" /></span>')
+    expect(routes).not.toContain('<span class="route-emoji" aria-hidden="true"><IconLine :name="routeIcon(r)" /></span>')
     expect(routes).not.toContain('<span class="route-emoji">{{ r.emoji }}</span>')
     expect(routes).toContain('<IconLine :name="meta.icon || \'pin\'" class="chip-area-icon" /> {{ meta.name }}')
   })
@@ -584,7 +585,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
   it('Error, 403, and fallback 404 routes strictly guard crawl budget with noindex and provide empathetic discovery vectors', () => {
     const p403 = doc('pages/403.vue')
     expect(p403).toContain("robots: 'noindex, nofollow'")
-    expect(p403).toContain("ogTitle: 'Không đủ quyền truy cập — vinhlong360'")
+    expect(p403).toContain("ogTitle: 'Không đủ quyền truy cập | Vĩnh Long 360'")
     expect(p403).toContain("twitterCard: 'summary_large_image'")
 
     const fallback404 = doc('pages/[...slug].vue')

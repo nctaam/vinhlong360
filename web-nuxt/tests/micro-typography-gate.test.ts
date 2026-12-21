@@ -10,8 +10,8 @@ function readFile(relPath: string): string {
 
 describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () => {
   describe('CSS Stylesheets Micro-Typography', () => {
-    it('bảo đảm admin-entities.css không chứa font-size: 9px và sử dụng token var(--text-2xs)', () => {
-      const content = readFile('assets/css/admin-entities.css')
+    it('bảo đảm admin-bundle.css không chứa font-size: 9px và sử dụng token var(--text-2xs)', () => {
+      const content = readFile('public/css/admin-bundle.css')
       expect(content).not.toMatch(/font-size:\s*9px/)
       expect(content).toContain('var(--text-2xs)')
     })
@@ -66,8 +66,8 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
       expect(content).toMatch(/\.season-badge\s*\{[^}]*font-size:\s*var\(--text-2xs/)
     })
 
-    it('bảo đảm layouts/admin.vue không chứa font-size .65rem hoặc .6rem', () => {
-      const content = readFile('layouts/admin.vue')
+    it('bảo đảm CSS shell quản trị (admin-bundle.css) không chứa font-size .65rem hoặc .6rem', () => {
+      const content = readFile('public/css/admin-bundle.css')
       expect(content).not.toMatch(/\.admin-brand\s+small\s*\{[^}]*font-size:\s*\.65rem/)
       expect(content).not.toMatch(/\.admin-nav-group-label\s*\{[^}]*font-size:\s*\.65rem/)
       expect(content).not.toMatch(/\.nav-badge\s*\{[^}]*font-size:\s*\.65rem/)
@@ -85,6 +85,7 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
     })
 
     it('bảo đảm các trang quản trị chuyên sâu (ai, bao-cao, data-quality, duyet-anh, index, thong-ke) không dùng font-size vi mô', () => {
+      const bundleContent = readFile('public/css/admin-bundle.css')
       const aiContent = readFile('pages/admin/ai.vue')
       const rptContent = readFile('pages/admin/bao-cao.vue')
       const dqContent = readFile('pages/admin/data-quality.vue')
@@ -92,14 +93,12 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
       const idxContent = readFile('pages/admin/index.vue')
       const tkContent = readFile('pages/admin/thong-ke.vue')
 
-      expect(aiContent).not.toMatch(/font-size:\s*\.58rem/)
-      expect(aiContent).not.toMatch(/font-size:\s*\.68rem/)
-      expect(rptContent).not.toMatch(/font-size:\s*\.68rem/)
-      expect(dqContent).not.toMatch(/font-size:\s*\.68rem/)
-      expect(imgContent).not.toMatch(/font-size:\s*\.68rem/)
-      expect(idxContent).not.toMatch(/font-size:\s*\.68rem/)
-      expect(idxContent).not.toMatch(/font-size:\s*\.65rem/)
-      expect(tkContent).not.toMatch(/font-size:\s*\.62rem/)
+      for (const content of [bundleContent, aiContent, rptContent, dqContent, imgContent, idxContent, tkContent]) {
+        expect(content).not.toMatch(/font-size:\s*\.58rem/)
+        expect(content).not.toMatch(/font-size:\s*\.62rem/)
+        expect(content).not.toMatch(/font-size:\s*\.65rem/)
+        expect(content).not.toMatch(/font-size:\s*\.68rem/)
+      }
     })
   })
 })

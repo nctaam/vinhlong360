@@ -3,7 +3,7 @@
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]" :json-ld="true" />
 
     <header class="catalog-head">
-      <h1>{{ pc('hero_title', 'Đặc sản & Sản phẩm địa phương') }}</h1>
+      <h1>{{ pc('hero_title', 'Đặc sản địa phương') }}</h1>
       <p>{{ marketSubtitle }}</p>
     </header>
 
@@ -16,7 +16,7 @@
             type="search"
             enterkeyhint="search"
             class="catalog-search-input"
-            placeholder="Tìm đặc sản, trái cây, quà quê…"
+            placeholder="Tìm đặc sản, quà quê…"
             aria-label="Tìm sản phẩm"
             @keyup.enter="applyQueryNow"
           />
@@ -139,6 +139,7 @@
     </section>
 
     <section class="catalog-results block" aria-label="Danh sách đặc sản">
+      <h2 class="sr-only">Danh sách sản phẩm</h2>
       <EmptyState v-if="fetchError && !entities.length" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Không thể kết nối máy chủ. Vui lòng thử tải lại.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="refresh()"><IconLine name="repeat" aria-hidden="true" /> Thử lại</button>
@@ -269,7 +270,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/san-pham')
-  const schemaGraph = omitGraphBreadcrumb(buildProductCatalogSchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildProductCatalogSchemaGraph({
     items: entities.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -281,7 +282,7 @@ useHead(() => {
     inSeasonCount: inSeasonCount.value,
     currentMonth,
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

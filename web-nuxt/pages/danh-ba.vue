@@ -14,7 +14,7 @@
           <IconLine name="shield" aria-hidden="true" />
           <span>Hỗ trợ khẩn cấp 24/7</span>
         </div>
-        <h2 id="dir-emergency-title">Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7</h2>
+        <h2 id="dir-emergency-title">Cứu hộ du lịch và đường dây nóng khẩn cấp 24/7</h2>
         <p class="dir-emergency-dek">
           Đầu mối cứu hộ đường thủy, cấp cứu y tế, an ninh trật tự và hỗ trợ du khách luôn túc trực phục vụ người dân và khách tham quan.
         </p>
@@ -612,11 +612,11 @@ async function loadFacilities() {
 }
 watch(wardId, loadFacilities)
 
-const defaultDirectoryTitle = `Danh bạ hành chính — ${PROVINCE_CONFIG.identity.brandName}`
+const defaultDirectoryTitle = `Danh bạ hành chính | ${PROVINCE_CONFIG.identity.brandName}`
 const defaultDirectoryDesc = `Danh bạ ${PROVINCE_CONFIG.identity.wardCount} xã/phường, cơ quan hành chính tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
 
 // Đồ thị tri thức hợp nhất: '@type': 'CollectionPage', GovernmentService, ContactPoint, GovernmentOffice, FAQPage
-const directorySchema = computed(() => omitGraphBreadcrumb(buildDirectorySchemaGraph({
+const directorySchema = computed(() => omitGraphFaq(omitGraphBreadcrumb(buildDirectorySchemaGraph({
   totalWards: totalWards.value,
   selectedArea: selectedArea.value,
   dirTitle: pc('seo_title') || defaultDirectoryTitle,
@@ -629,13 +629,13 @@ const directorySchema = computed(() => omitGraphBreadcrumb(buildDirectorySchemaG
     hours: attr(f, 'hours'),
     kind: attr(f, 'kind'),
   })),
-})))
+}))))
 
 useSeoMeta({
   ogType: 'website',
   title: () => pc('seo_title') || defaultDirectoryTitle,
   description: () => pc('seo_description') || defaultDirectoryDesc,
-  ogTitle: () => pc('og_title') || `Danh bạ — ${PROVINCE_CONFIG.identity.brandName}`,
+  ogTitle: () => pc('og_title') || `Danh bạ | ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: () => pc('og_description') || 'Tra cứu thông tin hành chính địa phương.',
   ogUrl: () => canonicalUrl('/danh-ba'),
   twitterCard: 'summary_large_image',

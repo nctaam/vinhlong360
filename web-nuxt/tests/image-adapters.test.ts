@@ -244,7 +244,7 @@ describe('saved-card and search rendering', () => {
   })
 
   it('keeps all saved consumers delegated and the recent-search thumbnail descriptor-based', () => {
-    for (const file of ['pages/da-luu.vue', 'pages/lich-trinh/index.vue', 'pages/nguoi-dung/[id].vue']) {
+    for (const file of ['pages/da-luu.vue', 'pages/nguoi-dung/[id].vue']) {
       expect(readFileSync(resolve(__dirname, '..', file), 'utf8')).toContain('SavedEntityCard')
     }
 

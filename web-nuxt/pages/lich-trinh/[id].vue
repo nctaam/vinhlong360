@@ -56,37 +56,6 @@
       <NuxtLink to="/tao-lich-trinh" no-prefetch class="btn btn-outline btn-sm"><IconLine name="plus" aria-hidden="true" /> Tự tạo lịch trình</NuxtLink>
     </div>
 
-    <!-- Pocket Travel Pass: Offline Field Companion Card -->
-    <div class="pocket-pass-section" role="region" aria-label="Thẻ hành trình bỏ túi ngoại tuyến">
-      <div class="pocket-pass-card" data-pocket-pass-inline>
-        <div class="pocket-pass-head">
-          <div class="pocket-pass-meta-top">
-            <span class="pocket-pass-badge"><IconLine name="ticket" aria-hidden="true" /> Thẻ hành trình bỏ túi</span>
-            <span class="pocket-pass-offline-tag"><IconLine name="wifi" aria-hidden="true" /> Hoạt động ngoại tuyến</span>
-          </div>
-          <h2 class="pocket-pass-title">Thẻ tra cứu hành trình ngoại tuyến</h2>
-          <p class="pocket-pass-subtitle">{{ itinerary.stops?.length || 0 }} chặng dừng chân · {{ PROVINCE_CONFIG.identity.provinceFullName }}</p>
-        </div>
-        <div class="pocket-pass-qr-wrap">
-          <div class="pocket-pass-qr" role="img" aria-label="Mã QR tra cứu hành trình ngoại tuyến">
-            <svg viewBox="0 0 80 80" class="qr-svg" aria-hidden="true">
-              <rect x="4" y="4" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
-              <rect x="10" y="10" width="12" height="12" fill="currentColor" />
-              <rect x="52" y="4" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
-              <rect x="58" y="10" width="12" height="12" fill="currentColor" />
-              <rect x="4" y="52" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4" />
-              <rect x="10" y="58" width="12" height="12" fill="currentColor" />
-              <rect x="34" y="34" width="12" height="12" fill="currentColor" />
-            </svg>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm btn-open-pass" @click="showPassModal = true">
-            <IconLine name="maximize-2" aria-hidden="true" /> Mở toàn màn hình
-          </button>
-        </div>
-      </div>
-    </div>
-
-
     <!-- Transport mode + total -->
     <ClientOnly>
       <div v-if="stopsWithCoords.length >= 2" class="transport-mode transport-mode-spaced">
@@ -215,8 +184,8 @@ import type { Itinerary, ItineraryStop } from '~/types'
 import type { MapLibreModule } from '~/utils/maplibre-loader'
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { fetchRoute, formatDistance, formatDuration, type TransportMode, type RouteResult, type RouteLeg } from '~/composables/useRouting'
-import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 import { downloadItineraryIcs } from '~/utils/itineraryIcal'
+import { stripBulkyEntityFields } from '~/utils/ssrPayloadTrim'
 import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransitWarning.vue'
 import PocketPassModal from '~/components/PocketPassModal.vue'
 
@@ -265,7 +234,13 @@ function isMangThitStop(stop: ItineraryStopView | null | undefined) {
 }
 
 const itineraryAsyncData = useAsyncData(`itinerary-${id}`, () =>
-  apiFetch<Itinerary>(`/api/itineraries/${encodedId}`)
+  apiFetch<Itinerary>(`/api/itineraries/${encodedId}`),
+  {
+    transform: (res) => res ? {
+      ...res,
+      stops: Array.isArray(res.stops) ? res.stops.map(stripBulkyEntityFields) : [],
+    } : res,
+  },
 )
 const { data: itinerary, error: fetchError, status } = itineraryAsyncData
 const pending = computed(() => status.value === 'pending')
@@ -581,21 +556,21 @@ if (itinerary.value && !itinerary.value.error) {
   const itTitle = it.title || it.name || ''
   const itDesc = it.summary || it.description || ''
   useSeoMeta({
-    title: `${itTitle} - vinhlong360`,
+    title: `${itTitle} | Vĩnh Long 360`,
     description: itDesc,
-    ogTitle: `${itTitle} - vinhlong360`,
+    ogTitle: `${itTitle} | Vĩnh Long 360`,
     ogDescription: itDesc,
     ogUrl: () => itineraryUrl(String(it.id || id)),
     twitterCard: 'summary_large_image',
   })
 
   // Schema stops mapped via canonicalUrl(entityPath(stopId))
-  const ld = omitGraphBreadcrumb(buildItineraryDetailSchemaGraph({
+  const ld = omitGraphFaq(omitGraphBreadcrumb(buildItineraryDetailSchemaGraph({
     itinerary: it,
     itineraryTitle: itTitle,
     itineraryDesc: itDesc,
     itineraryUrl: itineraryUrl(String(it.id || id)),
-  }))
+  })))
 
   useHead({
     link: [{ rel: 'canonical', href: itineraryUrl(String(it.id || id)) }],
@@ -695,26 +670,18 @@ if (itinerary.value && !itinerary.value.error) {
   gap: var(--space-1);
 }
 
-.pocket-pass-section { margin: var(--space-4) 0 var(--space-6); }
-.pocket-pass-card {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
-  box-shadow: none;
+:deep(.maplibregl-ctrl-attrib a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-1);
 }
-.pocket-pass-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--color-action); }
-.pocket-pass-offline-tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-muted); margin-left: var(--space-3); }
-.pocket-pass-title { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); margin: var(--space-1) 0; color: var(--color-text); }
-.pocket-pass-subtitle { font-size: var(--text-xs); color: var(--color-text-muted); margin: 0; }
-.pocket-pass-qr-wrap { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
-.pocket-pass-qr { width: 48px; height: 48px; color: var(--color-text); }
-.pocket-pass-qr .qr-svg { width: 100%; height: 100%; }
-.btn-open-pass { min-height: 44px; }
-@media (max-width: 640px) {
-  .pocket-pass-card { flex-direction: column; align-items: flex-start; padding: var(--space-4); }
-  .pocket-pass-qr-wrap { width: 100%; justify-content: space-between; margin-top: var(--space-2); }
+:deep(.route-marker) {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Mode selector panel: Wave 9 Open Editorial Control Strip */

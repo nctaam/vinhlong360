@@ -94,18 +94,10 @@
 
         <section class="wp-card wp-facts-card" data-detail-region="facts" aria-labelledby="ward-facts-title">
           <h2 id="ward-facts-title">Thông tin nhanh</h2>
-          <div class="wp-fact-evidence">
-            <SourceMark :tier="wardTrustTier" compact />
-            <FreshnessLine :status="wardFreshnessStatus" :updated-label="wardUpdatedLabel" />
-          </div>
           <dl class="wp-facts">
             <div>
               <dt>Đơn vị</dt>
               <dd>Đơn vị hành chính cấp {{ data.place.level === 'phuong' ? 'phường' : 'xã' }} thuộc tỉnh Vĩnh Long</dd>
-            </div>
-            <div>
-              <dt>Trực thuộc</dt>
-              <dd>Tỉnh Vĩnh Long</dd>
             </div>
             <div v-if="attrs.former_district">
               <dt>Địa bàn cũ</dt>
@@ -229,7 +221,7 @@
 
           <section v-if="data.products?.length" class="wp-sec">
             <div class="wp-divider" aria-hidden="true"></div>
-            <h2>Đặc sản &amp; sản phẩm <span class="cnt">({{ data.products.length }})</span></h2>
+            <h2>Đặc sản và sản phẩm <span class="cnt">({{ data.products.length }})</span></h2>
             <div class="wp-grid">
               <EntityCard v-for="e in data.products" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
             </div>
@@ -263,6 +255,7 @@ import { isCurrentLaunchResult } from '~/composables/useLaunchSafety'
 import { parseDescriptionSections, resolveDetailAction, resolveDetailFetchError } from '~/utils/detailExperience'
 import { describeEntityImages } from '~/utils/imageDescriptors'
 import { resolveFreshnessStatus, resolveSourceTier } from '~/utils/regionalColor'
+import { stripBulkyEntityFields } from '~/utils/ssrPayloadTrim'
 import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
 import VernacularGlyph from '~/components/VernacularGlyph.vue'
@@ -332,6 +325,16 @@ function sanitizeWardError(err: unknown): Record<string, unknown> | null {
   }
 }
 
+function trimWardOverview(raw: WardOverviewResponse): WardOverviewResponse {
+  return {
+    ...raw,
+    tourism: Array.isArray(raw.tourism) ? raw.tourism.map(stripBulkyEntityFields) : raw.tourism,
+    lodging: Array.isArray(raw.lodging) ? raw.lodging.map(stripBulkyEntityFields) : raw.lodging,
+    products: Array.isArray(raw.products) ? raw.products.map(stripBulkyEntityFields) : raw.products,
+    facilities: Array.isArray(raw.facilities) ? raw.facilities.map(stripBulkyEntityFields) : raw.facilities,
+  }
+}
+
 // The overview is presentation data only. The backend's exact `/entities/{id}`
 // response is the sole ward policy carrier, and is skipped while the base gate
 // is closed so a closed request never makes this extra backend call.
@@ -353,7 +356,7 @@ const [
     const generation = wardLaunchGeneration.current()
     const requestId = id.value
     try {
-      const overview = await apiFetch<WardOverviewResponse>(`/api/places/${encodedId.value}/overview`)
+      const overview = trimWardOverview(await apiFetch<WardOverviewResponse>(`/api/places/${encodedId.value}/overview`))
       return { generation, requestId, overview, failed: false, error: null } satisfies WardOverviewResult
     } catch (error) {
       return { generation, requestId, overview: null, failed: true, error: sanitizeWardError(error) } satisfies WardOverviewResult
@@ -637,10 +640,10 @@ const representativeImageMeta = computed(() => buildImageMeta(representativeImag
 
 const placeName = computed(() => data.value?.place?.name || 'Xã/Phường')
 useSeoMeta({
-  title: () => data.value?.place?.name ? `${data.value.place.name}, tỉnh Vĩnh Long | vinhlong360` : 'Xã phường | vinhlong360',
+  title: () => data.value?.place?.name ? `${data.value.place.name}, tỉnh Vĩnh Long | Vĩnh Long 360` : 'Xã, phường | Vĩnh Long 360',
   description: () => data.value?.place?.summary || `Tổng hợp địa điểm du lịch, cơ sở lưu trú, sản phẩm đặc sản và danh bạ hành chính của ${placeName.value}, tỉnh Vĩnh Long.`,
-  ogTitle: () => `${placeName.value} | vinhlong360`,
-  ogDescription: () => data.value?.place?.summary || `Du lịch, đặc sản & danh bạ ${placeName.value}.`,
+  ogTitle: () => `${placeName.value} | Vĩnh Long 360`,
+  ogDescription: () => data.value?.place?.summary || `Du lịch, đặc sản và danh bạ ${placeName.value}.`,
   ogImage: () => representativeImageMeta.value.ogImage,
   ogImageAlt: () => representativeImageMeta.value.ogImageAlt,
   twitterImage: () => representativeImageMeta.value.twitterImage,
@@ -689,7 +692,7 @@ const placeJsonLd = computed(() => {
     '@type': 'WebPage',
     '@id': `${placeUrl}#webpage`,
     url: placeUrl,
-    name: `${p.name}, tỉnh Vĩnh Long | vinhlong360`,
+    name: `${p.name}, tỉnh Vĩnh Long | Vĩnh Long 360`,
     description: p.summary || `Khám phá địa điểm du lịch, ẩm thực, đặc sản và danh bạ hành chính tại ${p.name}.`,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -731,17 +734,17 @@ const placeJsonLd = computed(() => {
     {
       q: `Có những địa điểm du lịch, ẩm thực hoặc đặc sản nào tại ${p.name}?`,
       a: allEnts.length > 0
-        ? `Hiện tại trên hệ thống VinhLong360 đã ghi nhận ${allEnts.length} địa điểm, cơ sở lưu trú, ẩm thực và sản phẩm đặc sản tại ${p.name}.`
-        : `Các điểm đến, dịch vụ du lịch và đặc sản tại ${p.name} đang tiếp tục được cập nhật đầy đủ trên hệ thống VinhLong360.`,
+        ? `Hiện tại trên hệ thống Vĩnh Long 360 đã ghi nhận ${allEnts.length} địa điểm, cơ sở lưu trú, ẩm thực và sản phẩm đặc sản tại ${p.name}.`
+        : `Các điểm đến, dịch vụ du lịch và đặc sản tại ${p.name} đang tiếp tục được cập nhật đầy đủ trên hệ thống Vĩnh Long 360.`,
     },
     {
       q: `Làm sao để tra cứu danh bạ hành chính và hỗ trợ khẩn cấp tại ${p.name}?`,
-      a: `Trang thông tin ${p.name} trên VinhLong360 tổng hợp thông tin hành chính sau hợp nhất, bản đồ số tương tác và dẫn tới Danh bạ khẩn cấp 24/7 của tỉnh Vĩnh Long.`,
+      a: `Trang thông tin ${p.name} trên Vĩnh Long 360 tổng hợp thông tin hành chính sau hợp nhất, bản đồ tương tác và dẫn tới Danh bạ khẩn cấp 24/7 của tỉnh Vĩnh Long.`,
     },
   ]
   const faqNode = buildFaqPageSchema(faqItems, `${placeUrl}#faq`)
 
-  const graph = omitGraphBreadcrumb(buildUnifiedSchemaGraph([
+  const graph = omitGraphFaq(omitGraphBreadcrumb(buildUnifiedSchemaGraph([
     buildWebSiteSchema(),
     buildOrganizationSchema(),
     webpageNode,
@@ -749,7 +752,7 @@ const placeJsonLd = computed(() => {
     schema,
     itemListNode,
     faqNode,
-  ]))
+  ])))
 
   return [{ key: 'site-website-jsonld', type: 'application/ld+json' as const, innerHTML: safeJsonLd(graph) }]
 })
@@ -861,6 +864,8 @@ useHead({
 :deep(.maplibregl-popup-content small) { color: var(--color-text-muted); }
 :deep(.maplibregl-popup-content a) { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); }
 :deep(.maplibregl-popup-tip) { border-top-color: var(--color-surface); }
+:deep(.maplibregl-marker) { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+:deep(.maplibregl-ctrl-attrib a) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-1); }
 
 /* Body layout */
 .wp-body {
@@ -872,6 +877,9 @@ useHead({
   align-items: start;
 }
 .wp-main { grid-area: main; min-width: 0; }
+.wp-main :deep(.ward-terroir-digest__contact-row) { flex-direction: column; align-items: flex-start; gap: var(--space-1h, 6px); }
+.wp-main :deep(.ward-terroir-digest__contact-meta) { width: 100%; }
+.wp-main :deep(.ward-terroir-digest__call-btn) { align-self: flex-start; }
 
 /* Sections */
 .wp-sec { margin-bottom: var(--space-6); }
@@ -916,7 +924,6 @@ useHead({
 .ward-primary-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .wp-card { position: relative; background: transparent; border: 0; border-block-start: 1px solid var(--color-border); border-radius: 0; padding: var(--space-4) 0 0; box-shadow: none; }
 .wp-card h2, .wp-card h3 { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0 0 var(--space-3); }
-.wp-fact-evidence { display: none; }
 .wp-facts { display: grid; gap: var(--space-2); margin: 0; }
 .wp-facts > div { display: grid; grid-template-columns: minmax(5rem, .8fr) minmax(0, 1.2fr); gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
 .wp-facts > div:last-child { border-bottom: 0; }

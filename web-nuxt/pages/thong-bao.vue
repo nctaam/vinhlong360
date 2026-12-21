@@ -244,10 +244,10 @@ watch(isLoggedIn, (loggedIn) => {
 })
 
 useSeoMeta({
-  title: 'Thông báo — vinhlong360',
-  description: 'Hộp thư thông báo tương tác và hoạt động của bạn trên vinhlong360.',
+  title: 'Thông báo | Vĩnh Long 360',
+  description: 'Hộp thư thông báo tương tác và hoạt động của bạn trên Vĩnh Long 360.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Thông báo — vinhlong360',
+  ogTitle: 'Thông báo | Vĩnh Long 360',
   ogUrl: () => canonicalUrl('/thong-bao'),
   twitterCard: 'summary_large_image',
 })

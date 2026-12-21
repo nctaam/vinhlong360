@@ -93,7 +93,6 @@
 /* ── Admin: users ── */
 .dark .status-active { background: color-mix(in srgb, var(--color-success) 18%, transparent); color: var(--color-success); }
 .dark .status-banned { background: rgba(var(--color-error-rgb), .16); color: var(--error); }
-.dark .admin-select-inline { background: rgba(var(--white-rgb), .05); border-color: rgba(var(--white-rgb), .1); color: var(--ink); }
 
 /* ── Admin: reports (bao-cao) ── */
 .dark .status-pending { background: color-mix(in srgb, var(--color-material-amber) 18%, transparent); color: var(--color-warning); }

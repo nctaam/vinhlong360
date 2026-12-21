@@ -99,7 +99,7 @@ describe('(a) PostCard — mục "Ẩn bài này"', () => {
   it('không hiện trên bài của chính mình (bài mình thì Sửa/Xoá, không phải ẩn)', async () => {
     const wrapper = await openMenu({ post: post('p1', { user_id: 'me' }), canHide: true })
     expect(wrapper.find('[data-post-action="hide"]').exists()).toBe(false)
-    expect(wrapper.text()).toContain('Xoá bài')
+    expect(wrapper.text()).toContain('Xóa bài')
   })
 })
 

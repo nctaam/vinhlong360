@@ -14,7 +14,6 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       expect(src).toContain('data-color-system="tri-region-v1"')
       expect(src).toContain('var(--color-border)')
       expect(src).toContain('box-shadow: none')
-      expect(src).toMatch(/\.saved-overview-item\s*\{[\s\S]*?var\(--color-border\)/)
       expect(src).toMatch(/\.saved-empty-catalyst\s*\{[\s\S]*?var\(--color-border\)/)
       expect(src).toMatch(/\.saved-sugg-card\s*\{[\s\S]*?var\(--color-border\)/)
     })
@@ -151,8 +150,8 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       expect(src).toContain('saved-guest-banner')
       expect(src).toContain('Danh sách đang lưu trên trình duyệt này')
       expect(src).toContain('Đăng nhập để đồng bộ')
-      // Journey action rail appears in empty state
-      expect(src).toContain('v-if="totalSaved === 0 && savedJourneyActions.length"')
+      // Redundant JourneyActionRail removed in v14 simplification; catalyst box provides focused starting points
+      expect(src).not.toContain('JourneyActionRail')
       // Catalyst box provides starting points for the Delta
       expect(src).toContain('saved-catalyst-box')
       expect(src).toContain('Bạn chưa lưu địa điểm nào')

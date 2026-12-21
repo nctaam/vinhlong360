@@ -21,7 +21,7 @@
         2. Sắp xếp
       </button>
       <button type="button" role="tab" :aria-selected="activeStep === 3" :tabindex="activeStep === 3 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 3 }]" @click="activeStep = 3" @keydown="onWizardTabKeydown($event, 3)">
-        3. Xem &amp; Lưu
+        3. Xem và lưu
       </button>
     </div>
 
@@ -312,7 +312,7 @@
             v-if="stops.length"
             type="button"
             class="btn btn-outline"
-            @click="showPassModal = true"
+            @click="openPassModal"
           >
             <IconLine name="ticket" aria-hidden="true" /> Thẻ lịch trình
           </button>
@@ -335,6 +335,7 @@
         />
 
         <PocketPassModal
+          v-if="passModalRequested"
           v-model:open="showPassModal"
           :title="planTitle"
           :stops="stops"
@@ -355,22 +356,27 @@ import PlannerFrictionNotice from '~/components/planner/PlannerFrictionNotice.vu
 import PlannerOptimizationPreview from '~/components/planner/PlannerOptimizationPreview.vue'
 import PlannerSummary from '~/components/planner/PlannerSummary.vue'
 import ActionDock from '~/components/public/ActionDock.vue'
-import PlannerRiverTransitWarning from '~/components/planner/PlannerRiverTransitWarning.vue'
-import PocketPassModal from '~/components/PocketPassModal.vue'
 import type { PlanStop, SavedPlan } from '~/utils/plannerSnapshots'
-import { downloadItineraryIcs } from '~/utils/itineraryIcal'
 import { usePlannerStopOperations } from '~/composables/usePlannerStopOperations'
 import { usePlannerServerPlans, LS_PLANS } from '~/composables/usePlannerServerPlans'
 import { usePlannerRouteOptimization } from '~/composables/usePlannerRouteOptimization'
 import { usePlannerDraftState } from '~/composables/usePlannerDraftState'
 import { usePlannerFrictions } from '~/composables/usePlannerFrictions'
+import { trimPlannerEntity } from '~/utils/ssrPayloadTrim'
+
+const PlannerRiverTransitWarning = defineAsyncComponent(() => import('~/components/planner/PlannerRiverTransitWarning.vue'))
+const PocketPassModal = defineAsyncComponent(() => import('~/components/PocketPassModal.vue'))
 
 const route = useRoute()
 const router = useRouter()
+const passModalRequested = ref(false)
 const showPassModal = ref(false)
 const activeStep = ref(1)
-
-const exportPlanIcs = () => downloadItineraryIcs({ title: planTitle.value.trim() || 'Lịch trình tự tạo', stops: stops.value })
+const openPassModal = () => { passModalRequested.value = true; showPassModal.value = true }
+async function exportPlanIcs() {
+  const { downloadItineraryIcs } = await import('~/utils/itineraryIcal')
+  return downloadItineraryIcs({ title: planTitle.value.trim() || 'Lịch trình tự tạo', stops: stops.value })
+}
 const runtimeConfig = useRuntimeConfig()
 const itineraryScheduleV2 = runtimeConfig.public.itineraryScheduleV2 === true
 
@@ -379,18 +385,18 @@ const plannerSchema = computed(() => ({
   '@type': 'WebApplication',
   '@id': canonicalUrl('/tao-lich-trinh') + '#webapp',
   url: canonicalUrl('/tao-lich-trinh'),
-  name: 'Tạo lịch trình khám phá - vinhlong360',
+  name: 'Tạo lịch trình | Vĩnh Long 360',
   applicationCategory: 'TravelApplication',
   operatingSystem: 'All',
   description: 'Công cụ lập kế hoạch và tối ưu lộ trình du lịch tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
-  publisher: { '@type': 'Organization', name: 'vinhlong360', url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'Vĩnh Long 360', url: SITE_URL },
 }))
 
 useSeoMeta({
-  title: 'Tạo lịch trình - vinhlong360',
+  title: 'Tạo lịch trình | Vĩnh Long 360',
   description: 'Công cụ lập kế hoạch chuyến đi tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Tạo lịch trình - vinhlong360',
+  ogTitle: 'Tạo lịch trình | Vĩnh Long 360',
   ogDescription: 'Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.',
   ogUrl: () => canonicalUrl('/tao-lich-trinh'),
   twitterCard: 'summary_large_image',
@@ -632,7 +638,14 @@ const plannerAsyncData = useAsyncData<PickerDataCarrier>('planner-entities', asy
         limit: 50,
         offset: 0,
       })
-  return { key, data: value, resolved: true }
+  return {
+    key,
+    data: {
+      total: Number(value?.total || 0),
+      entities: Array.isArray(value?.entities) ? value.entities.map(trimPlannerEntity) : [],
+    },
+    resolved: true,
+  }
 }, {
   watch: [plannerQueryKey],
   default: () => ({ key: plannerQueryKey.value, data: emptyEntityList(), resolved: false }),
@@ -741,10 +754,13 @@ const PLANNER_TYPE_THUMBS: Record<string, string> = {
 function plannerTypeThumb(type?: string): string {
   return (type && PLANNER_TYPE_THUMBS[type]) || '/img/cat-du-lich.webp'
 }
-function plannerItemThumb(item?: { id?: string; type?: string } | null): string {
-  const id = item?.id?.trim()
-  if (id && /^[a-z0-9]+(?:-+[a-z0-9]+)*-*$/.test(id)) {
-    return `/img/entities/${id}.webp`
+function plannerItemThumb(item?: { id?: string; type?: string; primary_image?: string | null; image_descriptor?: { url?: string | null } | null; image_descriptors?: Array<{ url?: string | null }> | null } | null): string {
+  const verifiedUrl = item?.image_descriptors?.[0]?.url
+    || item?.image_descriptor?.url
+    || item?.primary_image
+    || ''
+  if (verifiedUrl && (verifiedUrl.startsWith('/img/') || verifiedUrl.startsWith('https://'))) {
+    return verifiedUrl
   }
   return plannerTypeThumb(item?.type)
 }
@@ -1104,7 +1120,8 @@ await plannerAsyncData
 .premium-empty-state > * { position: relative; z-index: 1; }
 .dark .premium-empty-state { background: var(--color-surface); border-color: var(--color-border); }
 
-/* ── Picker item: brief highlight when added ──────────────── */
+.planner-picker .search-row-spaced { padding: 0; border: 0; background: transparent; }
+.planner-picker .search-row-spaced input[type=search] { border: 1px solid var(--color-border); background: var(--color-surface); }
 .picker-item.adding { background: var(--color-action-surface-hover); }
 
 /* ── Move buttons: draggable affordance on hover ──────────── */

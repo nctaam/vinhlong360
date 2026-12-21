@@ -73,7 +73,7 @@ const props = withDefaults(defineProps<{
   ctaTo?: string
   ctaLabel?: string
 }>(), {
-  kicker: 'Góc nhìn bản địa · Giải đáp nhanh',
+  kicker: 'Thông tin địa phương · Giải đáp nhanh',
   accent: 'amber',
   icon: 'bulb',
   ctaTo: '',

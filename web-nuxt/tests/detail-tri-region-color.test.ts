@@ -442,20 +442,20 @@ describe('entity detail tri-region behavior', () => {
       vi.stubGlobal('$fetch', fetchStub)
 
       const wrapper = await mountDetailHero()
-      const actions = wrapper.findAll('.detail-cover button').filter(button =>
+      const actions = wrapper.findAll('[data-detail-region="identity"] button').filter(button =>
         button.classes().includes('trip-btn') || button.classes().includes('dc-photo-btn'))
 
       expect(actions.map(action => action.text())).toEqual([
+        'Xem ảnh',
         'Đã đến',
         'Muốn đến',
         'Theo dõi',
-        'Xem ảnh',
       ])
       expect(actions.map(action => action.get('[data-icon]').attributes('data-icon'))).toEqual([
+        'camera',
         'check',
         'heart',
         'bell',
-        'camera',
       ])
 
       const follow = wrapper.findAll('.trip-btn').find(button => button.text().includes('Theo dõi'))!

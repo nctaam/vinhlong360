@@ -24,9 +24,9 @@ interface Props {
 const props = defineProps<Props>()
 
 const sectionTitle = computed(() => {
-  if (props.entity?.type === 'craft_village') return 'Nghề truyền thống & Sản phẩm'
-  if (props.entity?.type === 'product') return 'Đặc sản & Quà tặng'
-  return 'Hương vị & Đặc sản'
+  if (props.entity?.type === 'craft_village') return 'Nghề truyền thống và sản phẩm'
+  if (props.entity?.type === 'product') return 'Đặc sản và quà tặng'
+  return 'Hương vị và đặc sản'
 })
 
 const sectionIcon = computed(() => {
@@ -44,8 +44,8 @@ const SPECIALTY_FIELDS: readonly { key: string; icon: string; label: string }[] 
   { key: 'terroir_ingredients', icon: 'leaf', label: 'Nguyên liệu địa phương' },
   { key: 'ingredients', icon: 'bowl', label: 'Nguyên liệu' },
   { key: 'raw_material', icon: 'leaf', label: 'Nguyên liệu chính' },
-  { key: 'broth_style', icon: 'flame', label: 'Nước dùng & Chế biến' },
-  { key: 'noodle_type', icon: 'bowl', label: 'Sợi bánh & Cốt bánh' },
+  { key: 'broth_style', icon: 'flame', label: 'Nước dùng và chế biến' },
+  { key: 'noodle_type', icon: 'bowl', label: 'Sợi bánh và cốt bánh' },
   { key: 'toppings', icon: 'star', label: 'Ăn kèm' },
   { key: 'cooking_method', icon: 'flame', label: 'Phương pháp chế biến' },
   { key: 'serving_suggestion', icon: 'bowl', label: 'Cách dùng món' },
@@ -57,7 +57,7 @@ const SPECIALTY_FIELDS: readonly { key: string; icon: string; label: string }[] 
   { key: 'households', icon: 'home', label: 'Quy mô làng nghề' },
   { key: 'recognition_date', icon: 'calendar', label: 'Mốc công nhận' },
   { key: 'gi_certification', icon: 'award', label: 'Chỉ dẫn địa lý / Đăng ký' },
-  { key: 'shelf_life', icon: 'clock', label: 'Hạn sử dụng & Bảo quản' },
+  { key: 'shelf_life', icon: 'clock', label: 'Hạn sử dụng và bảo quản' },
 ]
 
 const ALLOWED_TYPES = new Set(['dish', 'drink', 'product', 'craft_village', 'restaurant', 'cafe'])

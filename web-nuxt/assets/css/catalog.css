@@ -422,9 +422,6 @@
 .catalog-hero.cat-event,
 .catalog-hero.cat-itinerary,
 .catalog-hero.cat-season,
-.catalog-hero.cat-area-vinh-long,
-.catalog-hero.cat-area-ben-tre,
-.catalog-hero.cat-area-tra-vinh,
 .catalog-hero[data-area-tone="primary"],
 .catalog-hero[data-area-tone="secondary"],
 .catalog-hero[data-area-tone="tertiary"],
@@ -616,7 +613,6 @@
   font-size: var(--text-sm);
   overflow-wrap: break-word;
 }
-.map-result-row__evidence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .map-result-row__selected {
   flex: none;
   padding: var(--space-1) var(--space-2);
@@ -1080,12 +1076,6 @@
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
-.result-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
 .view-toggle {
   display: flex;
   gap: 2px;
@@ -1362,7 +1352,6 @@
   background: var(--color-surface);
   background-image: none;
 }
-.wake-hero-inner { position: relative; z-index: 1; flex: 1 1 26rem; max-width: 62ch; min-width: 0; }
 .wake-hero-eyebrow {
   margin: 0 0 var(--space-2);
   font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: var(--weight-bold);
@@ -1428,19 +1417,12 @@
 }
 
 /* Tactile haptic feedback on catalog controls */
-.mode-pill:active,
 .stay-tile:active {
   transform: scale(0.98);
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mode-pill:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .mode-pill:active,
   .stay-tile:active {
     transform: none !important;
   }

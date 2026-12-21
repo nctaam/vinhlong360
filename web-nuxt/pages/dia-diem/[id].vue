@@ -26,54 +26,52 @@
     </nav>
 
     <!-- Cover + Hero Image. The descriptor remains authoritative through gallery navigation. -->
-    <div
-      data-entity-hero
-      data-detail-region="identity"
-      :class="['detail-cover', `cat-${typeMeta.cat}`, { 'has-cover-img': hasEntityImages }]"
-      :style="!hasEntityImages ? { backgroundImage: heroPlaceholderBg } : undefined"
-      :aria-describedby="heroDisclosureId"
-    >
-      <!-- KHÔNG đặt role="img" lên chính .detail-cover: khối này bọc cả
-           .dc-place-link lẫn các nút hành động, mà role="img" tuyên bố cả vùng
-           là một hình ảnh — axe bắt `nested-interactive` (serious, 2026-08-06),
-           cùng dạng lỗi với .season-timeline ở theo-mua.vue. Nhãn ảnh minh hoạ
-           nay do chính EntityHeroPlaceholder mang (nó đã có role="img" +
-           aria-label từ descriptor), nên bỏ luôn aria-hidden của nó. -->
-      <NuxtImg v-if="hasEntityImages && heroDescriptor.url && isRemoteUrl(heroDescriptor.url)" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" width="1200" height="600" sizes="sm:100vw md:100vw lg:960px xl:1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
-      <img v-else-if="hasEntityImages && heroDescriptor.url" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" decoding="async" width="1200" height="600" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
-      <EntityHeroPlaceholder v-else :id="entity.id" :cat="typeMeta.cat" :label="typeMeta.label" :descriptor="heroDescriptor" :material-accent="detailMaterialAccent" class="dc-placeholder" />
-      <div v-if="coverImage" class="dc-overlay"></div>
-      <div v-if="coverImage" class="dc-vignette" aria-hidden="true"></div>
-      <span v-if="!hasEntityImages" class="dc-motif" aria-hidden="true" v-html="heroMotifSvg"></span>
-      <div class="dc-inner">
-        <span class="dc-type-row">
-          <span class="dc-type-chip"><IconLine :name="typeMeta.icon" class="dc-emoji" />{{ typeMeta.label }}</span>
-          <span v-if="ocopBadge" class="dc-ocop-chip" :aria-label="`Sản phẩm ${ocopBadge}`">
-            <IconLine name="star" /> {{ ocopBadge }}
+    <div class="detail-hero-region" data-detail-region="identity">
+      <div
+        data-entity-hero
+        :class="['detail-cover', `cat-${typeMeta.cat}`, { 'has-cover-img': hasEntityImages }]"
+        :style="!hasEntityImages ? { backgroundImage: heroPlaceholderBg } : undefined"
+        :aria-describedby="heroDisclosureId"
+      >
+        <NuxtImg v-if="hasEntityImages && heroDescriptor.url && isRemoteUrl(heroDescriptor.url)" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" width="1200" height="600" sizes="sm:100vw md:100vw lg:960px xl:1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
+        <img v-else-if="hasEntityImages && heroDescriptor.url" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" decoding="async" width="1200" height="600" sizes="(max-width: 768px) 100vw, 1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
+        <EntityHeroPlaceholder v-else :id="entity.id" :cat="typeMeta.cat" :label="typeMeta.label" :descriptor="heroDescriptor" :material-accent="detailMaterialAccent" class="dc-placeholder" />
+        <div v-if="coverImage" class="dc-overlay"></div>
+        <div v-if="coverImage" class="dc-vignette" aria-hidden="true"></div>
+        <span v-if="!hasEntityImages" class="dc-motif" aria-hidden="true" v-html="heroMotifSvg"></span>
+        <div class="dc-inner">
+          <h1>{{ entity.name }}</h1>
+          <p v-if="entity.place_name" class="dc-place"><NuxtLink v-if="entity.placeId" :to="`/xa-phuong/${entity.placeId}`" class="dc-place-link">{{ entity.place_name }}</NuxtLink><template v-else>{{ entity.place_name }}</template></p>
+        </div>
+        <DetailCoverLightbox
+          ref="coverLightboxRef"
+          :entity-name="entity.name"
+          :entity-id="entity.id"
+          :entity-image-descriptors="entityImageDescriptors"
+          :has-entity-images="hasEntityImages"
+        />
+        <ImageDisclosure :id="heroDisclosureId" :descriptor="heroDescriptor" presentation="short" class="dc-disclosure" />
+      </div>
+
+      <!-- Compact metadata & actions strip below Hero cover (2A) -->
+      <div class="detail-identity-bar">
+        <div class="detail-identity-meta">
+          <span class="dc-type-row">
+            <span class="dc-type-chip"><IconLine :name="typeMeta.icon" class="dc-emoji" aria-hidden="true" />{{ typeMeta.label }}</span>
+            <span v-if="ocopBadge" class="dc-ocop-chip">
+              <IconLine name="star" aria-hidden="true" /> {{ ocopBadge }}
+            </span>
+            <span v-if="entity.attributes?.heritage_level" class="dc-heritage-chip">
+              <IconLine name="shield-check" aria-hidden="true" /> {{ entity.attributes.heritage_level }}
+            </span>
           </span>
-          <span v-if="entity.attributes?.heritage_level" class="dc-heritage-chip" :aria-label="`Xếp hạng: ${entity.attributes.heritage_level}`">
-            <IconLine name="shield-check" /> {{ entity.attributes.heritage_level }}
-          </span>
-        </span>
-        <span v-if="heroDateline" class="dc-eyebrow">{{ heroDateline }}</span>
-        <h1>{{ entity.name }}</h1>
-        <p v-if="heroHook" class="dc-hook">{{ heroHook }}</p>
-        <p v-if="entity.place_name" class="dc-place"><NuxtLink v-if="entity.placeId" :to="`/xa-phuong/${entity.placeId}`" class="dc-place-link">{{ entity.place_name }}</NuxtLink><template v-else>{{ entity.place_name }}</template></p>
-        <!-- Hero action suite -->
+          <p v-if="entity.attributes?.image_author || heroPhotoCaption" class="detail-photo-caption" data-photo-credit>
+            <IconLine name="camera" class="dc-credit-icon" aria-hidden="true" />
+            <span><template v-if="heroPhotoCaption">{{ heroPhotoCaption }} · </template><template v-if="entity.attributes?.image_author">Ảnh: {{ entity.attributes.image_author }}</template><template v-if="entity.attributes?.image_source"> · Nguồn: {{ entity.attributes.image_source }}</template></span>
+          </p>
+        </div>
         <DetailActionSuite :entity-id="entity.id" :entity-type="entity.type" />
       </div>
-      <DetailCoverLightbox
-        ref="coverLightboxRef"
-        :entity-name="entity.name"
-        :entity-id="entity.id"
-        :entity-image-descriptors="entityImageDescriptors"
-        :has-entity-images="hasEntityImages"
-      />
-      <div v-if="entity.attributes?.image_author || heroPhotoCaption" class="dc-photo-credit" data-photo-credit>
-        <IconLine name="camera" class="dc-credit-icon" aria-hidden="true" />
-        <span><template v-if="heroPhotoCaption">{{ heroPhotoCaption }} · </template><template v-if="entity.attributes?.image_author">Ảnh: {{ entity.attributes.image_author }}</template><template v-if="entity.attributes?.image_source"> · Nguồn: {{ entity.attributes.image_source }}</template></span>
-      </div>
-      <ImageDisclosure :id="heroDisclosureId" :descriptor="heroDescriptor" presentation="short" class="dc-disclosure" />
     </div>
 
     <!-- Photo Gallery (asymmetric grid for 2+ images) -->
@@ -105,7 +103,7 @@
       <!-- Sidebar -->
       <aside class="detail-aside" aria-label="Thông tin bổ sung">
         <div class="detail-trust-region" data-detail-region="trust">
-          <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập vinhlong360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap">phương pháp biên tập</NuxtLink></p>
+          <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập Vĩnh Long 360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap" tabindex="-1">phương pháp biên tập</NuxtLink></p>
 
           <EntityTrustPanel
             v-show="false"
@@ -123,6 +121,7 @@
           <button
             v-if="trustVisible"
             type="button"
+            tabindex="-1"
             class="trust-open sr-only"
             data-action="open-source-trust"
             aria-haspopup="dialog"
@@ -176,16 +175,6 @@
           </ClientOnly>
         </ActionDock>
 
-        <!-- OCOP highlight -->
-        <div v-if="ocopBadge" class="ocop-highlight">
-          <div class="ocop-stars">
-            <IconLine v-for="s in ocopStars" :key="s" class="ocop-star" name="star" aria-hidden="true" />
-          </div>
-          <!-- Nối hạng sao vào tiền tố CMS -->
-          <strong>{{ ss('labels.detail.ocop_product_prefix', 'Sản phẩm OCOP') }}<span v-if="ocopStars"> {{ ocopStars }} sao</span></strong>
-          <small>{{ ss('labels.detail.ocop_program', 'Chương trình Mỗi xã Một sản phẩm') }}</small>
-        </div>
-
         <!-- Rating -->
         <div
           v-if="entity.attributes?.rating"
@@ -225,6 +214,10 @@
                   <dt class="k"><IconLine class="fact-ic" name="map" aria-hidden="true" /><span>{{ ss('labels.detail.fact_area', 'Khu vực') }}</span></dt>
                   <dd class="v"><NuxtLink :to="`/khu-vuc/${entity.place_area}`" class="fact-link">{{ areaName }}</NuxtLink></dd>
                 </div>
+                <div v-if="ocopBadge" class="fact">
+                  <dt class="k"><IconLine class="fact-ic" name="star" aria-hidden="true" /><span>OCOP</span></dt>
+                  <dd class="v">{{ ocopBadge }} · {{ ss('labels.detail.ocop_program', 'Mỗi xã một sản phẩm') }}</dd>
+                </div>
                 <div v-if="entity.season" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="sun" aria-hidden="true" /><span>{{ ss('labels.detail.fact_season', 'Mùa') }}</span></dt>
                   <dd class="v">{{ seasonLabel }}</dd>
@@ -244,11 +237,11 @@
                   <dd class="v">{{ entity.attributes.transport }}</dd>
                 </div>
                 <div v-if="entity.attributes?.vehicle_access" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="car" aria-hidden="true" /><span>Tiếp cận xe</span></dt>
+                  <dt class="k"><IconLine class="fact-ic" name="compass" aria-hidden="true" /><span>Tiếp cận xe</span></dt>
                   <dd class="v">{{ entity.attributes.vehicle_access }}</dd>
                 </div>
                 <div v-if="entity.attributes?.parking" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="car" aria-hidden="true" /><span>Bãi đỗ xe</span></dt>
+                  <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>Bãi đỗ xe</span></dt>
                   <dd class="v">{{ entity.attributes.parking }}</dd>
                 </div>
               </dl>
@@ -267,7 +260,7 @@
                 </div>
                 <div v-if="entity.attributes?.coords_approximate && hasCoords" class="fact fact-approx">
                   <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>{{ ss('labels.detail.fact_location', 'Vị trí') }}</span></dt>
-                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Gần đúng (trung tâm xã/phường), chưa có tọa độ chính xác') }}</dd>
+                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Gần đúng (trung tâm xã, phường), chưa có tọa độ chính xác') }}</dd>
                 </div>
                 <div v-if="entity.attributes?.website" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="globe" aria-hidden="true" /><span>{{ ss('labels.detail.fact_website', 'Website') }}</span></dt>
@@ -290,7 +283,7 @@
 
         <NuxtErrorBoundary>
           <ClientOnly>
-            <LazyAIBestTime v-if="ff('ai_best_time')" :entity-id="id" :entity-name="entity.name" />
+            <LazyAIBestTime v-if="ff('ai_best_time') && !entity.season?.months && !atAGlanceBestTime" :entity-id="id" :entity-name="entity.name" />
           </ClientOnly>
         </NuxtErrorBoundary>
       </aside>
@@ -306,13 +299,9 @@
             <IconLine name="ticket" aria-hidden="true" />
             <span><strong>Vé tham quan:</strong> {{ atAGlanceFee }}</span>
           </div>
-          <div v-if="atAGlanceBestTime" class="dc-field-fact">
+          <div v-if="atAGlanceBestTime && !entity.season?.months" class="dc-field-fact">
             <IconLine name="sun" aria-hidden="true" />
             <span><strong>Thời điểm đẹp:</strong> {{ atAGlanceBestTime }}</span>
-          </div>
-          <div v-if="atAGlanceTransport" class="dc-field-fact">
-            <IconLine name="car" aria-hidden="true" />
-            <span><strong>Di chuyển:</strong> {{ atAGlanceTransport }}</span>
           </div>
         </div>
 
@@ -405,9 +394,9 @@
           <p v-if="entity.attributes?.peak_event" class="season-note peak-event"><IconLine name="calendar" aria-hidden="true" /> {{ entity.attributes.peak_event }}</p>
         </div>
 
-        <!-- Nearby entities (same area, different type) -->
+        <!-- Nearby entities (fallback when smart pairing has no stops) -->
         <NuxtErrorBoundary>
-          <NearbyEntities v-if="entity.place_area && ff('nearby')" :entity-id="id" :entity-type="entity.type" :area="entity.place_area" />
+          <NearbyEntities v-if="entity.place_area && ff('nearby') && !smartPairingStops.length" :entity-id="id" :entity-type="entity.type" :area="entity.place_area" />
         </NuxtErrorBoundary>
 
         <!-- Community Reviews -->
@@ -434,19 +423,11 @@
           </ClientOnly>
         </NuxtErrorBoundary>
 
-        <!-- AI Recommendations -->
-        <NuxtErrorBoundary>
-          <ClientOnly>
-            <LazySmartRecommendations context="entity" :entity-id="id" :title="ss('labels.detail.recommendations_title', 'Bạn cũng có thể thích')" :limit="4" />
-            <template #fallback><div class="detail-skeleton"><div class="sk-grid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div></div></template>
-          </ClientOnly>
-        </NuxtErrorBoundary>
-
-        <!-- Nối tuyến thông minh: gợi ý điểm dừng liền kề thuận đường -->
+        <!-- Điểm dừng thuận đường: gợi ý điểm dừng liền kề thuận đường -->
         <section v-if="smartPairingStops.length" class="smart-pairing-block" aria-labelledby="smart-pairing-heading">
           <div class="smart-pairing-head">
             <div>
-              <h2 id="smart-pairing-heading" class="sediment-head">Nối tuyến thông minh</h2>
+              <h2 id="smart-pairing-heading" class="sediment-head">Điểm dừng thuận đường</h2>
               <p class="smart-pairing-sub">Gợi ý điểm dừng liền kề thuận đường để ghép lịch trình.</p>
             </div>
             <NuxtLink :to="planAddUrl" class="smart-pairing-cta">
@@ -457,7 +438,7 @@
             <NuxtLink v-for="stop in smartPairingStops" :key="stop.id" :to="entityPath(stop.id)" class="smart-pair-card">
               <span class="smart-pair-thumb">
                 <NuxtImg v-if="stop.thumbUrl && isRemoteUrl(stop.thumbUrl)" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" sizes="64px" loading="lazy" decoding="async" />
-                <img v-else-if="stop.thumbUrl" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" loading="lazy" decoding="async" />
+                <img v-else-if="stop.thumbUrl" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" sizes="64px" loading="lazy" decoding="async" />
                 <span v-else class="smart-pair-placeholder" aria-hidden="true" :style="{ backgroundImage: generateCategoryPlaceholder(stop.id, stop.cat) }">
                   <span class="smart-pair-glyph" v-html="generateCategoryIcon(stop.cat)"></span>
                 </span>
@@ -473,6 +454,14 @@
             </NuxtLink>
           </div>
         </section>
+
+        <!-- AI Recommendations (shown only when pairing/relationships are sparse) -->
+        <NuxtErrorBoundary>
+          <ClientOnly>
+            <LazySmartRecommendations v-if="!smartPairingStops.length && !(entity.relationships?.length)" context="entity" :entity-id="id" :title="ss('labels.detail.recommendations_title', 'Bạn cũng có thể thích')" :limit="4" />
+            <template #fallback><div class="detail-skeleton"><div class="sk-grid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div></div></template>
+          </ClientOnly>
+        </NuxtErrorBoundary>
 
         <!-- Relationships belong after the full narrative and recommendation flow. -->
         <DetailRelationships
@@ -564,25 +553,24 @@
 </template>
 
 <script setup lang="ts">
-import { ocopBadgeLabel, ocopStars as ocopStarsOf } from '~/utils/ocop'
+import { ocopBadgeLabel } from '~/utils/ocop'
 import type { Entity } from '~/types'
 import type { ImageDescriptor } from '~/types/image'
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { seasonText } from '~/composables/useSeason'
 import { generateCategoryPlaceholder, generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
-import { entityStoryTeaser } from '~/composables/useEntityStory'
 import { trackContactView, type ContactAction } from '~/composables/useContactBeacon'
 import { adminUnitCrumb, withAdminUnitBreadcrumb } from '~/utils/adminUnit'
 import { aiDisclosure } from '~/utils/aiDisclosure'
 import { currentGalleryDescriptors, type GalleryDescriptorCarrier } from '~/utils/entityGallery'
 import { describeEntityImages, parseGalleryDescriptor } from '~/utils/imageDescriptors'
+import { stripBulkyEntityFields, trimSeasonEntity } from '~/utils/ssrPayloadTrim'
 import { resolveDetailAction, resolveDetailFetchError, parseDescriptionSections, type DetailFetchResolution, type DescSection } from '~/utils/detailExperience'
 import { resolveFreshnessStatus, resolveRegionalAccent, resolveSourceTier } from '~/utils/regionalColor'
 import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
 import SourceTrustDrawer from '~/components/SourceTrustDrawer.vue'
 import { useDetailHeroTransition } from '~/composables/useDetailHeroTransition'
-import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 interface LaunchEntityCarrier extends Entity {
   readonly __launchGeneration: number
@@ -675,6 +663,15 @@ const goBack = () => goBackOr(journeyThread.returnPath.value || '/du-lich')
 
 type JsonLdPayload = Record<string, unknown> | Record<string, unknown>[]
 
+const DETAIL_STRIP_KEYS = ['raw_source', 'provenance', 'reviews', 'faq', 'faqs', 'gallery', 'tags', 'related', 'nearby'] as const
+
+function trimDetailEntity(raw: Entity): Entity {
+  const out = { ...(raw as unknown as Record<string, unknown>) }
+  for (const key of DETAIL_STRIP_KEYS) delete out[key]
+  if (Array.isArray(out.image_descriptors) && out.image_descriptors.length > 0) Reflect.deleteProperty(out, 'images')
+  return out as unknown as Entity
+}
+
 const [
   { data: entity, error: fetchError, status: entityStatus, refresh: refreshEntityData },
   { data: galleryCarrier, refresh: refreshGalleryData },
@@ -685,7 +682,7 @@ const [
     async () => {
       const generation = entityLaunchGeneration.current()
       const requestId = id.value
-      const carrier = await apiFetch<Entity>(`/api/entities/${encodedId.value}`)
+      const carrier = trimDetailEntity(await apiFetch<Entity>(`/api/entities/${encodedId.value}`))
       return { ...carrier, __launchGeneration: generation, __launchRequestId: requestId } satisfies LaunchEntityCarrier
     },
     { watch: [id, () => route.fullPath], deep: false }
@@ -722,7 +719,9 @@ const { data: nearbyPairingRes } = await useAsyncData(
     const area = entity.value?.place_area
     if (!area) return []
     const res = await apiFetch<{ entities?: Entity[] }>(`/api/entities?area=${encodeURIComponent(area)}&limit=24`).catch(() => null)
-    return (res?.entities || []).map(item => ({ id: item.id, name: item.name, type: item.type, place_name: item.place_name || '', coordinates: item.coordinates || null, thumbUrl: describeEntityImages(item)[0]?.url || null }))
+    return (res?.entities || [])
+      .map(item => trimSeasonEntity(stripBulkyEntityFields(item)))
+      .map(item => ({ id: item.id, name: item.name, type: item.type, place_name: item.place_name || '', coordinates: item.coordinates || null, thumbUrl: describeEntityImages(item)[0]?.url || null }))
   },
   { watch: [id], deep: false },
 )
@@ -795,7 +794,8 @@ const detailMaterialAccent = computed(() => resolveRegionalAccent(entity.value?.
 
 const areaName = computed(() => {
   const area = entity.value ? getEntityArea(entity.value) : ''
-  return AREA_META[area]?.name || area || ''
+  const localized = AREA_META[area]?.name || ''
+  return localized || area || ''
 })
 
 const entityImageDescriptors = computed<ImageDescriptor[]>(() => {
@@ -858,12 +858,6 @@ const heroPlaceholderBg = computed(() =>
 // Oversized off-centre category motif glyph (same watermark system as EntityHeroPlaceholder)
 // so the no-photo hero reads as an intentional editorial cover, not a bare gradient.
 const heroMotifSvg = computed(() => generateCategoryIcon(typeMeta.value.cat))
-const heroDateline = computed(() => {
-  const area = entity.value ? getEntityArea(entity.value) : ''
-  const localized = AREA_META[area]?.name || ''
-  if (!localized || PROVINCE_CONFIG.areas.legacyRegionLabels.includes(localized)) return ''
-  return localized !== entity.value?.place_name && !entity.value?.place_name ? localized : ''
-})
 
 const smartPairingStops = computed(() => {
   if (!entity.value) return []
@@ -902,22 +896,9 @@ const smartPairingStops = computed(() => {
 const atAGlanceHours = computed(() => entity.value?.attributes?.hours || '')
 const atAGlanceFee = computed(() => entity.value?.attributes?.admission || entity.value?.attributes?.fee || '')
 const atAGlanceBestTime = computed(() => entity.value?.attributes?.best_time || seasonLabel.value || '')
-const atAGlanceTransport = computed(() => entity.value?.attributes?.transport || entity.value?.attributes?.vehicle_access || '')
 const hasAtAGlanceFacts = computed(() => Boolean(
-  atAGlanceHours.value || atAGlanceFee.value || atAGlanceBestTime.value || atAGlanceTransport.value,
+  atAGlanceHours.value || atAGlanceFee.value || (atAGlanceBestTime.value && !entity.value?.season?.months),
 ))
-// Cover-story hook (one line): highlight → famous_for → first sentence of description.
-const heroHook = computed(() => {
-  if (!entity.value) return ''
-  const t = entityStoryTeaser(entity.value)
-  if (!t || t === entity.value.name) return ''
-  const summary = (entity.value.summary || '').trim()
-  const highlight = String(entity.value.attributes?.highlight || '').trim()
-  if ((summary && (t === summary || summary.startsWith(t))) || (highlight && t === highlight)) {
-    return ''
-  }
-  return t
-})
 const coverLightboxRef = ref<{ open: (idx?: number) => void } | null>(null)
 function openCoverLightbox(idx = 0) {
   coverLightboxRef.value?.open(idx)
@@ -929,7 +910,7 @@ const TYPE_BREADCRUMB: Record<string, string> = {
   dish: '/du-lich', restaurant: '/am-thuc', cafe: '/am-thuc',
   craft_village: '/du-lich', accommodation: '/luu-tru',
   event: '/le-hoi', organization: '/danh-ba', facility: '/danh-ba',
-  person: '/du-lich', place: '/xa-phuong',
+  person: '/du-lich', place: '/danh-ba',
 }
 const typeBreadcrumbUrl = computed(() => {
   const type = entity.value?.type
@@ -1091,7 +1072,6 @@ const bylineText = computed(() => sourceFreshness.value?.verified_at
 
 // Xem ~/utils/ocop.ts: `attributes.ocop` là văn xuôi, và bản parseInt cũ vừa
 // trả 0 cho gần như mọi sản phẩm vừa để chuỗi thô lọt lên giao diện.
-const ocopStars = computed(() => Math.min(ocopStarsOf(entity.value), 5))
 const ocopBadge = computed(() => ocopBadgeLabel(entity.value))
 
 // ── Reactive SEO meta: updates when entity changes (client-side navigation) ──
@@ -1114,9 +1094,9 @@ const canonicalTargetId = computed(() => {
 
 useSeoMeta({
   ogType: 'article',
-  title: () => entity.value ? `${entity.value.name} (${typeMeta.value.label}) | vinhlong360` : 'Địa điểm | vinhlong360',
+  title: () => entity.value ? `${entity.value.name} (${typeMeta.value.label}) | Vĩnh Long 360` : 'Địa điểm | Vĩnh Long 360',
   description: () => seoDesc.value,
-  ogTitle: () => entity.value ? `${entity.value.name} | vinhlong360` : 'Địa điểm | vinhlong360',
+  ogTitle: () => entity.value ? `${entity.value.name} | Vĩnh Long 360` : 'Địa điểm | Vĩnh Long 360',
   ogDescription: () => seoDesc.value,
   ogUrl: () => entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem'),
   articleModifiedTime: () => trustUpdatedAt.value || undefined,

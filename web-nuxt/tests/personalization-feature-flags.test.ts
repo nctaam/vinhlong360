@@ -189,7 +189,7 @@ describe('preference_ui_v1 behavior', () => {
     await vi.advanceTimersByTimeAsync(5000)
     await flushUi()
 
-    expect(document.body.querySelector('[aria-label="Chào mừng đến vinhlong360"]')).toBeNull()
+    expect(document.body.querySelector('[aria-label="Chào mừng đến Vĩnh Long 360"]')).toBeNull()
     expect(document.body.querySelector('[aria-label="Thiết lập khu vực và sở thích"]')).toBeNull()
 
     const sheetVm = wrapper.vm as unknown as { open?: () => void }
@@ -197,7 +197,7 @@ describe('preference_ui_v1 behavior', () => {
     sheetVm.open!()
     await flushUi()
 
-    expect(document.body.querySelector('[aria-label="Chào mừng đến vinhlong360"]')).toBeTruthy()
+    expect(document.body.querySelector('[aria-label="Chào mừng đến Vĩnh Long 360"]')).toBeTruthy()
     expect(document.body.querySelector('[aria-label="Thiết lập khu vực và sở thích"]')).toBeNull()
     wrapper.unmount()
   })
@@ -227,7 +227,7 @@ describe('preference_ui_v1 behavior', () => {
     })
     await settings.get('#tab-khu-vuc-de-xuat').trigger('click')
     await flushUi()
-    expect(settings.get('#khu-vuc-de-xuat').text()).toContain('Khu vực & đề xuất')
+    expect(settings.get('#khu-vuc-de-xuat').text()).toContain('Khu vực và đề xuất')
     settings.unmount()
   })
 })

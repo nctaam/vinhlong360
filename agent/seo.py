@@ -31,14 +31,14 @@ if __package__:
     from .image_descriptor import ImageDescriptor, describe_entity_images
     from .index_policy import decide_entity
     from .launch_evidence import PolicyEvidence, current_policy_evidence
-    from .media_policy import is_renderable_entity_descriptor
+    from .media_policy import is_existing_entity_image_url, is_renderable_entity_descriptor
     from .province_config import load_province_config
 else:
     from ai_disclosure import LoadedAiDisclosure, load_ai_disclosure
     from image_descriptor import ImageDescriptor, describe_entity_images
     from index_policy import decide_entity
     from launch_evidence import PolicyEvidence, current_policy_evidence
-    from media_policy import is_renderable_entity_descriptor
+    from media_policy import is_existing_entity_image_url, is_renderable_entity_descriptor
     from province_config import load_province_config
 
 router = APIRouter()
@@ -534,7 +534,10 @@ def _build_descriptor_image_objects(
 ) -> list[dict[str, Any]]:
     entity_name = str(entity.get("name") or entity.get("id") or "")
     out: list[dict[str, Any]] = []
-    descriptors = describe_entity_images(entity, disclosure=_JSONLD_DISCLOSURE)
+    descriptors = [
+        d for d in describe_entity_images(entity, disclosure=_JSONLD_DISCLOSURE)
+        if is_existing_entity_image_url(d.url)
+    ]
     for index, descriptor in enumerate(descriptors):
         if not _is_jsonld_entity_image_descriptor(descriptor, _JSONLD_DISCLOSURE):
             continue
@@ -1408,12 +1411,6 @@ def entity_jsonld(entity_id: str):
     if not entity or not _is_listing_visible(entity):
         raise HTTPException(status_code=404, detail="not found")
     entity_ld = build_entity_jsonld(entity, by_id, relationships=data.get("relationships", []))
-    faq = build_faq_jsonld(entity)
-    if faq:
-        return {"@context": "https://schema.org", "@graph": [
-            {k: v for k, v in entity_ld.items() if k != "@context"},
-            {k: v for k, v in faq.items() if k != "@context"},
-        ]}
     return entity_ld
 
 
@@ -1549,7 +1546,10 @@ def _media_entity_url(entity: Any, evidence: PolicyEvidence) -> str | None:
         return None
     if not decide_entity(entity, evidence).indexable:
         return None
-    descriptors = describe_entity_images(entity, disclosure=_JSONLD_DISCLOSURE)
+    descriptors = [
+        d for d in describe_entity_images(entity, disclosure=_JSONLD_DISCLOSURE)
+        if is_existing_entity_image_url(d.url)
+    ]
     if not descriptors:
         return None
     ename = xml_escape(entity.get("name") or str(entity["id"]))
@@ -1687,6 +1687,8 @@ def build_og_meta(entity: dict[str, Any] | None = None) -> dict[str, str]:
     meta["twitter:description"] = desc
 
     for descriptor in describe_entity_images(entity, disclosure=_JSONLD_DISCLOSURE):
+        if not is_existing_entity_image_url(descriptor.url):
+            continue
         img_url = _descriptor_image_url(descriptor)
         if img_url:
             meta["og:image"] = img_url

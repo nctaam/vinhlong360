@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-cai-dat-tuyen-duong">
     <div class="admin-head-row">
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
@@ -56,25 +56,3 @@ async function reload() {
 
 onMounted(reload)
 </script>
-
-<style scoped>
-.cs-view { color: var(--color-action); text-decoration: none; margin-left: 6px; font-family: var(--font-mono); font-size: .78rem; line-height: 1.4; display: inline-flex; align-items: center; gap: 4px; min-block-size: 28px; padding-block: 4px; }
-.cs-view:hover { text-decoration: underline; }
-@media (pointer: coarse) {
-  .cs-view { min-block-size: 44px; padding-inline: var(--space-1); }
-}
-.cs-form-wrap { max-width: 760px; }
-.cs-help {
-  max-width: 760px; margin-bottom: var(--space-5); padding: var(--space-4);
-  background: rgba(var(--color-brand-rgb),.04); border: .5px solid var(--line); border-radius: var(--radius-surface);
-  font-size: .82rem; color: var(--muted); line-height: 1.6; overflow-wrap: break-word;
-}
-.cs-help p { margin: 0; }
-.cs-help code { font-family: var(--font-mono); font-size: .76rem; color: var(--color-brand); }
-.cs-skeleton { max-width: 760px; }
-.cs-skel-item { height: 280px; border-radius: var(--radius-surface); background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
-.dark .cs-help { background: rgba(var(--color-brand-rgb),.08); }
-@media (prefers-reduced-motion: reduce) {
-  .cs-skel-item { animation: none; }
-}
-</style>

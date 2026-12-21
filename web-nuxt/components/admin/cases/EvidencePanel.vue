@@ -51,17 +51,3 @@ const expiresLabel = computed(() => props.stepUpExpiresAt
     </div>
   </section>
 </template>
-
-<style scoped>
-.evidence-panel {
-  display: grid;
-  gap: 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  padding: 0.8rem 1rem;
-}
-.evidence-locked p,
-.evidence-clearance {
-  margin: 0;
-}
-</style>

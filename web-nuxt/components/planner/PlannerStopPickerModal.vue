@@ -1,4 +1,5 @@
 <template>
+  <Teleport to="body">
   <div v-if="open" ref="dialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-picker-title" @click.self="emit('close')">
     <div class="ps-card ps-col ps-picker">
       <div class="ps-between">
@@ -65,6 +66,7 @@
       </div>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">

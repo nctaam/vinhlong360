@@ -6,8 +6,8 @@
     "provinceId": "province-vl",
     "provinceName": "Vĩnh Long",
     "provinceFullName": "Tỉnh Vĩnh Long",
-    "brandName": "vinhlong360",
-    "brandDisplayName": "VinhLong360",
+    "brandName": "Vĩnh Long 360",
+    "brandDisplayName": "Vĩnh Long 360",
     "logoSuffix": ".vn",
     "domain": "vinhlong360.vn",
     "siteUrl": "https://vinhlong360.vn",
@@ -20,9 +20,9 @@
     "ogImagePath": "/img/og-default.jpg",
     "tagline": "Cẩm nang du lịch và đặc sản tỉnh Vĩnh Long từ dữ liệu địa phương.",
     "footerTagline": "Cẩm nang du lịch và đặc sản tỉnh Vĩnh Long\ntừ dữ liệu địa phương.",
-    "copyright": "© 2024–2026 vinhlong360",
+    "copyright": "© 2024–2026 Vĩnh Long 360",
     "alternateName": "Khám phá tỉnh Vĩnh Long",
-    "seoTitle": "VinhLong360: Du lịch và đặc sản Vĩnh Long",
+    "seoTitle": "Vĩnh Long 360 | Du lịch và đặc sản Vĩnh Long",
     "seoDescription": "Cẩm nang du lịch, ẩm thực, đặc sản OCOP và nơi lưu trú tại 124 xã, phường tỉnh Vĩnh Long.",
     "ogDescription": "Cẩm nang du lịch, ẩm thực, đặc sản OCOP và nơi lưu trú tại 124 xã, phường tỉnh Vĩnh Long.",
     "jsonLdDescription": "Cẩm nang du lịch, ẩm thực, đặc sản OCOP và nơi lưu trú tại 124 xã, phường tỉnh Vĩnh Long.",
@@ -178,21 +178,21 @@
     "tau2Hours": 1.2,
     "floodFlowDesc": "Triều dâng, nước từ biển dồn vào sông Cổ Chiên",
     "ebbFlowDesc": "Triều rút, dòng nước đổ mạnh ra biển",
-    "folkWisdom": "Nước rong rằm & mùng một, nước kém mùng bảy & hăm ba"
+    "folkWisdom": "Nước rong rằm và mùng một, nước kém mùng bảy và hăm ba"
   },
   "emergencyHotlines": [
     {
       "id": "rescue-waterway",
-      "name": "CSGT & Cứu nạn Đường thủy",
+      "name": "CSGT và cứu nạn đường thủy",
       "phone": "0270 3822 305",
       "tel_uri": "tel:+842703822305",
-      "service_scope": "Tuần tra sông Tiền & Cổ Chiên, cứu hộ sự cố đò phà và tàu thuyền du lịch 24/7.",
+      "service_scope": "Tuần tra sông Tiền và Cổ Chiên, cứu hộ sự cố đò phà và tàu thuyền du lịch 24/7.",
       "badge": "Đường thủy 24/7",
       "priority": true
     },
     {
       "id": "rescue-medical",
-      "name": "Cấp cứu Y tế 115 & BV Đa khoa Tỉnh",
+      "name": "Cấp cứu y tế 115 và BV Đa khoa tỉnh",
       "phone": "115",
       "tel_uri": "tel:115",
       "service_scope": "Điều phối xe cấp cứu lưu động và tiếp nhận hỗ trợ y tế khẩn cấp toàn tỉnh.",
@@ -309,7 +309,7 @@
           "id": "ca-tai-tuong-chien-xu",
           "name": "Cá tai tượng chiên xù",
           "origin": "Phường Long Châu · Vĩnh Long",
-          "reputableVenue": "Cuốn bánh tráng mỏng với bún tươi, rau vườn & mắm nêm",
+          "reputableVenue": "Cuốn bánh tráng mỏng với bún tươi, rau vườn và mắm nêm",
           "priceRange": "150.000–250.000đ",
           "coverSrc": "/img/entities/ca-tai-tuong-chien-xu.webp",
           "to": "/dia-diem/ca-tai-tuong-chien-xu",
@@ -340,7 +340,7 @@
     "riversideStays": {
       "ariaLabel": "Nhà vườn và Đêm ven sông Vĩnh Long",
       "eyebrow": "Lưu trú miệt vườn · Đêm ven sông",
-      "title": "Nhà vườn & Đêm ven sông",
+      "title": "Nhà vườn và đêm ven sông",
       "subtitle": "Nghỉ đêm dưới tán nhãn cù lao và rặng dừa Bến Tre, đón con nước sớm bên hiên gỗ Nam Bộ.",
       "seeAllLabel": "Xem tất cả nơi lưu trú",
       "fallbackImage": "/img/spread/song-nuoc.webp",
@@ -430,7 +430,7 @@
     ]
   },
   "offlineFieldNotes": {
-    "hubLabel": "Tâm điểm Lò gạch Mang Thít",
+    "hubLabel": "Khu lò gạch Mang Thít",
     "coordsText": "10.223° N, 106.068° E",
     "notes": [
       {
@@ -439,7 +439,7 @@
       },
       {
         "title": "Phà Đình Khao",
-        "detail": "Trục huyết mạch QL57 vượt sông Cổ Chiên sang vùng Bến Tre (cũ)."
+        "detail": "Tuyến Quốc lộ 57 vượt sông Cổ Chiên sang vùng Bến Tre (cũ)."
       },
       {
         "title": "Lưu ý luồng lạch",
@@ -498,7 +498,7 @@
         },
         {
           "q": "Người dân và du khách có thể theo dõi lịch sự kiện sắp diễn ra ở đâu?",
-          "a": "Trang Sự Kiện trên VinhLong360 cập nhật liên tục các sự kiện đang diễn ra và sắp khai mạc, kèm tiện ích xuất file .ics nhắc hẹn trực tiếp vào điện thoại."
+          "a": "Trang Sự kiện trên Vĩnh Long 360 cập nhật liên tục các sự kiện đang diễn ra và sắp khai mạc, kèm tiện ích xuất file .ics nhắc hẹn trực tiếp vào điện thoại."
         },
         {
           "q": "Tham gia các sự kiện văn hóa và hội chợ tại Vĩnh Long có cần mua vé không?",
@@ -508,62 +508,62 @@
     },
     "areaEditorial": {
       "vinh-long": {
-        "title": "Khu vực Vĩnh Long (trung tâm) — miệt vườn sông nước",
+        "title": "Khu vực Vĩnh Long (trung tâm): miệt vườn sông nước",
         "paragraphs": [
           "Vĩnh Long nằm giữa sông Tiền và sông Hậu, có nhiều cù lao trái cây, vườn cây ăn trái quanh năm và hệ thống kênh rạch chằng chịt. Du khách đến đây thường đi xuồng ba lá, thăm các làng nghề truyền thống như làm gạch gốm, dệt chiếu và ăn trái cây tại vườn.",
           "Ngoài du lịch sinh thái, Vĩnh Long còn giữ được nhiều di tích lịch sử và công trình kiến trúc đáng chú ý: Văn Thánh Miếu, nhà cổ Cai Cường, chùa Tiên Châu. Ẩm thực địa phương đa dạng với cá tai tượng chiên xù, bánh tráng Cù Lao Mây và các loại mứt trái cây đặc sản."
         ]
       },
       "ben-tre": {
-        "title": "Khu vực Bến Tre (trước 7-2025) — xứ dừa sông nước",
+        "title": "Khu vực Bến Tre (trước 7-2025): xứ dừa sông nước",
         "paragraphs": [
-          "Khu vực Bến Tre (trước 7-2025) được mệnh danh là \"xứ dừa\" với hơn 70.000 hecta dừa — lớn nhất cả nước. Cả vùng là một hệ thống cù lao được bao bọc bởi sông Tiền và biển Đông, tạo nên cảnh quan sông nước đặc trưng bậc nhất đồng bằng.",
+          "Khu vực Bến Tre (trước 7-2025) được mệnh danh là \"xứ dừa\" với hơn 70.000 hecta dừa, lớn nhất cả nước. Cả vùng là một hệ thống cù lao được bao bọc bởi sông Tiền và biển Đông, tạo nên cảnh quan sông nước đặc trưng bậc nhất đồng bằng.",
           "Du lịch vùng Bến Tre (trước 7-2025) xoay quanh trải nghiệm sông nước: chèo thuyền trên rạch dừa, thăm lò kẹo dừa, uống nước dừa tươi trong vườn, và nghỉ tại các homestay ven sông. Sản phẩm OCOP nổi bật của xứ dừa gồm kẹo dừa Bến Tre (cũ), rượu dừa, tinh dầu dừa và các sản phẩm thủ công từ gáo dừa."
         ]
       },
       "tra-vinh": {
-        "title": "Khu vực Trà Vinh (trước 7-2025) — giao thoa Kinh–Khmer–Hoa",
+        "title": "Khu vực Trà Vinh (trước 7-2025): giao thoa Kinh–Khmer–Hoa",
         "paragraphs": [
-          "Khu vực Trà Vinh (trước 7-2025) có cộng đồng Khmer lớn nhất vùng đồng bằng, tạo nên bản sắc văn hoá đặc biệt với hệ thống hơn 140 ngôi chùa Khmer cổ, lễ hội Ok Om Bok, đua ghe Ngo và ẩm thực Khmer đặc trưng. Kiến trúc chùa Khmer Trà Vinh được đánh giá là đẹp nhất khu vực.",
-          "Ngoài văn hoá Khmer, vùng Trà Vinh (trước 7-2025) còn có bờ biển Ba Động kéo dài, rừng ngập mặn Long Khánh, và hệ thống ao Bà Om — di tích quốc gia với hàng cổ thụ hàng trăm năm tuổi. Đặc sản nổi tiếng gồm bún nước lèo, bánh tét Trà Cuôn, và dừa sáp — giống dừa quý hiếm chỉ có ở Cầu Kè (Trà Vinh cũ)."
+          "Khu vực Trà Vinh (trước 7-2025) có cộng đồng Khmer lớn nhất vùng đồng bằng, tạo nên bản sắc văn hóa đặc biệt với hệ thống hơn 140 ngôi chùa Khmer cổ, lễ hội Ok Om Bok, đua ghe Ngo và ẩm thực Khmer đặc trưng. Kiến trúc chùa Khmer Trà Vinh được đánh giá là đẹp nhất khu vực.",
+          "Ngoài văn hóa Khmer, vùng Trà Vinh (trước 7-2025) còn có bờ biển Ba Động kéo dài, rừng ngập mặn Long Khánh, và hệ thống ao Bà Om, di tích quốc gia với hàng cổ thụ hàng trăm năm tuổi. Đặc sản nổi tiếng gồm bún nước lèo, bánh tét Trà Cuôn, và dừa sáp, giống dừa quý hiếm chỉ có ở Cầu Kè (Trà Vinh cũ)."
         ]
       }
     },
     "areaAeoDigest": {
       "vinh-long": {
-        "title": "Đặc trưng tự nhiên & văn hóa khu vực Vĩnh Long",
-        "kicker": "Tổng quan khu vực · Miệt vườn châu thổ & Lò gạch gốm đỏ",
+        "title": "Đặc trưng tự nhiên và văn hóa khu vực Vĩnh Long",
+        "kicker": "Tổng quan khu vực · Miệt vườn châu thổ và lò gạch gốm đỏ",
         "accent": "river",
         "icon": "compass",
         "entries": [
           {
-            "heading": "Cù lao An Bình & Bình Hòa Phước",
+            "heading": "Cù lao An Bình và Bình Hòa Phước",
             "text": "Vùng chuyên canh chôm chôm, nhãn xuồng, sầu riêng và hệ thống homestay miệt vườn sông Cổ Chiên."
           },
           {
-            "heading": "Di sản Đương đại Mang Thít",
+            "heading": "Di sản gốm đỏ Mang Thít",
             "text": "Hàng nghìn lò gạch gốm đỏ nung đất sét dọc kênh Thầy Cai và sông Cổ Chiên với hơn 100 năm lịch sử."
           },
           {
-            "heading": "Đất Danh Nhân & Làng Nghề Bền Bỉ",
+            "heading": "Đất danh nhân và làng nghề truyền thống",
             "text": "Trung tâm văn hóa Long Hồ Dinh xưa với Văn Thánh Miếu 1864, làng bánh tráng Cù lao Mây và tàu hũ ky Mỹ Hòa."
           }
         ],
         "ctaTo": "/kham-pha/van-hoa",
-        "ctaLabel": "Khám phá văn hóa & di tích Vĩnh Long"
+        "ctaLabel": "Khám phá văn hóa và di tích Vĩnh Long"
       },
       "ben-tre": {
-        "title": "Đặc trưng tự nhiên & văn hóa khu vực Bến Tre (cũ)",
-        "kicker": "Tổng quan khu vực · Xứ sở dừa xiêm & Vườn ươm cây giống",
+        "title": "Đặc trưng tự nhiên và văn hóa khu vực Bến Tre (cũ)",
+        "kicker": "Tổng quan khu vực · Xứ sở dừa xiêm và vườn ươm cây giống",
         "accent": "leaf",
         "icon": "leaf",
         "entries": [
           {
-            "heading": "Rừng dừa nước & Kênh rạch châu thổ",
+            "heading": "Rừng dừa nước và kênh rạch châu thổ",
             "text": "Hệ sinh thái xanh mát trải dài với hàng chục giống dừa địa phương, kẹo dừa gia truyền và đồ thủ công mỹ nghệ gáo dừa."
           },
           {
-            "heading": "Chợ Lách — Vùng hoa kiểng Cái Mơn",
+            "heading": "Chợ Lách: vùng hoa kiểng Cái Mơn",
             "text": "Nơi khởi nguồn hàng triệu gốc cây giống ăn quả và hoa kiểng cung ứng cho cả nước mỗi dịp Tết đến xuân về."
           },
           {
@@ -575,26 +575,26 @@
         "ctaLabel": "Khám phá sinh thái sông nước"
       },
       "tra-vinh": {
-        "title": "Đặc trưng tự nhiên & văn hóa khu vực Trà Vinh (cũ)",
-        "kicker": "Tổng quan khu vực · Bản sắc Khmer & Hệ sinh thái ven biển",
+        "title": "Đặc trưng tự nhiên và văn hóa khu vực Trà Vinh (cũ)",
+        "kicker": "Tổng quan khu vực · Bản sắc Khmer và hệ sinh thái ven biển",
         "accent": "clay",
         "icon": "landmark",
         "entries": [
           {
-            "heading": "Quần thể 140+ Chùa Khmer Cổ kính",
+            "heading": "Quần thể 140+ chùa Khmer cổ kính",
             "text": "Kiến trúc Angkor sơn thếp, lễ hội Ok Om Bok và nghệ thuật múa Chhay-dâm truyền thống phương Nam."
           },
           {
-            "heading": "Ao Bà Om & Danh thắng Cây cổ thụ",
+            "heading": "Ao Bà Om và danh thắng cây cổ thụ",
             "text": "Hồ nước ngọt gắn với truyền tích dân gian, bao quanh bởi hàng cây sao, cây dầu cổ thụ rễ trồi hàng trăm năm tuổi."
           },
           {
-            "heading": "Dừa sáp Cầu Kè & Biển Ba Động",
+            "heading": "Dừa sáp Cầu Kè và biển Ba Động",
             "text": "Đặc sản dừa sáp cơm dày sánh đặc vị béo bùi đặc trưng, cùng bờ biển Ba Động đón gió biển Đông còn giữ nét tự nhiên."
           }
         ],
         "ctaTo": "/kham-pha/lang-nghe",
-        "ctaLabel": "Khám phá đặc sản & làng nghề"
+        "ctaLabel": "Khám phá đặc sản và làng nghề"
       }
     }
   },
@@ -663,7 +663,7 @@
       "1": [
         {
           "type": "festival",
-          "text": "Tết Nguyên Đán — chợ hoa, bánh tét, đua ghe"
+          "text": "Tết Nguyên Đán: chợ hoa, bánh tét, đua ghe"
         },
         {
           "type": "fruit",
@@ -693,7 +693,7 @@
       "4": [
         {
           "type": "festival",
-          "text": "Lễ Chôl Chnăm Thmây (13–16/4 dương lịch) — các chùa Khmer Vĩnh Long"
+          "text": "Lễ Chôl Chnăm Thmây (13–16/4 dương lịch) tại các chùa Khmer Vĩnh Long"
         },
         {
           "type": "fruit",
@@ -703,7 +703,7 @@
       "5": [
         {
           "type": "nature",
-          "text": "Đầu mùa mưa Tây Nam — thời tiết dịu mát, thuận tiện tham quan miệt vườn"
+          "text": "Đầu mùa mưa Tây Nam, thời tiết dịu mát, thuận tiện tham quan miệt vườn"
         },
         {
           "type": "fruit",
@@ -713,17 +713,17 @@
       "6": [
         {
           "type": "fruit",
-          "text": "Mùa chôm chôm & măng cụt chín rộ"
+          "text": "Mùa chôm chôm và măng cụt chín rộ"
         },
         {
           "type": "experience",
-          "text": "Mùa mưa — chèo xuồng rạch An Bình"
+          "text": "Mùa mưa, chèo xuồng rạch An Bình"
         }
       ],
       "7": [
         {
           "type": "nature",
-          "text": "Mùa mưa giữa năm — vườn cây sai quả, thuận tiện chèo xuồng kênh rạch"
+          "text": "Mùa mưa giữa năm, vườn cây sai quả, thuận tiện chèo xuồng kênh rạch"
         },
         {
           "type": "fruit",
@@ -737,13 +737,13 @@
         },
         {
           "type": "nature",
-          "text": "Mùa cá linh — đặc sản mùa nước nổi"
+          "text": "Mùa cá linh, đặc sản mùa nước nổi"
         }
       ],
       "9": [
         {
           "type": "festival",
-          "text": "Tết Trung Thu — lồng đèn truyền thống"
+          "text": "Tết Trung Thu: lồng đèn truyền thống"
         },
         {
           "type": "fruit",
@@ -753,11 +753,11 @@
       "10": [
         {
           "type": "festival",
-          "text": "Lễ Ok Om Bok (cúng trăng Khmer) — Trà Vinh"
+          "text": "Lễ Ok Om Bok (cúng trăng Khmer), Trà Vinh"
         },
         {
           "type": "nature",
-          "text": "Mùa nước rút — hoa súng nở rộ"
+          "text": "Mùa nước rút, hoa súng nở rộ"
         }
       ],
       "11": [
@@ -777,7 +777,7 @@
         },
         {
           "type": "event",
-          "text": "Mùa du lịch cao điểm — nên đặt trước"
+          "text": "Mùa du lịch cao điểm, nên đặt trước"
         }
       ]
     },
@@ -844,7 +844,7 @@
         "month": 2,
         "dayStart": 14,
         "dayEnd": 14,
-        "title": "Valentine — Đờn ca tài tử cho đôi",
+        "title": "Valentine: Đờn ca tài tử cho đôi",
         "area": "vinh-long",
         "type": "event"
       },
@@ -860,7 +860,7 @@
         "month": 4,
         "dayStart": 30,
         "dayEnd": 30,
-        "title": "Ngày Giải Phóng — Di tích lịch sử",
+        "title": "Ngày Giải Phóng: Di tích lịch sử",
         "area": "all",
         "type": "festival"
       },
@@ -884,7 +884,7 @@
         "month": 6,
         "dayStart": 1,
         "dayEnd": 1,
-        "title": "Ngày Quốc tế Thiếu nhi — Vườn trái cây",
+        "title": "Ngày Quốc tế Thiếu nhi: Vườn trái cây",
         "area": "all",
         "type": "event"
       },
@@ -892,7 +892,7 @@
         "month": 7,
         "dayStart": 15,
         "dayEnd": 15,
-        "title": "Lễ Vu Lan — Chùa chiền",
+        "title": "Lễ Vu Lan: Chùa chiền",
         "area": "all",
         "type": "festival"
       },
@@ -908,7 +908,7 @@
         "month": 9,
         "dayStart": 2,
         "dayEnd": 2,
-        "title": "Quốc Khánh — Di tích lịch sử",
+        "title": "Quốc Khánh: Di tích lịch sử",
         "area": "all",
         "type": "history"
       },
@@ -916,7 +916,7 @@
         "month": 9,
         "dayStart": 15,
         "dayEnd": 15,
-        "title": "Tết Trung Thu — Lồng đèn",
+        "title": "Tết Trung Thu: Lồng đèn",
         "area": "all",
         "type": "festival"
       },
@@ -940,7 +940,7 @@
         "month": 11,
         "dayStart": 15,
         "dayEnd": 20,
-        "title": "Festival trái cây Vĩnh Long",
+        "title": "Lễ hội trái cây Vĩnh Long",
         "area": "vinh-long",
         "type": "event"
       },
@@ -948,7 +948,7 @@
         "month": 11,
         "dayStart": 20,
         "dayEnd": 20,
-        "title": "Ngày Nhà giáo — Văn hóa giáo dục",
+        "title": "Ngày Nhà giáo: Văn hóa giáo dục",
         "area": "all",
         "type": "history"
       },
@@ -956,7 +956,7 @@
         "month": 12,
         "dayStart": 24,
         "dayEnd": 25,
-        "title": "Giáng sinh — Nhà thờ cổ",
+        "title": "Giáng sinh: Nhà thờ cổ",
         "area": "all",
         "type": "event"
       },
@@ -964,7 +964,7 @@
         "month": 12,
         "dayStart": 30,
         "dayEnd": 31,
-        "title": "Countdown — Du lịch cuối năm",
+        "title": "Đón năm mới, du lịch cuối năm",
         "area": "all",
         "type": "event"
       }

@@ -47,13 +47,13 @@ export interface TroubleshootCategory {
 
 export const guideSections: GuideSection[] = [
   // ═══════════════════════════════════════════════════
-  // 1. TÌM KIẾM & KHÁM PHÁ
+  // 1. TÌM KIẾM VÀ KHÁM PHÁ
   // ═══════════════════════════════════════════════════
   {
     id: 'tim-kiem',
     icon: 'search',
-    title: 'Tìm kiếm & Khám phá',
-    intro: 'Hệ thống tìm kiếm giúp bạn tra cứu địa điểm, sản phẩm, bài viết và người dùng nhanh chóng. Hỗ trợ gợi ý ngay khi gõ, tìm không dấu và lọc linh hoạt theo nhiều tiêu chí.',
+    title: 'Tìm kiếm và khám phá',
+    intro: 'Hệ thống tìm kiếm giúp bạn tra cứu địa điểm, sản phẩm, bài viết và người dùng. Hỗ trợ gợi ý ngay khi gõ, tìm không dấu và lọc linh hoạt theo nhiều tiêu chí.',
     topics: [
       {
         icon: 'search',
@@ -61,7 +61,7 @@ export const guideSections: GuideSection[] = [
         desc: 'Thanh tìm kiếm nằm trên thanh điều hướng ở mọi trang. Kết quả gợi ý hiện ngay khi bạn gõ mà không cần chờ nhấn Enter.',
         steps: [
           'Nhấn vào thanh tìm kiếm trên đầu trang (hoặc ô tìm kiếm lớn trên trang chủ)',
-          'Gõ từ khóa — ví dụ: "bánh tráng", "chợ nổi", "homestay"',
+          'Gõ từ khóa, ví dụ: "bánh tráng", "chợ nổi", "homestay"',
           'Danh sách gợi ý hiện ngay bên dưới kèm biểu tượng và tên địa điểm',
           'Nhấn vào kết quả gợi ý để đi thẳng tới trang chi tiết',
           'Hoặc nhấn Enter để mở trang kết quả đầy đủ với bộ lọc',
@@ -79,7 +79,7 @@ export const guideSections: GuideSection[] = [
           },
           {
             title: 'Tìm kiếm nhanh trên trang chủ',
-            desc: 'Trang chủ có các lối tắt nhanh (Du lịch, Ẩm thực, Lưu trú, Bản đồ…) — nhấn vào để xem ngay theo chủ đề mà không cần gõ.',
+            desc: 'Từ trang chủ, gõ từ khóa vào ô tìm kiếm hoặc chọn trực tiếp các mục Du lịch, Địa điểm, Ẩm thực, Lịch trình và Bản đồ trên thanh điều hướng.',
           },
           {
             title: 'Gợi ý tra cứu mở rộng',
@@ -87,11 +87,11 @@ export const guideSections: GuideSection[] = [
           },
         ],
         tips: [
-          'Gõ tiếng Việt không dấu cũng tìm được — ví dụ "vinh long" sẽ trả kết quả "Vĩnh Long".',
+          'Gõ tiếng Việt không dấu cũng tìm được, ví dụ "vinh long" sẽ trả kết quả "Vĩnh Long".',
           'Tìm kiếm trên trang chủ và trên thanh điều hướng cho cùng kết quả.',
           'Phần "Tiếp tục nơi bạn dừng lại" trên trang tìm kiếm giúp quay lại nhanh những địa điểm đã xem.',
         ],
-        didYouKnow: 'Hệ thống tìm kiếm tổng hợp từ 3 nguồn cùng lúc: cơ sở dữ liệu địa điểm, bài viết cộng đồng và trang cá nhân — chỉ trong 1 lần tìm.',
+        didYouKnow: 'Hệ thống tìm kiếm tổng hợp từ 3 nguồn cùng lúc: cơ sở dữ liệu địa điểm, bài viết cộng đồng và trang cá nhân, chỉ trong 1 lần tìm.',
         seeAlso: [
           { href: '#cong-cu', label: 'Hỏi đáp nhanh' },
           { href: '#ban-do', label: 'Bản đồ' },
@@ -105,10 +105,10 @@ export const guideSections: GuideSection[] = [
         desc: 'Ngoài tìm kiếm, bạn có thể duyệt qua từng danh mục chuyên đề. Mỗi danh mục có bộ lọc và cách sắp xếp riêng.',
         subtopics: [
           {
-            title: 'Du lịch & Trải nghiệm (/du-lich)',
+            title: 'Du lịch và trải nghiệm (/du-lich)',
             desc: 'Tất cả điểm tham quan, trải nghiệm, thiên nhiên, lịch sử, làng nghề. Lọc theo 8 loại hình và 12 tháng/mùa lũ.',
             steps: [
-              'Truy cập /du-lich hoặc nhấn menu "Khám phá" → "Du lịch & trải nghiệm"',
+              'Truy cập /du-lich hoặc nhấn mục "Du lịch" trên thanh điều hướng',
               'Phần đầu trang hiển thị số liệu tổng hợp (tổng điểm, đang vào mùa)',
               'Cuộn xuống để xem mục nổi bật và danh sách các điểm đáng xem',
               'Dùng nút lọc: Tham quan, Trải nghiệm, Thiên nhiên, Lịch sử, Ẩm thực, Làng nghề, Lưu trú, Đặc sản',
@@ -128,7 +128,7 @@ export const guideSections: GuideSection[] = [
           },
           {
             title: 'Sản phẩm OCOP (/ocop)',
-            desc: 'Trang riêng cho sản phẩm đạt chứng nhận OCOP (Mỗi xã Một sản phẩm) với bộ lọc theo sao.',
+            desc: 'Trang riêng cho sản phẩm đạt chứng nhận OCOP (Mỗi xã một sản phẩm) với bộ lọc theo sao.',
             steps: [
               'Truy cập /ocop',
               'Lọc theo hạng sao: 3 sao, 4 sao, hoặc 5 sao',
@@ -137,12 +137,12 @@ export const guideSections: GuideSection[] = [
             ],
           },
           {
-            title: 'Lễ hội & Sự kiện',
+            title: 'Lễ hội và sự kiện',
             desc: 'Lễ hội truyền thống theo mùa và sự kiện sắp diễn ra. Truy cập từ menu "Khám phá" → "Lễ hội truyền thống" hoặc "Sự kiện".',
           },
         ],
         tips: [
-          'Mỗi danh mục có nút "Xem thêm" hoặc tự tải thêm khi cuộn — không giới hạn số lượng kết quả.',
+          'Mỗi danh mục có nút "Xem thêm" hoặc tự tải thêm khi cuộn, không giới hạn số lượng kết quả.',
           'Phần giới thiệu đầu mỗi danh mục giúp người mới nắm nhanh đặc trưng từng vùng.',
         ],
         didYouKnow: 'Trang Du lịch có mục giới thiệu nổi bật luân phiên các địa điểm đáng chú ý trong tỉnh.',
@@ -152,7 +152,7 @@ export const guideSections: GuideSection[] = [
         title: 'Đặc sản theo mùa',
         desc: 'Trang /theo-mua cho biết tháng hiện tại đang có gì hay, và cho phép xem bất kỳ tháng nào trong năm.',
         steps: [
-          'Truy cập /theo-mua — mặc định hiển thị tháng hiện tại',
+          'Truy cập /theo-mua, mặc định hiển thị tháng hiện tại',
           'Nhấn vào bất kỳ nút tháng nào (1–12) trên thanh chọn tháng',
           'Mục "Cao điểm" hiển thị những sản phẩm và trải nghiệm đúng mùa nhất',
           'Cuộn xuống xem toàn bộ danh sách theo loại hình',
@@ -160,7 +160,7 @@ export const guideSections: GuideSection[] = [
         ],
         tips: [
           'Biểu tượng và mô tả đầu trang tự động thay đổi theo mùa (Xuân, Hè, Thu, Đông, Mùa nước nổi).',
-          'Trang này rất hữu ích khi bạn chưa biết đi đâu — chọn tháng dự kiến đi để xem gợi ý.',
+          'Trang này rất hữu ích khi bạn chưa biết đi đâu, chọn tháng dự kiến đi để xem gợi ý.',
         ],
         seeAlso: [{ href: '#lich-trinh', label: 'Tạo lịch trình từ gợi ý mùa' }],
         link: '/theo-mua',
@@ -169,7 +169,7 @@ export const guideSections: GuideSection[] = [
       {
         icon: 'compass',
         title: 'Khám phá theo chủ đề',
-        desc: 'Bộ sưu tập theo sở thích: Ẩm thực, Thiên nhiên, Văn hóa, Làng nghề, Mua sắm — mỗi chủ đề có phần giới thiệu ngắn và bộ lọc theo khu vực.',
+        desc: 'Bộ sưu tập theo sở thích: Ẩm thực, Thiên nhiên, Văn hóa, Làng nghề, Mua sắm. Mỗi chủ đề có phần giới thiệu ngắn và bộ lọc theo khu vực.',
         steps: [
           'Truy cập từ cuối trang hoặc trang chủ → phần "Khám phá"',
           'Chọn chủ đề quan tâm (ví dụ: /am-thuc hoặc /kham-pha/van-hoa)',
@@ -182,9 +182,9 @@ export const guideSections: GuideSection[] = [
     ],
     faqs: [
       { q: 'Tìm kiếm có hỗ trợ tiếng Anh không?', a: 'Hiện tại nội dung chủ yếu bằng tiếng Việt. Bạn có thể tìm bằng tên riêng tiếng Anh (như "homestay", "Cai Be") và hệ thống sẽ trả kết quả phù hợp.' },
-      { q: 'Tại sao một số địa điểm không có ảnh?', a: 'Ảnh minh họa trên vinhlong360 luôn được ghi nhãn nguồn rõ ràng — chúng tôi không dùng ảnh kho có sẵn, không sao chép ảnh từ báo hay trang khác. Những địa điểm chưa có ảnh sẽ được để trống và bổ sung dần thay vì gắn ảnh không đúng nơi.' },
+      { q: 'Tại sao một số địa điểm không có ảnh?', a: 'Ảnh minh họa trên Vĩnh Long 360 luôn được ghi nhãn nguồn rõ ràng. Chúng tôi không dùng ảnh kho có sẵn, không sao chép ảnh từ báo hay trang khác. Những địa điểm chưa có ảnh sẽ được để trống và bổ sung dần thay vì gắn ảnh không đúng nơi.' },
       { q: 'Kết quả tìm kiếm có bao gồm bài viết cộng đồng không?', a: 'Có. Trang kết quả đầy đủ (nhấn Enter) hiển thị cả bài viết, đánh giá từ cộng đồng và hồ sơ người dùng.' },
-      { q: 'Có bao nhiêu địa điểm trên hệ thống?', a: 'Hiện có hơn 1.700 địa điểm và hơn 12.000 mối quan hệ liên kết, trải khắp tỉnh Vĩnh Long mới — tỉnh hợp nhất từ Vĩnh Long, Bến Tre và Trà Vinh cũ hồi tháng 7-2025. Dữ liệu liên tục được bổ sung.' },
+      { q: 'Có bao nhiêu địa điểm trên hệ thống?', a: 'Hiện có hơn 1.700 địa điểm và hơn 12.000 mối quan hệ liên kết, trải khắp tỉnh Vĩnh Long mới, tỉnh hợp nhất từ Vĩnh Long, Bến Tre và Trà Vinh cũ hồi tháng 7-2025. Dữ liệu liên tục được bổ sung.' },
     ],
   },
 
@@ -225,14 +225,14 @@ export const guideSections: GuideSection[] = [
             title: 'Gom nhóm điểm gần nhau',
             desc: 'Khi thu nhỏ bản đồ, các điểm gần nhau tự động gom thành cụm kèm số lượng điểm bên trong.',
             steps: [
-              'Khi thấy hình tròn có số (ví dụ "12") — đó là cụm gồm 12 điểm',
+              'Khi thấy hình tròn có số (ví dụ "12"), đó là cụm gồm 12 điểm',
               'Nhấn vào cụm để phóng to và tách các điểm ra',
               'Tiếp tục nhấn cho đến khi thấy từng điểm riêng lẻ',
             ],
           },
           {
             title: 'Xem vị trí cụ thể từ trang chi tiết',
-            desc: 'Trên trang chi tiết địa điểm, nhấn nút "Xem trên bản đồ" — bản đồ sẽ mở và phóng tới đúng vị trí đó kèm khung thông tin.',
+            desc: 'Trên trang chi tiết địa điểm, nhấn nút "Xem trên bản đồ", bản đồ sẽ mở và phóng tới đúng vị trí đó kèm khung thông tin.',
           },
         ],
         tips: [
@@ -249,7 +249,7 @@ export const guideSections: GuideSection[] = [
       },
     ],
     faqs: [
-      { q: 'Bản đồ có chỉ đường không?', a: 'Bản đồ này hiển thị vị trí. Để xem lộ trình di chuyển, dùng tính năng Lịch trình — hệ thống tính quãng đường, thời gian giữa các điểm dừng và vẽ đường nối trên bản đồ.' },
+      { q: 'Bản đồ có chỉ đường không?', a: 'Bản đồ này hiển thị vị trí. Để xem lộ trình di chuyển, dùng tính năng Lịch trình, hệ thống tính quãng đường, thời gian giữa các điểm dừng và vẽ đường nối trên bản đồ.' },
       { q: 'Bản đồ có dùng khi mất mạng được không?', a: 'Không. Bản đồ cần kết nối internet để tải bản đồ nền và danh sách điểm đánh dấu.' },
       { q: 'Sao một số địa điểm không hiện trên bản đồ?', a: 'Địa điểm cần có tọa độ vị trí mới hiện trên bản đồ. Những địa điểm chưa có tọa độ chính xác sẽ chỉ hiển thị trong danh sách.' },
     ],
@@ -274,14 +274,14 @@ export const guideSections: GuideSection[] = [
         icon: 'phone', title: 'Thông tin liên hệ',
         desc: 'Phần đầu trang chi tiết hiển thị các thông tin thiết yếu để liên hệ và ghé thăm.',
         subtopics: [
-          { title: 'Số điện thoại & Zalo', desc: 'Nhấn vào số điện thoại trên điện thoại để gọi trực tiếp. Nếu có Zalo, biểu tượng Zalo sẽ hiện bên cạnh.' },
-          { title: 'Giờ mở cửa & Giá', desc: 'Nếu địa điểm có thông tin giờ mở cửa hoặc khoảng giá, chúng hiển thị ngay đầu bài. Giá mang tính tham khảo.' },
+          { title: 'Số điện thoại và Zalo', desc: 'Nhấn vào số điện thoại trên điện thoại để gọi trực tiếp. Nếu có Zalo, biểu tượng Zalo sẽ hiện bên cạnh.' },
+          { title: 'Giờ mở cửa và giá', desc: 'Nếu địa điểm có thông tin giờ mở cửa hoặc khoảng giá, chúng hiển thị ngay đầu bài. Giá mang tính tham khảo.' },
           { title: 'Bản đồ vị trí nhúng', desc: 'Bản đồ nhỏ hiển thị vị trí ngay trên trang. Nhấn "Xem trên bản đồ" để mở bản đồ lớn.' },
         ],
-        warnings: ['Trang chỉ giới thiệu thông tin — không nhận đặt hàng hay đặt phòng trực tuyến. Vui lòng liên hệ trực tiếp cơ sở qua điện thoại hoặc Zalo.'],
+        warnings: ['Trang chỉ giới thiệu thông tin, không nhận đặt hàng hay đặt phòng trực tuyến. Vui lòng liên hệ trực tiếp cơ sở qua điện thoại hoặc Zalo.'],
       },
       {
-        icon: 'calendar', title: 'Mùa vụ & Thời điểm',
+        icon: 'calendar', title: 'Mùa vụ và thời điểm',
         desc: 'Nhiều địa điểm và đặc sản có tính mùa. Trang chi tiết hiển thị bảng 12 tháng và gợi ý thời điểm phù hợp.',
         subtopics: [
           { title: 'Bảng 12 tháng', desc: 'Mỗi ô tháng có mã màu: xanh đậm = rộ nhất, xanh nhạt = có mùa, xám = trái mùa. Giúp bạn chọn thời điểm ghé thăm tốt nhất.' },
@@ -290,30 +290,30 @@ export const guideSections: GuideSection[] = [
         seeAlso: [{ href: '#tim-kiem--đặc-sản-theo-mùa', label: 'Trang Theo mùa' }],
       },
       {
-        icon: 'share', title: 'Địa điểm liên quan & Lân cận',
+        icon: 'share', title: 'Địa điểm liên quan và lân cận',
         desc: 'Cuối trang chi tiết hiển thị hai phần gợi ý.',
         subtopics: [
-          { title: 'Địa điểm liên quan', desc: 'Các địa điểm có mối quan hệ — ví dụ: "Chợ nổi Trà Ôn" liên quan đến "Cù lao Mây" vì cùng tuyến tham quan.' },
-          { title: 'Gần đây', desc: 'Các địa điểm khác trong cùng xã, phường hoặc trong bán kính gần — tiện để kết hợp khi đi.' },
+          { title: 'Địa điểm liên quan', desc: 'Các địa điểm có mối quan hệ, ví dụ: "Chợ nổi Trà Ôn" liên quan đến "Cù lao Mây" vì cùng tuyến tham quan.' },
+          { title: 'Gần đây', desc: 'Các địa điểm khác trong cùng xã, phường hoặc trong bán kính gần, tiện để kết hợp khi đi.' },
         ],
       },
       {
         icon: 'heart', title: 'Lưu yêu thích',
         desc: 'Nhấn nút "Lưu" trên trang chi tiết để đánh dấu địa điểm bạn muốn ghé thăm.',
         steps: ['Nhấn nút Lưu trên trang chi tiết bất kỳ địa điểm nào', 'Địa điểm được lưu ngay trên trình duyệt (không cần đăng nhập)', 'Nếu đã đăng nhập, danh sách yêu thích tự động đồng bộ vào tài khoản để xem trên mọi thiết bị', 'Xem lại danh sách trong mục "Đã lưu"', 'Dùng danh sách này làm nguồn khi tạo lịch trình (mục "Đã lưu" trong trình tạo lịch trình)'],
-        tips: ['Lưu yêu thích trước khi tạo lịch trình — bạn sẽ có sẵn danh sách để chọn nhanh.', 'Yêu thích hoạt động cả khi chưa đăng nhập (lưu trên trình duyệt). Khi đăng nhập, danh sách tự động gộp và đồng bộ vào tài khoản.'],
+        tips: ['Lưu yêu thích trước khi tạo lịch trình, bạn sẽ có sẵn danh sách để chọn nhanh.', 'Yêu thích hoạt động cả khi chưa đăng nhập (lưu trên trình duyệt). Khi đăng nhập, danh sách tự động gộp và đồng bộ vào tài khoản.'],
         didYouKnow: 'Sau khi nhấn Lưu, bạn có thể chuyển sang trang khác ngay mà dữ liệu vẫn được tự động đồng bộ vào tài khoản.',
         seeAlso: [{ href: '#lich-trinh', label: 'Tạo lịch trình từ yêu thích' }],
       },
       {
         icon: 'star', title: 'Đánh giá từ cộng đồng',
         desc: 'Phần cuối trang chi tiết hiển thị các bài đánh giá từ thành viên cộng đồng.',
-        steps: ['Cuộn xuống phần "Đánh giá" trên trang chi tiết', 'Đọc đánh giá từ người đã đến — kèm ảnh thực tế', 'Nhấn "Viết đánh giá" để đóng góp (cần đăng nhập)', 'Chọn điểm số (1–5 sao), viết nhận xét, đính kèm ảnh nếu có'],
-        seeAlso: [{ href: '#cong-dong', label: 'Viết bài & đánh giá trong Cộng đồng' }],
+        steps: ['Cuộn xuống phần "Đánh giá" trên trang chi tiết', 'Đọc đánh giá từ người đã đến, kèm ảnh thực tế', 'Nhấn "Viết đánh giá" để đóng góp (cần đăng nhập)', 'Chọn điểm số (1–5 sao), viết nhận xét, đính kèm ảnh nếu có'],
+        seeAlso: [{ href: '#cong-dong', label: 'Viết bài và đánh giá trong Cộng đồng' }],
       },
     ],
     faqs: [
-      { q: 'Làm sao báo thông tin sai trên trang chi tiết?', a: 'Nhấn nút "Báo sai" (biểu tượng cờ) ở cuối trang — mô tả ngắn gọn thông tin cần sửa. Đội ngũ quản trị sẽ xem xét.' },
+      { q: 'Làm sao báo thông tin sai trên trang chi tiết?', a: 'Nhấn nút "Báo sai" (biểu tượng cờ) ở cuối trang, mô tả ngắn gọn thông tin cần sửa. Đội ngũ quản trị sẽ xem xét.' },
       { q: 'Tại sao có địa điểm chưa có mô tả?', a: 'Hệ thống đang được bổ sung dần. Bạn có thể giúp bằng cách viết đánh giá kèm mô tả chi tiết trong cộng đồng.' },
       { q: 'Giá cả có chính xác không?', a: 'Giá mang tính tham khảo và có thể thay đổi. Luôn xác nhận trực tiếp với cơ sở trước khi đến.' },
     ],
@@ -340,18 +340,18 @@ export const guideSections: GuideSection[] = [
       {
         icon: 'pencil', title: 'Tự tạo lịch trình',
         desc: 'Trình tạo lịch trình 3 bước cho phép bạn chọn điểm dừng, sắp xếp thứ tự, ghi chú và xem trên bản đồ.',
-        steps: ['Truy cập /tao-lich-trinh hoặc nhấn "Tạo lịch trình" từ menu', 'Giao diện chia 2 phần: bên trái là danh sách địa điểm để chọn, bên phải là lịch trình đang tạo', 'Chọn mục "Tất cả" (tìm kiếm và lọc) hoặc "Đã lưu" (yêu thích)', 'Nhấn dấu "+" bên cạnh địa điểm để thêm vào lịch trình', 'Sắp xếp thứ tự bằng nút lên/xuống hoặc kéo thả', 'Thêm khung giờ (ví dụ "8:00–9:30") và ghi chú cho từng điểm dừng', 'Đặt tên cho lịch trình bằng cách nhấn vào tiêu đề ở đầu', 'Nhấn "Lưu" để lưu — lịch trình xuất hiện trong mục "Đã lưu" ở /lich-trinh'],
+        steps: ['Truy cập /tao-lich-trinh hoặc nhấn "Tạo lịch trình" từ menu', 'Giao diện chia 2 phần: bên trái là danh sách địa điểm để chọn, bên phải là lịch trình đang tạo', 'Chọn mục "Tất cả" (tìm kiếm và lọc) hoặc "Đã lưu" (yêu thích)', 'Nhấn dấu "+" bên cạnh địa điểm để thêm vào lịch trình', 'Sắp xếp thứ tự bằng nút lên/xuống hoặc kéo thả', 'Thêm khung giờ (ví dụ "8:00–9:30") và ghi chú cho từng điểm dừng', 'Đặt tên cho lịch trình bằng cách nhấn vào tiêu đề ở đầu', 'Nhấn "Lưu" để lưu, lịch trình xuất hiện trong mục "Đã lưu" ở /lich-trinh'],
         subtopics: [
           { title: 'Chọn từ danh sách yêu thích', desc: 'Mục "Đã lưu" (bên trái trình tạo) hiển thị những địa điểm bạn đã lưu yêu thích. Đây là cách nhanh nhất để tạo lịch trình.', steps: ['Chuyển sang mục "Đã lưu" ở cột bên trái', 'Nhấn "+" để thêm từng địa điểm yêu thích vào lịch trình', 'Hoặc nhấn "Tạo từ danh sách yêu thích" trên trang /lich-trinh để tự động thêm tất cả'] },
           { title: 'Bản đồ tuyến đường', desc: 'Phía dưới lịch trình hiển thị bản đồ với đường nối giữa các điểm dừng. Bản đồ cập nhật tự động khi bạn thêm, xóa hoặc sắp xếp lại.' },
-          { title: 'Thanh tiến trình 3 bước', desc: 'Trình tạo có 3 bước rõ ràng: Bước 1 (chọn điểm) → Bước 2 (sắp xếp & ghi chú) → Bước 3 (xem lại & lưu). Bạn có thể quay lại bước trước bất kỳ lúc nào.' },
+          { title: 'Thanh tiến trình 3 bước', desc: 'Trình tạo có 3 bước rõ ràng: Bước 1 (chọn điểm) → Bước 2 (sắp xếp và ghi chú) → Bước 3 (xem lại và lưu). Bạn có thể quay lại bước trước bất kỳ lúc nào.' },
         ],
         tips: ['Lưu yêu thích trước khi tạo lịch trình để chọn điểm nhanh hơn.', 'Lịch trình lưu trên trình duyệt. Đăng nhập để đồng bộ và xem trên thiết bị khác.'],
         didYouKnow: 'Hệ thống tính quãng đường theo đường bộ thực tế thay vì khoảng cách đường chim bay.',
         link: '/tao-lich-trinh', linkLabel: 'Mở trình tạo lịch trình',
       },
       {
-        icon: 'car', title: 'Phương tiện & Khoảng cách',
+        icon: 'car', title: 'Phương tiện và khoảng cách',
         desc: 'Chọn phương tiện di chuyển để hệ thống tính quãng đường và thời gian phù hợp.',
         subtopics: [
           { title: 'Ba lựa chọn phương tiện', desc: 'Ô tô, Xe máy, hoặc Xuồng. Nhấn biểu tượng phương tiện trong trình tạo lịch trình để chuyển đổi. Tổng quãng đường và thời gian cập nhật ngay.' },
@@ -359,7 +359,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
       {
-        icon: 'share', title: 'Chia sẻ & Công khai',
+        icon: 'share', title: 'Chia sẻ và công khai',
         desc: 'Lịch trình đã lưu có thể đặt chế độ công khai hoặc riêng tư.',
         steps: ['Mở lịch trình đã lưu', 'Nhấn nút "Chia sẻ" để sao chép liên kết hoặc chia sẻ nhanh trên điện thoại', 'Gửi liên kết cho bạn bè qua Zalo, Messenger hoặc mạng xã hội', 'Bật "Công khai" nếu muốn hiện trên trang /lich-trinh cho mọi người'],
       },
@@ -383,14 +383,14 @@ export const guideSections: GuideSection[] = [
     topics: [
       {
         icon: 'pencil', title: 'Viết bài',
-        desc: 'Đăng bài chia sẻ, đánh giá, hỏi đáp, hoặc giới thiệu — mỗi loại có mục đích khác nhau.',
+        desc: 'Đăng bài chia sẻ, đánh giá, hỏi đáp, hoặc giới thiệu, mỗi loại có mục đích khác nhau.',
         steps: ['Truy cập /cong-dong và đăng nhập', 'Nhấn vào ô soạn bài ở đầu trang', 'Chọn loại bài: Chia sẻ, Đánh giá, Hỏi đáp, hoặc Giới thiệu', 'Viết nội dung (tối đa 500 ký tự, bộ đếm hiện ở góc)', 'Đính kèm ảnh: nhấn biểu tượng ảnh, chọn tối đa 5 ảnh', 'Gõ @ để gắn thẻ người dùng hoặc địa điểm (danh sách gợi ý sẽ hiện ra)', 'Nhấn "Đăng" để xuất bản'],
         subtopics: [
-          { title: 'Loại bài viết & Điểm', desc: 'Chọn đúng loại để bài hiện đúng nơi và được tính điểm phù hợp.', steps: ['Chia sẻ: Kể chuyện, chia sẻ kinh nghiệm du lịch — 3 điểm/bài', 'Đánh giá: Nhận xét về địa điểm cụ thể, có điểm số 1-5 sao — 5 điểm/bài (10 bài đầu)', 'Hỏi đáp: Đặt câu hỏi cho cộng đồng — 2 điểm', 'Giới thiệu: Giới thiệu địa điểm mới, sản phẩm mới — 3 điểm'] },
+          { title: 'Loại bài viết và điểm', desc: 'Chọn đúng loại để bài hiện đúng nơi và được tính điểm phù hợp.', steps: ['Chia sẻ: Kể chuyện, chia sẻ kinh nghiệm du lịch (3 điểm/bài)', 'Đánh giá: Nhận xét về địa điểm cụ thể, có điểm số 1–5 sao (5 điểm/bài cho 10 bài đầu)', 'Hỏi đáp: Đặt câu hỏi cho cộng đồng (2 điểm)', 'Giới thiệu: Giới thiệu địa điểm mới, sản phẩm mới (3 điểm)'] },
           { title: 'Đính kèm ảnh', desc: 'Tối đa 5 ảnh/bài. Ảnh được tự động tối ưu dung lượng để tải nhanh mà vẫn rõ nét và hiển thị xem trước ngay khi chọn.', tips: ['Đánh giá kèm ảnh được cộng thêm điểm. Ảnh thực tế giúp người khác hình dung rõ hơn.'] },
-          { title: 'Nhắc đến bằng ký tự @', desc: 'Gõ @ trong ô soạn để chọn nhanh người dùng hoặc địa điểm liên quan. Người được nhắc đến sẽ nhận thông báo.', steps: ['Gõ @ rồi tiếp tục gõ tên (ví dụ: @Nguyên, @Chợ Nổi)', 'Danh sách gợi ý hiện ra — nhấn để chọn', 'Người hoặc địa điểm được gắn thẻ sẽ trở thành liên kết bấm được trong bài'] },
+          { title: 'Nhắc đến bằng ký tự @', desc: 'Gõ @ trong ô soạn để chọn nhanh người dùng hoặc địa điểm liên quan. Người được nhắc đến sẽ nhận thông báo.', steps: ['Gõ @ rồi tiếp tục gõ tên (ví dụ: @Nguyên, @Chợ Nổi)', 'Danh sách gợi ý hiện ra, nhấn để chọn', 'Người hoặc địa điểm được gắn thẻ sẽ trở thành liên kết bấm được trong bài'] },
         ],
-        tips: ['Bài nháp tự động lưu mỗi 5 giây — nếu thoát trang rồi quay lại, nội dung vẫn còn.', 'Viết đánh giá mang nhiều điểm nhất (5 điểm/bài cho 10 bài đầu, giảm dần sau đó).'],
+        tips: ['Bài nháp tự động lưu mỗi 5 giây, nếu thoát trang rồi quay lại, nội dung vẫn còn.', 'Viết đánh giá mang nhiều điểm nhất (5 điểm/bài cho 10 bài đầu, giảm dần sau đó).'],
         didYouKnow: 'Điểm đóng góp sẽ giảm dần nếu chỉ đăng lặp lại một loại bài. Đa dạng hóa hoạt động (viết bài, đánh giá, gửi ảnh, khám phá) là cách tăng điểm nhanh nhất.',
       },
       {
@@ -409,7 +409,7 @@ export const guideSections: GuideSection[] = [
         subtopics: [
           { title: 'Bốn mục bảng tin', desc: 'Mới nhất (tất cả bài mới), Nổi bật (bài nhiều tương tác), Đang theo dõi (bài từ người bạn theo dõi), Đã lưu (bài bạn đã lưu).' },
           { title: 'Lọc theo loại bài', desc: 'Các nút lọc bên dưới: Tất cả, Chia sẻ, Đánh giá, Hỏi đáp, Giới thiệu.' },
-          { title: 'Lọc theo chủ đề (#)', desc: 'Cột bên phải hiển thị các chủ đề nổi bật — nhấn vào từ khóa có dấu # (ví dụ: #ChợNổi, #MùaLũ) để lọc bài liên quan.' },
+          { title: 'Lọc theo chủ đề (#)', desc: 'Cột bên phải hiển thị các chủ đề nổi bật, nhấn vào từ khóa có dấu # (ví dụ: #ChợNổi, #MùaLũ) để lọc bài liên quan.' },
           { title: 'Tìm kiếm trong cộng đồng', desc: 'Ô tìm kiếm trên trang cộng đồng tìm trong nội dung bài viết, không chỉ tiêu đề.' },
         ],
       },
@@ -420,14 +420,14 @@ export const guideSections: GuideSection[] = [
         subtopics: [{ title: 'Gợi ý theo dõi', desc: 'Cột bên phải hiển thị mục "Gợi ý theo dõi" gồm những thành viên tích cực mà bạn chưa theo dõi.' }],
       },
       {
-        icon: 'award', title: 'Bảng xếp hạng & Cấp bậc',
+        icon: 'award', title: 'Bảng xếp hạng và cấp bậc',
         desc: 'Hệ thống điểm danh tiếng và cấp bậc khuyến khích đóng góp chất lượng.',
         subtopics: [
           { title: 'Bảng xếp hạng (/bang-xep-hang)', desc: 'Top thành viên theo điểm danh tiếng. Top 3 được vinh danh huy chương vàng (hạng Nhất) / bạc (hạng Nhì) / đồng (hạng Ba). Nhấn vào tên để xem hồ sơ.' },
           { title: 'Bốn cấp bậc', desc: 'Cấp 1: Người mới (0-19 điểm), Cấp 2: Người đóng góp (20-79), Cấp 3: Đóng góp tích cực (80-199), Cấp 4: Đại sứ (200+). Cấp hiện bên cạnh tên trên mọi bài viết.' },
           { title: 'Huy hiệu thành tích', desc: 'Huy hiệu đặc biệt cho thành tựu: Nhà đánh giá (25+ đánh giá), Nhiếp ảnh gia (20+ ảnh), Hướng dẫn viên (5+ câu trả lời hay)…' },
         ],
-        link: '/huong-dan-thanh-vien', linkLabel: 'Xem chi tiết cấp bậc & điểm',
+        link: '/huong-dan-thanh-vien', linkLabel: 'Xem chi tiết cấp bậc và điểm',
       },
     ],
     faqs: [
@@ -435,28 +435,28 @@ export const guideSections: GuideSection[] = [
       { q: 'Có xóa được bài đã đăng không?', a: 'Có. Nhấn nút tùy chọn (…) trên bài viết của mình → "Xóa". Bài đã xóa không thể khôi phục.' },
       { q: 'Tại sao điểm không tăng khi đăng nhiều?', a: 'Điểm giảm dần theo số lượng cùng loại để khuyến khích chất lượng. Để tăng nhanh: đa dạng hóa hoạt động như viết đánh giá, đăng ảnh, khám phá địa điểm mới và trả lời câu hỏi.' },
       { q: 'Làm sao chặn người dùng gây phiền?', a: 'Vào trang hồ sơ người đó → nhấn "Chặn". Người bị chặn không xem được bài bạn, không bình luận, không theo dõi. Bạn cũng sẽ không thấy bài của họ.' },
-      { q: 'Bao lâu thì lên cấp "Đại sứ"?', a: 'Cần 200 điểm. Nếu đa dạng đóng góp (đánh giá + chia sẻ + ảnh + khám phá), trung bình 2-3 tháng hoạt động thường xuyên.' },
+      { q: 'Bao lâu thì lên cấp "Đại sứ"?', a: 'Cần 200 điểm. Nếu đa dạng đóng góp (đánh giá, chia sẻ, ảnh và khám phá), trung bình 2–3 tháng hoạt động thường xuyên.' },
     ],
   },
 
   // ═══════════════════════════════════════════════════
-  // 6. TÀI KHOẢN & CÀI ĐẶT
+  // 6. TÀI KHOẢN VÀ CÀI ĐẶT
   // ═══════════════════════════════════════════════════
   {
     id: 'tai-khoan',
     icon: 'user',
-    title: 'Tài khoản & Cài đặt',
-    intro: 'Đăng ký bằng số điện thoại, quản lý hồ sơ, bảo mật, thông báo, và quyền riêng tư — tất cả trong trang Cài đặt.',
+    title: 'Tài khoản và cài đặt',
+    intro: 'Đăng ký bằng số điện thoại, quản lý hồ sơ, bảo mật, thông báo và quyền riêng tư trong trang Cài đặt.',
     topics: [
       {
-        icon: 'sliders', title: 'Đăng ký & Đăng nhập',
-        desc: 'Dùng số điện thoại và mã xác nhận OTP — không cần email, an toàn và nhanh chóng.',
-        steps: ['Nhấn "Đăng nhập" ở góc phải thanh điều hướng', 'Cửa sổ đăng nhập mở ra — nhập số điện thoại (10 số, bắt đầu bằng 0)', 'Nhấn "Gửi mã" — hệ thống gửi mã xác nhận 6 số qua tin nhắn SMS', 'Nhập mã OTP vào 6 ô và nhấn "Xác nhận"', 'Lần đầu: hệ thống tự tạo tài khoản mới. Bạn có thể đặt mật khẩu (hoặc bỏ qua)', 'Lần sau: nhập số điện thoại → OTP → đăng nhập ngay (hoặc dùng mật khẩu nếu đã đặt)'],
+        icon: 'sliders', title: 'Đăng ký và đăng nhập',
+        desc: 'Dùng số điện thoại và mã xác nhận OTP, không cần email.',
+        steps: ['Nhấn "Đăng nhập" ở góc phải thanh điều hướng', 'Cửa sổ đăng nhập mở ra, nhập số điện thoại (10 số, bắt đầu bằng 0)', 'Nhấn "Gửi mã", hệ thống gửi mã xác nhận 6 số qua tin nhắn SMS', 'Nhập mã OTP vào 6 ô và nhấn "Xác nhận"', 'Lần đầu: hệ thống tự tạo tài khoản mới. Bạn có thể đặt mật khẩu (hoặc bỏ qua)', 'Lần sau: nhập số điện thoại → OTP → đăng nhập ngay (hoặc dùng mật khẩu nếu đã đặt)'],
         subtopics: [
           { title: 'Đăng nhập bằng mật khẩu', desc: 'Nếu đã đặt mật khẩu, trên cửa sổ đăng nhập nhấn "Dùng mật khẩu" → nhập số điện thoại và mật khẩu → đăng nhập ngay không cần chờ mã OTP.' },
           { title: 'Quên mật khẩu', desc: 'Dùng OTP để đăng nhập (luôn có sẵn), sau đó vào Cài đặt → Bảo mật để đặt lại mật khẩu.' },
         ],
-        tips: ['OTP có hiệu lực 5 phút. Nếu không nhận được, kiểm tra tin nhắn SMS hoặc thử lại sau 60 giây.', 'Không cần đăng ký riêng — lần đầu nhập số điện thoại chưa có tài khoản, hệ thống tự tạo.'],
+        tips: ['OTP có hiệu lực 5 phút. Nếu không nhận được, kiểm tra tin nhắn SMS hoặc thử lại sau 60 giây.', 'Không cần đăng ký riêng, lần đầu nhập số điện thoại chưa có tài khoản, hệ thống tự tạo.'],
       },
       {
         icon: 'image', title: 'Hồ sơ cá nhân',
@@ -464,7 +464,7 @@ export const guideSections: GuideSection[] = [
         steps: ['Nhấn ảnh đại diện hoặc tên ở góc phải trên → chọn "Cài đặt" (hoặc vào /cai-dat)', 'Mục "Hồ sơ" mở mặc định', 'Nhấn vào ảnh đại diện để tải ảnh mới (JPEG/PNG/WebP, tự động điều chỉnh kích thước)', 'Nhấn vào ảnh bìa để thay đổi', 'Sửa tên hiển thị và tiểu sử → nhấn "Lưu"'],
         subtopics: [
           { title: 'Trang hồ sơ công khai', desc: 'Trang /nguoi-dung/[id] hiển thị hồ sơ công khai: ảnh bìa, ảnh đại diện, tên, cấp bậc, số bài viết, số người theo dõi và danh sách bài viết.' },
-          { title: 'Thanh tiến trình hồ sơ', desc: 'Trên trang hồ sơ của bạn, thanh tiến trình cho biết mức độ hoàn thiện (tên + ảnh đại diện + tiểu sử + 1 bài viết + 1 đánh giá = 20% mỗi mục).' },
+          { title: 'Thanh tiến trình hồ sơ', desc: 'Trên trang hồ sơ của bạn, thanh tiến trình cho biết mức độ hoàn thiện (gồm tên, ảnh đại diện, tiểu sử, 1 bài viết và 1 đánh giá, mỗi mục chiếm 20%).' },
         ],
         link: '/cai-dat', linkLabel: 'Mở Cài đặt',
       },
@@ -490,12 +490,12 @@ export const guideSections: GuideSection[] = [
       {
         icon: 'eye-off', title: 'Vô hiệu hóa tài khoản',
         desc: 'Tạm ngừng sử dụng mà không mất dữ liệu.',
-        steps: ['Vào /cai-dat → mục "Bảo mật" → cuộn xuống phần "Vùng nguy hiểm"', 'Nhấn "Vô hiệu hóa tài khoản"', 'Tài khoản ẩn khỏi cộng đồng, bài viết vẫn giữ, phiên đăng nhập bị thu hồi', 'Khi muốn quay lại: đăng nhập bằng OTP — tài khoản tự động kích hoạt lại'],
+        steps: ['Vào /cai-dat → mục "Bảo mật" → cuộn xuống phần "Vùng nguy hiểm"', 'Nhấn "Vô hiệu hóa tài khoản"', 'Tài khoản ẩn khỏi cộng đồng, bài viết vẫn giữ, phiên đăng nhập bị thu hồi', 'Khi muốn quay lại: đăng nhập bằng OTP, tài khoản tự động kích hoạt lại'],
         warnings: ['Vô hiệu hóa khác với xóa. Vô hiệu hóa là tạm ẩn và có thể kích hoạt lại bất kỳ lúc nào.'],
       },
     ],
     faqs: [
-      { q: 'Dùng email đăng ký được không?', a: 'Không. Hiện tại chỉ hỗ trợ số điện thoại + OTP. Phù hợp với thói quen người dùng Việt Nam.' },
+      { q: 'Dùng email đăng ký được không?', a: 'Không. Hiện tại chỉ hỗ trợ số điện thoại và mã OTP, phù hợp với thói quen người dùng Việt Nam.' },
       { q: 'Đăng nhập trên nhiều thiết bị được không?', a: 'Được. Mỗi thiết bị tạo một phiên riêng. Xem và thu hồi trong Cài đặt → Bảo mật.' },
       { q: 'Quên số điện thoại đã đăng ký thì sao?', a: 'Liên hệ quản trị qua trang Liên hệ để được hỗ trợ xác minh và khôi phục tài khoản.' },
       { q: 'Tài khoản có bị xóa tự động nếu không dùng lâu không?', a: 'Không. Tài khoản tồn tại vĩnh viễn trừ khi bạn chủ động xóa.' },
@@ -534,15 +534,15 @@ export const guideSections: GuideSection[] = [
         desc: 'Chia sẻ bất kỳ trang nào kèm ảnh và mô tả xem trước khi dán liên kết vào Zalo hoặc Facebook.',
         subtopics: [
           { title: 'Chia sẻ địa điểm', desc: 'Trên trang chi tiết, nhấn nút "Chia sẻ" để sao chép liên kết hoặc chia sẻ nhanh trên điện thoại.' },
-          { title: 'Chia sẻ lịch trình', desc: 'Lịch trình công khai có đường dẫn riêng — gửi cho bạn bè để họ xem và tham khảo.' },
-          { title: 'Thêm vào màn hình chính', desc: 'Trên điện thoại: mở menu trình duyệt → chọn "Thêm vào màn hình chính" để mở nhanh vinhlong360 như một ứng dụng.' },
+          { title: 'Chia sẻ lịch trình', desc: 'Lịch trình công khai có đường dẫn riêng, gửi cho bạn bè để họ xem và tham khảo.' },
+          { title: 'Thêm vào màn hình chính', desc: 'Trên điện thoại: mở menu trình duyệt → chọn "Thêm vào màn hình chính" để mở nhanh Vĩnh Long 360 như một ứng dụng.' },
         ],
       },
       {
         icon: 'map', title: 'Tuyến đường gợi ý',
-        desc: 'Các tuyến du lịch biên soạn sẵn — phù hợp cho người đi tự túc bằng xe máy hoặc ô tô.',
+        desc: 'Các tuyến du lịch biên soạn sẵn, phù hợp cho người đi tự túc bằng xe máy hoặc ô tô.',
         steps: ['Truy cập /tuyen-duong', 'Lọc theo khu vực (3 vùng trước 7-2025: Vĩnh Long, Bến Tre, Trà Vinh)', 'Mỗi tuyến gồm tên, thời gian, quãng đường và danh sách điểm dừng', 'Đọc lưu ý di chuyển ở cuối mỗi tuyến', 'Nhấn vào điểm dừng để xem chi tiết hoặc mở trên bản đồ'],
-        tips: ['Tuyến đường mang tính gợi ý — bạn có thể thêm hoặc bớt điểm dừng bằng cách tự tạo lịch trình riêng.'],
+        tips: ['Tuyến đường mang tính gợi ý, bạn có thể thêm hoặc bớt điểm dừng bằng cách tự tạo lịch trình riêng.'],
         seeAlso: [{ href: '#lich-trinh', label: 'Tạo lịch trình tùy chỉnh' }],
         link: '/tuyen-duong', linkLabel: 'Xem tuyến đường',
       },
@@ -552,13 +552,13 @@ export const guideSections: GuideSection[] = [
       },
       {
         icon: 'award', title: 'Hướng dẫn nhanh cho người mới',
-        desc: 'Lần đầu truy cập, hệ thống hiển thị bảng giới thiệu ngắn các tính năng chính. Bảng này chỉ hiện 1 lần — sau đó bạn luôn có thể xem lại tại trang hướng dẫn này.',
+        desc: 'Lần đầu truy cập, hệ thống hiển thị bảng giới thiệu ngắn các tính năng chính. Bảng này chỉ hiện 1 lần, sau đó bạn luôn có thể xem lại tại trang hướng dẫn này.',
       },
     ],
     faqs: [
       { q: 'Hội thoại hỏi đáp có lưu lịch sử không?', a: 'Lịch sử hỏi đáp giữ trong phiên trình duyệt hiện tại. Khi đóng tab hoặc tải lại trang, phiên làm việc sẽ tự làm mới.' },
       { q: 'Có ứng dụng di động không?', a: 'Chưa có ứng dụng riêng. Bạn có thể dùng trực tiếp trên trình duyệt điện thoại và chọn "Thêm vào màn hình chính" để mở nhanh.' },
-      { q: 'Thông tin hỏi đáp có đảm bảo chính xác tuyệt đối không?', a: 'Thông tin được đối chiếu từ cơ sở dữ liệu địa phương. Tuy nhiên giá cả hoặc giờ mở cửa dịp lễ có thể thay đổi — bạn nên xác nhận trực tiếp với cơ sở trước khi đến.' },
+      { q: 'Thông tin hỏi đáp có đảm bảo chính xác tuyệt đối không?', a: 'Thông tin được đối chiếu từ cơ sở dữ liệu địa phương. Tuy nhiên giá cả hoặc giờ mở cửa dịp lễ có thể thay đổi, bạn nên xác nhận trực tiếp với cơ sở trước khi đến.' },
     ],
   },
 
@@ -575,7 +575,7 @@ export const guideSections: GuideSection[] = [
         icon: 'book', title: 'Danh bạ hành chính',
         desc: 'Thông tin liên hệ UBND xã, phường: địa chỉ, số điện thoại, email, website.',
         steps: ['Truy cập /danh-ba', 'Chọn khu vực: Vĩnh Long, Bến Tre, hoặc Trà Vinh (trước 7-2025)', 'Chọn xã, phường từ danh sách chọn', 'Xem thông tin liên hệ: địa chỉ, số điện thoại (nhấn để gọi), email, website', 'Nhấn "Xem trên bản đồ" để mở vị trí'],
-        subtopics: [{ title: 'Báo thông tin sai', desc: 'Nếu phát hiện số điện thoại hoặc địa chỉ sai — nhấn "Báo sai" để gửi yêu cầu cập nhật.' }],
+        subtopics: [{ title: 'Báo thông tin sai', desc: 'Nếu phát hiện số điện thoại hoặc địa chỉ sai, nhấn "Báo sai" để gửi yêu cầu cập nhật.' }],
         warnings: ['Thông tin có thể thay đổi sau khi sáp nhập đơn vị hành chính. Xác nhận trực tiếp nếu cần.'],
         link: '/danh-ba', linkLabel: 'Mở danh bạ',
       },
@@ -602,7 +602,7 @@ export const guideSections: GuideSection[] = [
 
 export const guideTroubleshooting: TroubleshootCategory[] = [
   {
-    icon: 'shield-check', title: 'Đăng nhập & Tài khoản',
+    icon: 'shield-check', title: 'Đăng nhập và tài khoản',
     items: [
       { symptom: 'Không nhận được mã OTP', cause: 'Tin nhắn SMS bị chặn bởi nhà mạng hoặc số điện thoại nhập sai.', fix: ['Kiểm tra lại số điện thoại (10 số, bắt đầu bằng 0)', 'Chờ 60 giây rồi nhấn "Gửi lại mã"', 'Kiểm tra tin nhắn SMS (không phải tin rác)', 'Nếu vẫn không nhận được, thử số điện thoại khác hoặc liên hệ hỗ trợ'] },
       { symptom: 'Đăng nhập bằng mật khẩu bị sai', cause: 'Nhập sai mật khẩu hoặc chưa từng đặt mật khẩu.', fix: ['Dùng OTP để đăng nhập thay thế', 'Sau khi vào, đặt lại mật khẩu trong Cài đặt → Bảo mật'] },
@@ -610,22 +610,22 @@ export const guideTroubleshooting: TroubleshootCategory[] = [
     ],
   },
   {
-    icon: 'map', title: 'Bản đồ & Hiển thị',
+    icon: 'map', title: 'Bản đồ và hiển thị',
     items: [
-      { symptom: 'Bản đồ trắng hoặc không tải', cause: 'Kết nối internet yếu hoặc trình duyệt quá cũ.', fix: ['Kiểm tra kết nối internet', 'Tải lại trang (Ctrl+R hoặc kéo xuống trên điện thoại)', 'Dùng trình duyệt mới (Chrome, Firefox, Safari, Edge phiên bản mới nhất)', 'Tắt VPN nếu đang bật — một số VPN chặn bản đồ nền'] },
-      { symptom: 'Không thấy địa điểm trên bản đồ', cause: 'Địa điểm chưa có tọa độ hoặc đang bị ẩn bởi bộ lọc.', fix: ['Kiểm tra thanh lọc phía trên bản đồ — đảm bảo loại hình đang bật', 'Phóng to khu vực — điểm có thể đang nằm trong cụm điểm gần nhau', 'Địa điểm chưa có tọa độ chỉ hiện trong danh sách, không hiện trên bản đồ'] },
+      { symptom: 'Bản đồ trắng hoặc không tải', cause: 'Kết nối internet yếu hoặc trình duyệt quá cũ.', fix: ['Kiểm tra kết nối internet', 'Tải lại trang (Ctrl+R hoặc kéo xuống trên điện thoại)', 'Dùng trình duyệt mới (Chrome, Firefox, Safari, Edge phiên bản mới nhất)', 'Tắt VPN nếu đang bật, một số VPN chặn bản đồ nền'] },
+      { symptom: 'Không thấy địa điểm trên bản đồ', cause: 'Địa điểm chưa có tọa độ hoặc đang bị ẩn bởi bộ lọc.', fix: ['Kiểm tra thanh lọc phía trên bản đồ, đảm bảo loại hình đang bật', 'Phóng to khu vực, điểm có thể đang nằm trong cụm điểm gần nhau', 'Địa điểm chưa có tọa độ chỉ hiện trong danh sách, không hiện trên bản đồ'] },
     ],
   },
   {
-    icon: 'pencil', title: 'Cộng đồng & Bài viết',
+    icon: 'pencil', title: 'Cộng đồng và bài viết',
     items: [
-      { symptom: 'Không đăng được bài', cause: 'Chưa đăng nhập, bài trống, hoặc vượt 500 ký tự.', fix: ['Đảm bảo đã đăng nhập (nút "Đăng nhập" biến mất khi đã đăng)', 'Kiểm tra bộ đếm ký tự — tối đa 500', 'Nếu đăng ảnh, đợi ảnh tải xong rồi mới nhấn "Đăng"'] },
+      { symptom: 'Không đăng được bài', cause: 'Chưa đăng nhập, bài trống, hoặc vượt 500 ký tự.', fix: ['Đảm bảo đã đăng nhập (nút "Đăng nhập" biến mất khi đã đăng)', 'Kiểm tra bộ đếm ký tự, tối đa 500', 'Nếu đăng ảnh, đợi ảnh tải xong rồi mới nhấn "Đăng"'] },
       { symptom: 'Bài viết bị ẩn sau khi đăng', cause: 'Hệ thống kiểm duyệt phát hiện nội dung vi phạm.', fix: ['Kiểm tra nội dung có từ ngữ không phù hợp', 'Bài quảng cáo thương mại có thể bị ẩn', 'Liên hệ quản trị nếu cho rằng bài bị ẩn nhầm'] },
-      { symptom: 'Không tải ảnh lên được', cause: 'Tệp quá lớn hoặc định dạng không hỗ trợ.', fix: ['Dùng ảnh JPEG, PNG hoặc WebP', 'Ảnh được tự động nén — nếu vẫn lỗi, thử ảnh nhỏ hơn 10MB', 'Kiểm tra kết nối internet ổn định khi tải ảnh'] },
+      { symptom: 'Không tải ảnh lên được', cause: 'Tệp quá lớn hoặc định dạng không hỗ trợ.', fix: ['Dùng ảnh JPEG, PNG hoặc WebP', 'Ảnh được tự động nén, nếu vẫn lỗi, thử ảnh nhỏ hơn 10 MB', 'Kiểm tra kết nối internet ổn định khi tải ảnh'] },
     ],
   },
   {
-    icon: 'sliders', title: 'Hiển thị & Trình duyệt',
+    icon: 'sliders', title: 'Hiển thị và trình duyệt',
     items: [
       { symptom: 'Trang hiển thị lỗi hoặc lệch bố cục', cause: 'Trình duyệt cũ hoặc dữ liệu lưu tạm bị lỗi.', fix: ['Tải lại toàn bộ trang: Ctrl+Shift+R (máy tính) hoặc kéo xuống giữ (điện thoại)', 'Xóa bộ nhớ đệm trình duyệt cho vinhlong360.vn', 'Cập nhật trình duyệt lên phiên bản mới nhất'] },
       { symptom: 'Chế độ tối không được lưu', cause: 'Trình duyệt chặn bộ nhớ cục bộ hoặc đang ở chế độ ẩn danh.', fix: ['Kiểm tra xem có đang ở chế độ duyệt ẩn danh không', 'Cho phép lưu dữ liệu trang web cho vinhlong360.vn trong cài đặt trình duyệt'] },

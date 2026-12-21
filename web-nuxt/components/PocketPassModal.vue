@@ -153,7 +153,7 @@
                     {{ primaryFieldSupportHeadline }}
                   </h3>
                   <p class="emergency-box-subtitle">
-                    Đường dây hỗ trợ khẩn cấp — chạm vào số để gọi.
+                    Đường dây hỗ trợ khẩn cấp, chạm vào số để gọi.
                   </p>
                 </div>
               </div>

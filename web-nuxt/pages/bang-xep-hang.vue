@@ -6,32 +6,21 @@
       <p>Xếp hạng theo điểm đóng góp từ đánh giá, bài viết, ảnh và lượt theo dõi. <NuxtLink to="/huong-dan-thanh-vien" class="bxh-guide-link">Cách tính điểm?</NuxtLink></p>
     </header>
 
-    <!-- 4 Tiers of Honor: Bốn Cấp Bậc Danh Dự Đồng Hành -->
-    <div class="honor-tiers-strip" role="region" aria-label="Bốn cấp bậc danh dự cộng đồng">
-      <div class="honor-tier-item tier-1">
-        <span class="tier-badge"><IconLine name="sprout" aria-hidden="true" /> Khởi hành</span>
-        <span class="tier-range">0 – 19 điểm</span>
-      </div>
-      <div class="honor-tier-item tier-2">
-        <span class="tier-badge"><IconLine name="users" aria-hidden="true" /> Tích cực</span>
-        <span class="tier-range">20 – 79 điểm</span>
-      </div>
-      <div class="honor-tier-item tier-3">
-        <span class="tier-badge"><IconLine name="award" aria-hidden="true" /> Nòng cốt</span>
-        <span class="tier-range">80 – 199 điểm</span>
-      </div>
-      <div class="honor-tier-item tier-4">
-        <span class="tier-badge"><IconLine name="trophy" aria-hidden="true" /> Đại sứ địa phương</span>
-        <span class="tier-range">≥ 200 điểm</span>
-      </div>
-    </div>
-
     <div class="bxh-filters">
-      <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm thành viên…" aria-label="Tìm thành viên" class="bxh-search" />
-      <FilterChips :filters="periodFilters" :model-value="[period]" single-select
-        @update:model-value="v => period = ((v[0] as any) || 'all')" />
-      <FilterChips :filters="categoryFilters" :model-value="[category]" single-select
-        @update:model-value="v => category = ((v[0] as any) || 'total')" />
+      <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm thành viên…" aria-label="Tìm thành viên" class="bxh-search" />
+      <div class="bxh-filter-groups">
+        <div class="bxh-filter-group">
+          <span class="bxh-filter-label">Thời gian</span>
+          <FilterChips :filters="periodFilters" :model-value="[period]" single-select aria-label="Lọc theo thời gian"
+            @update:model-value="v => period = ((v[0] as any) || 'all')" />
+        </div>
+        <span class="bxh-filter-divider" aria-hidden="true"></span>
+        <div class="bxh-filter-group">
+          <span class="bxh-filter-label">Hạng mục</span>
+          <FilterChips :filters="categoryFilters" :model-value="[category]" single-select aria-label="Lọc theo hạng mục"
+            @update:model-value="v => category = ((v[0] as any) || 'total')" />
+        </div>
+      </div>
     </div>
     <div v-if="selfEntry" class="bxh-self">
       Hạng của bạn: <strong>#{{ selfEntry.rank }}</strong> · {{ selfEntry.points }} điểm
@@ -88,8 +77,6 @@
         </li>
       </ol>
 
-      <div v-if="podium.length" class="hairline-phusa" role="presentation" aria-hidden="true"></div>
-
       <ol class="bxh-list" :aria-label="podium.length ? 'Hạng 4 trở đi' : 'Bảng xếp hạng'">
         <li v-for="m in rest" :key="m.id" class="bxh-item" :class="{ 'is-self': m.id === currentUser?.id }">
           <NuxtLink :to="userPath(m.username || m.id)" class="bxh-row">
@@ -107,6 +94,26 @@
         </li>
       </ol>
     </template>
+
+    <!-- 4 Tiers of Honor: Bốn cấp bậc danh dự cộng đồng (placed below rankings) -->
+    <div class="honor-tiers-strip" role="region" aria-label="Bốn cấp bậc danh dự cộng đồng">
+      <div class="honor-tier-item tier-1">
+        <span class="tier-badge"><IconLine name="sprout" aria-hidden="true" /> Khởi hành</span>
+        <span class="tier-range">0 – 19 điểm</span>
+      </div>
+      <div class="honor-tier-item tier-2">
+        <span class="tier-badge"><IconLine name="users" aria-hidden="true" /> Tích cực</span>
+        <span class="tier-range">20 – 79 điểm</span>
+      </div>
+      <div class="honor-tier-item tier-3">
+        <span class="tier-badge"><IconLine name="award" aria-hidden="true" /> Nòng cốt</span>
+        <span class="tier-range">80 – 199 điểm</span>
+      </div>
+      <div class="honor-tier-item tier-4">
+        <span class="tier-badge"><IconLine name="trophy" aria-hidden="true" /> Đại sứ địa phương</span>
+        <span class="tier-range">≥ 200 điểm</span>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -155,20 +162,20 @@ function podiumQuote(m: any): string {
 }
 
 useSeoMeta({
-  title: 'Thành viên tích cực - Bảng xếp hạng - vinhlong360',
-  description: 'Bảng xếp hạng thành viên đóng góp tích cực nhất cộng đồng vinhlong360: đánh giá, bài viết, ảnh và lượt theo dõi.',
-  ogTitle: 'Bảng xếp hạng - vinhlong360',
-  ogDescription: 'Thành viên đóng góp tích cực nhất cộng đồng vinhlong360.',
+  title: 'Thành viên tích cực | Bảng xếp hạng | Vĩnh Long 360',
+  description: 'Bảng xếp hạng thành viên đóng góp tích cực nhất cộng đồng Vĩnh Long 360: đánh giá, bài viết, ảnh và lượt theo dõi.',
+  ogTitle: 'Bảng xếp hạng | Vĩnh Long 360',
+  ogDescription: 'Thành viên đóng góp tích cực nhất cộng đồng Vĩnh Long 360.',
   ogUrl: () => canonicalUrl('/bang-xep-hang'),
   twitterCard: 'summary_large_image',
 })
 
 // Schema graph unified with '@type': 'CollectionPage' and Top Members ItemList
 const leaderboardSchema = computed(() =>
-  buildLeaderboardSchemaGraph({
+  omitGraphFaq(buildLeaderboardSchemaGraph({
     totalCount: leaders.value.length,
     podium: podium.value,
-  })
+  }))
 )
 
 useHead(() => ({
@@ -211,9 +218,15 @@ useHead(() => ({
 }
 .bxh-guide-link:hover { text-decoration-color: var(--color-action); }
 .bxh-guide-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.bxh-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); align-items: center; }
+.bxh-filters { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-4); }
+.bxh-filter-groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.bxh-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.bxh-filter-label { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); white-space: nowrap; }
+.bxh-filter-divider { width: 1px; height: 24px; background: var(--color-border-strong); flex-shrink: 0; }
+@media (max-width: 720px) { .bxh-filter-divider { display: none; } }
 .bxh-search {
-  flex: 1 1 220px;
+  width: 100%;
+  max-width: 360px;
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-input);
@@ -315,7 +328,7 @@ useHead(() => ({
 .bxh-h1 { font-family: var(--font-sans); font-weight: var(--weight-bold); line-height: var(--leading-heading); text-wrap: balance; overflow-wrap: break-word; }
 
 /* ── Bục vinh danh (podium strip) ── */
-.bxh-podium { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; grid-template-columns: repeat(var(--podium-count, 3), 1fr); gap: var(--space-4); align-items: end; }
+.bxh-podium { list-style: none; max-width: 720px; margin: 0 auto var(--space-5); padding: 0; display: grid; grid-template-columns: repeat(var(--podium-count, 3), minmax(0, 1fr)); gap: var(--space-4); align-items: end; }
 .podium-card { position: relative; }
 .podium-link {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-1);
@@ -364,12 +377,6 @@ useHead(() => ({
 .podium-quote {
   font-family: var(--font-sans); font-style: normal; font-size: var(--text-xs);
   color: var(--color-text-muted); line-height: var(--leading-snug); margin-top: var(--space-2);
-}
-
-.hairline-phusa {
-  height: 1px; margin: 0 0 var(--space-5); border-radius: var(--radius-pill);
-  background: var(--color-border);
-  opacity: 1;
 }
 
 @media (max-width: 620px) {

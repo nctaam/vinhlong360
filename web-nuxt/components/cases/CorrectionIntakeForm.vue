@@ -237,7 +237,7 @@ function submit() {
       tabindex="-1"
       data-role="error-summary"
     >
-      <h3>Cần bổ sung trước khi gửi</h3>
+      <h2 class="intake-errors-title">Cần bổ sung trước khi gửi</h2>
       <ul>
         <li v-for="error in errors" :key="error.anchor">
           <a :href="`#${error.anchor}`">{{ error.message }}</a>
@@ -247,11 +247,12 @@ function submit() {
 
     <div
       v-if="serverProblem"
+      id="intake-server-error"
       class="intake-errors"
       role="alert"
       data-role="server-error"
     >
-      <h3>Máy chủ cần bạn kiểm tra lại</h3>
+      <h2 class="intake-errors-title">Máy chủ cần bạn kiểm tra lại</h2>
       <p>Mã lỗi: {{ serverProblem.code }}</p>
       <p>{{ serverProblem.detail }}</p>
       <a v-if="serverErrorAnchor" :href="`#${serverErrorAnchor}`">
@@ -269,12 +270,25 @@ function submit() {
 
       <div class="intake-field">
         <label :for="`item-${index}-field`">Thông tin nào chưa đúng?</label>
-        <select :id="`item-${index}-field`" v-model="item.fieldPath" required>
+        <select
+          :id="`item-${index}-field`"
+          v-model="item.fieldPath"
+          autocomplete="off"
+          required
+          :aria-invalid="hasError(`item-${index}-field`) || undefined"
+          :aria-describedby="hasError(`item-${index}-field`) ? `item-${index}-field-error` : undefined"
+        >
           <option value="" disabled>Chọn thông tin</option>
           <option v-for="choice in FIELD_CHOICES" :key="choice.path" :value="choice.path">
             {{ choice.label }}
           </option>
         </select>
+        <p
+          v-if="hasError(`item-${index}-field`)"
+          :id="`item-${index}-field-error`"
+          class="intake-field-error"
+          role="alert"
+        >{{ errorFor(`item-${index}-field`) }}</p>
       </div>
 
       <!-- Progressive: the value fields appear once the reader has said which
@@ -298,7 +312,10 @@ function submit() {
             v-model="item.reportedValue"
             rows="2"
             maxlength="2000"
+            autocomplete="off"
             :disabled="!item.reportedValueKnown"
+            :aria-invalid="serverErrorAnchor === `item-${index}-reported` || undefined"
+            :aria-describedby="serverErrorAnchor === `item-${index}-reported` ? 'intake-server-error' : undefined"
           />
         </div>
         <div class="intake-field">
@@ -308,6 +325,7 @@ function submit() {
             v-model="item.proposedValue"
             rows="2"
             maxlength="2000"
+            autocomplete="off"
             required
             :aria-invalid="hasError(`item-${index}-proposed`) || undefined"
             :aria-describedby="hasError(`item-${index}-proposed`) ? `item-${index}-proposed-error` : undefined"
@@ -318,6 +336,7 @@ function submit() {
             v-if="hasError(`item-${index}-proposed`)"
             :id="`item-${index}-proposed-error`"
             class="intake-field-error"
+            role="alert"
           >{{ errorFor(`item-${index}-proposed`) }}</p>
         </div>
       </template>
@@ -347,12 +366,30 @@ function submit() {
       <legend>Nhận kết quả (không bắt buộc)</legend>
       <div class="intake-field">
         <label for="optional-phone">Số điện thoại (chỉ để báo kết quả)</label>
-        <input id="optional-phone" v-model="optionalPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32">
+        <input
+          id="optional-phone"
+          v-model="optionalPhone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          maxlength="32"
+          :aria-invalid="hasError('phone-consent') || undefined"
+          :aria-describedby="hasError('phone-consent') ? 'phone-consent-error' : undefined"
+        >
       </div>
       <label v-if="optionalPhone.trim()" id="phone-consent" class="intake-consent">
-        <input v-model="phoneConsent" type="checkbox" @change="emit('phone-consent-changed', phoneConsent)">
+        <input
+          v-model="phoneConsent"
+          type="checkbox"
+          :aria-invalid="hasError('phone-consent') || undefined"
+          :aria-describedby="hasError('phone-consent') ? 'phone-consent-error' : undefined"
+          @change="emit('phone-consent-changed', phoneConsent)"
+        >
         Tôi đồng ý cho {{ PROVINCE_CONFIG.identity.brandName }} dùng số này để báo kết quả yêu cầu, và chỉ việc đó.
       </label>
+      <p v-if="hasError('phone-consent')" id="phone-consent-error" class="intake-field-error" role="alert">
+        {{ errorFor('phone-consent') }}
+      </p>
       <button
         v-if="optionalPhone.trim() && phoneConsent"
         type="button"
@@ -383,6 +420,8 @@ function submit() {
             spellcheck="false"
             maxlength="16"
             :disabled="verificationBusy || !verificationReceipt"
+            :aria-invalid="Boolean(verificationError) || undefined"
+            :aria-describedby="verificationError ? 'verification-code-error' : undefined"
           >
           <button
             type="button"
@@ -402,7 +441,7 @@ function submit() {
           >
             {{ resendIn > 0 ? `Gửi lại mã sau ${resendIn} giây` : 'Gửi lại mã' }}
           </button>
-          <p v-if="verificationError" class="intake-field-error" data-role="verification-error" role="alert">
+          <p v-if="verificationError" id="verification-code-error" class="intake-field-error" data-role="verification-error" role="alert">
             {{ verificationError.detail }}
           </p>
           <p v-if="phoneNeedsVerification && !isCurrentPhoneVerified" class="intake-field-error" data-role="verification-required">
@@ -415,9 +454,17 @@ function submit() {
     <fieldset v-if="handoffDigest" class="intake-handoff" data-role="handoff">
       <legend>Nội dung từ trợ lý Zalo</legend>
       <label id="handoff-confirm" class="intake-consent">
-        <input v-model="handoffConfirmed" type="checkbox">
+        <input
+          v-model="handoffConfirmed"
+          type="checkbox"
+          :aria-invalid="hasError('handoff-confirm') || undefined"
+          :aria-describedby="hasError('handoff-confirm') ? 'handoff-confirm-error' : undefined"
+        >
         Tôi xác nhận nội dung trợ lý ghi lại đúng ý tôi. Chưa xác nhận thì chưa gửi.
       </label>
+      <p v-if="hasError('handoff-confirm')" id="handoff-confirm-error" class="intake-field-error" role="alert">
+        {{ errorFor('handoff-confirm') }}
+      </p>
     </fieldset>
 
     <section
@@ -438,7 +485,7 @@ function submit() {
         </li>
       </ul>
       <p v-if="optionalPhone.trim() && phoneConsent" data-role="review-phone">
-        Báo kết quả về số {{ optionalPhone.trim() }} — và chỉ việc đó.
+        Báo kết quả về số {{ optionalPhone.trim() }}, và chỉ việc đó.
       </p>
       <p v-else data-role="review-no-phone">Không để lại số điện thoại.</p>
       <button type="button" class="btn btn-outline btn-sm" data-role="review-back" @click="reviewing = false">
@@ -490,8 +537,10 @@ function submit() {
   padding: 0.5rem 0 0.5rem 1rem;
   background: transparent;
 }
-.intake-errors h3 {
+.intake-errors-title {
   margin: 0 0 0.4rem;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
 }
 .intake-errors ul {
   margin: 0;
@@ -531,7 +580,7 @@ fieldset {
   font-size: var(--text-xs);
   color: var(--color-error);
 }
-.intake-field textarea[aria-invalid="true"] {
+.intake-field :is(select, input, textarea)[aria-invalid="true"] {
   border-color: var(--color-error);
 }
 .intake-field {

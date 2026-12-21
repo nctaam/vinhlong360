@@ -16,7 +16,7 @@
             type="search"
             enterkeyhint="search"
             class="catalog-search-input"
-            placeholder="Tìm địa điểm, quán ăn, đặc sản, làng nghề…"
+            placeholder="Tìm địa điểm, quán ăn…"
             aria-label="Tìm địa điểm"
             @keyup.enter="applyQueryNow"
           />

@@ -48,6 +48,7 @@ it('returns a successful real modal login to the full safe route captured when i
     global: {
       stubs: {
         IconLine: true,
+        Teleport: { template: '<div><slot /></div>' },
       },
     },
   })

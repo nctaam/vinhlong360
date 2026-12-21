@@ -63,8 +63,3 @@ const bulkModel = computed({
   },
 })
 </script>
-
-<style scoped>
-.rel-type-select { flex: 0 0 130px; }
-.rel-bulk-type-select { max-width: 160px; }
-</style>

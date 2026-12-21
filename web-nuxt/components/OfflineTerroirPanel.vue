@@ -158,7 +158,7 @@ const expanded = ref(true)
 
 const networkText = computed(() => {
   if (effectiveOffline.value) {
-    return 'Mất kết nối Internet · Đang hiển thị bản đồ số & danh bạ cứu hộ từ bộ nhớ đệm an toàn.'
+    return 'Mất kết nối Internet · Đang hiển thị bản đồ và danh bạ cứu hộ đã lưu ngoại tuyến.'
   }
   return 'Thông tin hỗ trợ khẩn cấp dùng được cả khi không có mạng.'
 })

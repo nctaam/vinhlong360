@@ -11,7 +11,7 @@
     <div class="preference-heading">
       <div>
         <p class="preference-kicker">GỢI Ý THEO CÁCH CỦA BẠN</p>
-        <h2>Khu vực &amp; đề xuất</h2>
+        <h2>Khu vực và đề xuất</h2>
       </div>
       <span class="preference-revision">Bạn kiểm soát</span>
     </div>
@@ -180,7 +180,7 @@ const PREFERENCE_REGIONS = [
 
 const PREFERENCE_INTEREST_LABELS: Record<string, string> = {
   food: 'Ẩm thực',
-  local_products: 'Đặc sản & OCOP',
+  local_products: 'Đặc sản và OCOP',
   garden: 'Miệt vườn',
   culture: 'Văn hóa',
   craft: 'Làng nghề',

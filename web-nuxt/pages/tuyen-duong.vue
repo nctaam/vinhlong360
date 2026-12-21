@@ -39,7 +39,6 @@
       <article v-for="r in filtered" :key="r.id" class="route-card" :class="`area-${r.area}`" :aria-label="r.name + ' - ' + r.duration">
         <div :class="['route-header', `area-${r.area}`]">
           <img :src="routeCover(r)" alt="" class="route-thumb" width="64" height="64" loading="lazy" decoding="async" />
-          <span class="route-emoji" aria-hidden="true"><IconLine :name="routeIcon(r)" /></span>
           <div>
             <h2 class="route-name">{{ r.name }}</h2>
           </div>
@@ -280,7 +279,7 @@
                   class="btn btn-outline btn-sm preview-action-btn"
                   @click="closeRoutePreview"
                 >
-                  <IconLine name="compass" /> Mở bản đồ toàn cảnh
+                  <IconLine name="compass" /> Mở trên bản đồ
                 </NuxtLink>
               </div>
             </div>
@@ -416,9 +415,9 @@ onBeforeUnmount(() => {
 
 useSeoMeta({
   ogType: 'website',
-  title: () => pc('seo_title') || 'Tuyến đường gợi ý Vĩnh Long — vinhlong360',
+  title: () => pc('seo_title') || 'Tuyến đường gợi ý Vĩnh Long | Vĩnh Long 360',
   description: () => pc('seo_description') || 'Các tuyến đường tự khám phá qua miệt vườn, làng nghề và văn hóa tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
-  ogTitle: () => pc('og_title') || 'Tuyến đường gợi ý — vinhlong360',
+  ogTitle: () => pc('og_title') || 'Tuyến đường gợi ý | Vĩnh Long 360',
   ogDescription: () => pc('og_description') || 'Tự khám phá Vĩnh Long bằng xe máy hoặc ô tô.',
   ogUrl: () => canonicalUrl('/tuyen-duong'),
   twitterCard: 'summary_large_image',
@@ -426,7 +425,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/tuyen-duong')
-  const schemaGraph = omitGraphBreadcrumb(buildRoutesCatalogSchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildRoutesCatalogSchemaGraph({
     routes: ROUTES.value.map((r: any) => ({
       id: r.id,
       name: r.name,
@@ -438,7 +437,7 @@ useHead(() => {
     })),
     totalCount: ROUTES.value.length,
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

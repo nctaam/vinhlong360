@@ -40,7 +40,7 @@ describe('WardTerroirDigest & 24/7 Emergency Directory Ergonomics (Moc 127)', ()
       expect(wrapper.find('[data-ward-terroir-digest]').exists()).toBe(true)
       expect(wrapper.text()).toContain('Chôm chôm Bình Hòa Phước')
       expect(wrapper.text()).toContain('Nhãn xuồng cơm vàng Cù lao')
-      expect(wrapper.text()).toContain('Sông nước & Cù lao')
+      expect(wrapper.text()).toContain('Sông nước và cù lao')
       expect(wrapper.text()).toContain('phà An Bình')
       expect(wrapper.text()).toContain('0270 3858 113')
       expect(wrapper.find('a[href="tel:02703858113"]').exists()).toBe(true)
@@ -110,7 +110,7 @@ describe('WardTerroirDigest & 24/7 Emergency Directory Ergonomics (Moc 127)', ()
       const bt = await mountDigest({
         place: { id: 'p-ben-tre', name: 'Phường Bến Tre', area: 'ben-tre', legacyArea: 'TP Bến Tre', attributes: {} },
       })
-      expect(bt.text()).toContain('Kẹo dừa & Sản phẩm từ dừa')
+      expect(bt.text()).toContain('Kẹo dừa và sản phẩm từ dừa')
       expect(bt.text()).not.toContain('Kẹo thèo lèo')
 
       const tv = await mountDigest({
@@ -134,7 +134,7 @@ describe('WardTerroirDigest & 24/7 Emergency Directory Ergonomics (Moc 127)', ()
     it('renders 24/7 tourism rescue section with vital contact hotlines', () => {
       const src = readPage('pages/danh-ba.vue')
       expect(src).toContain('data-dir-emergency')
-      expect(src).toContain('Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7')
+      expect(src).toContain('Cứu hộ du lịch và đường dây nóng khẩn cấp 24/7')
       expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
       expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThanOrEqual(3)
       for (const h of PROVINCE_EMERGENCY_HOTLINES) {

@@ -99,10 +99,10 @@ const stripNum = (h: string) => cleanLegalText((h || '').replace(/^\s*\d+\.\s*/,
 
 // Schema graph unified with '@type': 'WebPage' and Privacy Policy FAQs
 const privacySchema = computed(() =>
-  buildPrivacyPolicySchemaGraph({
+  omitGraphFaq(buildPrivacyPolicySchemaGraph({
     title: doc.value.title,
     description: doc.value.seo_description,
-  }),
+  })),
 )
 
 useSeoMeta({

@@ -33,10 +33,10 @@ if (import.meta.server) {
 }
 
 useSeoMeta({
-  title: '404 — Không tìm thấy trang | vinhlong360',
+  title: 'Không tìm thấy trang (404) | Vĩnh Long 360',
   description: 'Trang bạn tìm kiếm không tồn tại hoặc đã được di chuyển trên Cổng thông tin Vĩnh Long 360.',
   robots: 'noindex, nofollow',
-  ogTitle: '404 — Không tìm thấy trang | vinhlong360',
+  ogTitle: 'Không tìm thấy trang (404) | Vĩnh Long 360',
   twitterCard: 'summary_large_image',
 })
 

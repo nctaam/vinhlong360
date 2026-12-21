@@ -1,4 +1,5 @@
 <template>
+  <Teleport to="body">
   <div
     v-if="open"
     ref="modalRef"
@@ -38,7 +39,7 @@
           </div>
           <div>
             <span class="planner-pass-modal__label">Phương thức</span>
-            <strong>Đường bộ &amp; Đò sông</strong>
+            <strong>Đường bộ và đò sông</strong>
           </div>
         </div>
 
@@ -56,7 +57,7 @@
 
         <div class="planner-pass-modal__notice">
           <p>
-            <strong>Cứu hộ &amp; Hỗ trợ địa phương:</strong> {{ supportHeadline }}
+            <strong>Cứu hộ và hỗ trợ địa phương:</strong> {{ supportHeadline }}
           </p>
         </div>
       </div>
@@ -65,7 +66,7 @@
         <span class="sr-only" role="status" aria-live="polite">{{ copied ? 'Đã chép địa chỉ và số điện thoại.' : '' }}</span>
         <button type="button" class="planner-pass-modal__btn-print" @click="copyOfflineText">
           <IconLine name="copy" aria-hidden="true" />
-          <span>{{ copied ? 'Đã chép địa chỉ' : 'Chép địa chỉ & SĐT' }}</span>
+          <span>{{ copied ? 'Đã chép địa chỉ' : 'Chép địa chỉ và SĐT' }}</span>
         </button>
         <button type="button" class="planner-pass-modal__btn-print" @click="printPass">
           <IconLine name="printer" aria-hidden="true" />
@@ -77,6 +78,7 @@
       </div>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -124,7 +126,7 @@ async function copyOfflineText() {
   props.stops.forEach((s, i) => {
     const addr = s.address || s.place_name || PROVINCE_CONFIG.identity.provinceName
     const gps = s.coords ? ` (${s.coords[0].toFixed(5)}, ${s.coords[1].toFixed(5)})` : ''
-    lines.push(`${i + 1}. ${s.time ? `[${s.time}] ` : ''}${s.name} — ${addr}${gps}`)
+    lines.push(`${i + 1}. ${s.time ? `[${s.time}] ` : ''}${s.name}: ${addr}${gps}`)
   })
   lines.push('', `Hỗ trợ: ${supportHeadline}`)
   try {

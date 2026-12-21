@@ -46,11 +46,11 @@
               tier="verified"
               compact
               verified-at="2026-09-13"
-              source-title="Ban biên tập vinhlong360"
+              source-title="Ban biên tập Vĩnh Long 360"
               source-url="/gioi-thieu#ban-bien-tap"
-              byline="Ban biên tập vinhlong360"
+              byline="Ban biên tập Vĩnh Long 360"
             />
-            <span class="thread-author-tag">Ban biên tập vinhlong360</span>
+            <span class="thread-author-tag">Ban biên tập Vĩnh Long 360</span>
           </span>
         </div>
         <time class="thread-time thread-dateline" :datetime="post.created_at">{{ timeAgo(post.created_at) }}</time>
@@ -60,7 +60,7 @@
         <Transition name="menu-pop">
           <div v-if="showMenu" class="thread-menu" role="menu" aria-label="Tùy chọn bài viết" @keydown="onPostMenuKey">
             <button v-if="isOwner" type="button" role="menuitem" @click="$emit('edit', post.id); showMenu = false">Sửa bài</button>
-            <button v-if="isOwner" type="button" role="menuitem" class="menu-danger" @click="confirmDelete">Xoá bài</button>
+            <button v-if="isOwner" type="button" role="menuitem" class="menu-danger" @click="confirmDelete">Xóa bài</button>
             <button v-if="canHide && !isOwner" type="button" role="menuitem" data-post-action="hide" @click="$emit('hide', post.id); showMenu = false">Ẩn bài này</button>
             <button v-if="!isOwner" type="button" role="menuitem" @click="$emit('report', post.id); showMenu = false">Báo cáo</button>
           </div>
@@ -93,7 +93,7 @@
           <span class="tre-head"><span class="emoji-chip" aria-hidden="true"><IconLine name="repeat" /></span> <strong>{{ post.repost.author || 'Người dùng' }}</strong></span>
           <span class="tre-content">{{ post.repost.content }}</span>
         </template>
-        <span v-else class="tre-deleted"><span class="emoji-chip" aria-hidden="true"><IconLine name="repeat" /></span> Bài viết gốc đã bị xoá</span>
+        <span v-else class="tre-deleted"><span class="emoji-chip" aria-hidden="true"><IconLine name="repeat" /></span> Bài viết gốc đã bị xóa</span>
       </NuxtLink>
 
       <div class="thread-actions">
@@ -206,15 +206,15 @@ const { confirmDialog } = useConfirm()
 
 async function confirmDelete() {
   showMenu.value = false
-  const ok = await confirmDialog('Xoá bài viết này? Hành động không thể hoàn tác.', { confirmText: 'Xoá', danger: true })
+  const ok = await confirmDialog('Xóa bài viết này? Hành động không thể hoàn tác.', { confirmText: 'Xóa', danger: true })
   if (ok) emit('delete', props.post.id)
 }
 
 async function sharePost() {
   const url = `${window.location.origin}${postPath(props.post.id)}`
-  const text = props.post.content?.slice(0, 100) || 'Bài viết từ cộng đồng vinhlong360'
+  const text = props.post.content?.slice(0, 100) || 'Bài viết từ cộng đồng Vĩnh Long 360'
   if (navigator.share) {
-    try { await navigator.share({ title: 'vinhlong360', text, url }) } catch {}
+    try { await navigator.share({ title: 'Vĩnh Long 360', text, url }) } catch {}
   } else {
     try {
       await navigator.clipboard.writeText(url)
@@ -239,8 +239,8 @@ const isVerifiedAuthor = computed(() => {
     || props.post?.author_role === 'editorial'
     || props.post?.author_role === 'verified'
     || props.post?.source_mark
-    || (props.post?.display_name || '').toLowerCase().includes('ban biên tập')
-    || (props.post?.author || '').toLowerCase().includes('ban biên tập')
+    || String(props.post?.display_name || '').toLowerCase().includes('ban biên tập')
+    || String(typeof props.post?.author === 'string' ? props.post.author : props.post?.author?.display_name || '').toLowerCase().includes('ban biên tập')
     || (!props.post?.user_id && !props.post?.phone)
   )
 })

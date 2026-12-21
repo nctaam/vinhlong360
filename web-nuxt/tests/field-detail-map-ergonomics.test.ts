@@ -72,9 +72,9 @@ describe('Milestone 137: Field Discovery, Map Ergonomics & Local Terroir Digest'
   })
 
   describe('Bản Đồ Số Thực Địa (pages/ban-do.vue)', () => {
-    it('provides "Bến phà & Đò ngang" quick filter preset with enhanced ferry matching', () => {
+    it('provides "Bến phà và đò ngang" quick filter preset with enhanced ferry matching', () => {
       const src = readFileSync(resolve(root, 'pages/ban-do.vue'), 'utf8')
-      expect(src).toContain("label: 'Bến phà & Đò ngang'")
+      expect(src).toContain("label: 'Bến phà và đò ngang'")
       expect(src).toContain("icon: 'compass'")
       expect(src).toContain("activeWaterPreset.value === 'ferry'")
       expect(src).toContain('cổ chiên')

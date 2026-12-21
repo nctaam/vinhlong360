@@ -115,10 +115,10 @@ function onPhoneConsentChanged(consent: boolean) {
 }
 
 useSeoMeta({
-  title: 'Yêu cầu sửa thông tin | vinhlong360',
-  description: 'Báo thông tin chưa đúng trên vinhlong360 và nhận mã tra cứu tiến trình xử lý.',
+  title: 'Yêu cầu sửa thông tin | Vĩnh Long 360',
+  description: 'Báo thông tin chưa đúng trên Vĩnh Long 360 và nhận mã tra cứu tiến trình xử lý.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Yêu cầu sửa thông tin | vinhlong360',
+  ogTitle: 'Yêu cầu sửa thông tin | Vĩnh Long 360',
   ogUrl: () => canonicalUrl('/yeu-cau/sua-thong-tin'),
   twitterCard: 'summary_large_image',
 })
@@ -251,10 +251,10 @@ useHead(() => ({
 .case-missing {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-5) 0;
+  padding: 0 0 var(--space-5);
   background: transparent;
   border: 0;
-  border-block: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-border);
   border-radius: 0;
 }
 .case-missing p {

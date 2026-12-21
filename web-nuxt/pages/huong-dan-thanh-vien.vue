@@ -6,7 +6,7 @@
       <span class="guide-hero-icon" aria-hidden="true"><IconLine name="award" /></span>
       <div class="guide-hero-copy">
         <h1>Hướng dẫn thành viên</h1>
-        <p>Tìm hiểu hệ thống cấp bậc, điểm danh tiếng và huy hiệu trên vinhlong360.</p>
+        <p>Tìm hiểu hệ thống cấp bậc, điểm danh tiếng và huy hiệu trên Vĩnh Long 360.</p>
       </div>
     </header>
 
@@ -99,7 +99,7 @@ const levels = [
   { level: 1, icon: 'sprout', label: 'Người mới', req: '0 đến 19 điểm' },
   { level: 2, icon: 'users', label: 'Người đóng góp', req: '20 đến 79 điểm' },
   { level: 3, icon: 'star', label: 'Đóng góp tích cực', req: '80 đến 199 điểm' },
-  { level: 4, icon: 'award', label: 'Đại sứ', req: '200+ điểm' },
+  { level: 4, icon: 'award', label: 'Đại sứ', req: 'Từ 200 điểm trở lên' },
 ]
 
 const categories = [
@@ -121,7 +121,7 @@ const badges = [
   { id: 'explorer', icon: 'compass', label: 'Người khám phá', req: '10 địa điểm khác nhau' },
   { id: 'popular', icon: 'heart', label: 'Được yêu thích', req: '20 người theo dõi' },
   { id: 'quality', icon: 'trophy', label: 'Nội dung chất lượng', req: '50 lượt thích' },
-  { id: 'allrounder', icon: 'award', label: 'Đa năng', req: '3+ địa điểm, 5+ đánh giá, 3+ ảnh' },
+  { id: 'allrounder', icon: 'award', label: 'Đa năng', req: 'Từ 3 địa điểm, 5 đánh giá và 3 ảnh trở lên' },
 ]
 
 const tips = [
@@ -134,13 +134,13 @@ const tips = [
 
 <script setup lang="ts">
 // Schema graph unified with '@type': 'WebPage' and Member Guide FAQs
-const guideSchema = computed(() => buildMemberGuideSchemaGraph())
+const guideSchema = computed(() => omitGraphFaq(buildMemberGuideSchemaGraph()))
 
 useSeoMeta({
-  title: 'Hướng dẫn thành viên: Hệ thống cấp bậc & điểm danh tiếng | vinhlong360',
-  description: 'Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng vinhlong360.',
-  ogTitle: 'Hướng dẫn thành viên | vinhlong360',
-  ogDescription: 'Cách tính điểm danh tiếng, cấp bậc và huy hiệu trên vinhlong360.',
+  title: 'Hướng dẫn thành viên: Hệ thống cấp bậc và điểm danh tiếng | Vĩnh Long 360',
+  description: 'Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng Vĩnh Long 360.',
+  ogTitle: 'Hướng dẫn thành viên | Vĩnh Long 360',
+  ogDescription: 'Cách tính điểm danh tiếng, cấp bậc và huy hiệu trên Vĩnh Long 360.',
   ogUrl: () => canonicalUrl('/huong-dan-thanh-vien'),
   twitterCard: 'summary_large_image',
 })

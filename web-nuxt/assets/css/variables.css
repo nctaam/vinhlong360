@@ -6,6 +6,10 @@
 :root {
   color-scheme: light;  /* native UI (thanh cuộn, form, ô chọn) khớp theme sáng */
   /* ── WARM EDITORIAL PARCHMENT PALETTE: warm paper #FAF7F0 + River Teal accent + neutral dark ── */
+  --muted-hc-light: #344440;
+  --ink-tertiary-hc-light: #404044;
+  --muted-hc-dark: #B8B8BD;
+  --ink-tertiary-hc-dark: #B0B0B5;
   --alluvial-paper: #FAF7F0;
   --surface-white: #FFFFFF;
   --mekong-ink: #1C1917;

@@ -28,12 +28,17 @@ describe('Milestone 138: Smart Itinerary Planning & Full SEO/GEO Knowledge Graph
     it('warns about ferry schedules, Thầy Cai waterway, and lunar tide peaks', async () => {
       const wrapper = await mountSuspended(PlannerRiverTransitWarning, {
         props: { stops: mockStops },
-        global: { stubs: { IconLine: true } },
+        global: {
+          stubs: {
+            IconLine: true,
+            Teleport: { template: '<div><slot /></div>' },
+          },
+        },
       })
       wrappers.push(wrapper)
 
       expect(wrapper.find('[data-planner-river-transit]').exists()).toBe(true)
-      expect(wrapper.text()).toContain('Lưu ý đò phà & đường sông')
+      expect(wrapper.text()).toContain('Lưu ý đò phà và đường sông')
       expect(wrapper.text()).toContain('Phà An Bình')
       expect(wrapper.text()).toContain('kênh Thầy Cai')
       expect(wrapper.text()).toContain('triều cường')
@@ -54,7 +59,12 @@ describe('Milestone 138: Smart Itinerary Planning & Full SEO/GEO Knowledge Graph
           title: 'Hành trình Văn hóa & Di sản',
           stops: mockStops,
         },
-        global: { stubs: { IconLine: true } },
+        global: {
+          stubs: {
+            IconLine: true,
+            Teleport: { template: '<div><slot /></div>' },
+          },
+        },
       })
       wrappers.push(wrapper)
 

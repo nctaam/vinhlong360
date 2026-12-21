@@ -34,3 +34,32 @@ def test_itinerary_jsonld_keeps_fixed_detail_url_contract() -> None:
         {"id": "hanh-trinh-a", "title": "Hanh trinh A", "stops": []}, {}
     )
     assert itinerary_ld["url"] == f"{cfg.site_url}/lich-trinh/hanh-trinh-a"
+
+
+def test_entity_jsonld_omits_hidden_faq_and_filters_missing_images(monkeypatch) -> None:
+    cfg = load_province_config()
+    entity = {
+        "id": "lo-gach-mang-thit",
+        "type": "attraction",
+        "name": "Lò gạch Mang Thít",
+        "summary": "Di sản gạch gốm ven sông.",
+        "images": [
+            "/img/entities/khong-ton-tai-v13.webp",
+            "/img/entities/lo-gach-mang-thit.webp",
+        ],
+        "attributes": {
+            "travel_tip": "Nên đi buổi sáng.",
+            "best_time": "Mùa khô.",
+        },
+        "verified": True,
+    }
+    monkeypatch.setattr(seo, "_load_seo_data", lambda: {"entities": [entity], "relationships": []})
+    result = seo.entity_jsonld("lo-gach-mang-thit")
+    assert "@graph" not in result
+    assert result.get("@type") != "FAQPage"
+    images = result.get("image")
+    image_urls = [images] if isinstance(images, str) else [
+        item.get("url") if isinstance(item, dict) else str(item) for item in (images or [])
+    ]
+    assert not any("khong-ton-tai-v13.webp" in u for u in image_urls)
+    assert any(u == f"{cfg.site_url}/img/entities/lo-gach-mang-thit.webp" for u in image_urls)

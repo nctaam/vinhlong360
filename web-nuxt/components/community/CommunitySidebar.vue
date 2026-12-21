@@ -1,9 +1,7 @@
 <template>
   <aside class="threads-sidebar">
     <div class="sidebar-card sidebar-about reveal">
-      <p class="sidebar-kicker">Đôi lời</p>
       <h2 class="sediment-head">Cộng đồng {{ PROVINCE_CONFIG.identity.brandName }}</h2>
-      <p>Nơi chia sẻ nhận xét chuyến đi, đánh giá đặc sản và trao đổi thông tin về {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
       <div class="sidebar-stats">
         <div class="sidebar-stat">
           <span class="stat-num">{{ feedStats.postCount }}</span>
@@ -18,7 +16,6 @@
     </div>
 
     <div v-if="recentMentions.length" class="sidebar-card reveal">
-      <p class="sidebar-kicker">Đang được nhắc tới</p>
       <h2 class="sediment-head">Nhắc tới gần đây</h2>
       <ul class="mention-list">
         <li v-for="m in recentMentions" :key="m.entity_id">
@@ -30,7 +27,6 @@
     </div>
 
     <div v-if="topMembers.length" class="sidebar-card reveal">
-      <p class="sidebar-kicker">Bảng xếp hạng</p>
       <h2 class="sediment-head">Thành viên tích cực</h2>
       <ol class="leaderboard-list">
         <li v-for="(m, i) in topMembers" :key="m.id">
@@ -46,7 +42,6 @@
     </div>
 
     <div v-if="isLoggedIn && suggestedUsers.length" class="sidebar-card reveal">
-      <p class="sidebar-kicker">Gợi ý kết bạn</p>
       <h2 class="sediment-head">Có thể bạn quan tâm</h2>
       <ul class="suggest-list">
         <li v-for="s in suggestedUsers" :key="s.id" class="suggest-row">
@@ -62,7 +57,6 @@
     </div>
 
     <div v-if="trendingTags.length" class="sidebar-card reveal">
-      <p class="sidebar-kicker">Chủ đề đang bàn</p>
       <h2 class="sediment-head">Hashtag thịnh hành</h2>
       <div class="trending-tags">
         <NuxtLink
@@ -119,11 +113,6 @@ defineEmits<{
 .sidebar-card:last-child { border-block-end: 0; }
 .sidebar-card h2 { margin: 0 0 var(--space-3); font-family: var(--font-editorial); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--ink); }
 .sidebar-card p { margin: 0; font-size: var(--text-sm); color: var(--muted); line-height: var(--leading-relaxed); }
-.sidebar-card p.sidebar-kicker {
-  margin: 0 0 var(--space-1); font-family: var(--font-sans); font-style: normal;
-  font-weight: 600; font-size: var(--text-2xs); letter-spacing: var(--tracking-caps);
-  text-transform: uppercase; color: var(--muted);
-}
 
 .sidebar-stats {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;

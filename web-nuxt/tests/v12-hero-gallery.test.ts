@@ -25,7 +25,7 @@ describe('v12.1 simplified homepage hero multi-destination showcase', () => {
   })
 
   it('enforces large hero stage, compact horizontal thumbnail strip, mobile scroll-snap, and zero raw hex', () => {
-    expect(nocturneCss).toContain('min-height: clamp(520px, 68vh, 640px);')
+    expect(nocturneCss).toContain('min-height: clamp(460px, 56vh, 540px);')
     expect(nocturneCss).toContain('.home-hero__rail')
     expect(nocturneCss).toContain('.home-hero__tile')
     expect(nocturneCss).toContain('grid-template-columns: repeat(6, minmax(0, 1fr));')

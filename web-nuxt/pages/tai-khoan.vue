@@ -25,13 +25,8 @@
         <div class="cp-identity">
           <h1 class="cp-name">{{ displayName }}</h1>
           <p v-if="user?.username" class="cp-username">@{{ user.username }}</p>
-          <div class="cp-status-row">
-            <span :class="['cp-pill', hasPassword ? 'ok' : 'warn']">{{ hasPassword ? 'Đã bảo vệ bằng mật khẩu' : 'Cần đặt mật khẩu' }}</span>
-            <span class="cp-pill">Hồ sơ {{ profileCompletion }}%</span>
-          </div>
           <div class="cp-hero-actions">
             <NuxtLink :to="primaryAction.to" class="btn btn-primary btn-sm">{{ primaryAction.label }}</NuxtLink>
-            <NuxtLink to="/cai-dat" class="btn btn-ghost btn-sm">Cài đặt</NuxtLink>
           </div>
         </div>
         <div
@@ -49,7 +44,7 @@
 
       <!-- Traveler Hub Navigation Tabs -->
       <nav class="traveler-hub-tabs" aria-label="Điều hướng tài khoản">
-        <NuxtLink to="/lich-trinh" class="th-tab tab-journeys" aria-label="Chuyến đi & Lịch trình">
+        <NuxtLink to="/lich-trinh" class="th-tab tab-journeys" aria-label="Chuyến đi và lịch trình">
           <IconLine name="map" aria-hidden="true" />
           <span>Hành trình</span>
         </NuxtLink>
@@ -63,9 +58,9 @@
           <span>Đóng góp</span>
           <span v-if="counts.drafts" class="th-badge">{{ counts.drafts }}</span>
         </NuxtLink>
-        <NuxtLink to="/cai-dat" class="th-tab tab-settings" aria-label="Cài đặt tài khoản & Riêng tư">
+        <NuxtLink to="/cai-dat" class="th-tab tab-settings" aria-label="Cài đặt tài khoản và quyền riêng tư">
           <IconLine name="settings" aria-hidden="true" />
-          <span>Cài đặt &amp; Riêng tư</span>
+          <span>Cài đặt và riêng tư</span>
         </NuxtLink>
       </nav>
 
@@ -412,10 +407,10 @@ function actionLabel(a: ActivityItem) {
 }
 
 useSeoMeta({
-  title: 'Tài khoản - vinhlong360',
-  description: 'Quản lý tài khoản, tiến độ hoàn thiện hồ sơ, hoạt động và đóng góp trên vinhlong360.',
-  ogTitle: 'Tài khoản - vinhlong360',
-  ogDescription: 'Quản lý tài khoản trên vinhlong360.',
+  title: 'Tài khoản | Vĩnh Long 360',
+  description: 'Quản lý tài khoản, tiến độ hoàn thiện hồ sơ, hoạt động và đóng góp trên Vĩnh Long 360.',
+  ogTitle: 'Tài khoản | Vĩnh Long 360',
+  ogDescription: 'Quản lý tài khoản trên Vĩnh Long 360.',
   ogUrl: () => canonicalUrl('/tai-khoan'),
   twitterCard: 'summary_large_image',
   robots: 'noindex, nofollow',
@@ -446,10 +441,6 @@ useHead(() => ({
 .cp-kicker { margin: 0 0 .2rem; color: var(--muted); font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .cp-name { margin: 0; font-family: var(--font-editorial); font-weight: 600; font-size: clamp(1.35rem, 2vw, 1.9rem); }
 .cp-username { margin: .15rem 0 0; color: var(--muted); }
-.cp-status-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
-.cp-pill { display: inline-flex; align-items: center; min-height: 28px; padding: .2rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-pill, 999px); font-size: .78rem; color: var(--muted); background: var(--bg-alt); }
-.cp-pill.ok { color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 35%, var(--color-border)); }
-.cp-pill.warn { background: var(--card); color: var(--danger); border-color: rgba(var(--danger-rgb), .3); }
 .cp-hero-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
 .cp-score {
   width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center;

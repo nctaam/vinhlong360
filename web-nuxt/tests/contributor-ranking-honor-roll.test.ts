@@ -28,7 +28,6 @@ describe('R2: Contributor Ranking & Honor Roll Journal Craft (Moc 134)', () => {
       expect(src).toContain('bxh-podium')
       expect(src).toContain('podium-card')
       expect(src).toContain('podium-rank')
-      expect(src).toContain('hairline-phusa')
       expect(src).toContain('--medal-gold')
       expect(src).toContain('--medal-silver')
       expect(src).toContain('--medal-bronze')

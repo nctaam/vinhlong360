@@ -49,10 +49,7 @@
           class="season-item is-peak"
           :style="{ animationDelay: `${i * 50}ms` }"
         >
-          <div class="season-item-head">
-            <span class="season-badge peak">Cao điểm</span>
-          </div>
-          <EntityCard :entity="e" color-recipe="tri-region-v1" />
+          <EntityCard :entity="e" color-recipe="tri-region-v1" surface="home" />
         </div>
       </div>
     </section>
@@ -72,12 +69,7 @@
             class="season-item"
             :style="{ animationDelay: `${i * 50}ms` }"
           >
-            <div class="season-item-head">
-              <span v-if="isPeak(e)" class="season-badge peak">Cao điểm</span>
-              <span v-else class="season-badge">Đang mùa</span>
-            </div>
-
-            <EntityCard :entity="e" color-recipe="tri-region-v1" />
+            <EntityCard :entity="e" color-recipe="tri-region-v1" surface="home" />
           </div>
         </div>
       </section>
@@ -147,7 +139,7 @@
     </section>
 
     <!-- Full grid -->
-    <section v-if="ranked.length" class="block">
+    <section v-if="remainingRanked.length" class="block">
       <div class="sediment-head"><h2>Tất cả đang mùa</h2></div>
       <div class="grid">
         <div
@@ -155,20 +147,16 @@
           class="season-item"
           :style="{ animationDelay: `${Math.min(i, 11) * 50}ms` }"
         >
-          <div class="season-item-head">
-            <span v-if="isPeak(e)" class="season-badge peak">Cao điểm</span>
-            <span v-else-if="isInSeason(e)" class="season-badge">Đang mùa</span>
-          </div>
-          <EntityCard :entity="e" color-recipe="tri-region-v1" />
+          <EntityCard :entity="e" color-recipe="tri-region-v1" surface="home" />
         </div>
       </div>
       <button
-        v-if="visibleCount < ranked.length"
+        v-if="visibleCount < remainingRanked.length"
         type="button"
         class="btn btn-ghost catalog-more"
         @click="visibleCount += PAGE_SIZE"
       >
-        Xem thêm ({{ ranked.length - visibleCount }} còn lại)
+        Xem thêm ({{ remainingRanked.length - visibleCount }} còn lại)
       </button>
     </section>
     <EmptyState
@@ -207,6 +195,7 @@ const SEASON_ICONS = ['droplet', 'leaf', 'leaf', 'sprout', 'sprout', 'sun', 'sun
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { TYPE_META } from '~/composables/useConstants'
+import { trimSeasonEntity } from '~/utils/ssrPayloadTrim'
 
 useReveal()
 const { f: pc } = usePageContent('theo_mua')
@@ -267,6 +256,12 @@ function monthTone(m: number) {
 
 const { data, error: fetchError } = await useAsyncData('season-entities', () =>
   apiFetch<{ entities: Entity[]; total: number }>(`/api/entities?type=${WEDGE_TYPES.join(',')}&limit=500`),
+  {
+    transform: (res) => ({
+      total: Number(res?.total || 0),
+      entities: Array.isArray(res?.entities) ? res.entities.map(trimSeasonEntity) : [],
+    }),
+  },
 )
 
 const wedge = computed(() => data.value?.entities || [])
@@ -287,12 +282,11 @@ const ranked = computed(() =>
 // existing watch(month, ...) above, since month is the only filter here.
 const PAGE_SIZE = 24
 const visibleCount = ref(PAGE_SIZE)
-const visibleRanked = computed(() => ranked.value.slice(0, visibleCount.value))
-
 const inSeasonItems = computed(() => wedge.value.filter((e: Entity) => isInSeason(e)))
 const allPeakItems = computed(() => wedge.value.filter((e: Entity) => isPeak(e)))
 const peakCount = computed(() => allPeakItems.value.length)
 const peakItems = computed(() => allPeakItems.value.slice(0, 4))
+const peakIds = computed(() => new Set(peakItems.value.map((e: Entity) => e.id)))
 
 const typeStats = computed(() =>
   WEDGE_TYPES
@@ -312,10 +306,20 @@ const typeSections = computed(() =>
       label: TYPE_META[t]?.label || t,
       eyebrow: TYPE_EYEBROW[t] || TYPE_META[t]?.label || t,
       desc: TYPE_DESC[t] || '',
-      items: ranked.value.filter((e: Entity) => e.type === t),
+      items: ranked.value.filter((e: Entity) => e.type === t && !peakIds.value.has(e.id)),
     }))
     .filter(c => c.items.length > 0)
 )
+
+const featuredSeasonIds = computed(() => {
+  const ids = new Set(peakIds.value)
+  for (const cat of typeSections.value) {
+    for (const item of cat.items.slice(0, 4)) ids.add(item.id)
+  }
+  return ids
+})
+const remainingRanked = computed(() => ranked.value.filter((e: Entity) => !featuredSeasonIds.value.has(e.id)))
+const visibleRanked = computed(() => remainingRanked.value.slice(0, visibleCount.value))
 
 /* Designed empty-per-type: wedge types that have nothing in season this month. */
 const emptyTypes = computed(() =>
@@ -352,7 +356,7 @@ const seasonalTideCue = computed(() => {
 })
 
 useSeoMeta({
-  title: () => pc('seo_title', `Tháng ${month.value}: đi đâu, ăn gì ở Vĩnh Long — vinhlong360`),
+  title: () => pc('seo_title', `Tháng ${month.value}: đi đâu, ăn gì ở Vĩnh Long | Vĩnh Long 360`),
   description: () => pc('seo_description'),
   ogTitle: () => pc('og_title'),
   ogDescription: () => pc('og_description'),
@@ -362,7 +366,7 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/theo-mua')
-  const schemaGraph = omitGraphBreadcrumb(buildSeasonalitySchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildSeasonalitySchemaGraph({
     month: month.value,
     quarterTag: seasonQuarter.value.tag,
     quarterNote: seasonQuarter.value.note,
@@ -374,7 +378,7 @@ useHead(() => {
       summary: e.summary,
     })),
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

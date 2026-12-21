@@ -13,7 +13,12 @@ afterEach(() => {
 async function mount(props: any) {
   const wrapper = await mountSuspended(PlannerMobilePassModal, {
     props,
-    global: { stubs: { IconLine: true } },
+    global: {
+      stubs: {
+        IconLine: true,
+        Teleport: { template: '<div><slot /></div>' },
+      },
+    },
   })
   wrappers.push(wrapper)
   return wrapper

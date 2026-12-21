@@ -13,7 +13,7 @@ export interface TypeMeta {
 
 export const TYPE_META: Record<string, TypeMeta> = {
   experience: { emoji: '🌾', icon: 'sprout', label: 'Trải nghiệm', cat: 'experience' },
-  product: { emoji: '🍊', icon: 'fruit', label: 'Đặc sản & OCOP', cat: 'product' },
+  product: { emoji: '🍊', icon: 'fruit', label: 'Đặc sản và OCOP', cat: 'product' },
   dish: { emoji: '🍲', icon: 'bowl', label: 'Ẩm thực', cat: 'dish' },
   restaurant: { emoji: '🍽️', icon: 'bowl', label: 'Quán ăn', cat: 'dish' },
   cafe: { emoji: '☕', icon: 'coffee', label: 'Quán cà phê', cat: 'dish' },
@@ -77,11 +77,11 @@ export interface InterestDef {
   relatedRoutes?: string[]
 }
 export const INTEREST_META: Record<string, InterestDef> = {
-  'am-thuc': { emoji: '🍲', icon: 'bowl', label: 'Ẩm thực', description: 'Món ngon địa phương — từ bún nước lèo, bánh xèo đến đặc sản trái cây theo mùa.', types: ['dish', 'product'], relatedRoutes: ['vong-am-thuc-mien-tay'] },
+  'am-thuc': { emoji: '🍲', icon: 'bowl', label: 'Ẩm thực', description: 'Món ngon địa phương, từ bún nước lèo, bánh xèo đến đặc sản trái cây theo mùa.', types: ['dish', 'product'], relatedRoutes: ['vong-am-thuc-mien-tay'] },
   'thien-nhien': { emoji: '🌿', icon: 'leaf', label: 'Thiên nhiên', description: 'Miệt vườn sông nước, cù lao xanh mát, rừng ngập mặn và vườn cây ăn trái.', types: ['nature', 'experience', 'attraction'], relatedRoutes: ['vong-trai-cay-vinh-long', 'vong-mua-nuoc-noi'] },
   'van-hoa': { emoji: '🛕', icon: 'landmark', label: 'Văn hóa', description: 'Di tích lịch sử, chùa Khmer cổ, lễ hội truyền thống và làng nghề địa phương.', types: ['history', 'attraction', 'craft_village', 'event'], relatedRoutes: ['vong-chua-khmer-tra-vinh'] },
-  'lang-nghe': { emoji: '🏺', icon: 'vase', label: 'Làng nghề', description: 'Gốm Mang Thít, kẹo dừa, chiếu lác, bánh tráng — nghề truyền thống hàng trăm năm.', types: ['craft_village', 'organization'], relatedRoutes: ['vong-lang-nghe-mang-thit'] },
-  'mua-sam': { emoji: '🛍️', icon: 'gift', label: 'Mua sắm & OCOP', description: 'Sản phẩm OCOP, đặc sản làm quà, trái cây tươi và hàng thủ công mỹ nghệ.', types: ['product'] },
+  'lang-nghe': { emoji: '🏺', icon: 'vase', label: 'Làng nghề', description: 'Gốm Mang Thít, kẹo dừa, chiếu lác, bánh tráng, nghề truyền thống hàng trăm năm.', types: ['craft_village', 'organization'], relatedRoutes: ['vong-lang-nghe-mang-thit'] },
+  'mua-sam': { emoji: '🛍️', icon: 'gift', label: 'Mua sắm và OCOP', description: 'Sản phẩm OCOP, đặc sản làm quà, trái cây tươi và hàng thủ công mỹ nghệ.', types: ['product'] },
 }
 
 export const CARD_TYPES = ['experience', 'product', 'dish', 'restaurant', 'cafe', 'craft_village', 'attraction', 'accommodation', 'nature', 'history', 'event'] as const

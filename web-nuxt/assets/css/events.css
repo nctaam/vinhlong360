@@ -585,6 +585,21 @@
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
+.event-row-link {
+  color: inherit;
+  text-decoration: none;
+}
+.event-row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.event-row-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
 .event-summary {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
@@ -633,6 +648,8 @@
 
 /* ── ical per-row button (inline, never overlapping thumbnail or text) ── */
 .ical-btn {
+  position: relative;
+  z-index: 2;
   flex-shrink: 0;
   align-self: center;
   background: var(--color-surface);
@@ -910,4 +927,39 @@
   .cal-cell { min-height: 64px; font-size: var(--text-xs); }
   .cal-lunar { font-size: var(--text-2xs); }
   .cal-lunar.lunar-first, .cal-lunar.lunar-mid { font-size: var(--text-2xs); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-row,
+  .now-banner-dot,
+  .ledger-row,
+  .ical-btn,
+  .cal-ev {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .event-row,
+  .lehoi-status,
+  .ledger-status {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .lehoi-status.status-now,
+  .ledger-status.is-now {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
+.page-image-colophon {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
 }

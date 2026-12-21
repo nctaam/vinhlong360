@@ -27,7 +27,7 @@
           </a>
           <a href="#ban-bien-tap" class="about-toc-link">
             <span class="about-toc-num">{{ String((doc.sections?.length || 0) + 1).padStart(2, '0') }}</span>
-            <span>Tôn chỉ &amp; thẩm định</span>
+            <span>Tôn chỉ và thẩm định</span>
           </a>
         </nav>
       </aside>
@@ -52,7 +52,7 @@
               <h2>{{ stripNum(s.heading) }}</h2>
               <blockquote class="pull-quote about-mission-quote">
                 {{ missionQuote }}
-                <cite>Sứ mệnh vinhlong360</cite>
+                <cite>Sứ mệnh Vĩnh Long 360</cite>
               </blockquote>
               <div class="legal-body" v-html="cleanBody(missionRest)"></div>
             </template>
@@ -63,26 +63,26 @@
           </div>
         </article>
 
-        <!-- Ban biên tập & Tôn chỉ biên tập -->
+        <!-- Ban biên tập và Tôn chỉ biên tập -->
         <article id="ban-bien-tap" class="editors-infobox">
           <div class="about-section-content">
-            <h2><IconLine name="shield-check" aria-hidden="true" /> Tôn chỉ biên tập &amp; Phương pháp thẩm định thông tin</h2>
+            <h2><IconLine name="shield-check" aria-hidden="true" /> Tôn chỉ biên tập và phương pháp thẩm định thông tin</h2>
             <div class="legal-body">
-              <p>Nội dung trên vinhlong360 do <strong>Ban biên tập vinhlong360</strong> độc lập xây dựng và quản trị. Chúng tôi theo đuổi sứ mệnh <strong>phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin địa phương, và không làm trung gian thương mại.</p>
+              <p>Nội dung trên Vĩnh Long 360 do <strong>Ban biên tập Vĩnh Long 360</strong> độc lập xây dựng và quản trị. Chúng tôi theo đuổi sứ mệnh <strong>phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin địa phương, và không làm trung gian thương mại.</p>
 
               <h3>1. Quy trình thẩm định dữ liệu 3 tầng</h3>
               <p>Mỗi mục thông tin về di tích, làng nghề, danh nhân và sản phẩm OCOP đều được đối chiếu qua 3 tầng thẩm định độc lập:</p>
               <ul>
-                <li><strong>Tầng 1 (Nguồn thẩm quyền Nhà nước &amp; Pháp lý):</strong> Cổng thông tin điện tử UBND tỉnh và 124 xã, phường mới (<code>.gov.vn</code>), Cục Di sản Văn hóa, hồ sơ xếp hạng di tích lịch sử - văn hóa các cấp và các quyết định công nhận OCOP chính thức.</li>
-                <li><strong>Tầng 2 (Khảo cứu địa chí &amp; Học thuật chuyên sâu):</strong> Tư liệu từ Viện Khoa học Xã hội vùng Nam Bộ, Địa chí Vĩnh Long, công trình nghiên cứu văn hóa dân gian Nam Bộ. Dữ liệu chỉ có một nguồn yếu hoặc không rõ xuất xứ sẽ bị loại bỏ thay vì phỏng đoán.</li>
-                <li><strong>Tầng 3 (Kiểm tra thực tế &amp; Ý kiến người dân địa phương):</strong> Khảo sát trực tiếp của ban biên tập, ghi nhận vị trí thực tế, trao đổi với nghệ nhân, đại diện hợp tác xã và người dân tại xã, phường.</li>
+                <li><strong>Tầng 1 (Nguồn thẩm quyền nhà nước và pháp lý):</strong> Cổng thông tin điện tử UBND tỉnh và 124 xã, phường mới (<code>.gov.vn</code>), Cục Di sản Văn hóa, hồ sơ xếp hạng di tích lịch sử - văn hóa các cấp và các quyết định công nhận OCOP chính thức.</li>
+                <li><strong>Tầng 2 (Khảo cứu địa chí và học thuật chuyên sâu):</strong> Tư liệu từ Viện Khoa học Xã hội vùng Nam Bộ, Địa chí Vĩnh Long, công trình nghiên cứu văn hóa dân gian Nam Bộ. Dữ liệu chỉ có một nguồn yếu hoặc không rõ xuất xứ sẽ bị loại bỏ thay vì phỏng đoán.</li>
+                <li><strong>Tầng 3 (Kiểm tra thực tế và ý kiến người dân địa phương):</strong> Khảo sát trực tiếp của ban biên tập, ghi nhận vị trí thực tế, trao đổi với nghệ nhân, đại diện hợp tác xã và người dân tại xã, phường.</li>
               </ul>
 
-              <h3>2. Minh bạch kiểm tra thực tế &amp; Nhãn nguồn thông tin</h3>
+              <h3>2. Minh bạch kiểm tra thực tế và nhãn nguồn thông tin</h3>
               <p><strong>“Đã kiểm tra thực tế”</strong> chỉ được ghi nhận khi ban biên tập đã khảo sát trực tiếp và xác nhận tình trạng hoạt động. Nhãn <SourceMark tier="official" compact /> chỉ gắn mốc thời gian khi việc kiểm tra đã hoàn tất tại chỗ. Những địa điểm đang chờ xác nhận được ghi rõ là <em>“Chưa kiểm tra trực tiếp”</em>.</p>
               <p>Chính sách dữ liệu trung thực: khi chưa có nguồn xác nhận hoặc dữ liệu thời gian thực, hệ thống tự động ẩn mục còn thiếu thay vì để khung trống hoặc tự điền số liệu ước đoán.</p>
 
-              <h3>3. Tiếp nhận hiệu đính &amp; Trách nhiệm giải trình</h3>
+              <h3>3. Tiếp nhận hiệu đính và trách nhiệm giải trình</h3>
               <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi góp ý qua <NuxtLink to="/yeu-cau/sua-thong-tin">trang yêu cầu sửa thông tin</NuxtLink> để nhận mã biên nhận tra cứu tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink>, người thật trực tiếp tiếp nhận và xử lý, không dùng hệ thống trả lời tự động.</p>
             </div>
           </div>

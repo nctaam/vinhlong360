@@ -56,7 +56,7 @@ describe('Civic Open Heritage API (/api/v1/terroir/*) Integration Test Suite', (
     expect(result.astronomical_tide).toBeDefined()
     expect(['rong', 'kem', 'chuyen']).toContain(result.astronomical_tide.tide_phase)
     expect(typeof result.astronomical_tide.water_level_meters).toBe('number')
-    expect(result.astronomical_tide.folkWisdom).toContain('Nước rong rằm & mùng một')
+    expect(result.astronomical_tide.folkWisdom).toContain('Nước rong rằm và mùng một')
 
     // 2. Seasonal Harvest
     expect(result.seasonal_harvest).toBeDefined()

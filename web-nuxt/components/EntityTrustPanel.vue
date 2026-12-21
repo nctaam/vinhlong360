@@ -5,8 +5,8 @@
       <SourceMark :tier="tier" />
     </div>
     <FreshnessLine :status="freshnessStatus" :updated-label="updatedLabel" />
-    <a v-if="sourceHref" data-source-link :href="sourceHref" target="_blank" rel="noopener nofollow">{{ sourceTitle }}</a>
-    <span v-else data-source-label>{{ sourceTitle }}</span>
+    <a v-if="sourceHref" data-source-link :href="sourceHref" target="_blank" rel="noopener nofollow">{{ displaySourceTitle }}</a>
+    <span v-else data-source-label>{{ displaySourceTitle }}</span>
     <p>{{ note }}</p>
     <dl v-if="conflicts.length" class="entity-trust-panel__conflicts" data-source-conflicts>
       <div v-for="(conflict, index) in conflicts" :key="`${conflict.label}-${index}`">
@@ -37,6 +37,8 @@ const props = withDefaults(defineProps<{
   conflicts: () => [],
 })
 
+const INTERNAL_SOURCE_RE = /auto-learn|auto_learn|seed|import|vinhlong360/i
+
 const sourceHref = computed(() => {
   const raw = props.sourceUrl?.trim()
   if (!raw) return ''
@@ -44,8 +46,21 @@ const sourceHref = computed(() => {
   return safe === '#' ? '' : safe
 })
 
+const displaySourceTitle = computed(() => {
+  const raw = props.sourceTitle?.trim() || ''
+  if (!sourceHref.value && (!raw || INTERNAL_SOURCE_RE.test(raw))) {
+    return 'Đang bổ sung nguồn đối chiếu'
+  }
+  return raw
+})
+
+function sanitizeSourceLabel(label?: string) {
+  const raw = label?.trim() || ''
+  return raw && INTERNAL_SOURCE_RE.test(raw) ? 'Đang bổ sung nguồn đối chiếu' : raw
+}
+
 function conflictText(conflict: DetailTrustConflict) {
-  return [conflict.value, conflict.sourceTitle, conflict.updatedLabel]
+  return [conflict.value, sanitizeSourceLabel(conflict.sourceTitle), conflict.updatedLabel]
     .map(value => value?.trim())
     .filter(Boolean)
     .join(' · ')

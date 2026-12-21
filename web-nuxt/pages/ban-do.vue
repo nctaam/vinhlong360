@@ -52,7 +52,7 @@
               <span>{{ preset.label }}</span>
             </button>
           </div>
-          <div class="map-field-actions" role="group" aria-label="Thao tác một tay & tương phản ngoài trời">
+          <div class="map-field-actions" role="group" aria-label="Thao tác một tay và tương phản ngoài trời">
             <button
               type="button"
               class="map-zoom-btn"
@@ -173,6 +173,7 @@ import { normalizeCoords } from '~/composables/useCoords'
 import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
 import { PROVINCE_CONFIG, PROVINCE_MAP_CENTER, PROVINCE_MAP_ZOOM } from '~/utils/provinceConfig'
 import { viewportTileBounds } from '~/utils/publicStateUrl'
+import { trimMapPin } from '~/utils/ssrPayloadTrim'
 
 type MapListResult = Entity & {
   lat?: number | string
@@ -220,12 +221,12 @@ const activeWaterPreset = ref<'all' | 'river' | 'pottery' | 'ferry'>('all')
 
 const primaryPresetLabel = PROVINCE_CONFIG.identity.slug === 'vinhlong360'
   ? 'Lò gốm Mang Thít'
-  : (PROVINCE_CONFIG.areas.items[0]?.hub || 'Điểm di sản & Làng nghề')
+  : (PROVINCE_CONFIG.areas.items[0]?.hub || 'Điểm di sản và làng nghề')
 
 const quickWaterPresets = [
-  { id: 'river' as const, label: 'Cù lao & Ven sông', icon: 'droplet' },
+  { id: 'river' as const, label: 'Cù lao và ven sông', icon: 'droplet' },
   { id: 'pottery' as const, label: primaryPresetLabel, icon: 'flame' },
-  { id: 'ferry' as const, label: 'Bến phà & Đò ngang', icon: 'compass' },
+  { id: 'ferry' as const, label: 'Bến phà và đò ngang', icon: 'compass' },
 ]
 
 function toggleWaterPreset(presetId: 'river' | 'pottery' | 'ferry') {
@@ -324,7 +325,10 @@ const mapPinApiPath = computed(() => {
 const mapAsyncData = useAsyncData(
   computed(() => `map-pins-${activeTypeQuery.value || 'all'}-${areaQuery.value || 'all'}`),
   () => apiFetch<MapPin[]>(mapPinApiPath.value),
-  { watch: [mapPinApiPath] },
+  {
+    watch: [mapPinApiPath],
+    transform: (pins) => Array.isArray(pins) ? pins.map(trimMapPin) : [],
+  },
 )
 const { data, error: fetchError, status, refresh } = mapAsyncData
 const retryData = () => refresh()
@@ -427,9 +431,9 @@ const mapPageDesc = `Bản đồ và danh sách địa chỉ điểm du lịch, 
 
 useSeoMeta({
   ogType: 'website',
-  title: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.provinceName} — ${PROVINCE_CONFIG.identity.brandName}`,
+  title: `Bản đồ du lịch ${PROVINCE_CONFIG.identity.provinceName} | ${PROVINCE_CONFIG.identity.brandName}`,
   description: mapPageDesc,
-  ogTitle: `Bản đồ du lịch — ${PROVINCE_CONFIG.identity.brandName}`,
+  ogTitle: `Bản đồ du lịch | ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: 'Khám phá vị trí và đối chiếu địa chỉ trên danh sách luôn khả dụng.',
   ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/ban-do'),
@@ -481,6 +485,14 @@ useHead(() => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+@media (min-width: 1200px) {
+  .controls.map-filters :deep(.fc-row) {
+    gap: var(--space-1);
+  }
+  .controls.map-filters :deep(.chip) {
+    padding-inline: var(--space-2h, 10px);
+  }
 }
 .page :deep(.map-list-surface__map-pane) {
   min-height: 560px;

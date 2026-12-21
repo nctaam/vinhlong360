@@ -4,7 +4,7 @@
 
     <header class="lvn-head">
       <h1>{{ pc('hero_title', 'Lịch vạn niên') }}</h1>
-      <p class="lvn-lede">{{ pc('hero_subtitle', 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí. Toàn bộ con số trên trang được tính tại chỗ theo thuật toán thiên văn, không tra bảng chép sẵn.') }}</p>
+      <p class="lvn-lede">{{ pc('hero_subtitle', 'Đối chiếu dương lịch, âm lịch Việt Nam (UTC+7), can chi và tiết khí theo thuật toán thiên văn.') }}</p>
     </header>
 
     <ClientOnly>
@@ -123,6 +123,8 @@
                     :aria-selected="cell ? cell.isSelected : undefined"
                     :aria-label="cell ? cell.label : undefined"
                     @click="cell && selectJdn(cell.jdn)"
+                    @keydown.enter.prevent="cell && selectJdn(cell.jdn)"
+                    @keydown.space.prevent="cell && selectJdn(cell.jdn)"
                   >
                     <template v-if="cell">
                       <span class="lvn-num">{{ cell.day }}</span>
@@ -692,13 +694,13 @@ const lvnSchema = computed(() => {
   ]
   const faqNode = buildFaqPageSchema(faqItems, `${pageUrl}#faq`)
 
-  return buildUnifiedSchemaGraph([
+  return omitGraphFaq(buildUnifiedSchemaGraph([
     buildWebSiteSchema(),
     buildOrganizationSchema(),
     webpageNode,
     appNode,
     faqNode,
-  ])
+  ]))
 })
 
 // --- SEO -------------------------------------------------------------------

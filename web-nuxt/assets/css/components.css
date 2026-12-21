@@ -116,7 +116,7 @@
 
 .link-btn { background: none; border: none; padding: 0; color: var(--color-action); cursor: pointer; font: inherit; text-decoration: underline; }
 .link-btn:hover { color: var(--color-action-hover); }
-.link-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+.link-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 
 .btn-sm { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); min-height: 44px; }
 .btn-icon { padding: 0; border-radius: 50%; inline-size: var(--touch-min); block-size: var(--touch-min); min-inline-size: var(--touch-min); min-block-size: var(--touch-min); display: inline-flex; align-items: center; justify-content: center; }

@@ -34,7 +34,7 @@
         @keydown.enter.prevent="pickNode(pt.id)"
         @keydown.space.prevent="pickNode(pt.id)"
       >
-        <circle :cx="pt.x" :cy="pt.y" r="27" fill="transparent" />
+        <circle :cx="pt.x" :cy="pt.y" r="34" fill="transparent" />
         <circle v-if="selectedId === pt.id" :cx="pt.x" :cy="pt.y" r="15" class="node-ring" />
         <circle :cx="pt.x" :cy="pt.y" r="11" :class="pt.isFood ? 'ps-green' : 'node-visit'" />
         <text :x="pt.x" :y="pt.y + 4" text-anchor="middle" class="node-num">{{ idx + 1 }}</text>
@@ -79,7 +79,7 @@ const nodes = computed(() => {
       id: s.id,
       name: s.name,
       x: Math.round(36 + (i / Math.max(1, list.length - 1)) * 288),
-      y: Math.round(92 + Math.sin(i * 1.15) * 42),
+      y: Math.round(92 + Math.sin(i * 1.15) * 38),
       isFood: s.type === 'dish' || s.type === 'restaurant',
       stop: s,
     }))
@@ -95,8 +95,8 @@ const nodes = computed(() => {
 
   return list.map((s, i) => {
     const c = s.coords
-    const x = c ? Math.round(32 + ((c[1] - minLng) / spanLng) * 296) : Math.round(32 + (i / Math.max(1, list.length - 1)) * 296)
-    const y = c ? Math.round(154 - ((c[0] - minLat) / spanLat) * 118) : 92
+    const x = c ? Math.round(36 + ((c[1] - minLng) / spanLng) * 288) : Math.round(36 + (i / Math.max(1, list.length - 1)) * 288)
+    const y = c ? Math.round(148 - ((c[0] - minLat) / spanLat) * 110) : 92
     return {
       id: s.id,
       name: s.name,

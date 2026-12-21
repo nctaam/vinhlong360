@@ -14,7 +14,7 @@
     <li class="planner-step-sep" aria-hidden="true"></li>
     <li :class="['planner-step', 'planner-wizard-step', { active: currentStep === 3, done: currentStep === 3 && stopCount >= 2 }]">
       <button type="button" class="planner-step-btn" :aria-current="currentStep === 3 ? 'step' : undefined" @click="$emit('select-step', 3)" @keydown.space.prevent="$emit('select-step', 3)">
-        <span class="step-dot" aria-hidden="true">3</span><span class="step-label">Xem &amp; lưu</span>
+        <span class="step-dot" aria-hidden="true">3</span><span class="step-label">Xem và lưu</span>
       </button>
     </li>
   </ol>

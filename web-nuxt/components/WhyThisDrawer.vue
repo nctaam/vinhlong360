@@ -50,7 +50,7 @@
 
           <div class="disclosure-primary-wrap">
             <NuxtLink class="disclosure-primary" :to="preferenceHref" data-action="open-preferences" @click="emit('open-preferences')">
-              Mở thiết lập khu vực & đề xuất
+              Mở thiết lập khu vực và đề xuất
               <IconLine name="sliders" aria-hidden="true" />
             </NuxtLink>
           </div>

@@ -355,22 +355,22 @@ const interestCrossLinks = computed(() => [
 ])
 
 useSeoMeta({
-  title: `${interestMeta.value.label} — Khám phá Vĩnh Long — vinhlong360`,
+  title: `${interestMeta.value.label} | Khám phá Vĩnh Long | Vĩnh Long 360`,
   description: interestMeta.value.description,
-  ogTitle: `${interestMeta.value.label} — vinhlong360`,
+  ogTitle: `${interestMeta.value.label} | Vĩnh Long 360`,
   ogDescription: interestMeta.value.description,
   ogUrl: () => canonicalUrl(`/kham-pha/${interest}`),
   twitterCard: 'summary_large_image',
 })
 
 const interestSchema = computed(() =>
-  buildInterestCategorySchemaGraph({
+  omitGraphFaq(buildInterestCategorySchemaGraph({
     interestKey: interest,
-    title: `${interestMeta.value.label} — Khám phá Vĩnh Long`,
+    title: `${interestMeta.value.label} | Khám phá Vĩnh Long`,
     description: interestMeta.value.description,
     totalCount: total.value || entities.value.length,
     items: entities.value,
-  }),
+  })),
 )
 
 useHead(() => ({

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-cai-dat-danh-muc">
     <div class="admin-head-row">
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
@@ -46,23 +46,3 @@ async function reload() {
 }
 onMounted(reload)
 </script>
-
-<style scoped>
-.cs-help {
-  max-width: 640px; margin-bottom: var(--space-5); padding: var(--space-4);
-  background: rgba(var(--color-brand-rgb),.04); border: .5px solid var(--line); border-radius: var(--radius-surface);
-  font-size: .82rem; color: var(--muted); line-height: 1.6; overflow-wrap: break-word;
-}
-.cs-help p { margin: 0 0 var(--space-2); }
-.cs-help p:last-child { margin-bottom: 0; }
-.cs-help pre {
-  margin: 0 0 var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control);
-  background: var(--bg); border: .5px solid var(--line);
-  font-family: var(--font-mono); font-size: .78rem; line-height: 1.5; color: var(--ink);
-  overflow-x: auto;
-}
-.cs-help-keys { overflow-wrap: break-word; }
-.cs-help-keys code { font-family: var(--font-mono); font-size: .75rem; color: var(--color-brand); }
-.cs-skel-tall { height: 120px; }
-.dark .cs-help { background: rgba(var(--color-brand-rgb),.08); }
-</style>

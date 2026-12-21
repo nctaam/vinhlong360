@@ -62,6 +62,7 @@ function mountAdminLayout() {
     global: {
       stubs: {
         ClientOnly: { template: '<div><slot /></div>' },
+        Teleport: { template: '<div><slot /></div>' },
         LazyCommandPalette: CommandPalette,
       },
     },

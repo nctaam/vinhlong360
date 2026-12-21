@@ -12,10 +12,10 @@ export interface GazetteerEntry {
 export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'craft-mangthit-pottery',
-    name: 'Xưởng Gốm Đỏ Mỹ Phước — Làng nghề Gốm Đỏ Mang Thít',
-    lead: 'Nghệ nhân Sáu Hưng & HTX Gốm Đỏ Mỹ Phước',
+    name: 'Xưởng Gốm Đỏ Mỹ Phước: Làng nghề Gốm Đỏ Mang Thít',
+    lead: 'Nghệ nhân Sáu Hưng và HTX Gốm Đỏ Mỹ Phước',
     locality: 'Xã Nhơn Phú, tỉnh Vĩnh Long',
-    address: 'Dọc tuyến ĐT 902 & Kênh Thầy Cai',
+    address: 'Dọc tuyến ĐT 902 và Kênh Thầy Cai',
     phone: '0270 3842 168',
     notes: 'Di sản Đương đại Mang Thít với hàng ngàn lò gạch hình tháp nung trấu truyền thống trên 100 năm.',
     tag: 'Gốm đỏ Mang Thít',
@@ -23,7 +23,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'craft-nonla-longho',
     name: 'Làng nghề Chằm nón lá Long Phước',
-    lead: 'Cô Ba Huệ — Tổ hợp tác Nón lá Đồng Phước',
+    lead: 'Cô Ba Huệ, Tổ hợp tác Nón lá Đồng Phước',
     locality: 'Phường Long Hồ, tỉnh Vĩnh Long',
     address: 'Ấp Phước Trinh, Phường Long Hồ (xã Long Phước trước 07/2025)',
     phone: '0270 3854 229',
@@ -32,7 +32,7 @@ export const craftArtisans: GazetteerEntry[] = [
   },
   {
     id: 'craft-lucbinh-ngaitu',
-    name: 'HTX Thủ công Mỹ nghệ Lục bình Ngãi Tứ & Tam Bình',
+    name: 'HTX Thủ công Mỹ nghệ Lục bình Ngãi Tứ và Tam Bình',
     lead: 'Nghệ nhân Đan thảm Lục bình Ngãi Tứ',
     locality: 'Xã Ngãi Tứ, tỉnh Vĩnh Long',
     address: 'Tuyến Kênh Xáng, Xã Ngãi Tứ',
@@ -43,7 +43,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'craft-banhtrang-lucsi',
     name: 'HTX Bánh tráng Cù lao Mây Lục Sĩ Thành (OCOP 3 sao)',
-    lead: 'Ông Lương Văn Thông — Giám đốc HTX Bánh tráng Cù lao Mây',
+    lead: 'Ông Lương Văn Thông, Giám đốc HTX Bánh tráng Cù lao Mây',
     locality: 'Xã Lục Sĩ Thành, tỉnh Vĩnh Long',
     address: 'Ấp Tân Thạnh, Xã Lục Sĩ Thành, Cù lao Mây',
     phone: '0270 3772 135',
@@ -62,7 +62,7 @@ export const craftArtisans: GazetteerEntry[] = [
   },
   {
     id: 'craft-bakhanh-food',
-    name: 'Cơ sở Sản xuất Bún tươi & Bánh phở Ba Khánh',
+    name: 'Cơ sở Sản xuất Bún tươi và Bánh phở Ba Khánh',
     lead: 'Doanh nghiệp Thực phẩm Truyền thống Ba Khánh',
     locality: 'Phường Long Châu, tỉnh Vĩnh Long',
     address: '24D Tân Quới Tây, Phường Long Châu (Phường Trường An trước 07/2025)',
@@ -113,7 +113,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-cai-ngang-tambinh',
     name: 'Khu Di tích Lịch sử Cách mạng Căn cứ Cái Ngang',
-    lead: 'Bảo tàng Tỉnh Vĩnh Long quản lý & hướng dẫn thuyết minh',
+    lead: 'Bảo tàng Tỉnh Vĩnh Long quản lý và hướng dẫn thuyết minh',
     locality: 'Xã Cái Ngang, tỉnh Vĩnh Long',
     address: 'Ấp 4, Xã Cái Ngang (xã Phú Lộc trước 07/2025; liên hệ Bảo tàng: Số 1 Phan Bội Châu, Phường Long Châu)',
     phone: '0270 3823 181',
@@ -163,7 +163,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-tran-dai-nghia-tambinh',
     name: 'Khu Lưu niệm Giáo sư, Viện sĩ Trần Đại Nghĩa',
-    lead: 'Bảo tàng Tỉnh Vĩnh Long quản lý & thuyết minh',
+    lead: 'Bảo tàng Tỉnh Vĩnh Long quản lý và thuyết minh',
     locality: 'Phường Tam Bình, tỉnh Vĩnh Long',
     address: 'Ấp Mỹ Phú 1, Phường Tam Bình (xã Tường Lộc trước 07/2025; liên hệ Bảo tàng: Số 1 Phan Bội Châu, Phường Long Châu)',
     phone: '0270 3823 181',
@@ -182,7 +182,7 @@ export const craftArtisans: GazetteerEntry[] = [
   },
   {
     id: 'craft-banhphong-sondoc',
-    name: 'HTX Bánh phồng Sơn Đốc (Di sản Văn hóa Phi vật thể Quốc gia & OCOP 3 sao)',
+    name: 'HTX Bánh phồng Sơn Đốc (Di sản Văn hóa Phi vật thể Quốc gia và OCOP 3 sao)',
     lead: 'Ban Giám đốc Hợp tác xã Bánh phồng Sơn Đốc',
     locality: 'Xã Hưng Nhượng, tỉnh Vĩnh Long',
     address: 'Ngã ba Sơn Đốc, Ấp 1, Xã Hưng Nhượng (vùng Giồng Trôm trước 07/2025)',
@@ -193,7 +193,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'craft-banhtet-tracuon-haily',
     name: 'Cơ sở Bánh tét Trà Cuôn Hai Lý (OCOP 3 sao, 4 sao)',
-    lead: 'Bà Thạch Thị Lý & Cơ sở Bánh tét Hai Lý',
+    lead: 'Bà Thạch Thị Lý và Cơ sở Bánh tét Hai Lý',
     locality: 'Xã Kim Hòa, tỉnh Vĩnh Long',
     address: 'Ấp Trà Cuôn, Xã Kim Hòa (Quốc lộ 53, vùng Cầu Ngang trước 07/2025)',
     phone: '0913 826 002',
@@ -215,14 +215,14 @@ export const craftArtisans: GazetteerEntry[] = [
     name: 'Tổ đình Chùa Phước Hậu (Vườn Kinh bằng đá)',
     lead: 'Ban Trụ trì Tổ đình Phước Hậu',
     locality: 'Xã Ngãi Tứ, tỉnh Vĩnh Long',
-    address: 'Ấp Đông Hậu, Xã Ngãi Tứ (ven sông Hậu & QL54)',
+    address: 'Ấp Đông Hậu, Xã Ngãi Tứ (ven sông Hậu và QL54)',
     phone: '0984 232 821',
     notes: 'Di tích Lịch sử Cách mạng cấp Quốc gia, có Vườn kinh Pháp Cú khắc trên 213 phiến đá xếp hình 8 lá bồ đề Bát Chánh Đạo.',
     tag: 'Di tích Quốc gia',
   },
   {
     id: 'heritage-con-phung-bentre',
-    name: 'Khu Du lịch Sinh thái & Di tích Cồn Phụng (Khu vực Bến Tre)',
+    name: 'Khu Du lịch Sinh thái và Di tích Cồn Phụng (Khu vực Bến Tre)',
     lead: 'Phòng Điều hành Du lịch Cồn Phụng',
     locality: 'Phường Phú Túc, tỉnh Vĩnh Long',
     address: 'Ấp 10, Phường Phú Túc (xã Tân Thạch trước 07/2025, chân cầu Rạch Miễu)',
@@ -243,7 +243,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-van-thanh-mieu-vinhlong',
     name: 'Văn Thánh Miếu Vĩnh Long (Di tích Lịch sử - Văn hóa Quốc gia)',
-    lead: 'Bảo tàng Tỉnh Vĩnh Long & Ban Quản trị Văn Thánh Miếu',
+    lead: 'Bảo tàng Tỉnh Vĩnh Long và Ban Quản trị Văn Thánh Miếu',
     locality: 'Phường Phước Hậu, tỉnh Vĩnh Long',
     address: 'Đường Trần Phú, Phường Phước Hậu (Phường 4 trước 07/2025, ven sông Long Hồ)',
     phone: '0270 3823 181',
@@ -256,7 +256,7 @@ export const orchardOwners: GazetteerEntry[] = [
   {
     id: 'orchard-cocohome-anbinh',
     name: 'Nhà dừa CocoHome Cù lao An Bình',
-    lead: 'Khu Trải nghiệm Sinh thái & Homestay CocoHome',
+    lead: 'Khu Trải nghiệm Sinh thái và Homestay CocoHome',
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
     address: '203A/12 Tổ 10, Ấp Hòa Quí, Xã An Bình (xã Hòa Ninh trước 07/2025), Cù lao An Bình',
     phone: '0270 3505 356',
@@ -265,7 +265,7 @@ export const orchardOwners: GazetteerEntry[] = [
   },
   {
     id: 'orchard-vinhsang-ecotour',
-    name: 'Khu Du lịch Sinh thái & Vườn trái cây Vinh Sang',
+    name: 'Khu Du lịch Sinh thái và Vườn trái cây Vinh Sang',
     lead: 'Công ty Cổ phần Du lịch Vinh Sang',
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
     address: 'Tổ 14, Ấp An Thuận, Xã An Bình, Cù lao An Bình',
@@ -276,7 +276,7 @@ export const orchardOwners: GazetteerEntry[] = [
   {
     id: 'orchard-buoinamroi-myhoa',
     name: 'Vườn Bưởi Năm Roi Hoàng Gia Mỹ Hòa (Chỉ dẫn Địa lý PGI)',
-    lead: 'Ông Hai Sáng — HTX Bưởi Năm Roi Mỹ Hòa',
+    lead: 'Ông Hai Sáng, HTX Bưởi Năm Roi Mỹ Hòa',
     locality: 'Phường Cái Vồn, tỉnh Vĩnh Long',
     address: 'Cù lao Mỹ Hòa, Phường Cái Vồn (xã Mỹ Hòa trước 07/2025)',
     phone: '0270 3851 123',
@@ -285,8 +285,8 @@ export const orchardOwners: GazetteerEntry[] = [
   },
   {
     id: 'orchard-saurieng-quoithien',
-    name: 'Vườn Sầu riêng Ri6 Quới Thiện & Cù lao Dài',
-    lead: 'Nhà vườn Sáu Ri & Tổ hợp tác Trái cây Quới Thiện',
+    name: 'Vườn Sầu riêng Ri6 Quới Thiện và Cù lao Dài',
+    lead: 'Nhà vườn Sáu Ri và Tổ hợp tác Trái cây Quới Thiện',
     locality: 'Xã Quới Thiện, tỉnh Vĩnh Long',
     address: 'Cù lao Dài, Xã Quới Thiện',
     phone: '0270 3829 456',
@@ -295,8 +295,8 @@ export const orchardOwners: GazetteerEntry[] = [
   },
   {
     id: 'orchard-chomchom-anbinh',
-    name: 'Vườn Sinh thái Chôm chôm & Nhãn xuồng Cù lao An Bình',
-    lead: 'Nhà vườn Út Trinh & Vườn sinh thái Năm Nhàn',
+    name: 'Vườn Sinh thái Chôm chôm và Nhãn xuồng Cù lao An Bình',
+    lead: 'Nhà vườn Út Trinh và Vườn sinh thái Năm Nhàn',
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
     address: 'Cù lao An Bình, Xã An Bình',
     phone: '0914 243 252',
@@ -305,8 +305,8 @@ export const orchardOwners: GazetteerEntry[] = [
   },
   {
     id: 'orchard-camsanh-tambinh',
-    name: 'Vườn Cam sành Tam Bình & Bình Tân',
-    lead: 'HTX Cam sành Khánh Hòa — Tam Bình',
+    name: 'Vườn Cam sành Tam Bình và Bình Tân',
+    lead: 'HTX Cam sành Khánh Hòa, Tam Bình',
     locality: 'Xã Cái Ngang, tỉnh Vĩnh Long',
     address: 'Dọc sông Mang Thít, Xã Cái Ngang (xã Hậu Lộc trước 07/2025)',
     phone: '0270 3721 890',
@@ -339,16 +339,16 @@ export const boatPiers: GazetteerEntry[] = [
   {
     id: 'pier-ferry-dinhkhao',
     name: 'Bến Phà Đình Khao (Quốc lộ 57)',
-    lead: 'Cụm Bến phà Đình Khao — Cục Đường bộ IV',
+    lead: 'Cụm Bến phà Đình Khao, Cục Đường bộ IV',
     locality: 'Phường Thanh Đức, tỉnh Vĩnh Long',
     address: 'Đầu bến vượt sông Cổ Chiên, QL57, Phường Thanh Đức',
     phone: '0270 3823 468',
-    notes: 'Cửa ngõ huyết mạch kết nối đôi bờ Vĩnh Long — Chợ Lách (Bến Tre cũ), vận tải khách và xe 24/24.',
+    notes: 'Cửa ngõ chính kết nối đôi bờ Vĩnh Long và Chợ Lách (Bến Tre cũ), vận tải khách và xe 24/24.',
     tag: 'Phà Quốc lộ 57',
   },
   {
     id: 'pier-ferry-thaycai',
-    name: 'Bến Đò ngang Du lịch Kênh Thầy Cai — Mỹ Phước',
+    name: 'Bến Đò ngang Du lịch Kênh Thầy Cai, Mỹ Phước',
     lead: 'Đội Điều tiết Đò Du lịch Di sản Mang Thít',
     locality: 'Xã Nhơn Phú, tỉnh Vĩnh Long',
     address: 'Bến đò Kênh Thầy Cai, Xã Nhơn Phú',

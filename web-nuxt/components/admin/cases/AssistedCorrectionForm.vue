@@ -100,31 +100,3 @@ function submit() {
     </p>
   </form>
 </template>
-
-<style scoped>
-.assisted-form {
-  display: grid;
-  gap: 0.7rem;
-}
-.assisted-form label {
-  display: grid;
-  gap: 0.2rem;
-}
-.assisted-consent {
-  display: flex !important;
-  gap: 0.5rem;
-  align-items: flex-start;
-}
-.assisted-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  padding: 0.8rem 1rem;
-  display: grid;
-  gap: 0.6rem;
-}
-.assisted-note {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-</style>

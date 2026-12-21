@@ -17,7 +17,7 @@
           </button>
 
           <header class="trust-header">
-            <span class="trust-kicker"><IconLine :name="tierIcon" aria-hidden="true" /> Nguồn & độ tin cậy</span>
+            <span class="trust-kicker"><IconLine :name="tierIcon" aria-hidden="true" /> Nguồn và độ tin cậy</span>
             <h2 id="source-trust-title">Thông tin đứng sau nội dung</h2>
             <p>Dấu hiệu nguồn và thời điểm cập nhật được trình bày riêng, không thay thế việc kiểm tra trước khi bạn đi.</p>
           </header>

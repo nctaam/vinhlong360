@@ -97,9 +97,9 @@ const planSchema = computed(() => {
 })
 
 useSeoMeta({
-  title: () => plan.value ? `${plan.value.title} — Lịch trình chia sẻ | vinhlong360` : 'Lịch trình chia sẻ | vinhlong360',
+  title: () => plan.value ? `${plan.value.title} | Lịch trình chia sẻ | Vĩnh Long 360` : 'Lịch trình chia sẻ | Vĩnh Long 360',
   description: () => plan.value ? `Khám phá lịch trình "${plan.value.title}" gồm ${plan.value.stops?.length || 0} điểm dừng trải nghiệm tại Vĩnh Long.` : 'Lịch trình cộng đồng chia sẻ trên Vĩnh Long 360',
-  ogTitle: () => plan.value ? `${plan.value.title} — Lịch trình chia sẻ | vinhlong360` : 'Lịch trình chia sẻ | vinhlong360',
+  ogTitle: () => plan.value ? `${plan.value.title} | Lịch trình chia sẻ | Vĩnh Long 360` : 'Lịch trình chia sẻ | Vĩnh Long 360',
   ogDescription: () => plan.value ? `Lịch trình khám phá ${plan.value.stops?.length || 0} điểm dừng trải nghiệm tại Vĩnh Long.` : 'Lịch trình cộng đồng chia sẻ',
   ogUrl: () => canonicalUrl(`/lich-trinh-chia-se/${encodedPlanId}`),
   twitterCard: 'summary_large_image',

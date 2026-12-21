@@ -10,9 +10,6 @@
       <button v-if="isLoggedIn" type="button" class="btn btn-ghost btn-sm" :disabled="activeLoading" @click="refreshCurrentTab">
         {{ activeLoading ? 'Đang đồng bộ…' : 'Đồng bộ' }}
       </button>
-      <button v-else type="button" class="btn btn-secondary btn-sm" @click="openAuth()">
-        Đăng nhập để đồng bộ
-      </button>
     </header>
 
     <div v-if="!isLoggedIn" class="saved-guest-banner" role="status">
@@ -20,36 +17,10 @@
         <IconLine name="info" class="saved-guest-banner-icon" />
         <span>Danh sách đang lưu trên trình duyệt này. Đăng nhập để đồng bộ và mở khóa lưu bài viết, lịch trình.</span>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" @click="openAuth()">Đăng nhập</button>
+      <button type="button" class="btn btn-primary btn-sm" @click="openAuth()">Đăng nhập để đồng bộ</button>
     </div>
 
-      <section class="saved-overview" aria-label="Tổng quan đã lưu">
-        <div class="saved-overview-item">
-          <span>Tổng mục</span>
-          <strong>{{ totalSaved }}</strong>
-        </div>
-        <div class="saved-overview-item">
-          <span>Đang xem</span>
-          <strong>{{ activeTabMeta.label }}</strong>
-        </div>
-        <div class="saved-overview-item">
-          <span>Kết quả</span>
-          <strong>{{ visibleCount }}</strong>
-        </div>
-      </section>
-
-      <!-- declutter-2 A7: rail chỉ hiện ở EMPTY-state (builder khi trống trả
-           "Tìm điểm để lưu"/"Mở bộ lập lịch trình" — đúng vai onboarding); khi đã có
-           mục lưu, danh sách chính là nội dung, rail always-on là nhiễu. -->
-      <JourneyActionRail
-        v-if="totalSaved === 0 && savedJourneyActions.length"
-        :actions="savedJourneyActions"
-        title="Việc nên làm tiếp"
-        compact
-        aria-label="Gợi ý hành động cho mục đã lưu"
-      />
-
-      <div class="saved-tools">
+      <div v-if="totalSaved > 0" class="saved-tools">
         <label class="saved-search">
           <span class="sr-only">Tìm trong mục đã lưu</span>
           <input v-model.trim="savedQuery" type="search" placeholder="Tìm trong mục đã lưu" aria-label="Tìm trong mục đã lưu" autocomplete="off" />
@@ -100,7 +71,7 @@
         <div v-else :class="['saved-empty', { 'saved-empty-catalyst': !savedQuery }]">
           <div v-if="!savedQuery" class="saved-catalyst-box">
             <span class="saved-catalyst-icon" aria-hidden="true"><IconLine name="bookmark" /></span>
-            <h3 class="saved-catalyst-title">Bạn chưa lưu địa điểm nào</h3>
+            <h2 class="saved-catalyst-title">Bạn chưa lưu địa điểm nào</h2>
             <p class="saved-catalyst-desc">Bấm biểu tượng lưu trên mỗi điểm đến, làng nghề hoặc quán ăn để xem lại nhanh khi cần.</p>
             
             <div class="saved-suggestions-block">
@@ -113,7 +84,7 @@
                   </div>
                   <strong class="sugg-lead-title">Lò gạch gốm đỏ ven kênh Thầy Cai</strong>
                   <p class="sugg-lead-desc">Quần thể di sản lò gạch thủ công nung đỏ truyền thống trải dài bên dòng sông Cổ Chiên và kênh Thầy Cai.</p>
-                  <span class="sugg-sub">Di sản làng nghề · ~14km</span>
+                  <span class="sugg-sub">Di sản làng nghề · khoảng 14 km</span>
                 </NuxtLink>
                 <div class="saved-sugg-secondary">
                   <NuxtLink to="/dia-diem?q=An+Bình" class="saved-sugg-card">
@@ -124,7 +95,7 @@
                   <NuxtLink to="/dia-diem?q=Trà+Ôn" class="saved-sugg-card">
                     <span class="sugg-badge sugg-river">Trà Ôn</span>
                     <strong>Chợ nổi ngã ba sông Hậu</strong>
-                    <span class="sugg-sub">Văn hóa sông nước Cửu Long · ~38km</span>
+                    <span class="sugg-sub">Văn hóa sông nước Cửu Long · khoảng 38 km</span>
                   </NuxtLink>
                 </div>
               </div>
@@ -205,7 +176,7 @@
           v-if="!isLoggedIn"
           icon-name="compass"
           title="Đăng nhập để xem lịch trình đã lưu"
-          message="Các lịch trình cá nhân hoá được đồng bộ và lưu trữ trong tài khoản của bạn."
+          message="Các lịch trình cá nhân hóa được đồng bộ và lưu trữ trong tài khoản của bạn."
           color-recipe="tri-region-v1"
         >
           <template #actions>
@@ -256,15 +227,12 @@
   </template>
 
 <script setup lang="ts">
-import { useJourneyActions } from '~/composables/useJourneyActions'
-
 const { isLoggedIn, authFetch, handleSessionExpired } = useAuth()
 const { openAuth } = useAuthModal()
 const { timeAgo } = useTimeAgo()
 const { favorites, remove: removeFavoriteLocal } = useFavorites()
 const { show: showToast } = useToast()
 const { trackSave } = useUserEvents()
-const { savedWorkspaceActions } = useJourneyActions()
 const route = useRoute()
 const router = useRouter()
 
@@ -381,12 +349,6 @@ const visibleCount = computed(() => {
   if (tab.value === 'posts') return filteredPosts.value.length
   return filteredItineraries.value.length
 })
-const savedJourneyActions = computed(() => savedWorkspaceActions({
-  entityCount: savedEntities.value.length || favorites.value.length,
-  itineraryCount: itineraries.value.length,
-  query: savedQuery.value,
-  activeTab: tab.value,
-}))
 
 onMounted(async () => {
   await loadEntities()
@@ -548,10 +510,10 @@ async function removeItinerary(planId: string) {
 }
 
 useSeoMeta({
-  title: 'Mục đã lưu - Kho cá nhân - vinhlong360',
-  description: 'Kho nội dung cá nhân: địa điểm, bài viết và lịch trình đã lưu trên vinhlong360.',
-  ogTitle: 'Mục đã lưu - vinhlong360',
-  ogDescription: 'Kho nội dung cá nhân trên vinhlong360.',
+  title: 'Mục đã lưu | Kho cá nhân | Vĩnh Long 360',
+  description: 'Kho nội dung cá nhân: địa điểm, bài viết và lịch trình đã lưu trên Vĩnh Long 360.',
+  ogTitle: 'Mục đã lưu | Vĩnh Long 360',
+  ogDescription: 'Kho nội dung cá nhân trên Vĩnh Long 360.',
   ogUrl: () => canonicalUrl('/da-luu'),
   twitterCard: 'summary_large_image',
   robots: 'noindex, nofollow',
@@ -634,20 +596,6 @@ useHead(() => ({
   line-height: var(--leading-normal);
   max-width: var(--measure-read);
 }
-.saved-overview {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0; margin-bottom: var(--space-5);
-  border-block: 1px solid var(--color-border);
-}
-.saved-overview-item {
-  padding: var(--space-3) var(--space-4);
-  border-inline-start: 1px solid var(--color-border);
-  background: transparent;
-  display: flex; flex-direction: column; gap: var(--space-1);
-}
-.saved-overview-item:first-child { border-inline-start: 0; padding-inline-start: 0; }
-.saved-overview-item span { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-semibold); }
-.saved-overview-item strong { font-family: var(--font-sans); font-style: normal; font-variant-numeric: tabular-nums; font-size: var(--text-xl); font-weight: var(--weight-bold); line-height: 1.24; color: var(--color-text); text-wrap: balance; overflow-wrap: break-word; }
 .saved-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
 .saved-search input {
   width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-input);

@@ -225,7 +225,7 @@ const regions = [
 
 const interests = [
   { key: 'food', label: 'Ẩm thực', icon: 'bowl' },
-  { key: 'local_products', label: 'Đặc sản & OCOP', icon: 'fruit' },
+  { key: 'local_products', label: 'Đặc sản và OCOP', icon: 'fruit' },
   { key: 'garden', label: 'Miệt vườn', icon: 'sprout' },
   { key: 'culture', label: 'Văn hóa', icon: 'landmark' },
   { key: 'craft', label: 'Làng nghề', icon: 'vase' },

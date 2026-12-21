@@ -1,4 +1,5 @@
 <template>
+  <Teleport to="body">
   <Transition name="modal-fade">
   <div v-if="visible" class="modal-overlay show" @click.self="close">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" ref="modalEl">
@@ -282,6 +283,7 @@
     </div>
   </div>
   </Transition>
+  </Teleport>
 </template>
 
 <script setup lang="ts">

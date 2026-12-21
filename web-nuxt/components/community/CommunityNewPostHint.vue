@@ -4,7 +4,7 @@
     type="button"
     class="new-post-thread-hint"
     @click="$emit('scroll')"
-  >Vừa có chuyện mới — cuộn lên xem ↑</button>
+  >Có bài viết mới, cuộn lên xem</button>
 </template>
 
 <script setup lang="ts">

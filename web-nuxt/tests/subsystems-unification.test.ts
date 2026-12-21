@@ -342,7 +342,7 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       const itinDetail = readSource('pages/lich-trinh/[id].vue')
 
       expect(planner).toContain('<PocketPassModal')
-      expect(planner).toContain("import PocketPassModal from '~/components/PocketPassModal.vue'")
+      expect(planner).toContain("defineAsyncComponent(() => import('~/components/PocketPassModal.vue'))")
 
       expect(itinDetail).toContain('<PocketPassModal')
       expect(itinDetail).toContain("import PocketPassModal from '~/components/PocketPassModal.vue'")

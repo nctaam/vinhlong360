@@ -57,7 +57,6 @@ const requiredBoundaries = [
   ['components/SavedEntityCard.vue', 'saved-card', 'ai-generated'],
   ['components/SavedEntityCard.vue', 'saved-card', 'placeholder'],
   ['pages/da-luu.vue', 'saved-consumer', 'ai-generated'],
-  ['pages/lich-trinh/index.vue', 'itinerary-saved-consumer', 'ai-generated'],
   ['pages/nguoi-dung/[id].vue', 'profile-saved-consumer', 'ai-generated'],
   ['pages/tim-kiem.vue', 'recent-search', 'ai-generated'],
   ['pages/tim-kiem.vue', 'recent-search', 'placeholder'],

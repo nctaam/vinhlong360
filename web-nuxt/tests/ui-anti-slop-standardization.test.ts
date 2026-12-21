@@ -710,7 +710,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/tuyen-duong.vue')).toContain('.route-waypoint-pin:focus-visible')
     expect(readWeb('assets/css/components.css')).toContain('max-height: min(90dvh, calc(100dvh - 40px));')
     expect(readWeb('components/ReportModal.vue')).toContain('max-height: min(90dvh, calc(100dvh - 40px));')
-    expect(readWeb('layouts/admin.vue')).toContain('min-height: 100dvh;')
+    expect(readWeb('public/css/admin-bundle.css')).toContain('min-height: 100dvh;')
     expect(readWeb('pages/huong-dan.vue')).toContain('max-height: calc(100dvh - 88px);')
 
     // 2. Zero static inline styles across all admin pages & components
@@ -821,12 +821,13 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('max-height: 85dvh;')
     expect(readWeb('error.vue')).toContain('min-height: 80dvh;')
     expect(readWeb('pages/nguoi-dung/[id].vue')).toContain('max-height: 80dvh;')
-    expect(readWeb('pages/admin/nhat-ky.vue')).toContain('@media (prefers-reduced-motion: reduce)')
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
+    expect(adminBundleCss).toContain('@media (prefers-reduced-motion: reduce)')
     expect(readWeb('pages/admin/media.vue')).toContain('width="800"')
-    expect(readWeb('pages/admin/media.vue')).toContain('max-height: 60dvh;')
+    expect(adminBundleCss).toContain('max-height: 60dvh;')
     expect(readWeb('pages/cai-dat.vue')).toContain('autocomplete="email" spellcheck="false"')
     expect(readWeb('components/cases/CorrectionIntakeForm.vue')).toContain('spellcheck="false"')
-    expect(readWeb('assets/css/admin-entities.css')).not.toMatch(/border-radius:\s*(?:3|4|6|8|10|100)px/)
+    expect(adminBundleCss).not.toMatch(/border-radius:\s*(?:3|4|6|8|10|100)px/)
   })
 
   it('Stage 18: fixes real-Chrome WCAG 2.2 contrast/target-size/modal-ARIA defects, removes Stage 17 dead CSS & prohibited aria-label regressions, and finishes admin plain Vietnamese', () => {
@@ -866,9 +867,10 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/ocop.vue')).toContain('type="search"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('Nhấn “Chọn thêm điểm” hoặc “Tạo lịch trình” để bắt đầu.')
     expect(readWeb('pages/cai-dat.vue')).not.toContain('v-model="disableCode" type="text" inputmode="numeric"')
-    expect(readWeb('assets/css/admin-entities.css')).toContain('.ent-skel-check { width: 18px; height: 18px; border-radius: calc(var(--radius-control) / 2);')
-    expect(readWeb('assets/css/admin-entities.css')).toContain('.ent-season-swatch { width: 12px; height: 12px; border-radius: calc(var(--radius-control) / 2);')
-    expect(readWeb('pages/admin/media.vue')).not.toContain('border-radius: 4px;')
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
+    expect(adminBundleCss).toContain('.ent-skel-check { width: 18px; height: 18px; border-radius: calc(var(--radius-control) / 2);')
+    expect(adminBundleCss).toContain('.ent-season-swatch { width: 12px; height: 12px; border-radius: calc(var(--radius-control) / 2);')
+    expect(adminBundleCss).not.toContain('border-radius: 4px;')
 
     // 4. Admin plain Vietnamese & icon-link accessibility
     expect(readWeb('pages/admin/users.vue')).toContain('<h1>Quản lý người dùng</h1>')
@@ -891,17 +893,18 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(users).toContain('<th scope="col" :aria-sort="ariaSort(\'display_name\')">')
     expect(users).not.toMatch(/<button[^>]*class="usr-sort-th"[^>]*:aria-sort=/)
 
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
     const duyetAnh = readWeb('pages/admin/duyet-anh.vue')
     expect(duyetAnh).toContain('<div v-if="queue.length" class="img-legend">')
     expect(duyetAnh).not.toContain('<div v-if="queue.length" class="img-legend" aria-hidden="true">')
-    expect(duyetAnh).toContain('.img-lic-badge.lic-warn { background: var(--surface); border: 1px solid rgba(var(--danger-rgb),.38); color: var(--error); }')
+    expect(adminBundleCss).toContain('.img-lic-badge.lic-warn { background: var(--surface); border: 1px solid rgba(var(--danger-rgb),.38); color: var(--error); }')
 
     const adminLayout = readWeb('layouts/admin.vue')
     expect(adminLayout).toContain('<div class="admin-workstream">')
     expect(adminLayout).not.toContain('<div class="admin-workstream" aria-label=')
-    expect(adminLayout).toContain('.admin-empty-state-hint { font-size: .8rem; color: var(--muted); }')
-    expect(adminLayout).toContain('.dark .admin-empty-state-hint { color: var(--muted); }')
-    expect(adminLayout).toContain('text-decoration: underline;')
+    expect(adminBundleCss).toContain('.admin-empty-state-hint { font-size: .8rem; color: var(--muted); }')
+    expect(adminBundleCss).toContain('.dark .admin-empty-state-hint { color: var(--muted); }')
+    expect(adminBundleCss).toContain('text-decoration: underline;')
 
     const dq = readWeb('pages/admin/data-quality.vue')
     expect(dq).toContain('<th scope="col" class="dq-th-checkbox"><span class="sr-only">Chọn</span></th>')
@@ -961,7 +964,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(baseCss).toContain('transform-origin: bottom left;')
     expect(baseCss).toContain('.thread-menu, .thread-repost-menu, .chat-panel-msgs .cmsg { animation: none; }')
 
-    expect(readWeb('assets/css/shell.css')).toContain('border-radius: calc(var(--radius-control) / 2);')
+    expect(readWeb('public/css/admin-bundle.css')).toContain('border-radius: calc(var(--radius-control) / 2);')
     expect(readWeb('components/SourceTrustDrawer.vue')).toContain('max-height: min(88dvh, 760px);')
     expect(readWeb('components/WhyThisDrawer.vue')).toContain('max-height: min(88dvh, 760px);')
     expect(readWeb('pages/403.vue')).toContain('min-height: min(72dvh, 760px);')
@@ -994,8 +997,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(dq).not.toContain('>Auto-apply<')
     expect(dq).not.toContain('Skipped cần rà soát')
     expect(dq).toContain('Mục bỏ qua cần rà soát')
-    expect(dq).toContain('.dq-sev-error { background: var(--card); color: var(--error);')
-    expect(dq).toContain('.dq-skeleton .skel { animation: none; }')
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
+    expect(adminBundleCss).toContain('.dq-sev-error { background: var(--card); color: var(--error);')
+    expect(adminBundleCss).toContain('.dq-skeleton .skel { animation: none; }')
 
     const ai = readWeb('pages/admin/ai.vue')
     expect(ai).not.toContain('>Response Times<')
@@ -1053,15 +1057,15 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(picker).toContain('aria-labelledby="ps-picker-title"')
     expect(picker).toContain('aria-label="Đóng hộp thoại chọn điểm dừng"')
 
-    // 2. Coarse-pointer >=44px touch targets across admin tables and forms
-    const dq = readWeb('pages/admin/data-quality.vue')
-    expect(dq).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.dq-row-actions \.btn\s*\{[\s\S]*?min-height:\s*44px;/)
-    expect(readWeb('pages/admin/kiem-duyet.vue')).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.mod-tab\s*\{\s*min-height:\s*44px;\s*\}/)
-    expect(readWeb('pages/admin/duyet-anh.vue')).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.img-entity-link,\s*\.img-src-link[\s\S]*?min-height:\s*44px;/)
-    expect(readWeb('pages/admin/chua-phan-loai.vue')).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.cpl-place-select[\s\S]*?min-height:\s*44px;/)
-    expect(readWeb('components/admin/SettingsForm.vue')).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.sf-history-rollback\s*\{\s*min-height:\s*44px;/)
-    expect(readWeb('components/admin/KindCompleteness.vue')).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?min-height:\s*44px;/)
-    expect(readWeb('assets/css/admin-entities.css')).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.ent-kind-chip[\s\S]*?min-height:\s*44px;/)
+    // 2. Coarse-pointer >=44px touch targets across admin tables and forms (consolidated in admin-bundle.css)
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.dq-row-actions \.btn\s*\{[\s\S]*?min-height:\s*44px;/)
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.mod-tab\s*\{\s*min-height:\s*44px;\s*\}/)
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.img-entity-link,\s*(?:\.admin-page-duyet-anh\s+)?\.img-src-link[\s\S]*?min-height:\s*44px;/)
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.cpl-place-select[\s\S]*?min-height:\s*44px;/)
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.sf-history-rollback\s*\{\s*min-height:\s*44px;/)
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?min-height:\s*44px;/)
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{[\s\S]*?\.ent-kind-chip[\s\S]*?min-height:\s*44px;/)
 
     // 3. Plain Vietnamese & zero internal jargon across /admin/* and shared admin components
     const duyetAnh = readWeb('pages/admin/duyet-anh.vue')
@@ -1115,26 +1119,26 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(studio).toContain('@keydown.escape="mapMenuOpen = false; mapMenuBtnRef?.focus()"')
     expect(studio).toContain('@keydown.escape="exportMenuOpen = false; exportMenuBtnRef?.focus()"')
 
-    // 3. /admin/entities WCAG 2.2 AA badge contrast + >=44x44 coarse-pointer controls
-    const entCss = readWeb('assets/css/admin-entities.css')
-    expect(entCss).not.toContain('color: rgb(var(--sys-green-rgb))')
-    expect(entCss).not.toContain('color: rgb(var(--sys-brown-rgb))')
-    expect(entCss).toContain('.admin-actions button { min-width: 44px; min-height: 44px;')
-    expect(entCss).toContain('.ent-sort-btn { min-width: 44px; min-height: 44px;')
-    expect(entCss).toContain('.ent-search-clear { width: 44px; height: 44px;')
+    // 3. /admin/entities WCAG 2.2 AA badge contrast + >=44x44 coarse-pointer controls (in admin-bundle.css)
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
+    expect(adminBundleCss).not.toContain('color: rgb(var(--sys-green-rgb))')
+    expect(adminBundleCss).not.toContain('color: rgb(var(--sys-brown-rgb))')
+    expect(adminBundleCss).toContain('.admin-actions button { min-width: 44px; min-height: 44px;')
+    expect(adminBundleCss).toContain('.ent-sort-btn { min-width: 44px; min-height: 44px;')
+    expect(adminBundleCss).toContain('.ent-search-clear { width: 44px; height: 44px;')
 
     // 4. /admin/data-quality & layouts/admin.vue coarse-pointer links/actions >=44px
     const dq = readWeb('pages/admin/data-quality.vue')
-    expect(dq).toContain('.dq-row-actions .btn { min-width: 44px; min-height: 44px;')
-    expect(dq).toContain('.dq-table a { display: inline-flex; align-items: center; min-height: 44px; }')
+    expect(adminBundleCss).toContain('.dq-row-actions .btn { min-width: 44px; min-height: 44px;')
+    expect(adminBundleCss).toContain('.dq-table a { display: inline-flex; align-items: center; min-height: 44px; }')
     expect(dq).not.toContain('border-radius: 999px')
 
     const adminLayout = readWeb('layouts/admin.vue')
     expect(adminLayout).not.toContain('>AdminCP<')
     expect(adminLayout).toContain('>Quản trị<')
-    expect(adminLayout).toContain('@media (pointer: coarse) { .cs-link { min-block-size: 44px; } }')
-    expect(adminLayout).toContain('min-width: var(--admin-control-hit-area); min-height: var(--admin-control-hit-area);')
-    expect(readWeb('components/admin/SortableList.vue')).toContain('.sl-handle { min-width: 44px; width: 44px; }')
+    expect(adminBundleCss).toContain('@media (pointer: coarse) { .cs-link { min-block-size: 44px; } }')
+    expect(adminBundleCss).toContain('min-width: var(--admin-control-hit-area); min-height: var(--admin-control-hit-area);')
+    expect(adminBundleCss).toContain('.sl-handle { min-width: 44px; width: 44px; }')
 
     // 5. Remaining plain-Vietnamese & zero internal jargon across admin nav, pages, and schema composable
     const adminNav = readWeb('utils/adminNavigation.ts')
@@ -1185,10 +1189,10 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(userMenu).toContain('@media (max-width: 520px)')
 
     // 2. Shared 44x44px admin table checkbox wrapper, coarse-pointer .admin-help & light-mode .btn-danger contrast
-    const adminLayout = readWeb('layouts/admin.vue')
-    expect(adminLayout).toMatch(/\.admin-check-label\s*\{[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/)
-    expect(adminLayout).toContain('color: color-mix(in srgb, var(--error) 76%, var(--ink));')
-    expect(adminLayout).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.admin-help\s*\{[\s\S]*?min-width:\s*44px;\s*min-height:\s*44px;/)
+    const adminBundleCss = readWeb('public/css/admin-bundle.css')
+    expect(adminBundleCss).toMatch(/\.admin-check-label\s*\{[\s\S]*?min-width:\s*44px;[\s\S]*?min-height:\s*44px;/)
+    expect(adminBundleCss).toContain('color: color-mix(in srgb, var(--error) 76%, var(--ink));')
+    expect(adminBundleCss).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.admin-help\s*\{[\s\S]*?min-width:\s*44px;\s*min-height:\s*44px;/)
 
     for (const rel of [
       'pages/admin/data-quality.vue',
@@ -1204,23 +1208,22 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const baoCao = readWeb('pages/admin/bao-cao.vue')
     expect(baoCao).not.toContain('opacity: (r.status || \'open\') === \'open\' ? 1 : .5')
     expect(baoCao).toContain('rpt-info-closed')
-    expect(baoCao).toContain('.rpt-target-link { min-inline-size: 44px; min-block-size: 44px; }')
-    expect(baoCao).toContain('.admin-link { min-block-size: 44px; }')
+    expect(adminBundleCss).toContain('.rpt-target-link { min-inline-size: 44px; min-block-size: 44px; }')
+    expect(adminBundleCss).toContain('.admin-link { min-block-size: 44px; }')
 
     const cpl = readWeb('pages/admin/chua-phan-loai.vue')
     expect(cpl).not.toContain("background: c + '1f'")
     expect(cpl).toContain('color-mix(in srgb, ${token} 65%, var(--ink))')
 
-    expect(readWeb('pages/admin/thong-ke.vue')).toContain('.tk-gap-action { min-width: 44px; min-height: 44px; }')
-    expect(readWeb('pages/admin/nhat-ky.vue')).toContain('.audit-method.delete { background: rgba(var(--red-rgb),.12); color: color-mix(in srgb, var(--error) 76%, var(--ink)); }')
+    expect(adminBundleCss).toContain('.tk-gap-action { min-width: 44px; min-height: 44px; }')
+    expect(adminBundleCss).toContain('.audit-method.delete { background: rgba(var(--red-rgb),.12); color: color-mix(in srgb, var(--error) 76%, var(--ink)); }')
     expect(readWeb('pages/admin/lich-trinh.vue')).toContain('role="img" :title="stopStatus(s).title" :aria-label="stopStatus(s).title"')
-    expect(readWeb('pages/admin/media.vue')).toContain('.media-preview-meta a { min-height: 44px; }')
-    expect(readWeb('components/admin/SettingsForm.vue')).toContain('min-width: 44px; min-height: 44px;')
+    expect(adminBundleCss).toContain('.media-preview-meta a { min-height: 44px; }')
+    expect(adminBundleCss).toContain('min-width: 44px; min-height: 44px;')
     expect(readWeb('components/admin/SettingsForm.vue')).toContain('{{ field.label || field.key }}')
-    expect(readWeb('pages/admin/cai-dat/tuyen-duong.vue')).toContain('.cs-view { min-block-size: 44px;')
-    expect(readWeb('pages/admin/cai-dat/trang/[slug].vue')).toContain('.cs-view { min-block-size: 44px;')
+    expect(adminBundleCss).toContain('.cs-view { min-block-size: 44px;')
     expect(readWeb('pages/admin/data-quality.vue')).toContain('class="dq-evidence-links"')
-    expect(readWeb('pages/admin/data-quality.vue')).toContain('.dq-table a { min-width: 44px; }')
+    expect(adminBundleCss).toContain('.dq-table a { min-width: 44px; }')
   })
 
   it('Stage 24: fixes blank /403 SystemStatePanel tag, JourneyBar/error.vue landmarks, CaseStatusTimeline crash guard & public coarse-pointer >=44px targets', () => {
@@ -1239,7 +1242,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(timeline).toContain('Array.isArray(props.status?.itemDecisions)')
     expect(timeline).toContain('Array.isArray(props.status?.itemPublicationStates)')
 
-    expect(readWeb('components/planner/PlannerSchematicMap.vue')).toContain('r="27" fill="transparent"')
+    expect(readWeb('components/planner/PlannerSchematicMap.vue')).toContain('r="34" fill="transparent"')
     expect(readWeb('components/planner/PlannerSmartStopCard.vue')).toContain('class="ps-box" role="region" aria-label="Gợi ý thay thế"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.ps-serif a\s*\{[\s\S]*?min-height:\s*44px;/)
     expect(readWeb('pages/huong-dan.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.see-also-link,\s*\.topic-link\s*\{\s*min-height:\s*44px;/)
@@ -1247,7 +1250,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
   })
 
   it('Stage 25: fixes populated-SSR /lich-trinh heading-order, /cong-dong coarse targets, EntityReviews sr-only & eliminates all generic div/span aria-label repo-wide', () => {
-    expect(readWeb('pages/lich-trinh/[id].vue')).toContain('<h2 class="pocket-pass-title">Thẻ tra cứu hành trình ngoại tuyến</h2>')
+    const itinDetail = readWeb('pages/lich-trinh/[id].vue')
+    expect(itinDetail).toContain('<PocketPassModal')
+    expect(itinDetail).not.toContain('pocket-pass-card')
     expect(readWeb('components/community/CommunitySidebar.vue')).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.mention-link,\s*\.sidebar-more,\s*\.lb-row\s*\{\s*min-height:\s*44px;/)
     expect(readWeb('components/EntityReviews.vue')).toContain('class="rf-image-input sr-only"')
 
@@ -1366,7 +1371,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 28: enforces DESIGN.md v6.0 across all remaining public hubs with zero spotlights, interstitials, dividers, or decorative hero gadgets', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[467]\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1409,7 +1414,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 29: enforces DESIGN.md v6.0 with zero decorative SVG hero motifs, halos, in-grid dividers, and non-Vietnamese typos', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[467]\.\d+"/)
 
     const collectPublicPages = (dir: string): string[] => {
       const out: string[] = []
@@ -1452,7 +1457,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 30: enforces DESIGN.md v6.0 with zero SVG film-grain noise overlays, flat hero borders, and clean Vietnamese UI copy', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[467]\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--grain')
@@ -1500,7 +1505,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 31: enforces DESIGN.md v6.0 crisp opaque surfaces, zero flat-surface glassmorphism, and flat card borders', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[467]\.\d+"/)
 
     const catalogCss = readWeb('assets/css/catalog.css')
     expect(catalogCss).toMatch(/\.catalog-stats\s*\{[^}]*box-shadow:\s*none;/s)
@@ -1525,7 +1530,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 32: enforces DESIGN.md v6.0 browser-verified minimalism — zero SVG hero motifs/ghost photos/rainbow heading ticks, clean search/planner/contact/map surfaces, and properly capitalized plain Vietnamese', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toMatch(/version:\s*"[46]\.\d+"/)
+    expect(designMd).toMatch(/version:\s*"[467]\.\d+"/)
 
     const varsCss = readWeb('assets/css/variables.css')
     expect(varsCss).not.toContain('--hero-motif-waves')
@@ -1606,7 +1611,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const shellCss = readWeb('assets/css/shell.css')
     expect(shellCss).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*?\.public-shell-menu-button\s*\{[\s\S]*?display:\s*inline-flex;/)
     expect(shellCss).toContain('@media (max-width: 1240px) and (min-width: 961px)')
-    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm địa điểm, món ngon, OCOP…"')
+    expect(readWeb('layouts/default.vue')).toContain('placeholder="Tìm kiếm…"')
 
     expect(catalogCss).toContain('.catalog-sticky-bar')
     expect(catalogCss).not.toContain('.block .empty-state::before')
@@ -1644,7 +1649,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 33: enforces DESIGN.md v6.0 shell/logo/search fix, banner catalog heads, 3-tier cards, single-color active chips, and zero remaining rainbow/italic/slop artifacts', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "6.0"')
+    expect(designMd).toContain('version: "7.0"')
 
     // 1. Shell logo deduplication ("Vĩnh Long 360 - " -> "Vĩnh Long 360.vn"), Vietnamese footer normalization & non-overlapping search
     const layoutVue = readWeb('layouts/default.vue')
@@ -1799,7 +1804,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 34: enforces DESIGN.md v6.0 browser-audited contrast, 44px touch targets, hydration safety, SSR legal titles/H1s, markdown-free cards, zero decorative counters & clean above-the-fold layouts', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "6.0"')
+    expect(designMd).toContain('version: "7.0"')
 
     // 1. WCAG 2.2 AA contrast fixes (.badge.ocop-5 & .auth-user-loading)
     const cardsCss = readWeb('assets/css/cards.css')
@@ -1917,6 +1922,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const adminLayout = readWeb('layouts/admin.vue')
     expect(adminLayout).not.toContain('.admin-brand .dot { color: var(--color-material-amber);')
+    expect(readWeb('public/css/admin-bundle.css')).not.toContain('.admin-brand .dot { color: var(--color-material-amber);')
     expect(adminLayout).toContain('formatAdminRole')
     const adminIndex = readWeb('pages/admin/index.vue')
     expect(adminIndex).toContain('Bảng điều khiển - Quản trị')

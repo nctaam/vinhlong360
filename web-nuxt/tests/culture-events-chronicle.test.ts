@@ -53,7 +53,7 @@ describe('R4: Mekong Cultural Chronicle, Water Badges & Editorial Craft', () => 
       expect(postCardVue).toContain('isVerifiedAuthor')
       expect(postCardVue).toContain('thread-author-badge')
       expect(postCardVue).toContain('SourceMark')
-      expect(postCardVue).toContain('Ban biên tập vinhlong360')
+      expect(postCardVue).toContain('Ban biên tập Vĩnh Long 360')
     })
 
     it('strictly bans raw emoji salad in PostCard, replacing with vector IconLine', () => {

@@ -112,7 +112,7 @@ await useAsyncData('admin-case-queue', async () => {
 </script>
 
 <template>
-  <section class="admin-cases" aria-label="Xử lý yêu cầu sửa thông tin">
+  <section class="admin-cases admin-page-yeu-cau" aria-label="Xử lý yêu cầu sửa thông tin">
     <header class="admin-cases-head">
       <h1>Yêu cầu sửa thông tin</h1>
       <p v-if="failure" role="alert" class="admin-cases-failure">{{ failure }}</p>
@@ -190,42 +190,3 @@ await useAsyncData('admin-case-queue', async () => {
     </div>
   </section>
 </template>
-
-<style scoped>
-.admin-cases {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
-}
-.admin-cases-failure {
-  margin: 0;
-  color: var(--color-error);
-}
-/* Mobile first: one stacked task view. */
-.admin-cases-split {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: minmax(0, 1fr);
-}
-.admin-cases-queue,
-.admin-cases-work {
-  display: grid;
-  gap: 0.9rem;
-  align-content: start;
-  min-inline-size: 0;
-}
-.admin-cases-empty {
-  margin: 0;
-  color: var(--muted);
-}
-/* Desktop: queue beside the case, queue resizable within its column. */
-@media (min-width: 64rem) {
-  .admin-cases-split {
-    grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
-  }
-  .admin-cases-queue {
-    resize: horizontal;
-    overflow: auto;
-  }
-}
-</style>

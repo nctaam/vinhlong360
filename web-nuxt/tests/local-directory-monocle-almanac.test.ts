@@ -130,7 +130,7 @@ describe('R2: Monocle Local Directory & Gazetteer Almanac Craft (Moc 134)', () =
   describe('Tier 4: Real-World Workload Scenarios — Traveler Directory Journeys', () => {
     it('W2-1: river emergency rescue scenario: stranded traveler accesses priority emergency hotline', () => {
       const src = doc('pages/danh-ba.vue')
-      expect(src).toContain('Cứu hộ Du lịch &amp; Đường dây nóng Khẩn cấp 24/7')
+      expect(src).toContain('Cứu hộ du lịch và đường dây nóng khẩn cấp 24/7')
       expect(src).toContain('PROVINCE_EMERGENCY_HOTLINES')
       expect(src).toContain('dir-emergency-call--priority')
       expect(PROVINCE_EMERGENCY_HOTLINES.some(h => h.priority && h.tel_uri.startsWith('tel:'))).toBe(true)

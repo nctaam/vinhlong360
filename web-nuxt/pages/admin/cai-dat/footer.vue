@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-cai-dat-footer">
     <div class="admin-head-row">
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" aria-hidden="true" /> Cài đặt</NuxtLink>
@@ -166,30 +166,3 @@ function onFooterKeydown(e: KeyboardEvent) {
   }
 }
 </script>
-
-<style scoped>
-.cs-section { margin-top: var(--space-6); }
-.cs-section-title { font-size: 1rem; font-weight: 600; margin-bottom: var(--space-3); }
-.sl-item-label { font-size: .88rem; font-weight: 500; }
-.sl-item-sub { display: block; font-size: .75rem; color: var(--muted); margin-top: 2px; }
-.cs-skel-item { height: 58px; border-radius: var(--radius-surface); background: var(--line); opacity: .35; animation: cs-pulse 1.5s var(--ease-in-out) .2s infinite; }
-.cs-save-row {
-  display: flex; gap: var(--space-3); padding-top: var(--space-5);
-  margin-top: var(--space-4); border-top: .5px solid var(--line);
-}
-.sf-save {
-  padding: var(--space-3) var(--space-7); border-radius: var(--radius-control); font-weight: 600; font-size: .88rem;
-  background: var(--color-action); color: var(--text-on-dark); border: none; cursor: pointer;
-  min-height: 44px;
-  transition: transform .2s var(--ease-soft), box-shadow .2s;
-}
-.sf-save:hover:not(:disabled) { transform: scale(1.02); box-shadow: 0 4px 12px rgba(var(--color-action-rgb),.2); }
-.sf-save:active:not(:disabled) { transform: scale(.97); }
-.sf-save:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.sf-save:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
-
-@media (prefers-reduced-motion: reduce) {
-  .cs-skel-item { animation: none; }
-  .sf-save:hover:not(:disabled), .sf-save:active:not(:disabled) { transform: none; }
-}
-</style>

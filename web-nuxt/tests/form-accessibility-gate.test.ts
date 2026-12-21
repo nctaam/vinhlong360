@@ -131,8 +131,7 @@ describe('Form Accessibility & Live Region Quality Gate (Mốc 104)', () => {
   describe('Mốc 105: Input Autocomplete Semantics (WCAG 2.2 SC 1.3.5) & Focus-Visible Standards (SC 2.4.7)', () => {
     const caiDatContent = readFile('pages/cai-dat.vue')
     const intakeContent = readFile('components/cases/CorrectionIntakeForm.vue')
-    const duyetAnhContent = readFile('pages/admin/duyet-anh.vue')
-    const caiDatIndexContent = readFile('pages/admin/cai-dat/index.vue')
+    const adminBundleContent = readFile('public/css/admin-bundle.css')
 
     it('bảo đảm các trường trong cài đặt có autocomplete ngữ nghĩa chuẩn', () => {
       expect(caiDatContent).toContain('autocomplete="tel"')
@@ -148,10 +147,10 @@ describe('Form Accessibility & Live Region Quality Gate (Mốc 104)', () => {
     })
 
     it('bảo đảm các ô nhập liệu quản trị có focus-visible outline với token var(--color-focus)', () => {
-      expect(duyetAnhContent).toContain('.img-reason-input:focus-visible')
-      expect(duyetAnhContent).toContain('outline: 2px solid var(--color-focus);')
-      expect(caiDatIndexContent).toContain('.cs-search-input:focus-visible')
-      expect(caiDatIndexContent).toContain('outline: 2px solid var(--color-focus);')
+      expect(adminBundleContent).toContain('.img-reason-input:focus-visible')
+      expect(adminBundleContent).toMatch(/\.img-reason-input:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-focus\);/)
+      expect(adminBundleContent).toContain('.cs-search-input:focus-visible')
+      expect(adminBundleContent).toMatch(/\.cs-search-input:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-focus\);/)
     })
   })
 })

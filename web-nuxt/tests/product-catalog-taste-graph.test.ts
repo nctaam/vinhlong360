@@ -36,7 +36,7 @@ describe('Milestone 142: Product Catalog Market Shelf, Tactile Ergonomics & Sche
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain(`Đặc sản & Sản phẩm ${PROVINCE_CONFIG.identity.provinceName}`)
+      expect(collection.name).toContain(`Đặc sản và sản phẩm ${PROVINCE_CONFIG.identity.provinceName}`)
       expect(collection.about).toBeDefined()
       expect(collection.about.name).toContain('Đặc sản')
 

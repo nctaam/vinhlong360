@@ -14,7 +14,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('data-color-system="tri-region-v1"')
       expect(src).toContain('id="ban-bien-tap"')
       expect(src).toContain('editors-infobox')
-      expect(src).toContain('Tôn chỉ biên tập &amp; Phương pháp thẩm định thông tin')
+      expect(src).toContain('Tôn chỉ biên tập và phương pháp thẩm định thông tin')
       expect(src).toContain('phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long')
       expect(src).toContain('không thu phí xếp hạng điểm đến')
       expect(src).toContain('không bán tour du lịch')
@@ -26,15 +26,15 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('Quy trình thẩm định dữ liệu 3 tầng')
       expect(src).not.toContain('3-Tier Fact-Checking')
       // Tier 1: State Authority & Legal Sources
-      expect(src).toContain('Tầng 1 (Nguồn thẩm quyền Nhà nước &amp; Pháp lý)')
+      expect(src).toContain('Tầng 1 (Nguồn thẩm quyền nhà nước và pháp lý)')
       expect(src).toContain('.gov.vn')
       expect(src).toContain('Cục Di sản Văn hóa')
       // Tier 2: Gazetteer Research & Academic Depth
-      expect(src).toContain('Tầng 2 (Khảo cứu địa chí &amp; Học thuật chuyên sâu)')
+      expect(src).toContain('Tầng 2 (Khảo cứu địa chí và học thuật chuyên sâu)')
       expect(src).toContain('Viện Khoa học Xã hội vùng Nam Bộ')
       expect(src).toContain('Địa chí Vĩnh Long')
       // Tier 3: Field Verification & Local Witnesses
-      expect(src).toContain('Tầng 3 (Kiểm tra thực tế &amp; Ý kiến người dân địa phương)')
+      expect(src).toContain('Tầng 3 (Kiểm tra thực tế và ý kiến người dân địa phương)')
       expect(src).toContain('vị trí thực tế')
       expect(src).toContain('nghệ nhân')
     })
@@ -42,7 +42,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
     it('F4-3: integrates SourceMark tier="official" seal in mastheads and adheres to verifiedAt transparency protocol', () => {
       const srcAbout = doc('pages/gioi-thieu.vue')
       expect(srcAbout).toContain('<SourceMark tier="official" />')
-      expect(srcAbout).toContain('Minh bạch kiểm tra thực tế &amp; Nhãn nguồn thông tin')
+      expect(srcAbout).toContain('Minh bạch kiểm tra thực tế và nhãn nguồn thông tin')
       expect(srcAbout).toContain('mốc thời gian')
       expect(srcAbout).toContain('Chưa kiểm tra trực tiếp')
       expect(srcAbout).toContain('tự động ẩn mục còn thiếu')
@@ -57,12 +57,12 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       const src = doc('pages/lien-he.vue')
       expect(src).toContain('card-correction')
       expect(src).toContain('card-correction--prominent')
-      expect(src).toContain('Tiếp nhận &amp; kiểm chứng góp ý')
+      expect(src).toContain('Tiếp nhận và kiểm chứng góp ý')
       expect(src).not.toContain('Ombudsman')
       expect(src).toContain('Sửa thông tin chưa đúng')
       expect(src).toContain('to="/yeu-cau/sua-thong-tin"')
       expect(src).toContain('to="/yeu-cau/tra-cuu"')
-      expect(src).toContain('Chúng tôi không bán tour. Chúng tôi giới thiệu vùng đất.')
+      expect(src).not.toContain('contact-quote')
     })
 
     it('F4-5: provides two-factor receipt lookup form with masked capability key on pages/yeu-cau/tra-cuu.vue', () => {
@@ -93,7 +93,8 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(srcAbout).toContain('pull-quote')
 
       const srcContact = doc('pages/lien-he.vue')
-      expect(srcContact).toContain('contact-quote')
+      expect(srcContact).toContain('contact-masthead')
+      expect(srcContact).not.toContain('contact-quote')
 
       // Ensure no raw Times New Roman fonts are declared
       expect(srcAbout).not.toContain('Times New Roman')
@@ -156,7 +157,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
     it('J4-1: Journey — Heritage researcher discovers factual discrepancy, inspects methodology and files correction request', () => {
       const srcAbout = doc('pages/gioi-thieu.vue')
       // Discovers editorial charter and 3-tier fact checking
-      expect(srcAbout).toContain('Tiếp nhận hiệu đính &amp; Trách nhiệm giải trình')
+      expect(srcAbout).toContain('Tiếp nhận hiệu đính và trách nhiệm giải trình')
       expect(srcAbout).toContain('to="/yeu-cau/sua-thong-tin"')
 
       const srcContact = doc('pages/lien-he.vue')

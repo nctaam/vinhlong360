@@ -376,17 +376,6 @@
       "test_file": "tests/image-adapters.test.ts"
     },
     {
-      "file": "pages/lich-trinh/index.vue",
-      "surface": "itinerary-saved-consumer",
-      "access_path": "fav.image_descriptor",
-      "source_class": "ai-generated",
-      "descriptor_producer": "SavedEntityCard",
-      "render_policy": "render",
-      "presentation": "short",
-      "accessibility": "aria-describedby-full-copy",
-      "test_file": "tests/image-adapters.test.ts"
-    },
-    {
       "file": "pages/nguoi-dung/[id].vue",
       "surface": "profile-saved-consumer",
       "access_path": "fav.image_descriptor",

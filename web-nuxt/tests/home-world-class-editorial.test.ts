@@ -32,9 +32,9 @@ describe('Homepage World-Class Editorial Benchmark & Anti-AI-Slop', () => {
     }
   })
 
-  it('formalizes Warm Editorial Parchment v6.0 Constitution in DESIGN.md', () => {
+  it('formalizes Warm Editorial Parchment v7.0 Constitution in DESIGN.md', () => {
     const designMd = readFileSync(resolve(__dirname, '../DESIGN.md'), 'utf8')
-    expect(designMd).toContain('version: "6.0"')
+    expect(designMd).toContain('version: "7.0"')
     expect(designMd).toContain('Warm Editorial Parchment')
     expect(designMd).toContain('River Teal')
     expect(designMd).toContain('Be Vietnam Pro')

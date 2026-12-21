@@ -44,7 +44,7 @@ describe('Cognitive Terroir Engine & Epistemic Components (Milestone M2)', () =>
       expect(res.lunarDate).toBeDefined()
       expect(res.tidePhase).toBe('rong')
       expect(res.tidePhaseLabel).toBe('Kỳ Nước rong')
-      expect(res.folkWisdom).toContain('Nước rong rằm & mùng một')
+      expect(res.folkWisdom).toContain('Nước rong rằm và mùng một')
     })
 
     it('classifies Neap Tide (Kỳ Nước kém) on quarter moon periods', () => {

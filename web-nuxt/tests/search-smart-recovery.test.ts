@@ -22,7 +22,7 @@ describe('/tim-kiem — Smart Cultural Chips & Zero-Result Recovery (Moc 126)', 
     expect(search).toContain('zero-result-hub-shortcuts')
     expect(search).toContain('Khám phá Du lịch')
     expect(search).toContain('to="/du-lich"')
-    expect(search).toContain('Đặc sản & OCOP')
+    expect(search).toContain('Đặc sản và OCOP')
     expect(search).toContain('to="/san-pham"')
     expect(search).toContain('Bản đồ Vĩnh Long')
     expect(search).not.toContain('Bản đồ số thực địa')

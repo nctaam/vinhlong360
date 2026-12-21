@@ -12,7 +12,7 @@
 
       <div class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" role="search" aria-label="Tìm kiếm địa điểm">
         <div class="search-input-wrap" role="combobox" :aria-expanded="showSuggestions" aria-haspopup="listbox" aria-owns="search-suggestions">
-          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, món ngon, đặc sản…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
+          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, đặc sản…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
           <div v-if="sugLoading" class="sug-loading" aria-hidden="true"><span class="spinner spinner-xs"></span></div>
           <Transition name="sug-fade">
             <ul v-if="showSuggestions && suggestions.length" id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Gợi ý tìm kiếm">
@@ -102,7 +102,6 @@
           <template #result="{ result }">
             <div class="search-map-entity-card" data-entity-contract="entity-row">
               <EntityCard :entity="result" color-recipe="tri-region-v1" />
-              <p class="map-result-row__address">{{ result.attributes?.address || result.place_name || result.place_area || result.area || 'Vĩnh Long' }}</p>
               <FreshnessLine
                 v-if="result.source_freshness?.freshness_status === 'stale'"
                 status="stale"
@@ -166,11 +165,11 @@
         <div class="zero-result-hub-shortcuts" role="navigation" aria-label="Lối tắt khám phá danh mục">
           <NuxtLink to="/du-lich" class="zrhs-card">
             <IconLine name="compass" aria-hidden="true" />
-            <div><strong>Khám phá Du lịch</strong><small>Xem các điểm đến sinh thái & văn hóa</small></div>
+            <div><strong>Khám phá Du lịch</strong><small>Xem các điểm đến sinh thái và văn hóa</small></div>
           </NuxtLink>
           <NuxtLink to="/san-pham" class="zrhs-card">
             <IconLine name="fruit" aria-hidden="true" />
-            <div><strong>Đặc sản & OCOP</strong><small>Nông sản và quà tặng chính vụ</small></div>
+            <div><strong>Đặc sản và OCOP</strong><small>Nông sản và quà tặng chính vụ</small></div>
           </NuxtLink>
           <NuxtLink to="/ban-do" class="zrhs-card">
             <IconLine name="map" aria-hidden="true" />
@@ -191,7 +190,7 @@
       <!-- Row B: gợi ý đáng chú ý — recommendation engine sẵn có (context hợp lệ, không tự chế) -->
       <NuxtErrorBoundary>
         <ClientOnly>
-          <LazySmartRecommendations context="search" title="Địa điểm gợi ý" :limit="3" color-recipe="tri-region-v1" />
+          <LazySmartRecommendations context="search" title="Địa điểm gợi ý" :limit="4" color-recipe="tri-region-v1" />
         </ClientOnly>
       </NuxtErrorBoundary>
 
@@ -205,7 +204,7 @@
                 <NuxtImg v-if="recentImageDescriptor(r).url && isRemoteUrl(recentImageDescriptor(r).url || '')" :src="recentImageDescriptor(r).url || ''" :alt="recentImageDescriptor(r).alt" :aria-describedby="recentDisclosureId(r, index)" class="recent-img" width="56" height="56" sizes="56px" loading="lazy" decoding="async" @error="markRecentImageError(r.id)" />
                 <img v-else-if="recentImageDescriptor(r).url" :src="recentImageDescriptor(r).url || ''" :alt="recentImageDescriptor(r).alt" :aria-describedby="recentDisclosureId(r, index)" class="recent-img" width="56" height="56" loading="lazy" decoding="async" @error="markRecentImageError(r.id)" />
                 <span v-else class="recent-img recent-placeholder" aria-hidden="true" :style="{ backgroundImage: categoryPlaceholderBg(r.id, TYPE_META[r.type]?.cat) }"><span class="recent-placeholder-glyph" v-html="categoryGlyph(TYPE_META[r.type]?.cat)"></span></span>
-                <span class="recent-image-disclosure"><ImageDisclosure :id="recentDisclosureId(r, index)" :descriptor="recentImageDescriptor(r)" presentation="short" /></span>
+                <span class="recent-image-disclosure sr-only"><ImageDisclosure :id="recentDisclosureId(r, index)" :descriptor="recentImageDescriptor(r)" presentation="short" /></span>
               </span>
               <span class="recent-name">{{ r.name }}</span>
               <span class="recent-type">{{ TYPE_META[r.type]?.label || r.type }}</span>
@@ -232,7 +231,7 @@
     </template>
 
     <!-- Cross-links -->
-    <CatalogCrossLinks :links="timKiemCrossLinks" />
+    <CatalogCrossLinks v-if="q" :links="timKiemCrossLinks" />
   </div>
 </template>
 
@@ -528,8 +527,8 @@ onBeforeUnmount(() => {
 await searchAsyncData
 
 const searchTitle = computed(() => q.value.trim()
-  ? `"${q.value.trim()}" — Tìm kiếm — ${PROVINCE_CONFIG.identity.brandName}`
-  : pc('seo_title', `Tìm kiếm — ${PROVINCE_CONFIG.identity.brandName}`))
+  ? `"${q.value.trim()}" | Tìm kiếm | ${PROVINCE_CONFIG.identity.brandName}`
+  : pc('seo_title', `Tìm kiếm | ${PROVINCE_CONFIG.identity.brandName}`))
 const searchDesc = computed(() => q.value.trim()
   ? `Kết quả tìm kiếm cho "${q.value.trim()}" trên ${PROVINCE_CONFIG.identity.brandName}.`
   : pc('seo_description', `Tra cứu điểm tham quan, di tích, ẩm thực, lưu trú, đặc sản OCOP và ${PROVINCE_CONFIG.identity.wardCount} xã, phường tỉnh ${PROVINCE_CONFIG.identity.provinceName}.`))
@@ -538,7 +537,7 @@ useSeoMeta({
   ogType: 'website',
   title: () => searchTitle.value,
   description: () => searchDesc.value,
-  ogTitle: () => q.value.trim() ? `"${q.value.trim()}" — ${PROVINCE_CONFIG.identity.brandName}` : pc('og_title', searchTitle.value),
+  ogTitle: () => q.value.trim() ? `"${q.value.trim()}" | ${PROVINCE_CONFIG.identity.brandName}` : pc('og_title', searchTitle.value),
   ogDescription: () => pc('og_description', searchDesc.value),
   ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/tim-kiem'),

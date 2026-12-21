@@ -37,14 +37,13 @@
       <h2>Hồ sơ cá nhân</h2>
       <form class="settings-form" @submit.prevent="save">
         <div class="sf-avatar-section">
-          <button type="button" class="sf-avatar-preview" aria-label="Thay đổi ảnh đại diện" @click="($refs.avatarInput as HTMLInputElement)?.click()">
-            <img v-if="(avatarPreview || user?.avatar_url) && !avatarBroken" :src="avatarPreview || user?.avatar_url!" alt="Avatar" class="sf-avatar-img" width="96" height="96" loading="lazy" decoding="async" @error="avatarBroken = true" />
+          <div class="sf-avatar-preview">
+            <img v-if="(avatarPreview || user?.avatar_url) && !avatarBroken" :src="avatarPreview || user?.avatar_url!" alt="Ảnh đại diện" class="sf-avatar-img" width="96" height="96" loading="lazy" decoding="async" @error="avatarBroken = true" />
             <AvatarPlaceholder v-if="avatarBroken || (!avatarPreview && !user?.avatar_url)" :initial="user?.display_name?.[0]?.toUpperCase()" />
-            <IconLine class="sf-avatar-overlay" name="camera" aria-hidden="true" />
-          </button>
+          </div>
           <div class="sf-avatar-info">
             <span class="sf-label">Ảnh đại diện</span>
-            <span class="sf-hint">JPEG, PNG hoặc WebP. Tối đa 12MB.</span>
+            <span class="sf-hint">JPEG, PNG hoặc WebP. Tối đa 12 MB.</span>
             <button type="button" class="btn btn-ghost btn-sm" :disabled="uploadingAvatar" @click="($refs.avatarInput as HTMLInputElement)?.click()">
               {{ uploadingAvatar ? 'Đang tải…' : 'Đổi ảnh' }}
             </button>
@@ -53,16 +52,15 @@
         </div>
 
         <div class="sf-cover-section">
-          <button type="button" class="sf-cover-preview" aria-label="Thay đổi ảnh bìa" @click="($refs.coverInput as HTMLInputElement)?.click()">
+          <div class="sf-cover-preview">
             <img v-if="coverPreview || user?.cover_url" :src="coverPreview || user?.cover_url!" alt="Ảnh bìa" class="sf-cover-img" width="640" height="160" loading="lazy" decoding="async" @error="(e: Event) => ((e.target as HTMLImageElement).style.opacity = '.15')" />
             <div v-else class="sf-cover-placeholder">
-              <span>Thêm ảnh bìa</span>
+              <span>Chưa có ảnh bìa</span>
             </div>
-            <IconLine class="sf-avatar-overlay" name="camera" aria-hidden="true" />
-          </button>
+          </div>
           <div class="sf-avatar-info">
             <span class="sf-label">Ảnh bìa</span>
-            <span class="sf-hint">Ảnh ngang, tỉ lệ 3:1. Tối đa 12MB.</span>
+            <span class="sf-hint">Ảnh ngang, tỉ lệ 3:1. Tối đa 12 MB.</span>
             <button type="button" class="btn btn-ghost btn-sm" :disabled="uploadingCover" @click="($refs.coverInput as HTMLInputElement)?.click()">
               {{ uploadingCover ? 'Đang tải…' : 'Đổi ảnh bìa' }}
             </button>
@@ -79,7 +77,7 @@
           <span class="sf-label">Tên tài khoản <span class="sf-hint">(không thể thay đổi)</span></span>
           <div class="sf-username-row">
             <span class="sf-username-prefix">vinhlong360.vn/nguoi-dung/</span>
-            <input type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || '—'" readonly tabindex="0" autocomplete="username" aria-label="Tên tài khoản" />
+            <input type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || 'Chưa đặt'" readonly tabindex="0" autocomplete="username" aria-label="Tên tài khoản" />
           </div>
         </div>
 
@@ -96,7 +94,7 @@
 
         <label class="sf-field">
           <span class="sf-label">Giới thiệu <span class="sf-hint">({{ bio.length }}/300)</span></span>
-          <textarea v-model="bio" class="sf-input sf-textarea" maxlength="300" rows="4" placeholder="Đôi dòng về bạn (không bắt buộc)"></textarea>
+          <textarea v-model="bio" class="sf-input sf-textarea" autocomplete="off" maxlength="300" rows="4" placeholder="Đôi dòng về bạn (không bắt buộc)"></textarea>
         </label>
 
         <label class="sf-field">
@@ -106,7 +104,7 @@
 
         <label class="sf-field">
           <span class="sf-label">Thông tin liên hệ <span class="sf-hint">(Zalo, Facebook, v.v.)</span></span>
-          <textarea v-model="contactInfo" class="sf-input sf-textarea" maxlength="500" rows="2" placeholder="Zalo: 0901234567, Facebook: facebook.com/ten-cua-ban"></textarea>
+          <textarea v-model="contactInfo" class="sf-input sf-textarea" autocomplete="off" maxlength="500" rows="2" placeholder="Zalo: 0901234567, Facebook: facebook.com/ten-cua-ban"></textarea>
         </label>
 
         <div class="sf-actions">
@@ -131,7 +129,8 @@
           </label>
           <label class="sf-field">
             <span class="sf-label">{{ hasPassword ? 'Mật khẩu mới' : 'Đặt mật khẩu' }}</span>
-            <input v-model="newPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Mật khẩu mới" required />
+            <input v-model="newPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Mật khẩu mới" :aria-invalid="Boolean(newPw && newPw.length < 6) || undefined" :aria-describedby="newPw && newPw.length < 6 ? 'cd-err-newpw' : undefined" required />
+            <span v-if="newPw && newPw.length < 6" id="cd-err-newpw" class="sf-error" role="alert">Mật khẩu tối thiểu 6 ký tự</span>
             <div v-if="newPw" class="pw-strength" aria-live="polite">
               <div class="pw-bar">
                 <span v-for="i in 4" :key="i" :class="['pw-segment', { filled: i <= pwStrength.score }]" :style="i <= pwStrength.score ? { background: pwStrength.color } : {}"></span>
@@ -141,8 +140,8 @@
           </label>
           <label class="sf-field">
             <span class="sf-label">Xác nhận mật khẩu</span>
-            <input v-model="confirmPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Xác nhận mật khẩu" required />
-            <span v-if="confirmPw && confirmPw !== newPw" class="sf-error" role="alert">Mật khẩu xác nhận không khớp</span>
+            <input v-model="confirmPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Xác nhận mật khẩu" :aria-invalid="Boolean(confirmPw && confirmPw !== newPw) || undefined" :aria-describedby="confirmPw && confirmPw !== newPw ? 'cd-err-confirmpw' : undefined" required />
+            <span v-if="confirmPw && confirmPw !== newPw" id="cd-err-confirmpw" class="sf-error" role="alert">Mật khẩu xác nhận không khớp</span>
           </label>
           <div class="sf-actions">
             <button type="submit" class="btn btn-primary" :disabled="savingPw">
@@ -175,12 +174,12 @@
         <template v-else-if="setupData">
           <p class="sf-hint">Quét mã QR bằng Google Authenticator / Authy, rồi nhập mã 6 số.</p>
           <img :src="setupData.qr" alt="QR 2FA" class="qr-img" width="180" height="180" loading="lazy" decoding="async" />
-          <p class="sf-hint">Hoặc nhập khoá thủ công: <code>{{ setupData.secret }}</code></p>
+          <p class="sf-hint">Hoặc nhập khóa thủ công: <code>{{ setupData.secret }}</code></p>
           <label class="sf-field">
             <span class="sf-label">Mã xác nhận</span>
             <input v-model="setupCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" spellcheck="false" class="sf-input" aria-label="Mã xác nhận 6 chữ số" />
           </label>
-          <button type="button" class="btn btn-primary btn-sm" :disabled="securityBusy" @click="withBusy(() => confirm2FASetup())">Xác nhận &amp; bật</button>
+          <button type="button" class="btn btn-primary btn-sm" :disabled="securityBusy" @click="withBusy(() => confirm2FASetup())">Xác nhận và bật</button>
         </template>
         <template v-else>
           <p class="sf-hint">Thêm một lớp bảo vệ: yêu cầu mã từ ứng dụng xác thực khi đăng nhập.</p>
@@ -215,7 +214,7 @@
               <span class="session-ua">{{ d.device_name || 'Thiết bị' }}</span>
               <span class="sf-hint">{{ d.ip }} &middot; {{ timeAgo(d.last_used_at) }}</span>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm btn-danger-text" :disabled="securityBusy" @click="withBusy(() => removeTrustedDevice(d.id))">Xoá</button>
+            <button type="button" class="btn btn-ghost btn-sm btn-danger-text" :disabled="securityBusy" @click="withBusy(() => removeTrustedDevice(d.id))">Xóa</button>
           </div>
         </div>
         <p v-else class="sf-hint">Chưa có thiết bị tin cậy nào.</p>
@@ -305,7 +304,7 @@
             <IconLine name="file-text" aria-hidden="true" class="pcc-icon" />
             <strong>Quyền sở hữu (NĐ 13)</strong>
           </div>
-          <p class="sf-hint">Quyền được biết, truy cập, chỉnh sửa và yêu cầu xoá dữ liệu cá nhân bất kỳ lúc nào.</p>
+          <p class="sf-hint">Quyền được biết, truy cập, chỉnh sửa và yêu cầu xóa dữ liệu cá nhân bất kỳ lúc nào.</p>
           <NuxtLink to="/chinh-sach-bao-mat" class="btn btn-ghost btn-sm">Chính sách bảo mật</NuxtLink>
         </div>
       </div>
@@ -426,9 +425,9 @@
       <p v-else class="sf-hint">Bạn chưa ẩn bài viết nào.</p>
     </div>
 
-    <!-- Tab: Dữ liệu & pháp lý -->
+    <!-- Tab: Dữ liệu và pháp lý -->
     <div v-if="activeTab === 'du-lieu'" id="panel-du-lieu" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-du-lieu">
-      <h2>Dữ liệu & pháp lý</h2>
+      <h2>Dữ liệu và pháp lý</h2>
 
       <div class="dl-section">
         <h3>Xuất dữ liệu</h3>
@@ -509,10 +508,10 @@ function setColorMode(mode: AccessibilityTheme) {
   accessibility.setProfile({ theme: mode })
 }
 useSeoMeta({
-  title: 'Cài đặt - vinhlong360',
-  description: 'Quản lý tài khoản cá nhân, bảo mật hai lớp, quyền riêng tư và tùy chỉnh giao diện trên vinhlong360.',
-  ogTitle: 'Cài đặt - vinhlong360',
-  ogDescription: 'Quản lý tài khoản cá nhân trên vinhlong360.',
+  title: 'Cài đặt | Vĩnh Long 360',
+  description: 'Quản lý tài khoản cá nhân, bảo mật hai lớp, quyền riêng tư và tùy chỉnh giao diện trên Vĩnh Long 360.',
+  ogTitle: 'Cài đặt | Vĩnh Long 360',
+  ogDescription: 'Quản lý tài khoản cá nhân trên Vĩnh Long 360.',
   ogUrl: () => canonicalUrl('/cai-dat'),
   twitterCard: 'summary_large_image',
   robots: 'noindex, nofollow',
@@ -528,7 +527,7 @@ const TABS = [
   { key: 'thong-bao', label: 'Thông báo', icon: 'bell' },
   { key: 'giao-dien', label: 'Giao diện', icon: 'settings' },
   { key: 'rieng-tu', label: 'Riêng tư', icon: 'shield-check' },
-  { key: 'khu-vuc-de-xuat', label: 'Khu vực & đề xuất', icon: 'compass' },
+  { key: 'khu-vuc-de-xuat', label: 'Khu vực và đề xuất', icon: 'compass' },
   { key: 'chan', label: 'Chặn', icon: 'eye-off' },
   { key: 'tat-tieng', label: 'Tắt tiếng', icon: 'bell' },
   { key: 'bai-da-an', label: 'Bài đã ẩn', icon: 'eye-off' },
@@ -822,20 +821,10 @@ onUnmounted(() => {
 .sf-actions { display: flex; gap: .75rem; align-items: center; }
 .sf-avatar-section { display: flex; align-items: center; gap: 1rem; }
 .sf-avatar-preview {
-  width: 80px; height: 80px; border-radius: 50%; overflow: hidden; cursor: pointer;
+  width: 80px; height: 80px; border-radius: 50%; overflow: hidden;
   position: relative; flex-shrink: 0; border: 2px solid var(--border-input);
-  padding: 0; background: none; font: inherit; text-align: left;
-  transition: transform var(--duration-fast) var(--ease-out);
 }
-.sf-avatar-preview:active { transform: scale(.95); }
-.sf-avatar-preview:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.sf-avatar-preview:hover .sf-avatar-overlay { opacity: 1; }
-.sf-avatar-img { width: 100%; height: 100%; object-fit: cover; }
-.sf-avatar-overlay {
-  position: absolute; inset: 0; background: rgba(var(--black-rgb),.45); color: var(--text-on-dark, var(--white));
-  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
-  opacity: 0; transition: opacity .2s;
-}
+.sf-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sf-avatar-info { display: flex; flex-direction: column; gap: .25rem; }
 .sf-avatar-info .sf-hint { font-size: .8rem; }
 .btn-sm { padding: .3rem .7rem; font-size: var(--text-sm); }
@@ -872,25 +861,20 @@ onUnmounted(() => {
 .notif-pref-icon { font-size: 1.25rem; flex-shrink: 0; }
 .notif-pref-info strong { display: block; font-size: var(--text-sm); }
 .notif-pref-info .sf-hint { display: block; margin-top: .1rem; }
-.toggle { appearance: none; width: 40px; min-width: 44px; height: 22px; background: var(--muted); border-radius: var(--radius-full); position: relative; cursor: pointer; transition: background .25s var(--ease-out); flex-shrink: 0; min-height: 44px; padding: 11px 0; box-sizing: content-box; margin: 0; }
-.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: var(--white, var(--white)); border-radius: 50%; transition: transform .25s var(--ease-out-expo); box-shadow: 0 1px 3px rgba(var(--black-rgb),.15); }
-.toggle:checked { background: var(--color-action); }
-.toggle:checked::after { transform: translateX(18px); }
+.toggle { appearance: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 11px 0; box-sizing: border-box; background: var(--muted); background-clip: content-box; border-radius: var(--radius-pill, 999px); position: relative; cursor: pointer; transition: background .25s var(--ease-out); flex-shrink: 0; margin: 0; }
+.toggle::after { content: ''; position: absolute; top: 13px; left: 2px; width: 18px; height: 18px; background: var(--white, var(--white)); border-radius: 50%; transition: transform .25s var(--ease-out-expo); box-shadow: 0 1px 3px rgba(var(--black-rgb),.15); }
+.toggle:checked { background: var(--color-action); background-clip: content-box; }
+.toggle:checked::after { transform: translateX(22px); }
 .toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .toggle:active::after { width: 22px; }
 
 /* ── Cover photo ── */
 .sf-cover-section { display: flex; align-items: flex-start; gap: 1rem; overflow: hidden; }
 .sf-cover-preview {
-  width: 200px; height: 68px; border-radius: var(--radius-surface); overflow: hidden; cursor: pointer;
+  width: 200px; height: 68px; border-radius: var(--radius-surface); overflow: hidden;
   position: relative; flex-shrink: 0; border: 2px solid var(--border-input);
-  padding: 0; background: none; font: inherit; text-align: left;
-  transition: transform var(--duration-fast) var(--ease-out);
 }
-.sf-cover-preview:active { transform: scale(.98); }
-.sf-cover-preview:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.sf-cover-preview:hover .sf-avatar-overlay { opacity: 1; }
-.sf-cover-img { width: 100%; height: 100%; object-fit: cover; }
+.sf-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sf-cover-placeholder {
   width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
   background: var(--bg-warm); color: var(--ink-700); font-size: var(--text-sm);

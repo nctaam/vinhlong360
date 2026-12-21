@@ -92,7 +92,7 @@
             <IconLine name="search" aria-hidden="true" />
           </button>
           <search v-else class="topbar-search-landmark" aria-label="Tìm kiếm nhanh">
-            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm địa điểm, món ngon, OCOP…" shortcut-hint="/" />
+            <SearchAutocomplete ref="topbarSearchRef" class="topbar-search public-shell-search" placeholder="Tìm kiếm…" shortcut-hint="/" />
           </search>
 
           <div class="auth-area">
@@ -265,7 +265,6 @@ const DEFAULT_NAV_GROUPS: Array<{ label: string; to?: string; children?: { to: s
     { to: '/du-lich', label: 'Du lịch' },
     { to: '/dia-diem', label: 'Địa điểm' },
     { to: '/am-thuc', label: 'Ẩm thực' },
-    { to: '/ocop', label: 'Đặc sản OCOP' },
     { to: '/luu-tru', label: 'Lưu trú' },
     { to: '/theo-mua', label: 'Đặc sản theo mùa' },
     { to: '/ban-do', label: 'Bản đồ' },
@@ -311,7 +310,7 @@ const primaryNavItems = [
 
 const utilityNavItems = [
   { to: '/theo-mua', label: 'Đặc sản theo mùa', desc: 'Mùa trái cây và lễ hội theo tháng', icon: 'calendar' },
-  { to: '/le-hoi', label: 'Lễ hội truyền thống', desc: 'Sự kiện văn hóa tiêu biểu', icon: 'lantern' },
+  { to: '/le-hoi', label: 'Lễ hội truyền thống', desc: 'Lễ hội đình miếu và lễ truyền thống', icon: 'lantern' },
   { to: '/danh-ba', label: 'Danh bạ 124 xã, phường', desc: 'Thông tin trụ sở và địa bàn hành chính', icon: 'book' },
   { to: '/lich-van-nien', label: 'Lịch vạn niên', desc: 'Âm lịch và ngày lễ địa phương', icon: 'clock' },
   { to: '/tuyen-duong', label: 'Tuyến đường gợi ý', desc: 'Tuyến tham quan liên vùng', icon: 'route' },

@@ -19,15 +19,11 @@ import { firstAdminRoute, resolveAdminScopes } from '~/utils/adminAccess'
 const route = useRoute()
 const { user } = useAuth()
 
-useHead({
-  title: 'Không đủ quyền truy cập',
-})
-
 useSeoMeta({
-  title: 'Không đủ quyền truy cập — vinhlong360',
+  title: 'Không đủ quyền truy cập | Vĩnh Long 360',
   description: 'Tài khoản hiện tại không có phạm vi cần thiết để mở màn hình này.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Không đủ quyền truy cập — vinhlong360',
+  ogTitle: 'Không đủ quyền truy cập | Vĩnh Long 360',
   twitterCard: 'summary_large_image',
 })
 

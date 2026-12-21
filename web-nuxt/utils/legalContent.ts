@@ -35,19 +35,19 @@ const MERGED_FROM_CSV = PROVINCE_CONFIG.identity.mergedFrom.join(', ')
 const MERGED_DATE = PROVINCE_CONFIG.identity.mergedDate
 
 const LEGAL_OWNER = `Chủ quản trị ${BRAND_NAME}`
-const LEGAL_CONTACT = '/lien-he (mục “Dữ liệu cá nhân & pháp lý”)'
+const LEGAL_CONTACT = '/lien-he (mục “Dữ liệu cá nhân và pháp lý”)'
 const COOKIE_INVENTORY: CookieInventoryItem[] = [
-  { name: 'vl360_token', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Duy trì phiên đăng nhập OTP.', expiry: '30 ngày (SESSION_EXPIRE_DAYS)', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết; được tạo khi đăng nhập và không dùng cho quảng cáo.', retention: 'Xoá khi đăng xuất hoặc hết hạn phiên.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true } },
-  { name: 'token', runtimeRole: 'accepted-legacy', owner: BRAND_NAME, purpose: 'Tên cookie phiên cũ vẫn được đọc và xoá để không giữ phiên cũ sau khi đăng xuất.', expiry: 'Không phát hành mới; nếu còn trên trình duyệt thì tuân theo hạn phiên cũ.', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Tương thích bắt buộc cho phiên cũ; không dùng cho quảng cáo.', retention: 'Xoá khi đăng xuất; không được phát hành bởi phiên bản hiện tại.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true }, deprecation: 'Alias tương thích cũ; client mới chỉ nhận vl360_token.', expiryDecision: 'Chưa có ngày gỡ bỏ trong runtime; chỉ gỡ đọc/xoá sau quyết định của chủ hệ thống.' },
-  { name: 'session_token', runtimeRole: 'accepted-legacy', owner: BRAND_NAME, purpose: 'Tên cookie phiên cũ vẫn được đọc và xoá để không giữ phiên cũ sau khi đăng xuất.', expiry: 'Không phát hành mới; nếu còn trên trình duyệt thì tuân theo hạn phiên cũ.', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Tương thích bắt buộc cho phiên cũ; không dùng cho quảng cáo.', retention: 'Xoá khi đăng xuất; không được phát hành bởi phiên bản hiện tại.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true }, deprecation: 'Alias tương thích cũ; client mới chỉ nhận vl360_token.', expiryDecision: 'Chưa có ngày gỡ bỏ trong runtime; chỉ gỡ đọc/xoá sau quyết định của chủ hệ thống.' },
-  { name: 'vl360_trusted', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Ghi nhớ thiết bị đã vượt qua thử thách 2FA.', expiry: '90 ngày', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết, chỉ tạo khi người dùng chọn ghi nhớ thiết bị.', retention: 'Xoá khi hết hạn hoặc người dùng xoá thiết bị tin cậy.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true, mechanism: 'Không có phản hồi xoá cookie riêng; xoá thiết bị sẽ thu hồi bản ghi máy chủ, cookie còn lại tự hết hạn.' } },
-  { name: 'vl360_chat_owner', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Liên kết phiên khách ẩn danh với lịch sử trò chuyện.', expiry: '365 ngày', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết cho chat ẩn danh; không dùng cho quảng cáo.', retention: 'Xoá khi hết hạn hoặc khi người dùng xoá cookie.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true, mechanism: 'Không có phản hồi xoá cookie riêng; người dùng có thể xoá cookie trong trình duyệt.' } },
+  { name: 'vl360_token', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Duy trì phiên đăng nhập OTP.', expiry: '30 ngày (SESSION_EXPIRE_DAYS)', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết; được tạo khi đăng nhập và không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất hoặc hết hạn phiên.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true } },
+  { name: 'token', runtimeRole: 'accepted-legacy', owner: BRAND_NAME, purpose: 'Tên cookie phiên cũ vẫn được đọc và xóa để không giữ phiên cũ sau khi đăng xuất.', expiry: 'Không phát hành mới; nếu còn trên trình duyệt thì tuân theo hạn phiên cũ.', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Tương thích bắt buộc cho phiên cũ; không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất; không được phát hành bởi phiên bản hiện tại.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true }, deprecation: 'Alias tương thích cũ; client mới chỉ nhận vl360_token.', expiryDecision: 'Chưa có ngày gỡ bỏ trong runtime; chỉ gỡ đọc/xóa sau quyết định của chủ hệ thống.' },
+  { name: 'session_token', runtimeRole: 'accepted-legacy', owner: BRAND_NAME, purpose: 'Tên cookie phiên cũ vẫn được đọc và xóa để không giữ phiên cũ sau khi đăng xuất.', expiry: 'Không phát hành mới; nếu còn trên trình duyệt thì tuân theo hạn phiên cũ.', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Tương thích bắt buộc cho phiên cũ; không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất; không được phát hành bởi phiên bản hiện tại.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true }, deprecation: 'Alias tương thích cũ; client mới chỉ nhận vl360_token.', expiryDecision: 'Chưa có ngày gỡ bỏ trong runtime; chỉ gỡ đọc/xóa sau quyết định của chủ hệ thống.' },
+  { name: 'vl360_trusted', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Ghi nhớ thiết bị đã vượt qua thử thách 2FA.', expiry: '90 ngày', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết, chỉ tạo khi người dùng chọn ghi nhớ thiết bị.', retention: 'Xóa khi hết hạn hoặc người dùng xóa thiết bị tin cậy.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true, mechanism: 'Không có phản hồi xóa cookie riêng; xóa thiết bị sẽ thu hồi bản ghi máy chủ, cookie còn lại tự hết hạn.' } },
+  { name: 'vl360_chat_owner', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Liên kết phiên khách ẩn danh với lịch sử trò chuyện.', expiry: '365 ngày', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết cho chat ẩn danh; không dùng cho quảng cáo.', retention: 'Xóa khi hết hạn hoặc khi người dùng xóa cookie.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true, mechanism: 'Không có phản hồi xóa cookie riêng; người dùng có thể xóa cookie trong trình duyệt.' } },
   { name: 'vl360_case_access', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Cấp quyền truy cập tạm thời vào hồ sơ yêu cầu sửa thông tin.', expiry: '15 phút', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết khi đổi biên nhận hồ sơ; không dùng cho quảng cáo.', retention: 'Tự hết hạn sau 15 phút hoặc bị thu hồi.', deletion: { path: '/api/cases', sameSite: 'Lax', secure: 'production-only', httpOnly: true } },
-  { name: 'vl360_case_csrf', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Mã xác thực hai chiều chống giả mạo thao tác trên hồ sơ yêu cầu sửa thông tin.', expiry: '15 phút', sameSite: 'Lax', secure: 'production-only', httpOnly: false, consentControl: 'Cookie cần thiết cho bảo vệ biểu mẫu; không dùng cho quảng cáo.', retention: 'Tự hết hạn cùng phiên truy cập hồ sơ hoặc bị xoá khi thu hồi.', deletion: { path: '/api/cases', sameSite: 'Lax', secure: 'production-only', httpOnly: false } },
+  { name: 'vl360_case_csrf', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Mã xác thực hai chiều chống giả mạo thao tác trên hồ sơ yêu cầu sửa thông tin.', expiry: '15 phút', sameSite: 'Lax', secure: 'production-only', httpOnly: false, consentControl: 'Cookie cần thiết cho bảo vệ biểu mẫu; không dùng cho quảng cáo.', retention: 'Tự hết hạn cùng phiên truy cập hồ sơ hoặc bị xóa khi thu hồi.', deletion: { path: '/api/cases', sameSite: 'Lax', secure: 'production-only', httpOnly: false } },
 ]
 const CHANGE_HISTORY: LegalChange[] = [
   { version: '2026.09', date: '02/09/2026', summary: 'Bổ sung danh mục cookie, đầu mối liên hệ và các mục cần phê duyệt trước khi công bố.' },
-  { version: '2026.07', date: '29/07/2026', summary: 'Làm rõ thời hạn lưu trữ và quyền yêu cầu xoá dữ liệu.' },
+  { version: '2026.07', date: '29/07/2026', summary: 'Làm rõ thời hạn lưu trữ và quyền yêu cầu xóa dữ liệu.' },
 ]
 
 const LEGAL_METADATA: LegalMetadata = {
@@ -69,33 +69,33 @@ export const changeHistory = LEGAL_METADATA.changeHistory
 export const LEGAL_PRIVACY: LegalDoc = {
   title: 'Chính sách bảo mật',
   updated_date: LEGAL_METADATA.updatedDate,
-  seo_title: `Chính sách bảo mật — ${BRAND_NAME}`,
+  seo_title: `Chính sách bảo mật | ${BRAND_NAME}`,
   seo_description: `Chính sách bảo mật dữ liệu cá nhân của ${SITE_DOMAIN} theo Luật Bảo vệ dữ liệu cá nhân Việt Nam.`,
   intro: `${SITE_DOMAIN} ("chúng tôi") tôn trọng quyền riêng tư của bạn và tuân thủ Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15) cùng Nghị định 356/2025/NĐ-CP của Việt Nam.`,
   ...LEGAL_METADATA,
   sections: [
     {
       heading: '1. Dữ liệu chúng tôi thu thập',
-      body: '- **Số điện thoại** — để xác thực đăng nhập bằng OTP.\n- **Tên hiển thị, ảnh đại diện** (tuỳ chọn) — để hiển thị trong cộng đồng.\n- **Nội dung bạn đăng** — bài viết, đánh giá, bình luận, ảnh.\n- **Dữ liệu sử dụng** — truy vấn tìm kiếm/hỏi đáp để cải thiện dịch vụ (ẩn danh khi có thể).',
+      body: '- **Số điện thoại**: để xác thực đăng nhập bằng OTP.\n- **Tên hiển thị, ảnh đại diện** (tùy chọn): để hiển thị trong cộng đồng.\n- **Nội dung bạn đăng**: bài viết, đánh giá, bình luận, ảnh.\n- **Dữ liệu sử dụng**: truy vấn tìm kiếm/hỏi đáp để cải thiện dịch vụ (ẩn danh khi có thể).',
     },
     {
       heading: '2. Mục đích sử dụng',
       body: 'Xác thực tài khoản, hiển thị nội dung cộng đồng, kiểm duyệt, cải thiện chất lượng tìm kiếm và gợi ý du lịch. Chúng tôi **không bán** dữ liệu cá nhân của bạn.',
     },
     {
-      heading: '3. Lưu trữ & bảo mật',
+      heading: '3. Lưu trữ và bảo mật',
       body: `Dữ liệu được lưu trên hạ tầng có kiểm soát truy cập. Mã OTP được băm (hash), không lưu dạng thô. Chúng tôi giữ dữ liệu trong thời gian cần thiết cho mục đích nêu trên hoặc theo yêu cầu pháp luật.
 
 **Với yêu cầu sửa thông tin**, thời hạn là cụ thể chứ không chung chung:
-- **Số điện thoại bạn để lại**: xoá sau **90 ngày** kể từ khi hồ sơ được khép lại.
-- **Nội dung riêng tư bạn gửi kèm** (ảnh, tài liệu, giá trị bạn báo): xoá sau **365 ngày**.
+- **Số điện thoại bạn để lại**: xóa sau **90 ngày** kể từ khi hồ sơ được khép lại.
+- **Nội dung riêng tư bạn gửi kèm** (ảnh, tài liệu, giá trị bạn báo): xóa sau **365 ngày**.
 - **Liên kết thống kê vận hành**: gỡ danh tính sau **730 ngày**; phần còn lại là số liệu ẩn danh.
 
-Bạn có thể rút lại đồng ý bất cứ lúc nào mà không cần chờ hết thời hạn — xem mục 4.`,
+Bạn có thể rút lại đồng ý bất cứ lúc nào mà không cần chờ hết thời hạn, xem mục 4.`,
     },
     {
       heading: '4. Quyền của bạn',
-      body: `- **Truy cập / chỉnh sửa** thông tin tài khoản — phản hồi trong vòng 10 ngày.\n- **Rút lại đồng ý** — trong vòng 15 ngày.\n- **Xoá tài khoản & dữ liệu** — chậm nhất ${privacyPolicy.accountErasureDeadlineDays} ngày kể từ khi yêu cầu xoá tài khoản. Bạn có thể tự xoá trong phần tài khoản, hoặc gửi yêu cầu qua trang [Liên hệ](/lien-he).`,
+      body: `- **Truy cập / chỉnh sửa** thông tin tài khoản: phản hồi trong vòng 10 ngày.\n- **Rút lại đồng ý**: trong vòng 15 ngày.\n- **Xóa tài khoản và dữ liệu**: chậm nhất ${privacyPolicy.accountErasureDeadlineDays} ngày kể từ khi yêu cầu xóa tài khoản. Bạn có thể tự xóa trong phần tài khoản, hoặc gửi yêu cầu qua trang [Liên hệ](/lien-he).`,
     },
     {
       heading: '5. Sự cố dữ liệu',
@@ -111,8 +111,8 @@ Bạn có thể rút lại đồng ý bất cứ lúc nào mà không cần ch�
 export const LEGAL_TERMS: LegalDoc = {
   title: 'Điều khoản sử dụng',
   updated_date: LEGAL_METADATA.updatedDate,
-  seo_title: `Điều khoản sử dụng — ${BRAND_NAME}`,
-  seo_description: `Điều khoản sử dụng nền tảng ${SITE_DOMAIN}: tài khoản, nội dung người dùng, báo cáo & gỡ nội dung.`,
+  seo_title: `Điều khoản sử dụng | ${BRAND_NAME}`,
+  seo_description: `Điều khoản sử dụng nền tảng ${SITE_DOMAIN}: tài khoản, nội dung người dùng, báo cáo và gỡ nội dung.`,
   intro: `Khi sử dụng ${SITE_DOMAIN}, bạn đồng ý với các điều khoản dưới đây.`,
   ...LEGAL_METADATA,
   sections: [
@@ -122,11 +122,11 @@ export const LEGAL_TERMS: LegalDoc = {
     },
     {
       heading: '2. Nội dung người dùng',
-      body: '- Bạn giữ quyền với nội dung mình đăng, nhưng cấp cho chúng tôi quyền hiển thị nội dung đó trên nền tảng.\n- Không đăng nội dung vi phạm pháp luật, sai sự thật, xúc phạm, spam, hoặc xâm phạm bản quyền/quyền riêng tư của người khác.\n- Chúng tôi có quyền gỡ nội dung vi phạm và khoá tài khoản tái phạm.',
+      body: '- Bạn giữ quyền với nội dung mình đăng, nhưng cấp cho chúng tôi quyền hiển thị nội dung đó trên nền tảng.\n- Không đăng nội dung vi phạm pháp luật, sai sự thật, xúc phạm, spam, hoặc xâm phạm bản quyền/quyền riêng tư của người khác.\n- Chúng tôi có quyền gỡ nội dung vi phạm và khóa tài khoản tái phạm.',
     },
     {
-      heading: '3. Báo cáo & gỡ nội dung',
-      body: `Bạn có thể **báo cáo** nội dung vi phạm bằng nút Báo cáo. Thời gian xử lý phụ thuộc vào mức độ, bằng chứng và nguồn lực tại thời điểm tiếp nhận. Mọi mốc 24/48 giờ là **decisionRequired** — mục tiêu dự kiến đang chờ DPO/luật sư phê duyệt, không phải cam kết dịch vụ.`,
+      heading: '3. Báo cáo và gỡ nội dung',
+      body: `Bạn có thể **báo cáo** nội dung vi phạm bằng nút Báo cáo. Thời gian xử lý phụ thuộc vào mức độ, bằng chứng và nguồn lực tại thời điểm tiếp nhận. Mọi mốc 24/48 giờ là **decisionRequired**: mục tiêu dự kiến đang chờ DPO/luật sư phê duyệt, không phải cam kết dịch vụ.`,
     },
     {
       heading: '4. Nội dung từ nguồn bên thứ ba',
@@ -144,14 +144,14 @@ export const LEGAL_TERMS: LegalDoc = {
 }
 
 const ABOUT_AREA_LIST = PROVINCE_CONFIG.areas.items
-  .map((a, idx) => `- **Khu vực ${a.name} (${idx === 0 ? 'trung tâm' : 'cũ'})** — ${a.blurb}`)
+  .map((a, idx) => `- **Khu vực ${a.name} (${idx === 0 ? 'trung tâm' : 'cũ'})**: ${a.blurb}`)
   .join('\n')
 
 export const ABOUT_PAGE: LegalDoc = {
   title: `Về ${BRAND_NAME}`,
-  seo_title: `Về chúng tôi — ${BRAND_NAME}`,
-  seo_description: `${SITE_DOMAIN} là nền tảng giới thiệu du lịch, đặc sản OCOP và cộng đồng cho tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}) — tổng hợp từ nguồn công khai, có trích dẫn.`,
-  intro: `${SITE_DOMAIN} là một dự án độc lập, phi lợi nhuận-định-hướng, do một nhóm nhỏ thực hiện nhằm **giới thiệu** du lịch, đặc sản và đời sống cộng đồng của tỉnh ${PROVINCE_NAME} hợp nhất — bao gồm ${AREA_COUNT} khu vực ${MERGED_FROM_CSV} (trước ${MERGED_DATE}). Chúng tôi tổng hợp, sắp xếp lại và liên kết tới các nguồn thông tin công khai để người dân và du khách dễ khám phá vùng đất này.`,
+  seo_title: `Về chúng tôi | ${BRAND_NAME}`,
+  seo_description: `${SITE_DOMAIN} là nền tảng giới thiệu du lịch, đặc sản OCOP và cộng đồng cho tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}), tổng hợp từ nguồn công khai, có trích dẫn.`,
+  intro: `${SITE_DOMAIN} là một dự án độc lập, phi lợi nhuận, do một nhóm nhỏ thực hiện nhằm **giới thiệu** du lịch, đặc sản và đời sống cộng đồng của tỉnh ${PROVINCE_NAME} hợp nhất, bao gồm ${AREA_COUNT} khu vực ${MERGED_FROM_CSV} (trước ${MERGED_DATE}). Chúng tôi tổng hợp, sắp xếp lại và liên kết tới các nguồn thông tin công khai để người dân và du khách dễ khám phá vùng đất này.`,
   ...LEGAL_METADATA,
   // About content has its own reviewed publication date, independent of the
   // privacy/terms release metadata shared for ownership and inventory fields.
@@ -160,30 +160,30 @@ export const ABOUT_PAGE: LegalDoc = {
   sections: [
     {
       heading: '1. Sứ mệnh',
-      body: `Giúp mọi người **khám phá tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}) theo góc nhìn địa phương** — từ điểm đến, lễ hội, lưu trú đến đặc sản theo mùa và sản phẩm OCOP.\n\nChúng tôi muốn thông tin về vùng đất này trở nên dễ tìm, dễ hiểu và đáng tin cậy, đồng thời giới thiệu đầy đủ giá trị văn hoá, ẩm thực và đặc sản địa phương.`,
+      body: `Giúp mọi người **khám phá tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}) theo góc nhìn địa phương**, từ điểm đến, lễ hội, lưu trú đến đặc sản theo mùa và sản phẩm OCOP.\n\nChúng tôi muốn thông tin về vùng đất này trở nên dễ tìm, dễ hiểu và đáng tin cậy, đồng thời giới thiệu đầy đủ giá trị văn hóa, ẩm thực và đặc sản địa phương.`,
     },
     {
       heading: `2. Phạm vi: ${AREA_COUNT} vùng đất`,
       body: `Nội dung tập trung vào **tỉnh ${PROVINCE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE})** gồm:\n${ABOUT_AREA_LIST}\n\nMỗi vùng có bản sắc riêng, và chúng tôi cố gắng phản ánh điều đó một cách tôn trọng.`,
     },
     {
-      heading: '3. Chỉ giới thiệu — không đặt hàng, không thanh toán',
+      heading: '3. Chỉ giới thiệu, không đặt hàng, không thanh toán',
       body: `${SITE_DOMAIN} là **kênh giới thiệu thông tin**, không phải sàn thương mại điện tử.\n- Chúng tôi **không nhận đặt hàng, đặt phòng (booking) hay thanh toán** trên trang.\n- Chúng tôi **không thu hoa hồng** trên bất kỳ giao dịch nào của bạn với cơ sở.\n- Khi bạn quan tâm một sản phẩm hay dịch vụ, chúng tôi chỉ cung cấp **thông tin liên hệ** (điện thoại, Zalo) để bạn trao đổi trực tiếp với cơ sở.\n\nMọi giao dịch, giá cả và cam kết là **giữa bạn và cơ sở cung cấp**; chúng tôi không phải một bên trong giao dịch đó.`,
     },
     {
-      heading: '4. Nguồn dữ liệu & tính độc lập',
-      body: 'Phần lớn thông tin được **tổng hợp từ các nguồn công khai** (cổng thông tin địa phương, báo chí, tài liệu mở) và đóng góp của cộng đồng.\n- Chúng tôi **trích dẫn nguồn và dẫn liên kết gốc**, không đăng lại nguyên văn các bài báo.\n- Chúng tôi **không sao chép, lưu trữ lại (re-host) nội dung hay hình ảnh có bản quyền**; bản quyền thuộc về tác giả/đơn vị gốc.\n- Thông tin **mùa vụ, giá, giờ mở cửa và địa điểm chỉ mang tính tham khảo** — vui lòng xác nhận với cơ sở hoặc địa phương trước khi sử dụng.\n\nDự án **độc lập về biên tập**; việc một cơ sở được giới thiệu nổi bật (nếu có) sẽ được ghi rõ ràng và không làm thay đổi thông tin khách quan.',
+      heading: '4. Nguồn dữ liệu và tính độc lập',
+      body: 'Phần lớn thông tin được **tổng hợp từ các nguồn công khai** (cổng thông tin địa phương, báo chí, tài liệu mở) và đóng góp của cộng đồng.\n- Chúng tôi **trích dẫn nguồn và dẫn liên kết gốc**, không đăng lại nguyên văn các bài báo.\n- Chúng tôi **không sao chép, lưu trữ lại (re-host) nội dung hay hình ảnh có bản quyền**; bản quyền thuộc về tác giả/đơn vị gốc.\n- Thông tin **mùa vụ, giá, giờ mở cửa và địa điểm chỉ mang tính tham khảo**, vui lòng xác nhận với cơ sở hoặc địa phương trước khi sử dụng.\n\nDự án **độc lập về biên tập**; việc một cơ sở được giới thiệu nổi bật (nếu có) sẽ được ghi rõ ràng và không làm thay đổi thông tin khách quan.',
     },
     {
-      heading: '5. Cộng đồng & kiểm duyệt',
+      heading: '5. Cộng đồng và kiểm duyệt',
       body: 'Người dùng có thể đóng góp bài viết, đánh giá, bình luận và hình ảnh.\n- Nội dung do cộng đồng đăng được **kiểm duyệt** nhằm hạn chế sai lệch, spam và vi phạm.\n- Bạn có thể **báo cáo** nội dung không phù hợp bằng nút Báo cáo; chúng tôi xem xét và xử lý các khiếu nại hợp lệ.\n- Vui lòng đóng góp thông tin trung thực và tôn trọng cộng đồng.',
     },
     {
-      heading: '6. Bảo mật & pháp lý',
+      heading: '6. Bảo mật và pháp lý',
       body: 'Chúng tôi tôn trọng quyền riêng tư của bạn và tuân thủ **quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân và nội dung trực tuyến**.\n\nChi tiết về dữ liệu chúng tôi thu thập và quyền của bạn, xem [Chính sách bảo mật](/chinh-sach-bao-mat) và [Điều khoản sử dụng](/dieu-khoan-su-dung).',
     },
     {
-      heading: '7. Liên hệ & hợp tác',
+      heading: '7. Liên hệ và hợp tác',
       body: 'Bạn là cơ sở muốn được giới thiệu, cập nhật thông tin, hay đề xuất hợp tác quảng bá? Chúng tôi rất mong nhận được phản hồi.\n\nLiên hệ qua trang [Liên hệ](/lien-he) hoặc gửi đề xuất hợp tác để chúng tôi cùng quảng bá vùng đất này tốt hơn.',
     },
   ],

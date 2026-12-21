@@ -70,13 +70,13 @@ describe('design-system and legal disclosure authority', () => {
   })
 
   it('uses the 32px dense visual token inside 44px keyboard targets', async () => {
-    const layout = await readFile(resolve(root, 'web-nuxt/layouts/admin.vue'), 'utf8')
-    expect(layout).toContain('var(--admin-control-visual-height)')
-    expect(layout).toContain('var(--admin-control-hit-area)')
-    expect(layout).toMatch(/\.dense-workbench \.admin-actions button[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
-    expect(layout).toMatch(/\.dense-workbench \.admin-pagination button[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
-    expect(layout).toMatch(/\.dense-workbench \.admin-refresh[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
-    expect(layout).toMatch(/\.dense-workbench \.admin-select-inline[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
+    const adminBundle = await readFile(resolve(root, 'web-nuxt/public/css/admin-bundle.css'), 'utf8')
+    expect(adminBundle).toContain('var(--admin-control-visual-height)')
+    expect(adminBundle).toContain('var(--admin-control-hit-area)')
+    expect(adminBundle).toMatch(/\.dense-workbench \.admin-actions button[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
+    expect(adminBundle).toMatch(/\.dense-workbench \.admin-pagination button[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
+    expect(adminBundle).toMatch(/\.dense-workbench \.admin-refresh[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
+    expect(adminBundle).toMatch(/\.dense-workbench \.admin-select-inline[\s\S]*?line-height:\s*var\(--admin-control-visual-height\)/)
   })
 
   it('keeps public legal masthead dates aligned with metadata', () => {

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-cai-dat-tinh-nang">
     <div class="admin-head-row">
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
@@ -118,68 +118,3 @@ async function onReset() {
 
 onMounted(reload)
 </script>
-
-<style scoped>
-.ff-wrap { max-width: 640px; }
-
-.ff-group { margin-bottom: var(--space-6); }
-.ff-group-title { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: var(--space-3); }
-
-.ff-row {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  padding: 14px 16px; border: .5px solid var(--line); border-radius: var(--radius-surface);
-  background: var(--bg); margin-bottom: 2px; cursor: pointer; min-height: 44px;
-  transition: box-shadow .3s var(--ease-soft);
-}
-.ff-row:hover { box-shadow: 0 2px 12px rgba(var(--black-rgb),.05); }
-.ff-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ff-label { font-size: .9rem; font-weight: 500; }
-.ff-desc { font-size: .76rem; color: var(--muted); line-height: 1.4; }
-
-.ff-toggle { flex-shrink: 0; }
-.ff-toggle input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
-.ff-track {
-  display: block; width: 51px; height: 31px; border-radius: var(--radius-full);
-  background: rgba(var(--gray-rgb),.3); position: relative;
-  transition: background .25s var(--ease-soft);
-}
-.ff-toggle input:checked + .ff-track { background: var(--color-action); }
-.ff-thumb {
-  position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
-  background: var(--bg); box-shadow: 0 1px 4px rgba(var(--black-rgb),.18);
-  transition: transform .3s var(--ease-soft);
-}
-.ff-toggle input:checked + .ff-track .ff-thumb { transform: translateX(20px); }
-.ff-toggle input:focus-visible + .ff-track { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-
-.cs-save-row { display: flex; gap: var(--space-3); padding-top: var(--space-5); margin-top: var(--space-4); border-top: .5px solid var(--line); }
-.sf-save {
-  padding: var(--space-3) var(--space-7); border-radius: var(--radius-surface); font-weight: 600; font-size: .88rem;
-  background: var(--color-action); color: var(--text-on-dark, var(--white)); border: none; cursor: pointer; min-height: 44px;
-  transition: transform .2s var(--ease-soft), box-shadow .2s;
-}
-.sf-save:hover:not(:disabled) { transform: scale(1.02); box-shadow: 0 4px 12px rgba(var(--color-action-rgb),.2); }
-.sf-save:active:not(:disabled) { transform: scale(.97); }
-.sf-save:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.sf-save:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
-.sf-reset {
-  padding: var(--space-3) var(--space-5); border-radius: var(--radius-surface); font-size: .85rem; font-weight: 500;
-  background: transparent; border: .5px solid var(--line); color: var(--muted); cursor: pointer; min-height: 44px;
-  transition: border-color .2s, color .2s, transform .15s var(--ease-soft);
-}
-.sf-reset:hover:not(:disabled) { border-color: var(--color-action); color: var(--color-action); }
-.sf-reset:active:not(:disabled) { transform: scale(.97); }
-.sf-reset:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-
-.cs-skeleton { max-width: 640px; display: flex; flex-direction: column; gap: 2px; }
-.cs-skel-item { height: 60px; border-radius: var(--radius-surface); background: var(--line); opacity: .4; animation: cs-pulse 1.5s var(--ease-in-out) infinite; }
-.cs-skel-item:nth-child(even) { animation-delay: .2s; }
-
-.dark .ff-row { background: var(--card); border-color: rgba(var(--white-rgb),.06); }
-.dark .ff-track { background: rgba(var(--white-rgb),.15); }
-
-@media (prefers-reduced-motion: reduce) {
-  .ff-row, .ff-track, .ff-thumb, .sf-save, .sf-reset { transition: none; }
-  .cs-skel-item { animation: none; }
-}
-</style>

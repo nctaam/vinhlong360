@@ -33,7 +33,7 @@ describe('Milestone 144: Contemporary Events & 3-Region Tourism Catalog Schema G
       const nodes = graph['@graph'] as any[]
       const collection = nodes.find(n => n['@type'] === 'CollectionPage')
       expect(collection).toBeDefined()
-      expect(collection.name).toContain(`Sự kiện & Hội chợ ${PROVINCE_CONFIG.identity.provinceName}`)
+      expect(collection.name).toContain(`Sự kiện và hội chợ ${PROVINCE_CONFIG.identity.provinceName}`)
 
       // Speakable voice selectors
       expect(collection.speakable).toBeDefined()

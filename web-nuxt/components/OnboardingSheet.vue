@@ -8,7 +8,7 @@
   <Teleport to="body">
     <Transition name="sheet">
       <div v-if="visible && ff('onboarding')" class="onboarding-overlay" @click.self="dismiss">
-        <div class="onboarding-sheet" role="dialog" aria-modal="true" aria-label="Chào mừng đến vinhlong360" ref="sheetEl">
+        <div class="onboarding-sheet" role="dialog" aria-modal="true" aria-label="Chào mừng đến Vĩnh Long 360" ref="sheetEl">
           <button type="button" class="sheet-close" aria-label="Đóng" @click="dismiss"><IconLine name="x" /></button>
           <div class="sheet-header">
             <span class="sheet-emoji-chip" aria-hidden="true"><IconLine :name="resolveOnboardingIcon(ob.emoji, 'leaf')" class="sheet-emoji" /></span>

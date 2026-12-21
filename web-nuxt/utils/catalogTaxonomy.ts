@@ -18,73 +18,73 @@ export const CATALOG_SUB_BUCKETS: Record<string, readonly SubBucketDef[]> = {
   attraction: [
     {
       key: 'tam-linh',
-      label: 'Chùa, đình & tâm linh',
+      label: 'Chùa, đình và tâm linh',
       slugs: ['pagoda', 'church', 'spiritual-attraction', 'temple', 'shrine', 'cao-dai-temple'],
     },
     {
       key: 'miet-vuon',
-      label: 'Miệt vườn & sinh thái',
+      label: 'Miệt vườn và sinh thái',
       slugs: ['eco-tourism', 'garden', 'beach', 'waterway', 'island', 'lake', 'wind-farm', 'boat-tour'],
     },
     {
       key: 'van-hoa-lang-nghe',
-      label: 'Di tích & làng nghề',
+      label: 'Di tích và làng nghề',
       slugs: ['cultural-experience', 'museum', 'heritage-house', 'cultural-village', 'monument', 'craft-workshop'],
     },
     {
       key: 'cho-diem-dung',
-      label: 'Chợ & điểm dừng chân',
+      label: 'Chợ và điểm dừng chân',
       slugs: ['market', 'bridge', 'tourist-spot', 'street-food-area', 'com_binh_dan'],
     },
   ],
   history: [
     {
       key: 'chua-dinh',
-      label: 'Chùa cổ, đình & nhà thờ',
+      label: 'Chùa cổ, đình và nhà thờ',
       slugs: ['pagoda', 'shrine', 'temple', 'church'],
     },
     {
       key: 'di-tich',
-      label: 'Di tích & khu tưởng niệm',
+      label: 'Di tích và khu tưởng niệm',
       slugs: ['historic-site', 'historical-relic', 'memorial', 'archaeological-site', 'monument'],
     },
     {
       key: 'di-san-bao-tang',
-      label: 'Di sản, bảo tàng & nhà cổ',
+      label: 'Di sản, bảo tàng và nhà cổ',
       slugs: ['cultural-heritage', 'communal-house', 'museum', 'heritage-house'],
     },
   ],
   nature: [
     {
       key: 'cu-lao-song',
-      label: 'Cù lao, cồn & sông nước',
+      label: 'Cù lao, cồn và sông nước',
       slugs: ['island', 'river-island', 'waterway', 'sandbar'],
     },
     {
       key: 'rung-cay',
-      label: 'Rừng ngập mặn & cây di sản',
+      label: 'Rừng ngập mặn và cây di sản',
       slugs: ['mangrove-forest', 'forest', 'heritage-tree'],
     },
     {
       key: 'bien-sinh-thai',
-      label: 'Bãi biển, hồ & sinh thái',
+      label: 'Bãi biển, hồ và sinh thái',
       slugs: ['beach', 'lake', 'ecotourism', 'eco-tourism', 'fruit-garden', 'wind-farm'],
     },
   ],
   craft_village: [
     {
       key: 'gom-dat',
-      label: 'Gốm đỏ & gạch ngói',
+      label: 'Gốm đỏ và gạch ngói',
       slugs: ['pottery'],
     },
     {
       key: 'dan-det-moc',
-      label: 'Đan lát, dệt & thủ công',
+      label: 'Đan lát, dệt và thủ công',
       slugs: ['basketry', 'weaving', 'woodcraft', 'ornamental-flowers'],
     },
     {
       key: 'che-bien-banh',
-      label: 'Kẹo dừa, bánh & chế biến',
+      label: 'Kẹo dừa, bánh và chế biến',
       slugs: ['confectionery', 'fruit-farming', 'food-processing', 'fermentation', 'noodle-soup', 'food'],
     },
     {
@@ -96,19 +96,19 @@ export const CATALOG_SUB_BUCKETS: Record<string, readonly SubBucketDef[]> = {
   experience: [
     {
       key: 'sinh-thai-song-nuoc',
-      label: 'Miệt vườn & sông nước',
+      label: 'Miệt vườn và sông nước',
       slugs: ['agri-tourism', 'eco-tour', 'farming', 'boat-tour', 'fishing'],
     },
     {
       key: 'van-hoa-bep-nghe',
-      label: 'Văn hóa, bếp & làng nghề',
+      label: 'Văn hóa, bếp và làng nghề',
       slugs: ['cultural-experience', 'craft-workshop', 'cooking-class', 'performance', 'homestay-experience'],
     },
   ],
   accommodation: [
     {
       key: 'homestay',
-      label: 'Homestay & nhà vườn',
+      label: 'Homestay và nhà vườn',
       slugs: ['homestay', 'farmstay', 'ecolodge'],
     },
     {
@@ -118,102 +118,102 @@ export const CATALOG_SUB_BUCKETS: Record<string, readonly SubBucketDef[]> = {
     },
     {
       key: 'resort',
-      label: 'Resort & nghỉ dưỡng',
+      label: 'Resort và nghỉ dưỡng',
       slugs: ['resort'],
     },
     {
       key: 'nha-nghi',
-      label: 'Nhà nghỉ & bungalow',
+      label: 'Nhà nghỉ và bungalow',
       slugs: ['nha-nghi', 'bungalow'],
     },
   ],
   restaurant: [
     {
       key: 'hai-san-song-nuoc',
-      label: 'Hải sản & đặc sản sông',
+      label: 'Hải sản và đặc sản sông',
       slugs: ['seafood_river', 'seafood'],
     },
     {
       key: 'bun-pho-com',
-      label: 'Bún, phở, hủ tiếu & cơm',
+      label: 'Bún, phở, hủ tiếu và cơm',
       slugs: ['pho_bun', 'noodle-soup', 'com_binh_dan'],
     },
     {
       key: 'an-vat-quan-dia-phuong',
-      label: 'Ăn vặt, bánh & quán quen',
+      label: 'Ăn vặt, bánh và quán quen',
       slugs: ['street_food', 'pastry', 'pancake', 'nhau', 'cafe_dessert'],
     },
     {
       key: 'chay-gia-dinh',
-      label: 'Quán chay & nhà hàng',
+      label: 'Quán chay và nhà hàng',
       slugs: ['vegetarian_ethnic', 'chay', 'restaurant', 'cultural-experience'],
     },
   ],
   dish: [
     {
       key: 'bun-chao',
-      label: 'Bún, hủ tiếu & cháo',
+      label: 'Bún, hủ tiếu và cháo',
       slugs: ['noodle-soup', 'congee', 'beverage'],
     },
     {
       key: 'com-lau-nuong',
-      label: 'Cơm, lẩu & món nướng',
+      label: 'Cơm, lẩu và món nướng',
       slugs: ['rice-dish', 'hotpot-grill', 'grilled', 'grilled-seafood', 'grilled-fish', 'nhau'],
     },
     {
       key: 'ca-hai-san',
-      label: 'Cá đồng & hải sản',
+      label: 'Cá đồng và hải sản',
       slugs: ['seafood', 'seafood_river', 'fish', 'shellfish', 'raw-seafood', 'insect-specialty', 'poultry', 'tofu', 'salad'],
     },
     {
       key: 'banh-che',
-      label: 'Bánh dân gian & chè',
+      label: 'Bánh dân gian và chè',
       slugs: ['pancake', 'dessert', 'pastry', 'confectionery', 'traditional-snack', 'traditional-pastry', 'traditional-dish', 'wrapped-roll', 'preserved-fruit'],
     },
   ],
   cafe: [
     {
       key: 'ca-phe-trang-mieng',
-      label: 'Cà phê & tráng miệng',
+      label: 'Cà phê và tráng miệng',
       slugs: ['cafe_dessert', 'dessert'],
     },
     {
       key: 'ca-phe-khong-gian',
-      label: 'Cà phê vỉa hè & không gian',
+      label: 'Cà phê vỉa hè và không gian',
       slugs: ['street_food', 'cultural-experience'],
     },
   ],
   product: [
     {
       key: 'trai-cay-nong-san',
-      label: 'Trái cây & nông sản',
+      label: 'Trái cây và nông sản',
       slugs: ['fruit', 'tuber', 'agricultural-product', 'tea', 'legume', 'ornamental-plant', 'fruit-farming'],
     },
     {
       key: 'dua-banh-mut',
-      label: 'Sản phẩm dừa & bánh mứt',
+      label: 'Sản phẩm dừa và bánh mứt',
       slugs: ['coconut-product', 'coconut-candy', 'traditional-pastry', 'rice-cracker'],
     },
     {
       key: 'kho-mam-thuc-pham',
-      label: 'Thủy hải sản khô, mắm & thực phẩm',
+      label: 'Thủy hải sản khô, mắm và thực phẩm',
       slugs: ['dried-seafood', 'seafood', 'freshwater-seafood', 'fish', 'fish-sauce', 'fermented-meat', 'fermented-food', 'processed-meat', 'charcuterie', 'seasoning', 'liquor', 'rice', 'rice-paper', 'processed-food', 'traditional-food'],
     },
     {
       key: 'dac-san-thu-cong',
-      label: 'Đặc sản & thủ công',
+      label: 'Đặc sản và thủ công',
       slugs: ['specialty', 'specialty-product', 'ocop-product', 'textile', 'handicraft'],
     },
   ],
   event: [
     {
       key: 'le-hoi-truyen-thong',
-      label: 'Lễ hội & tưởng niệm',
+      label: 'Lễ hội và tưởng niệm',
       slugs: ['festival', 'cultural-event', 'memorial'],
     },
     {
       key: 'tet-hoi-thi',
-      label: 'Tết, hội thi & mùa vụ',
+      label: 'Tết, hội thi và mùa vụ',
       slugs: ['lunar-new-year', 'competition'],
     },
   ],

@@ -171,7 +171,7 @@ describe('R1: Mekong Expedition Itinerary Builder & Pocket Field Journal (Moc 13
       expect(modal).toContain('aria-modal="true"')
       expect(modal).toContain('Khả dụng ngoại tuyến')
       expect(modal).toContain('Thẻ lịch trình')
-      expect(modal).toContain('Cứu hộ &amp; Hỗ trợ địa phương:')
+      expect(modal).toContain('Cứu hộ và hỗ trợ địa phương:')
       expect(modal).toContain('PROVINCE_EMERGENCY_HOTLINES')
       expect(PROVINCE_EMERGENCY_HOTLINES.length).toBeGreaterThan(0)
       expect(modal).toContain('printPass')

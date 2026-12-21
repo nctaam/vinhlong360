@@ -264,8 +264,8 @@ export default defineNuxtConfig({
 
   vite: {
     build: {
-      // Compress shared and route CSS as one graph so repeated design tokens
-      // are deduplicated in one gzip stream (R30.7 CSS budget <= 187 KiB gz).
+      // Admin shell CSS is loaded separately via /css/admin-shell.css in layouts/admin.vue.
+      // Keep cssCodeSplit: false so public CSS stays deduplicated under R30.7 <= 187 KiB gz.
       cssCodeSplit: false,
     },
     // MapLibre is loaded as same-origin split ESM assets by maplibre-loader;
@@ -309,6 +309,7 @@ export default defineNuxtConfig({
           'Permissions-Policy': 'geolocation=(self), microphone=(), camera=(), payment=()',
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
           'Cross-Origin-Opener-Policy': 'same-origin',
+          'Cross-Origin-Resource-Policy': 'same-origin',
           'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
         },
       },

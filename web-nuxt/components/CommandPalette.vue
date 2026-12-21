@@ -1,4 +1,5 @@
 <template>
+  <Teleport to="body">
   <Transition name="cmd-fade">
   <div v-if="open" class="cmd-overlay" @click.self="open = false">
     <div ref="paletteRef" class="cmd-palette" role="dialog" aria-modal="true" aria-label="Tìm nhanh">
@@ -51,6 +52,7 @@
     </div>
   </div>
   </Transition>
+  </Teleport>
 </template>
 
 <script setup lang="ts">

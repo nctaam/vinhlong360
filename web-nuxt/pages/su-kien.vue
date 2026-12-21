@@ -21,7 +21,7 @@
       <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
         <!-- aria-current, KHÔNG phải aria-pressed — xem ghi chú ở le-hoi.vue. -->
         <NuxtLink to="/le-hoi" class="register-toggle-tab tone-leaf"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
-        <NuxtLink to="/su-kien" class="register-toggle-tab is-active tone-amber" aria-current="page"><IconLine name="megaphone" /> Sự kiện &amp; hội chợ</NuxtLink>
+        <NuxtLink to="/su-kien" class="register-toggle-tab is-active tone-amber" aria-current="page"><IconLine name="megaphone" /> Sự kiện và hội chợ</NuxtLink>
       </div>
     </section>
 
@@ -82,7 +82,7 @@
     <section class="block" aria-label="Duyệt tất cả sự kiện">
     <div class="controls">
       <div class="search-row">
-        <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
+        <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
       </div>
       <FilterChips
         :filters="statusFilterOptions"
@@ -126,36 +126,42 @@
 
     <template v-else-if="view === 'list'">
       <p class="result-meta" aria-live="polite">{{ filtered.length }} sự kiện</p>
-      <div v-if="filtered.length" class="event-list">
-        <NuxtLink
-          v-for="(e, index) in filtered" :key="e.id"
-          :to="entityPath(e.id)"
-          class="event-row"
-        >
-          <div class="event-date-badge">
-            <span class="edb-month">{{ formatMonth(e) }}</span>
-            <span class="edb-day">{{ formatDay(e) }}</span>
-          </div>
-          <div class="event-info">
-            <span v-if="e.attributes?.category === 'mua'" class="cat-badge cat-mua"><IconLine name="sprout" /> Mùa vụ</span>
-            <h3>{{ e.name }}</h3>
-            <p v-if="e.summary" class="event-summary">{{ truncateText(cleanSummary(e.summary), 120) }}</p>
-            <div class="event-meta">
-              <span v-if="e.place_name" class="event-place"><IconLine name="pin" /> {{ e.place_name }}</span>
-              <span v-if="getArea(e)" class="event-area"><IconLine :name="AREA_META[getArea(e)]?.icon || 'pin'" /> {{ AREA_META[getArea(e)]?.name }}</span>
-              <span v-if="dateRange(e)" class="event-dates"><IconLine name="calendar" /> {{ dateRange(e) }}</span>
+      <template v-if="filtered.length">
+        <div class="event-list">
+          <article
+            v-for="(e, index) in filtered" :key="e.id"
+            class="event-row"
+          >
+            <div class="event-date-badge">
+              <span class="edb-month">{{ formatMonth(e) }}</span>
+              <span class="edb-day">{{ formatDay(e) }}</span>
             </div>
-          </div>
-          <div v-if="eventImageUrl(e)" class="event-media">
-            <div class="event-thumb">
-              <NuxtImg v-if="isRemoteUrl(eventImageUrl(e)!)" data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="160" height="120" sizes="160px" @error="fadeEventImageError" />
-              <img v-else data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="160" height="120" @error="fadeEventImageError" />
+            <div class="event-info">
+              <span v-if="e.attributes?.category === 'mua'" class="cat-badge cat-mua"><IconLine name="sprout" /> Mùa vụ</span>
+              <h3>
+                <NuxtLink :to="entityPath(e.id)" class="event-row-link">{{ e.name }}</NuxtLink>
+              </h3>
+              <p v-if="e.summary" class="event-summary">{{ truncateText(cleanSummary(e.summary), 120) }}</p>
+              <div class="event-meta">
+                <span v-if="e.place_name" class="event-place"><IconLine name="pin" /> {{ e.place_name }}</span>
+                <span v-if="getArea(e)" class="event-area"><IconLine :name="AREA_META[getArea(e)]?.icon || 'pin'" /> {{ AREA_META[getArea(e)]?.name }}</span>
+                <span v-if="dateRange(e)" class="event-dates"><IconLine name="calendar" /> {{ dateRange(e) }}</span>
+              </div>
             </div>
-            <span class="event-disclosure"><ImageDisclosure :id="eventDisclosureId(e, index)" :descriptor="eventImage(e)!" presentation="short" /></span>
-          </div>
-          <button v-if="e.attributes?.date_start" type="button" class="ical-btn" title="Thêm vào lịch" aria-label="Thêm sự kiện này vào lịch" @click.stop.prevent="downloadIcal(e)"><IconLine name="calendar" /></button>
-        </NuxtLink>
-      </div>
+            <div v-if="eventImageUrl(e)" class="event-media">
+              <div class="event-thumb">
+                <NuxtImg v-if="isRemoteUrl(eventImageUrl(e)!)" data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="160" height="120" sizes="160px" @error="fadeEventImageError" />
+                <img v-else data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="160" height="120" @error="fadeEventImageError" />
+              </div>
+              <span class="event-disclosure sr-only"><ImageDisclosure :id="eventDisclosureId(e, index)" :descriptor="eventImage(e)!" presentation="short" /></span>
+            </div>
+            <button v-if="e.attributes?.date_start" type="button" class="ical-btn" title="Thêm vào lịch" aria-label="Thêm sự kiện này vào lịch" @click.stop="downloadIcal(e)"><IconLine name="calendar" /></button>
+          </article>
+        </div>
+        <p v-if="filtered.some(e => eventImageUrl(e))" class="page-image-colophon">
+          Hình ảnh minh họa trên danh sách đang được bổ sung ảnh chụp thực tế.
+        </p>
+      </template>
       <EmptyState v-else icon-name="flag" title="Không tìm thấy sự kiện" message="Thử đổi trạng thái, khu vực hoặc từ khóa khác.">
         <template #actions>
           <button type="button" class="btn btn-outline" @click="statusFilter = 'all'; areaFilter = 'all'; q = ''">Xóa bộ lọc</button>
@@ -219,6 +225,7 @@ import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { AREA_META } from '~/composables/useConstants'
 import { solarToLunar } from '~/composables/useLunar'
 import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
+import { trimEventEntity } from '~/utils/ssrPayloadTrim'
 import { useId } from 'vue'
 
 const { f: pc } = usePageContent('su_kien')
@@ -248,7 +255,12 @@ function eventStatus(e: Entity): 'upcoming' | 'past' | '' {
 }
 
 const { data, error: fetchError } = await useAsyncData('events', () =>
-  apiFetch<{ events: Entity[] }>('/api/events?limit=200&include_past=true')
+  apiFetch<{ events: Entity[] }>('/api/events?limit=200&include_past=true'),
+  {
+    transform: (res) => ({
+      events: Array.isArray(res?.events) ? res.events.map(trimEventEntity) : [],
+    }),
+  },
 )
 
 const allEvents = computed(() =>
@@ -485,7 +497,7 @@ useSeoMeta({
 })
 useHead(() => {
   const pageUrl = canonicalUrl('/su-kien')
-  const schemaGraph = omitGraphBreadcrumb(buildContemporaryEventSchemaGraph({
+  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildContemporaryEventSchemaGraph({
     events: allEvents.value.map((e: Entity) => ({
       id: e.id,
       name: e.name,
@@ -498,7 +510,7 @@ useHead(() => {
     todayGregorianLabel,
     todayLunarLabel,
     canonicalUrl: pageUrl,
-  }))
+  })))
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],

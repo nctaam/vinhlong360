@@ -50,32 +50,24 @@
       <ClientOnly>
         <PlannerSmartStudio ref="smartStudioRef" @saved-count="savedSmartCount = $event" />
         <template #fallback>
-          <div class="card planner-boot-fallback">Đang khởi tạo trình lập lịch trình thông minh…</div>
+          <div class="card planner-boot-fallback">Đang mở trình tạo lịch trình…</div>
         </template>
       </ClientOnly>
     </section>
 
     <div v-show="activeModeTab === 'samples'" class="samples-tab-panel">
 
-    <!-- Đã lưu (client-only, từ localStorage) -->
+    <!-- Đã lưu (thanh rút gọn khi đã có mục lưu) -->
     <ClientOnly>
-      <section v-if="count > 0" class="block saved-section">
+      <section v-if="count > 0" class="block saved-section saved-strip-compact">
         <div class="section-head">
-          <h2><IconLine name="heart" /> Đã lưu <span class="saved-count">({{ count }})</span></h2>
-          <button type="button" class="btn btn-sm btn-ghost danger" @click="clearAll">Xóa tất cả</button>
-        </div>
-        <div class="journey-stats">
-          <div v-for="(items, type) in byType" :key="type" class="js-item">
-            <IconLine :name="getTypeMeta(type).icon" class="js-emoji" />
-            <strong>{{ items.length }}</strong>
-            <span>{{ getTypeMeta(type).label }}</span>
+          <h2><IconLine name="heart" aria-hidden="true" /> Đã lưu <span class="saved-count">({{ count }})</span></h2>
+          <div class="saved-strip-actions">
+            <NuxtLink to="/da-luu" class="btn btn-sm btn-ghost">Xem mục đã lưu</NuxtLink>
+            <button type="button" class="btn btn-sm btn-primary" @click="activeModeTab = 'builder'">
+              <IconLine name="wand" aria-hidden="true" /> Tự lập lịch trình
+            </button>
           </div>
-        </div>
-        <div class="scroll-row saved-row" role="region" tabindex="0" aria-label="Mục đã lưu">
-          <SavedEntityCard v-for="fav in recentSaved" :key="fav.id" :item="fav" />
-        </div>
-        <div class="saved-cta">
-          <NuxtLink to="/tao-lich-trinh" no-prefetch class="btn btn-primary"><IconLine name="list" /> Tạo lịch trình từ danh sách đã lưu</NuxtLink>
         </div>
       </section>
     </ClientOnly>
@@ -188,6 +180,7 @@
 import type { Itinerary } from '~/types'
 import PlannerSmartStudio from '~/components/planner/PlannerSmartStudio.vue'
 import { AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
+import { stripBulkyEntityFields } from '~/utils/ssrPayloadTrim'
 
 useReveal()
 
@@ -205,13 +198,7 @@ async function handleCustomizeItinerary(itinerary: Record<string, any>) {
   studioSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-const { favorites, byType, count, clear } = useFavorites()
-const { confirmDialog } = useConfirm()
-const recentSaved = computed(() => favorites.value.slice(0, 8))
-
-async function clearAll() {
-  if (await confirmDialog('Xóa tất cả mục đã lưu?', { danger: true, confirmText: 'Xóa' })) clear()
-}
+const { count } = useFavorites()
 
 const areaFilter = ref('all')
 const paceFilter = ref('all')
@@ -256,8 +243,20 @@ function countByPace(key: PaceKey) {
   return (itineraries.value || []).filter((it: Itinerary) => paceOf(it) === key).length
 }
 
+function trimItineraryItem(item: Itinerary): Itinerary {
+  const base = stripBulkyEntityFields(item)
+  return {
+    ...base,
+    summary: item.summary || item.description || '',
+    stops: Array.isArray(item.stops) ? item.stops.map(stripBulkyEntityFields) : [],
+  }
+}
+
 const { data: itineraries, error: fetchError } = await useAsyncData('itineraries', () =>
-  apiFetch<any[]>('/api/itineraries')
+  apiFetch<Itinerary[]>('/api/itineraries'),
+  {
+    transform: list => Array.isArray(list) ? list.map(trimItineraryItem) : [],
+  },
 )
 
 const areaCounts = computed(() => {
@@ -305,8 +304,8 @@ const itineraryCollectionSchema = computed(() => {
     {
       '@type': 'CollectionPage',
       '@id': `${pageUrl}#collection`,
-      name: 'Lịch trình gợi ý — vinhlong360',
-      description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được thiết kế sẵn.',
+      name: 'Lịch trình gợi ý | Vĩnh Long 360',
+      description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được gợi ý sẵn.',
       url: pageUrl,
       inLanguage: 'vi-VN',
       isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -330,10 +329,10 @@ const itineraryCollectionSchema = computed(() => {
 
 useSeoMeta({
   ogType: 'website',
-  title: 'Lịch trình — vinhlong360',
-  description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được thiết kế sẵn — chỉ cần chọn và đi. Hoặc tự tạo lịch trình cá nhân theo sở thích.',
-  ogTitle: 'Lịch trình — vinhlong360',
-  ogDescription: 'Tuyến tham quan Vĩnh Long được thiết kế sẵn — chỉ cần chọn và đi.',
+  title: 'Lịch trình | Vĩnh Long 360',
+  description: 'Tuyến tham quan tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) được gợi ý sẵn, chỉ cần chọn và đi. Hoặc tự tạo lịch trình cá nhân theo sở thích.',
+  ogTitle: 'Lịch trình | Vĩnh Long 360',
+  ogDescription: 'Tuyến tham quan Vĩnh Long được gợi ý sẵn, chỉ cần chọn và đi.',
   ogImage: () => canonicalUrl('/icons/icon-512.png'),
   ogUrl: () => canonicalUrl('/lich-trinh'),
   twitterCard: 'summary_large_image',
@@ -401,19 +400,10 @@ useHead(() => ({
 }
 .dark .pace-shelf-kicker::before { background: var(--color-action); }
 
-.saved-section { margin-bottom: var(--space-4); padding-bottom: var(--space-6); border-bottom: .5px solid var(--line); }
+.saved-section { margin-bottom: var(--space-4); padding-bottom: var(--space-4); border-bottom: .5px solid var(--line); }
+.saved-strip-compact .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.saved-strip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .saved-count { font-weight: var(--weight-normal); color: var(--muted); font-size: var(--text-base); }
-.saved-cta { text-align: center; margin-top: var(--space-4); }
-.saved-cta .btn:active { transform: scale(.97); transition-duration: .08s; }
-.saved-row { margin-top: var(--space-3); }
-.saved-row .card { transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo); }
-.saved-row .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
-.saved-row .card:active { transform: translateY(-1px) scale(.98); transition-duration: .08s; }
-
-.journey-stats { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); padding-block: var(--space-2); border-block: 1px solid var(--line); }
-.js-item { display: inline-flex; align-items: center; gap: var(--space-1); padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line); font-size: var(--text-sm); }
-.js-item:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.js-emoji { font-size: var(--text-base); color: var(--color-brand); }
 
 /* Itinerary empty-state wrapper rhythm */
 .itin-empty { margin-top: var(--space-2); }

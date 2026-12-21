@@ -3,9 +3,6 @@
     <!-- Sidebar TOC (desktop sticky) -->
     <aside class="guide-sidebar" aria-label="Điều hướng hướng dẫn">
       <div class="sidebar-inner">
-        <div class="sidebar-search">
-          <input v-model="search" type="search" enterkeyhint="search" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
-        </div>
         <nav class="sidebar-nav" aria-label="Mục lục hướng dẫn">
           <a href="#bat-dau" class="snav-link" :class="{ active: activeId === 'bat-dau' }" @click.prevent="scrollTo('bat-dau')"><IconLine name="compass" aria-hidden="true" /> Bắt đầu nhanh</a>
           <template v-for="s in filteredSections" :key="s.id">
@@ -26,16 +23,18 @@
       <header class="brand-masthead guide-hero">
         <div class="bm-inner">
           <h1>Hướng dẫn sử dụng</h1>
-          <p class="bm-sub">Cẩm nang đầy đủ mọi tính năng trên vinhlong360, từ tìm kiếm, bản đồ, lịch trình đến cộng đồng và quản lý tài khoản.</p>
+          <p class="bm-sub">Cẩm nang đầy đủ mọi tính năng trên Vĩnh Long 360, từ tìm kiếm, bản đồ, lịch trình đến cộng đồng và quản lý tài khoản.</p>
         </div>
       </header>
+
+      <!-- Single unified search input for both desktop and mobile -->
+      <div class="guide-search-bar">
+        <input v-model="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
+      </div>
 
       <!-- Mobile TOC -->
       <details class="mobile-toc">
         <summary class="mobile-toc-toggle"><IconLine name="list" aria-hidden="true" /> Mục lục ({{ sections.length + 2 }} phần)</summary>
-        <div class="mobile-toc-search">
-          <input v-model="search" type="search" enterkeyhint="search" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
-        </div>
         <nav class="mobile-toc-nav" aria-label="Mục lục hướng dẫn">
           <a href="#bat-dau" @click.prevent="scrollTo('bat-dau')"><IconLine name="compass" aria-hidden="true" /> Bắt đầu nhanh</a>
           <a v-for="s in sections" :key="s.id" :href="`#${s.id}`" @click.prevent="scrollTo(s.id)"><IconLine :name="s.icon" aria-hidden="true" /> {{ plainCopy(s.title) }}</a>
@@ -46,7 +45,7 @@
       <!-- ==================== BẮT ĐẦU NHANH ==================== -->
       <section id="bat-dau" class="guide-section guide-quickstart sediment-head">
         <h2><IconLine name="compass" class="gs-icon" aria-hidden="true" />Bắt đầu nhanh</h2>
-        <p class="section-intro">Lần đầu dùng vinhlong360? Chỉ cần 5 bước để khám phá đầy đủ.</p>
+        <p class="section-intro">Lần đầu dùng Vĩnh Long 360? Chỉ cần 5 bước để khám phá đầy đủ.</p>
         <ol class="quickstart-steps">
           <li>
             <div class="qs-step">
@@ -61,7 +60,7 @@
             <div class="qs-step">
               <span class="qs-num">2</span>
               <div>
-                <strong>Xem chi tiết &amp; lưu yêu thích</strong>
+                <strong>Xem chi tiết và lưu yêu thích</strong>
                 <p>Nhấn vào bất kỳ địa điểm nào để xem ảnh, liên hệ và mùa vụ. Nhấn <IconLine name="heart" aria-hidden="true" /> để lưu vào danh sách trên trình duyệt, không cần tài khoản.</p>
               </div>
             </div>
@@ -100,12 +99,12 @@
       </section>
 
       <!-- ==================== SECTIONS ==================== -->
-      <section v-for="s in filteredSections" :key="s.id" :id="s.id" class="guide-section sediment-head">
+      <section v-for="(s, sIdx) in filteredSections" :key="s.id" :id="s.id" class="guide-section sediment-head">
         <h2><IconLine :name="s.icon" class="gs-icon" aria-hidden="true" />{{ plainCopy(s.title) }}</h2>
         <p class="section-intro">{{ plainCopy(s.intro) }}</p>
 
         <!-- Topics -->
-        <details v-for="t in s.topics" :key="t.title" :id="`${s.id}--${slugify(t.title)}`" class="guide-topic" :open="!search">
+        <details v-for="(t, idx) in s.topics" :key="t.title" :id="`${s.id}--${slugify(t.title)}`" class="guide-topic" :open="(sIdx === 0 && idx === 0) || Boolean(search.trim())">
           <summary class="topic-summary">
             <span class="topic-icon" aria-hidden="true"><IconLine :name="t.icon" /></span>
             <span class="topic-title">{{ plainCopy(t.title) }}</span>
@@ -174,7 +173,7 @@
         <p class="section-intro">Gặp vấn đề khi sử dụng? Thử các giải pháp dưới đây trước khi liên hệ hỗ trợ.</p>
         <p class="section-intro"><strong>Mẹo nhanh:</strong> phím <kbd>Esc</kbd> đóng trình xem ảnh hoặc khung hỏi đáp, phím <kbd>←</kbd> <kbd>→</kbd> (hoặc vuốt) chuyển ảnh, gõ <kbd>@</kbd> khi soạn bài để gắn thẻ người hoặc địa điểm.</p>
 
-        <details v-for="issue in troubleshooting" :key="issue.title" class="guide-topic" open>
+        <details v-for="issue in troubleshooting" :key="issue.title" class="guide-topic" :open="Boolean(search.trim())">
           <summary class="topic-summary">
             <span class="topic-icon" aria-hidden="true"><IconLine :name="issue.icon" /></span>
             <span class="topic-title">{{ plainCopy(issue.title) }}</span>
@@ -203,7 +202,7 @@
         <span>Cần thêm giúp đỡ?</span>
         <NuxtLink to="/lien-he">Liên hệ hỗ trợ</NuxtLink>
         <span aria-hidden="true">·</span>
-        <NuxtLink to="/huong-dan-thanh-vien">Hệ thống cấp bậc &amp; điểm</NuxtLink>
+        <NuxtLink to="/huong-dan-thanh-vien">Hệ thống cấp bậc và điểm</NuxtLink>
       </p>
 
       <p class="guide-updated">Cập nhật: {{ updatedDate }}</p>
@@ -228,15 +227,15 @@ const updatedDate = '26/06/2026'
 
 const guideAeoEntries = [
   {
-    heading: 'Khám phá & Lưu điểm không cần đăng ký',
+    heading: 'Khám phá và lưu điểm không cần đăng ký',
     text: 'Du khách tự do tra cứu danh bạ địa điểm, xem chỉ đường, mùa vụ và lưu danh sách yêu thích trực tiếp vào trình duyệt cá nhân.',
   },
   {
-    heading: 'Công cụ lập lộ trình thông minh',
-    text: 'Tự động tính khoảng cách, gợi ý điểm dừng theo tuyến sông Tiền, sông Hậu và tích hợp bản đồ số vệ tinh thời gian thực.',
+    heading: 'Công cụ lập lịch trình tham quan',
+    text: 'Tự động tính khoảng cách, gợi ý điểm dừng theo tuyến sông Tiền, sông Hậu và tích hợp bản đồ vệ tinh thời gian thực.',
   },
   {
-    heading: 'Đóng góp & Nâng hạng thành viên',
+    heading: 'Đóng góp và nâng hạng thành viên',
     text: 'Chia sẻ đánh giá chân thực, báo sai thông tin để tích lũy điểm danh tiếng và nhận các huy hiệu danh dự từ cộng đồng.',
   },
 ]
@@ -306,10 +305,10 @@ const filteredSections = computed(() => {
 })
 
 useSeoMeta({
-  title: 'Hướng dẫn sử dụng | vinhlong360',
-  description: 'Hướng dẫn đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
-  ogTitle: 'Hướng dẫn sử dụng | vinhlong360',
-  ogDescription: 'Hướng dẫn đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
+  title: 'Hướng dẫn sử dụng | Vĩnh Long 360',
+  description: 'Hướng dẫn đầy đủ cách sử dụng Vĩnh Long 360: tìm kiếm, bản đồ, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
+  ogTitle: 'Hướng dẫn sử dụng | Vĩnh Long 360',
+  ogDescription: 'Hướng dẫn đầy đủ cách sử dụng Vĩnh Long 360: tìm kiếm, bản đồ, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
   ogUrl: () => canonicalUrl('/huong-dan'),
   ogType: 'website',
   twitterCard: 'summary_large_image',
@@ -323,8 +322,8 @@ const coreGuideFaqs = computed(() => {
 // Schema.org unified @graph: WebPage, Organization, WebSite, FAQPage (no BreadcrumbList duplicate)
 const guideSchema = computed(() =>
   buildGuideSchemaGraph({
-    title: 'Hướng dẫn sử dụng vinhlong360',
-    description: 'Hướng dẫn đầy đủ cách sử dụng vinhlong360: tìm kiếm, bản đồ số, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
+    title: 'Hướng dẫn sử dụng Vĩnh Long 360',
+    description: 'Hướng dẫn đầy đủ cách sử dụng Vĩnh Long 360: tìm kiếm, bản đồ, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
     faqs: coreGuideFaqs.value,
   }),
 )
@@ -349,7 +348,7 @@ useHead({
 /* Sidebar */
 .guide-sidebar { width: 260px; flex-shrink: 0; }
 .sidebar-inner { position: sticky; top: 72px; max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) 0; }
-.sidebar-search { margin-bottom: var(--space-3); }
+.guide-search-bar { max-width: var(--measure-read); margin-bottom: var(--space-5); }
 .search-input {
   width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-input, var(--color-border)); border-radius: var(--radius-control);
@@ -371,7 +370,6 @@ useHead({
 .sidebar-empty { font-size: var(--text-xs); color: var(--color-text-muted); padding: var(--space-2) var(--space-3); }
 
 .mobile-toc { display: none; }
-.mobile-toc-search { padding: var(--space-2) var(--space-3); }
 
 /* Hero */
 .guide-hero.brand-masthead {

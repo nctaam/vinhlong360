@@ -173,11 +173,6 @@ h4 { font-size: var(--text-lg);  line-height: var(--lh-lg);  letter-spacing: var
 .see-all:hover { color: var(--color-action-hover); text-decoration: underline; text-underline-offset: 3px; transform: translateX(3px); }
 .see-all:active { transform: translateX(1px); transition-duration: .08s; }
 .see-all:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.see-all .see-all-arrow { display: inline-block; margin-left: var(--space-1); font-size: .95rem; transition: transform var(--duration-fast) var(--ease-out-expo); }
-.see-all:hover .see-all-arrow { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) {
-  .see-all:hover .see-all-arrow { transform: none; }
-}
 
 /* ── Page layout ── */
 .page { max-width: var(--maxw); margin: 0 auto; padding: var(--space-8) var(--container-pad) var(--space-5); }
@@ -316,7 +311,7 @@ html[data-reduced-motion="true"] .page-leave-to {
 .maplibregl-popup-content small { display: block; color: var(--muted); margin: var(--space-1) 0; overflow-wrap: break-word; }
 .maplibregl-popup-content a { display: inline-block; color: var(--color-action); font-weight: var(--weight-semibold); text-decoration: none; white-space: nowrap; line-height: var(--leading-normal); }
 .maplibregl-popup-content a:hover { text-decoration: underline; }
-.maplibregl-popup-content a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+.maplibregl-popup-content a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 .maplibregl-popup-close-button { font-size: 1.2rem; color: var(--muted); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full); transition: background .3s var(--ease-out); }
 .maplibregl-popup-close-button:hover { background: var(--bg-alt); color: var(--ink); }
 .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
@@ -500,30 +495,6 @@ html.js .reveal { opacity: 1; transform: none; }
 .footer-logo:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .footer-brand p { margin: 0; line-height: var(--leading-normal); color: var(--muted); font-size: var(--text-sm); }
 
-.footer-inline-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-5);
-  justify-content: flex-end;
-}
-.footer-inline-nav a {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  transition: color .2s var(--ease-out);
-}
-.footer-inline-nav a:hover { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
-.footer-inline-nav a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
-
-@media (max-width: 900px) {
-  .footer-inline-nav { justify-content: flex-start; gap: 0 var(--space-4); }
-}
-
 .footer-social { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
 .footer-social a {
   display: inline-flex; align-items: center; gap: var(--space-1);
@@ -664,7 +635,7 @@ body.has-journey-bar .chat-fab {
   body.has-journey-bar .chat-fab {
     bottom: calc(var(--bottom-dock-offset) + var(--space-3));
   }
-  body:has(.map-list-surface[data-panel='map']) .chat-fab {
+  body:has(.map-list-surface) .chat-fab {
     display: none;
   }
 }
@@ -715,7 +686,7 @@ body.has-journey-bar .chat-fab {
 .chat-panel-input input { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); border: .5px solid var(--border-input); border-radius: var(--radius-control); font-size: var(--text-sm); outline: none; transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
 .chat-panel-input input:focus { border-color: var(--color-action); box-shadow: var(--focus-ring); }
 .chat-panel-input input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
-.chat-panel-input button { padding: 0 var(--space-4); border: none; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); cursor: pointer; min-height: 44px; transition: opacity .3s, transform .35s var(--ease-out-expo), background .3s; }
+.chat-panel-input button { padding: 0 var(--space-4); border: none; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); cursor: pointer; height: 44px; min-height: 44px; box-sizing: border-box; transition: opacity .3s, transform .35s var(--ease-out-expo), background .3s; }
 .chat-panel-input button:not(:disabled):hover { background: var(--color-action-hover); }
 .chat-panel-input button:not(:disabled):active { transform: scale(.93); transition-duration: .08s; }
 .chat-panel-input button:disabled { opacity: var(--opacity-disabled); }
@@ -909,7 +880,7 @@ a.thread-author:hover { color: var(--color-action); }
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: 44px; min-height: 44px; border-radius: var(--radius-control); transition: background .3s var(--ease-out); }
 .nav-toggle:hover { background: var(--bg-warm); }
 .nav-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease-out-expo), opacity .3s var(--ease-out); transform-origin: center; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: var(--radius-control); transition: transform .35s var(--ease-out-expo), opacity .3s var(--ease-out); transform-origin: center; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
@@ -1047,13 +1018,13 @@ a.thread-author:hover { color: var(--color-action); }
          --muted        #4A5B53 = 6.73 so với mặc định #415550 = 7.43
          --ink-tertiary #545458 = 7.04
        Làm đậm theo đúng tông cũ để chế độ này thật sự tăng tương phản. */
-    --muted: #344440;        /* 9.58 trên --bg, 10.00 trên --card */
-    --ink-tertiary: #404044; /* 9.63 trên --bg */
+    --muted: var(--muted-hc-light);        /* 9.58 trên --bg, 10.00 trên --card */
+    --ink-tertiary: var(--ink-tertiary-hc-light); /* 9.63 trên --bg */
   }
   .dark {
     --line: rgba(var(--white-rgb), .25); --shadow-sm: 0 1px 3px rgba(var(--black-rgb), .4);
-    --muted: #B8B8BD;
-    --ink-tertiary: #B0B0B5;
+    --muted: var(--muted-hc-dark);
+    --ink-tertiary: var(--ink-tertiary-hc-dark);
   }
   /* Hai quy tắc placeholder ở đây ĐÃ GỠ: chúng cho 5.18 (và 3.21 khi focus) trong
      khi để quy tắc gốc dùng var(--muted) — vốn đã được nâng ngay trong khối này —
@@ -1117,7 +1088,7 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
   body { background: var(--color-canvas); color: var(--color-text); }
   .topbar, .site-footer, .skip-link, .scroll-top, .chat-widget,
   .hero-search, .auth-area, .nav-toggle,
-  .admin-sidebar, .thread-actions, .scroll-row,
+  .thread-actions, .scroll-row,
   .journey-bar, .notif-bell, .onboarding-sheet, .toast-container { display: none !important; }
   .page, .detail-cover, .card, .modal-overlay { box-shadow: none !important; border-color: var(--color-border) !important; }
   a[href]::after { content: " (" attr(href) ")"; font-size: .8em; color: var(--color-text-muted); }
@@ -1128,7 +1099,7 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
   p, li { orphans: 2; widows: 2; }
 }
 /* ── Mekong Spring Micro-Interactions & Theme Transitions ── */
-.card, .page, .catalog-filter-ledger, .province-stamp {
+.card, .page {
   transition: background-color .35s var(--ease-out), color .35s var(--ease-out), border-color .35s var(--ease-out);
 }
 
@@ -1328,6 +1299,27 @@ html[data-eco-mode="true"] .editorial-dossier-card,
 html[data-eco-mode="true"] [data-catalog-section] {
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
+}
+
+@media (forced-colors: active) {
+  .chip.active,
+  .btn-primary,
+  .lvn-cell.is-selected,
+  .map-quick-preset-btn.is-active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .event-row,
+  .dir-emergency-card,
+  .route-card {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  a { color: LinkText; }
+  button { color: ButtonText; }
 }
 
 

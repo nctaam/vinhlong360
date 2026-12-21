@@ -1,9 +1,9 @@
 <template>
-  <section class="ps-col" aria-label="Trình lập lịch trình thông minh">
+  <section class="ps-col" aria-label="Trình tạo lịch trình">
     <!-- Unified Builder Card -->
     <div class="builder-shell">
       <div class="builder-shell__top ps-between">
-        <h2 class="ps-serif">Tự lập lịch trình tham quan</h2>
+        <h2 class="ps-serif">Tùy chọn lịch trình</h2>
         <div class="ps-row" role="group" aria-label="Gợi ý tạo nhanh">
           <button
             v-for="p in SMART_PLANNER_PRESETS"
@@ -101,12 +101,12 @@
       </div>
     </div>
 
-    <!-- Output header & actions -->
-    <div class="ps-between ps-output-head">
+    <!-- Output header & actions (title row separated above action bar to prevent truncation) -->
+    <div class="ps-col ps-output-head">
       <div class="ps-row ps-title-group">
         <input v-model="planTitle" type="text" class="input ps-serif ps-title-in" aria-label="Tiêu đề lịch trình" />
         <div class="ps-row">
-          <span class="ps-chip">{{ stops.length }} điểm dừng · ~{{ feasibility.distanceKm }} km</span>
+          <span class="ps-chip">{{ stops.length }} điểm dừng · ~{{ totalDistanceKm }} km</span>
           <span class="ps-chip">
             <IconLine name="droplet" aria-hidden="true" />
             <span>{{ tideInfo.tidePhaseLabel }}</span>
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <div class="ps-row">
+      <div class="ps-row ps-output-actions">
         <button type="button" class="btn btn-sm btn-ghost" :disabled="!undoStack.length" title="Hoàn tác" @click="undo">
           <IconLine name="rotate-cw" aria-hidden="true" /> Hoàn tác
         </button>
@@ -181,7 +181,7 @@
             :aria-expanded="exportMenuOpen"
             @click="exportMenuOpen = !exportMenuOpen; mapMenuOpen = false; savedMenuOpen = false"
           >
-            <IconLine name="share" aria-hidden="true" /> Xuất &amp; chia sẻ
+            <IconLine name="share" aria-hidden="true" /> Xuất và chia sẻ
           </button>
           <div v-if="exportMenuOpen" class="ps-card ps-menu" role="menu">
             <button v-for="act in exportMenuItems" :key="act[1]" type="button" role="menuitem" @click="act[2]">
@@ -265,7 +265,7 @@
             <div v-if="pos === 0 || visibleStops[pos - 1]!.stop.day !== entry.stop.day" class="ps-row ps-day-hd">
               <span class="day-badge">NGÀY {{ entry.stop.day }}</span>
               <span v-if="daySummaryMap.get(entry.stop.day)" class="ps-muted">
-                {{ daySummaryMap.get(entry.stop.day)!.count }} điểm · ~{{ daySummaryMap.get(entry.stop.day)!.km }} km · ~{{ formatVnd(daySummaryMap.get(entry.stop.day)!.cost) }}
+                {{ daySummaryMap.get(entry.stop.day)!.count }} điểm · ~{{ dayDistanceMap.get(entry.stop.day) ?? 0 }} km · ~{{ formatVnd(daySummaryMap.get(entry.stop.day)!.cost) }}
               </span>
             </div>
             <PlannerSmartStopCard
@@ -313,14 +313,14 @@
       <div class="studio-aside">
         <PlannerSchematicMap
           :stops="stopsForSchematic"
-          :distance-km="feasibility.distanceKm"
+          :distance-km="totalDistanceKm"
           :transit-min="timeBreakdown.transitMin"
           :score="feasibility.score"
           :selected-id="focusedStopId"
           @focus-stop="scrollToStop"
         />
         <PlannerSmartInsights
-          :feasibility="feasibility"
+          :feasibility="syncedFeasibility"
           :cost="costBreakdown"
           :time-breakdown="timeBreakdown"
           :guests="options.guests"
@@ -348,26 +348,28 @@
     />
 
     <!-- Lightweight Server-rendered QR Modal -->
-    <div v-if="qrModalOpen" ref="qrDialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-qr-title" @click.self="qrModalOpen = false">
-      <div class="ps-card ps-qr">
-        <div class="ps-between">
-          <h3 id="ps-qr-title" class="ps-serif">Chia sẻ mã QR lịch trình</h3>
-          <button type="button" class="btn btn-sm btn-ghost" aria-label="Đóng hộp thoại mã QR" @click="qrModalOpen = false">
-            <IconLine name="x" aria-hidden="true" />
-          </button>
-        </div>
-        <img :src="qrImageUrl" alt="Mã QR chia sẻ lịch trình" width="220" height="220" decoding="async" />
-        <p class="ps-muted">Quét bằng camera điện thoại để mở trực tiếp lịch trình này.</p>
-        <div class="ps-row ps-row--center ps-mt">
-          <button type="button" class="btn btn-sm btn-primary" @click="copyShareLink">
-            <IconLine name="share" aria-hidden="true" /> Sao chép liên kết
-          </button>
-          <button type="button" class="btn btn-sm btn-outline" @click="copyZaloText">
-            <IconLine name="copy" aria-hidden="true" /> Chép gửi Zalo
-          </button>
+    <Teleport to="body">
+      <div v-if="qrModalOpen" ref="qrDialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-qr-title" @click.self="qrModalOpen = false">
+        <div class="ps-card ps-qr">
+          <div class="ps-between">
+            <h3 id="ps-qr-title" class="ps-serif">Chia sẻ mã QR lịch trình</h3>
+            <button type="button" class="btn btn-sm btn-ghost" aria-label="Đóng hộp thoại mã QR" @click="qrModalOpen = false">
+              <IconLine name="x" aria-hidden="true" />
+            </button>
+          </div>
+          <img :src="qrImageUrl" alt="Mã QR chia sẻ lịch trình" width="220" height="220" decoding="async" />
+          <p class="ps-muted">Quét bằng camera điện thoại để mở trực tiếp lịch trình này.</p>
+          <div class="ps-row ps-row--center ps-mt">
+            <button type="button" class="btn btn-sm btn-primary" @click="copyShareLink">
+              <IconLine name="share" aria-hidden="true" /> Sao chép liên kết
+            </button>
+            <button type="button" class="btn btn-sm btn-outline" @click="copyZaloText">
+              <IconLine name="copy" aria-hidden="true" /> Chép gửi Zalo
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </Teleport>
   </section>
 </template>
 
@@ -467,7 +469,7 @@ defineExpose({ importCuratedItinerary, toggleSavedMenu })
 const parseOpts = (s: string) => s.split('|').map(x => x.split(':') as [string, string])
 const MAIN_SELECTORS = [
   { key: 'duration' as const, label: 'Thời gian', opts: parseOpts('half:Nửa ngày (3 điểm)|day:1 ngày (5 điểm)|two_days:2 ngày 1 đêm (7 điểm)|three_days:3 ngày 2 đêm (10 điểm)') },
-  { key: 'theme' as const, label: 'Chủ đề chính', opts: parseOpts('balanced:Tổng hợp cân bằng|heritage:Di sản & làng nghề|cuisine:Ẩm thực địa phương|island:Cù lao & sinh thái') },
+  { key: 'theme' as const, label: 'Chủ đề chính', opts: parseOpts('balanced:Tổng hợp cân bằng|heritage:Di sản và làng nghề|cuisine:Ẩm thực địa phương|island:Cù lao và sinh thái') },
 ]
 const ADV_SELECTORS = [
   { key: 'budget' as const, label: 'Ngân sách', opts: parseOpts('saving:Tiết kiệm|moderate:Vừa phải|comfort:Thoải mái') },
@@ -494,6 +496,25 @@ const importFileEl = ref<HTMLInputElement | null>(null)
 const gmapsUrl = computed(() => buildGoogleMapsRouteUrl(stops.value))
 const internalMapUrl = computed(() => buildInternalMapUrl(stops.value, planTitle.value))
 const daySummaryMap = computed(() => new Map(daySummaries.value.map(d => [d.day, d])))
+const dayDistanceMap = computed(() => {
+  const sums = new Map<number, number>()
+  for (const s of stops.value) {
+    const day = s.day || 1
+    sums.set(day, (sums.get(day) || 0) + (s.travelFromPrevKm || 0))
+  }
+  const rounded = new Map<number, number>()
+  for (const [day, km] of sums.entries()) {
+    rounded.set(day, Math.round(km * 10) / 10)
+  }
+  return rounded
+})
+const totalDistanceKm = computed(() =>
+  Math.round([...dayDistanceMap.value.values()].reduce((acc, km) => acc + km, 0) * 10) / 10,
+)
+const syncedFeasibility = computed(() => ({
+  ...feasibility.value,
+  distanceKm: totalDistanceKm.value,
+}))
 const stopsForSchematic = computed(() => visibleStops.value.map(v => v.stop))
 const qrImageUrl = computed(() => {
   const href = typeof window !== 'undefined' ? window.location.href : 'https://vinhlong360.vn/lich-trinh'
@@ -604,9 +625,10 @@ async function onImportFile(e: Event) {
 .studio-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 .studio-aside { position: sticky; top: 84px; }
 .studio-empty { padding: var(--space-6); border: 1px dashed var(--color-border); border-radius: var(--radius-surface); text-align: center; color: var(--muted); }
-.ps-output-head { gap: var(--space-3); }
-.ps-title-group { flex: 1 1 380px; min-width: 0; }
-.ps-title-in { flex: 1 1 320px; width: 100%; min-width: min(100%, 300px); font-size: var(--text-lg); }
+.ps-output-head { gap: var(--space-2); }
+.ps-title-group { width: 100%; min-width: 0; }
+.ps-title-in { flex: 1 1 360px; width: 100%; min-width: min(100%, 260px); font-size: var(--text-lg); }
+.ps-output-actions { width: 100%; }
 .ps-grow { flex: 1 1 200px; display: block; text-align: left; }
 .ps-day-hd { margin: var(--space-4) 0 var(--space-2); }
 .ps-day-hd:first-child { margin-top: 0; }

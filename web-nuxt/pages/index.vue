@@ -80,7 +80,7 @@
           v-if="heroSlides.length > 1"
           class="home-hero__rail"
           role="group"
-          aria-label="Điểm đến nổi bật trên ảnh bìa"
+          aria-label="Chọn ảnh bìa điểm đến"
         >
           <button
             v-for="(slide, idx) in heroSlides"
@@ -88,6 +88,7 @@
             type="button"
             :class="['home-hero__tile', { 'is-active': idx === activeHeroIndex }]"
             :aria-pressed="idx === activeHeroIndex"
+            :title="slide.name"
             @click="selectHeroSlide(idx)"
           >
             <span class="home-hero__tile-media">
@@ -100,7 +101,7 @@
                 decoding="async"
               />
             </span>
-            <span class="home-hero__tile-name">{{ slide.name }}</span>
+            <span class="home-hero__tile-name">{{ heroTileLabel(slide.name) }}</span>
           </button>
         </div>
       </div>
@@ -435,6 +436,12 @@ const cuisineStack = computed<Entity[]>(() => cuisineItems.value.slice(1, 4))
 const ocopItems = computed<Entity[]>(() => productsAll.value.slice(0, 4))
 
 const stayItems = computed<Entity[]>(() => staysAll.value.slice(0, 3))
+
+function heroTileLabel(name: string): string {
+  const clean = name.trim()
+  if (clean.length <= 28) return clean
+  return clean.replace(/^Khu\s+Lưu\s+Niệm\s+Thủ\s+tướng\s+/i, 'Khu lưu niệm ')
+}
 
 function toHeroSlide(entity: Entity | undefined): HeroSlide | null {
   if (!entity?.id || !entity?.name) return null

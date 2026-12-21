@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="admin-page-nhat-ky">
     <div class="admin-head-row">
       <div>
         <h1>Nhật ký quản trị</h1>
@@ -138,42 +138,3 @@ function formatTs(ts: string): string {
 onMounted(fetchLog)
 onUnmounted(() => { if (searchTimer) clearTimeout(searchTimer) })
 </script>
-
-<style scoped>
-.audit-subtitle { color: var(--muted); font-size: var(--text-sm); }
-.audit-filters { display: flex; gap: var(--space-3); margin-bottom: var(--space-4); flex-wrap: wrap; }
-.audit-filters .input { max-width: 300px; }
-.audit-select { max-width: 160px; }
-.audit-date { max-width: 160px; }
-.audit-summary { font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-2); }
-.audit-method { font-weight: 700; font-size: .7rem; padding: 1px 6px; border-radius: var(--radius-control); text-transform: uppercase; }
-.audit-method.post { background: rgba(var(--sys-green-rgb), .15); color: var(--success); }
-.audit-method.put, .audit-method.patch { background: rgba(var(--warning-rgb),.15); color: var(--warning); }
-.audit-method.delete { background: rgba(var(--red-rgb),.12); color: color-mix(in srgb, var(--error) 76%, var(--ink)); }
-.audit-ts { white-space: nowrap; font-size: .8rem; }
-.audit-path { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.audit-actor { font-weight: 500; }
-.audit-ip { font-size: .8rem; }
-
-.dark .audit-method.post { background: rgba(var(--sys-green-rgb), .2); }
-.dark .audit-method.put, .dark .audit-method.patch { background: rgba(var(--warning-rgb),.2); }
-.dark .audit-method.delete { background: rgba(var(--sys-red-rgb),.2); color: var(--error); }
-
-.audit-skeleton { display: flex; flex-direction: column; gap: var(--space-2); }
-.skel-row { display: flex; gap: var(--space-3); padding: var(--space-2) 0; }
-.skel { height: 14px; border-radius: var(--radius-control); background: var(--line); animation: skelPulse 1.2s ease-in-out infinite; }
-.skel-ts { width: 110px; }
-.skel-method { width: 50px; }
-.skel-path { flex: 1; max-width: 250px; }
-.skel-actor { width: 80px; }
-@keyframes skelPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .skel { animation: none; }
-}
-
-@media (max-width: 600px) {
-  .audit-filters { flex-direction: column; }
-  .audit-filters .input, .audit-select { max-width: 100%; }
-  .audit-path { max-width: 160px; }
-}
-</style>

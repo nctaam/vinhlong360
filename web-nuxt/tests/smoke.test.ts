@@ -579,14 +579,14 @@ describe('UserCP regressions', () => {
     expect(page).toContain("const activeTab = ref<TabKey>('ho-so')")
     expect(page).toContain(':hidden="activeTab !== \'ho-so\'"')
     expect(page).toContain('hiddenSystemSessions')
-    expect(page).toContain("user?.username || user?.id || '—'")
+    expect(page).toContain("user?.username || user?.id || 'Chưa đặt'")
   })
 
   it('saved workspace supports filtering, syncing and place links', () => {
     const page = src('pages/da-luu.vue')
     expect(page).toContain('savedQuery')
-    expect(page).toContain('savedJourneyActions')
-    expect(page).toContain('JourneyActionRail')
+    expect(page).not.toContain('savedJourneyActions')
+    expect(page).not.toContain('JourneyActionRail')
     expect(page).toContain('refreshCurrentTab')
     expect(page).toContain('filteredEntities')
     // da-luu delegates saved-card rendering to the shared SavedEntityCard component,

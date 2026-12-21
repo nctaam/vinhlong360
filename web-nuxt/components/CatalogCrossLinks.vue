@@ -51,7 +51,7 @@ const DEFAULT_CATALOG_CROSS_LINKS: Record<string, CatalogCrossLinkItem[]> = {
     { to: '/lien-he', label: 'Liên hệ', desc: 'Góp ý & báo sai', icon: 'message' },
   ],
   '/le-hoi': [
-    { to: '/su-kien', label: 'Sự kiện', desc: 'Festival, hội chợ', icon: 'lantern' },
+    { to: '/su-kien', label: 'Sự kiện', desc: 'Sự kiện, hội chợ', icon: 'lantern' },
     { to: '/du-lich', label: 'Du lịch', desc: 'Trải nghiệm miệt vườn', icon: 'leaf' },
     { to: '/lich-trinh', label: 'Lịch trình', desc: 'Tuyến đi sẵn', icon: 'calendar' },
     { to: '/ban-do', label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
@@ -88,12 +88,12 @@ const DEFAULT_CATALOG_CROSS_LINKS: Record<string, CatalogCrossLinkItem[]> = {
   '/san-pham': [
     { to: '/ocop', label: 'OCOP', desc: 'Sản phẩm đã đánh giá sao OCOP', icon: 'star' },
     { to: '/theo-mua', label: 'Theo mùa', desc: 'Nông sản theo mùa vụ Vĩnh Long', icon: 'calendar' },
-    { to: '/lich-trinh', label: 'Lịch trình', desc: 'Điểm mua sắm trong tour', icon: 'calendar' },
+    { to: '/lich-trinh', label: 'Lịch trình', desc: 'Điểm mua sắm trong lịch trình', icon: 'calendar' },
     { to: '/ban-do', label: 'Bản đồ', desc: 'Điểm bán, vựa trái cây quanh bạn', icon: 'map', noPrefetch: true },
   ],
   '/ocop': [
     { to: '/san-pham', label: 'Đặc sản', desc: 'Toàn bộ sản phẩm quà tặng', icon: 'fruit' },
-    { to: '/lich-trinh', label: 'Lịch trình', desc: 'Ghé điểm OCOP trong tour', icon: 'calendar' },
+    { to: '/lich-trinh', label: 'Lịch trình', desc: 'Ghé điểm OCOP trong lịch trình', icon: 'calendar' },
     { to: '/ban-do', label: 'Bản đồ', desc: 'Xem điểm bán OCOP trên bản đồ', icon: 'map', noPrefetch: true },
   ],
   '/tim-kiem': [

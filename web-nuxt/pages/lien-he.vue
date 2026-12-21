@@ -13,10 +13,6 @@
       </div>
     </section>
 
-    <blockquote class="pull-quote contact-quote">
-      Chúng tôi không bán tour. Chúng tôi giới thiệu vùng đất.
-    </blockquote>
-
     <div class="contact-cards">
       <section v-if="isClaim" class="contact-card card-claim">
         <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="tag" /></span></div>
@@ -32,7 +28,7 @@
       <section class="contact-card card-correction card-correction--prominent">
         <div class="correction-card-header">
           <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="pencil" /></span></div>
-          <span class="correction-status-label">Tiếp nhận &amp; kiểm chứng góp ý</span>
+          <span class="correction-status-label">Tiếp nhận và kiểm chứng góp ý</span>
         </div>
         <h2>Sửa thông tin chưa đúng</h2>
         <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu để theo dõi từng bước và biết trước khi nào có cập nhật.</p>
@@ -55,7 +51,7 @@
       <section class="contact-card card-partner">
         <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="users" /></span></div>
         <h2>Hợp tác quảng bá</h2>
-        <p>Đối tác du lịch, OCOP, cơ quan địa phương muốn giới thiệu sản phẩm, điểm đến trên vinhlong360.</p>
+        <p>Đối tác du lịch, OCOP, cơ quan địa phương muốn giới thiệu sản phẩm, điểm đến trên Vĩnh Long 360.</p>
         <div class="card-action">
           <a :href="`mailto:${contactEmail}?subject=Hợp tác quảng bá`" class="btn btn-outline"><IconLine name="message" /> Liên hệ hợp tác</a>
         </div>
@@ -70,7 +66,7 @@
       <section class="contact-card card-privacy">
         <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="shield-check" /></span></div>
         <h2>Dữ liệu cá nhân</h2>
-        <p>Theo <NuxtLink to="/chinh-sach-bao-mat">Chính sách bảo mật</NuxtLink>: truy cập/chỉnh sửa (10 ngày), rút đồng ý (15 ngày), xoá dữ liệu ({{ accountErasureDeadlineDays }} ngày). Bạn cũng có thể tự xoá tài khoản trong phần tài khoản.</p>
+        <p>Theo <NuxtLink to="/chinh-sach-bao-mat">Chính sách bảo mật</NuxtLink>: truy cập/chỉnh sửa (10 ngày), rút đồng ý (15 ngày), xóa dữ liệu ({{ accountErasureDeadlineDays }} ngày). Bạn cũng có thể tự xóa tài khoản trong phần tài khoản.</p>
       </section>
     </div>
 
@@ -154,19 +150,6 @@ useHead(() => ({
   color: var(--color-action);
   margin: 0;
   line-height: var(--leading-normal);
-}
-
-.contact-quote {
-  max-width: var(--measure-read);
-  margin: 0 0 var(--space-8);
-  padding: var(--space-2) 0 var(--space-2) var(--space-5);
-  border-block: 0;
-  border-inline-start: 2px solid var(--color-brand);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
 }
 
 .contact-cards {

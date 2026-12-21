@@ -147,6 +147,7 @@
     </section>
 
     <section ref="gridSection" class="catalog-results block" aria-label="Danh sách địa điểm khu vực">
+      <h2 class="sr-only">Địa điểm tiêu biểu</h2>
       <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
         <template #actions>
           <button type="button" class="btn btn-outline btn-sm" @click="refresh()">Thử lại</button>
@@ -372,9 +373,9 @@ if (areaMeta) {
 
   useSeoMeta({
     ogType: 'website',
-    title: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
+    title: `Khu vực ${areaMeta.name} | ${PROVINCE_CONFIG.identity.brandName}`,
     description: areaMeta.blurb,
-    ogTitle: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
+    ogTitle: `Khu vực ${areaMeta.name} | ${PROVINCE_CONFIG.identity.brandName}`,
     ogDescription: areaMeta.blurb,
     ogUrl: canonicalUrl(`/khu-vuc/${areaKey}`),
     twitterCard: 'summary_large_image',
@@ -432,7 +433,7 @@ if (areaMeta) {
       {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#webpage`,
-        name: `Khu vực ${areaMeta.name} — ${PROVINCE_CONFIG.identity.brandName}`,
+        name: `Khu vực ${areaMeta.name} | ${PROVINCE_CONFIG.identity.brandName}`,
         description: areaMeta.blurb,
         url: pageUrl,
         inLanguage: 'vi-VN',

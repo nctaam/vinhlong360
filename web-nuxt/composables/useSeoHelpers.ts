@@ -174,11 +174,11 @@ export const EVENT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.event?.
   : [
       {
         q: `${PROVINCE_NAME} thường tổ chức những sự kiện hoặc hội chợ lớn nào trong năm?`,
-        a: `Trang Sự Kiện trên ${BRAND_DISPLAY} cập nhật các lễ hội văn hóa truyền thống, hội chợ nông sản OCOP và sự kiện du lịch trong năm tại ${PROVINCE_NAME}.`,
+        a: `Trang Sự kiện trên ${BRAND_DISPLAY} cập nhật các lễ hội văn hóa truyền thống, hội chợ nông sản OCOP và sự kiện du lịch trong năm tại ${PROVINCE_NAME}.`,
       },
       {
         q: 'Người dân và du khách có thể theo dõi lịch sự kiện sắp diễn ra ở đâu?',
-        a: `Trang Sự Kiện trên ${BRAND_DISPLAY} hỗ trợ tra cứu lịch diễn ra và tải tệp .ics nhắc hẹn trực tiếp vào điện thoại.`,
+        a: `Trang Sự kiện trên ${BRAND_DISPLAY} hỗ trợ tra cứu lịch diễn ra và tải tệp .ics nhắc hẹn trực tiếp vào điện thoại.`,
       },
     ])
 
@@ -482,7 +482,7 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
       const source = String(e.attributes.image_source || '').trim()
       const credit = source ? `${author} · ${source}` : author
       imageObject.caption = `Ảnh: ${credit}`
-      imageObject.description = `${e.name} — Ảnh tư liệu: ${credit}`
+      imageObject.description = `${e.name}, ảnh tư liệu: ${credit}`
       imageObject.creator = {
         '@type': 'Person',
         name: author,
@@ -633,13 +633,13 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
     '@type': 'WebPage',
     '@id': `${entityUrl}#webpage`,
     url: entityUrl,
-    name: `${e.name} — ${typeLabel} — ${BRAND_NAME}`,
+    name: `${e.name} | ${typeLabel} | ${BRAND_NAME}`,
     description: e.summary || e.description,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${entityUrl}#breadcrumb` },
     mainEntity: { '@id': `${entityUrl}#entity` },
-    speakable: buildSpeakableSpecification(['h1', '.dc-hook', '.lead', '.desc-heading', '.detail-aeo-summary__highlight', '.detail-aeo-summary__tip']),
+    speakable: buildSpeakableSpecification(['h1', '.lead', '.desc-heading', '.detail-aeo-summary__highlight', '.detail-aeo-summary__tip']),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }
   if (modifiedIso) webpageNode.dateModified = modifiedIso
@@ -800,7 +800,7 @@ export function buildPostDetailSchemaGraph(options: PostDetailSchemaOptions): Re
     '@type': p.post_type === 'question' ? 'QAPage' : 'WebPage',
     '@id': `${postUrl}#webpage`,
     url: postUrl,
-    name: `${postTitle} — ${BRAND_NAME}`,
+    name: `${postTitle} | ${BRAND_NAME}`,
     description: postDesc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -926,7 +926,7 @@ export function buildItineraryDetailSchemaGraph(options: ItineraryDetailSchemaOp
     '@type': 'WebPage',
     '@id': `${itUrl}#webpage`,
     url: itUrl,
-    name: `${itTitle} — ${BRAND_NAME}`,
+    name: `${itTitle} | ${BRAND_NAME}`,
     description: itDesc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1020,7 +1020,7 @@ export interface DirectorySchemaOptions {
 
 export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}): Record<string, any> {
   const dirUrl = options.dirUrl || canonicalUrl('/danh-ba')
-  const dirTitle = options.dirTitle || `Danh bạ hành chính — ${BRAND_NAME}`
+  const dirTitle = options.dirTitle || `Danh bạ hành chính | ${BRAND_NAME}`
   const dirDesc = options.dirDesc || `Danh bạ ${WARD_COUNT} xã/phường, cơ quan hành chính ${PROVINCE_FULL_NAME.toLowerCase()} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}).`
   const total = options.totalWards || WARD_COUNT
 
@@ -1155,7 +1155,7 @@ export function buildNewsArticleSchemaGraph(options: NewsArticleSchemaOptions): 
     '@type': 'WebPage',
     '@id': `${articleUrl}#webpage`,
     url: articleUrl,
-    name: `${title} — Tin tức ${BRAND_DISPLAY}`,
+    name: `${title} | Tin tức ${BRAND_DISPLAY}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1236,7 +1236,7 @@ export function buildAboutPageSchemaGraph(options: AboutPageSchemaOptions = {}):
     '@type': 'AboutPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1276,7 +1276,7 @@ export function buildContactPageSchemaGraph(options: ContactPageSchemaOptions = 
     '@type': 'ContactPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1314,14 +1314,14 @@ export interface CatalogDirectorySchemaOptions {
 export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchemaOptions): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/dia-diem')
   const total = options.total || 0
-  const title = `Danh bạ địa điểm du lịch & văn hóa ${PROVINCE_NAME}`
+  const title = `Danh bạ địa điểm du lịch và văn hóa ${PROVINCE_NAME}`
   const desc = `Toàn bộ điểm đến, đặc sản OCOP, làng nghề, lưu trú và di tích lịch sử ${PROVINCE_FULL_NAME.toLowerCase()}. Lọc theo ${AREA_COUNT} vùng và loại hình.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1399,7 +1399,7 @@ export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1414,12 +1414,12 @@ export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<
       a: 'Bạn chỉ cần nhập từ khóa vào thanh tìm kiếm ở đầu trang hoặc chọn các danh mục Du lịch, Ẩm thực, OCOP để duyệt nhanh mà không cần tạo tài khoản.',
     },
     {
-      q: 'Tính năng tạo lịch trình du lịch thông minh hoạt động như thế nào?',
+      q: 'Tính năng tạo lịch trình tham quan hoạt động như thế nào?',
       a: 'Du khách có thể chọn các điểm đến yêu thích từ danh sách đã lưu, kéo thả sắp xếp thứ tự và hệ thống sẽ tự động tính toán lộ trình hiển thị trực quan trên bản đồ.',
     },
     {
-      q: `Bản đồ số du lịch ${BRAND_NAME} có hỗ trợ tìm điểm quanh tôi không?`,
-      a: 'Có, tính năng Tìm quanh tôi trên bản đồ số giúp bạn định vị vị trí hiện tại và lọc các điểm tham quan, ẩm thực, lưu trú gần nhất trong bán kính mong muốn.',
+      q: `Bản đồ du lịch ${BRAND_NAME} có hỗ trợ tìm điểm quanh tôi không?`,
+      a: 'Có, tính năng Tìm quanh tôi trên bản đồ giúp bạn định vị vị trí hiện tại và lọc các điểm tham quan, ẩm thực, lưu trú gần nhất trong bán kính mong muốn.',
     },
     {
       q: `Tham gia cộng đồng du lịch ${PROVINCE_NAME} mang lại những quyền lợi gì?`,
@@ -1457,14 +1457,14 @@ export interface LeaderboardSchemaOptions {
 
 export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/bang-xep-hang')
-  const title = options.title || 'Thành viên tích cực — Bảng xếp hạng'
+  const title = options.title || 'Thành viên tích cực: Bảng xếp hạng'
   const desc = options.description || `Bảng xếp hạng thành viên đóng góp tích cực nhất cộng đồng ${BRAND_NAME}: đánh giá, bài viết, ảnh và lượt theo dõi.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1495,7 +1495,7 @@ export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = 
   const itemListNode = {
     '@type': 'ItemList',
     '@id': `${pageUrl}#leaderboard`,
-    name: `Bảng xếp hạng thành viên tích cực — ${BRAND_NAME}`,
+    name: `Bảng xếp hạng thành viên tích cực | ${BRAND_NAME}`,
     description: `Danh sách các thành viên đóng góp tích cực nhất trong cộng đồng ${BRAND_NAME}.`,
     numberOfItems: options.totalCount ?? podiumList.length,
     itemListElement: itemListElements,
@@ -1537,14 +1537,14 @@ export interface MemberGuideSchemaOptions {
 
 export function buildMemberGuideSchemaGraph(options: MemberGuideSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/huong-dan-thanh-vien')
-  const title = options.title || 'Hướng dẫn thành viên — Hệ thống cấp bậc & điểm danh tiếng'
+  const title = options.title || 'Hướng dẫn thành viên: Hệ thống cấp bậc và điểm danh tiếng'
   const desc = options.description || `Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng ${BRAND_NAME}.`
 
   const webpageNode = {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1601,7 +1601,7 @@ export function buildPrivacyPolicySchemaGraph(options: LegalDocumentSchemaOption
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1645,7 +1645,7 @@ export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptio
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1660,8 +1660,8 @@ export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptio
       a: 'Nội dung chia sẻ phải dựa trên ghi nhận thực tế, trung thực, tôn trọng văn hóa địa phương, không sao chép hình ảnh không thuộc quyền sở hữu, không phát tán thư rác hoặc thông tin sai lệch.',
     },
     {
-      q: `Bản quyền đối với tư liệu và đồ thị dữ liệu trên ${BRAND_NAME} thuộc về ai?`,
-      a: `Cơ sở dữ liệu biên tập, hình ảnh bản quyền và đồ thị dữ liệu số thuộc sở hữu của ${BRAND_NAME} và các đối tác ủy quyền. Tác giả giữ quyền đối với các bài viết và đánh giá đóng góp cá nhân.`,
+      q: `Bản quyền đối với tư liệu và dữ liệu liên kết địa phương trên ${BRAND_NAME} thuộc về ai?`,
+      a: `Cơ sở dữ liệu biên tập, hình ảnh bản quyền và dữ liệu liên kết địa phương thuộc sở hữu của ${BRAND_NAME} và các đối tác ủy quyền. Tác giả giữ quyền đối với các bài viết và đánh giá đóng góp cá nhân.`,
     },
     {
       q: 'Quy trình xử lý khi phát hiện nội dung có dấu hiệu vi phạm điều khoản?',
@@ -1703,7 +1703,7 @@ export function buildInterestCategorySchemaGraph(options: InterestCategorySchema
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1769,14 +1769,14 @@ export interface SeasonalitySchemaOptions {
 export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): Record<string, any> {
   const m = options.currentMonth || options.month || 1
   const pageUrl = options.canonicalUrl || canonicalUrl('/theo-mua')
-  const title = `Tháng ${m}: đi đâu, ăn gì ở ${PROVINCE_NAME} — Lịch mùa vụ nông sản & sông nước`
-  const desc = `Những đặc sản đang mùa, ngon nhất vào tháng ${m} tại ${PROVINCE_NAME} — trái cây, nông sản miệt vườn và điểm đến theo mùa.`
+  const title = `Tháng ${m}: đi đâu, ăn gì ở ${PROVINCE_NAME}, lịch mùa vụ nông sản và sông nước`
+  const desc = `Những đặc sản đang mùa, ngon nhất vào tháng ${m} tại ${PROVINCE_NAME}, gồm trái cây, nông sản miệt vườn và điểm đến theo mùa.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1866,14 +1866,14 @@ export interface FestivalEventSchemaOptions {
 export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/le-hoi')
   const total = options.totalCount ?? (options.events?.length || 0)
-  const title = `Lễ hội truyền thống ${PROVINCE_NAME} — Di sản văn hóa & lễ hội địa phương`
+  const title = `Lễ hội truyền thống ${PROVINCE_NAME}: Di sản văn hóa và lễ hội địa phương`
   const desc = `Lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -1982,20 +1982,20 @@ export interface OcopLedgerSchemaOptions {
 export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/ocop')
   const total = options.totalCount ?? (options.items?.length || 0)
-  const title = `Sản phẩm OCOP ${PROVINCE_NAME} — Danh mục đặc sản đạt chuẩn`
-  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_FULL_NAME.toLowerCase()} xếp hạng 3 đến 5 sao — nông sản sạch, thủ công mỹ nghệ và ẩm thực địa phương kiểm định chất lượng cao.`
+  const title = `Sản phẩm OCOP ${PROVINCE_NAME}: Danh mục đặc sản đạt chuẩn`
+  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_FULL_NAME.toLowerCase()} xếp hạng 3 đến 5 sao: nông sản sạch, thủ công mỹ nghệ và ẩm thực địa phương kiểm định chất lượng cao.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Thing',
-      name: 'Chương trình Mỗi xã Một sản phẩm (OCOP)',
+      name: 'Chương trình Mỗi xã một sản phẩm (OCOP)',
       description: `Chương trình phát triển kinh tế nông thôn nâng cao giá trị đặc sản địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`,
     },
     speakable: buildSpeakableSpecification([
@@ -2096,20 +2096,20 @@ export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOpti
   const pageUrl = options.canonicalUrl || canonicalUrl('/san-pham')
   const total = options.totalCount ?? items.length
   const month = options.currentMonth || new Date().getMonth() + 1
-  const title = `Đặc sản & Sản phẩm ${PROVINCE_NAME} — Sản phẩm nổi bật tháng ${month}`
+  const title = `Đặc sản và sản phẩm ${PROVINCE_NAME}: Sản phẩm nổi bật tháng ${month}`
   const desc = `Trái cây nhiệt đới chính vụ, nông sản đạt chuẩn, đặc sản OCOP và quà quê địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: {
       '@type': 'Thing',
-      name: `Đặc sản và Sản phẩm địa phương ${PROVINCE_NAME}`,
+      name: `Đặc sản và sản phẩm địa phương ${PROVINCE_NAME}`,
       description: `Trái cây nhiệt đới, nông sản chất lượng cao, sản phẩm OCOP và làng nghề truyền thống ${PROVINCE_NAME}.`,
     },
     speakable: buildSpeakableSpecification([
@@ -2191,14 +2191,14 @@ export interface RoutesCatalogSchemaOptions {
 export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/tuyen-duong')
   const total = options.totalCount ?? (options.routes?.length || 0)
-  const title = `Tuyến đường gợi ý ${PROVINCE_NAME} — Lộ trình du lịch miệt vườn & sông nước`
+  const title = `Tuyến đường gợi ý ${PROVINCE_NAME}: Lộ trình du lịch miệt vườn và sông nước`
   const desc = `Các tuyến đường du lịch tự túc bằng xe máy và ô tô kết nối các điểm di sản và sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -2316,14 +2316,14 @@ export interface ContemporaryEventSchemaOptions {
 export function buildContemporaryEventSchemaGraph(options: ContemporaryEventSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/su-kien')
   const total = options.totalCount ?? (options.events?.length || 0)
-  const title = `Sự kiện & Hội chợ ${PROVINCE_NAME} — Sinh hoạt văn hóa & xúc tiến thương mại`
+  const title = `Sự kiện và hội chợ ${PROVINCE_NAME}: Sinh hoạt văn hóa và xúc tiến thương mại`
   const desc = `Hội chợ, triển lãm nông nghiệp OCOP, ngày hội du lịch và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -2416,14 +2416,14 @@ export interface TourismCatalogSchemaOptions {
 export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOptions = {}): Record<string, any> {
   const pageUrl = options.canonicalUrl || canonicalUrl('/du-lich')
   const total = options.totalCount ?? (options.items?.length || 0)
-  const title = `Du lịch ${PROVINCE_NAME} — Chỉ mục điểm đến ${AREA_COUNT} vùng sông nước`
+  const title = `Du lịch ${PROVINCE_NAME}: Danh mục điểm đến ${AREA_COUNT} vùng sông nước`
   const desc = `Điểm tham quan sinh thái, di sản văn hóa, làng nghề và ẩm thực miệt vườn ${PROVINCE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -2506,7 +2506,7 @@ export interface StayCatalogSchemaOptions {
 }
 
 /**
- * Đồ thị tri thức hợp nhất danh mục Lưu trú & Nghỉ dưỡng (Mốc 145):
+ * Đồ thị tri thức hợp nhất danh mục Lưu trú và nghỉ dưỡng (Mốc 145):
  * CollectionPage + LodgingBusiness/BedAndBreakfast ItemList + BreadcrumbList + GeoShape + FAQPage
  */
 export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): Record<string, any> {
@@ -2526,7 +2526,7 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
     about: [
       {
         '@type': 'Thing',
-        name: `Dịch vụ lưu trú và Homestay ${PROVINCE_NAME}`,
+        name: `Dịch vụ lưu trú và homestay ${PROVINCE_NAME}`,
         description: `Hệ thống homestay nhà vườn, khách sạn tiện nghi và khu nghỉ dưỡng ven sông tại ${PROVINCE_NAME}.`,
       },
       {
@@ -2614,7 +2614,7 @@ export const CUISINE_CATALOG_FAQS: FaqItem[] = [
   },
   {
     q: `Có thể tìm quán ăn ngon và cơ sở đặc sản gần vị trí hiện tại bằng cách nào?`,
-    a: `Bạn có thể tra cứu trực tiếp trên danh mục Ẩm thực hoặc mở Bản đồ số trên ${BRAND_NAME} để định vị quán ăn, chợ địa phương và điểm bán đặc sản gần nhất.`,
+    a: `Bạn có thể tra cứu trực tiếp trên danh mục Ẩm thực hoặc mở Bản đồ trên ${BRAND_NAME} để định vị quán ăn, chợ địa phương và điểm bán đặc sản gần nhất.`,
   },
 ]
 
@@ -2634,14 +2634,14 @@ export function buildCuisineCatalogSchemaGraph(options: CuisineCatalogSchemaOpti
   const pageUrl = options.canonicalUrl || canonicalUrl('/am-thuc')
   const items = options.items || []
   const total = options.totalCount ?? items.length
-  const title = `Ẩm thực ${PROVINCE_NAME} — Đặc sản và món ngon địa phương`
+  const title = `Ẩm thực ${PROVINCE_NAME}: Đặc sản và món ngon địa phương`
   const desc = PROVINCE_CONFIG.home.culinaryTrail.subtitle || `Món ngon và đặc sản địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`
 
   const webpageNode: Record<string, any> = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `${title} — ${BRAND_NAME}`,
+    name: `${title} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -2718,7 +2718,7 @@ export function buildMapPageSchemaGraph(options: {
     '@type': 'WebPage',
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
-    name: `Bản đồ du lịch ${PROVINCE_NAME} — ${BRAND_NAME}`,
+    name: `Bản đồ du lịch ${PROVINCE_NAME} | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -2803,7 +2803,7 @@ export function buildSearchPageSchemaGraph(options: {
 } = {}): Record<string, any> {
   const pageUrl = canonicalUrl('/tim-kiem')
   const q = (options.query || '').trim()
-  const title = options.title || (q ? `"${q}" — Tìm kiếm — ${BRAND_NAME}` : `Tìm kiếm — ${BRAND_NAME}`)
+  const title = options.title || (q ? `"${q}" | Tìm kiếm | ${BRAND_NAME}` : `Tìm kiếm | ${BRAND_NAME}`)
   const desc = options.description || `Tra cứu điểm tham quan, di tích, ẩm thực, lưu trú, đặc sản OCOP và ${PROVINCE_CONFIG.identity.wardCount} xã, phường tỉnh ${PROVINCE_NAME}.`
 
   const websiteNode = options.searchActionTarget
@@ -2943,7 +2943,7 @@ export function buildAreaHubSchemaGraph(options: {
   const pageNode: Record<string, any> = {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#webpage`,
-    name: `Khu vực ${options.areaName} — ${BRAND_NAME}`,
+    name: `Khu vực ${options.areaName} | ${BRAND_NAME}`,
     description: options.blurb,
     url: pageUrl,
     inLanguage: 'vi-VN',
@@ -2997,7 +2997,7 @@ export function buildItineraryCatalogSchemaGraph(options: {
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `Lịch trình gợi ý — ${BRAND_NAME}`,
+    name: `Lịch trình gợi ý | ${BRAND_NAME}`,
     description: desc,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },

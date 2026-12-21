@@ -261,7 +261,7 @@
               <span class="ent-typed-hint">— {{ entitySchemas[form.type]?.label }}</span>
             </legend>
             <div class="ent-typed-grid">
-              <AdminSchemaField
+              <LazyAdminSchemaField
                 v-for="f in grp.fields" :key="f.key"
                 :field="f"
                 :model-value="typedAttrs[f.key]"
@@ -271,7 +271,7 @@
           </fieldset>
 
           <!-- Mùa (season) — tháng có mặt + cao điểm -->
-          <AdminEntitySeasonEditor
+          <LazyAdminEntitySeasonEditor
             :season-months="seasonMonths"
             :season-peak="seasonPeak"
             :month-labels="MONTH_LABELS"
@@ -280,7 +280,7 @@
           />
 
           <!-- KBYG — Know Before You Go -->
-          <AdminEntityKbygEditor
+          <LazyAdminEntityKbygEditor
             v-model:tips="kbygTips"
             v-model:golden-hours="kbygGoldenHours"
             v-model:peak-days="kbygPeakDays"
@@ -292,7 +292,7 @@
           />
 
           <!-- Thuộc tính nâng cao (bespoke tail — không có trong schema/KBYG) -->
-          <AdminEntityAdvancedJson
+          <LazyAdminEntityAdvancedJson
             v-model="advancedJson"
             :error="advancedError"
             @clear-error="advancedError = ''"
@@ -341,7 +341,7 @@
           </div>
 
           <!-- Quản lý quan hệ (chỉ khi sửa) -->
-          <AdminEntityRelationshipsEditor
+          <LazyAdminEntityRelationshipsEditor
             v-if="editingEntity"
             :rels="rels"
             :rel-types="relTypes"
@@ -355,7 +355,7 @@
           />
         </div>
 
-        <AdminEntityHistoryList
+        <LazyAdminEntityHistoryList
           v-if="editingEntity && entityHistory.length"
           :history="entityHistory"
         />
@@ -910,5 +910,3 @@ onMounted(() => {
 })
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
-
-<style src="~/assets/css/admin-entities.css"></style>

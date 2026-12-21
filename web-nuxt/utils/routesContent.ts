@@ -44,7 +44,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
     distance: '~35 km',
     description: 'Tìm hiểu xứ dừa từ gốc đến thành phẩm, gồm rẫy dừa, cơ sở kẹo dừa, xưởng mật hoa dừa và các món làm từ dừa.',
     stops: [
-      { name: 'Cồn Phụng', note: 'Di tích + vườn dừa' },
+      { name: 'Cồn Phụng', note: 'Di tích và vườn dừa' },
       { name: 'Cơ sở kẹo dừa', note: 'Xem quy trình làm kẹo, mua sỉ' },
       { name: 'Xưởng mật hoa dừa', note: 'Sản phẩm OCOP 4 sao' },
       { name: 'Vườn bưởi da xanh', note: 'Trái cây đặc trưng vùng Bến Tre (cũ)' },
@@ -98,7 +98,7 @@ export const DEFAULT_ROUTES: RouteDef[] = [
       { name: 'Quán cháo cá lóc Vĩnh Long', note: 'Bữa sáng quen thuộc Nam Bộ' },
       { name: 'Bánh xèo miệt vườn', note: 'Cuốn rau vườn, chấm nước mắm' },
       { name: 'Chợ Vĩnh Long', note: 'Ăn vặt: hủ tiếu, bánh tầm' },
-      { name: 'Kẹo dừa Bến Tre (cũ)', note: 'Nếm + mua về làm quà' },
+      { name: 'Kẹo dừa Bến Tre (cũ)', note: 'Nếm và mua về làm quà' },
       { name: 'Bún nước lèo Trà Vinh (cũ)', note: 'Hương vị nước lèo Khmer đặc trưng' },
     ],
     tips: 'Nên đi vào cuối tuần và khởi hành sớm để thử được nhiều món.',
