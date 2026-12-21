@@ -387,7 +387,7 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
     it('verifies skip link exists and points directly to #main-content with tabindex="-1"', () => {
       const src = readSource('layouts/default.vue')
       expect(src).toMatch(/<a\s+href="#main-content"\s+class="skip-link">/)
-      expect(src).toMatch(/<main\s+id="main-content"\s+role="main"\s+tabindex="-1">/)
+      expect(src).toMatch(/<main\s+id="main-content"\s+tabindex="-1">/)
     })
 
     it('verifies J / K and / key listener logic and editable element protection', () => {

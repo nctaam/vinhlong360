@@ -423,7 +423,7 @@ export const guideSections: GuideSection[] = [
         icon: 'award', title: 'Bảng xếp hạng và cấp bậc',
         desc: 'Hệ thống điểm danh tiếng và cấp bậc khuyến khích đóng góp chất lượng.',
         subtopics: [
-          { title: 'Bảng xếp hạng (/bang-xep-hang)', desc: 'Top thành viên theo điểm danh tiếng. Top 3 được vinh danh huy chương vàng (hạng Nhất) / bạc (hạng Nhì) / đồng (hạng Ba). Nhấn vào tên để xem hồ sơ.' },
+          { title: 'Bảng xếp hạng (/bang-xep-hang)', desc: 'Nhóm thành viên dẫn đầu theo điểm danh tiếng. 3 hạng đầu được vinh danh huy chương vàng (hạng Nhất) / bạc (hạng Nhì) / đồng (hạng Ba). Nhấn vào tên để xem hồ sơ.' },
           { title: 'Bốn cấp bậc', desc: 'Cấp 1: Người mới (0-19 điểm), Cấp 2: Người đóng góp (20-79), Cấp 3: Đóng góp tích cực (80-199), Cấp 4: Đại sứ (200+). Cấp hiện bên cạnh tên trên mọi bài viết.' },
           { title: 'Huy hiệu thành tích', desc: 'Huy hiệu đặc biệt cho thành tựu: Nhà đánh giá (25+ đánh giá), Nhiếp ảnh gia (20+ ảnh), Hướng dẫn viên (5+ câu trả lời hay)…' },
         ],
@@ -509,7 +509,7 @@ export const guideSections: GuideSection[] = [
     id: 'cong-cu',
     icon: 'settings',
     title: 'Công cụ tiện ích',
-    intro: 'Các tính năng bổ trợ giúp trải nghiệm mượt mà hơn: trợ lý hỏi đáp, chế độ tối, lưu yêu thích, chia sẻ, tuyến đường gợi ý.',
+    intro: 'Các tính năng bổ trợ hỗ trợ tra cứu thuận tiện hơn: khung hỏi đáp, chế độ tối, lưu yêu thích, chia sẻ, tuyến đường gợi ý.',
     topics: [
       {
         icon: 'message', title: 'Hỏi đáp trực tiếp',
@@ -556,7 +556,7 @@ export const guideSections: GuideSection[] = [
       },
     ],
     faqs: [
-      { q: 'Hội thoại hỏi đáp có lưu lịch sử không?', a: 'Lịch sử hỏi đáp giữ trong phiên trình duyệt hiện tại. Khi đóng tab hoặc tải lại trang, phiên làm việc sẽ tự làm mới.' },
+      { q: 'Hội thoại hỏi đáp có lưu lịch sử không?', a: 'Lịch sử hỏi đáp giữ trong phiên trình duyệt hiện tại. Khi đóng thẻ trình duyệt hoặc tải lại trang, phiên làm việc sẽ tự làm mới.' },
       { q: 'Có ứng dụng di động không?', a: 'Chưa có ứng dụng riêng. Bạn có thể dùng trực tiếp trên trình duyệt điện thoại và chọn "Thêm vào màn hình chính" để mở nhanh.' },
       { q: 'Thông tin hỏi đáp có đảm bảo chính xác tuyệt đối không?', a: 'Thông tin được đối chiếu từ cơ sở dữ liệu địa phương. Tuy nhiên giá cả hoặc giờ mở cửa dịp lễ có thể thay đổi, bạn nên xác nhận trực tiếp với cơ sở trước khi đến.' },
     ],

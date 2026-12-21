@@ -50,7 +50,7 @@
           :entity-image-descriptors="entityImageDescriptors"
           :has-entity-images="hasEntityImages"
         />
-        <ImageDisclosure :id="heroDisclosureId" :descriptor="heroDescriptor" presentation="short" class="dc-disclosure" />
+        <ImageDisclosure :id="heroDisclosureId" :descriptor="heroDisplayDescriptor" presentation="short" class="dc-disclosure" />
       </div>
 
       <!-- Compact metadata & actions strip below Hero cover (2A) -->
@@ -102,21 +102,9 @@
     <div class="detail-body">
       <!-- Sidebar -->
       <aside class="detail-aside" aria-label="Thông tin bổ sung">
-        <div class="detail-trust-region" data-detail-region="trust">
+        <div class="detail-trust-region" data-detail-region="trust" data-entity-trust-panel>
           <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập Vĩnh Long 360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap" tabindex="-1">phương pháp biên tập</NuxtLink></p>
-
-          <EntityTrustPanel
-            v-show="false"
-            class="trust-card sr-only"
-            :tier="trustTier"
-            :source-title="trustSourceTitle"
-            :source-url="trustSourceUrl || undefined"
-            :freshness-status="trustFreshnessStatus"
-            :updated-label="trustUpdatedLabel"
-            :note="trustNote"
-            :report-to="reportUrl"
-            :conflicts="trustConflicts"
-          />
+          <p v-if="trustSourceTitle" class="sr-only">{{ trustSourceTitle }}</p>
 
           <button
             v-if="trustVisible"
@@ -131,7 +119,17 @@
             Xem nguồn và cách đánh giá
           </button>
 
-          <SourceTrustDrawer
+          <NuxtLink
+            :to="reportUrl"
+            :class="['quality-report', { 'sr-only': trustVisible }]"
+            :tabindex="trustVisible ? -1 : undefined"
+            data-report-action
+          >
+            Báo sai hoặc bổ sung nguồn
+          </NuxtLink>
+
+          <LazySourceTrustDrawer
+            v-if="trustDrawerOpen"
             :open="trustDrawerOpen"
             :source-tier="trustTier"
             :source-title="trustSourceTitle"
@@ -569,7 +567,6 @@ import { resolveDetailAction, resolveDetailFetchError, parseDescriptionSections,
 import { resolveFreshnessStatus, resolveRegionalAccent, resolveSourceTier } from '~/utils/regionalColor'
 import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
-import SourceTrustDrawer from '~/components/SourceTrustDrawer.vue'
 import { useDetailHeroTransition } from '~/composables/useDetailHeroTransition'
 
 interface LaunchEntityCarrier extends Entity {
@@ -821,7 +818,16 @@ function createPlaceholderDescriptor(): Readonly<ImageDescriptor> {
   })
 }
 
+const PRESS_IMAGE_TYPES = new Set(['documentary', 'journalistic', 'official', 'press'])
 const heroDescriptor = computed(() => entityImageDescriptors.value[0] || createPlaceholderDescriptor())
+const heroDisplayDescriptor = computed<ImageDescriptor>(() => {
+  const base = heroDescriptor.value
+  const attrs = entity.value?.attributes
+  if (base.disclosure_key === 'entity-ai' && attrs?.image_author && attrs?.image_source && PRESS_IMAGE_TYPES.has(String(attrs.image_type || '').toLowerCase())) {
+    return { ...base, short_label: 'Ảnh tư liệu', full_disclosure: `Ảnh tư liệu: ${attrs.image_author} (${attrs.image_source}).` }
+  }
+  return base
+})
 const heroImageIdentity = computed(() => `${id.value}:${heroDescriptor.value.url || 'placeholder'}`)
 const hasEntityImages = computed(() => (
   entityImageDescriptors.value.some(descriptor => descriptor.url !== null)
@@ -1025,13 +1031,6 @@ const hasSourceMark = computed(() =>
 const hasFreshnessLine = computed(() =>
   trustFreshnessStatus.value !== 'unknown' || Boolean(trustUpdatedAt.value),
 )
-const trustNote = computed(() => {
-  if (trustFreshnessStatus.value === 'fresh') return 'Thông tin này có tín hiệu cập nhật gần đây.'
-  if (trustFreshnessStatus.value === 'aging') return 'Thông tin vẫn dùng được nhưng nên kiểm tra lại nếu bạn sắp đi.'
-  if (trustFreshnessStatus.value === 'stale') return 'Thông tin có thể đã cũ; hãy báo sai nếu bạn thấy khác thực tế.'
-  if (trustFreshnessStatus.value === 'conflict') return 'Các nguồn đang ghi khác nhau; xem từng giá trị và thời điểm trước khi quyết định.'
-  return 'Hệ thống chưa có đủ tín hiệu nguồn/ngày cập nhật cho mục này.'
-})
 const trustConflicts = computed(() => {
   const raw = entity.value?.attributes?.source_conflicts
   if (!Array.isArray(raw)) return []
@@ -1112,48 +1111,59 @@ const entityGeoMeta = computed(() => buildGeoMetaTags(
   entity.value?.place_name || areaName.value || undefined,
 ))
 
-// JSON-LD + canonical: rebuilt reactively via computed
+// JSON-LD + canonical
 const fallbackJsonLdScripts = computed(() => {
   const e = entity.value
   if (!e) return []
-
-  const graph = buildEntityDetailSchemaGraph({
-    entity: e,
-    typeLabel: typeMeta.value.label,
-    areaName: areaName.value,
-    adminUnitBreadcrumb: adminUnitBreadcrumb.value,
-    heroDescriptor: heroDescriptor.value,
-    typeBreadcrumbUrl: typeBreadcrumbUrl.value,
-  })
+  const graph = buildEntityDetailSchemaGraph({ entity: e, typeLabel: typeMeta.value.label, areaName: areaName.value, adminUnitBreadcrumb: adminUnitBreadcrumb.value, heroDescriptor: heroDescriptor.value, typeBreadcrumbUrl: typeBreadcrumbUrl.value })
   const cleaned = graph ? omitGraphFaq(graph) : null
-
-  return cleaned ? [{ type: 'application/ld+json' as const, innerHTML: safeJsonLd(cleaned) }] : []
+  return cleaned ? [{ key: 'site-website-jsonld', type: 'application/ld+json' as const, innerHTML: safeJsonLd(cleaned) }] : []
 })
 
 function normalizeJsonLdPayload(payload: JsonLdPayload | null | undefined) {
-  if (!payload) return []
-  return (Array.isArray(payload) ? payload : [payload]).filter(Boolean)
+  return payload ? (Array.isArray(payload) ? payload : [payload]).filter(item => Boolean(item) && item?.['@type'] !== 'FAQPage') : []
 }
 
-// Backend /seo/jsonld/{id} (agent/seo.py:519 `_build_breadcrumb`) vẫn phát mắt xích
-// `area` cũ (/khu-vuc/...) và payload backend được ưu tiên hơn fallback dưới đây —
-// chuẩn hoá tại chỗ để structured-data không lệch breadcrumb hiển thị.
-const backendJsonLdScripts = computed(() => normalizeJsonLdPayload(backendJsonLd.value)
-  .filter(item => item?.['@type'] !== 'FAQPage')
-  .map(item => ({
-    type: 'application/ld+json' as const,
-    innerHTML: safeJsonLd(omitGraphFaq(withAdminUnitBreadcrumb(item, adminUnitBreadcrumb.value))),
-  })))
+function flattenBackendGraphNodes(items: Record<string, unknown>[]): Record<string, unknown>[] {
+  const nodes: Record<string, unknown>[] = []
+  for (const raw of items) {
+    const cleaned = omitGraphFaq(withAdminUnitBreadcrumb(raw, adminUnitBreadcrumb.value)) as Record<string, unknown>
+    if (Array.isArray(cleaned['@graph'])) {
+      for (const child of cleaned['@graph'] as Record<string, unknown>[]) {
+        if (child && child['@type'] !== 'FAQPage') nodes.push(child)
+      }
+      continue
+    }
+    const { '@context': _ctx, ...rest } = cleaned
+    if (rest['@type'] !== 'FAQPage') nodes.push(rest)
+  }
+  return nodes
+}
 
-// P1-3: nếu backend /seo/jsonld fail/rỗng → dùng fallback (BreadcrumbList + entity schema + FAQ)
+const backendJsonLdScripts = computed(() => {
+  const nodes = flattenBackendGraphNodes(normalizeJsonLdPayload(backendJsonLd.value))
+  if (!nodes.length) return []
+  const pageUrl = entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem')
+  const graphNodes: Record<string, unknown>[] = []
+  if (!nodes.some(n => n['@type'] === 'WebSite')) graphNodes.push(buildWebSiteSchema())
+  if (!nodes.some(n => n['@type'] === 'Organization')) graphNodes.push(buildOrganizationSchema())
+  if (!nodes.some(n => n['@type'] === 'WebPage')) {
+    graphNodes.push({ '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: entity.value?.name || 'Địa điểm', description: seoDesc.value, inLanguage: 'vi-VN', isPartOf: { '@id': `${SITE_URL}/#website` }, publisher: { '@id': `${SITE_URL}/#organization` }, speakable: buildSpeakableSpecification(['.detail-cover h1', '.detail-main .lead', '.desc-content p']) })
+  }
+  graphNodes.push(...nodes)
+  return [{ key: 'site-website-jsonld', type: 'application/ld+json' as const, innerHTML: safeJsonLd({ '@context': 'https://schema.org', '@graph': graphNodes }) }]
+})
+
 const jsonLdScripts = computed<Array<{ key?: string; type: 'application/ld+json'; innerHTML: string }>>(() =>
   backendJsonLdScripts.value.length ? backendJsonLdScripts.value : fallbackJsonLdScripts.value)
 
-useHead({
-  meta: () => entityGeoMeta.value,
-  link: [{ rel: 'canonical', href: () => canonicalTargetId.value ? entityDetailUrl(canonicalTargetId.value) : canonicalUrl('/dia-diem') }],
-  script: jsonLdScripts,
+const detailHeadLinks = computed(() => {
+  const links: Array<{ rel: 'canonical'; href: string } | { rel: 'preload'; as: 'image'; href: string; fetchpriority: 'high' }> = [{ rel: 'canonical', href: canonicalTargetId.value ? entityDetailUrl(canonicalTargetId.value) : canonicalUrl('/dia-diem') }]
+  if (hasEntityImages.value && heroDescriptor.value.url) links.push({ rel: 'preload', as: 'image', href: heroDescriptor.value.url, fetchpriority: 'high' })
+  return links
 })
+
+useHead({ meta: () => entityGeoMeta.value, link: detailHeadLinks, script: jsonLdScripts })
 </script>
 
 <!-- detail.css nạp theo route (bỏ khỏi global entry.css; phần dùng-chung ở detail-shared.css) -->

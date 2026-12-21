@@ -15,6 +15,7 @@ describe('Adversarial Verification: Editorial Design, Ergonomics & Terroir Archi
   const luuTruVue = readFileSync(resolve(__dirname, '../pages/luu-tru.vue'), 'utf8')
   const sanPhamVue = readFileSync(resolve(__dirname, '../pages/san-pham.vue'), 'utf8')
   const diaDiemIndexVue = readFileSync(resolve(__dirname, '../pages/dia-diem/index.vue'), 'utf8')
+  const catalogShellVue = readFileSync(resolve(__dirname, '../components/CatalogPageShell.vue'), 'utf8')
 
   // ──────────────────────────────────────────────────────────────────────────
   // TASK 1: Responsive Layout Breakpoint Stress-Testing
@@ -42,9 +43,10 @@ describe('Adversarial Verification: Editorial Design, Ergonomics & Terroir Archi
         { name: 'dia-diem/index.vue', content: diaDiemIndexVue },
       ]
 
+      expect(catalogShellVue, 'CatalogPageShell.vue must render .catalog-sticky-bar').toContain('catalog-sticky-bar')
       for (const page of catalogPages) {
         expect(page.content, `${page.name} must use uniform grid`).not.toContain('grid--asymmetric')
-        expect(page.content, `${page.name} must use .catalog-sticky-bar`).toContain('catalog-sticky-bar')
+        expect(page.content, `${page.name} must delegate to CatalogPageShell`).toContain('<CatalogPageShell')
       }
     })
 

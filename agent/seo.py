@@ -154,7 +154,7 @@ def _build_collections() -> dict[str, dict[str, Any]]:
     return {
         "du-lich": {
             "types": {"experience", "attraction", "nature", "craft_village", "history", "dish"},
-            "name": f"Du lịch — Trải nghiệm {pname}",
+            "name": f"Du lịch: trải nghiệm {pname}",
             "description": (
                 f"Khám phá điểm tham quan, trải nghiệm, vườn cây trái, làng nghề và "
                 f"di tích trên toàn tỉnh {pname}{merged_note}."
@@ -162,7 +162,7 @@ def _build_collections() -> dict[str, dict[str, Any]]:
         },
         "ocop": {
             "types": {"product", "dish"},
-            "name": "Sản phẩm OCOP — Mỗi xã một sản phẩm",
+            "name": "Sản phẩm OCOP: mỗi xã một sản phẩm",
             "description": (
                 f"Sản phẩm OCOP chất lượng cao từ {area_count} khu vực: đặc sản, thủ công mỹ nghệ, "
                 "ẩm thực địa phương."
@@ -171,7 +171,7 @@ def _build_collections() -> dict[str, dict[str, Any]]:
         },
         "san-pham": {
             "types": {"product", "dish", "drink"},
-            "name": "Đặc sản & Sản phẩm địa phương",
+            "name": "Đặc sản và sản phẩm địa phương",
             "description": (
                 f"Các sản phẩm đặc trưng của {pname}: đặc sản, thủ công mỹ "
                 "nghệ, ẩm thực và đồ uống địa phương."
@@ -179,19 +179,19 @@ def _build_collections() -> dict[str, dict[str, Any]]:
         },
         "luu-tru": {
             "types": {"accommodation"},
-            "name": "Lưu trú & Nơi ở",
+            "name": "Lưu trú và nơi ở",
             "description": f"Khách sạn, homestay, resort, nhà vườn lưu trú trên toàn tỉnh {pname}{merged_note}.",
         },
         "am-thuc": {
             "types": {"dish", "restaurant", "cafe", "product"},
-            "name": f"Ẩm thực & Đặc sản {pname}",
+            "name": f"Ẩm thực và đặc sản {pname}",
             "description": (
                 f"Món ngon địa phương, quán ăn tiêu biểu và đặc sản vùng miền trên toàn tỉnh {pname}{merged_note}."
             ),
         },
         "le-hoi": {
             "types": {"event"},
-            "name": "Lễ hội & Sự kiện",
+            "name": "Lễ hội và sự kiện",
             "description": "Lễ hội truyền thống, sự kiện cộng đồng, ngày hội đặc sắc quanh năm.",
         },
     }
@@ -473,24 +473,39 @@ def _valid_jsonld_descriptor_dimensions(width: object, height: object) -> bool:
     )
 
 
+def _is_sourced_jsonld_image_identity(
+    descriptor: ImageDescriptor,
+    disclosure: LoadedAiDisclosure,
+) -> bool:
+    copy = disclosure.sourced_photo
+    return (
+        descriptor.short_label == copy.short_label
+        and descriptor.full_disclosure == copy.full_disclosure
+        and type(descriptor.credit) is str
+        and bool(descriptor.credit.strip())
+        and type(descriptor.source_url) is str
+        and bool(descriptor.source_url.strip())
+    )
+
+
 def _is_jsonld_entity_image_identity(
     descriptor: object,
     disclosure: LoadedAiDisclosure,
 ) -> bool:
-    copy = disclosure.entity_ai
     if type(descriptor) is not ImageDescriptor:
         return False
     if type(descriptor.url) is not str or type(descriptor.alt) is not str:
         return False
-    if not descriptor.alt.strip():
+    if not descriptor.alt.strip() or not is_renderable_entity_descriptor(vars(descriptor)):
         return False
-    if not is_renderable_entity_descriptor(vars(descriptor)):
-        return False
-    if descriptor.short_label != copy.short_label:
-        return False
-    if descriptor.full_disclosure != copy.full_disclosure:
-        return False
-    return descriptor.credit is None
+    if descriptor.source_class == "rights-cleared":
+        return _is_sourced_jsonld_image_identity(descriptor, disclosure)
+    copy = disclosure.entity_ai
+    return (
+        descriptor.short_label == copy.short_label
+        and descriptor.full_disclosure == copy.full_disclosure
+        and descriptor.credit is None
+    )
 
 
 def _is_jsonld_entity_image_descriptor(
@@ -520,7 +535,7 @@ def _enrich_image_license_fields(
     source = str(attrs.get("image_source") or "").strip()
     credit = f"{author} · {source}" if source else author
     obj["caption"] = f"Ảnh: {credit}"
-    obj["description"] = f"{entity_name} — Ảnh tư liệu: {credit}"
+    obj["description"] = f"{entity_name}, ảnh tư liệu: {credit}"
     obj["creator"] = {"@type": "Person", "name": author}
     obj["creditText"] = credit
     obj["copyrightNotice"] = f"Ảnh tư liệu báo chí: {credit}"
@@ -729,9 +744,21 @@ def _jsonld_product(ld: dict[str, Any], attrs: dict[str, Any], entity_id: str,
     ocop_label = ocop_display_label(entity)
     if ocop_label:
         ld["brand"] = {"@type": "Brand", "name": ocop_label}
+        ld["award"] = ocop_label
+        ld["category"] = "Sản phẩm OCOP"
+    elif attrs.get("category"):
+        ld["category"] = attrs["category"]
     if attrs.get("material"):
         ld["material"] = attrs["material"]
     ld["countryOfOrigin"] = {"@type": "Country", "name": "Việt Nam"}
+
+
+def _recipe_ingredients(raw: Any) -> list[str]:
+    if isinstance(raw, list):
+        return [str(item).strip() for item in raw if str(item).strip()]
+    if isinstance(raw, str) and raw.strip():
+        return [part.strip() for part in re.split(r"[,;]", raw) if part.strip()]
+    return []
 
 
 def _jsonld_food(ld: dict[str, Any], schema_type: str, attrs: dict[str, Any]) -> None:
@@ -739,6 +766,12 @@ def _jsonld_food(ld: dict[str, Any], schema_type: str, attrs: dict[str, Any]) ->
     if schema_type == "Recipe":
         if cuisine:
             ld["recipeCuisine"] = cuisine
+        ingredients = _recipe_ingredients(attrs.get("ingredients"))
+        if ingredients:
+            ld["recipeIngredient"] = ingredients
+        instructions = attrs.get("instructions") or attrs.get("preparation") or attrs.get("how_to_eat")
+        if isinstance(instructions, str) and instructions.strip():
+            ld["recipeInstructions"] = instructions.strip()
         return
     if cuisine:
         ld["servesCuisine"] = cuisine
@@ -1097,7 +1130,7 @@ def _jsonld_meta(ld: dict[str, Any], entity: dict[str, Any],
     ld["breadcrumb"] = _build_breadcrumb(entity, by_id)
 
 
-_NON_PLACE_SCHEMA_TYPES = frozenset({"Person", "Recipe"})
+_NON_PLACE_SCHEMA_TYPES = frozenset({"Person", "Recipe", "Product"})
 
 
 def build_entity_jsonld(entity: dict[str, Any], by_id: dict[str, dict[str, Any]], *, relationships: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -1338,7 +1371,7 @@ def build_area_jsonld(area_slug: str, data: dict[str, Any] | None = None) -> dic
         "@id": area_url,
         "name": name,
         "url": area_url,
-        "description": f"Khám phá {name} — điểm đến, ẩm thực, sản phẩm OCOP, lưu trú và trải nghiệm {_PROVINCE.province_name}.",
+        "description": f"Khám phá {name}: điểm đến, ẩm thực, sản phẩm OCOP, lưu trú và trải nghiệm {_PROVINCE.province_name}.",
         "containedInPlace": {"@type": "Country", "name": "Việt Nam"},
         "inLanguage": "vi-VN",
     }

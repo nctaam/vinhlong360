@@ -46,7 +46,7 @@ def test_vinhlong_default_config_matches_runtime_contracts(monkeypatch):
         "ben-tre": "Bến Tre",
         "tra-vinh": "Trà Vinh",
     }
-    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == "VinhLong360"
+    assert seed_site_settings.DEFAULTS["branding.site_name"]["value"] == "Vĩnh Long 360"
     assert seed_site_settings.DEFAULTS["contact.email"]["value"] == "lienhe@vinhlong360.vn"
     assert [c["title"] for c in seed_site_settings.DEFAULTS["footer.columns"]["value"]] == [
         "Khám phá",

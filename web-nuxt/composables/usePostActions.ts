@@ -75,17 +75,17 @@ export function usePostActions() {
     postId: string,
     onSuccess?: () => void,
   ) {
-    const ok = await confirmDialog('Bạn có chắc muốn xoá bài viết này? Hành động không thể hoàn tác.', { confirmText: 'Xoá', danger: true })
+    const ok = await confirmDialog('Bạn có chắc muốn xóa bài viết này? Hành động không thể hoàn tác.', { confirmText: 'Xóa', danger: true })
     if (!ok) return
     const encodedPostId = encodePathId(postId)
     if (!encodedPostId) return
     try {
       await authFetch(`/api/posts/${encodedPostId}`, { method: 'DELETE' })
-      showToast('Đã xoá bài viết', 'success')
+      showToast('Đã xóa bài viết', 'success')
       onSuccess?.()
     } catch (e: unknown) {
       if (getStatusCode(e) === 401) return
-      showToast('Không thể xoá bài viết', 'error')
+      showToast('Không thể xóa bài viết', 'error')
     }
   }
 

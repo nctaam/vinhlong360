@@ -56,7 +56,7 @@ TIME_SUGGESTIONS = dict(_PROVINCE.ai_config.get("timeSuggestions") or {}) or {
     "early_morning": {"text": "Buổi sáng sớm", "activities": ["Khám phá địa phương buổi sáng sớm"]},
     "morning": {"text": "Buổi sáng", "activities": ["Tham quan điểm nổi bật địa phương"]},
     "noon": {"text": "Giờ trưa", "activities": ["Thưởng thức ẩm thực địa phương"]},
-    "afternoon": {"text": "Buổi chiều", "activities": ["Tham quan làng nghề & sinh thái"]},
+    "afternoon": {"text": "Buổi chiều", "activities": ["Tham quan làng nghề và sinh thái"]},
     "evening": {"text": "Buổi tối", "activities": ["Khám phá ẩm thực đêm địa phương"]},
 }
 
@@ -148,13 +148,13 @@ def get_proactive_context(user_preferences: dict = None, month: int = None) -> s
 
     # 2. Time of day
     time_info = get_time_suggestions()
-    parts.append(f"[{time_info['text']}]: Gợi ý — {', '.join(time_info['activities'][:2])}")
+    parts.append(f"[{time_info['text']}]: Gợi ý: {', '.join(time_info['activities'][:2])}")
 
     # 3. Trending
     trending = get_trending_entities(3)
     if trending:
         trending_text = ", ".join(f"{t['name']} ({t['hit_count']} lượt)" for t in trending)
-        parts.append(f"[Đang hot]: {trending_text}")
+        parts.append(f"[Đang nổi bật]: {trending_text}")
 
     return "\n".join(parts)
 

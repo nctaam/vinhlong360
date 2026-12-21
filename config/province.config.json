@@ -168,7 +168,7 @@
       11
     ],
     "rainyClimateContext": "Tiết trời mùa mưa nhiệt đới Tây Nam (Tháng 5 - 11), độ ẩm dồi dào, buổi sáng mát mẻ trong lành, thuận lợi du lịch đường sông và trải nghiệm miệt vườn.",
-    "dryClimateContext": "Tiết trời mùa nắng khô ráo (Tháng 12 - 4), gió chướng sông Tiền mát mẻ, lý tưởng cho khám phá làng nghề gốm đỏ và đạp xe cù lao."
+    "dryClimateContext": "Tiết trời mùa nắng khô ráo (Tháng 12 - 4), gió chướng sông Tiền mát mẻ, thuận lợi để tham quan làng nghề gốm đỏ và đạp xe cù lao."
   },
   "tide": {
     "riverAzimuthSeaward": 135.0,
@@ -201,7 +201,7 @@
     },
     {
       "id": "rescue-police",
-      "name": "Công an Tỉnh (Phản ứng nhanh)",
+      "name": "Công an tỉnh (phản ứng nhanh)",
       "phone": "113",
       "tel_uri": "tel:113",
       "service_scope": "Bảo đảm an ninh trật tự, hỗ trợ du khách bị thất lạc hoặc gặp sự cố an ninh.",
@@ -338,7 +338,7 @@
       ]
     },
     "riversideStays": {
-      "ariaLabel": "Nhà vườn và Đêm ven sông Vĩnh Long",
+      "ariaLabel": "Nhà vườn và đêm ven sông Vĩnh Long",
       "eyebrow": "Lưu trú miệt vườn · Đêm ven sông",
       "title": "Nhà vườn và đêm ven sông",
       "subtitle": "Nghỉ đêm dưới tán nhãn cù lao và rặng dừa Bến Tre, đón con nước sớm bên hiên gỗ Nam Bộ.",
@@ -498,7 +498,7 @@
         },
         {
           "q": "Người dân và du khách có thể theo dõi lịch sự kiện sắp diễn ra ở đâu?",
-          "a": "Trang Sự kiện trên Vĩnh Long 360 cập nhật liên tục các sự kiện đang diễn ra và sắp khai mạc, kèm tiện ích xuất file .ics nhắc hẹn trực tiếp vào điện thoại."
+          "a": "Trang Sự kiện trên Vĩnh Long 360 cập nhật liên tục các sự kiện đang diễn ra và sắp khai mạc, kèm tiện ích tải tệp .ics nhắc hẹn trực tiếp vào điện thoại."
         },
         {
           "q": "Tham gia các sự kiện văn hóa và hội chợ tại Vĩnh Long có cần mua vé không?",
@@ -517,7 +517,7 @@
       "ben-tre": {
         "title": "Khu vực Bến Tre (trước 7-2025): xứ dừa sông nước",
         "paragraphs": [
-          "Khu vực Bến Tre (trước 7-2025) được mệnh danh là \"xứ dừa\" với hơn 70.000 hecta dừa, lớn nhất cả nước. Cả vùng là một hệ thống cù lao được bao bọc bởi sông Tiền và biển Đông, tạo nên cảnh quan sông nước đặc trưng bậc nhất đồng bằng.",
+          "Khu vực Bến Tre (trước 7-2025) được mệnh danh là \"xứ dừa\" với hơn 70.000 hecta dừa, lớn nhất cả nước. Cả vùng là một hệ thống cù lao được bao bọc bởi sông Tiền và biển Đông, tạo nên cảnh quan sông nước đặc trưng của đồng bằng.",
           "Du lịch vùng Bến Tre (trước 7-2025) xoay quanh trải nghiệm sông nước: chèo thuyền trên rạch dừa, thăm lò kẹo dừa, uống nước dừa tươi trong vườn, và nghỉ tại các homestay ven sông. Sản phẩm OCOP nổi bật của xứ dừa gồm kẹo dừa Bến Tre (cũ), rượu dừa, tinh dầu dừa và các sản phẩm thủ công từ gáo dừa."
         ]
       },

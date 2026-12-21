@@ -48,7 +48,7 @@ const DEFAULT_CATALOG_CROSS_LINKS: Record<string, CatalogCrossLinkItem[]> = {
     { to: '/du-lich', label: 'Du lịch', desc: 'Trải nghiệm miệt vườn', icon: 'leaf' },
     { to: '/ban-do', label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
     { to: '/lich-trinh', label: 'Lịch trình', desc: 'Tuyến đi sẵn', icon: 'calendar' },
-    { to: '/lien-he', label: 'Liên hệ', desc: 'Góp ý & báo sai', icon: 'message' },
+    { to: '/lien-he', label: 'Liên hệ', desc: 'Góp ý và báo sai', icon: 'message' },
   ],
   '/le-hoi': [
     { to: '/su-kien', label: 'Sự kiện', desc: 'Sự kiện, hội chợ', icon: 'lantern' },
@@ -99,7 +99,7 @@ const DEFAULT_CATALOG_CROSS_LINKS: Record<string, CatalogCrossLinkItem[]> = {
   '/tim-kiem': [
     { to: '/ban-do', label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
     { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa ăn ngon', icon: 'calendar' },
-    { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp & chia sẻ', icon: 'message' },
+    { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp và chia sẻ', icon: 'message' },
     { to: '/danh-ba', label: 'Danh bạ', desc: 'Hành chính xã/phường', icon: 'bookmark' },
   ],
 }

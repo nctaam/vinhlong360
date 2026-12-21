@@ -178,6 +178,8 @@ defineExpose({ open })
   overflow: hidden;
 }
 .cmd-input { width: 100%; padding: 14px var(--space-5); border: none; outline: none; font-size: 1rem; background: transparent; color: var(--ink); }
+.cmd-input::-webkit-search-cancel-button,
+.cmd-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
 .cmd-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .cmd-input::placeholder { color: var(--muted); }
 .cmd-results { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; border-top: .5px solid var(--line); }

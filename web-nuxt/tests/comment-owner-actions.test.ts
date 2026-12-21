@@ -400,7 +400,7 @@ describe('(e) trang bài viết nối đủ hai nhánh', () => {
       commentsPayload(),  // suy-ra-từ-danh-sách sẽ kết luận NHẦM là "đã đăng"
     )
 
-    expect(mocks.showToast).toHaveBeenCalledWith('Đã lưu — bình luận đang chờ duyệt lại', 'info')
+    expect(mocks.showToast).toHaveBeenCalledWith('Đã lưu, bình luận đang chờ duyệt lại', 'info')
   })
 
   it('API nói "approved" thì báo đã cập nhật — kể cả khi bình luận biến khỏi danh sách', async () => {
@@ -410,7 +410,7 @@ describe('(e) trang bài viết nối đủ hai nhánh', () => {
     )
 
     expect(mocks.showToast).toHaveBeenCalledWith('Đã cập nhật bình luận', 'success')
-    expect(mocks.showToast).not.toHaveBeenCalledWith('Đã lưu — bình luận đang chờ duyệt lại', 'info')
+    expect(mocks.showToast).not.toHaveBeenCalledWith('Đã lưu, bình luận đang chờ duyệt lại', 'info')
   })
 
   it('API không nói gì thì quay về cách cũ: còn trong danh sách = đã đăng', async () => {
@@ -422,7 +422,7 @@ describe('(e) trang bài viết nối đủ hai nhánh', () => {
   it('API không nói gì và bình luận biến mất thì mới đoán là chờ duyệt', async () => {
     await editFirstComment({ comment: { id: 'c1', content: 'Nội dung đã sửa lại' } }, { comments: [] })
 
-    expect(mocks.showToast).toHaveBeenCalledWith('Đã lưu — bình luận đang chờ duyệt lại', 'info')
+    expect(mocks.showToast).toHaveBeenCalledWith('Đã lưu, bình luận đang chờ duyệt lại', 'info')
   })
 
   it('xoá xong thì tải lại danh sách và bình luận biến khỏi màn hình', async () => {

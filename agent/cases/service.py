@@ -113,7 +113,7 @@ _URGENT_FOLDED_PATTERN = re.compile(
 )
 _SAFE_URGENT_MESSAGE = (
     "Việc này cần cơ quan chức năng xử lý ngay, không phải kênh đính chính nội dung. "
-    "Gọi 113 (công an), 114 (cứu hoả) hoặc 115 (cấp cứu) để được hỗ trợ khẩn cấp. "
+    "Gọi 113 (công an), 114 (cứu hỏa) hoặc 115 (cấp cứu) để được hỗ trợ khẩn cấp. "
     "Kênh đính chính không trực 24/7 và không thay thế các số khẩn cấp trên."
 )
 # Both vocabularies: the internal one and the AdminCP scope names a real

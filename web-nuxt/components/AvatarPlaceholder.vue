@@ -1,6 +1,7 @@
 <template>
   <img
     v-if="src && !broken"
+    ref="imgRef"
     :src="src"
     :alt="alt || ''"
     width="80"
@@ -22,7 +23,21 @@
 const props = defineProps<{ src?: string | null; initial?: string; alt?: string }>()
 
 const broken = ref(false)
-watch(() => props.src, () => { broken.value = false })
+const imgRef = ref<HTMLImageElement | null>(null)
+
+function checkHydratedBrokenImg() {
+  const el = imgRef.value
+  if (el && el.complete && el.naturalWidth === 0) {
+    broken.value = true
+  }
+}
+
+watch(() => props.src, () => {
+  broken.value = false
+  nextTick(checkHydratedBrokenImg)
+})
+
+onMounted(checkHydratedBrokenImg)
 </script>
 
 <style scoped>

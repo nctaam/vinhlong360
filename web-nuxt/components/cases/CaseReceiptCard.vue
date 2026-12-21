@@ -54,7 +54,7 @@ function confirmSaved() {
       <!-- The warning sits beside the value, not behind a link: the reader must
            meet it before the value is gone. -->
       <p class="receipt-warning" role="alert">
-        Mã này chỉ hiển thị <strong>một lần duy nhất</strong>. Hãy lưu lại trước khi rời trang —
+        Mã này chỉ hiển thị <strong>một lần duy nhất</strong>. Hãy lưu lại trước khi rời trang,
         chúng tôi không lưu bản gốc và không thể cấp lại mã cũ.
       </p>
       <div class="receipt-actions">

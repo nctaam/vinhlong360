@@ -90,8 +90,7 @@
               </p>
 
               <p class="lvn-cal-caption" data-lvn-caption>
-                Tháng {{ viewMonth }}/{{ viewYear }} <span class="lvn-sep" aria-hidden="true">·</span>
-                <em class="lvn-lunar-voice">{{ lunarSpanLabel }}</em>
+                Tháng {{ viewMonth }}/{{ viewYear }}<span class="lvn-sep" aria-hidden="true"> · </span><em class="lvn-lunar-voice">{{ lunarSpanLabel }}</em>
               </p>
 
               <div
@@ -647,7 +646,7 @@ function goToConverted(which: 'solar' | 'lunar') {
   void focusSelected()
 }
 
-const lvnTitle = computed(() => pc('seo_title', 'Lịch vạn niên: âm lịch, can chi, tiết khí | vinhlong360'))
+const lvnTitle = computed(() => pc('seo_title', 'Lịch vạn niên: âm lịch, can chi, tiết khí | Vĩnh Long 360'))
 const lvnDesc = computed(() => pc('seo_description', 'Đối chiếu dương lịch và âm lịch Việt Nam (múi giờ UTC+7), can chi và tiết khí.'))
 
 const lvnSchema = computed(() => {
@@ -680,7 +679,7 @@ const lvnSchema = computed(() => {
   }
   const faqItems: FaqItem[] = [
     {
-      q: 'Lịch vạn niên trên VinhLong360 được tính toán theo quy chuẩn nào?',
+      q: 'Lịch vạn niên trên Vĩnh Long 360 được tính toán theo quy chuẩn nào?',
       a: 'Trang áp dụng thuật toán thiên văn Jean Meeus kết hợp công thức chuyển đổi âm lịch Việt Nam chính xác của Hồ Ngọc Đức, quy đổi theo múi giờ UTC+7 tiêu chuẩn quốc gia.',
     },
     {
@@ -689,7 +688,7 @@ const lvnSchema = computed(() => {
     },
     {
       q: 'Trang có hiển thị xem ngày tốt xấu, giờ hoàng đạo hay bói toán không?',
-      a: 'Không. VinhLong360 chỉ hiển thị dữ liệu lịch pháp và thiên văn học kiểm chứng được, không cung cấp các yếu tố bói toán hay ngày hoàng đạo dân gian.',
+      a: 'Không. Vĩnh Long 360 chỉ hiển thị dữ liệu lịch pháp và thiên văn học kiểm chứng được, không cung cấp các yếu tố bói toán hay ngày hoàng đạo dân gian.',
     },
   ]
   const faqNode = buildFaqPageSchema(faqItems, `${pageUrl}#faq`)
@@ -838,9 +837,9 @@ useHead(() => ({
   color: var(--color-text); font-size: var(--text-sm); line-height: var(--leading-relaxed);
 }
 
-/* Không đổ cột trên màn hẹp: giữ 7 cột, cho khung tự cuộn ngang. */
-.lvn-grid { overflow-x: auto; overscroll-behavior-x: contain; border-block-start: 1px solid var(--color-border); }
-.lvn-row { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); min-width: 336px; }
+/* Giữ đủ 7 cột T2..CN hiển thị trọn vẹn trong mọi chiều rộng (kể cả 390px) không cắt cột CN. */
+.lvn-grid { overflow-x: hidden; border-block-start: 1px solid var(--color-border); }
+.lvn-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; min-width: 0; }
 .lvn-dow {
   padding: var(--space-2) var(--space-1); text-align: center;
   font-size: var(--text-xs); font-weight: var(--weight-semibold);
@@ -1017,8 +1016,10 @@ useHead(() => ({
 .lvn-boot-grid span { display: block; min-height: 56px; background: var(--sk-base); }
 
 @media (max-width: 640px) {
-  .lvn-cal { padding: var(--space-3); }
-  .lvn-cell { min-height: 52px; }
+  .lvn-cal { padding: var(--space-2); }
+  .lvn-dow { padding: var(--space-1) 2px; font-size: var(--text-2xs); }
+  .lvn-cell { min-height: 48px; padding: var(--space-1) 2px; min-width: 0; }
+  .lvn-lunar { font-size: 0.65rem; white-space: nowrap; }
   .lvn-dl-row { grid-template-columns: 1fr; gap: 2px; }
 }
 

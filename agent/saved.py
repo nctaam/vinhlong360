@@ -172,7 +172,7 @@ async def add_saved(item: SavedItem, user=Depends(require_user), _csrf=Depends(r
             cnt = db._fetchone(conn, f"SELECT COUNT(*) c FROM saved_entities WHERE user_id = {ph}::uuid",
                                (uid,))
             if cnt and int(db._row_to_dict(cnt)["c"]) >= MAX_SAVED:
-                raise HTTPException(400, f"Tối đa {MAX_SAVED} địa điểm đã lưu. Hãy xoá bớt.")
+                raise HTTPException(400, f"Tối đa {MAX_SAVED} địa điểm đã lưu. Hãy xóa bớt.")
             _upsert(conn, uid, item)
     await asyncio.to_thread(_query)
     return {"saved": True}

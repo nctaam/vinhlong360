@@ -8,7 +8,7 @@
           <h1>{{ doc.title }}</h1>
           <SourceMark tier="official" />
         </div>
-        <p class="bm-sub">Thông tin địa điểm, đặc sản, làng nghề và đời sống địa phương tại tỉnh Vĩnh Long.</p>
+        <p class="bm-sub">Dự án phi lợi nhuận tổng hợp tư liệu công khai về tỉnh Vĩnh Long.</p>
       </div>
     </section>
 
@@ -74,7 +74,7 @@
               <p>Mỗi mục thông tin về di tích, làng nghề, danh nhân và sản phẩm OCOP đều được đối chiếu qua 3 tầng thẩm định độc lập:</p>
               <ul>
                 <li><strong>Tầng 1 (Nguồn thẩm quyền nhà nước và pháp lý):</strong> Cổng thông tin điện tử UBND tỉnh và 124 xã, phường mới (<code>.gov.vn</code>), Cục Di sản Văn hóa, hồ sơ xếp hạng di tích lịch sử - văn hóa các cấp và các quyết định công nhận OCOP chính thức.</li>
-                <li><strong>Tầng 2 (Khảo cứu địa chí và học thuật chuyên sâu):</strong> Tư liệu từ Viện Khoa học Xã hội vùng Nam Bộ, Địa chí Vĩnh Long, công trình nghiên cứu văn hóa dân gian Nam Bộ. Dữ liệu chỉ có một nguồn yếu hoặc không rõ xuất xứ sẽ bị loại bỏ thay vì phỏng đoán.</li>
+                <li><strong>Tầng 2 (Khảo cứu địa chí và khảo cứu học thuật):</strong> Tư liệu từ Viện Khoa học Xã hội vùng Nam Bộ, Địa chí Vĩnh Long, công trình nghiên cứu văn hóa dân gian Nam Bộ. Dữ liệu chỉ có một nguồn yếu hoặc không rõ xuất xứ sẽ bị loại bỏ thay vì phỏng đoán.</li>
                 <li><strong>Tầng 3 (Kiểm tra thực tế và ý kiến người dân địa phương):</strong> Khảo sát trực tiếp của ban biên tập, ghi nhận vị trí thực tế, trao đổi với nghệ nhân, đại diện hợp tác xã và người dân tại xã, phường.</li>
               </ul>
 
@@ -83,7 +83,7 @@
               <p>Chính sách dữ liệu trung thực: khi chưa có nguồn xác nhận hoặc dữ liệu thời gian thực, hệ thống tự động ẩn mục còn thiếu thay vì để khung trống hoặc tự điền số liệu ước đoán.</p>
 
               <h3>3. Tiếp nhận hiệu đính và trách nhiệm giải trình</h3>
-              <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi góp ý qua <NuxtLink to="/yeu-cau/sua-thong-tin">trang yêu cầu sửa thông tin</NuxtLink> để nhận mã biên nhận tra cứu tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink>, người thật trực tiếp tiếp nhận và xử lý, không dùng hệ thống trả lời tự động.</p>
+              <p>Phát hiện thông tin sai sót hoặc có tư liệu bổ sung? Du khách và cư dân có thể gửi góp ý qua <NuxtLink to="/yeu-cau/sua-thong-tin">trang yêu cầu sửa thông tin</NuxtLink> để nhận mã biên nhận tra cứu tiến độ, hoặc <NuxtLink to="/lien-he">liên hệ trực tiếp ban biên tập</NuxtLink>. Mọi góp ý do người thật trực tiếp tiếp nhận và xử lý, không dùng hệ thống trả lời tự động.</p>
             </div>
           </div>
         </article>

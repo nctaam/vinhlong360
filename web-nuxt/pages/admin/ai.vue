@@ -78,7 +78,7 @@
           </svg>
           <div class="ai-ring-center">
             <span class="ai-ring-val" :style="{ color: hitRate >= 70 ? 'var(--success)' : hitRate >= 40 ? 'var(--warning)' : 'var(--danger)' }">{{ hitRate }}%</span>
-            <span class="ai-ring-lbl">tỉ lệ trúng</span>
+            <span class="ai-ring-lbl">tỷ lệ trúng</span>
           </div>
         </div>
         <div class="ai-metrics ai-metrics-col">
@@ -170,7 +170,7 @@
 
     <!-- Cost & Budget -->
     <div class="ai-section">
-      <h2 class="admin-section-title">Chi phí & ngân sách</h2>
+      <h2 class="admin-section-title">Chi phí và ngân sách</h2>
       <div class="ai-metrics" v-if="cost" aria-live="polite">
         <div class="ai-metric">
           <span class="ai-metric-val">{{ cost.llm?.available ? '$' + (cost.llm.total_cost_usd || 0).toFixed(4) : '—' }}</span>
@@ -184,7 +184,7 @@
       </div>
       <p class="ai-cost-note">
         <IconLine class="ai-cost-note-icon" name="info" aria-hidden="true" />
-        <span>Tác vụ AI tự động: <strong>{{ cost?.agent_budget?.enabled ? 'BẬT' : 'TẮT (mặc định)' }}</strong> — cấu hình hạn mức ngày trong thiết lập máy chủ.</span>
+        <span>Tác vụ AI tự động: <strong>{{ cost?.agent_budget?.enabled ? 'BẬT' : 'TẮT (mặc định)' }}</strong>, cấu hình hạn mức ngày trong thiết lập máy chủ.</span>
       </p>
     </div>
 

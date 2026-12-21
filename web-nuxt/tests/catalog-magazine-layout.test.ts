@@ -9,6 +9,7 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
   const luuTruVue = readFileSync(resolve(__dirname, '../pages/luu-tru.vue'), 'utf8')
   const sanPhamVue = readFileSync(resolve(__dirname, '../pages/san-pham.vue'), 'utf8')
   const diaDiemIndexVue = readFileSync(resolve(__dirname, '../pages/dia-diem/index.vue'), 'utf8')
+  const catalogShellVue = readFileSync(resolve(__dirname, '../components/CatalogPageShell.vue'), 'utf8')
   const filterChipsVue = readFileSync(resolve(__dirname, '../components/FilterChips.vue'), 'utf8')
   const amThucPath = resolve(__dirname, '../pages/am-thuc.vue')
 
@@ -24,18 +25,18 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
     })
 
     it('implements unified Clean Utility grid across accommodation (luu-tru) and products (san-pham)', () => {
-      expect(luuTruVue).toContain("'grid'")
-      expect(luuTruVue).toContain('catalog-sticky-bar')
+      expect(catalogShellVue).toContain("'grid'")
+      expect(catalogShellVue).toContain('catalog-sticky-bar')
+      expect(luuTruVue).toContain('<CatalogPageShell')
       expect(luuTruVue).not.toContain('grid--asymmetric')
 
-      expect(sanPhamVue).toContain("'grid'")
-      expect(sanPhamVue).toContain('catalog-sticky-bar')
+      expect(sanPhamVue).toContain('<CatalogPageShell')
       expect(sanPhamVue).not.toContain('grid--asymmetric')
     })
 
     it('implements uniform grid and sticky filter bar in destinations directory (dia-diem/index)', () => {
       expect(diaDiemIndexVue).toContain('dd-grid')
-      expect(diaDiemIndexVue).toContain('catalog-sticky-bar')
+      expect(diaDiemIndexVue).toContain('<CatalogPageShell')
       expect(diaDiemIndexVue).not.toContain('grid--asymmetric')
     })
   })
@@ -76,7 +77,7 @@ describe('R1: Catalog Magazine Layout & Asymmetric Editorial Architecture', () =
       expect(amThucVue).not.toContain('<CatalogAeoPlaque')
       expect(amThucVue).not.toContain('grid--asymmetric')
       expect(amThucVue).not.toContain('cuisine-divider')
-      expect(amThucVue).toContain('catalog-sticky-bar')
+      expect(amThucVue).toContain('<CatalogPageShell')
     })
   })
 

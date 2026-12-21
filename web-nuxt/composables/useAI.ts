@@ -59,9 +59,9 @@ export function useAI() {
         res = await request()
       }
       if (!res.ok) {
-        let errMessage = 'Không thể kết nối trợ lý ảo'
+        let errMessage = 'Không thể kết nối hệ thống hỏi đáp'
         if (res.status === 429) errMessage = 'Hệ thống đang quá tải yêu cầu (429). Vui lòng đợi trong giây lát rồi thử lại.'
-        else if (res.status === 503) errMessage = 'Dịch vụ trợ lý ảo đang tạm bảo trì (503). Vui lòng thử lại sau.'
+        else if (res.status === 503) errMessage = 'Hệ thống hỏi đáp đang tạm bảo trì (503). Vui lòng thử lại sau.'
         const err = new Error(`${errMessage} (HTTP ${res.status})`)
         ;(err as any).status = res.status
         onError?.(err)
@@ -96,7 +96,7 @@ export function useAI() {
       if (err instanceof Error) {
         onError?.(err)
       } else {
-        onError?.(new Error(String(err || 'Lỗi không xác định khi kết nối trợ lý ảo')))
+        onError?.(new Error(String(err || 'Lỗi không xác định khi kết nối hệ thống hỏi đáp')))
       }
       return ''
     }
@@ -134,7 +134,7 @@ export function useAI() {
   }
 
   async function aiCompare(entity1: string, entity2: string): Promise<string> {
-    const res = await aiChat(`So sánh ngắn gọn "${entity1}" và "${entity2}" — điểm mạnh, điểm khác biệt, nên chọn cái nào tùy mục đích.`)
+    const res = await aiChat(`So sánh ngắn gọn "${entity1}" và "${entity2}": điểm mạnh, điểm khác biệt, nên chọn cái nào tùy mục đích.`)
     return res.reply
   }
 

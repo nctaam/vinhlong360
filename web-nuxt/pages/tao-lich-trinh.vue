@@ -4,7 +4,7 @@
 
     <header class="planner-head">
       <h1>Tạo lịch trình</h1>
-      <p>Lập kế hoạch chuyến đi của bạn: chọn điểm đến, sắp xếp thứ tự và lưu lại.</p>
+      <p>Tự chọn điểm dừng và sắp xếp lộ trình theo ý muốn.</p>
     </header>
 
     <!-- Guided flow indicator -->
@@ -142,7 +142,7 @@
           </div>
         </div>
 
-        <div v-if="plannerFrictionNotices.length" class="planner-frictions" data-planner-frictions aria-label="Lưu ý lịch trình">
+        <section v-if="plannerFrictionNotices.length" class="planner-frictions" data-planner-frictions aria-label="Lưu ý lịch trình">
           <PlannerFrictionNotice
             v-for="notice in plannerFrictionNotices"
             :key="`${notice.code}-${notice.stopId || 'plan'}`"
@@ -152,7 +152,7 @@
             :recovery="notice.recovery"
             @recover="handleFrictionRecovery(notice)"
           />
-        </div>
+        </section>
 
         <PlannerConflictDiff
           v-if="plannerRevisionConflict"
@@ -221,7 +221,7 @@
                     <span
                       v-if="isMangThitStop(stop)"
                       class="stop-mangthit-badge"
-                      title="Điểm di sản gốm đỏ &amp; văn hóa Mang Thít"
+                      title="Điểm di sản gốm đỏ và văn hóa Mang Thít"
                     >
                       <IconLine name="award" aria-hidden="true" />
                       Di sản gốm đỏ Mang Thít
@@ -380,8 +380,7 @@ async function exportPlanIcs() {
 const runtimeConfig = useRuntimeConfig()
 const itineraryScheduleV2 = runtimeConfig.public.itineraryScheduleV2 === true
 
-const plannerSchema = computed(() => ({
-  '@context': 'https://schema.org',
+const plannerSchema = computed(() => buildUnifiedSchemaGraph([buildWebSiteSchema(), buildOrganizationSchema(), {
   '@type': 'WebApplication',
   '@id': canonicalUrl('/tao-lich-trinh') + '#webapp',
   url: canonicalUrl('/tao-lich-trinh'),
@@ -390,7 +389,7 @@ const plannerSchema = computed(() => ({
   operatingSystem: 'All',
   description: 'Công cụ lập kế hoạch và tối ưu lộ trình du lịch tự túc tại 124 xã, phường tỉnh Vĩnh Long.',
   publisher: { '@type': 'Organization', name: 'Vĩnh Long 360', url: SITE_URL },
-}))
+}]))
 
 useSeoMeta({
   title: 'Tạo lịch trình | Vĩnh Long 360',
@@ -404,7 +403,7 @@ useSeoMeta({
 
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl('/tao-lich-trinh') }],
-  script: [{ type: 'application/ld+json', innerHTML: safeJsonLd(plannerSchema.value) }],
+  script: [{ key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(plannerSchema.value) }],
 }))
 
 const { favorites: favList, count: favCount } = useFavorites()

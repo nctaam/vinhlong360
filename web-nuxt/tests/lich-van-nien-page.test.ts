@@ -417,8 +417,9 @@ describe('lịch vạn niên: chuẩn giao diện', () => {
     expect(source).toMatch(/width:\s*44px;\s*height:\s*44px/)
   })
 
-  it('lưới 7 cột cuộn ngang trên màn hẹp thay vì đổ cột', () => {
-    expect(source).toMatch(/grid-template-columns:\s*repeat\(7,/)
-    expect(source).toMatch(/overflow-x:\s*auto/)
+  it('lưới 7 cột co gọn vừa màn hẹp không cắt cột CN thay vì cuộn tràn ngang', () => {
+    expect(source).toMatch(/grid-template-columns:\s*repeat\(7,\s*minmax\(0,\s*1fr\)\)/)
+    expect(source).toMatch(/overflow-x:\s*hidden/)
+    expect(source).not.toMatch(/min-width:\s*336px/)
   })
 })

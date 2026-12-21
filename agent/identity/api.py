@@ -998,7 +998,7 @@ async def login_password(body: PasswordLogin, request: Request, response: Respon
 
     phone_hits = [t for t in _login_phone_fails.get(phone, []) if now - t < LOGIN_PHONE_WINDOW]
     if len(phone_hits) >= LOGIN_PHONE_LIMIT:
-        raise HTTPException(429, "Tài khoản tạm khoá do đăng nhập sai nhiều lần. Thử lại sau 15 phút.")
+        raise HTTPException(429, "Tài khoản tạm khóa do đăng nhập sai nhiều lần. Thử lại sau 15 phút.")
 
     user = await asyncio.to_thread(db.get_user_by_phone, phone)
 
@@ -1395,12 +1395,12 @@ async def delete_account(request: Request, response: Response, _csrf=Depends(_re
         "success": True,
         "status": "scheduled",
         "message": (
-            f"Yêu cầu xoá đã được ghi nhận, hạn {ACCOUNT_DELETE_GRACE_DAYS} ngày. "
-            "Việc xoá vĩnh viễn hiện đang tạm dừng — hãy liên hệ ban biên tập nếu "
-            "bạn cần xoá ngay. Đăng nhập lại bằng OTP để huỷ yêu cầu."
+            f"Yêu cầu xóa đã được ghi nhận, hạn {ACCOUNT_DELETE_GRACE_DAYS} ngày. "
+            "Việc xóa vĩnh viễn hiện đang tạm dừng, hãy liên hệ ban biên tập nếu "
+            "bạn cần xóa ngay. Đăng nhập lại bằng OTP để hủy yêu cầu."
             if chi_dem else
-            f"Tài khoản sẽ bị xoá vĩnh viễn sau {ACCOUNT_DELETE_GRACE_DAYS} ngày. "
-            "Đăng nhập lại bằng OTP để huỷ."
+            f"Tài khoản sẽ bị xóa vĩnh viễn sau {ACCOUNT_DELETE_GRACE_DAYS} ngày. "
+            "Đăng nhập lại bằng OTP để hủy."
         ),
         "grace_days": ACCOUNT_DELETE_GRACE_DAYS,
         "erasure_due_at": state.erasure_due_at.isoformat(),
@@ -1520,7 +1520,7 @@ async def upload_avatar(request: Request, file: UploadFile = File(...), _csrf=De
     if not user:
         raise HTTPException(401, "Chưa đăng nhập")
     from ratelimit import check_rate
-    check_rate(f"avatar:{user['id']}", 5, 600, "Upload ảnh quá nhanh. Vui lòng thử lại sau.")
+    check_rate(f"avatar:{user['id']}", 5, 600, "Tải ảnh lên quá nhanh. Vui lòng thử lại sau.")
 
     from storage import storage, MAX_IMAGE_SIZE, sniff_image_type
 
@@ -1534,7 +1534,7 @@ async def upload_avatar(request: Request, file: UploadFile = File(...), _csrf=De
     if len(data) > MAX_IMAGE_SIZE:
         raise HTTPException(400, f"Ảnh quá lớn (tối đa {MAX_IMAGE_SIZE // 1024 // 1024}MB)")
     if not sniff_image_type(data):
-        raise HTTPException(400, "File không phải ảnh hợp lệ (JPEG/PNG/GIF/WebP)")
+        raise HTTPException(400, "Tệp không phải ảnh hợp lệ (JPEG/PNG/GIF/WebP)")
 
     try:
         urls = await run_in_threadpool(storage.upload_image_set, data, "avatars", str(user["id"])[:8])
@@ -1542,7 +1542,7 @@ async def upload_avatar(request: Request, file: UploadFile = File(...), _csrf=De
         raise HTTPException(400, "Ảnh không hợp lệ hoặc đã hỏng")
     except Exception:
         logger.exception("Avatar upload failed for user %s", user["id"])
-        raise HTTPException(500, "Không thể upload ảnh, vui lòng thử lại")
+        raise HTTPException(500, "Không thể tải ảnh lên, vui lòng thử lại")
 
     avatar_url = urls.get("md") or urls.get("sm")
     await asyncio.to_thread(db.update_user, str(user["id"]), avatar_url=avatar_url)
@@ -1557,7 +1557,7 @@ async def upload_cover(request: Request, file: UploadFile = File(...), _csrf=Dep
     if not user:
         raise HTTPException(401, "Chưa đăng nhập")
     from ratelimit import check_rate
-    check_rate(f"cover:{user['id']}", 5, 600, "Upload ảnh quá nhanh. Vui lòng thử lại sau.")
+    check_rate(f"cover:{user['id']}", 5, 600, "Tải ảnh lên quá nhanh. Vui lòng thử lại sau.")
 
     from storage import storage, MAX_IMAGE_SIZE, sniff_image_type
 
@@ -1569,7 +1569,7 @@ async def upload_cover(request: Request, file: UploadFile = File(...), _csrf=Dep
         del data
         raise HTTPException(413, f"Ảnh quá lớn (tối đa {MAX_IMAGE_SIZE // 1024 // 1024}MB)")
     if not sniff_image_type(data):
-        raise HTTPException(400, "File không phải ảnh hợp lệ (JPEG/PNG/GIF/WebP)")
+        raise HTTPException(400, "Tệp không phải ảnh hợp lệ (JPEG/PNG/GIF/WebP)")
 
     try:
         urls = await run_in_threadpool(storage.upload_image_set, data, "covers", str(user["id"])[:8])
@@ -1577,7 +1577,7 @@ async def upload_cover(request: Request, file: UploadFile = File(...), _csrf=Dep
         raise HTTPException(400, "Ảnh không hợp lệ hoặc đã hỏng")
     except Exception:
         logger.exception("Cover upload failed for user %s", user["id"])
-        raise HTTPException(500, "Không thể upload ảnh, vui lòng thử lại")
+        raise HTTPException(500, "Không thể tải ảnh lên, vui lòng thử lại")
 
     cover_url = urls.get("lg") or urls.get("md")
     await asyncio.to_thread(db.update_user, str(user["id"]), cover_url=cover_url)

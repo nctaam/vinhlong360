@@ -83,8 +83,10 @@ describe('v13 P0 integrity and P1 CSS/A11y/token standards', () => {
   })
 
   it('B4/B5/B7: heading order, valid place breadcrumb, CORP header, and high-contrast tokens', () => {
-    expect(readSource('pages/san-pham.vue')).toContain('<h2 class="sr-only">Danh sách sản phẩm</h2>')
-    expect(readSource('pages/khu-vuc/[area].vue')).toContain('<h2 class="sr-only">Địa điểm tiêu biểu</h2>')
+    const shell = readSource('components/CatalogPageShell.vue')
+    expect(shell).toContain('<h2 class="catalog-results-heading">{{ resultsHeading }}</h2>')
+    expect(readSource('pages/san-pham.vue')).toContain('results-heading="Danh sách sản phẩm"')
+    expect(readSource('pages/khu-vuc/[area].vue')).toContain('results-heading="Địa điểm tiêu biểu"')
     expect(readSource('pages/dia-diem/[id].vue')).toContain("place: '/danh-ba'")
     expect(readSource('nuxt.config.ts')).toContain("'Cross-Origin-Resource-Policy': 'same-origin'")
     const baseCss = readSource('assets/css/base.css')

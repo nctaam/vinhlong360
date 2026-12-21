@@ -112,12 +112,30 @@ const cardMaterialAccent = computed(() => props.colorRecipe === 'tri-region-v1'
   ? resolveRegionalAccent(props.entity.type)
   : undefined)
 
+const PRESS_IMAGE_TYPES = new Set(['documentary', 'journalistic', 'official', 'press'])
 const allDescriptors = computed<ImageDescriptor[]>(() => {
   const descriptors = describeEntityImages(props.entity)
   return descriptors.length ? descriptors : [describeEntityPlaceholder(props.entity)]
 })
 const activeDescriptor = computed(() => allDescriptors.value[activeSlide.value] || allDescriptors.value[0]!)
-const displayDescriptor = computed(() => imgError.value ? describeEntityPlaceholder(props.entity) : activeDescriptor.value)
+const displayDescriptor = computed<ImageDescriptor>(() => {
+  if (imgError.value) return describeEntityPlaceholder(props.entity)
+  const base = activeDescriptor.value
+  const attrs = props.entity?.attributes
+  if (
+    base.disclosure_key === 'entity-ai'
+    && attrs?.image_author
+    && attrs?.image_source
+    && PRESS_IMAGE_TYPES.has(String(attrs.image_type || '').toLowerCase())
+  ) {
+    return {
+      ...base,
+      short_label: 'Ảnh tư liệu',
+      full_disclosure: `Ảnh tư liệu: ${attrs.image_author} (${attrs.image_source}).`,
+    }
+  }
+  return base
+})
 const disclosureInstance = useId().replace(ID_TOKEN_RE, '-')
 const entityToken = computed(() => String(props.entity.id || 'entity').replace(ID_TOKEN_RE, '-'))
 const activeDisclosureId = computed(() => `entity-card-${entityToken.value}-${disclosureInstance}-${activeSlide.value}`)

@@ -30,7 +30,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('.gov.vn')
       expect(src).toContain('Cục Di sản Văn hóa')
       // Tier 2: Gazetteer Research & Academic Depth
-      expect(src).toContain('Tầng 2 (Khảo cứu địa chí và học thuật chuyên sâu)')
+      expect(src).toContain('Tầng 2 (Khảo cứu địa chí và khảo cứu học thuật)')
       expect(src).toContain('Viện Khoa học Xã hội vùng Nam Bộ')
       expect(src).toContain('Địa chí Vĩnh Long')
       // Tier 3: Field Verification & Local Witnesses
@@ -161,7 +161,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(srcAbout).toContain('to="/yeu-cau/sua-thong-tin"')
 
       const srcContact = doc('pages/lien-he.vue')
-      expect(srcContact).toContain('Mọi đề xuất đính chính di tích, vị trí bản đồ')
+      expect(srcContact).toContain('thông tin di tích, bản đồ, OCOP chưa đúng')
 
       const srcIntake = doc('pages/yeu-cau/sua-thong-tin.vue')
       // Intake form receives entity and field parameters

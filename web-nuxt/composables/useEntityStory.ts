@@ -112,7 +112,7 @@ export function entityStoryTeaser(
   // provenance-first (place before price/anything): prefix maker/place if requested and not already named
   if (options.includeProvenancePrefix !== false && PROVENANCE_TYPES.has(entity?.type)) {
     const place = (entity?.place_name || entity?.placeName || a.origin || a.maker || '').toString().trim()
-    if (place && !teaser.includes(place)) teaser = `${place} — ${teaser}`
+    if (place && !teaser.includes(place)) teaser = `${place}: ${teaser}`
   }
   return teaser
 }

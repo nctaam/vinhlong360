@@ -46,6 +46,41 @@
 .dark #mapContainer:hover { box-shadow: var(--shadow-lg); }
 .dark .maplibregl-canvas { filter: brightness(.8) contrast(1.1) invert(1) hue-rotate(180deg); }
 .dark .maplibregl-popup-content { filter: invert(1) hue-rotate(180deg); }
+.dark .maplibregl-ctrl-group {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+.dark .maplibregl-ctrl-group button {
+  background-color: transparent;
+  color: var(--color-text);
+}
+.dark .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-border-strong);
+}
+.dark .maplibregl-ctrl-group button:hover {
+  background-color: var(--glass-light);
+}
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.1);
+}
+.dark .maplibregl-ctrl-attrib {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 88%, transparent);
+  color: var(--color-text-muted);
+}
+.dark .maplibregl-ctrl-attrib a {
+  color: var(--color-action);
+}
+.dark .maplibregl-ctrl-attrib-button {
+  filter: invert(1) brightness(1.1);
+}
+
+/* ── Community filter chips (/cong-dong) — Nocturne parity ── */
+html.dark .type-filter-row .chip.chip-filter.active {
+  background: var(--color-action);
+  color: var(--color-on-action);
+  border-color: var(--color-action);
+}
 
 /* ── Ward hub (xa-phuong/[id]) — Wave 10 Open Architectural Nocturne Parity ── */
 .dark .wp-contact-item { border-color: rgba(var(--white-rgb), .06); }
@@ -60,8 +95,6 @@
 
 /* ── Itinerary list (lich-trinh/index) ── */
 .dark .saved-section { border-bottom-color: rgba(var(--white-rgb), .08); }
-.dark .js-item { border-color: rgba(var(--white-rgb), .08); box-shadow: none; }
-.dark .js-item:hover { border-color: var(--color-brand); box-shadow: none; }
 
 /* ── Create itinerary (tao-lich-trinh) ── */
 .dark .picker-item:hover { background: rgba(var(--white-rgb), .05); }
@@ -138,7 +171,9 @@ html[data-high-contrast="true"].dark {
 
 @media (forced-colors: active) {
   .dark .maplibregl-canvas,
-  .dark .maplibregl-popup-content {
+  .dark .maplibregl-popup-content,
+  .dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+  .dark .maplibregl-ctrl-attrib-button {
     filter: none;
   }
 }

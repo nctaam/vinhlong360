@@ -1169,3 +1169,40 @@ def test_backend_ingress_policy_rejects_rogue_route():
     )
     with pytest.raises(AssertionError, match="unreviewed backend ingress alias: /rogue"):
         _assert_backend_ingress_matches_policy(source, policy)
+
+
+@pytest.mark.parametrize("filename,is_ssl", [("nginx.conf", False), ("nginx-ssl.conf", True)])
+def test_v15_nginx_static_media_nuxt_sw_and_csp_contracts(filename: str, is_ssl: bool):
+    source = (ROOT / filename).read_text(encoding="utf-8")
+
+    # 1. /media/ static alias + security headers
+    media_match = re.search(r"location \^~ /media/ \{([^}]*)\}", source, re.S)
+    assert media_match is not None, f"{filename} missing location ^~ /media/"
+    media_block = media_match.group(1)
+    assert "alias /var/www/html/media/;" in media_block
+    assert "X-Content-Type-Options" in media_block
+    assert "Cross-Origin-Resource-Policy" in media_block
+    if is_ssl:
+        assert "Strict-Transport-Security" in media_block
+
+    # 2. /_nuxt/ static block with security headers and @node fallback
+    nuxt_match = re.search(r"location \^~ /_nuxt/ \{([^}]*)\}", source, re.S)
+    assert nuxt_match is not None, f"{filename} missing location ^~ /_nuxt/"
+    nuxt_block = nuxt_match.group(1)
+    assert "try_files $uri @node;" in nuxt_block
+    assert "X-Content-Type-Options" in nuxt_block
+    assert "Cross-Origin-Resource-Policy" in nuxt_block
+    if is_ssl:
+        assert "Strict-Transport-Security" in nuxt_block
+
+    # 3. /sw.js must be served with Cache-Control no-cache
+    sw_match = re.search(r"location = /sw\.js \{([^}]*)\}", source, re.S)
+    assert sw_match is not None, f"{filename} missing location = /sw.js"
+    sw_block = sw_match.group(1)
+    assert 'Cache-Control "no-cache"' in sw_block
+    assert "proxy_hide_header Cache-Control;" in sw_block
+
+    # 4. CSP connect-src allows OpenMap tiles & OSRM router
+    assert "https://maptiles.openmap.vn" in source
+    assert "https://router.project-osrm.org" in source
+    assert "X-XSS-Protection" not in source

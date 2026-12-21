@@ -73,9 +73,11 @@ describe('Milestone 142: Product Catalog Market Shelf, Tactile Ergonomics & Sche
       const pageSrc = readFileSync(resolve(root, 'pages/san-pham.vue'), 'utf8')
       const catalogCss = readFileSync(resolve(root, 'assets/css/catalog.css'), 'utf8')
 
-      // R30.8 Radius Token Law: no --radius-full
+      // R30.8 Radius Token Law: no --radius-full; delegates pagination to CatalogPageShell
+      const shellSrc = readFileSync(resolve(root, 'components/CatalogPageShell.vue'), 'utf8')
       expect(pageSrc).not.toContain('var(--radius-full)')
-      expect(pageSrc).toContain('<CatalogPagination')
+      expect(pageSrc).toContain('<CatalogPageShell')
+      expect(shellSrc).toContain('<CatalogPagination')
       expect(catalogCss).toContain('var(--radius-pill, 999px)')
 
       // Tactile physics & touch target ergonomics on reset chip & pills

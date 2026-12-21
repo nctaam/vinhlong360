@@ -28,7 +28,7 @@ describe('entityStoryTeaser', () => {
   })
   it('prefixes provenance (place) for product/craft_village, before any price', () => {
     expect(entityStoryTeaser({ type: 'product', attributes: { highlight: 'Ngọt thanh' }, place_name: 'Vườn bưởi Bình Minh' }))
-      .toBe('Vườn bưởi Bình Minh — Ngọt thanh')
+      .toBe('Vườn bưởi Bình Minh: Ngọt thanh')
     // no double-prefix when hook already names the place
     expect(entityStoryTeaser({ type: 'product', attributes: { hook: 'Vườn bưởi Bình Minh trồng theo lối xưa.' }, place_name: 'Vườn bưởi Bình Minh' }))
       .toBe('Vườn bưởi Bình Minh trồng theo lối xưa.')

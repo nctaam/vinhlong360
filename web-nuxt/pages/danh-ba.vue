@@ -7,17 +7,14 @@
       <p>{{ pc('hero_subtitle') }}</p>
     </header>
 
-    <!-- 24/7 Emergency Tourism Rescue Hotlines (Authoritative Priority Layout) -->
+    <!-- 24/7 Emergency Tourism Rescue Hotlines (Compact Priority Strip) -->
     <section class="block dir-emergency emergency-hotline-strip" aria-labelledby="dir-emergency-title" data-dir-emergency>
       <div class="section-head dir-emergency-head">
         <div class="dir-emergency-badge">
           <IconLine name="shield" aria-hidden="true" />
-          <span>Hỗ trợ khẩn cấp 24/7</span>
+          <span>Khẩn cấp 24/7</span>
         </div>
         <h2 id="dir-emergency-title">Cứu hộ du lịch và đường dây nóng khẩn cấp 24/7</h2>
-        <p class="dir-emergency-dek">
-          Đầu mối cứu hộ đường thủy, cấp cứu y tế, an ninh trật tự và hỗ trợ du khách luôn túc trực phục vụ người dân và khách tham quan.
-        </p>
       </div>
 
       <div class="dir-emergency-priority-layout">
@@ -27,17 +24,17 @@
             v-for="item in priorityHotlines"
             :key="item.id"
             class="dir-emergency-card dir-emergency-card--lead"
+            :title="item.desc"
           >
-            <div class="dir-emergency-card-top">
+            <div class="dir-emergency-card-meta">
               <span class="dir-emergency-icon dir-emergency-icon--priority" aria-hidden="true">
                 <IconLine :name="item.icon" />
               </span>
-              <span class="dir-emergency-tag dir-emergency-tag--priority">{{ item.badge }}</span>
+              <div class="dir-emergency-card-copy">
+                <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
+                <p class="dir-emergency-card-desc">{{ item.desc }}</p>
+              </div>
             </div>
-
-            <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
-            <p class="dir-emergency-card-desc">{{ item.desc }}</p>
-
             <a
               :href="telHref(item.phone)"
               class="dir-emergency-call dir-emergency-call--priority"
@@ -59,17 +56,16 @@
             v-for="item in secondaryHotlines"
             :key="item.id"
             class="dir-emergency-card dir-emergency-card--support"
+            :title="item.desc"
           >
-            <div class="dir-emergency-card-top">
+            <div class="dir-emergency-card-meta">
               <span class="dir-emergency-icon" aria-hidden="true">
                 <IconLine :name="item.icon" />
               </span>
-              <span class="dir-emergency-tag">{{ item.badge }}</span>
+              <div class="dir-emergency-card-copy">
+                <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
+              </div>
             </div>
-
-            <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
-            <p class="dir-emergency-card-desc">{{ item.desc }}</p>
-
             <a
               :href="telHref(item.phone)"
               class="dir-emergency-call"
@@ -123,7 +119,7 @@
       id="gazetteer-panel-artisans"
       class="block gazetteer-panel"
       role="tabpanel"
-      aria-label="Nghệ nhân & Làng nghề truyền thống"
+      aria-label="Nghệ nhân và làng nghề truyền thống"
     >
       <div class="gazetteer-panel-header">
         <h3 class="gazetteer-panel-title">Di sản, làng nghề và ẩm thực lâu đời</h3>
@@ -173,7 +169,7 @@
       id="gazetteer-panel-orchards"
       class="block gazetteer-panel"
       role="tabpanel"
-      aria-label="Chủ vườn & Cây ăn trái địa phương"
+      aria-label="Chủ vườn và cây ăn trái địa phương"
     >
       <div class="gazetteer-panel-header">
         <h3 class="gazetteer-panel-title">Chủ vườn cây ăn trái và chỉ dẫn địa lý</h3>
@@ -223,7 +219,7 @@
       id="gazetteer-panel-piers"
       class="block gazetteer-panel"
       role="tabpanel"
-      aria-label="Bến phà & Bến tàu du lịch"
+      aria-label="Bến phà và bến tàu du lịch"
     >
       <div class="gazetteer-panel-header">
         <h3 class="gazetteer-panel-title">Bến phà và bến tàu vượt sông Cổ Chiên</h3>
@@ -559,9 +555,9 @@ const activeGazetteerTab = ref<GazetteerTabKey>(
 )
 
 const gazetteerTabs = computed(() => [
-  { id: 'artisans' as const, label: 'Di sản & Nghệ nhân', icon: 'vase', count: craftArtisans.value.length },
-  { id: 'orchards' as const, label: 'Nhà vườn & Cây ăn trái', icon: 'fruit', count: orchardOwners.value.length },
-  { id: 'piers' as const, label: 'Bến phà & Bến tàu', icon: 'compass', count: boatPiers.value.length },
+  { id: 'artisans' as const, label: 'Di sản và nghệ nhân', icon: 'vase', count: craftArtisans.value.length },
+  { id: 'orchards' as const, label: 'Nhà vườn và cây ăn trái', icon: 'fruit', count: orchardOwners.value.length },
+  { id: 'piers' as const, label: 'Bến phà và bến tàu', icon: 'compass', count: boatPiers.value.length },
   { id: 'facilities' as const, label: 'Cơ quan 124 xã/phường', icon: 'landmark', count: totalWards.value },
 ])
 
@@ -696,150 +692,156 @@ useHead(() => ({
 
 .fac-loading { display: flex; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); background: transparent; border: 0; border-block: 1px solid var(--line); border-radius: 0; color: var(--muted); font-size: var(--text-sm); }
 
-/* ── 24/7 Emergency Tourism Hotline — Authoritative Priority Layout ── */
+/* ── 24/7 Emergency Tourism Hotline — Compact Priority Strip ── */
 .dir-emergency {
-  margin-block-end: var(--space-8);
+  margin-block-end: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
 }
 .dir-emergency-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-3);
+}
+.dir-emergency-head h2 {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.3;
 }
 .dir-emergency-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
   white-space: nowrap;
   color: var(--color-action);
   background: var(--color-action-surface);
   border-radius: var(--radius-control);
   margin-block-end: 0;
 }
-.dir-emergency-dek {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  max-width: 48rem;
-  margin-block-start: var(--space-1);
-}
 .dir-emergency-priority-layout {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin-block-start: var(--space-4);
+  gap: var(--space-2);
+  margin-block-start: 0;
 }
 .dir-emergency-leads {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
-  border-block-start: 1px solid var(--line);
+  gap: var(--space-2);
 }
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .dir-emergency-leads {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0 var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 }
 .dir-emergency-support {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
   border-block-start: 1px solid var(--line);
 }
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .dir-emergency-support {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 var(--space-5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
   }
 }
 .dir-emergency-card {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) 0;
-  background: transparent;
-  border: 0;
-  border-block-end: 1px solid var(--line);
-  border-radius: 0;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   box-shadow: none;
-  transition: transform 0.2s var(--ease-out);
+  transition: border-color 0.2s var(--ease-out);
 }
 .dir-emergency-card:hover {
-  transform: translateY(-2px);
+  border-color: var(--color-action-border);
   box-shadow: none;
 }
 .dir-emergency-card--lead {
-  padding-inline-start: var(--space-4);
-  border: 0;
-  border-inline-start: 2px solid var(--color-action);
-  border-block-end: 1px solid var(--line);
-  background: transparent;
-  box-shadow: none;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-action);
+  background: var(--color-canvas);
 }
-.dir-emergency-card-top {
+.dir-emergency-card-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
-  margin-block-end: var(--space-2);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.dir-emergency-card-copy {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .dir-emergency-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
   border-radius: var(--radius-control);
   background: var(--color-action-surface);
   color: var(--color-action);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 .dir-emergency-icon--priority {
   background: var(--color-action);
   color: var(--color-on-action, var(--white));
 }
-.dir-emergency-tag {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  padding: 0.125rem var(--space-2);
-  border-radius: var(--radius-control);
-  background: var(--color-action-surface);
-  color: var(--color-action);
-}
-.dir-emergency-tag--priority {
-  background: var(--color-action-surface);
-  color: var(--color-action);
-  border: 1px solid var(--color-action-border);
-}
 .dir-emergency-card-name {
-  font-size: var(--text-base);
+  margin: 0;
+  font-size: var(--text-sm);
   font-weight: var(--weight-bold);
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--ink);
   font-family: var(--font-editorial);
-  margin-block-end: var(--space-1);
-  text-wrap: balance;
   overflow-wrap: break-word;
 }
 .dir-emergency-card-desc {
-  font-size: var(--text-xs);
+  display: none;
+  margin: 2px 0 0;
+  font-size: var(--text-2xs);
   color: var(--color-text-muted);
-  line-height: 1.5;
-  margin-block-end: var(--space-4);
-  flex-grow: 1;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 960px) {
+  .dir-emergency-card--lead .dir-emergency-card-desc {
+    display: block;
+  }
 }
 .dir-emergency-call {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-sm);
+  flex-shrink: 0;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   border-radius: var(--radius-control);
   background: var(--color-action-surface);
   color: var(--color-action);
@@ -856,6 +858,7 @@ useHead(() => ({
   background: var(--color-action);
   color: var(--color-on-action);
   border-color: var(--color-action);
+  font-size: var(--text-sm);
   min-height: 48px;
   box-shadow: none;
 }

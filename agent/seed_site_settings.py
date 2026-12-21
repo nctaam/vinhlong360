@@ -21,7 +21,7 @@ _PROVINCE = load_province_config()
 DEFAULTS: dict[str, dict] = {
     # ── Branding ──
     "branding.site_name": {
-        "value": _PROVINCE.brand_display_name,
+        "value": _PROVINCE.brand_display_name or "Vĩnh Long 360",
         "category": "branding", "label": "Tên trang", "input_type": "text",
         "description": "Tên hiển thị trên logo và tiêu đề",
     },
@@ -43,7 +43,7 @@ DEFAULTS: dict[str, dict] = {
 
     # ── SEO ──
     "seo.default_title": {
-        "value": _PROVINCE.seo_title,
+        "value": _PROVINCE.seo_title or "Vĩnh Long 360 | Du lịch và đặc sản Vĩnh Long",
         "category": "seo", "label": "Tiêu đề mặc định", "input_type": "text",
         "description": "Title tag mặc định cho trang chủ",
     },
@@ -304,7 +304,7 @@ DEFAULTS: dict[str, dict] = {
     },
     "theme.font_scale": {
         "value": "",
-        "category": "theme", "label": "Tỉ lệ cỡ chữ", "input_type": "text",
+        "category": "theme", "label": "Tỷ lệ cỡ chữ", "input_type": "text",
         "description": "Hệ số cỡ chữ toàn trang 0.8–1.3, vd 1.05 (để trống = 1.0)",
     },
 
@@ -326,19 +326,19 @@ DEFAULTS: dict[str, dict] = {
     "page.du_lich": {
         "value": {},
         "category": "page", "label": "Trang: Du lịch", "input_type": "json",
-        "description": "Hero & SEO trang Du lịch (sửa qua /admin/cai-dat/trang)",
+        "description": "Đầu trang và SEO trang Du lịch (sửa qua /admin/cai-dat/trang)",
     },
-    "page.ocop": {"value": {}, "category": "page", "label": "Trang: OCOP", "input_type": "json", "description": "Hero & SEO trang OCOP"},
-    "page.san_pham": {"value": {}, "category": "page", "label": "Trang: Đặc sản", "input_type": "json", "description": "Hero & SEO trang Đặc sản"},
-    "page.luu_tru": {"value": {}, "category": "page", "label": "Trang: Lưu trú", "input_type": "json", "description": "Hero & SEO trang Lưu trú"},
-    "page.le_hoi": {"value": {}, "category": "page", "label": "Trang: Lễ hội", "input_type": "json", "description": "Hero & SEO trang Lễ hội"},
-    "page.su_kien": {"value": {}, "category": "page", "label": "Trang: Sự kiện", "input_type": "json", "description": "Hero & SEO trang Sự kiện"},
-    "page.theo_mua": {"value": {}, "category": "page", "label": "Trang: Theo mùa", "input_type": "json", "description": "Hero & SEO trang Theo mùa (để trống = tự điền tháng)"},
-    "page.danh_ba": {"value": {}, "category": "page", "label": "Trang: Danh bạ", "input_type": "json", "description": "Hero & SEO trang Danh bạ hành chính"},
-    "page.tuyen_duong": {"value": {}, "category": "page", "label": "Trang: Tuyến đường", "input_type": "json", "description": "Hero & SEO trang Tuyến đường gợi ý"},
-    "page.cong_dong": {"value": {}, "category": "page", "label": "Trang: Cộng đồng", "input_type": "json", "description": "Tiêu đề & SEO trang Cộng đồng"},
-    "page.tim_kiem": {"value": {}, "category": "page", "label": "Trang: Tìm kiếm", "input_type": "json", "description": "Hero & SEO trang Tìm kiếm (SEO động theo từ khoá)"},
-    "page.lien_he": {"value": {}, "category": "page", "label": "Trang: Liên hệ", "input_type": "json", "description": "Hero & SEO trang Liên hệ"},
+    "page.ocop": {"value": {}, "category": "page", "label": "Trang: OCOP", "input_type": "json", "description": "Đầu trang và SEO trang OCOP"},
+    "page.san_pham": {"value": {}, "category": "page", "label": "Trang: Đặc sản", "input_type": "json", "description": "Đầu trang và SEO trang Đặc sản"},
+    "page.luu_tru": {"value": {}, "category": "page", "label": "Trang: Lưu trú", "input_type": "json", "description": "Đầu trang và SEO trang Lưu trú"},
+    "page.le_hoi": {"value": {}, "category": "page", "label": "Trang: Lễ hội", "input_type": "json", "description": "Đầu trang và SEO trang Lễ hội"},
+    "page.su_kien": {"value": {}, "category": "page", "label": "Trang: Sự kiện", "input_type": "json", "description": "Đầu trang và SEO trang Sự kiện"},
+    "page.theo_mua": {"value": {}, "category": "page", "label": "Trang: Theo mùa", "input_type": "json", "description": "Đầu trang và SEO trang Theo mùa (để trống = tự điền tháng)"},
+    "page.danh_ba": {"value": {}, "category": "page", "label": "Trang: Danh bạ", "input_type": "json", "description": "Đầu trang và SEO trang Danh bạ hành chính"},
+    "page.tuyen_duong": {"value": {}, "category": "page", "label": "Trang: Tuyến đường", "input_type": "json", "description": "Đầu trang và SEO trang Tuyến đường gợi ý"},
+    "page.cong_dong": {"value": {}, "category": "page", "label": "Trang: Cộng đồng", "input_type": "json", "description": "Tiêu đề và SEO trang Cộng đồng"},
+    "page.tim_kiem": {"value": {}, "category": "page", "label": "Trang: Tìm kiếm", "input_type": "json", "description": "Đầu trang và SEO trang Tìm kiếm (SEO động theo từ khóa)"},
+    "page.lien_he": {"value": {}, "category": "page", "label": "Trang: Liên hệ", "input_type": "json", "description": "Đầu trang và SEO trang Liên hệ"},
     # B2: route data for /tuyen-duong. Empty = use defaults in web-nuxt/utils/routesContent.ts
     # (admin editor pre-fills from those). Edited as JSON (nested stops[] per route).
     "tuyen_duong.routes": {"value": [], "category": "page", "label": "Tuyến đường (dữ liệu)", "input_type": "json", "description": "Danh sách tuyến đường gợi ý (JSON; mỗi tuyến có stops[] lồng nhau). Sửa qua /admin/cai-dat/tuyen-duong"},
@@ -391,6 +391,17 @@ V10_SYNC_KEYS = (
 )
 
 
+V15_SYNC_KEYS = (
+    "branding.site_name",
+    "seo.default_title",
+    "seo.default_description",
+    "footer.tagline",
+    "footer.copyright",
+    "homepage.hero_subtitle",
+    "homepage.search_placeholder",
+)
+
+
 def sync_v10_settings() -> int:
     """Upsert v10 canonical UI/SEO site_settings keys into Postgres."""
     from site_settings import upsert as upsert_setting
@@ -403,9 +414,24 @@ def sync_v10_settings() -> int:
     return updated
 
 
+def sync_v15_settings() -> int:
+    """Upsert v15 canonical brand/SEO site_settings keys into Postgres."""
+    from site_settings import upsert as upsert_setting
+
+    updated = 0
+    for key in V15_SYNC_KEYS:
+        if key in DEFAULTS:
+            upsert_setting(key, DEFAULTS[key]["value"], actor="seed_v15")
+            updated += 1
+    return updated
+
+
 if __name__ == "__main__":
     from site_settings import seed_defaults
-    if "--sync-v10" in sys.argv[1:]:
+    if "--sync-v15" in sys.argv[1:]:
+        synced = sync_v15_settings()
+        print(f"Synced {synced} v15 site_settings keys.")
+    elif "--sync-v10" in sys.argv[1:]:
         synced = sync_v10_settings()
         print(f"Synced {synced} v10 site_settings keys.")
     else:

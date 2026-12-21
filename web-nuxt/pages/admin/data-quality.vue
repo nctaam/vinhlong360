@@ -176,7 +176,7 @@
             <td class="dq-actions-cell">
               <span v-if="c.decision" class="dq-decision-badge" :class="`dq-decision-${c.decision}`">{{ decisionLabel(c.decision) }}</span>
               <div v-if="c.bucket !== 'auto_apply'" class="dq-row-actions">
-                <button type="button" class="btn btn-success btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'approve')">Duyệt &amp; áp dụng</button>
+                <button type="button" class="btn btn-success btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'approve')">Duyệt và áp dụng</button>
                 <button type="button" class="btn btn-outline btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'defer')">Hoãn</button>
                 <button type="button" class="btn btn-danger btn-sm" :disabled="decisionBusy === c.candidate_id" @click="decideCandidate(c, 'reject')">Loại</button>
               </div>
@@ -272,7 +272,7 @@
             <time v-if="d.decided_at" :datetime="d.decided_at">{{ d.decided_at }}</time>
           </div>
           <p class="dq-decision-meta">
-            <span v-if="d.apply">Đã apply sau khi duyệt</span>
+            <span v-if="d.apply">Đã áp dụng sau khi duyệt</span>
             <span v-if="d.reviewer">Reviewer: {{ d.reviewer }}</span>
             <span v-if="(d.missing_candidate_ids || []).length">Thiếu: {{ (d.missing_candidate_ids || []).length }}</span>
           </p>

@@ -113,9 +113,9 @@
               <span class="home-curated-satellite__num">0{{ idx + 1 }}</span>
               <span class="home-curated-satellite__area">{{ item.area }}</span>
             </div>
-            <h4 class="home-curated-satellite__title">
+            <h3 class="home-curated-satellite__title">
               <NuxtLink :to="item.to">{{ item.title }}</NuxtLink>
-            </h4>
+            </h3>
             <p class="home-curated-satellite__summary">{{ item.summary }}</p>
             <NuxtLink :to="item.to" class="home-curated-satellite__link" :aria-label="`Xem chi tiết ${item.title}`">
               <span>Xem chi tiết</span>

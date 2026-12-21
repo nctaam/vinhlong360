@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Chân trang — Quản trị' })
+useHead({ title: 'Chân trang | Quản trị' })
 const { authHeaders } = useAuth()
 const { show: showToast } = useToast()
 

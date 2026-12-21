@@ -84,7 +84,7 @@ describe('Discovery Clean Utility catalog behavior (du-lich)', () => {
     expect(wrapper.text()).toContain('Nhà vườn')
     expect(wrapper.text()).not.toContain('Làng gốm')
 
-    await wrapper.get('.catalog-reset-btn').trigger('click')
+    await wrapper.get('.afl-clear-all').trigger('click')
     await flushUi()
     expect(wrapper.get('.catalog-result-count').text()).toContain('2 kết quả')
   })

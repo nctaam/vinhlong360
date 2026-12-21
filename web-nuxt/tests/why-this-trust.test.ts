@@ -464,7 +464,12 @@ describe('recommendation and detail integration', () => {
 
     await wrapper.findAll('[data-action="why-this"]')[1]!.trigger('click')
     await flushUi()
-    let dialog = document.body.querySelector('[role="dialog"][data-why-this]') as HTMLElement
+    let dialog!: HTMLElement
+    await vi.waitFor(() => {
+      const el = document.body.querySelector('[role="dialog"][data-why-this]') as HTMLElement | null
+      expect(el).toBeTruthy()
+      dialog = el!
+    })
     expect(dialog.querySelector('[data-action="reset-priority"]')).toBeNull()
     expect(dialog.querySelector('[data-action="dismiss-suggestion"]')).toBeNull()
     ;(dialog.querySelector('[aria-label="Đóng giải thích"]') as HTMLButtonElement).click()
@@ -472,7 +477,11 @@ describe('recommendation and detail integration', () => {
 
     await wrapper.find('[data-action="why-this"]').trigger('click')
     await flushUi()
-    dialog = document.body.querySelector('[role="dialog"][data-why-this]') as HTMLElement
+    await vi.waitFor(() => {
+      const el = document.body.querySelector('[role="dialog"][data-why-this]') as HTMLElement | null
+      expect(el).toBeTruthy()
+      dialog = el!
+    })
     expect(dialog.textContent).toContain('Gần khu vực đã chọn')
     expect(dialog.querySelector('[data-action="reset-priority"]')).toBeTruthy()
     expect(dialog.querySelector('[data-action="dismiss-suggestion"]')).toBeTruthy()
@@ -679,7 +688,12 @@ describe('recommendation and detail integration', () => {
     await wrapper.get('[data-action="open-source-trust"]').trigger('click')
     await flushUi()
 
-    const dialog = document.body.querySelector('[role="dialog"][data-source-trust]') as HTMLElement
+    let dialog!: HTMLElement
+    await vi.waitFor(() => {
+      const el = document.body.querySelector('[role="dialog"][data-source-trust]') as HTMLElement | null
+      expect(el).toBeTruthy()
+      dialog = el!
+    })
     expect(dialog.textContent).toContain('Nguồn chính thức')
     expect(dialog.textContent).toContain('Cổng thông tin tỉnh Vĩnh Long')
     ;(dialog.querySelector('[data-action="report"]') as HTMLButtonElement).click()

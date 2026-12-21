@@ -9,10 +9,9 @@
         <UserCoverPlaceholder v-else />
         <div class="cover-scrim" aria-hidden="true"></div>
         <div class="profile-avatar-wrap">
-          <span v-if="profile.avatar" class="avatar avatar-xl">
-            <img :src="profile.avatar" :alt="profile.display_name" loading="lazy" decoding="async" width="96" height="96" @error="(e: Event) => ((e.target as HTMLImageElement).style.display = 'none')" />
+          <span class="avatar avatar-xl">
+            <AvatarPlaceholder :src="profile.avatar" :initial="initial" :alt="profile.display_name || 'Ảnh đại diện'" />
           </span>
-          <span v-else class="avatar avatar-xl">{{ initial }}</span>
         </div>
       </div>
 
@@ -236,32 +235,34 @@
           </template>
 
           <!-- Tạo danh sách mới -->
-          <Transition name="modal-fade">
-            <div v-if="showCreateCollection" class="modal-overlay show" @click.self="closeCreateCollection">
-              <div class="modal" role="dialog" aria-modal="true" aria-labelledby="create-collection-title" ref="createCollectionModalEl">
-                <div class="modal-head">
-                  <h2 id="create-collection-title">Tạo danh sách mới</h2>
-                  <button type="button" class="modal-close" aria-label="Đóng" @click="closeCreateCollection"><IconLine name="x" /></button>
-                </div>
-                <div class="modal-body">
-                  <form @submit.prevent="handleCreateCollection">
-                    <label class="sf-field">
-                      <span class="sf-label">Tên</span>
-                      <input v-model="newCollectionName" type="text" class="sf-input" maxlength="100" required placeholder="VD: Quán ngon Vĩnh Long" aria-label="Tên danh sách bộ sưu tập" />
-                    </label>
-                    <label class="sf-field">
-                      <span class="sf-label">Mô tả (không bắt buộc)</span>
-                      <textarea v-model="newCollectionDesc" class="sf-input" maxlength="300" rows="2" aria-label="Mô tả bộ sưu tập"></textarea>
-                    </label>
-                    <div class="sf-actions">
-                      <button type="button" class="btn btn-ghost" @click="closeCreateCollection">Hủy</button>
-                      <button type="submit" class="btn btn-primary" :disabled="creatingCollection || !newCollectionName.trim()">{{ creatingCollection ? 'Đang tạo…' : 'Tạo' }}</button>
-                    </div>
-                  </form>
+          <Teleport to="body">
+            <Transition name="modal-fade">
+              <div v-if="showCreateCollection" class="modal-overlay show" @click.self="closeCreateCollection">
+                <div class="modal" role="dialog" aria-modal="true" aria-labelledby="create-collection-title" ref="createCollectionModalEl">
+                  <div class="modal-head">
+                    <h2 id="create-collection-title">Tạo danh sách mới</h2>
+                    <button type="button" class="modal-close" aria-label="Đóng" @click="closeCreateCollection"><IconLine name="x" /></button>
+                  </div>
+                  <div class="modal-body">
+                    <form @submit.prevent="handleCreateCollection">
+                      <label class="sf-field">
+                        <span class="sf-label">Tên</span>
+                        <input v-model="newCollectionName" type="text" class="sf-input" maxlength="100" required placeholder="VD: Quán ngon Vĩnh Long" aria-label="Tên danh sách bộ sưu tập" />
+                      </label>
+                      <label class="sf-field">
+                        <span class="sf-label">Mô tả (không bắt buộc)</span>
+                        <textarea v-model="newCollectionDesc" class="sf-input" maxlength="300" rows="2" aria-label="Mô tả bộ sưu tập"></textarea>
+                      </label>
+                      <div class="sf-actions">
+                        <button type="button" class="btn btn-ghost" @click="closeCreateCollection">Hủy</button>
+                        <button type="submit" class="btn btn-primary" :disabled="creatingCollection || !newCollectionName.trim()">{{ creatingCollection ? 'Đang tạo…' : 'Tạo' }}</button>
+                      </div>
+                    </form>
+                  </div>
                 </div>
               </div>
-            </div>
-          </Transition>
+            </Transition>
+          </Teleport>
         </ClientOnly>
 
         <!-- Hoạt động (timeline — bài viết, đánh giá, theo dõi) -->
@@ -608,24 +609,6 @@ onUnmounted(() => {
 await profileAsyncData
 if (import.meta.server && profileNotFound.value) setResponseStatus(404)
 
-const profileSchema = computed(() => {
-  if (!profile.value || profile.value.is_private) return null
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    '@id': canonicalUrl(publicProfilePath.value) + '#webpage',
-    url: canonicalUrl(publicProfilePath.value),
-    name: `${profile.value.display_name || 'Người dùng'} | Hồ sơ thành viên`,
-    mainEntity: {
-      '@type': 'Person',
-      name: profile.value.display_name || profile.value.username || 'Thành viên Vĩnh Long 360',
-      description: profile.value.bio || undefined,
-      image: profile.value.avatar || undefined,
-      url: canonicalUrl(publicProfilePath.value),
-    },
-  }
-})
-
 useSeoMeta({
   title: () => `${profile.value?.display_name || 'Người dùng'} | Vĩnh Long 360`,
   description: () => `Trang cá nhân của ${profile.value?.display_name || 'thành viên'} trên cộng đồng Vĩnh Long 360.`,
@@ -638,10 +621,9 @@ useSeoMeta({
 })
 
 const userProfileSchema = computed(() => {
-  if (!profile.value) return null
+  if (!profile.value || profile.value.is_private) return null
   const p = profile.value
-  const profileKey = p.username || p.id || route.params.id
-  const pageUrl = canonicalUrl(userPath(profileKey))
+  const pageUrl = canonicalUrl(publicProfilePath.value)
   return buildUnifiedSchemaGraph([
     buildWebSiteSchema(),
     buildOrganizationSchema(),
@@ -654,7 +636,8 @@ const userProfileSchema = computed(() => {
       mainEntity: {
         '@type': 'Person',
         '@id': `${pageUrl}#person`,
-        name: p.display_name || 'Người dùng',
+        name: p.display_name || p.username || 'Thành viên Vĩnh Long 360',
+        url: pageUrl,
         ...(p.bio ? { description: p.bio } : {}),
         ...(p.avatar ? { image: p.avatar } : {}),
         ...(p.reputation?.level_label ? { jobTitle: p.reputation.level_label } : {}),
@@ -663,24 +646,15 @@ const userProfileSchema = computed(() => {
     },
   ])
 })
-
-const userProfileScripts = computed(() => {
-  const list: Array<{ type: 'application/ld+json'; innerHTML: string }> = []
-  if (profileSchema.value) {
-    list.push({ type: 'application/ld+json', innerHTML: safeJsonLd(profileSchema.value) })
-  }
-  if (userProfileSchema.value) {
-    list.push({ type: 'application/ld+json', innerHTML: safeJsonLd(userProfileSchema.value) })
-  }
-  return list
-})
+const profileSchema = userProfileSchema
 
 useHead(() => {
-  const profileKey = profile.value?.username || profile.value?.id || route.params.id
-  const pageUrl = canonicalUrl(userPath(profileKey))
+  const pageUrl = canonicalUrl(publicProfilePath.value)
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
-    script: userProfileScripts.value,
+    script: profileSchema.value
+      ? [{ key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(profileSchema.value) }]
+      : [],
   }
 })
 </script>

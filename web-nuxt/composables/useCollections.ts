@@ -51,7 +51,7 @@ export function useCollections() {
       })
       collections.value = collections.value.filter(c => c.id !== id)
     } catch (e: unknown) {
-      showToast(extractErrorMessage(e, 'Không thể xoá danh sách'), 'error')
+      showToast(extractErrorMessage(e, 'Không thể xóa danh sách'), 'error')
       throw e
     }
   }
@@ -78,7 +78,7 @@ export function useCollections() {
       const c = collections.value.find(c => c.id === collectionId)
       if (c && c.item_count > 0) c.item_count--
     } catch (e: unknown) {
-      showToast(extractErrorMessage(e, 'Không thể xoá khỏi danh sách'), 'error')
+      showToast(extractErrorMessage(e, 'Không thể xóa khỏi danh sách'), 'error')
       throw e
     }
   }

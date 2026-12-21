@@ -12,18 +12,30 @@ if __package__:
     from .media_policy import (
         ENTITY_AI_SOURCE,
         ENTITY_PLACEHOLDER_SOURCE,
+        ENTITY_RIGHTS_CLEARED_SOURCES,
         descriptor_source,
         is_canonical_legacy_entity_image,
         is_renderable_entity_descriptor,
+    )
+    from .media_provenance import (
+        SourcedPhotoEvidence,
+        is_public_provenance_url,
+        sourced_photo_evidence,
     )
 else:
     from ai_disclosure import LoadedAiDisclosure
     from media_policy import (
         ENTITY_AI_SOURCE,
         ENTITY_PLACEHOLDER_SOURCE,
+        ENTITY_RIGHTS_CLEARED_SOURCES,
         descriptor_source,
         is_canonical_legacy_entity_image,
         is_renderable_entity_descriptor,
+    )
+    from media_provenance import (
+        SourcedPhotoEvidence,
+        is_public_provenance_url,
+        sourced_photo_evidence,
     )
 
 
@@ -175,6 +187,36 @@ def _require_disclosure(disclosure: object) -> LoadedAiDisclosure:
     return disclosure
 
 
+def _describe_sourced_entity_image(
+    url: str,
+    *,
+    clean_name: str,
+    index: int,
+    total: int | None,
+    evidence: SourcedPhotoEvidence,
+    disclosure: LoadedAiDisclosure,
+) -> ImageDescriptor:
+    copy = disclosure.sourced_photo
+    alt_text = (
+        f"Ảnh tư liệu {clean_name}"
+        if total == 1
+        else f"Ảnh tư liệu {clean_name} ({index + 1})"
+    )
+    return ImageDescriptor(
+        url=url,
+        alt=alt_text,
+        source_class="rights-cleared",
+        source_kind=evidence.image_type,
+        disclosure_key="entity-sourced-photo",
+        short_label=copy.short_label,
+        full_disclosure=copy.full_disclosure,
+        credit=evidence.credit,
+        source_url=evidence.source_url,
+        width=None,
+        height=None,
+    )
+
+
 def describe_entity_image(
     raw: object,
     *,
@@ -182,8 +224,9 @@ def describe_entity_image(
     index: object,
     disclosure: object,
     total: int | None = None,
+    evidence: SourcedPhotoEvidence | None = None,
 ) -> ImageDescriptor | None:
-    """Describe one current editorial entity image as disclosed AI media."""
+    """Describe one current editorial entity image as sourced or disclosed AI media."""
     loaded_disclosure = _require_disclosure(disclosure)
     if (
         type(entity_name) is not str
@@ -197,8 +240,17 @@ def describe_entity_image(
     url = normalize_renderable_image_url(raw)
     if url is None:
         return None
-    copy = loaded_disclosure.entity_ai
     clean_name = entity_name.strip()
+    if evidence is not None:
+        return _describe_sourced_entity_image(
+            url,
+            clean_name=clean_name,
+            index=index,
+            total=total,
+            evidence=evidence,
+            disclosure=loaded_disclosure,
+        )
+    copy = loaded_disclosure.entity_ai
     alt_text = (
         f"Ảnh minh họa {clean_name}"
         if total == 1
@@ -239,7 +291,7 @@ def describe_review_image(
     copy = loaded_disclosure.ugc_photo
     return ImageDescriptor(
         url=url,
-        alt=f"{entity_name} — ảnh đánh giá",
+        alt=f"{entity_name}: ảnh đánh giá",
         source_class="user-uploaded",
         source_kind="review-ugc",
         disclosure_key="ugc-photo",
@@ -275,7 +327,26 @@ def _supplied_entity_descriptor_copy(
         return (url, disclosure.entity_ai) if url is not None else None
     if source == ENTITY_PLACEHOLDER_SOURCE and raw.get("url") is None:
         return None, disclosure.placeholder
+    if source in ENTITY_RIGHTS_CLEARED_SOURCES:
+        url = normalize_renderable_image_url(raw.get("url"))
+        return (url, disclosure.sourced_photo) if url is not None else None
     return None
+
+
+def _valid_supplied_provenance(
+    source_class: object,
+    credit: object,
+    source_url: object,
+) -> tuple[str | None, str | None] | None:
+    if source_class == "rights-cleared":
+        if type(credit) is not str or not credit.strip():
+            return None
+        if type(source_url) is not str or not is_public_provenance_url(source_url):
+            return None
+        return credit.strip(), source_url.strip()
+    if credit is not None or source_url is not None:
+        return None
+    return None, None
 
 
 def _parse_supplied_entity_descriptor(
@@ -287,41 +358,31 @@ def _parse_supplied_entity_descriptor(
         return None
     alt = raw.get("alt")
     source = descriptor_source(raw)
-    short_label = raw.get("short_label")
-    full_disclosure = raw.get("full_disclosure")
-    credit = raw.get("credit")
-    source_url = raw.get("source_url")
-    width = raw.get("width")
-    height = raw.get("height")
-    if type(alt) is not str or not alt.strip():
-        return None
-    if not is_renderable_entity_descriptor(raw):
+    if type(alt) is not str or not alt.strip() or not is_renderable_entity_descriptor(raw):
         return None
     normalized = _supplied_entity_descriptor_copy(raw, source, disclosure)
     if normalized is None:
         return None
     url, copy = normalized
-    if short_label != copy.short_label:
-        return None
-    if full_disclosure != copy.full_disclosure:
-        return None
-    if credit is not None or source_url is not None:
-        return None
-    if not _valid_descriptor_dimensions(width, height):
+    if raw.get("short_label") != copy.short_label or raw.get("full_disclosure") != copy.full_disclosure:
         return None
     source_class, source_kind, disclosure_key = source
+    provenance = _valid_supplied_provenance(source_class, raw.get("credit"), raw.get("source_url"))
+    if provenance is None or not _valid_descriptor_dimensions(raw.get("width"), raw.get("height")):
+        return None
+    norm_credit, norm_source_url = provenance
     return ImageDescriptor(
         url=url,
         alt=alt,
         source_class=source_class,
         source_kind=source_kind,
         disclosure_key=disclosure_key,
-        short_label=short_label,
-        full_disclosure=full_disclosure,
-        credit=None,
-        source_url=None,
-        width=width,
-        height=height,
+        short_label=copy.short_label,
+        full_disclosure=copy.full_disclosure,
+        credit=norm_credit,
+        source_url=norm_source_url,
+        width=raw.get("width"),
+        height=raw.get("height"),
     )
 
 
@@ -370,6 +431,7 @@ def describe_entity_images(
     if type(images) not in {list, tuple}:
         return ()
 
+    evidence = sourced_photo_evidence(entity.get("attributes"))
     valid_count = sum(1 for raw in images if is_canonical_legacy_entity_image(raw))
     descriptors: list[ImageDescriptor] = []
     for index, raw in enumerate(images):
@@ -379,6 +441,7 @@ def describe_entity_images(
             index=index,
             disclosure=loaded_disclosure,
             total=valid_count,
+            evidence=evidence,
         )
         if descriptor is not None:
             descriptors.append(descriptor)

@@ -448,7 +448,7 @@ except ImportError:
     pass
 
 FALLBACK_MESSAGE = (
-    "Xin lỗi, hệ thống AI đang tạm gặp sự cố. "
+    "Xin lỗi, hệ thống hỏi đáp đang tạm gián đoạn. "
     "Vui lòng thử lại sau ít phút. "
     "Bạn vẫn có thể tra cứu trực tiếp tại vinhlong360.vn."
 )

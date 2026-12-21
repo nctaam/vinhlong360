@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Tổng quan quản trị</h1>
-        <p class="dash-subtitle">Tổng quan hệ thống vinhlong360</p>
+        <p class="dash-subtitle">Tổng quan hệ thống Vĩnh Long 360</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchDashboard">
         <span :class="{ 'refresh-spin': loading }" aria-hidden="true"><IconLine name="rotate-cw" /></span> Làm mới
@@ -416,7 +416,7 @@ function activityLabel(a: { method: string; path: string }): string {
     'site-settings': 'cài đặt', backup: 'sao lưu', 'backup-trigger': 'sao lưu',
   }
   const noun = NOUN[res] || res || 'mục'
-  const VERB: Record<string, string> = { POST: 'Tạo', PUT: 'Sửa', PATCH: 'Sửa', DELETE: 'Xoá', GET: 'Xem' }
+  const VERB: Record<string, string> = { POST: 'Tạo', PUT: 'Sửa', PATCH: 'Sửa', DELETE: 'Xóa', GET: 'Xem' }
   const verb = VERB[m] || m
   return `${verb} ${noun}`
 }

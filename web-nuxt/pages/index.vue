@@ -97,7 +97,7 @@
                 :alt="slide.alt"
                 width="48"
                 height="36"
-                :loading="idx < 3 ? 'eager' : 'lazy'"
+                :loading="idx === 0 ? 'eager' : 'lazy'"
                 decoding="async"
               />
             </span>
@@ -241,6 +241,7 @@ import type { Entity } from '~/types'
 import { computed, ref, watch, onMounted } from 'vue'
 import { describeEntityImages } from '~/utils/imageDescriptors'
 import { ocopBadgeLabel } from '~/utils/ocop'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const { get: ss } = useSiteSettings()
 
@@ -545,8 +546,12 @@ onMounted(() => {
 
 await homeAsyncData
 
-const homeSeoTitle = ss('seo.default_title', 'VinhLong360: Du lịch và đặc sản Vĩnh Long')
+const rawHomeSeoTitle = ss('seo.default_title', PROVINCE_CONFIG.identity.seoTitle)
+const homeSeoTitle = /^vinh\s*long\s*360\s*:/i.test(rawHomeSeoTitle)
+  ? PROVINCE_CONFIG.identity.seoTitle
+  : rawHomeSeoTitle.replace(/\bVinhLong360\b/gi, PROVINCE_CONFIG.identity.brandName)
 const homeSeoDesc = ss('seo.default_description', 'Cẩm nang du lịch, ẩm thực, đặc sản OCOP và nơi lưu trú tại 124 xã, phường tỉnh Vĩnh Long.')
+const homeCanonicalUrl = canonicalUrl('/')
 useSeoMeta({
   title: homeSeoTitle,
   description: homeSeoDesc,
@@ -556,7 +561,7 @@ useSeoMeta({
   twitterDescription: homeSeoDesc,
   ogImage: ss('branding.og_image', 'https://vinhlong360.vn/img/og-default.jpg'),
   ogType: 'website',
-  ogUrl: 'https://vinhlong360.vn/',
+  ogUrl: homeCanonicalUrl,
   twitterCard: 'summary_large_image',
 })
 
@@ -566,7 +571,7 @@ const homeSchema = computed(() => buildHomeSchemaGraph({
 
 useHead({
   link: computed(() => [
-    { rel: 'canonical' as const, href: canonicalUrl('/') },
+    { rel: 'canonical' as const, href: homeCanonicalUrl },
     ...(heroSlides.value[0]?.url && !failedHeroUrls.value[heroSlides.value[0].url]
       ? [{
           rel: 'preload' as const,

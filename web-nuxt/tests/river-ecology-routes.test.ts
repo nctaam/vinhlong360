@@ -12,7 +12,8 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
     it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
       const src = readPage('pages/dia-diem/index.vue')
       expect(src).not.toContain('<CatalogAeoPlaque')
-      expect(src).toContain('catalog-sticky-bar')
+      expect(src).toContain('<CatalogPageShell')
+      expect(readPage('components/CatalogPageShell.vue')).toContain('catalog-sticky-bar')
     })
 
     it('injects speakable AEO selectors into buildCatalogDirectorySchemaGraph', () => {
@@ -30,9 +31,10 @@ describe('District Terroirs, River Ecology Routes & Directory Hub (Moc 129)', ()
       expect(src).toContain('areaEditorial')
     })
 
-    it('defines authoritative terroir digests for all 3 historical regions', () => {
+    it('defines authoritative terroir digests for all 3 historical regions without hidden FAQPage on area hub', () => {
       const src = readPage('pages/khu-vuc/[area].vue')
-      expect(src).toContain('PROVINCE_CONFIG.seo?.areaAeoDigest')
+      expect(src).not.toContain('buildFaqPageSchema')
+      expect(src).not.toContain('areaAeoDigest')
       const digests = JSON.stringify(PROVINCE_CONFIG.seo?.areaAeoDigest ?? {})
       // ben-tre
       expect(digests).toContain('Đặc trưng tự nhiên và văn hóa khu vực Bến Tre (cũ)')

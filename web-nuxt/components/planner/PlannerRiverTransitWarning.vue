@@ -12,9 +12,9 @@
       </span>
       <div class="planner-river-transit__meta">
         <div class="planner-river-transit__title-row">
-          <h3 id="river-transit-title" class="planner-river-transit__title">
+          <h2 id="river-transit-title" class="planner-river-transit__title">
             Lưu ý đò phà và đường sông
-          </h3>
+          </h2>
           <MekongWaterBadge :interactive="false" compact />
         </div>
         <p class="planner-river-transit__dek">

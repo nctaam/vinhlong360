@@ -15,7 +15,7 @@
       ></textarea>
       <div class="comment-edit-actions">
         <span class="comment-edit-count">{{ draft.length }}/{{ COMMENT_MAX_LENGTH }}</span>
-        <button type="button" class="btn btn-ghost btn-sm" data-comment-action="edit-cancel" @click="cancel">Huỷ</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-comment-action="edit-cancel" @click="cancel">Hủy</button>
         <button
           type="button"
           class="btn btn-primary btn-sm"
@@ -45,7 +45,7 @@
         data-comment-action="delete"
         :disabled="deleting"
         @click="remove"
-      >Xoá</button>
+      >Xóa</button>
     </div>
   </div>
 </template>

@@ -805,7 +805,7 @@ export function projectPlannerFrictions(
       code: 'missing-coordinates',
       severity: 'warning',
       stopId,
-      reason: `Điểm dừng ${stopId} chưa có tọa độ hợp lệ; timeline vẫn có thể chỉnh sửa.`,
+      reason: `Điểm dừng ${stopId} chưa có tọa độ hợp lệ; lịch trình vẫn có thể chỉnh sửa.`,
       recovery: frictionRecovery('Mở chỉnh sửa thủ công', 'edit-stop'),
     })
   })
@@ -827,8 +827,8 @@ export function projectPlannerFrictions(
     notices.push({
       code: 'route-unavailable',
       severity: 'info',
-      reason: 'Không lấy được tuyến hoặc bản đồ; timeline và thứ tự thủ công vẫn khả dụng.',
-      recovery: frictionRecovery('Dùng danh sách timeline', 'use-timeline'),
+      reason: 'Không lấy được tuyến hoặc bản đồ; danh sách điểm dừng và thứ tự thủ công vẫn dùng được.',
+      recovery: frictionRecovery('Dùng danh sách điểm dừng', 'use-timeline'),
     })
   }
 

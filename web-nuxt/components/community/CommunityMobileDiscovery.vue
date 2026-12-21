@@ -12,7 +12,7 @@
       </div>
     </div>
     <div v-if="topMembers.length" class="md-section">
-      <span class="md-label">Top</span>
+      <span class="md-label">Nổi bật</span>
       <div class="md-scroll">
         <NuxtLink
           v-for="m in topMembers.slice(0, 5)"

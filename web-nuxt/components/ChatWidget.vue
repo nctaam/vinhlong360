@@ -5,19 +5,20 @@
         <IconLine :name="open ? 'x' : 'message'" />
       </button>
 
-      <div
-        id="chat-panel"
-        ref="panelEl"
-        class="chat-panel"
-        :class="{ show: open }"
-        role="dialog"
-        aria-label="Chat hỏi đáp"
-        :aria-modal="isMobileSheet ? 'true' : undefined"
-      >
-        <div class="chat-panel-head">
-          <h2>{{ chatTitle }}</h2>
-          <button type="button" class="cp-close" aria-label="Đóng chat" @click="open = false"><IconLine name="x" /></button>
-        </div>
+      <Teleport to="body" :disabled="!isMobileSheet">
+        <div
+          id="chat-panel"
+          ref="panelEl"
+          class="chat-panel"
+          :class="{ show: open }"
+          role="dialog"
+          aria-label="Chat hỏi đáp"
+          :aria-modal="isMobileSheet ? 'true' : undefined"
+        >
+          <div class="chat-panel-head">
+            <h2>{{ chatTitle }}</h2>
+            <button type="button" class="cp-close" aria-label="Đóng khung hỏi đáp" @click="open = false"><IconLine name="x" /></button>
+          </div>
 
         <div ref="messagesEl" class="chat-panel-msgs" aria-live="polite">
           <div v-for="msg in renderedMessages" :key="msg._key" :class="['cmsg', msg.role, { 'cmsg-failed': msg.failed }]">
@@ -63,9 +64,10 @@
           </button>
         </div>
 
-        <p v-if="chatDisclaimer" class="chat-disclaimer">{{ chatDisclaimer }}</p>
-        <span class="chat-live-status" role="status" aria-live="polite">{{ copyAnnouncement }}</span>
-      </div>
+          <p v-if="chatDisclaimer" class="chat-disclaimer">{{ chatDisclaimer }}</p>
+          <span class="chat-live-status" role="status" aria-live="polite">{{ copyAnnouncement }}</span>
+        </div>
+      </Teleport>
     </div>
   </ClientOnly>
 </template>
@@ -537,13 +539,23 @@ onBeforeUnmount(() => {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.csuggestions button { min-height: 44px; line-height: var(--leading-snug); overflow-wrap: break-word; }
+.cp-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.csuggestions button { min-width: 44px; min-height: 44px; padding: var(--space-2) var(--space-3); line-height: var(--leading-snug); overflow-wrap: break-word; }
 .chat-panel-input button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
+  min-width: 44px;
   min-height: 44px;
+  height: 44px;
+  flex-shrink: 0;
 }
 .chat-panel-input button .line-icon {
   font-size: 1.05em;

@@ -7,7 +7,7 @@
     :data-outdoor-contrast="outdoorContrast ? 'high' : undefined"
   >
     <header class="map-list-surface__toolbar">
-      <p aria-live="polite">{{ results.length }} kết quả</p>
+      <p v-if="showCount" aria-live="polite">{{ countLabel || `${results.length} kết quả` }}</p>
       <div class="map-list-surface__toggle" role="group" aria-label="Chế độ kết quả">
         <button type="button" :aria-pressed="panel === 'list'" @click="emit('panel-change', 'list')">
           <IconLine name="list" aria-hidden="true" /> Danh sách
@@ -131,6 +131,8 @@ const props = withDefaults(defineProps<{
   scrollKey?: string
   viewportPending?: boolean
   outdoorContrast?: boolean
+  showCount?: boolean
+  countLabel?: string
 }>(), {
   selectedId: undefined,
   viewport: undefined,
@@ -138,6 +140,8 @@ const props = withDefaults(defineProps<{
   scrollKey: undefined,
   viewportPending: false,
   outdoorContrast: false,
+  showCount: true,
+  countLabel: '',
 })
 
 const emit = defineEmits<{

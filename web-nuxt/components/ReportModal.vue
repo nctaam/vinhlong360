@@ -5,8 +5,8 @@
         <div class="rm-sheet" role="dialog" aria-modal="true" aria-labelledby="rm-title" ref="sheetEl">
           <button type="button" class="rm-close" aria-label="Đóng" @click="close"><IconLine name="x" /></button>
           <div class="rm-head">
-            <h3 id="rm-title">Báo cáo nội dung</h3>
-            <p class="rm-sub">Chọn lý do và mô tả ngắn. Chúng tôi xử lý theo quy định — không tự động gỡ/khoá.</p>
+            <h2 id="rm-title">Báo cáo nội dung</h2>
+            <p class="rm-sub">Chọn lý do và mô tả ngắn. Chúng tôi xử lý theo quy định, không tự động gỡ hoặc khóa.</p>
           </div>
 
           <div class="rm-body">
@@ -30,7 +30,7 @@
           </div>
 
           <div class="rm-actions">
-            <button type="button" class="btn btn-ghost" @click="close">Huỷ</button>
+            <button type="button" class="btn btn-ghost" @click="close">Hủy</button>
             <button type="button" class="btn btn-primary" :disabled="submitting || combined.length < 5" @click="submit">
               {{ submitting ? 'Đang gửi…' : 'Gửi báo cáo' }}
             </button>
@@ -55,7 +55,7 @@ const submitting = ref(false)
 const sheetEl = ref<HTMLElement | null>(null)
 const textEl = ref<HTMLTextAreaElement | null>(null)
 
-const combined = computed(() => [reason.value, detail.value.trim()].filter(Boolean).join(' — '))
+const combined = computed(() => [reason.value, detail.value.trim()].filter(Boolean).join(': '))
 
 function close() { modal.value = { ...modal.value, open: false } }
 
@@ -123,7 +123,7 @@ async function submit() {
 
 .rm-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 1.25rem; line-height: 1; color: var(--muted); cursor: pointer; padding: var(--space-1); border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; transition: background .2s var(--ease-out), color .2s var(--ease-out); }
 .rm-close:hover { background: var(--bg-warm); color: var(--ink); }
-.rm-sheet h3 { margin: 0 0 4px; font-family: var(--font-editorial); font-size: 1.1rem; font-weight: 700; line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; }
+.rm-sheet h2 { margin: 0 0 4px; font-family: var(--font-editorial); font-size: 1.1rem; font-weight: 700; line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; }
 .rm-sub { margin: 0 0 var(--space-4); font-size: .84rem; color: var(--muted); line-height: 1.45; }
 
 .rm-reasons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }

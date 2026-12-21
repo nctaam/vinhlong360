@@ -53,9 +53,9 @@ const SAFE_REASON_MAP: Record<string, string> = {
 const INTEREST_LABELS: Record<string, string> = {
   food: 'Ẩm thực',
   'am thuc': 'Ẩm thực',
-  local_products: 'Đặc sản & OCOP',
-  'dac san & ocop': 'Đặc sản & OCOP',
-  'dac san va ocop': 'Đặc sản & OCOP',
+  local_products: 'Đặc sản và OCOP',
+  'dac san & ocop': 'Đặc sản và OCOP',
+  'dac san va ocop': 'Đặc sản và OCOP',
   garden: 'Miệt vườn',
   'miet vuon': 'Miệt vườn',
   culture: 'Văn hóa',

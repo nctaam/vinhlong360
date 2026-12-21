@@ -138,7 +138,7 @@ export function useSmartItineraryPlanner() {
           ? '3 ngày 2 đêm'
           : '1 ngày'
     const themeLabel = options.theme === 'heritage'
-      ? 'di sản & làng nghề'
+      ? 'di sản và làng nghề'
       : options.theme === 'cuisine'
         ? 'ẩm thực địa phương'
         : options.theme === 'island'
@@ -494,7 +494,7 @@ export function useSmartItineraryPlanner() {
   function importJsonText(rawText: string): boolean {
     const parsed = parseImportedPlanJson(rawText)
     if (!parsed) {
-      showToast('Tệp JSON không hợp lệ hoặc thiếu điểm dừng', 'error')
+      showToast('Tệp lịch trình không hợp lệ hoặc thiếu điểm dừng', 'error')
       return false
     }
     pushUndo()

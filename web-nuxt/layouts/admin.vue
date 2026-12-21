@@ -1,27 +1,34 @@
 <template>
   <div class="admin-shell dense-workbench" data-admin-density="dense-workbench" data-color-system="tri-region-v1">
     <a href="#admin-main" class="skip-link">Chuyển đến nội dung chính</a>
-    <button
-      v-if="mobileSidebarOpen"
-      type="button"
-      class="admin-drawer-backdrop"
-      aria-label="Đóng menu quản trị"
-      @click="closeMobileSidebar"
-    ></button>
-    <aside
-      id="admin-mobile-drawer"
-      ref="mobileSidebar"
-      class="admin-sidebar"
-      :class="{ collapsed: sidebarCollapsed, 'mobile-open': mobileSidebarOpen }"
-      :role="mobileSidebarOpen ? 'dialog' : undefined"
-      :aria-modal="mobileSidebarOpen ? 'true' : undefined"
-      aria-label="Menu quản trị"
-    >
-      <div class="admin-sidebar-head">
-        <NuxtLink class="admin-brand" to="/admin">
-          <span class="logo">vinhlong<span class="dot">360</span></span>
-          <small v-if="!sidebarCollapsed || mobileSidebarOpen">Bảng điều khiển</small>
-        </NuxtLink>
+    <Teleport to="body" :disabled="!mobileSidebarOpen">
+      <div
+        class="admin-sidebar-portal"
+        :class="mobileSidebarOpen ? 'admin-shell dense-workbench' : undefined"
+        :data-color-system="mobileSidebarOpen ? 'tri-region-v1' : undefined"
+        :style="mobileSidebarOpen ? 'position:fixed;inset:0;z-index:var(--z-overlay-raised);min-height:0;background:transparent;' : 'display:contents;'"
+      >
+        <button
+          v-if="mobileSidebarOpen"
+          type="button"
+          class="admin-drawer-backdrop"
+          aria-label="Đóng menu quản trị"
+          @click="closeMobileSidebar"
+        ></button>
+        <aside
+          id="admin-mobile-drawer"
+          ref="mobileSidebar"
+          class="admin-sidebar"
+          :class="{ collapsed: sidebarCollapsed, 'mobile-open': mobileSidebarOpen }"
+          :role="mobileSidebarOpen ? 'dialog' : undefined"
+          :aria-modal="mobileSidebarOpen ? 'true' : undefined"
+          aria-label="Menu quản trị"
+        >
+          <div class="admin-sidebar-head">
+            <NuxtLink class="admin-brand" to="/admin">
+              <span class="logo">Vĩnh Long <span class="dot">360</span></span>
+              <small v-if="!sidebarCollapsed || mobileSidebarOpen">Bảng điều khiển</small>
+            </NuxtLink>
         <button type="button" class="sidebar-toggle" :aria-label="sidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'" @click="sidebarCollapsed = !sidebarCollapsed">
           <IconLine :name="sidebarCollapsed ? 'panel-left-open' : 'panel-left-close'" />
         </button>
@@ -74,7 +81,9 @@
           <span>{{ isDark ? 'Giao diện sáng' : 'Giao diện tối' }}</span>
         </button>
       </div>
-    </aside>
+        </aside>
+      </div>
+    </Teleport>
     <main id="admin-main" class="admin-main" tabindex="-1">
       <div class="admin-topbar">
         <button
@@ -154,7 +163,7 @@ function openCommandPalette() {
   if (commandPalette.value) commandPalette.value.open = true
 }
 
-useModalA11y(mobileSidebarOpen, mobileSidebar, { onClose: closeMobileSidebar })
+useModalA11y(mobileSidebarOpen, mobileSidebar, { onClose: closeMobileSidebar, inertBackground: true })
 
 const sidebarCollapsed = computed({
   get: () => prefs.value.sidebarCollapsed,

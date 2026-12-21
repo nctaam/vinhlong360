@@ -80,6 +80,7 @@
 
     <!-- Controls + Content -->
     <section class="block" aria-label="Duyệt tất cả sự kiện">
+    <h2 class="sr-only">Danh sách sự kiện</h2>
     <div class="controls">
       <div class="search-row">
         <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
@@ -210,7 +211,7 @@
     <!-- Editorial -->
     <section v-once class="page-article">
       <div class="sediment-head sediment-head-first"><h2>Sự kiện tại Vĩnh Long</h2></div>
-      <p>Ngoài các lễ hội truyền thống, các vùng của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre và Trà Vinh trước 7-2025) ngày càng có nhiều sự kiện văn hoá, thể thao và du lịch hiện đại. Hội chợ nông sản, festival ẩm thực, giải chạy marathon, triển lãm nghệ thuật và các chương trình xúc tiến du lịch được tổ chức thường xuyên, đặc biệt vào dịp cuối tuần và các ngày lễ lớn.</p>
+      <p>Ngoài các lễ hội truyền thống, các vùng của tỉnh Vĩnh Long hợp nhất (gồm khu vực Bến Tre và Trà Vinh trước 7-2025) ngày càng có nhiều sự kiện văn hóa, thể thao và du lịch hiện đại. Hội chợ nông sản, lễ hội ẩm thực, giải chạy marathon, triển lãm nghệ thuật và các chương trình xúc tiến du lịch được tổ chức thường xuyên, đặc biệt vào dịp cuối tuần và các ngày lễ lớn.</p>
     </section>
 
     <!-- Cross-links -->
@@ -372,30 +373,6 @@ const todayLunar = solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYe
 const todayLunarLabel = `${todayLunar.day}/${todayLunar.month}${todayLunar.leap ? ' (nhuận)' : ''}`
 const todayGregorianLabel = now.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
 
-/**
- * Moon-phase silhouette as a pure SVG path (r=13, centred at 16,16). Terminator is a
- * half-ellipse whose horizontal radius is r·cos(phaseAngle): day 0 → new moon (dark),
- * day ~14.77 → full moon (fully lit), day ~29.53 → new moon again. Right limb lit while
- * waxing (phase ≤ π), left limb lit while waning (phase > π) — standard convention.
- * Verified against the analytic illuminated-fraction formula (1−cos(phase))/2 via an
- * SVG-spec-accurate arc-flattening + shoelace-area check (max error 0.0002 across a full cycle).
- */
-function moonPhasePath(lunarDay: number): string {
-  const r = 13
-  const cx = 16
-  const cy = 16
-  const phase = (lunarDay / 29.53) * Math.PI * 2 // 0..2π across the lunar month
-  const rx = Math.abs(r * Math.cos(phase))
-  const rightLit = phase <= Math.PI
-  const gibbous = phase > Math.PI / 2 && phase < Math.PI * 1.5
-  const outerSweep = rightLit ? 1 : 0
-  // Crescent: terminator curves opposite the outer sweep (concave, subtracts from a half-disc).
-  // Gibbous: terminator curves the same way as the outer sweep (convex, adds to a half-disc).
-  const terminatorSweep = gibbous ? outerSweep : (1 - outerSweep)
-  return `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${outerSweep} ${cx} ${cy + r} A ${rx} ${r} 0 0 ${terminatorSweep} ${cx} ${cy - r} Z`
-}
-const todayMoonPath = computed(() => moonPhasePath(todayLunar.day))
-
 /** Countdown text for an upcoming/ongoing entry: "còn N ngày" / "còn N giờ". */
 function countdownLabel(e: Entity): string {
   const ds = eventStart(e)
@@ -430,39 +407,6 @@ const liveNow = computed(() => {
     const days = Math.ceil((new Date(ds + 'T00:00:00').getTime() - Date.now()) / 86400000)
     return days <= 3
   }) || null
-})
-
-/** Lunar-ribbon ticks: next 3 upcoming entries positioned by lunar day-of-month (1–30),
- *  spaced by >= 22% so 24×24 interactive targets never collide even on 375px viewports. */
-const ribbonTicks = computed(() => {
-  const raw = upcoming.value.slice(0, 3).map((e: Entity) => {
-    const ds = eventStart(e)
-    let lunarPos = todayLunar.day
-    if (ds) {
-      const d = new Date(ds + 'T00:00:00')
-      const l = solarToLunar(d.getDate(), d.getMonth() + 1, d.getFullYear())
-      lunarPos = l.day
-    }
-    return {
-      id: e.id,
-      name: e.name,
-      hook: e.summary ? truncateText(e.summary, 70) : (e.place_name || ''),
-      pct: Math.min(92, Math.max(8, (lunarPos / 30) * 100)),
-    }
-  }).sort((a, b) => a.pct - b.pct)
-
-  const MIN_GAP = 22
-  for (let i = 1; i < raw.length; i++) {
-    if (raw[i]!.pct - raw[i - 1]!.pct < MIN_GAP) {
-      raw[i]!.pct = Math.min(92, raw[i - 1]!.pct + MIN_GAP)
-    }
-  }
-  for (let i = raw.length - 2; i >= 0; i--) {
-    if (raw[i + 1]!.pct - raw[i]!.pct < MIN_GAP) {
-      raw[i]!.pct = Math.max(8, raw[i + 1]!.pct - MIN_GAP)
-    }
-  }
-  return raw
 })
 
 /**

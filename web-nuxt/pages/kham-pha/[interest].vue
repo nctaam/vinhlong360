@@ -1,224 +1,120 @@
 <template>
-  <section class="page">
-    <Breadcrumb :items="breadcrumbItems" :json-ld="true" />
-
-    <header class="catalog-head">
-      <h1>{{ interestMeta.label }}</h1>
-      <p>{{ interestMeta.description }}</p>
-    </header>
-
-    <div ref="interestNavRef" class="pill-rail-wrap interest-nav-wrap">
-      <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn chủ đề sang trái" @click="scrollRail($event, -240)">
-        <IconLine name="chevron-left" aria-hidden="true" />
-      </button>
-      <div class="interest-nav horizontal-pill-scroller" role="navigation" aria-label="Các chủ đề khám phá" @scroll.passive="syncRailWrap($event.currentTarget as HTMLElement)">
-        <NuxtLink
-          v-for="(meta, key) in INTEREST_META"
-          :key="key"
-          :to="key === 'am-thuc' ? '/am-thuc' : `/kham-pha/${key}`"
-          :class="['catalog-cat-pill', { active: key === interest }]"
-          :aria-current="key === interest ? 'page' : undefined"
-        >
-          <IconLine :name="meta.icon" aria-hidden="true" />
-          <span>{{ meta.label }}</span>
-        </NuxtLink>
-      </div>
-      <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn chủ đề sang phải" @click="scrollRail($event, 240)">
-        <IconLine name="chevron-right" aria-hidden="true" />
-      </button>
-    </div>
-
-    <section ref="gridEl" class="catalog-results block" aria-label="Danh sách địa điểm">
-      <h2 class="sr-only">Duyệt tất cả {{ interestMeta.label.toLowerCase() }}</h2>
-
-      <section class="catalog-sticky-bar" aria-label="Tìm kiếm và lọc trong chủ đề">
-        <div class="catalog-sticky-inner">
-          <div class="catalog-search-field">
-            <IconLine name="search" aria-hidden="true" />
-            <input
-              v-model="qInput"
-              type="search"
-              enterkeyhint="search"
-              class="catalog-search-input"
-              :placeholder="`Tìm trong ${interestMeta.label.toLowerCase()}…`"
-              :aria-label="`Tìm trong ${interestMeta.label.toLowerCase()}`"
-              @keyup.enter="applyQueryNow"
-            />
-          </div>
-          <button
-            type="button"
-            class="catalog-mobile-filter-toggle"
-            :aria-expanded="mobileFiltersOpen"
-            aria-controls="kham-pha-secondary-filters"
-            @click="mobileFiltersOpen = !mobileFiltersOpen"
+  <CatalogPageShell
+    page-key="kham-pha"
+    :breadcrumbs="breadcrumbItems"
+    :title="interestMeta.label"
+    :subtitle="interestMeta.description"
+    bar-aria-label="Tìm kiếm và lọc trong chủ đề"
+    :search-value="qInput"
+    :search-placeholder="`Tìm trong ${interestMeta.label.toLowerCase()}…`"
+    :search-aria-label="`Tìm trong ${interestMeta.label.toLowerCase()}`"
+    :sort-by="sortBy"
+    :result-count-text="`${total} kết quả`"
+    :map-href="mapHref"
+    :view-mode="viewMode"
+    :sub-pills="subBucketOptions"
+    :sub-active-key="subBucket"
+    :sub-is-secondary="false"
+    :active-filters="activeFilters"
+    :active-filter-count="activeFilterCount"
+    results-aria-label="Danh sách địa điểm"
+    :results-heading="`Duyệt tất cả ${interestMeta.label.toLowerCase()}`"
+    grid-class="int-grid"
+    :entities="entities"
+    :total="total"
+    :page="page"
+    :per-page="perPage"
+    :status="status"
+    :fetch-error="fetchError"
+    error-message="Lỗi kết nối. Vui lòng thử lại."
+    error-btn-class="btn btn-outline btn-sm"
+    empty-title="Chưa tìm thấy mục phù hợp"
+    :empty-message="emptyMessage"
+    :build-page-to="buildPageTo"
+    @update:search-value="qInput = $event"
+    @apply-query="applyQueryNow"
+    @update:sort-by="setSort"
+    @update:view-mode="viewMode = $event"
+    @select-sub="setSubBucket"
+    @clear-filters="clearFilters"
+    @refresh="refresh()"
+    @update:page="setPage"
+    @update:per-page="setPerPage"
+    @results-el="gridEl = $event"
+  >
+    <template #before-bar>
+      <div ref="interestNavRef" class="pill-rail-wrap interest-nav-wrap">
+        <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn chủ đề sang trái" @click="scrollInterestRail($event, -240)">
+          <IconLine name="chevron-left" aria-hidden="true" />
+        </button>
+        <nav class="interest-nav horizontal-pill-scroller" aria-label="Các chủ đề khám phá" @scroll.passive="syncInterestRail($event.currentTarget as HTMLElement)">
+          <NuxtLink
+            v-for="(meta, key) in INTEREST_META"
+            :key="key"
+            :to="key === 'am-thuc' ? '/am-thuc' : `/kham-pha/${key}`"
+            :class="['catalog-cat-pill', { active: key === interest }]"
+            :aria-current="key === interest ? 'page' : undefined"
           >
-            <IconLine name="sliders" aria-hidden="true" />
-            <span>Lọc</span>
-            <span v-if="activeFilterCount > 0" class="catalog-filter-badge">{{ activeFilterCount }}</span>
-          </button>
-          <div id="kham-pha-secondary-filters" :class="['catalog-sticky-secondary', { 'is-open': mobileFiltersOpen }]">
-            <div class="catalog-filter-controls">
-              <select
-                :value="sortBy"
-                class="catalog-select"
-                aria-label="Sắp xếp"
-                @change="setSort(($event.target as HTMLSelectElement).value as CatalogSortOption)"
-              >
-                <option value="relevant">Phù hợp nhất</option>
-                <option value="popular">Phổ biến</option>
-                <option value="newest">Mới nhất</option>
-                <option value="name">Tên A-Z</option>
-              </select>
-            </div>
-            <div class="catalog-sticky-trailing">
-              <p class="catalog-result-count" aria-live="polite">{{ total }} kết quả</p>
-              <button v-if="activeFilterCount > 0" type="button" class="catalog-reset-btn" @click="clearFilters">
-                <IconLine name="x" aria-hidden="true" /> Đặt lại
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div v-if="typeBreakdown.length > 1 || subBucketOptions.length" ref="pillRailsRef" class="catalog-pill-rails">
-          <div v-if="typeBreakdown.length > 1" class="pill-rail-wrap">
-            <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn loại hình sang trái" @click="scrollRail($event, -240)">
-              <IconLine name="chevron-left" aria-hidden="true" />
-            </button>
-            <div class="horizontal-pill-scroller" role="group" aria-label="Lọc theo loại hình" @scroll.passive="syncRailWrap($event.currentTarget as HTMLElement)">
-              <button
-                type="button"
-                :class="['catalog-cat-pill', { active: typeFilter === 'all' }]"
-                :aria-pressed="typeFilter === 'all'"
-                @click="setType('all')"
-              >
-                <span>Tất cả</span>
-                <span v-if="facets" class="catalog-pill-count">({{ facets.total }})</span>
-              </button>
-              <button
-                v-for="t in typeBreakdown"
-                :key="t.type"
-                type="button"
-                :class="['catalog-cat-pill', { active: typeFilter === t.type }]"
-                :aria-pressed="typeFilter === t.type"
-                @click="setType(typeFilter === t.type ? 'all' : t.type)"
-              >
-                <span>{{ t.label }}</span>
-                <span v-if="t.count !== null" class="catalog-pill-count">({{ t.count }})</span>
-              </button>
-            </div>
-            <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn loại hình sang phải" @click="scrollRail($event, 240)">
-              <IconLine name="chevron-right" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div
-            v-if="subBucketOptions.length"
-            :class="['pill-rail-wrap', typeBreakdown.length > 1 ? ['catalog-rail-secondary', { 'is-open': mobileFiltersOpen }] : '']"
-          >
-            <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn nhóm chi tiết sang trái" @click="scrollRail($event, -240)">
-              <IconLine name="chevron-left" aria-hidden="true" />
-            </button>
-            <div class="horizontal-pill-scroller catalog-sub-pills" role="group" aria-label="Lọc theo nhóm chi tiết" @scroll.passive="syncRailWrap($event.currentTarget as HTMLElement)">
-              <button
-                type="button"
-                :class="['catalog-sub-pill', { active: subBucket === 'all' }]"
-                :aria-pressed="subBucket === 'all'"
-                @click="setSubBucket('all')"
-              >
-                Tất cả nhóm
-              </button>
-              <button
-                v-for="b in subBucketOptions"
-                :key="b.key"
-                type="button"
-                :class="['catalog-sub-pill', { active: subBucket === b.key }]"
-                :aria-pressed="subBucket === b.key"
-                @click="setSubBucket(subBucket === b.key ? 'all' : b.key)"
-              >
-                <span>{{ b.label }}</span>
-                <span class="catalog-pill-count">({{ b.count }})</span>
-              </button>
-            </div>
-            <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn nhóm chi tiết sang phải" @click="scrollRail($event, 240)">
-              <IconLine name="chevron-right" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        <div v-if="activeFilterCount > 0" :class="['active-filter-ledger', 'catalog-rail-secondary', { 'is-open': mobileFiltersOpen }]" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span v-if="debouncedQ" class="afl-chip">
-              <span class="afl-text">Tìm: “{{ debouncedQ }}”</span>
-              <button type="button" class="afl-remove" aria-label="Xóa từ khóa" @click="clearSearchQuery"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="typeFilter !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ TYPE_META[typeFilter]?.label || typeFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc loại hình" @click="setType('all')"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <span v-if="subBucket !== 'all'" class="afl-chip">
-              <span class="afl-text">{{ activeSubLabel }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc nhóm chi tiết" @click="setSubBucket('all')"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="clearFilters">Xóa tất cả</button>
-          </div>
-        </div>
-      </section>
-
-      <EmptyState v-if="fetchError && !entities.length" tone="error" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Lỗi kết nối. Vui lòng thử lại.">
-        <template #actions>
-          <button type="button" class="btn btn-outline btn-sm" @click="refresh()">Thử lại</button>
-        </template>
-      </EmptyState>
-      <SkeletonGrid v-else-if="status === 'pending' && !entities.length" :count="6" />
-      <div v-else-if="entities.length" class="grid int-grid">
-        <EntityCard v-for="e in entities" :key="e.id" :entity="e" />
+            <IconLine :name="meta.icon" aria-hidden="true" />
+            <span>{{ meta.label }}</span>
+          </NuxtLink>
+        </nav>
+        <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn chủ đề sang phải" @click="scrollInterestRail($event, 240)">
+          <IconLine name="chevron-right" aria-hidden="true" />
+        </button>
       </div>
-      <EmptyState
-        v-else
-        icon-name="search"
-        title="Chưa tìm thấy mục phù hợp"
-        :message="emptyMessage"
+    </template>
+
+    <template v-if="typeBreakdown.length > 1" #extra-controls>
+      <select
+        :value="typeFilter"
+        class="catalog-select"
+        aria-label="Lọc theo loại hình"
+        @change="setType(($event.target as HTMLSelectElement).value)"
       >
-        <template #actions>
-          <button
-            v-if="activeFilterCount > 0"
-            type="button"
-            class="btn btn-outline"
-            @click="clearFilters"
-          >
-            <IconLine name="repeat" aria-hidden="true" /> Xóa bộ lọc
-          </button>
-          <NuxtLink to="/du-lich" class="btn btn-outline">
-            <IconLine name="leaf" aria-hidden="true" /> Khám phá du lịch
-          </NuxtLink>
-          <NuxtLink to="/san-pham" class="btn btn-outline">
-            <IconLine name="gift" aria-hidden="true" /> Đặc sản &amp; OCOP
-          </NuxtLink>
-        </template>
-      </EmptyState>
+        <option value="all">
+          {{ facets ? `Tất cả loại hình (${facets.total})` : 'Tất cả loại hình' }}
+        </option>
+        <option v-for="t in typeBreakdown" :key="t.type" :value="t.type">
+          {{ t.count !== null ? `${t.label} (${t.count})` : t.label }}
+        </option>
+      </select>
+    </template>
 
-      <CatalogPagination
-        :total="total"
-        :current-page="page"
-        :per-page="perPage"
-        :build-page-to="buildPageTo"
-        @update:page="setPage"
-        @update:per-page="setPerPage"
+    <template #item="{ entity }">
+      <EntityCard :entity="entity" />
+    </template>
+
+    <template #empty-actions>
+      <button
+        v-if="activeFilterCount > 0"
+        type="button"
+        class="btn btn-outline"
+        @click="clearFilters"
+      >
+        <IconLine name="repeat" aria-hidden="true" /> Xóa bộ lọc
+      </button>
+      <NuxtLink to="/du-lich" class="btn btn-outline">
+        <IconLine name="leaf" aria-hidden="true" /> Khám phá du lịch
+      </NuxtLink>
+      <NuxtLink to="/san-pham" class="btn btn-outline">
+        <IconLine name="gift" aria-hidden="true" /> Đặc sản và OCOP
+      </NuxtLink>
+    </template>
+
+    <template #after-results>
+      <CatalogCrossLinks
+        title="Đi tiếp"
+        subtitle="Khám phá theo hình thức khác"
+        :links="interestCrossLinks"
       />
-    </section>
-
-    <CatalogCrossLinks
-      title="Đi tiếp"
-      subtitle="Khám phá theo hình thức khác"
-      :links="interestCrossLinks"
-    />
-  </section>
+    </template>
+  </CatalogPageShell>
 </template>
 
 <script setup lang="ts">
 import { INTEREST_META, TYPE_META } from '~/composables/useConstants'
-import type { CatalogSortOption } from '~/composables/useCategoryCatalogPagination'
+import CatalogPageShell, { type CatalogActiveFilter } from '~/components/CatalogPageShell.vue'
 
 useReveal()
 const route = useRoute()
@@ -231,6 +127,7 @@ if (!resolvedInterestMeta) {
 
 const interestMeta = computed(() => resolvedInterestMeta)
 const gridEl = ref<HTMLElement | null>(null)
+const interestNavRef = ref<HTMLElement | null>(null)
 const interestTypes = resolvedInterestMeta.types
 
 const {
@@ -241,6 +138,7 @@ const {
   sortBy,
   page,
   perPage,
+  viewMode,
   entities,
   total,
   facets,
@@ -265,15 +163,14 @@ const {
   scrollTargetRef: gridEl,
 })
 
-const mobileFiltersOpen = ref(false)
-const interestNavRef = ref<HTMLElement | null>(null)
-const pillRailsRef = ref<HTMLElement | null>(null)
 const activeSubLabel = computed(() => subBucketOptions.value.find(b => b.key === subBucket.value)?.label || subBucket.value)
+
 function clearSearchQuery() {
   qInput.value = ''
   applyQueryNow()
 }
-function syncRailWrap(scroller: HTMLElement | null) {
+
+function syncInterestRail(scroller: HTMLElement | null) {
   const wrap = scroller?.parentElement
   if (!scroller || !wrap) return
   if (scroller.scrollLeft > 4) wrap.setAttribute('data-scroll-left', 'true')
@@ -281,25 +178,41 @@ function syncRailWrap(scroller: HTMLElement | null) {
   if (scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 4) wrap.setAttribute('data-scroll-right', 'true')
   else wrap.removeAttribute('data-scroll-right')
 }
-function syncAllRails() {
-  interestNavRef.value?.querySelectorAll<HTMLElement>('.horizontal-pill-scroller').forEach(syncRailWrap)
-  pillRailsRef.value?.querySelectorAll<HTMLElement>('.horizontal-pill-scroller').forEach(syncRailWrap)
+
+function syncNavRail() {
+  const scroller = interestNavRef.value?.querySelector<HTMLElement>('.horizontal-pill-scroller') || null
+  syncInterestRail(scroller)
 }
-function scrollRail(e: MouseEvent, delta: number) {
+
+function scrollInterestRail(e: MouseEvent, delta: number) {
   const btn = e.currentTarget as HTMLElement | null
   const scroller = btn?.parentElement?.querySelector<HTMLElement>('.horizontal-pill-scroller')
   if (!scroller) return
   scroller.scrollBy({ left: delta, behavior: 'smooth' })
-  setTimeout(() => syncRailWrap(scroller), 180)
+  setTimeout(() => syncInterestRail(scroller), 180)
 }
+
 onMounted(() => {
-  syncAllRails()
-  window.addEventListener('resize', syncAllRails, { passive: true })
+  syncNavRail()
+  window.addEventListener('resize', syncNavRail, { passive: true })
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', syncAllRails)
+  window.removeEventListener('resize', syncNavRail)
 })
-watch([subBucketOptions, facets, mobileFiltersOpen], () => { nextTick(syncAllRails) })
+
+const activeFilters = computed<CatalogActiveFilter[]>(() => {
+  const chips: CatalogActiveFilter[] = []
+  if (debouncedQ.value) {
+    chips.push({ key: 'q', label: `Tìm: “${debouncedQ.value}”`, ariaLabel: 'Xóa từ khóa', onRemove: clearSearchQuery })
+  }
+  if (typeFilter.value !== 'all') {
+    chips.push({ key: 'type', label: TYPE_META[typeFilter.value]?.label || typeFilter.value, ariaLabel: 'Bỏ lọc loại hình', onRemove: () => setType('all') })
+  }
+  if (subBucket.value !== 'all') {
+    chips.push({ key: 'sub', label: activeSubLabel.value, ariaLabel: 'Bỏ lọc nhóm chi tiết', onRemove: () => setSubBucket('all') })
+  }
+  return chips
+})
 
 const breadcrumbItems = computed(() => [
   { label: 'Trang chủ', to: '/' },
@@ -319,6 +232,10 @@ const typeBreakdown = computed(() => {
     })
     .filter(item => item.count === null || item.count > 0 || typeFilter.value === item.type)
 })
+
+const mapHref = computed(() =>
+  typeFilter.value !== 'all' ? `/ban-do?type=${encodeURIComponent(typeFilter.value)}` : '/ban-do',
+)
 
 const emptyMessage = computed(() => {
   const typeName = typeFilter.value !== 'all' ? (TYPE_META[typeFilter.value]?.label || '') : ''
@@ -385,7 +302,7 @@ useHead(() => ({
 
 <style scoped>
 .interest-nav-wrap {
-  margin-block: var(--space-4) var(--space-2);
+  margin-block: var(--space-2) var(--space-1);
 }
 
 .interest-nav {

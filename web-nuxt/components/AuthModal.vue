@@ -15,7 +15,7 @@
         <!-- Step 1: Phone -->
         <div v-if="step === 'phone'" class="otp-step">
           <h3 tabindex="-1" class="step-label">Nhập số điện thoại</h3>
-          <p>Nhập số điện thoại để đăng nhập hoặc tạo tài khoản mới.</p>
+          <p>Dùng số điện thoại của bạn để đăng nhập hoặc tạo tài khoản mới.</p>
           <div class="form-group">
             <input
               v-model="phone"

@@ -19,7 +19,7 @@
           type="search"
           class="error-search-input"
           placeholder="Tìm địa điểm, món ngon, đặc sản…"
-          aria-label="Tìm kiếm trên vinhlong360"
+          aria-label="Tìm kiếm trên Vĩnh Long 360"
           @keyup.enter="goSearch"
         />
         <button type="button" class="error-search-btn" @click="goSearch">
@@ -90,7 +90,7 @@ const showOfflinePanel = ref(false)
 const q = ref('')
 
 const quickLinks = [
-  { to: '/du-lich', icon: 'compass', title: 'Du lịch & Di sản', subtitle: 'Điểm tham quan, di tích và làng nghề' },
+  { to: '/du-lich', icon: 'compass', title: 'Du lịch và di sản', subtitle: 'Điểm tham quan, di tích và làng nghề' },
   { to: '/am-thuc', icon: 'bowl', title: 'Ẩm thực địa phương', subtitle: 'Món ngon và đặc sản Vĩnh Long' },
   { to: '/ban-do', icon: 'map', title: 'Bản đồ địa điểm', subtitle: 'Vị trí điểm đến và bến phà' },
   { to: '/danh-ba', icon: 'phone', title: 'Danh bạ khẩn cấp', subtitle: 'Số điện thoại hỗ trợ và y tế 24/7' },
@@ -136,9 +136,9 @@ function retry() {
 }
 
 useSeoMeta({
-  title: `${statusCode.value} — vinhlong360`,
+  title: `${statusCode.value} | Vĩnh Long 360`,
   robots: 'noindex, nofollow',
-  ogTitle: `${statusCode.value} — vinhlong360`,
+  ogTitle: `${statusCode.value} | Vĩnh Long 360`,
   twitterCard: 'summary_large_image',
 })
 </script>

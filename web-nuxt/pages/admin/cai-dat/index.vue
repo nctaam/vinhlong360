@@ -36,7 +36,7 @@
     <div v-if="query && flatMatches.length === 0" class="admin-empty-state">
       <span class="admin-empty-state-icon" aria-hidden="true"><IconLine name="search" /></span>
       <span class="admin-empty-state-text">Không tìm thấy danh mục nào khớp “{{ query }}”.</span>
-      <span class="admin-empty-state-hint">Thử từ khoá khác hoặc xoá ô tìm kiếm.</span>
+      <span class="admin-empty-state-hint">Thử từ khóa khác hoặc xóa ô tìm kiếm.</span>
     </div>
 
     <!-- Kết quả tìm kiếm: danh sách phẳng -->
@@ -101,26 +101,26 @@ const categories: Category[] = [
   { slug: 'thuong-hieu', icon: 'wand', title: 'Thương hiệu', desc: 'Tên trang, khẩu hiệu, ảnh chia sẻ', group: 'brand' },
   { slug: 'seo', icon: 'search', title: 'SEO', desc: 'Tiêu đề, mô tả, màu giao diện', group: 'brand' },
   { slug: 'giao-dien', icon: 'sliders', title: 'Giao diện', desc: 'Màu sắc tùy chỉnh', group: 'brand' },
-  { slug: 'dieu-huong', icon: 'compass', title: 'Điều hướng', desc: 'Thanh điều hướng chính (thêm/xoá/sắp xếp)', group: 'structure' },
+  { slug: 'dieu-huong', icon: 'compass', title: 'Điều hướng', desc: 'Thanh điều hướng chính (thêm/xóa/sắp xếp)', group: 'structure' },
   { slug: 'footer', icon: 'clipboard-list', title: 'Chân trang', desc: 'Cột chân trang, bản quyền, miễn trừ trách nhiệm', group: 'structure' },
-  { slug: 'danh-muc', icon: 'tag', title: 'Danh mục', desc: 'Biểu tượng & nhãn loại, khu vực', group: 'structure' },
+  { slug: 'danh-muc', icon: 'tag', title: 'Danh mục', desc: 'Biểu tượng và nhãn loại, khu vực', group: 'structure' },
   { slug: 'trang-chu', icon: 'home', title: 'Trang chủ', desc: 'Đầu trang, thẻ gợi ý, lối tắt, nút hành động', group: 'content' },
-  { slug: 'trang', icon: 'file-text', title: 'Nội dung trang', desc: 'Đầu trang & SEO từng trang', group: 'content' },
+  { slug: 'trang', icon: 'file-text', title: 'Nội dung trang', desc: 'Đầu trang và SEO từng trang', group: 'content' },
   { slug: 'thong-bao', icon: 'megaphone', title: 'Thông báo', desc: 'Thông báo trên đầu trang', group: 'content' },
   { slug: 'chao-mung', icon: 'heart', title: 'Bảng chào mừng', desc: 'Hướng dẫn khách truy cập lần đầu', group: 'content' },
   { slug: 'tinh-nang', icon: 'sliders', title: 'Tính năng', desc: 'Bật/tắt khối nội dung', group: 'features' },
   { slug: 'tuyen-duong', icon: 'route', title: 'Tuyến đường', desc: 'Dữ liệu tuyến gợi ý', group: 'features' },
-  { slug: 'chat-ai', icon: 'message', title: 'Chat & AI', desc: 'Tiêu đề, gợi ý, minh bạch AI', group: 'features' },
+  { slug: 'chat-ai', icon: 'message', title: 'Hỏi đáp và AI', desc: 'Tiêu đề, gợi ý, minh bạch AI', group: 'features' },
   { slug: 'lien-he', icon: 'send', title: 'Liên hệ', desc: 'Email, Zalo', group: 'legal' },
   { slug: 'phap-ly', icon: 'shield', title: 'Trang pháp lý', desc: 'Chính sách bảo mật, điều khoản', group: 'legal' },
 ]
 
 const GROUP_META: { key: string; icon: string; title: string }[] = [
-  { key: 'brand', icon: 'wand', title: 'Thương hiệu & Nhận diện' },
-  { key: 'structure', icon: 'archive', title: 'Cấu trúc & Điều hướng' },
+  { key: 'brand', icon: 'wand', title: 'Thương hiệu và nhận diện' },
+  { key: 'structure', icon: 'archive', title: 'Cấu trúc và điều hướng' },
   { key: 'content', icon: 'pencil', title: 'Nội dung' },
   { key: 'features', icon: 'sliders', title: 'Tính năng' },
-  { key: 'legal', icon: 'shield', title: 'Liên hệ & Pháp lý' },
+  { key: 'legal', icon: 'shield', title: 'Liên hệ và pháp lý' },
 ]
 
 const groups = computed(() =>

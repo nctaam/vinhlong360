@@ -98,7 +98,6 @@
           <div class="auth-area">
             <ShellThemeModeControl />
             <ShellDisplaySettingsPopover />
-            <span class="header-divider" aria-hidden="true"></span>
             <template v-if="clientReady">
               <template v-if="isLoggedIn">
                 <LazyNotificationBell />
@@ -126,41 +125,60 @@
           </button>
         </div>
 
-        <div class="nav-backdrop" :class="{ show: mobileNav, closing: navClosing }" aria-hidden="true" @click="closeNav()"></div>
-        <nav id="main-nav" class="public-shell-catalog" aria-label="Danh mục nội dung" :class="{ open: mobileNav, closing: navClosing }" @keydown="onNavKeydown">
-          <section v-for="g in navGroups" :key="g.label" class="public-shell-catalog-group">
-            <NuxtLink v-if="g.to" :to="g.to" class="public-shell-catalog-heading" :class="{ active: isActive(g) }" :aria-current="isActive(g) ? 'page' : undefined" @click="closeAll">{{ g.label }}</NuxtLink>
-            <template v-else>
-              <p class="public-shell-catalog-label">{{ g.label }}</p>
-              <NuxtLink v-for="c in g.children" :key="c.to" :to="c.to" :class="{ active: route.path === c.to }" :aria-current="route.path === c.to ? 'page' : undefined" @click="closeAll">{{ c.label }}</NuxtLink>
-            </template>
-          </section>
-          <section class="public-shell-catalog-group public-shell-catalog-display" aria-label="Cỡ chữ và hiển thị">
-            <p class="public-shell-catalog-label">Cỡ chữ và hiển thị</p>
-            <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isElderMode" @click="toggleElderMode()">
-              <span>Chữ lớn dễ đọc</span>
-              <span class="public-shell-display-state">{{ isElderMode ? 'Bật' : 'Tắt' }}</span>
-            </button>
-            <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isHighGlare" @click="toggleHighGlare()">
-              <span>Tương phản ngoài trời</span>
-              <span class="public-shell-display-state">{{ isHighGlare ? 'Bật' : 'Tắt' }}</span>
-            </button>
-            <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isEcoTerroir" @click="toggleEcoMode()">
-              <span>Tiết kiệm dữ liệu</span>
-              <span class="public-shell-display-state">{{ isEcoTerroir ? 'Bật' : 'Tắt' }}</span>
-            </button>
-          </section>
-        </nav>
+        <Teleport to="body">
+          <div class="nav-backdrop" :class="{ show: mobileNav }" aria-hidden="true" @click="closeNav()"></div>
+          <div
+            id="main-nav"
+            ref="mobileNavEl"
+            class="public-shell-catalog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Danh mục nội dung"
+            :class="{ open: mobileNav }"
+            tabindex="-1"
+          >
+            <div class="public-shell-catalog-head">
+              <span class="public-shell-catalog-title">Danh mục</span>
+              <button type="button" class="public-shell-catalog-close" aria-label="Đóng danh mục" @click="closeNav()">
+                <IconLine name="x" aria-hidden="true" />
+              </button>
+            </div>
+            <nav class="public-shell-catalog-nav" aria-label="Danh mục nội dung">
+              <section v-for="g in navGroups" :key="g.label" class="public-shell-catalog-group">
+                <NuxtLink v-if="g.to" :to="g.to" class="public-shell-catalog-heading" :class="{ active: isActive(g) }" :aria-current="isActive(g) ? 'page' : undefined" @click="closeAll">{{ g.label }}</NuxtLink>
+                <template v-else>
+                  <p class="public-shell-catalog-label">{{ g.label }}</p>
+                  <NuxtLink v-for="c in g.children" :key="c.to" :to="c.to" :class="{ active: route.path === c.to }" :aria-current="route.path === c.to ? 'page' : undefined" @click="closeAll">{{ c.label }}</NuxtLink>
+                </template>
+              </section>
+              <section class="public-shell-catalog-group public-shell-catalog-display" aria-label="Cỡ chữ và hiển thị">
+                <p class="public-shell-catalog-label">Cỡ chữ và hiển thị</p>
+                <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isElderMode" @click="toggleElderMode()">
+                  <span>Chữ lớn dễ đọc</span>
+                  <span class="public-shell-display-state">{{ isElderMode ? 'Bật' : 'Tắt' }}</span>
+                </button>
+                <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isHighGlare" @click="toggleHighGlare()">
+                  <span>Tương phản ngoài trời</span>
+                  <span class="public-shell-display-state">{{ isHighGlare ? 'Bật' : 'Tắt' }}</span>
+                </button>
+                <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isEcoTerroir" @click="toggleEcoMode()">
+                  <span>Tiết kiệm dữ liệu</span>
+                  <span class="public-shell-display-state">{{ isEcoTerroir ? 'Bật' : 'Tắt' }}</span>
+                </button>
+              </section>
+            </nav>
+          </div>
+        </Teleport>
       </header>
     </div>
 
     <noscript class="noscript-banner">Trang web này cần JavaScript để hoạt động. Vui lòng bật JavaScript trong trình duyệt.</noscript>
 
     <ClientOnly>
-      <OfflineTerroirPanel :is-offline="isOffline" />
+      <LazyOfflineTerroirPanel v-if="isOffline" :is-offline="isOffline" />
     </ClientOnly>
 
-    <main id="main-content" role="main" tabindex="-1">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 
@@ -172,7 +190,7 @@
       <LazyOnboardingSheet />
       <LazyToastContainer />
       <LazyJourneyBar />
-      <SearchDrawer v-model:open="searchDrawerOpen" />
+      <LazySearchDrawer v-if="searchDrawerOpen" v-model:open="searchDrawerOpen" />
     </template>
 
     <footer class="site-footer">
@@ -190,7 +208,7 @@
               </a>
             </nav>
           </div>
-          <div class="footer-nav" aria-label="Liên kết chuyên mục">
+          <div class="footer-nav">
             <section v-for="col in footerColumns" :key="col.title" class="footer-col">
               <h2 class="footer-col-title">{{ col.title }}</h2>
               <nav :aria-label="col.title">
@@ -234,15 +252,29 @@ const livingAmbientDayClass = computed(() => {
   if (h >= 16 && h < 19) return 'ambient-dusk'
   return 'ambient-night'
 })
+function compactBrandKey(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .replace(/[^a-z0-9]/gi, '')
+    .toLowerCase()
+}
 const defaultBrandPrefix = PROVINCE_CONFIG.identity.brandName.replace(/(?:\s*360)+$/i, '').trim()
+const defaultBrandCompact = compactBrandKey(defaultBrandPrefix)
+const defaultBrandWithSpace = defaultBrandPrefix.includes(' ') ? `${defaultBrandPrefix} ` : defaultBrandPrefix
 const brandSitePrefix = computed(() => {
-  const raw = String(ss('branding.site_name', PROVINCE_CONFIG.identity.brandName) || defaultBrandPrefix)
+  const raw = String(ss('branding.site_name', PROVINCE_CONFIG.identity.brandName) || defaultBrandPrefix).trim()
+  const compact = compactBrandKey(raw)
+  if (compact === defaultBrandCompact || compact === `${defaultBrandCompact}360`) {
+    return defaultBrandWithSpace
+  }
   const cleaned = raw
     .replace(/[-–—\s]+$/g, '')
     .replace(/(?:\s*360)+$/i, '')
     .replace(/[-–—\s]+$/g, '')
     .trim()
-  if (!cleaned) return defaultBrandPrefix
+  if (!cleaned) return defaultBrandWithSpace
   return cleaned.includes(' ') ? `${cleaned} ` : cleaned
 })
 const hasAuthSession = computed(() => isLoggedIn.value)
@@ -251,6 +283,7 @@ const headerInitial = computed(() => headerDisplayName.value ? headerDisplayName
 const { open: showAuth } = useAuthModal()
 useSeasonTheme()
 const mobileNav = ref(false)
+const mobileNavEl = ref<HTMLElement | null>(null)
 const clientReady = ref(false)
 // A3a declutter: beta-banner đã bỏ — OnboardingSheet là kênh truyền thông beta duy nhất
 // (hết 2 interrupt chồng nhau lần đầu vào). CMS key announcements.* không còn bề mặt render.
@@ -469,25 +502,19 @@ const themeOverrideCss = computed(() => {
 useHead({ style: [{ innerHTML: themeOverrideCss }] })
 
 const catalogOpen = ref(false)
-const navClosing = ref(false)
 
-function closeNav(restoreFocus = true) {
-  if (!mobileNav.value || navClosing.value) return
-  navClosing.value = true
-  setTimeout(() => {
-    mobileNav.value = false
-    navClosing.value = false
-    if (restoreFocus) {
-      nextTick(() => document.querySelector<HTMLElement>('.public-shell-menu-button')?.focus())
-    }
-  }, 250)
+function closeNav() {
+  if (!mobileNav.value) return
+  mobileNav.value = false
 }
+
+useModalA11y(mobileNav, mobileNavEl, { onClose: closeNav, inertBackground: true })
 
 function closeAll() {
   catalogOpen.value = false
   utilitiesOpen.value = false
   searchDrawerOpen.value = false
-  closeNav(false)
+  closeNav()
 }
 function isActive(g: { to?: string; children?: { to: string }[] }) {
   if (g.to) return route.path === g.to
@@ -503,34 +530,6 @@ watch(() => route.fullPath, () => {
     if (main) main.focus({ preventScroll: true })
   })
 })
-
-watch(mobileNav, (open) => {
-  if (typeof document === 'undefined') return
-  document.body.style.overflow = open ? 'hidden' : ''
-  if (open) {
-    nextTick(() => {
-      const nav = document.getElementById('main-nav')
-      const first = nav?.querySelector<HTMLElement>('a, button')
-      first?.focus()
-    })
-  }
-})
-
-function onNavKeydown(e: KeyboardEvent) {
-  if (!mobileNav.value) return
-  if (e.key === 'Escape') { closeNav(); return }
-  if (e.key !== 'Tab') return
-  const nav = document.getElementById('main-nav')
-  if (!nav) return
-  const focusable = Array.from(
-    nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-  ).filter(el => el.offsetParent !== null)
-  if (!focusable.length) return
-  const first = focusable[0], last = focusable[focusable.length - 1]
-  if (!first || !last) return
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-}
 
 useScrollFade()
 
@@ -648,7 +647,6 @@ onUnmounted(() => {
   document.removeEventListener('keydown', onGlobalKeydown)
   window.removeEventListener('scroll', onPageScroll)
   cancelAnimationFrame(scrollRaf)
-  document.body.style.overflow = ''
 })
 
 </script>

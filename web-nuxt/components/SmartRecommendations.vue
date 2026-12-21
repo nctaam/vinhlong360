@@ -44,8 +44,8 @@
 
     <p v-if="drawerStatus" class="smart-rec-status" role="status" aria-live="polite">{{ drawerStatus }}</p>
 
-    <WhyThisDrawer
-      v-if="ff('recommendation_explanations_v1')"
+    <LazyWhyThisDrawer
+      v-if="ff('recommendation_explanations_v1') && whyOpen"
       :open="whyOpen"
       :explanation="selectedExplanation"
       :adaptive-reasons="selectedAdaptiveReasons"
@@ -64,7 +64,6 @@
 
 <script setup lang="ts">
 import type { RecommendationCard, RecommendationExplanation } from '~/types/api'
-import WhyThisDrawer from './WhyThisDrawer.vue'
 
 const props = withDefaults(defineProps<{
   context?: string

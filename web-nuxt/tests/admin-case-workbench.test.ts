@@ -192,7 +192,7 @@ describe('the evidence door', () => {
     })
 
     expect(panel.find('[data-role="private"]').exists()).toBe(true)
-    expect(panel.get('[data-role="clearance-state"]').text()).toContain('tự khoá')
+    expect(panel.get('[data-role="clearance-state"]').text()).toContain('tự khóa')
     await panel.get('[data-role="drop-step-up"]').trigger('click')
     expect(panel.emitted('drop-step-up')).toHaveLength(1)
   })

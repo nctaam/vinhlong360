@@ -192,6 +192,7 @@
 <script setup lang="ts">
 import type { Comment, Post, User } from '~/types'
 import { isImeComposing } from '~/utils/ime'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 useReveal()
 const route = useRoute()
 const postId = computed(() => normalizeRouteParam(route.params.id))
@@ -308,7 +309,7 @@ async function saveEdit() {
       post.value.mentions = res.post.mentions
     }
     editing.value = false
-    showToast(res.moderation_status === 'pending' ? 'Đã lưu — đang chờ duyệt lại' : 'Đã cập nhật bài viết', 'success')
+    showToast(res.moderation_status === 'pending' ? 'Đã lưu, đang chờ duyệt lại' : 'Đã cập nhật bài viết', 'success')
   } catch (e: unknown) {
     if (getStatusCode(e) === 401) { return }
     showToast(extractErrorMessage(e, 'Không thể lưu bài viết'), 'error')
@@ -488,11 +489,11 @@ async function onCommentUpdated(payload: { id: string; content: string; moderati
 
   if (payload.moderation_status) {
     const held = payload.moderation_status !== 'approved'
-    showToast(held ? 'Đã lưu — bình luận đang chờ duyệt lại' : 'Đã cập nhật bình luận', held ? 'info' : 'success')
+    showToast(held ? 'Đã lưu, bình luận đang chờ duyệt lại' : 'Đã cập nhật bình luận', held ? 'info' : 'success')
     return
   }
   if (ok && !findComment(payload.id)) {
-    showToast('Đã lưu — bình luận đang chờ duyệt lại', 'info')
+    showToast('Đã lưu, bình luận đang chờ duyệt lại', 'info')
   } else {
     showToast('Đã cập nhật bình luận', 'success')
   }
@@ -544,7 +545,7 @@ async function submitComment() {
     await fetchComments()
   } catch (e: unknown) {
     if (getStatusCode(e) === 401) { return }
-    showToast(extractErrorMessage(e, 'Gửi bình luận thất bại — vui lòng thử lại'), 'error')
+    showToast(extractErrorMessage(e, 'Gửi bình luận thất bại, vui lòng thử lại'), 'error')
   } finally {
     submitting.value = false
   }
@@ -582,9 +583,9 @@ useHead({
 
 useSeoMeta({
   ogType: 'article',
-  title: () => `${post.value?.display_name || 'Bài viết'} — vinhlong360`,
+  title: () => `${post.value?.display_name || 'Bài viết'} | ${PROVINCE_CONFIG.identity.brandName}`,
   description: () => (post.value?.content || '').substring(0, 160),
-  ogTitle: () => `${post.value?.display_name || 'Bài viết'} — vinhlong360`,
+  ogTitle: () => `${post.value?.display_name || 'Bài viết'} | ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: () => (post.value?.content || '').substring(0, 160),
   ogUrl: () => canonicalUrl(postPath(postId.value)),
   twitterCard: 'summary_large_image',
@@ -626,7 +627,7 @@ useHead({
             name: p.display_name || 'Người dùng',
             ...(p.user_id ? { url: canonicalUrl(userPath(p.user_id)) } : {}),
           },
-          publisher: { '@type': 'Organization', name: 'vinhlong360', url: SITE_URL },
+          publisher: { '@type': 'Organization', name: PROVINCE_CONFIG.identity.brandName, url: SITE_URL },
           ...(p.rating ? { reviewRating: { '@type': 'Rating', ratingValue: p.rating, bestRating: 5 } } : {}),
         }),
       })

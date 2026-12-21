@@ -2091,9 +2091,9 @@ def _is_error_reply(reply: str) -> bool:
     Tránh false-positive: câu trả lời ĐÚNG có chứa "lỗi"/"sự cố" (vd "sự cố giao thông")
     trước đây bị ghi đè bằng KB-fallback."""
     _low = (reply or "").lower().lstrip()
-    _starts_apology = _low.startswith(("xin lỗi", "rất tiếc", "hệ thống ai đang", "hệ thống đang"))
+    _starts_apology = _low.startswith(("xin lỗi", "rất tiếc", "hệ thống ai đang", "hệ thống hỏi đáp đang", "hệ thống đang"))
     _has_fail_word = any(w in _low for w in (
-        "sự cố", "đã xảy ra lỗi", "không thể trả lời", "đang bảo trì", "thử lại sau", "thử lại.",
+        "sự cố", "tạm gián đoạn", "đã xảy ra lỗi", "không thể trả lời", "đang bảo trì", "thử lại sau", "thử lại.",
     ))
     return (
         not reply
@@ -2161,9 +2161,9 @@ def _kb_fallback_search(clean_q: str, search_month: int | None, is_month_only) -
 
 def _format_kb_reply(kb_data: list, search_month: int | None) -> str:
     if search_month:
-        lines = [f"Hệ thống AI đang bảo trì. Thông tin tháng {search_month} từ cơ sở dữ liệu:\n"]
+        lines = [f"Hệ thống hỏi đáp đang bảo trì. Thông tin tháng {search_month} từ cơ sở dữ liệu:\n"]
     else:
-        lines = ["Hệ thống AI đang bảo trì. Dưới đây là thông tin từ cơ sở dữ liệu:\n"]
+        lines = ["Hệ thống hỏi đáp đang bảo trì. Dưới đây là thông tin từ cơ sở dữ liệu:\n"]
     for item in kb_data[:5]:
         name = item.get("name", "")
         summary = item.get("summary", "")
@@ -2174,7 +2174,7 @@ def _format_kb_reply(kb_data: list, search_month: int | None) -> str:
             lines.append(f"• **{name}** ({etype}{loc}): {summary}")
         elif name:
             lines.append(f"• **{name}** ({etype})")
-    lines.append("\n*Khi hệ thống AI hoạt động trở lại, bạn sẽ nhận được câu trả lời chi tiết hơn.*")
+    lines.append("\n*Khi hệ thống hỏi đáp hoạt động trở lại, bạn sẽ nhận được câu trả lời chi tiết hơn.*")
     return "\n".join(lines)
 
 
@@ -2205,7 +2205,7 @@ def _kb_fallback_reply(corrected_message: str) -> tuple[str | None, list, set, b
                     else ""
                 )
                 reply = (
-                    "Xin lỗi, hệ thống AI đang bảo trì và mình chưa tìm thấy thông tin "
+                    "Xin lỗi, hệ thống hỏi đáp đang bảo trì và mình chưa tìm thấy thông tin "
                     f"xác thực về câu hỏi này trong cơ sở dữ liệu {_PROVINCE.brand_display_name}. "
                     "Bạn thử hỏi về điểm tham quan, ẩm thực, đặc sản, lễ hội hoặc lịch trình "
                     f"trên toàn tỉnh {_PROVINCE.province_name}{legacy_note} nhé!"

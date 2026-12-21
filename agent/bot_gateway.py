@@ -642,10 +642,10 @@ class BotGateway:
         welcome = (
             "*Xin chào!* Đây là Sổ tay thực địa vinhlong360.vn\n\n"
             "Bạn có thể tra cứu về tỉnh Vĩnh Long (124 xã/phường):\n"
-            "• Điểm tham quan, di tích & làng nghề\n"
-            "• Ẩm thực địa phương & đặc sản OCOP\n"
+            "• Điểm tham quan, di tích và làng nghề\n"
+            "• Ẩm thực địa phương và đặc sản OCOP\n"
             "• Lịch trình tham quan gợi ý\n"
-            "• Lễ hội & không gian văn hóa Khmer\n"
+            "• Lễ hội và không gian văn hóa Khmer\n"
             "• Tra cứu thông tin theo từng xã/phường\n\n"
             "Gõ câu hỏi bất kỳ để bắt đầu!\n\n"
             "Lệnh: /help · /map · /reset"
@@ -665,10 +665,10 @@ class BotGateway:
             "• Tìm địa điểm lân cận\n"
             "• Tra cứu danh bạ hành chính 124 xã/phường\n\n"
             "*Lệnh:*\n"
-            "/start — Lời chào\n"
-            "/help  — Trợ giúp này\n"
-            "/map   — Xem bản đồ\n"
-            "/reset — Xóa lịch sử hội thoại\n\n"
+            "/start: Lời chào\n"
+            "/help: Trợ giúp này\n"
+            "/map: Xem bản đồ\n"
+            "/reset: Xóa lịch sử hội thoại\n\n"
             "Gõ bất kỳ câu hỏi nào về Vĩnh Long!"
         )
         await update.message.reply_text(
@@ -713,11 +713,11 @@ class BotGateway:
         if not self._is_admin(update):
             return await self._deny(update)
         await update.message.reply_text(
-            "*Quản trị vinhlong360*\n"
-            "/thongke — số liệu tri thức (entities/quan hệ/cần xem lại)\n"
-            "/choduyet — bài cộng đồng chờ duyệt\n"
-            "/baosai — báo cáo sai thông tin gần đây\n"
-            "/reloadkb — nạp lại tri thức từ DB",
+            "*Quản trị Vĩnh Long 360*\n"
+            "/thongke: số liệu tri thức (địa điểm/quan hệ/cần xem lại)\n"
+            "/choduyet: bài cộng đồng chờ duyệt\n"
+            "/baosai: báo cáo sai thông tin gần đây\n"
+            "/reloadkb: nạp lại tri thức từ DB",
             parse_mode="Markdown")
 
     async def _tg_thongke(self, update: Update, context: ContextTypes.DEFAULT_TYPE):

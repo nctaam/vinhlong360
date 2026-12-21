@@ -258,7 +258,7 @@
           <fieldset v-for="grp in currentSchemaGroups" :key="grp.legend" class="ent-fieldset ent-typed-fieldset">
             <legend class="ent-fieldset-legend">
               <IconLine :name="typeIcon(form.type)" aria-hidden="true" /> {{ grp.legend }}
-              <span class="ent-typed-hint">— {{ entitySchemas[form.type]?.label }}</span>
+              <span class="ent-typed-hint">· {{ entitySchemas[form.type]?.label }}</span>
             </legend>
             <div class="ent-typed-grid">
               <LazyAdminSchemaField
@@ -333,7 +333,7 @@
             </div>
             <div class="admin-inline-add">
               <label class="btn btn-outline btn-sm ent-upload-label">
-                <template v-if="uploadingImg">Đang tải &amp; tối ưu…</template>
+                <template v-if="uploadingImg">Đang tải và tối ưu…</template>
                 <template v-else><IconLine name="camera" /> Tải ảnh AI biên tập (tự nén WebP)</template>
                 <input type="file" accept="image/*" class="sr-only" :disabled="uploadingImg" @change="uploadImageFile" aria-label="Tải ảnh AI biên tập (tự nén WebP)" />
               </label>
@@ -642,7 +642,7 @@ async function uploadImageFile(e: Event) {
     const r = await $fetch<Record<string, any>>(`/admin-api/entities/${form.value.id}/images/upload`, {
       method: 'POST', headers: authHeaders(), body: fd })
     form.value.images = reconcileEntityImageResponse(r.images, form.value.images)
-    showToast('Đã tải & tối ưu ảnh', 'success')
+    showToast('Đã tải và tối ưu ảnh', 'success')
     input.value = ''
   } catch (err: unknown) { showToast(getErrorDetail(err, 'Tải ảnh lỗi'), 'error') }
   uploadingImg.value = false

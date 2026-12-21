@@ -116,7 +116,7 @@ async function toggleFollowPlace() {
   isFollowingPlace.value = !prev
   try {
     await $fetch(`/api/follow/entity/${encodeURIComponent(props.entityId)}`, { method: 'POST', headers: authHeaders() })
-    if (!prev) _showToast('Đang theo dõi — sẽ báo khi có bài mới', 'success')
+    if (!prev) _showToast('Đang theo dõi, sẽ báo khi có bài mới', 'success')
   } catch {
     isFollowingPlace.value = prev
     _showToast('Không thể theo dõi, thử lại', 'error')

@@ -57,7 +57,7 @@
     </div>
 
     <div v-if="trendingTags.length" class="sidebar-card reveal">
-      <h2 class="sediment-head">Hashtag thịnh hành</h2>
+      <h2 class="sediment-head">Chủ đề thịnh hành</h2>
       <div class="trending-tags">
         <NuxtLink
           v-for="t in trendingTags"

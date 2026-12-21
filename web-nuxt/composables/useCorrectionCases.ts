@@ -54,7 +54,7 @@ export class CaseAccessError extends Error {
 export const CASE_REVIEW_NOT_CLOSED_MESSAGE =
   'Chỉ xin xem xét lại được sau khi yêu cầu đã khép. Hiện nó vẫn đang được xử lý.'
 export const CASE_REVIEW_STALE_MESSAGE =
-  'Yêu cầu vừa có cập nhật mới. Trang đã tải lại — xem qua rồi gửi lại giúp chúng tôi.'
+  'Yêu cầu vừa có cập nhật mới. Trang đã tải lại, mời xem qua rồi gửi lại.'
 
 export class CaseReviewConflictError extends Error {
   constructor(message: string) {

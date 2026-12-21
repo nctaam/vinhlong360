@@ -22,7 +22,7 @@
             @input="localValues[field.key] = ($event.target as HTMLInputElement).value" class="sf-color-picker" />
           <input type="text" :value="localValues[field.key]" class="sf-color-hex"
             placeholder="rgb(var(--black-rgb))" :aria-label="`${field.label || field.key} (mã hex)`" @input="localValues[field.key] = ($event.target as HTMLInputElement).value" />
-          <button v-if="localValues[field.key]" type="button" class="sf-color-clear" @click="localValues[field.key] = ''" title="Xoá (dùng mặc định)" aria-label="Xoá màu (dùng mặc định)"><IconLine name="x" aria-hidden="true" /></button>
+          <button v-if="localValues[field.key]" type="button" class="sf-color-clear" @click="localValues[field.key] = ''" title="Xóa (dùng mặc định)" aria-label="Xóa màu (dùng mặc định)"><IconLine name="x" aria-hidden="true" /></button>
         </div>
       </template>
 
@@ -287,7 +287,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 async function onReset() {
   if (props.objectKey) {
-    if (!await confirmDialog('Đặt lại nội dung trang này về mặc định? (xoá mọi tuỳ chỉnh)')) return
+    if (!await confirmDialog('Đặt lại nội dung trang này về mặc định? (xóa mọi tùy chỉnh)')) return
     saving.value = true
     try {
       await $fetch(`/admin-api/site-settings/${props.objectKey}`, {

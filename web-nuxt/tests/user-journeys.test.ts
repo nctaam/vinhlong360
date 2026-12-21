@@ -283,7 +283,7 @@ describe('Luồng người dùng: khám phá', () => {
     expect(browse.text()).toContain('Làng gốm Mang Thít')
     expect(browse.text()).not.toContain('Nhà vườn Cù Lao An Bình')
     expect(wrapper.get('.catalog-result-count').text()).toContain('1 kết quả')
-    expect(wrapper.get('.catalog-reset-btn').text()).toContain('Đặt lại')
+    expect(wrapper.get('.afl-clear-all').text()).toContain('Xóa tất cả')
   })
 
   it('đổi cách hiển thị thì bố cục đổi và nút được chọn có aria-pressed', async () => {

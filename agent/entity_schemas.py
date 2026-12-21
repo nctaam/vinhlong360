@@ -32,12 +32,12 @@ from __future__ import annotations
 KIND_META: dict[str, dict] = {
     "place":       {"label": "Địa điểm", "emoji": "🛕"},   # tourism destinations
     "experience":  {"label": "Trải nghiệm", "emoji": "🌾"},
-    "product":     {"label": "Sản phẩm & OCOP", "emoji": "🍊"},
-    "food":        {"label": "Ẩm thực & Ăn uống", "emoji": "🍲"},
+    "product":     {"label": "Sản phẩm và OCOP", "emoji": "🍊"},
+    "food":        {"label": "Ẩm thực và ăn uống", "emoji": "🍲"},
     "lodging":     {"label": "Lưu trú", "emoji": "🏡"},
-    "event":       {"label": "Sự kiện & Lễ hội", "emoji": "🎉"},
+    "event":       {"label": "Sự kiện và lễ hội", "emoji": "🎉"},
     "itinerary":   {"label": "Lịch trình", "emoji": "🗺️"},
-    "facility":    {"label": "Cơ quan & Tiện ích", "emoji": "🏛️"},
+    "facility":    {"label": "Cơ quan và tiện ích", "emoji": "🏛️"},
     "person":      {"label": "Nhân vật", "emoji": "👤"},
     "admin_place": {"label": "Xã/Phường (hành chính)", "emoji": "📍"},
     "other":       {"label": "Khác", "emoji": "📦"},
@@ -69,20 +69,20 @@ def _f(key, label, widget="text", **extra):
 # ── Reusable field bundles (grounded in the empirical attribute taxonomy) ──
 # "Practical info" — the address/phone/hours cluster shared by most card types.
 CONTACT = [
-    _f("address", "Địa chỉ", "text", group="Liên hệ & thực dụng",
+    _f("address", "Địa chỉ", "text", group="Liên hệ và thực dụng",
        placeholder="Số nhà, ấp/khóm, xã/phường"),
-    _f("phone", "Điện thoại", "tel", group="Liên hệ & thực dụng"),
-    _f("website", "Website / Fanpage", "url", group="Liên hệ & thực dụng"),
-    _f("hours", "Giờ mở cửa", "text", group="Liên hệ & thực dụng",
+    _f("phone", "Điện thoại", "tel", group="Liên hệ và thực dụng"),
+    _f("website", "Website / Fanpage", "url", group="Liên hệ và thực dụng"),
+    _f("hours", "Giờ mở cửa", "text", group="Liên hệ và thực dụng",
        placeholder="VD: 7:00–17:00 hằng ngày"),
 ]
 SUBCAT = _f("sub_category", "Phân loại chi tiết", "text", group="Cơ bản",
             help="Nhãn phụ mô tả loại con (VD: chùa Khmer, vườn trái cây…)")
-PRICE = _f("price_range", "Khoảng giá", "text", group="Liên hệ & thực dụng",
+PRICE = _f("price_range", "Khoảng giá", "text", group="Liên hệ và thực dụng",
            placeholder="VD: 20.000–50.000đ")
 BESTTIME = _f("best_time", "Thời điểm đẹp nhất", "text", group="Trải nghiệm",
               placeholder="VD: sáng sớm, mùa nước nổi tháng 9–11")
-ADMISSION = _f("admission", "Vé / phí vào cửa", "text", group="Liên hệ & thực dụng",
+ADMISSION = _f("admission", "Vé / phí vào cửa", "text", group="Liên hệ và thực dụng",
                placeholder="VD: Miễn phí / 20.000đ")
 HIGHLIGHT = _f("highlight", "Điểm nhấn", "textarea", group="Trải nghiệm",
                help="Một câu mô tả điều đặc biệt nhất")
@@ -176,7 +176,7 @@ ENTITY_SCHEMAS: dict[str, dict] = {
         _f("check_out", "Giờ trả phòng", "text", group="Lưu trú"),
         _f("amenities", "Tiện nghi", "tags", group="Lưu trú"),
         _f("booking_note", "Ghi chú đặt phòng", "textarea", group="Lưu trú",
-           help="Chỉ giới thiệu — KHÔNG chốt đơn/giá/số lượng on-site"),
+           help="Chỉ giới thiệu, không chốt đơn/giá/số lượng trên trang"),
     ]},
     "restaurant": {"fields": [
         SUBCAT, *CONTACT, PRICE,
@@ -223,10 +223,10 @@ ENTITY_SCHEMAS: dict[str, dict] = {
         _f("office_kind", "Loại cơ quan / tiện ích", "select", options=OFFICE_KINDS,
            group="Cơ quan", required=True,
            help="ubnd, cong_an, y_te, truong_hoc, buu_dien, tu_phap, giao_thong, ngan_hang, vien_thong, cua_hang, khac"),
-        _f("address", "Địa chỉ", "text", group="Liên hệ & thực dụng"),
-        _f("phone", "Điện thoại", "tel", group="Liên hệ & thực dụng"),
-        _f("emergency_phone", "SĐT khẩn cấp", "tel", group="Liên hệ & thực dụng"),
-        _f("hours", "Giờ làm việc", "text", group="Liên hệ & thực dụng"),
+        _f("address", "Địa chỉ", "text", group="Liên hệ và thực dụng"),
+        _f("phone", "Điện thoại", "tel", group="Liên hệ và thực dụng"),
+        _f("emergency_phone", "SĐT khẩn cấp", "tel", group="Liên hệ và thực dụng"),
+        _f("hours", "Giờ làm việc", "text", group="Liên hệ và thực dụng"),
         _f("note_for_tourists", "Ghi chú cho du khách", "textarea", group="Chi tiết"),
         _f("category_tag", "Nhãn danh mục", "text", group="Chi tiết"),
         _f("transport_type", "Loại giao thông", "text", group="Chi tiết"),
@@ -257,10 +257,10 @@ ENTITY_SCHEMAS: dict[str, dict] = {
 _TYPE_LABEL = {
     "attraction": ("Tham quan", "🛕"), "history": ("Lịch sử / Di tích", "🏛️"),
     "nature": ("Thiên nhiên", "🌿"), "experience": ("Trải nghiệm", "🌾"),
-    "product": ("Đặc sản & OCOP", "🍊"), "dish": ("Ẩm thực", "🍲"),
+    "product": ("Đặc sản và OCOP", "🍊"), "dish": ("Ẩm thực", "🍲"),
     "drink": ("Đồ uống", "🥤"), "craft_village": ("Làng nghề", "🏺"),
     "accommodation": ("Lưu trú", "🏡"), "restaurant": ("Quán ăn", "🍽️"),
-    "cafe": ("Quán cà phê", "☕"), "event": ("Sự kiện & Lễ hội", "🎉"),
+    "cafe": ("Quán cà phê", "☕"), "event": ("Sự kiện và lễ hội", "🎉"),
     "itinerary": ("Lịch trình", "🗺️"), "facility": ("Cơ quan hành chính", "🏛️"),
     "person": ("Nhân vật", "👤"), "organization": ("Cơ sở / HTX", "🏢"),
     "economy": ("Kinh tế", "📊"), "place": ("Xã/Phường", "📍"),

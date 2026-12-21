@@ -42,11 +42,11 @@ const expiresLabel = computed(() => props.stepUpExpiresAt
 
     <div v-else class="evidence-open">
       <p class="evidence-clearance" aria-live="polite" data-role="clearance-state">
-        Đang mở<span v-if="expiresLabel"> — tự khoá lúc {{ expiresLabel }}</span>.
+        Đang mở<span v-if="expiresLabel">, tự khóa lúc {{ expiresLabel }}</span>.
       </p>
       <slot />
       <button type="button" data-role="drop-step-up" @click="emit('drop-step-up')">
-        Khoá lại ngay
+        Khóa lại ngay
       </button>
     </div>
   </section>

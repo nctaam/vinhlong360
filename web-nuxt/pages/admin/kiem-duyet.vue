@@ -78,7 +78,7 @@
           <th scope="col">Tác giả</th>
           <th scope="col">Nội dung</th>
           <th scope="col">Loại</th>
-          <th scope="col">Trạng thái<span class="admin-help" data-tip="Chờ duyệt → Đã duyệt (hiện public) hoặc Từ chối (ẩn). Gắn cờ = user báo cáo." tabindex="0" role="img" aria-label="Giải thích trạng thái">?</span></th>
+          <th scope="col">Trạng thái<span class="admin-help" data-tip="Chờ duyệt → Đã duyệt (hiển thị công khai) hoặc Từ chối (ẩn). Gắn cờ = người dùng báo cáo." tabindex="0" role="img" aria-label="Giải thích trạng thái">?</span></th>
           <th scope="col">Ngày</th>
           <th scope="col">Thao tác</th>
         </tr>
@@ -128,7 +128,7 @@
                 <button type="button" class="btn-danger" :disabled="acting === p.id" @click="confirmReject(p.id)">
                   <span v-if="acting === p.id" class="mod-btn-spin" aria-hidden="true"></span>{{ acting === p.id ? 'Đang xử lý' : 'Xác nhận từ chối' }}
                 </button>
-                <button type="button" class="btn-ghost-sm" @click="cancelReject">Huỷ</button>
+                <button type="button" class="btn-ghost-sm" @click="cancelReject">Hủy</button>
               </div>
               </div>
             </td>
@@ -230,11 +230,11 @@ const BADGES: Record<string, { label: string; cls: string }> = {
 
 const REJECT_PRESETS = ['Spam', 'Vi phạm quy tắc', 'Nội dung không phù hợp', 'Quảng cáo', 'Trùng lặp'] as const
 const REJECT_HINTS: Record<string, string> = {
-  'Spam': 'Link lặp, nội dung vô nghĩa, bot',
+  'Spam': 'Liên kết lặp, nội dung vô nghĩa, tài khoản tự động',
   'Vi phạm quy tắc': 'Ngôn ngữ thù ghét, quấy rối, bạo lực',
   'Nội dung không phù hợp': 'Không liên quan du lịch/OCOP/cộng đồng',
   'Quảng cáo': 'Quảng cáo trá hình, tiếp thị lộ liễu',
-  'Trùng lặp': 'Đăng lại bài đã có, copy-paste',
+  'Trùng lặp': 'Đăng lại bài đã có, sao chép lặp',
 }
 
 const queue = ref<any[]>([])

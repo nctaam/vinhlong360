@@ -10,18 +10,31 @@
       </div>
     </header>
 
-    <section class="catalog-sticky-bar" aria-label="Chọn tháng theo mùa">
-      <div class="catalog-sticky-inner">
-        <div class="catalog-filter-controls">
-          <select v-model.number="month" class="catalog-select" aria-label="Chọn tháng">
-            <option v-for="m in 12" :key="m" :value="m">
-              Tháng {{ m }} ({{ countByMonth(m) }} mục)
-            </option>
-          </select>
+    <section class="catalog-sticky-bar" aria-label="Chọn tháng">
+      <div class="season-picker-bar">
+        <div class="season-timeline season-timeline--top" role="group" :aria-label="`Chọn tháng trong năm, hiện đang ở tháng ${month}`">
+          <div class="stl-track">
+            <button
+              v-for="m in 12" :key="m" type="button"
+              class="stl-cell"
+              :class="['q-' + quarterOf(m).key, { 'is-now': m === month }]"
+              :aria-pressed="m === month"
+              :aria-label="`Tháng ${m}, ${quarterOf(m).tag} (${countByMonth(m)} mục)`"
+              :title="`Tháng ${m}: ${countByMonth(m)} mục`"
+              @click="month = m"
+            >
+              <span class="stl-m">T{{ m }}</span>
+            </button>
+          </div>
         </div>
-        <div class="catalog-sticky-trailing">
+        <div class="season-picker-meta">
+          <div class="stl-legend">
+            <span v-for="q in QUARTER_LEGEND" :key="q.key" class="stl-legend-item">
+              <span class="stl-swatch" :class="'q-' + q.key" aria-hidden="true" />{{ q.tag }}
+            </span>
+          </div>
           <p class="catalog-result-count" aria-live="polite">
-            {{ seasonQuarter.tag }} · {{ inSeasonItems.length }} mục đang mùa
+            Tháng {{ month }} · {{ seasonQuarter.tag }} · {{ inSeasonItems.length }} mục đang mùa
           </p>
         </div>
       </div>
@@ -106,35 +119,6 @@
       <p>Đi xuồng giữa vùng đồng nước, hái bông điên điển nở vàng hay tát mương bắt cá là hoạt động chỉ có trong vài tháng ngắn ngủi mỗi năm tại vùng đồng bằng sông nước.</p>
 
       <div class="sediment-head"><h2>Lịch mùa vụ 12 tháng</h2></div>
-      <p class="timeline-caption"><IconLine name="calendar" class="season-when-icon" aria-hidden="true" />Cuộn để xem đặc sản và lễ hội từng tháng (tháng {{ month }} đang được chọn).</p>
-
-      <!-- NEW: season timeline — turns the closing almanac summary into a
-           visual instrument that echoes the ring's logic in linear form
-           (§1.3), rather than leaving it buried in plain prose. -->
-      <!-- role="group" chứ không phải role="img": bên trong là 12 <button> bấm
-           được, mà role="img" tuyên bố cả khối là một hình ảnh nên axe bắt
-           `nested-interactive` (serious, 2026-08-05). Mỗi nút đã có aria-label
-           riêng; nhãn ở đây chỉ đặt tên cho nhóm. -->
-      <div class="season-timeline" role="group" :aria-label="`Lịch mùa vụ 12 tháng, hiện đang ở tháng ${month}`">
-        <div class="stl-track">
-          <button
-            v-for="m in 12" :key="m" type="button"
-            class="stl-cell"
-            :class="['q-' + quarterOf(m).key, { 'is-now': m === month }]"
-            :aria-pressed="m === month"
-            :aria-label="'Tháng ' + m + ', ' + quarterOf(m).tag"
-            @click="month = m"
-          >
-            <span class="stl-m">T{{ m }}</span>
-          </button>
-        </div>
-        <div class="stl-legend">
-          <span v-for="q in QUARTER_LEGEND" :key="q.key" class="stl-legend-item">
-            <span class="stl-swatch" :class="'q-' + q.key" aria-hidden="true" />{{ q.tag }}
-          </span>
-        </div>
-      </div>
-
       <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 5–7:</strong> Cao điểm trái cây với sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
     </section>
 
@@ -231,6 +215,7 @@ const seasonIcon = computed(() => SEASON_ICONS[month.value - 1] || 'calendar')
    Extracted to a pure fn so both the hero ring (current month) and the
    season-timeline band (all 12 months) share one source of truth. */
 function quarterOf(m: number) {
+  if (m === 12) return { key: 'spring', tag: 'mùa khô mát mẻ', note: 'Mùa khô trở lại, bưởi Năm Roi chín vàng và thời tiết mát mẻ nhất năm.' }
   if (m >= 1 && m <= 3) return { key: 'spring', tag: 'mùa xuân miệt vườn', note: 'Tiết trời mát mẻ, hợp đạp xe nhà vườn và chèo xuồng sông nước.' }
   if (m >= 4 && m <= 5) return { key: 'bloom', tag: 'đầu mùa nắng', note: 'Vườn cây rộn ràng vào vụ, thời điểm dạo chơi và ngắm cảnh dễ chịu.' }
   if (m >= 6 && m <= 8) return { key: 'summer', tag: 'cao điểm mùa hè', note: 'Nắng vàng rõ, nhiều đặc sản vào chính vụ nhất trong năm.' }
@@ -597,14 +582,17 @@ useHead(() => {
    current month as a live marker. Linear echo of the ring's logic — a
    second, calmer instrument (no looping motion of its own; the only
    "live" cue is the static is-now ring, matching the ring's restraint). ── */
+.season-picker-bar { display: flex; flex-direction: column; gap: var(--space-2); }
+.season-picker-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
 .season-timeline { margin: var(--space-5) 0 var(--space-2); }
+.season-timeline--top { margin: 0; overflow-x: auto; scrollbar-width: thin; }
 .stl-track {
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px;
+  display: grid; grid-template-columns: repeat(12, minmax(44px, 1fr)); gap: 3px;
   border-radius: var(--radius-control); overflow: hidden;
 }
 .stl-cell {
-  position: relative; aspect-ratio: 1 / 1.15; border: none; cursor: pointer;
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
+  position: relative; height: 44px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0;
   color: var(--ink); font-size: var(--text-2xs); font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
   min-height: 44px; min-width: 44px;
@@ -634,7 +622,7 @@ useHead(() => {
 /* Nhãn tháng có NỀN RIÊNG thay vì nằm thẳng trên màu quý. */
 .stl-m { background: var(--card); color: var(--ink); border-radius: var(--radius-control); padding: 0 var(--space-1); }
 .stl-cell.is-now .stl-m { font-weight: var(--weight-extrabold); }
-.stl-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-3); }
+.stl-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: 0; }
 .stl-legend-item { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--muted); }
 .stl-swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
 .stl-swatch.q-spring  { background: var(--color-material-leaf); }

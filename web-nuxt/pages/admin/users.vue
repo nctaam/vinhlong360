@@ -124,7 +124,7 @@
                 </span>
                 <div class="usr-confirm-actions">
                   <button type="button" :class="confirmAction === 'ban' ? 'btn-danger' : 'btn-success'" :disabled="acting === u.id" @click="confirmProceed(u.id)">Xác nhận</button>
-                  <button type="button" class="usr-confirm-cancel" :disabled="acting === u.id" @click="cancelConfirm()">Huỷ</button>
+                  <button type="button" class="usr-confirm-cancel" :disabled="acting === u.id" @click="cancelConfirm()">Hủy</button>
                 </div>
               </div>
             </td>

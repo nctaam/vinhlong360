@@ -110,7 +110,7 @@ def test_describe_entity_image_returns_the_exact_frozen_ai_editorial_contract():
 
     assert descriptor == ImageDescriptor(
         url="/img/entities/chua-phuoc-hau.webp",
-        alt="Chùa Phước Hậu — ảnh minh họa 3",
+        alt="Ảnh minh họa Chùa Phước Hậu (3)",
         source_class="ai-generated",
         source_kind="entity-editorial",
         disclosure_key="entity-ai",
@@ -133,7 +133,7 @@ def test_describe_entity_image_accepts_zero_based_index_and_formats_alt_one_base
     )
 
     assert descriptor is not None
-    assert descriptor.alt == "Chùa Phước Hậu — ảnh minh họa 1"
+    assert descriptor.alt == "Ảnh minh họa Chùa Phước Hậu (1)"
 
 
 @pytest.mark.parametrize("invalid_disclosure", [None, object()])
@@ -191,8 +191,8 @@ def test_describe_entity_images_preserves_source_positions_and_skips_invalid_url
         "/img/entities/three.webp",
     )
     assert tuple(item.alt for item in descriptors) == (
-        "Vườn trái cây — ảnh minh họa 1",
-        "Vườn trái cây — ảnh minh họa 3",
+        "Ảnh minh họa Vườn trái cây (1)",
+        "Ảnh minh họa Vườn trái cây (3)",
     )
 
 
@@ -328,7 +328,7 @@ def test_entity_and_review_images_have_distinct_source_classes():
     assert entity.source_kind == "entity-editorial"
     assert review == ImageDescriptor(
         url="/img/review.jpg",
-        alt="Chùa Vàm Ray — ảnh đánh giá",
+        alt="Chùa Vàm Ray: ảnh đánh giá",
         source_class="user-uploaded",
         source_kind="review-ugc",
         disclosure_key="ugc-photo",
@@ -493,3 +493,70 @@ def test_gallery_review_images_normalize_invalid_display_name_to_null_credit(
     assert len(images) == 1
     assert images[0]["url"] == "/img/review.jpg"
     assert images[0]["credit"] is None
+
+
+def test_describe_entity_images_returns_rights_cleared_when_sourced_photo_evidence_valid():
+    entity = {
+        "name": "Cầu Mỹ Thuận",
+        "images": ["/img/entities/cau-my-thuan.webp"],
+        "attributes": {
+            "is_verified_photo": True,
+            "image_type": "documentary",
+            "image_author": "Nguyễn An",
+            "image_source": "Báo Vĩnh Long",
+            "image_source_url": "https://baovinhlong.com.vn/du-lich/cau-my-thuan",
+            "image_license": "CC BY 4.0",
+            "permission_evidence": "Biên bản đồng ý cấp phép đăng tải lại",
+        },
+    }
+    descriptors = describe_entity_images(entity, disclosure=DISCLOSURE)
+    assert len(descriptors) == 1
+    item = descriptors[0]
+    assert item.source_class == "rights-cleared"
+    assert item.source_kind == "documentary"
+    assert item.disclosure_key == "entity-sourced-photo"
+    assert item.short_label == DISCLOSURE.sourced_photo.short_label
+    assert item.full_disclosure == DISCLOSURE.sourced_photo.full_disclosure
+    assert item.credit == "Nguyễn An · Báo Vĩnh Long"
+    assert item.source_url == "https://baovinhlong.com.vn/du-lich/cau-my-thuan"
+    assert item.alt == "Ảnh tư liệu Cầu Mỹ Thuận"
+
+
+@pytest.mark.parametrize(
+    "missing_key",
+    [
+        "is_verified_photo",
+        "image_source_url",
+        "image_license",
+        "permission_evidence",
+        "image_author",
+    ],
+)
+def test_describe_entity_images_fails_closed_to_ai_when_sourced_photo_evidence_incomplete(
+    missing_key: str,
+):
+    attrs = {
+        "is_verified_photo": True,
+        "image_type": "documentary",
+        "image_author": "Nguyễn An",
+        "image_source": "Báo Vĩnh Long",
+        "image_source_url": "https://baovinhlong.com.vn/du-lich/cau-my-thuan",
+        "image_license": "CC BY 4.0",
+        "permission_evidence": "Biên bản đồng ý cấp phép đăng tải lại",
+    }
+    attrs.pop(missing_key)
+    descriptors = describe_entity_images(
+        {
+            "name": "Cầu Mỹ Thuận",
+            "images": ["/img/entities/cau-my-thuan.webp"],
+            "attributes": attrs,
+        },
+        disclosure=DISCLOSURE,
+    )
+    assert len(descriptors) == 1
+    item = descriptors[0]
+    assert item.source_class == "ai-generated"
+    assert item.source_kind == "entity-editorial"
+    assert item.disclosure_key == "entity-ai"
+    assert item.credit is None
+    assert item.source_url is None

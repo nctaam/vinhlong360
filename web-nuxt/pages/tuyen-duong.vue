@@ -20,16 +20,6 @@
             @click="areaFilter = key as string"
           ><IconLine :name="meta.icon || 'pin'" class="chip-area-icon" /> {{ meta.name }}</button>
         </div>
-        <div v-if="areaFilter !== 'all'" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
-          <span class="afl-heading">Đang lọc:</span>
-          <div class="afl-chips">
-            <span class="afl-chip">
-              <span class="afl-text">{{ AREA_META[areaFilter]?.name || areaFilter }}</span>
-              <button type="button" class="afl-remove" aria-label="Bỏ lọc khu vực" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
-            </span>
-            <button type="button" class="afl-clear-all" @click="areaFilter = 'all'">Xóa tất cả</button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -78,12 +68,12 @@
             {{ r.tips }}
           </div>
           <div class="route-links">
-            <NuxtLink :to="`/khu-vuc/${r.area}`" class="btn btn-outline btn-sm"><IconLine name="pin" /> {{ AREA_META[r.area]?.name }}</NuxtLink>
-            <NuxtLink :to="{ path: '/tao-lich-trinh', query: { title: r.name } }" class="btn btn-ghost btn-sm"><IconLine name="plus" /> Lập lịch trình</NuxtLink>
-            <button type="button" class="btn btn-ghost btn-sm route-preview-btn" @click="openRoutePreview(r)">
-              <IconLine name="map" /> Bản đồ lộ trình
+            <button type="button" class="btn btn-primary btn-sm route-preview-btn" @click="openRoutePreview(r)">
+              <IconLine name="map" aria-hidden="true" /> Bản đồ lộ trình
             </button>
-            <NuxtLink to="/lien-he" class="btn btn-ghost btn-sm route-contact-cta"><IconLine name="phone" /> Hỏi HTX/homestay dọc tuyến</NuxtLink>
+            <NuxtLink :to="{ path: '/tao-lich-trinh', query: { title: r.name } }" class="btn btn-outline btn-sm">
+              <IconLine name="plus" aria-hidden="true" /> Lập lịch trình
+            </NuxtLink>
           </div>
         </div>
       </article>

@@ -70,30 +70,33 @@ async function copyShareLink() {
 
 const planSchema = computed(() => {
   if (!plan.value) return null
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemPage',
-    name: plan.value.title,
-    description: `Lịch trình trải nghiệm ${plan.value.stops?.length || 0} điểm dừng tại Vĩnh Long`,
-    url: canonicalUrl(`/lich-trinh-chia-se/${encodedPlanId}`),
-    speakable: buildSpeakableSpecification(['.sp-title', '.sp-meta', '.sp-stops']),
-    mainEntity: {
-      '@type': 'TouristTrip',
+  return buildUnifiedSchemaGraph([
+    buildWebSiteSchema(),
+    buildOrganizationSchema(),
+    {
+      '@type': 'ItemPage',
       name: plan.value.title,
-      description: `Lịch trình du lịch Vĩnh Long khám phá qua ${plan.value.stops?.length || 0} điểm dừng`,
-      touristType: 'Leisure',
-      itinerary: {
-        '@type': 'ItemList',
-        numberOfItems: plan.value.stops?.length || 0,
-        itemListElement: (plan.value.stops || []).map((s: any, i: number) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: s.name || `Điểm dừng ${i + 1}`,
-          description: s.notes || s.place_name || undefined,
-        })),
+      description: `Lịch trình trải nghiệm ${plan.value.stops?.length || 0} điểm dừng tại Vĩnh Long`,
+      url: canonicalUrl(`/lich-trinh-chia-se/${encodedPlanId}`),
+      speakable: buildSpeakableSpecification(['.sp-title', '.sp-meta', '.sp-stops']),
+      mainEntity: {
+        '@type': 'TouristTrip',
+        name: plan.value.title,
+        description: `Lịch trình du lịch Vĩnh Long khám phá qua ${plan.value.stops?.length || 0} điểm dừng`,
+        touristType: 'Leisure',
+        itinerary: {
+          '@type': 'ItemList',
+          numberOfItems: plan.value.stops?.length || 0,
+          itemListElement: (plan.value.stops || []).map((s: any, i: number) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: s.name || `Điểm dừng ${i + 1}`,
+            description: s.notes || s.place_name || undefined,
+          })),
+        },
       },
     },
-  }
+  ])
 })
 
 useSeoMeta({
@@ -109,7 +112,7 @@ useHead({
   link: [{ rel: 'canonical', href: canonicalUrl(`/lich-trinh-chia-se/${encodedPlanId}`) }],
   script: computed(() => {
     const s = planSchema.value
-    return s ? [{ type: 'application/ld+json', innerHTML: safeJsonLd(s) }] : []
+    return s ? [{ key: 'site-website-jsonld', type: 'application/ld+json', innerHTML: safeJsonLd(s) }] : []
   }),
 })
 </script>

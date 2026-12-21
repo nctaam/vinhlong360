@@ -2,7 +2,7 @@
   <div class="admin-page-thong-ke">
     <div class="admin-head-row">
       <div>
-        <h1>Thống kê & Phân tích</h1>
+        <h1>Thống kê và phân tích</h1>
         <p class="tk-subtitle">Người dùng hỏi gì, dữ liệu còn thiếu ở đâu và chi phí vận hành AI</p>
       </div>
       <div class="tk-head-actions">

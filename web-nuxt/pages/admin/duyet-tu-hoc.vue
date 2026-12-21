@@ -2,7 +2,7 @@
   <div class="admin-page-duyet-tu-hoc">
     <div class="admin-head-row">
       <div>
-        <h1>Duyệt tự học & Tiện ích</h1>
+        <h1>Duyệt tự học và tiện ích</h1>
         <p class="dth-subtitle">Duyệt mục dữ liệu tự học chờ xác nhận và công cụ dữ liệu</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="loadProvisional()"><span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới</button>
@@ -253,7 +253,7 @@ async function approve(e: ProvisionalReview) {
     showToast(`Đã duyệt ${name}`, 'success')
   } catch (err: unknown) {
     if (getStatusCode(err) === 409 && getErrorDetail(err) === 'stale_review') {
-      showToast('Dữ liệu đã thay đổi. Vui lòng xem lại snapshot mới trước khi duyệt.', 'error')
+      showToast('Dữ liệu đã thay đổi. Vui lòng xem lại bản chụp dữ liệu mới trước khi duyệt.', 'error')
       await loadProvisional(true)
     } else {
       showToast(getErrorDetail(err, 'Duyệt lỗi'), 'error')
@@ -341,7 +341,7 @@ async function exportJson() {
   try {
     const data = await $fetch<Record<string, unknown>>('/admin-api/export', { method: 'POST', headers: authHeaders() })
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `vinhlong360-export-${new Date().toISOString().slice(0, 10)}.json`)
-  } catch { showToast('Export lỗi', 'error') }
+  } catch { showToast('Xuất dữ liệu lỗi', 'error') }
   exporting.value = false
 }
 

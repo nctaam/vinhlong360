@@ -68,10 +68,10 @@ async function signOut() {
 onMounted(refresh)
 
 useSeoMeta({
-  title: 'Trạng thái yêu cầu | vinhlong360',
-  description: 'Theo dõi tiến trình xử lý yêu cầu sửa thông tin trên vinhlong360.',
+  title: 'Trạng thái yêu cầu | Vĩnh Long 360',
+  description: 'Theo dõi tiến trình xử lý yêu cầu sửa thông tin trên Vĩnh Long 360.',
   robots: 'noindex, nofollow',
-  ogTitle: 'Trạng thái yêu cầu | vinhlong360',
+  ogTitle: 'Trạng thái yêu cầu | Vĩnh Long 360',
   ogUrl: () => canonicalUrl('/yeu-cau/trang-thai'),
   twitterCard: 'summary_large_image',
 })
@@ -89,7 +89,7 @@ useHead(() => ({
       <header class="case-header">
         <h1>Trạng thái yêu cầu</h1>
         <p class="case-trust-note">
-          Theo dõi tiến trình xử lý và phản hồi từ ban biên tập vinhlong360.
+          Theo dõi tiến trình xử lý và phản hồi từ ban biên tập Vĩnh Long 360.
         </p>
       </header>
 

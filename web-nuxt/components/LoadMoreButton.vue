@@ -9,7 +9,7 @@
   >
     <span v-if="loading" class="spinner lm-spin" aria-hidden="true"></span>
     <span class="lm-label">{{ loading ? loadingText : label }}</span>
-    <span v-if="remaining && !loading" class="lm-count">— còn {{ remaining }}</span>
+    <span v-if="remaining && !loading" class="lm-count">(còn {{ remaining }})</span>
     <IconLine v-if="!loading" name="arrow-right" class="lm-arrow" aria-hidden="true" />
   </button>
 </template>

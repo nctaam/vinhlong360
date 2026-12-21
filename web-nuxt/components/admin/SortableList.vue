@@ -32,7 +32,7 @@
             <button type="button" class="sl-btn sl-btn-edit" @click="toggleEdit(i)" :title="editingIndex === i ? 'Đóng' : 'Sửa'" :aria-label="editingIndex === i ? 'Đóng chỉnh sửa' : 'Sửa mục'">
               <IconLine :name="editingIndex === i ? 'check' : 'pencil'" />
             </button>
-            <button type="button" class="sl-btn sl-btn-remove" @click="removeItem(i)" title="Xoá" aria-label="Xoá mục"><IconLine name="x" /></button>
+            <button type="button" class="sl-btn sl-btn-remove" @click="removeItem(i)" title="Xóa" aria-label="Xóa mục"><IconLine name="x" /></button>
           </div>
         </div>
         <Transition name="sl-expand">
@@ -46,7 +46,7 @@
                 <input :value="child.to" placeholder="/duong-dan" class="sl-edit-input sl-child-input"
                   :aria-label="`Đường dẫn mục con ${indexLabel(ci)}`"
                   @input="updateChild(i, indexNumber(ci), 'to', ($event.target as HTMLInputElement).value)" />
-                <button type="button" class="sl-btn sl-btn-remove" @click="removeChild(i, indexNumber(ci))" aria-label="Xoá mục con"><IconLine name="x" /></button>
+                <button type="button" class="sl-btn sl-btn-remove" @click="removeChild(i, indexNumber(ci))" aria-label="Xóa mục con"><IconLine name="x" /></button>
               </div>
             </TransitionGroup>
             <button type="button" class="sl-add-child" @click="addChild(i)">+ Thêm mục con</button>
@@ -123,7 +123,7 @@ function moveDown(i: number) {
 }
 
 async function removeItem(i: number) {
-  if (!await confirmDialog('Xoá mục này?', { danger: true })) return
+  if (!await confirmDialog('Xóa mục này?', { danger: true })) return
   localItems.value.splice(i, 1)
   editingIndex.value = null
   emitUpdate()

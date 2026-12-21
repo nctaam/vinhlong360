@@ -31,8 +31,7 @@
           <span class="correction-status-label">Tiếp nhận và kiểm chứng góp ý</span>
         </div>
         <h2>Sửa thông tin chưa đúng</h2>
-        <p>Số điện thoại, địa chỉ, giờ mở cửa… hiển thị sai? Gửi yêu cầu có mã tra cứu để theo dõi từng bước và biết trước khi nào có cập nhật.</p>
-        <p class="card-ombudsman-desc">Mọi đề xuất đính chính di tích, vị trí bản đồ, tiện ích du lịch và sản phẩm OCOP đều được kiểm tra nguồn trước khi cập nhật.</p>
+        <p class="card-ombudsman-desc">Số điện thoại, địa chỉ, giờ mở cửa hay thông tin di tích, bản đồ, OCOP chưa đúng? Gửi yêu cầu để nhận mã tra cứu và theo dõi quá trình kiểm tra nguồn, cập nhật.</p>
         <div class="card-action correction-actions">
           <NuxtLink to="/yeu-cau/sua-thong-tin" class="btn btn-primary"><IconLine name="pencil" /> Gửi yêu cầu sửa thông tin</NuxtLink>
           <NuxtLink to="/yeu-cau/tra-cuu" class="btn btn-outline"><IconLine name="tag" /> Tra cứu tiến độ bằng mã biên nhận</NuxtLink>

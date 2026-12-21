@@ -60,9 +60,9 @@ const canVerify = computed(() => holds('publication.verify') && hasChangeSet.val
 
 const leaseLabel = computed(() => {
   if (props.leaseSecondsLeft == null) return null
-  if (props.leaseSecondsLeft <= 0) return 'Phiên giữ việc đã hết — nhận lại trước khi thao tác.'
+  if (props.leaseSecondsLeft <= 0) return 'Phiên giữ việc đã hết, nhận lại trước khi thao tác.'
   const minutes = Math.floor(props.leaseSecondsLeft / 60)
-  return `Đang giữ việc — còn ${minutes} phút ${props.leaseSecondsLeft % 60} giây.`
+  return `Đang giữ việc · còn ${minutes} phút ${props.leaseSecondsLeft % 60} giây.`
 })
 </script>
 
@@ -72,7 +72,7 @@ const leaseLabel = computed(() => {
 
     <div v-if="conflict" class="wb-conflict" role="alert" data-role="revision-conflict">
       <p>
-        Hồ sơ đã thay đổi từ khi bạn mở. Bên dưới là bản mới nhất — xem lại rồi
+        Hồ sơ đã thay đổi từ khi bạn mở. Bên dưới là bản mới nhất, xem lại rồi
         thao tác lại nếu vẫn đúng ý.
       </p>
       <button type="button" @click="emit('reload')">Tải lại hồ sơ</button>
@@ -92,7 +92,7 @@ const leaseLabel = computed(() => {
       <h3 id="wb-items-heading">Nội dung được báo</h3>
       <ul class="wb-items">
         <li v-for="item in detail.items" :key="item.item_id" :data-risk="item.risk_class">
-          <p class="wb-item-field">{{ item.field_path }} — {{ item.entity_id }}</p>
+          <p class="wb-item-field">{{ item.field_path }} · {{ item.entity_id }}</p>
           <p class="wb-item-meta">
             Mức rủi ro {{ item.risk_class }} · Chứng cứ {{ item.evidence_level }} ·
             <span data-role="publication-state">{{ PUBLICATION_LABEL[item.publication_state] ?? item.publication_state }}</span>

@@ -38,7 +38,7 @@ export function useAdminEntityDeletion(options: UseAdminEntityDeletionOptions) {
         body: ids,
       })
       const deleted = Number(r.count) || 0
-      showToast(`Đã xóa ${deleted}/${ids.length} entity`, deleted === ids.length ? 'success' : 'warning')
+      showToast(`Đã xóa ${deleted}/${ids.length} mục dữ liệu`, deleted === ids.length ? 'success' : 'warning')
       selected.value = new Set()
       await fetchEntities()
     } catch (e: unknown) {
@@ -50,21 +50,21 @@ export function useAdminEntityDeletion(options: UseAdminEntityDeletionOptions) {
   async function bulkDelete() {
     if (bulkBusy.value) return
     const ids = [...selected.value]
-    if (!ids.length || !await confirmDialog(`Xóa ${ids.length} entity đã chọn?`, { danger: true })) return
+    if (!ids.length || !await confirmDialog(`Xóa ${ids.length} mục dữ liệu đã chọn?`, { danger: true })) return
     await executeBulkDelete(ids)
   }
 
   async function deleteEntity(id: string) {
     if (acting.value) return
-    if (!await confirmDialog(`Xóa entity "${id}"?`, { danger: true })) return
+    if (!await confirmDialog(`Xóa mục dữ liệu "${id}"?`, { danger: true })) return
     acting.value = id
     try {
       await $fetch(`/admin-api/entities/${id}`, { method: 'DELETE', headers: authHeaders() })
-      showToast('Đã xóa entity', 'success')
+      showToast('Đã xóa mục dữ liệu', 'success')
       acting.value = null
       await fetchEntities()
     } catch (e: unknown) {
-      showToast(getErrorDetail(e, 'Lỗi khi xóa entity'), 'error')
+      showToast(getErrorDetail(e, 'Lỗi khi xóa mục dữ liệu'), 'error')
       acting.value = null
     }
   }

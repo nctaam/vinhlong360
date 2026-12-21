@@ -2,7 +2,7 @@
   <section class="home-regional-strip block reveal" aria-labelledby="home-regional-strip-title" data-material-accent="neutral">
     <div class="home-regional-strip__head section-head">
       <div class="sh-text">
-        <h2 id="home-regional-strip-title">Ba khu vực &amp; tiện ích tra cứu nhanh</h2>
+        <h2 id="home-regional-strip-title">Ba khu vực và tiện ích tra cứu nhanh</h2>
         <p class="sh-sub">Tra cứu theo 124 xã, phường cùng bản đồ, danh bạ và lịch vạn niên.</p>
       </div>
       <NuxtLink to="/dia-diem" class="see-all">
@@ -57,21 +57,21 @@ const REGION_SHORTCUTS = [
   {
     name: 'Vùng Vĩnh Long',
     kicker: 'Sông Tiền - Cổ Chiên',
-    desc: 'Cù lao An Bình, làng gốm Mang Thít & di tích trung tâm tỉnh.',
+    desc: 'Cù lao An Bình, làng gốm Mang Thít và di tích trung tâm tỉnh.',
     to: '/khu-vuc/vinh-long',
     accent: 'clay',
   },
   {
     name: 'Vùng Bến Tre',
     kicker: 'Ba dải cù lao',
-    desc: 'Vườn dừa, cây giống Chợ Lách & các cửa biển Thạnh Phú, Bình Đại.',
+    desc: 'Vườn dừa, cây giống Chợ Lách và các cửa biển Thạnh Phú, Bình Đại.',
     to: '/khu-vuc/ben-tre',
     accent: 'leaf',
   },
   {
     name: 'Vùng Trà Vinh',
-    kicker: 'Giồng cát & chùa Khmer',
-    desc: 'Quần thể chùa Nam tông, biển Ba Động & ẩm thực đặc trưng vùng.',
+    kicker: 'Giồng cát và chùa Khmer',
+    desc: 'Quần thể chùa Nam tông, biển Ba Động và ẩm thực đặc trưng vùng.',
     to: '/khu-vuc/tra-vinh',
     accent: 'amber',
   },
@@ -80,19 +80,19 @@ const REGION_SHORTCUTS = [
 const CIVIC_UTILITIES = [
   {
     label: 'Bản đồ địa điểm',
-    note: 'Định vị điểm đến, bến phà & cụm lân cận',
+    note: 'Định vị điểm đến, bến phà và cụm lân cận',
     to: '/ban-do',
     icon: 'map',
   },
   {
-    label: 'Danh bạ & số khẩn cấp',
+    label: 'Danh bạ và số khẩn cấp',
     note: 'Đường dây hỗ trợ công an, y tế 124 xã, phường',
     to: '/danh-ba',
     icon: 'phone',
   },
   {
-    label: 'Lịch vạn niên & mùa vụ',
-    note: 'Đối chiếu ngày âm dương, thủy triều & mùa trái cây',
+    label: 'Lịch vạn niên và mùa vụ',
+    note: 'Đối chiếu ngày âm dương, thủy triều và mùa trái cây',
     to: '/lich-van-nien',
     icon: 'calendar',
   },

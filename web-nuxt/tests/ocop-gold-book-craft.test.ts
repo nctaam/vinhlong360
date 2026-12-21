@@ -13,7 +13,9 @@ describe('National OCOP Gold Book Craft & Security Texture', () => {
   })
 
   it('uses unified Clean Utility sticky filter bar with accessible star-rank selector', () => {
-    expect(ocopVue).toContain('catalog-sticky-bar')
+    const shellVue = readFileSync(resolve(__dirname, '../components/CatalogPageShell.vue'), 'utf8')
+    expect(ocopVue).toContain('<CatalogPageShell')
+    expect(shellVue).toContain('catalog-sticky-bar')
     expect(ocopVue).toContain('ocopMinStar')
     expect(ocopVue).not.toContain('class="block reveal star-jump"')
   })

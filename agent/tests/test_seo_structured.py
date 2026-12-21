@@ -477,12 +477,12 @@ def test_site_jsonld_returns_website_and_org():
     assert len(result) == 2
     website = result[0]
     assert website["@type"] == "WebSite"
-    assert website["name"] == "VinhLong360"
+    assert website["name"] == "Vĩnh Long 360"
     assert website["potentialAction"]["@type"] == "SearchAction"
     assert "search_term_string" in website["potentialAction"]["target"]["urlTemplate"]
     org = result[1]
     assert org["@type"] == "Organization"
-    assert org["name"] == "VinhLong360"
+    assert org["name"] == "Vĩnh Long 360"
 
 
 # ── parse_coordinates ─────────────────────────────────────────────────────

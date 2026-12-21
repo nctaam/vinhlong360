@@ -94,7 +94,7 @@ function goToSlide(idx: number) {
 
   <!-- Desktop: asymmetric grid -->
   <div v-else class="pg-grid" role="group" :aria-label="`Bộ ảnh ${alt}`">
-    <button type="button" class="pg-main" @click="openLightbox(0)" :aria-label="`Ảnh chính — ${firstImage?.alt || alt}`">
+    <button type="button" class="pg-main" @click="openLightbox(0)" :aria-label="`Ảnh chính: ${firstImage?.alt || alt}`">
       <NuxtImg v-if="firstImage?.url && isRemote(firstImage.url)" data-gallery-media :src="firstImage.url" :alt="firstImage.alt" class="pg-main-img" :aria-describedby="disclosureId('main', 0)" loading="eager" fetchpriority="high" width="640" height="427" sizes="sm:100vw md:60vw lg:640px" decoding="async" @error="onImgError" />
       <img v-else-if="firstImage?.url" data-gallery-media :src="firstImage.url" :alt="firstImage.alt" class="pg-main-img" :aria-describedby="disclosureId('main', 0)" loading="eager" fetchpriority="high" width="640" height="427" decoding="async" @error="onImgError" />
       <span v-else class="pg-media-placeholder" role="img" :aria-label="firstImage?.alt || alt" :aria-describedby="disclosureId('main', 0)">▧</span>
@@ -110,7 +110,7 @@ function goToSlide(idx: number) {
         type="button"
         class="pg-thumb"
         @click="openLightbox(i + 1)"
-        :aria-label="`Ảnh ${i + 2} — ${alt}`"
+        :aria-label="`Ảnh ${i + 2}: ${alt}`"
       >
         <NuxtImg v-if="descriptor.url && isRemote(descriptor.url)" data-gallery-media :src="descriptor.url" :alt="descriptor.alt" class="pg-thumb-img" :aria-describedby="disclosureId('thumb', i + 1)" loading="lazy" width="200" height="200" sizes="sm:60px md:80px lg:100px" decoding="async" @error="onImgError" />
         <img v-else-if="descriptor.url" data-gallery-media :src="descriptor.url" :alt="descriptor.alt" class="pg-thumb-img" :aria-describedby="disclosureId('thumb', i + 1)" loading="lazy" width="200" height="200" decoding="async" @error="onImgError" />
@@ -136,7 +136,7 @@ function goToSlide(idx: number) {
         type="button"
         class="pg-slide"
         @click="openLightbox(i)"
-        :aria-label="`Ảnh ${i + 1} — ${alt}`"
+        :aria-label="`Ảnh ${i + 1}: ${alt}`"
       >
         <NuxtImg v-if="descriptor.url && isRemote(descriptor.url)" data-gallery-media :src="descriptor.url" :alt="descriptor.alt" :aria-describedby="disclosureId('slide', i)" class="pg-slide-img" :loading="i === 0 ? 'eager' : 'lazy'" width="400" height="267" sizes="sm:100vw md:60vw lg:400px" decoding="async" @error="onImgError" />
         <img v-else-if="descriptor.url" data-gallery-media :src="descriptor.url" :alt="descriptor.alt" :aria-describedby="disclosureId('slide', i)" class="pg-slide-img" :loading="i === 0 ? 'eager' : 'lazy'" width="400" height="267" decoding="async" @error="onImgError" />

@@ -10,7 +10,7 @@
     <section class="catalog-head cat-search search-hero">
       <h1>{{ pc('hero_title') }}</h1>
 
-      <div class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" role="search" aria-label="Tìm kiếm địa điểm">
+      <search class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" aria-label="Tìm kiếm địa điểm">
         <div class="search-input-wrap" role="combobox" :aria-expanded="showSuggestions" aria-haspopup="listbox" aria-owns="search-suggestions">
           <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, đặc sản…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
           <div v-if="sugLoading" class="sug-loading" aria-hidden="true"><span class="spinner spinner-xs"></span></div>
@@ -30,7 +30,7 @@
           </Transition>
         </div>
         <button type="button" class="btn btn-primary" data-color-role="action-primary" @click="doSearch">Tìm</button>
-      </div>
+      </search>
 
       <div class="search-quick-culture" role="group" aria-label="Tìm kiếm phổ biến">
         <span class="sqc-label">Tìm kiếm phổ biến:</span>
@@ -81,10 +81,9 @@
     <PageState v-else-if="q" :state="searchSurfaceState" :retry="refreshSearch">
       <!-- Địa điểm / sản phẩm -->
       <template v-if="results.length">
-        <h2 class="sr-only">Kết quả tìm kiếm cho “{{ q }}”</h2>
-        <p class="result-strap" aria-live="polite">
-          <span class="result-strap-query">“{{ q }}”</span> · {{ resultStrapLine }}
-        </p>
+        <h2 class="result-strap" aria-live="polite">
+          <span class="result-strap-query">Kết quả tìm kiếm cho “{{ q }}”</span> · {{ resultStrapLine }}
+        </h2>
         <MapListSurface
           :results="results"
           :selected-id="searchView.state.value.selectedId"
@@ -93,6 +92,7 @@
           :map-state="mapNetworkState"
           :panel="searchView.state.value.panel"
           :scroll-key="searchView.state.value.scrollKey"
+          :show-count="false"
           @select="searchView.selectResult"
           @viewport-change="searchView.setViewport"
           @search-area="searchView.commitViewport"
@@ -165,7 +165,7 @@
         <div class="zero-result-hub-shortcuts" role="navigation" aria-label="Lối tắt khám phá danh mục">
           <NuxtLink to="/du-lich" class="zrhs-card">
             <IconLine name="compass" aria-hidden="true" />
-            <div><strong>Khám phá Du lịch</strong><small>Xem các điểm đến sinh thái và văn hóa</small></div>
+            <div><strong>Khám phá du lịch</strong><small>Xem các điểm đến sinh thái và văn hóa</small></div>
           </NuxtLink>
           <NuxtLink to="/san-pham" class="zrhs-card">
             <IconLine name="fruit" aria-hidden="true" />
@@ -314,7 +314,7 @@ const quickSearchChips = [
   { label: 'Cù lao An Bình', query: 'cù lao an bình', icon: 'leaf' },
   { label: 'Lò gốm Mang Thít', query: 'gốm mang thít', icon: 'flame' },
   { label: 'Bưởi Năm Roi', query: 'bưởi năm roi', icon: 'fruit' },
-  { label: 'Phà & Đò sông', query: 'bến phà', icon: 'compass' },
+  { label: 'Phà và đò sông', query: 'bến phà', icon: 'compass' },
   { label: 'Chùa Khmer', query: 'chùa khmer', icon: 'landmark' },
 ]
 
@@ -340,7 +340,7 @@ const mapContinuityPath = computed(() => searchView.url.value.replace(/^\/tim-ki
 const timKiemCrossLinks = computed(() => [
   { to: mapContinuityPath.value, label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
   { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa ăn ngon', icon: 'calendar' },
-  { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp & chia sẻ', icon: 'message' },
+  { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp và chia sẻ', icon: 'message' },
   { to: '/danh-ba', label: 'Danh bạ', desc: 'Hành chính xã/phường', icon: 'bookmark' },
 ])
 const recoveryQueryAliases: Record<string, string> = {
@@ -574,6 +574,7 @@ useHead(() => {
   margin: 0 0 var(--space-4);
   font-family: var(--font-editorial);
   font-style: italic;
+  font-weight: var(--weight-normal);
   font-size: var(--text-lg);
   line-height: var(--leading-snug);
   color: var(--ink-700);

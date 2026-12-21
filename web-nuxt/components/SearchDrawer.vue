@@ -44,7 +44,7 @@
           </div>
 
           <!-- Omni Search Input Box -->
-          <div class="search-drawer-input-wrap" role="search">
+          <search class="search-drawer-input-wrap">
             <IconLine name="search" class="search-drawer-input-icon" aria-hidden="true" />
             <input
               ref="inputRef"
@@ -65,7 +65,7 @@
             >
               <IconLine name="x" aria-hidden="true" />
             </button>
-          </div>
+          </search>
 
           <!-- Multi-dimensional Filter Groups -->
           <div class="search-drawer-filters">
@@ -162,11 +162,11 @@
                   <span class="plaque-category-badge">{{ item.category }}</span>
                   <span class="plaque-coords">{{ item.coords }}</span>
                 </div>
-                <h4 class="plaque-title">
+                <h3 class="plaque-title">
                   <NuxtLink :to="item.to" @click="closeDrawer">
                     {{ item.title }}
                   </NuxtLink>
-                </h4>
+                </h3>
                 <p class="plaque-snippet">{{ item.snippet }}</p>
                 <div class="plaque-meta">
                   <span class="plaque-tag">{{ item.tag }}</span>
@@ -190,7 +190,7 @@
               <div class="empty-state-icon-halo" aria-hidden="true">
                 <VernacularGlyph name="three-plank-sampan" :size="36" accent="clay" />
               </div>
-              <h4 class="empty-state-title">Không tìm thấy kết quả phù hợp</h4>
+              <h3 class="empty-state-title">Không tìm thấy kết quả phù hợp</h3>
               <p class="empty-state-desc">
                 <template v-if="searchQuery.trim()">
                   Không tìm thấy kết quả phù hợp với từ khóa <em>“{{ searchQuery.trim() }}”</em> theo tiêu chí lọc hiện tại.
@@ -552,6 +552,12 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.search-drawer-input::-webkit-search-cancel-button,
+.search-drawer-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .search-drawer-input:focus {
   border-color: var(--alluvial-gold);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--alluvial-gold) 20%, transparent);
@@ -688,13 +694,26 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
 .search-drawer-reset-btn {
   background: transparent;
   border: none;
-  color: var(--alluvial-gold);
+  color: var(--color-action);
   font-size: var(--font-size-caption);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
   text-decoration: underline;
+  text-underline-offset: 2px;
   min-height: 44px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-control);
   display: inline-flex;
   align-items: center;
+}
+
+.search-drawer-reset-btn:hover {
+  color: var(--color-action-hover);
+}
+
+.search-drawer-reset-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .search-drawer-plaques {

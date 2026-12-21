@@ -36,10 +36,11 @@ describe('Guide, Member Guide, About, and Contact Hubs (Moc 132)', () => {
   })
 
   describe('User Guide Page (pages/huong-dan.vue)', () => {
-    it('stays streamlined without boilerplate CatalogAeoPlaque', () => {
+    it('stays streamlined without boilerplate CatalogAeoPlaque or hidden FAQPage schema', () => {
       const src = readPage('pages/huong-dan.vue')
       expect(src).not.toContain('<CatalogAeoPlaque')
-      expect(src).toContain('guideAeoEntries')
+      expect(src).not.toContain('guideAeoEntries')
+      expect(src).toContain('omitGraphFaq(')
     })
 
     it('injects speakable AEO selectors into buildGuideSchemaGraph', () => {

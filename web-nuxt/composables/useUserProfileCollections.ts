@@ -49,8 +49,8 @@ export function useUserProfileCollections(options: UseUserProfileCollectionsOpti
 
   async function handleDeleteCollection(id: string, name: string) {
     const ok = await confirmDialog(
-      `Xoá danh sách "${name}"? Hành động không thể hoàn tác.`,
-      { title: 'Xoá danh sách?', confirmText: 'Xoá', danger: true },
+      `Xóa danh sách "${name}"? Hành động không thể hoàn tác.`,
+      { title: 'Xóa danh sách?', confirmText: 'Xóa', danger: true },
     )
     if (!ok) return
     try {

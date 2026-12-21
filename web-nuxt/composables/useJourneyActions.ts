@@ -219,8 +219,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'admin-health',
         icon: 'alert-triangle',
-        label: 'Kiểm tra hệ thống degraded',
-        text: 'Health/internal đang báo cần chú ý trước khi xử lý nội dung.',
+        label: 'Kiểm tra tình trạng hệ thống',
+        text: 'Tình trạng hệ thống đang báo cần chú ý trước khi xử lý nội dung.',
         to: '/admin/thong-ke',
         tone: 'danger',
       })
@@ -229,8 +229,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'admin-release',
         icon: 'flag',
-        label: 'Khóa lại release gate',
-        text: input.deployHostConfigured === false ? 'Thiếu cấu hình deploy host hoặc gate chưa đủ chặt.' : 'Đảm bảo gate chặn deploy khi smoke/health lỗi.',
+        label: 'Khóa lại cổng phát hành',
+        text: input.deployHostConfigured === false ? 'Thiếu cấu hình máy chủ triển khai hoặc cổng phát hành chưa đủ chặt.' : 'Đảm bảo cổng phát hành chặn triển khai khi kiểm tra hệ thống lỗi.',
         to: '/admin/ai',
         tone: 'warning',
       })
@@ -239,8 +239,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'admin-rollback',
         icon: 'shield',
-        label: 'Chuẩn bị rollback',
-        text: 'Chưa thấy backup gần nhất, nên tạo backup trước batch dữ liệu lớn.',
+        label: 'Chuẩn bị khôi phục',
+        text: 'Chưa thấy bản sao lưu gần nhất, nên tạo sao lưu trước đợt cập nhật dữ liệu lớn.',
         to: '/admin/nhat-ky',
         tone: 'warning',
       })
@@ -259,8 +259,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'admin-data-quality',
         icon: 'search',
-        label: 'Xử lý quality queue',
-        text: dataQuality > 0 ? `${dataQuality} candidate dữ liệu cần duyệt hoặc apply.` : `Coverage dữ liệu đang ở ${input.dataQualityCoverage || 0}%.`,
+        label: 'Xử lý hàng đợi chất lượng',
+        text: dataQuality > 0 ? `${dataQuality} đề xuất dữ liệu cần duyệt hoặc áp dụng.` : `Độ phủ dữ liệu đang ở ${input.dataQualityCoverage || 0}%.`,
         to: '/admin/data-quality',
         tone: 'primary',
       })
@@ -269,8 +269,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'admin-media',
         icon: 'images',
-        label: 'Duyệt media',
-        text: `${media} ảnh hoặc media đang chờ kiểm tra.`,
+        label: 'Duyệt ảnh',
+        text: `${media} ảnh hoặc tư liệu đang chờ kiểm tra.`,
         to: '/admin/media',
         tone: 'saved',
       })
@@ -279,7 +279,7 @@ export function useJourneyActions() {
       actions.push({
         id: 'admin-all-clear',
         icon: 'check',
-        label: 'Tiếp tục audit định kỳ',
+        label: 'Tiếp tục kiểm tra định kỳ',
         text: 'Không có tín hiệu khẩn cấp; ưu tiên rà soát dữ liệu và nhật ký.',
         to: '/admin/data-quality',
         tone: 'neutral',
@@ -312,8 +312,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'dq-dry-run-selected',
         icon: 'flask',
-        label: 'Dry-run trước khi apply',
-        text: `${selectedAuto} candidate đã chọn, nên xem diff trước khi ghi dữ liệu public.`,
+        label: 'Chạy thử trước khi áp dụng',
+        text: `${selectedAuto} đề xuất đã chọn, nên xem khác biệt trước khi ghi dữ liệu công khai.`,
         to: '/admin/data-quality',
         tone: 'primary',
       })
@@ -321,8 +321,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'dq-select-auto',
         icon: 'check',
-        label: 'Chọn nhóm auto-apply',
-        text: `${autoApply} candidate đủ evidence có thể xử lý theo batch.`,
+        label: 'Chọn nhóm tự áp dụng',
+        text: `${autoApply} đề xuất đủ bằng chứng có thể xử lý theo đợt.`,
         to: '/admin/data-quality?bucket=auto_apply',
         tone: 'primary',
       })
@@ -331,8 +331,8 @@ export function useJourneyActions() {
       actions.push({
         id: 'dq-review',
         icon: 'info',
-        label: 'Duyệt candidate cần người xem',
-        text: `${needsReview} candidate cần kiểm tra evidence trước khi apply.`,
+        label: 'Duyệt đề xuất cần người xem',
+        text: `${needsReview} đề xuất cần kiểm tra bằng chứng trước khi áp dụng.`,
         to: '/admin/data-quality?bucket=needs_review',
         tone: 'warning',
       })
@@ -352,7 +352,7 @@ export function useJourneyActions() {
         id: 'dq-reject',
         icon: 'repeat',
         label: 'Rà soát nhóm loại',
-        text: `${reject} candidate bị đánh dấu reject, nên kiểm tra mẫu lỗi lặp.`,
+        text: `${reject} đề xuất bị đánh dấu từ chối, nên kiểm tra mẫu lỗi lặp.`,
         to: '/admin/data-quality?bucket=reject',
         tone: 'neutral',
       })

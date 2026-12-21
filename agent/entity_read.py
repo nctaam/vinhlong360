@@ -270,7 +270,7 @@ _PROSE_PATCHES: dict[str, tuple[str | None, str | None]] = {
     ),
     "hai-dang-ba-dong": (
         None,
-        "Ngọn hải đăng ở ấp Nhà Mát, Phường Trường Long Hòa — một trong những điểm tham quan tại khu vực biển Ba Động. Công trình mang giá trị lịch sử, cảnh quan biển và là điểm ngắm bình minh, chụp ảnh.",
+        "Ngọn hải đăng ở ấp Nhà Mát, Phường Trường Long Hòa, một trong những điểm tham quan tại khu vực biển Ba Động. Công trình mang giá trị lịch sử, cảnh quan biển và là điểm ngắm bình minh, chụp ảnh.",
     ),
     "chua-van-phuoc": (
         None,
@@ -301,11 +301,11 @@ _PROSE_PATCHES: dict[str, tuple[str | None, str | None]] = {
         None,
     ),
     "cho-ben-tre": (
-        "Chợ Bến Tre tại phường An Hội là trái tim thương mại của xứ Dừa — nơi mùi thơm kẹo dừa Thanh Long, kẹo chuối ngào đường và mứt dừa non lan tỏa khắp các lối đi.",
+        "Chợ Bến Tre tại phường An Hội là trái tim thương mại của xứ Dừa, nơi mùi thơm kẹo dừa Thanh Long, kẹo chuối ngào đường và mứt dừa non lan tỏa khắp các lối đi.",
         None,
     ),
     "cu-lao-my-hoa": (
-        "Cù lao Mỹ Hòa nằm giữa dòng sông Hậu hiền hòa như một chiếc bè trái cây khổng lồ — nơi trồng giống bưởi Năm Roi trứ danh của Vĩnh Long.",
+        "Cù lao Mỹ Hòa nằm giữa dòng sông Hậu hiền hòa như một chiếc bè trái cây khổng lồ, nơi trồng giống bưởi Năm Roi trứ danh của Vĩnh Long.",
         None,
     ),
     "cong-vien-an-hoi": (

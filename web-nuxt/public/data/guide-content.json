@@ -608,7 +608,7 @@
           "subtopics": [
             {
               "title": "Bảng xếp hạng (/bang-xep-hang)",
-              "desc": "Top thành viên theo điểm danh tiếng. Top 3 được vinh danh huy chương vàng (hạng Nhất) / bạc (hạng Nhì) / đồng (hạng Ba). Nhấn vào tên để xem hồ sơ."
+              "desc": "Nhóm thành viên dẫn đầu theo điểm danh tiếng. 3 hạng đầu được vinh danh huy chương vàng (hạng Nhất) / bạc (hạng Nhì) / đồng (hạng Ba). Nhấn vào tên để xem hồ sơ."
             },
             {
               "title": "Bốn cấp bậc",
@@ -788,7 +788,7 @@
       "id": "cong-cu",
       "icon": "settings",
       "title": "Công cụ tiện ích",
-      "intro": "Các tính năng bổ trợ giúp trải nghiệm mượt mà hơn: trợ lý hỏi đáp, chế độ tối, lưu yêu thích, chia sẻ, tuyến đường gợi ý.",
+      "intro": "Các tính năng bổ trợ hỗ trợ tra cứu thuận tiện hơn: khung hỏi đáp, chế độ tối, lưu yêu thích, chia sẻ, tuyến đường gợi ý.",
       "topics": [
         {
           "icon": "message",
@@ -890,7 +890,7 @@
       "faqs": [
         {
           "q": "Hội thoại hỏi đáp có lưu lịch sử không?",
-          "a": "Lịch sử hỏi đáp giữ trong phiên trình duyệt hiện tại. Khi đóng tab hoặc tải lại trang, phiên làm việc sẽ tự làm mới."
+          "a": "Lịch sử hỏi đáp giữ trong phiên trình duyệt hiện tại. Khi đóng thẻ trình duyệt hoặc tải lại trang, phiên làm việc sẽ tự làm mới."
         },
         {
           "q": "Có ứng dụng di động không?",

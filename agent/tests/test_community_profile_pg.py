@@ -369,7 +369,7 @@ def test_upload_image_sau_cong_tu_choi_byte_khong_phai_anh(monkeypatch, tmp_path
         asyncio.run(community_api.upload_image(
             file=fake, user={"id": str(uuid.uuid4())}, _csrf=None, _idem=None))
     assert exc.value.status_code == 400
-    assert exc.value.detail == "File không phải ảnh hợp lệ (JPEG/PNG/GIF/WebP)"
+    assert exc.value.detail == "Tệp không phải ảnh hợp lệ (JPEG/PNG/GIF/WebP)"
 
 
 def test_upload_image_sau_cong_tu_choi_qua_5mb(monkeypatch, tmp_path):

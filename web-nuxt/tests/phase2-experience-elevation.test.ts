@@ -43,9 +43,12 @@ describe('Phase 2 Experience Elevation & Editorial Benchmark Tests', () => {
     })
 
     it('applies unified grid class to discovery and destination catalog pages', () => {
-      expect(khamPhaVue).toContain('class="grid int-grid"')
+      const shellVue = readFileSync(resolve(root, 'components/CatalogPageShell.vue'), 'utf8')
+      expect(shellVue).toContain("'grid'")
+      expect(khamPhaVue).toContain('<CatalogPageShell')
+      expect(khamPhaVue).toContain('grid-class="int-grid"')
+      expect(diaDiemVue).toContain('<CatalogPageShell')
       expect(diaDiemVue).toContain('dd-grid')
-      expect(diaDiemVue).toContain("'grid'")
     })
   })
 

@@ -4,7 +4,7 @@
       <div>
         <NuxtLink to="/admin/cai-dat" class="cs-back"><IconLine name="arrow-left" class="cs-back-icon" /> Cài đặt</NuxtLink>
         <h1>Nội dung trang</h1>
-        <p class="cs-subtitle">Sửa tiêu đề, mô tả & SEO của từng trang</p>
+        <p class="cs-subtitle">Sửa tiêu đề, mô tả và SEO của từng trang</p>
       </div>
     </div>
 

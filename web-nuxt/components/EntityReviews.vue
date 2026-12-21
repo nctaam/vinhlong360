@@ -208,7 +208,7 @@ async function onPickImage(e: Event) {
   if (!file) return
   uploadError.value = ''
   if (!file.type.startsWith('image/')) {
-    uploadError.value = 'Chỉ chấp nhận file ảnh'
+    uploadError.value = 'Chỉ chấp nhận tệp ảnh'
     input.value = ''
     return
   }

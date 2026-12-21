@@ -52,22 +52,22 @@ function heroSeoFields(o: {
   ogDescription?: string
 }): PageField[] {
   return [
-    { field: 'hero_title', label: 'Tiêu đề hero (H1)', input_type: 'text', default: o.heroTitle, description: 'Tiêu đề lớn đầu trang' },
-    { field: 'hero_subtitle', label: 'Mô tả hero', input_type: 'textarea', default: o.heroSubtitle, description: 'Dòng mô tả dưới tiêu đề' },
-    { field: 'seo_title', label: 'SEO title', input_type: 'text', default: o.seoTitle, description: 'Thẻ <title> cho công cụ tìm kiếm' },
-    { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: o.seoDescription, description: 'Meta description' },
-    { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: o.ogTitle ?? o.seoTitle, description: 'Tiêu đề khi chia sẻ link' },
-    { field: 'og_description', label: 'OG description', input_type: 'textarea', default: o.ogDescription ?? o.seoDescription, description: 'Mô tả khi chia sẻ link' },
+    { field: 'hero_title', label: 'Tiêu đề chính (H1)', input_type: 'text', default: o.heroTitle, description: 'Tiêu đề lớn đầu trang' },
+    { field: 'hero_subtitle', label: 'Mô tả đầu trang', input_type: 'textarea', default: o.heroSubtitle, description: 'Dòng mô tả dưới tiêu đề' },
+    { field: 'seo_title', label: 'Tiêu đề trang', input_type: 'text', default: o.seoTitle, description: 'Thẻ <title> cho công cụ tìm kiếm' },
+    { field: 'seo_description', label: 'Mô tả tìm kiếm', input_type: 'textarea', default: o.seoDescription, description: 'Mô tả hiển thị trên công cụ tìm kiếm' },
+    { field: 'og_title', label: 'Tiêu đề chia sẻ (MXH)', input_type: 'text', default: o.ogTitle ?? o.seoTitle, description: 'Tiêu đề khi chia sẻ liên kết' },
+    { field: 'og_description', label: 'Mô tả chia sẻ (MXH)', input_type: 'textarea', default: o.ogDescription ?? o.seoDescription, description: 'Mô tả khi chia sẻ liên kết' },
   ]
 }
 
 export const PAGE_MANIFESTS: Record<string, PageManifest> = {
   du_lich: {
-    slug: 'du_lich', title: 'Du lịch và trải nghiệm', icon: 'leaf', route: '/du-lich',
+    slug: 'du_lich', title: 'Du lịch', icon: 'leaf', route: '/du-lich',
     fields: heroSeoFields({
-      heroTitle: 'Du lịch và trải nghiệm',
+      heroTitle: 'Du lịch',
       heroSubtitle: `Điểm tham quan, miệt vườn, làng nghề, ẩm thực và lưu trú tại ${_PNAME}.`,
-      seoTitle: `Du lịch ${_PFULL} | ${_BRAND}`,
+      seoTitle: `Du lịch ${_PNAME} | ${_BRAND}`,
       seoDescription: `Trải nghiệm địa phương, điểm tham quan, lưu trú, làng nghề và ẩm thực khắp ${_PFULL_INLINE} hợp nhất (${_LEGACY_NOTE}). Lọc theo loại hình, mùa vụ và khu vực.`,
       ogTitle: `Du lịch ${_PNAME} | ${_BRAND}`,
       ogDescription: `Trải nghiệm miệt vườn, điểm tham quan, làng nghề và ẩm thực khắp ${_PNAME}.`,
@@ -77,7 +77,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'ocop', title: 'Sản phẩm OCOP', icon: 'star', route: '/ocop',
     fields: heroSeoFields({
       heroTitle: 'Sản phẩm OCOP',
-      heroSubtitle: `Sản phẩm đạt chuẩn OCOP từ ${_PFULL_INLINE}, chứng nhận chất lượng địa phương.`,
+      heroSubtitle: `Đặc sản đạt chứng nhận OCOP 3–5 sao tại ${_PFULL_INLINE}.`,
       seoTitle: `Sản phẩm OCOP ${_PNAME} | ${_BRAND}`,
       seoDescription: `Sản phẩm đạt chuẩn OCOP (Mỗi xã một sản phẩm) từ ${_PFULL_INLINE} hợp nhất (${_LEGACY_NOTE}), đặc sản theo mùa, xếp hạng sao. Lọc theo số sao, khu vực và mùa vụ.`,
       ogTitle: `Sản phẩm OCOP ${_PNAME} | ${_BRAND}`,
@@ -88,7 +88,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'san_pham', title: 'Đặc sản địa phương', icon: 'shopping-bag', route: '/san-pham',
     fields: heroSeoFields({
       heroTitle: 'Đặc sản địa phương',
-      heroSubtitle: 'Trái cây theo mùa, đặc sản làm quà, sản phẩm OCOP, giúp bạn biết mùa nào ngon, mua ở đâu, ai sản xuất.',
+      heroSubtitle: `Trái cây theo mùa, đặc sản làm quà và sản phẩm OCOP tại ${_PNAME}.`,
       seoTitle: `Đặc sản và sản phẩm OCOP ${_PNAME} | ${_BRAND}`,
       seoDescription: `Đặc sản và sản phẩm OCOP ${_PNAME} theo mùa, giúp bạn biết mùa nào ngon, mua ở đâu, ai sản xuất. Lọc theo mùa vụ, sao OCOP và khu vực.`,
       ogTitle: `Đặc sản ${_PNAME} theo mùa | ${_BRAND}`,
@@ -99,7 +99,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'luu_tru', title: 'Lưu trú', icon: 'home', route: '/luu-tru',
     fields: heroSeoFields({
       heroTitle: 'Lưu trú',
-      heroSubtitle: `Homestay miệt vườn, nhà nghỉ ven sông, khách sạn phố, chọn nơi nghỉ phù hợp cho chuyến đi ${_PNAME}.`,
+      heroSubtitle: `Homestay miệt vườn, nhà nghỉ ven sông và khách sạn tại ${_PNAME}.`,
       seoTitle: `Lưu trú ${_PNAME}: Homestay, nhà vườn, khách sạn | ${_BRAND}`,
       seoDescription: `Homestay, nhà vườn, khách sạn và nơi nghỉ ở ${_PFULL_INLINE} hợp nhất (${_LEGACY_NOTE}), chọn chỗ ở phù hợp cho chuyến đi.`,
       ogTitle: `Lưu trú ${_PNAME} | ${_BRAND}`,
@@ -131,12 +131,12 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
   theo_mua: {
     slug: 'theo_mua', title: 'Theo mùa', icon: 'calendar', route: '/theo-mua',
     fields: [
-      { field: 'hero_title', label: 'Tiêu đề hero (H1)', input_type: 'text', default: 'Tháng {month}: đi đâu, ăn gì?', description: 'Để trống = tự điền tháng hiện tại. Nhập text = cố định (mất số tháng động).' },
-      { field: 'hero_subtitle', label: 'Mô tả hero', input_type: 'textarea', default: `Trải nghiệm, đặc sản và món ăn đang vào mùa tại ${_PFULL_INLINE}.` },
-      { field: 'seo_title', label: 'SEO title', input_type: 'text', default: `Theo mùa: đi đâu, ăn gì ở ${_PNAME} | ${_BRAND}`, description: 'Để trống = tự điền tháng hiện tại.' },
-      { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: `Trải nghiệm, đặc sản và món ăn đang vào mùa theo từng tháng tại ${_PFULL_INLINE} (${_LEGACY_NOTE}).` },
-      { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: `Bản đồ trải nghiệm theo mùa | ${_BRAND}` },
-      { field: 'og_description', label: 'OG description', input_type: 'textarea', default: `Tháng này ${_PNAME} có gì? Khám phá đặc sản và trải nghiệm đúng mùa.` },
+      { field: 'hero_title', label: 'Tiêu đề chính (H1)', input_type: 'text', default: 'Tháng {month}: đi đâu, ăn gì?', description: 'Để trống = tự điền tháng hiện tại. Nhập chữ = cố định (mất số tháng động).' },
+      { field: 'hero_subtitle', label: 'Mô tả đầu trang', input_type: 'textarea', default: `Trải nghiệm, đặc sản và món ăn đang vào mùa tại ${_PFULL_INLINE}.` },
+      { field: 'seo_title', label: 'Tiêu đề trang', input_type: 'text', default: `Theo mùa: đi đâu, ăn gì ở ${_PNAME} | ${_BRAND}`, description: 'Để trống = tự điền tháng hiện tại.' },
+      { field: 'seo_description', label: 'Mô tả tìm kiếm', input_type: 'textarea', default: `Trải nghiệm, đặc sản và món ăn đang vào mùa theo từng tháng tại ${_PFULL_INLINE} (${_LEGACY_NOTE}).` },
+      { field: 'og_title', label: 'Tiêu đề chia sẻ (MXH)', input_type: 'text', default: `Bản đồ trải nghiệm theo mùa | ${_BRAND}` },
+      { field: 'og_description', label: 'Mô tả chia sẻ (MXH)', input_type: 'textarea', default: `Tháng này ${_PNAME} có gì? Khám phá đặc sản và trải nghiệm đúng mùa.` },
     ],
   },
   danh_ba: {
@@ -164,11 +164,11 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
   cong_dong: {
     slug: 'cong_dong', title: 'Cộng đồng', icon: 'message', route: '/cong-dong',
     fields: [
-      { field: 'hero_title', label: 'Tiêu đề (ẩn, cho trình đọc màn hình và SEO)', input_type: 'text', default: `Cộng đồng ${_BRAND}` },
-      { field: 'seo_title', label: 'SEO title', input_type: 'text', default: `Cộng đồng du lịch ${_PNAME} | ${_BRAND}` },
-      { field: 'seo_description', label: 'SEO description', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng du lịch ${_PFULL_INLINE}.` },
-      { field: 'og_title', label: 'OG title (chia sẻ MXH)', input_type: 'text', default: `Cộng đồng | ${_BRAND}` },
-      { field: 'og_description', label: 'OG description', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng yêu du lịch ${_PNAME}.` },
+      { field: 'hero_title', label: 'Tiêu đề (ẩn, cho trình đọc màn hình và tìm kiếm)', input_type: 'text', default: `Cộng đồng ${_BRAND}` },
+      { field: 'seo_title', label: 'Tiêu đề trang', input_type: 'text', default: `Cộng đồng du lịch ${_PNAME} | ${_BRAND}` },
+      { field: 'seo_description', label: 'Mô tả tìm kiếm', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng du lịch ${_PFULL_INLINE}.` },
+      { field: 'og_title', label: 'Tiêu đề chia sẻ (MXH)', input_type: 'text', default: `Cộng đồng | ${_BRAND}` },
+      { field: 'og_description', label: 'Mô tả chia sẻ (MXH)', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng yêu du lịch ${_PNAME}.` },
     ],
   },
   tim_kiem: {
@@ -178,7 +178,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
       heroSubtitle: `Tìm đặc sản, trải nghiệm, lưu trú và lễ hội tại ${_PFULL_INLINE}.`,
       seoTitle: `Tìm kiếm | ${_BRAND}`,
       seoDescription: `Tìm kiếm đặc sản, trải nghiệm, lưu trú tại ${_PNAME}.`,
-      ogTitle: `Tìm kiếm — ${_BRAND}`,
+      ogTitle: `Tìm kiếm | ${_BRAND}`,
       ogDescription: `Tìm kiếm đặc sản, trải nghiệm, lưu trú tại ${_PNAME}.`,
     }),
   },
@@ -200,7 +200,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
       heroSubtitle: `${_DOMAIN}: Cổng thông tin địa phương ${_PFULL_INLINE}.`,
       seoTitle: `Liên hệ | ${_BRAND}`,
       seoDescription: `Liên hệ ${_DOMAIN}: yêu cầu dữ liệu cá nhân, báo cáo vi phạm, khiếu nại bản quyền, đăng ký quản lý trang.`,
-      ogTitle: `Liên hệ — ${_BRAND}`,
+      ogTitle: `Liên hệ | ${_BRAND}`,
       ogDescription: `Liên hệ ${_DOMAIN}: yêu cầu, báo cáo vi phạm, hợp tác quảng bá.`,
     }),
   },

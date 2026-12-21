@@ -188,7 +188,7 @@
               <IconLine :name="act[0]" aria-hidden="true" /> {{ act[1] }}
             </button>
           </div>
-          <input ref="importFileEl" type="file" accept="application/json,.json" class="sr-only" aria-label="Nhập tệp lịch trình JSON" @change="onImportFile" />
+          <input ref="importFileEl" type="file" accept="application/json,.json" class="sr-only" aria-label="Nhập tệp lịch trình (.json)" @change="onImportFile" />
         </div>
       </div>
     </div>
@@ -352,7 +352,7 @@
       <div v-if="qrModalOpen" ref="qrDialogRef" class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-qr-title" @click.self="qrModalOpen = false">
         <div class="ps-card ps-qr">
           <div class="ps-between">
-            <h3 id="ps-qr-title" class="ps-serif">Chia sẻ mã QR lịch trình</h3>
+            <h2 id="ps-qr-title" class="ps-serif">Chia sẻ mã QR lịch trình</h2>
             <button type="button" class="btn btn-sm btn-ghost" aria-label="Đóng hộp thoại mã QR" @click="qrModalOpen = false">
               <IconLine name="x" aria-hidden="true" />
             </button>
@@ -556,8 +556,8 @@ const exportMenuItems: Array<[string, string, () => unknown]> = [
   ['plus', 'Tạo bản sao (Phương án B)', () => runMenuAction(() => saveCurrentPlan(true))],
   ['file-text', 'In / Xuất PDF', () => runMenuAction(() => typeof window !== 'undefined' && window.print())],
   ['calendar', 'Xuất lịch (.ics)', () => runMenuAction(exportIcs)],
-  ['download', 'Tải tệp JSON', () => runMenuAction(exportJsonFile)],
-  ['file-text', 'Nhập tệp JSON', () => { exportMenuOpen.value = false; importFileEl.value?.click() }],
+  ['download', 'Lưu tệp sao lưu (.json)', () => runMenuAction(exportJsonFile)],
+  ['file-text', 'Mở tệp đã lưu (.json)', () => { exportMenuOpen.value = false; importFileEl.value?.click() }],
 ]
 
 async function onImportFile(e: Event) {

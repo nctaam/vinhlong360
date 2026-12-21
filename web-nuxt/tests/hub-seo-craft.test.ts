@@ -67,9 +67,26 @@ describe('SEO & Editorial Craft Guardrails', () => {
       'pages/nguoi-dung/[id].vue',
     ]
 
+    const catalogShell = doc('components/CatalogPageShell.vue')
+    expect(catalogShell).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+    const shellHubs = new Set([
+      'pages/dia-diem/index.vue',
+      'pages/kham-pha/[interest].vue',
+      'pages/luu-tru.vue',
+      'pages/khu-vuc/[area].vue',
+      'pages/du-lich.vue',
+      'pages/san-pham.vue',
+      'pages/ocop.vue',
+    ])
+
     for (const hub of hubs) {
       const src = doc(hub)
-      expect(src, `${hub} should enable :json-ld="true" on Breadcrumb`).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+      if (shellHubs.has(hub)) {
+        expect(src, `${hub} should delegate Breadcrumb JSON-LD to CatalogPageShell`).toContain('<CatalogPageShell')
+        expect(src, `${hub} should pass :breadcrumbs to CatalogPageShell`).toContain(':breadcrumbs=')
+      } else {
+        expect(src, `${hub} should enable :json-ld="true" on Breadcrumb`).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+      }
     }
   })
 
@@ -205,7 +222,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('OCOP hub has BreadcrumbList JSON-LD, Twitter card, safeJsonLd, and no duplicate BreadcrumbList schema', () => {
     const ocop = doc('pages/ocop.vue')
-    expect(ocop).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+    expect(ocop).toContain('<CatalogPageShell')
+    expect(ocop).toContain(':breadcrumbs=')
     expect(ocop).toContain("twitterCard: 'summary_large_image'")
     expect(ocop).toContain("ogUrl: () => canonicalUrl('/ocop')")
     expect(ocop).toContain('safeJsonLd(')
@@ -214,7 +232,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('Regional hub has BreadcrumbList JSON-LD, AdministrativeArea schema, vector cross-links, safeJsonLd, and Twitter card', () => {
     const area = doc('pages/khu-vuc/[area].vue')
-    expect(area).toContain('<Breadcrumb :items="breadcrumbItems" :json-ld="true" />')
+    expect(area).toContain('<CatalogPageShell')
+    expect(area).toContain(':breadcrumbs="breadcrumbItems"')
     expect(area).toContain("twitterCard: 'summary_large_image'")
     expect(area).toContain("ogUrl: canonicalUrl(`/khu-vuc/${areaKey}`)")
     expect(area).toContain("'@type': 'AdministrativeArea'")
@@ -229,7 +248,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('Tourism hub has BreadcrumbList JSON-LD, CollectionPage schema, safeJsonLd, and no duplicate BreadcrumbList schema', () => {
     const tourism = doc('pages/du-lich.vue')
-    expect(tourism).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+    expect(tourism).toContain('<CatalogPageShell')
+    expect(tourism).toContain(':breadcrumbs=')
     expect(tourism).toContain("twitterCard: 'summary_large_image'")
     expect(tourism).toContain("ogUrl: canonicalUrl('/du-lich')")
     expect(tourism).toContain('buildTourismCatalogSchemaGraph')
@@ -239,10 +259,12 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('Product hub has BreadcrumbList JSON-LD, vector icons, safeJsonLd, and no duplicate BreadcrumbList schema', () => {
     const product = doc('pages/san-pham.vue')
-    expect(product).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+    const catalogShell = doc('components/CatalogPageShell.vue')
+    expect(product).toContain('<CatalogPageShell')
+    expect(product).toContain(':breadcrumbs=')
     expect(product).toContain("twitterCard: 'summary_large_image'")
     expect(product).toContain("ogUrl: canonicalUrl('/san-pham')")
-    expect(product).toContain('<IconLine name="search"')
+    expect(catalogShell).toContain('<IconLine name="search"')
     expect(product).not.toContain('→')
     expect(product).toContain('safeJsonLd(')
     expect(product).not.toContain("'@type': 'BreadcrumbList'")
@@ -271,7 +293,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(directory).toContain("twitterCard: 'summary_large_image'")
     expect(directory).toContain("ogUrl: canonicalUrl('/dia-diem')")
     expect(directory).toContain('safeJsonLd({')
-    expect(directory).toContain('<CatalogPagination')
+    expect(directory).toContain('<CatalogPageShell')
+    expect(doc('components/CatalogPageShell.vue')).toContain('<CatalogPagination')
     expect(directory).not.toContain('kể cả gần ${teaseName} →')
   })
 
@@ -402,7 +425,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('OCOP hub uses vector icons and eliminates raw unicode arrows', () => {
     const ocop = doc('pages/ocop.vue')
-    expect(ocop).toContain('<IconLine name="search"')
+    expect(ocop).toContain('<CatalogPageShell')
+    expect(doc('components/CatalogPageShell.vue')).toContain('<IconLine name="search"')
     expect(ocop).not.toContain('Xem tất cả →')
   })
 
@@ -410,7 +434,7 @@ describe('SEO & Editorial Craft Guardrails', () => {
     const season = doc('pages/theo-mua.vue')
     expect(season).toContain('<IconLine name="users"')
     expect(season).toContain('<IconLine name="arrow-right" class="b2b-arrow"')
-    expect(season).toContain('<IconLine name="calendar" class="season-when-icon"')
+    expect(season).toContain('class="season-timeline')
     expect(season).toContain('<CatalogCrossLinks />')
     const crossLinks = doc('components/CatalogCrossLinks.vue')
     expect(crossLinks).toContain("icon: 'fruit'")
@@ -549,11 +573,12 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('Accommodation and Events hubs have ogUrl, twitterCard, and clean vector icons without raw emojis', () => {
     const luuTru = doc('pages/luu-tru.vue')
-    expect(luuTru).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
+    expect(luuTru).toContain('<CatalogPageShell')
+    expect(luuTru).toContain(':breadcrumbs=')
     expect(luuTru).toContain("ogUrl: () => canonicalUrl('/luu-tru')")
     expect(luuTru).toContain("twitterCard: 'summary_large_image'")
     expect(luuTru).not.toContain('region-windows')
-    expect(luuTru).toContain('catalog-sticky-bar')
+    expect(doc('components/CatalogPageShell.vue')).toContain('catalog-sticky-bar')
     expect(luuTru).not.toContain('{{ meta.emoji }}')
 
     const suKien = doc('pages/su-kien.vue')

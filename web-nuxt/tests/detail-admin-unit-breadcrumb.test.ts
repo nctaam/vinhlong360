@@ -113,7 +113,6 @@ function headBreadcrumbList(): Record<string, any> | undefined {
 
 afterEach(async () => {
   for (const wrapper of wrappers.splice(0)) wrapper.unmount()
-  document.head.querySelectorAll('script[type="application/ld+json"]').forEach(node => node.remove())
   vi.restoreAllMocks()
   apiFetchMock.mockReset()
   await clearNuxtData()

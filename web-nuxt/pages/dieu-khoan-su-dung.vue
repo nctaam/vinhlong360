@@ -51,14 +51,14 @@
           <p class="legal-disclosure-lead">Danh mục dưới đây mô tả cookie hiện có và cách kiểm soát. Các mốc xử lý, nơi lưu trữ, bên xử lý và phạm vi lập chỉ mục công khai chỉ có hiệu lực sau khi được phê duyệt.</p>
           <div class="legal-table-wrap" role="region" tabindex="0" aria-label="Bảng danh mục cookie và lịch sử chính sách">
             <table class="legal-cookie-table" aria-label="Danh mục cookie và lịch sử chính sách">
-              <thead><tr><th scope="col">Tên / vai trò runtime</th><th scope="col">Chủ quản &amp; mục đích</th><th scope="col">Hạn / quyết định</th><th scope="col">Thuộc tính</th><th scope="col">Đồng ý / xoá</th><th scope="col">Lưu giữ / ngừng dùng</th></tr></thead>
+              <thead><tr><th scope="col">Tên và vai trò</th><th scope="col">Chủ quản và mục đích</th><th scope="col">Hạn / quyết định</th><th scope="col">Thuộc tính</th><th scope="col">Đồng ý và xóa</th><th scope="col">Lưu giữ / ngừng dùng</th></tr></thead>
               <tbody>
                 <tr v-for="cookie in doc.cookieInventory" :key="cookie.name" :data-runtime-role="cookie.runtimeRole">
                   <th scope="row">{{ cookie.name }}<br><small>{{ cookie.runtimeRole === 'issued' ? 'Đang cấp phát' : 'Tương thích cũ' }}</small></th>
                   <td><strong>{{ cookie.owner }}</strong><br>{{ cookie.purpose }}</td>
                   <td>{{ cookie.expiry }}<br><small>{{ cookie.expiryDecision || 'Theo cấu hình hiện hành.' }}</small></td>
                   <td>{{ cookie.sameSite }} · {{ cookie.secure === 'production-only' ? 'Secure production (chỉ HTTPS thực tế)' : cookie.secure ? 'Secure' : 'Không Secure' }} · {{ cookie.httpOnly ? 'HttpOnly' : 'Không HttpOnly (trình duyệt có thể đọc)' }}</td>
-                  <td>{{ cookie.consentControl }}<br><small>Xoá: {{ cookie.deletion.mechanism || `Gỡ cookie tại đường dẫn ${cookie.deletion.path}` }}</small></td>
+                  <td>{{ cookie.consentControl }}<br><small>Xóa: {{ cookie.deletion.mechanism || `Gỡ cookie tại đường dẫn ${cookie.deletion.path}` }}</small></td>
                   <td>{{ cookie.retention }}<br><small>{{ cookie.deprecation || 'Không có lịch ngừng dùng riêng.' }}</small></td>
                 </tr>
               </tbody>

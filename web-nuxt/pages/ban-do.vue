@@ -116,10 +116,10 @@
             <button type="button" class="afl-clear-all" aria-label="Xóa tất cả bộ lọc" @click="clearAllFilters">Xóa tất cả</button>
           </div>
         </div>
-        <p class="result-meta" aria-live="polite">{{ visibleLabel }}</p>
       </div>
     </ClientOnly>
 
+    <h2 class="sr-only">Danh sách địa điểm trên bản đồ</h2>
     <PageState v-if="status === 'pending' && !mapPins.length" :state="{ kind: 'loading' }" />
     <PageState
       v-else-if="fetchError"
@@ -137,6 +137,7 @@
         :outdoor-contrast="outdoorContrast"
         :panel="searchView.state.value.panel"
         :scroll-key="searchView.state.value.scrollKey"
+        :count-label="visibleLabel"
         @select="searchView.selectResult"
         @viewport-change="searchView.setViewport"
         @search-area="commitSearchArea"
@@ -154,6 +155,7 @@
       :outdoor-contrast="outdoorContrast"
       :panel="searchView.state.value.panel"
       :scroll-key="searchView.state.value.scrollKey"
+      :count-label="mapResults.length ? visibleLabel : ''"
       @select="searchView.selectResult"
       @viewport-change="searchView.setViewport"
       @search-area="commitSearchArea"

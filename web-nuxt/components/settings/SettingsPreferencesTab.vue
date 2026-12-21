@@ -10,7 +10,7 @@
   >
     <div class="preference-heading">
       <div>
-        <p class="preference-kicker">GỢI Ý THEO CÁCH CỦA BẠN</p>
+        <p class="preference-kicker">TÙY CHỌN GỢI Ý</p>
         <h2>Khu vực và đề xuất</h2>
       </div>
       <span class="preference-revision">Bạn kiểm soát</span>

@@ -94,10 +94,26 @@
 .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 0 0 999px var(--state-hover), var(--shadow-sm); }
 .btn:active:not(:disabled) { transform: scale(.96) translateY(0); box-shadow: inset 0 0 0 999px var(--state-pressed); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; box-shadow: 0 0 0 4px var(--state-focus); }
-.btn:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; filter: grayscale(.3); background-image: linear-gradient(var(--state-disabled), var(--state-disabled)); }
+.btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  filter: none;
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: none;
+}
 .btn[aria-busy="true"] { cursor: progress; background-image: linear-gradient(var(--state-loading), var(--state-loading)); }
 
 .btn-primary { background: linear-gradient(135deg, var(--color-action) 0%, color-mix(in srgb, var(--color-action) 85%, var(--color-canvas)) 100%); color: var(--color-on-action); }
+.btn-primary:disabled {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-strong);
+  opacity: 1;
+  filter: none;
+  box-shadow: none;
+}
 .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 16px rgba(var(--color-action-rgb), .35); }
 .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 6px rgba(var(--black-rgb), .25); }
 
@@ -609,6 +625,12 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
 .dark .sheet-feature:hover { background: rgba(var(--white-rgb), .04); }
 .dark .sheet-close:hover { background: rgba(var(--white-rgb), .08); }
 .dark .btn-ghost:hover:not(:disabled) { background: rgba(var(--white-rgb), .06); }
+.dark .btn:disabled,
+.dark .btn-primary:disabled {
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+}
 .dark .btn-outline { border-color: var(--color-action); }
 .dark .btn-outline:hover:not(:disabled) { background: var(--color-action); color: var(--color-on-action); }
 
@@ -750,6 +772,13 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
 }
 
 /* ── Shared phù-sa section head (Wave 1 foundation; pages opt in with .sediment-head) ── */
+button.scroll-top {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
 .sediment-head h2, h2.sediment-head {
   font-family: var(--font-editorial); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.01em;
   text-wrap: balance; overflow-wrap: break-word;

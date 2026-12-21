@@ -207,7 +207,7 @@ export function useUserProfileSocial(options: UseUserProfileSocialOptions) {
     const url = `${window.location.origin}${publicProfilePath.value}`
     const name = profile.value?.display_name || 'Người dùng'
     if (navigator.share) {
-      try { await navigator.share({ title: `${name} — vinhlong360`, url }) } catch {}
+      try { await navigator.share({ title: `${name} | Vĩnh Long 360`, url }) } catch {}
     } else {
       try {
         await navigator.clipboard.writeText(url)

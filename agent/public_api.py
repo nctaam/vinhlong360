@@ -322,7 +322,7 @@ _INTEREST_RULES: dict[str, dict[str, Any]] = {
         "terms": ("am thuc", "mon", "quan", "banh", "bun", "lau", "ca", "che", "an", "uong"),
     },
     "local_products": {
-        "label": "Đặc sản & OCOP",
+        "label": "Đặc sản và OCOP",
         "types": {"product"},
         "terms": ("ocop", "dac san", "qua", "mua", "trai cay", "dua", "buoi", "cam", "keo"),
     },
@@ -3091,7 +3091,7 @@ async def submit_report(payload: ReportIn, request: Request):
             "report_id": record.report_id,
             "revision": record.revision,
             "replayed": record.replayed,
-            "message": "Đã ghi nhận. Cảm ơn bạn đã góp ý — chúng tôi sẽ kiểm tra.",
+            "message": "Đã ghi nhận. Cảm ơn bạn đã góp ý, chúng tôi sẽ kiểm tra.",
         }
     except InvalidReportTargetType:
         return _err(422, "invalid_target_type")
@@ -3146,7 +3146,7 @@ async def report_stale_field(entity_id: str, payload: ReportStaleIn, request: Re
             "report_id": record.report_id,
             "revision": record.revision,
             "replayed": record.replayed,
-            "message": "Đã ghi nhận — chúng tôi sẽ kiểm tra và cập nhật.",
+            "message": "Đã ghi nhận, chúng tôi sẽ kiểm tra và cập nhật.",
         }
     except ReportTargetNotFound:
         return _err(404, "target_not_found")
@@ -3396,7 +3396,7 @@ async def transparency_report(response: Response):
     response.headers["Cache-Control"] = "public, max-age=86400, stale-while-revalidate=172800"
     return {
         "platform": _PROVINCE.brand_display_name,
-        "legal_entity": f"Cá nhân vận hành — {_PROVINCE.domain}",
+        "legal_entity": f"Cá nhân vận hành · {_PROVINCE.domain}",
         "contact_email": _PROVINCE.contact_email,
         "content_policy": {
             "moderation": "Tất cả nội dung người dùng được kiểm duyệt tự động trước khi hiển thị.",

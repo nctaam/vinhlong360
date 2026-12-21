@@ -79,7 +79,7 @@ MEAL_SLOTS = {
     "toi": "18:30",
 }
 
-MEAL_NOTE = "Nghỉ trưa & thưởng thức đặc sản"
+MEAL_NOTE = "Nghỉ trưa và thưởng thức đặc sản"
 REST_NOTE = "Nghỉ/đệm thời gian"
 
 
@@ -1275,8 +1275,8 @@ def _build_title(days: int, interests: list, areas: list) -> str:
     area_names = [knowledge.AREA_META.get(a, {}).get("name", a) for a in areas]
     interest_labels = {"am_thuc": "ẩm thực", "lich_su": "lịch sử", "thien_nhien": "thiên nhiên",
                        "van_hoa": "văn hóa", "mua_sam": "mua sắm", "tham_quan": "tham quan", "tong_hop": "tổng hợp"}
-    interest_text = " & ".join(interest_labels.get(i, i) for i in interests[:2])
-    return f"Lịch trình {days} ngày {interest_text} — {', '.join(area_names[:2])}"
+    interest_text = " và ".join(interest_labels.get(i, i) for i in interests[:2])
+    return f"Lịch trình {days} ngày {interest_text}: {', '.join(area_names[:2])}"
 
 
 def _score_entity(e: dict, month: int, budget: str, area: str, preferred_areas: list) -> float:
@@ -1420,9 +1420,9 @@ def _gen_note(e: dict, month: int) -> str:
 def _gen_tips(interests: list, areas: list, month: int, budget: str) -> list[str]:
     tips = []
     if month and month in [6, 7, 8, 9, 10]:
-        tips.append("Tháng mùa mưa — nên mang áo mưa và giày chống trượt")
+        tips.append("Tháng mùa mưa, nên mang áo mưa và giày chống trượt")
     if month and month in [12, 1, 2, 3]:
-        tips.append("Mùa khô — thời tiết lý tưởng cho tham quan ngoài trời")
+        tips.append("Mùa khô, thời tiết thuận lợi cho tham quan ngoài trời")
     if "ben-tre" in areas:
         tips.append("Bến Tre: nên thử dừa tươi và kẹo dừa tại xưởng")
     if "tra-vinh" in areas:
@@ -1432,6 +1432,6 @@ def _gen_tips(interests: list, areas: list, month: int, budget: str) -> list[str
     if budget == "cao":
         tips.append("Nên đặt resort/homestay cao cấp trước, đặc biệt cuối tuần")
     if "am_thuc" in interests:
-        tips.append("Hỏi dân địa phương quán nào ngon — thường ngon hơn quán du lịch")
-    tips.append("Kiểm tra trước số điện thoại/hotline của điểm đến hoặc cơ quan địa phương trước khi khởi hành")
+        tips.append("Hỏi dân địa phương quán nào ngon, thường ngon hơn quán du lịch")
+    tips.append("Kiểm tra trước số điện thoại của điểm đến hoặc cơ quan địa phương trước khi khởi hành")
     return tips

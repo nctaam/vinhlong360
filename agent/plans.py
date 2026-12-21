@@ -106,7 +106,7 @@ async def add_plan(body: PlanBody, user=Depends(require_user), _csrf=Depends(req
             db._execute(conn, f"SELECT pg_advisory_xact_lock(hashtext({ph}))", (f"plan:{uid}",))
             cnt = db._fetchone(conn, f"SELECT COUNT(*) c FROM user_plans WHERE user_id = {ph}::uuid", (uid,))
             if cnt and int(db._row_to_dict(cnt)["c"]) >= MAX_PLANS:
-                raise HTTPException(400, f"Tối đa {MAX_PLANS} lịch trình. Hãy xoá bớt.")
+                raise HTTPException(400, f"Tối đa {MAX_PLANS} lịch trình. Hãy xóa bớt.")
             plan = _insert(conn, uid, body)
             return {"id": plan["id"], "saved": True, "plan": plan}
     return await asyncio.to_thread(_query)

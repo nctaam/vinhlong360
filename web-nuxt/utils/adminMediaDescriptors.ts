@@ -40,7 +40,7 @@ export function describeAdminRawMedia(input: {
   if (isCanonicalLegacyEntityImageUrl(url)) {
     return {
       url,
-      alt: `${name} — ảnh minh họa`,
+      alt: `${name}: ảnh minh họa`,
       source_class: 'ai-generated',
       source_kind: 'entity-editorial',
       disclosure_key: 'entity-ai',
@@ -60,7 +60,7 @@ export function describeAdminRawMedia(input: {
     : null
   return {
     url,
-    alt: `${name} — ảnh cần kiểm duyệt`,
+    alt: `${name}: ảnh cần kiểm duyệt`,
     source_class: 'user-uploaded',
     source_kind: 'post-ugc',
     disclosure_key: 'ugc-photo',

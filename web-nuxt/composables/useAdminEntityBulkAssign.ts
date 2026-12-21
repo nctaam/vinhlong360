@@ -48,7 +48,7 @@ export function useAdminEntityBulkAssign(options: UseAdminEntityBulkAssignOption
     const def = bulkFieldDef.value
     if (!def || !selected.value.size || bulkAssignBusy.value) return
     if (selected.value.size > 100) {
-      showToast('Tối đa 100 entity mỗi lần gán', 'error')
+      showToast('Tối đa 100 mục dữ liệu mỗi lần gán', 'error')
       return
     }
     let value: unknown = bulkValue.value

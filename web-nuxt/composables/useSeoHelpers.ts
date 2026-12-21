@@ -12,6 +12,7 @@ const DOMAIN_NAME = PROVINCE_CONFIG.identity.domain
 const CONTACT_EMAIL = PROVINCE_CONFIG.identity.contactEmail
 const PROVINCE_NAME = PROVINCE_CONFIG.identity.provinceName
 const PROVINCE_FULL_NAME = PROVINCE_CONFIG.identity.provinceFullName
+const PROVINCE_INLINE_NAME = `tỉnh ${PROVINCE_NAME}`
 const ISO_CODE = PROVINCE_CONFIG.identity.isoCode || 'VN'
 const CONTACT_PHONE = PROVINCE_CONFIG.identity.contactPhone || PROVINCE_EMERGENCY_HOTLINES[0]?.phone || ''
 const WARD_COUNT = PROVINCE_CONFIG.identity.wardCount
@@ -97,9 +98,30 @@ export function profileOgImage(images?: string[] | null, fallback = DEFAULT_OG):
 
 const SCRIPT_CLOSE_RE = /<\//g
 
+function isEmptyPlainObject(value: unknown): boolean {
+  return value !== null
+    && typeof value === 'object'
+    && !Array.isArray(value)
+    && Object.keys(value as Record<string, unknown>).length === 0
+}
+
 export function safeJsonLd(obj: unknown): string {
   const target = (obj && typeof obj === 'object' && 'value' in obj) ? (obj as { value: unknown }).value : obj
+  if (import.meta.client && !import.meta.test && (target == null || isEmptyPlainObject(target))) {
+    return ''
+  }
   return JSON.stringify(target).replace(SCRIPT_CLOSE_RE, '<\\/')
+}
+
+export function buildSeoMeta<T extends Record<string, any>>(meta: T): T & {
+  twitterTitle?: T['twitterTitle'] | T['ogTitle'] | T['title']
+  twitterDescription?: T['twitterDescription'] | T['ogDescription'] | T['description']
+} {
+  return {
+    ...meta,
+    twitterTitle: meta.twitterTitle ?? meta.ogTitle ?? meta.title,
+    twitterDescription: meta.twitterDescription ?? meta.ogDescription ?? meta.description,
+  }
 }
 
 export function canonicalUrl(path = '/') {
@@ -126,7 +148,9 @@ export interface FaqItem {
   a: string
 }
 
-export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.tourism?.length
+export const TOURISM_CATALOG_FAQS: FaqItem[] = import.meta.client && !import.meta.test
+  ? []
+  : (PROVINCE_CONFIG.seo?.faqs?.tourism?.length
   ? PROVINCE_CONFIG.seo.faqs.tourism.map(item => ({ q: item.q, a: item.a }))
   : [
       {
@@ -143,7 +167,9 @@ export const TOURISM_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.touri
       },
     ])
 
-export const PRODUCT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.product?.length
+export const PRODUCT_CATALOG_FAQS: FaqItem[] = import.meta.client && !import.meta.test
+  ? []
+  : (PROVINCE_CONFIG.seo?.faqs?.product?.length
   ? PROVINCE_CONFIG.seo.faqs.product.map(item => ({ q: item.q, a: item.a }))
   : [
       {
@@ -156,7 +182,9 @@ export const PRODUCT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.produ
       },
     ])
 
-export const STAY_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.stay?.length
+export const STAY_CATALOG_FAQS: FaqItem[] = import.meta.client && !import.meta.test
+  ? []
+  : (PROVINCE_CONFIG.seo?.faqs?.stay?.length
   ? PROVINCE_CONFIG.seo.faqs.stay.map(item => ({ q: item.q, a: item.a }))
   : [
       {
@@ -169,7 +197,9 @@ export const STAY_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.stay?.le
       },
     ])
 
-export const EVENT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.event?.length
+export const EVENT_CATALOG_FAQS: FaqItem[] = import.meta.client && !import.meta.test
+  ? []
+  : (PROVINCE_CONFIG.seo?.faqs?.event?.length
   ? PROVINCE_CONFIG.seo.faqs.event.map(item => ({ q: item.q, a: item.a }))
   : [
       {
@@ -183,6 +213,7 @@ export const EVENT_CATALOG_FAQS: FaqItem[] = (PROVINCE_CONFIG.seo?.faqs?.event?.
     ])
 
 export function buildFaqPageSchema(faqItems: FaqItem[], id?: string): Record<string, any> | null {
+  if (import.meta.client && !import.meta.test) return null
   if (!Array.isArray(faqItems) || faqItems.length === 0) return null
   return {
     '@type': 'FAQPage',
@@ -199,6 +230,7 @@ export function buildFaqPageSchema(faqItems: FaqItem[], id?: string): Record<str
 }
 
 export function buildSpeakableSpecification(cssSelectors: string[] = ['.lead', 'h1', '.desc-heading']): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   return {
     '@type': 'SpeakableSpecification',
     cssSelector: cssSelectors,
@@ -233,7 +265,9 @@ export function buildGeoMetaTags(
   ]
 }
 
-const WEBSITE_SCHEMA_NODE: Readonly<Record<string, any>> = Object.freeze({
+const WEBSITE_SCHEMA_NODE: Readonly<Record<string, any>> = import.meta.client && !import.meta.test
+  ? {}
+  : Object.freeze({
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
@@ -252,7 +286,9 @@ const WEBSITE_SCHEMA_NODE: Readonly<Record<string, any>> = Object.freeze({
   }),
 })
 
-const ORGANIZATION_SCHEMA_NODE: Readonly<Record<string, any>> = Object.freeze({
+const ORGANIZATION_SCHEMA_NODE: Readonly<Record<string, any>> = import.meta.client && !import.meta.test
+  ? {}
+  : Object.freeze({
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: BRAND_NAME,
@@ -286,19 +322,22 @@ const ORGANIZATION_SCHEMA_NODE: Readonly<Record<string, any>> = Object.freeze({
 })
 
 export function buildWebSiteSchema(): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   return WEBSITE_SCHEMA_NODE
 }
 
 export function buildOrganizationSchema(): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   return ORGANIZATION_SCHEMA_NODE
 }
 
 export function buildDatasetSchema(): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   return {
     '@type': 'Dataset',
     '@id': `${SITE_URL}/#dataset`,
-    name: `Cơ sở dữ liệu du lịch, di sản, ẩm thực và sản phẩm OCOP ${PROVINCE_FULL_NAME}`,
-    description: `Tập dữ liệu cấu trúc mở về điểm đến, di tích, làng nghề, ẩm thực, sản phẩm OCOP, lộ trình và ${PROVINCE_CONFIG.identity.wardCount} xã/phường tại ${PROVINCE_FULL_NAME}.`,
+    name: `Cơ sở dữ liệu du lịch, di sản, ẩm thực và sản phẩm OCOP ${PROVINCE_INLINE_NAME}`,
+    description: `Tập dữ liệu cấu trúc mở về điểm đến, di tích, làng nghề, ẩm thực, sản phẩm OCOP, lộ trình và ${PROVINCE_CONFIG.identity.wardCount} xã/phường tại ${PROVINCE_INLINE_NAME}.`,
     url: `${SITE_URL}/`,
     inLanguage: 'vi-VN',
     version: '2026.1',
@@ -340,6 +379,7 @@ export function buildDatasetSchema(): Record<string, any> {
 }
 
 export function buildUnifiedSchemaGraph(nodes: Array<Record<string, any> | null | undefined>): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   return {
     '@context': 'https://schema.org',
     '@graph': nodes.filter(Boolean),
@@ -378,7 +418,7 @@ const FREE_FEE_RE = /miễn phí|free|không mất phí|0\s*đ/i
 const PRICE_NON_DIGIT_RE = /[^\d]/g
 const PRICE_RANGE_SCHEMA_TYPES = new Set(['LocalBusiness', 'LodgingBusiness', 'FoodEstablishment', 'Restaurant', 'CafeOrCoffeeShop'])
 
-export const TYPE_TO_SCHEMA: Record<string, string> = {
+const TYPE_TO_SCHEMA: Record<string, string> = {
   product: 'Product',
   drink: 'Product',
   accommodation: 'LodgingBusiness',
@@ -431,6 +471,7 @@ function extractEntitySourceCitations(entity: Entity): Array<{ title?: string; u
 }
 
 export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions): Record<string, any> | null {
+  if (import.meta.client && !import.meta.test) return null
   const e = options.entity
   if (!e) return null
 
@@ -441,7 +482,8 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   const typeBreadcrumbUrl = options.typeBreadcrumbUrl || '/du-lich'
   const isPerson = ldType === 'Person' || e.type === 'person'
   const isRecipe = ldType === 'Recipe'
-  const isNonPlaceSchema = isPerson || isRecipe
+  const isProduct = ldType === 'Product'
+  const isNonPlaceSchema = isPerson || isRecipe || isProduct
 
   const postalAddress: Record<string, unknown> = {
     '@type': 'PostalAddress',
@@ -538,6 +580,16 @@ export function buildEntityDetailSchemaGraph(options: EntityDetailSchemaOptions)
   if (ldType === 'Recipe') {
     const cuisine = e.attributes?.specialty || e.attributes?.food_type || `Ẩm thực ${PROVINCE_NAME}`
     ld.recipeCuisine = cuisine
+    const rawIngredients = e.attributes?.ingredients
+    if (Array.isArray(rawIngredients) && rawIngredients.length) {
+      ld.recipeIngredient = rawIngredients.map((item: unknown) => String(item).trim()).filter(Boolean)
+    } else if (typeof rawIngredients === 'string' && rawIngredients.trim()) {
+      ld.recipeIngredient = rawIngredients.split(/[,;]/).map(s => s.trim()).filter(Boolean)
+    }
+    const rawInstructions = e.attributes?.instructions || e.attributes?.preparation || e.attributes?.how_to_eat
+    if (typeof rawInstructions === 'string' && rawInstructions.trim()) {
+      ld.recipeInstructions = rawInstructions.trim()
+    }
   }
   if (ldType === 'LodgingBusiness') {
     if (e.attributes?.checkin || e.attributes?.check_in) ld.checkinTime = e.attributes?.checkin || e.attributes?.check_in
@@ -669,6 +721,7 @@ export interface HomeSchemaOptions {
 }
 
 export function buildHomeSchemaGraph(options?: HomeSchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const webpageNode = {
     '@type': 'WebPage',
     '@id': `${SITE_URL}/#webpage`,
@@ -789,6 +842,7 @@ export interface PostDetailSchemaOptions {
 }
 
 export function buildPostDetailSchemaGraph(options: PostDetailSchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const p = options.post
   const postId = String(p.id)
   const postUrl = canonicalUrl(`/bai-viet/${encodeURIComponent(postId)}`)
@@ -917,6 +971,7 @@ export interface ItineraryDetailSchemaOptions {
 }
 
 export function buildItineraryDetailSchemaGraph(options: ItineraryDetailSchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const it = options.itinerary
   const itTitle = options.itineraryTitle
   const itDesc = options.itineraryDesc || it.summary || it.description || ''
@@ -1019,9 +1074,10 @@ export interface DirectorySchemaOptions {
 }
 
 export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const dirUrl = options.dirUrl || canonicalUrl('/danh-ba')
   const dirTitle = options.dirTitle || `Danh bạ hành chính | ${BRAND_NAME}`
-  const dirDesc = options.dirDesc || `Danh bạ ${WARD_COUNT} xã/phường, cơ quan hành chính ${PROVINCE_FULL_NAME.toLowerCase()} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}).`
+  const dirDesc = options.dirDesc || `Danh bạ ${WARD_COUNT} xã/phường, cơ quan hành chính ${PROVINCE_INLINE_NAME} hợp nhất (${AREA_COUNT} vùng trước ${MERGED_DATE}).`
   const total = options.totalWards || WARD_COUNT
 
   const webpageNode: Record<string, any> = {
@@ -1096,7 +1152,7 @@ export function buildDirectorySchemaGraph(options: DirectorySchemaOptions = {}):
   const faqItems: FaqItem[] = [
     {
       q: `Danh bạ hành chính ${BRAND_NAME} gồm những đơn vị nào?`,
-      a: `Danh bạ tra cứu gồm ${WARD_COUNT} xã, phường thuộc ${PROVINCE_FULL_NAME.toLowerCase()} hợp nhất từ ${AREA_COUNT} khu vực (${AREA_NAMES_SUMMARY}) trước tháng ${MERGED_DATE}.`,
+      a: `Danh bạ tra cứu gồm ${WARD_COUNT} xã, phường thuộc ${PROVINCE_INLINE_NAME} hợp nhất từ ${AREA_COUNT} khu vực (${AREA_NAMES_SUMMARY}) trước tháng ${MERGED_DATE}.`,
     },
     {
       q: 'Làm thế nào để tra cứu số điện thoại UBND và Công an xã/phường?',
@@ -1145,6 +1201,7 @@ export interface NewsArticleSchemaOptions {
 }
 
 export function buildNewsArticleSchemaGraph(options: NewsArticleSchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const a = options.article
   const articleUrl = options.canonicalUrl || a.url || canonicalUrl(`/tin-tuc/${a.id || ''}`)
   const title = a.headline || a.title
@@ -1228,6 +1285,7 @@ export interface AboutPageSchemaOptions {
 }
 
 export function buildAboutPageSchemaGraph(options: AboutPageSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/gioi-thieu')
   const title = options.title || `Giới thiệu về ${BRAND_NAME}`
   const desc = options.description || `Về ${BRAND_NAME}: Sứ mệnh, văn hóa, con người và phương pháp biên tập cổng du lịch ${PROVINCE_NAME}.`
@@ -1266,6 +1324,7 @@ export interface ContactPageSchemaOptions {
 }
 
 export function buildContactPageSchemaGraph(options: ContactPageSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/lien-he')
   const title = options.title || `Liên hệ ${BRAND_NAME}`
   const desc = options.description || `Liên hệ ${DOMAIN_NAME}: yêu cầu sửa thông tin, hợp tác quảng bá, đăng ký quản lý trang.`
@@ -1312,10 +1371,11 @@ export interface CatalogDirectorySchemaOptions {
 }
 
 export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/dia-diem')
   const total = options.total || 0
   const title = `Danh bạ địa điểm du lịch và văn hóa ${PROVINCE_NAME}`
-  const desc = `Toàn bộ điểm đến, đặc sản OCOP, làng nghề, lưu trú và di tích lịch sử ${PROVINCE_FULL_NAME.toLowerCase()}. Lọc theo ${AREA_COUNT} vùng và loại hình.`
+  const desc = `Toàn bộ điểm đến, đặc sản OCOP, làng nghề, lưu trú và di tích lịch sử ${PROVINCE_INLINE_NAME}. Lọc theo ${AREA_COUNT} vùng và loại hình.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1328,7 +1388,7 @@ export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchema
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     about: {
       '@type': 'Thing',
-      name: `Địa điểm du lịch và đặc sản ${PROVINCE_FULL_NAME.toLowerCase()}`,
+      name: `Địa điểm du lịch và đặc sản ${PROVINCE_INLINE_NAME}`,
     },
     speakable: buildSpeakableSpecification(['.catalog-hero-inner h1', '.catalog-hero-inner p', '.almanac-stats', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek']),
   }
@@ -1360,7 +1420,7 @@ export function buildCatalogDirectorySchemaGraph(options: CatalogDirectorySchema
   const faqItems = [
     {
       q: `Danh bạ địa điểm ${BRAND_DISPLAY} bao gồm những danh mục nào?`,
-      a: `Danh bạ tổng hợp đầy đủ các điểm tham quan sinh thái, di tích lịch sử văn hóa, homestay nhà vườn, quán ăn đặc sản và cơ sở OCOP trên địa bàn toàn ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+      a: `Danh bạ tổng hợp đầy đủ các điểm tham quan sinh thái, di tích lịch sử văn hóa, homestay nhà vườn, quán ăn đặc sản và cơ sở OCOP trên địa bàn toàn ${PROVINCE_INLINE_NAME}.`,
     },
     {
       q: 'Làm thế nào để lọc điểm đến theo khu vực hành chính hoặc khoảng cách?',
@@ -1391,6 +1451,7 @@ export interface GuideSchemaOptions {
 }
 
 export function buildGuideSchemaGraph(options: GuideSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/huong-dan')
   const title = options.title || `Hướng dẫn sử dụng ${BRAND_NAME}`
   const desc = options.description || `Cẩm nang đầy đủ mọi tính năng trên ${BRAND_NAME}: tìm kiếm, bản đồ, tạo lịch trình, cộng đồng, điểm thưởng và xử lý sự cố.`
@@ -1456,6 +1517,7 @@ export interface LeaderboardSchemaOptions {
 }
 
 export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/bang-xep-hang')
   const title = options.title || 'Thành viên tích cực: Bảng xếp hạng'
   const desc = options.description || `Bảng xếp hạng thành viên đóng góp tích cực nhất cộng đồng ${BRAND_NAME}: đánh giá, bài viết, ảnh và lượt theo dõi.`
@@ -1511,7 +1573,7 @@ export function buildLeaderboardSchemaGraph(options: LeaderboardSchemaOptions = 
       a: 'Bảng xếp hạng được cập nhật liên tục theo thời gian thực khi các hoạt động đánh giá và bài viết được hệ thống kiểm duyệt và ghi nhận thành công.',
     },
     {
-      q: 'Làm thế nào để xuất hiện trên bục vinh danh Top 3 thành viên tích cực?',
+      q: 'Làm thế nào để xuất hiện trên bục vinh danh 3 thành viên tích cực?',
       a: 'Thành viên cần duy trì các đóng góp chất lượng và đều đặn ở nhiều danh mục (đánh giá, bài viết, ảnh chụp thực tế) để tích lũy điểm danh tiếng trong tuần, tháng hoặc toàn thời gian.',
     },
   ]
@@ -1536,6 +1598,7 @@ export interface MemberGuideSchemaOptions {
 }
 
 export function buildMemberGuideSchemaGraph(options: MemberGuideSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/huong-dan-thanh-vien')
   const title = options.title || 'Hướng dẫn thành viên: Hệ thống cấp bậc và điểm danh tiếng'
   const desc = options.description || `Tìm hiểu cách tính điểm danh tiếng, cấp bậc thành viên và huy hiệu trên cộng đồng ${BRAND_NAME}.`
@@ -1593,6 +1656,7 @@ export interface LegalDocumentSchemaOptions {
 }
 
 export function buildPrivacyPolicySchemaGraph(options: LegalDocumentSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/chinh-sach-bao-mat')
   const title = options.title || 'Chính sách bảo mật'
   const desc = options.description || `Chính sách bảo mật và quyền riêng tư dữ liệu trên ${BRAND_NAME}.`
@@ -1637,6 +1701,7 @@ export function buildPrivacyPolicySchemaGraph(options: LegalDocumentSchemaOption
 }
 
 export function buildTermsOfServiceSchemaGraph(options: LegalDocumentSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/dieu-khoan-su-dung')
   const title = options.title || 'Điều khoản sử dụng'
   const desc = options.description || `Điều khoản sử dụng và quy định dịch vụ trên ${BRAND_NAME}.`
@@ -1695,9 +1760,10 @@ export interface InterestCategorySchemaOptions {
 }
 
 export function buildInterestCategorySchemaGraph(options: InterestCategorySchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl(`/kham-pha/${encodeURIComponent(options.interestKey)}`)
   const title = options.title || `Chuyên mục ${PROVINCE_NAME}`
-  const desc = options.description || `Danh mục du lịch, ẩm thực và văn hóa ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = options.description || `Danh mục du lịch, ẩm thực và văn hóa ${PROVINCE_INLINE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1731,7 +1797,7 @@ export function buildInterestCategorySchemaGraph(options: InterestCategorySchema
   const defaultFaqs = [
     {
       q: `Chuyên mục ${title} trên ${BRAND_NAME} gồm những nội dung gì?`,
-      a: `Chuyên mục tổng hợp các địa điểm, hoạt động văn hóa, ẩm thực và đặc sản tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+      a: `Chuyên mục tổng hợp các địa điểm, hoạt động văn hóa, ẩm thực và đặc sản tại ${PROVINCE_INLINE_NAME}.`,
     },
     {
       q: 'Làm thế nào để lọc kết quả theo vùng hoặc loại hình?',
@@ -1767,6 +1833,7 @@ export interface SeasonalitySchemaOptions {
 }
 
 export function buildSeasonalitySchemaGraph(options: SeasonalitySchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const m = options.currentMonth || options.month || 1
   const pageUrl = options.canonicalUrl || canonicalUrl('/theo-mua')
   const title = `Tháng ${m}: đi đâu, ăn gì ở ${PROVINCE_NAME}, lịch mùa vụ nông sản và sông nước`
@@ -1864,10 +1931,11 @@ export interface FestivalEventSchemaOptions {
 }
 
 export function buildFestivalEventSchemaGraph(options: FestivalEventSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/le-hoi')
   const total = options.totalCount ?? (options.events?.length || 0)
   const title = `Lễ hội truyền thống ${PROVINCE_NAME}: Di sản văn hóa và lễ hội địa phương`
-  const desc = `Lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = `Lễ hội đình miếu truyền thống, nghi lễ dân gian và sinh hoạt văn hóa cộng đồng tại ${PROVINCE_INLINE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1980,10 +2048,11 @@ export interface OcopLedgerSchemaOptions {
 }
 
 export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/ocop')
   const total = options.totalCount ?? (options.items?.length || 0)
   const title = `Sản phẩm OCOP ${PROVINCE_NAME}: Danh mục đặc sản đạt chuẩn`
-  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_FULL_NAME.toLowerCase()} xếp hạng 3 đến 5 sao: nông sản sạch, thủ công mỹ nghệ và ẩm thực địa phương kiểm định chất lượng cao.`
+  const desc = `Chương trình Mỗi xã một sản phẩm (OCOP) ${PROVINCE_INLINE_NAME} xếp hạng 3 đến 5 sao: nông sản sạch, thủ công mỹ nghệ và ẩm thực địa phương kiểm định chất lượng cao.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -1996,7 +2065,7 @@ export function buildOcopLedgerSchemaGraph(options: OcopLedgerSchemaOptions = {}
     about: {
       '@type': 'Thing',
       name: 'Chương trình Mỗi xã một sản phẩm (OCOP)',
-      description: `Chương trình phát triển kinh tế nông thôn nâng cao giá trị đặc sản địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+      description: `Chương trình phát triển kinh tế nông thôn nâng cao giá trị đặc sản địa phương ${PROVINCE_INLINE_NAME}.`,
     },
     speakable: buildSpeakableSpecification([
       '.catalog-hero h1',
@@ -2092,12 +2161,13 @@ export interface ProductCatalogSchemaOptions {
 }
 
 export function buildProductCatalogSchemaGraph(options: ProductCatalogSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const items = options.items || options.products || []
   const pageUrl = options.canonicalUrl || canonicalUrl('/san-pham')
   const total = options.totalCount ?? items.length
   const month = options.currentMonth || new Date().getMonth() + 1
   const title = `Đặc sản và sản phẩm ${PROVINCE_NAME}: Sản phẩm nổi bật tháng ${month}`
-  const desc = `Trái cây nhiệt đới chính vụ, nông sản đạt chuẩn, đặc sản OCOP và quà quê địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = `Trái cây nhiệt đới chính vụ, nông sản đạt chuẩn, đặc sản OCOP và quà quê địa phương ${PROVINCE_INLINE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -2189,10 +2259,11 @@ export interface RoutesCatalogSchemaOptions {
 }
 
 export function buildRoutesCatalogSchemaGraph(options: RoutesCatalogSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/tuyen-duong')
   const total = options.totalCount ?? (options.routes?.length || 0)
   const title = `Tuyến đường gợi ý ${PROVINCE_NAME}: Lộ trình du lịch miệt vườn và sông nước`
-  const desc = `Các tuyến đường du lịch tự túc bằng xe máy và ô tô kết nối các điểm di sản và sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = `Các tuyến đường du lịch tự túc bằng xe máy và ô tô kết nối các điểm di sản và sinh thái tại ${PROVINCE_INLINE_NAME}.`
 
   const webpageNode = {
     '@type': 'CollectionPage',
@@ -2314,6 +2385,7 @@ export interface ContemporaryEventSchemaOptions {
 }
 
 export function buildContemporaryEventSchemaGraph(options: ContemporaryEventSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/su-kien')
   const total = options.totalCount ?? (options.events?.length || 0)
   const title = `Sự kiện và hội chợ ${PROVINCE_NAME}: Sinh hoạt văn hóa và xúc tiến thương mại`
@@ -2414,6 +2486,7 @@ export interface TourismCatalogSchemaOptions {
 }
 
 export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/du-lich')
   const total = options.totalCount ?? (options.items?.length || 0)
   const title = `Du lịch ${PROVINCE_NAME}: Danh mục điểm đến ${AREA_COUNT} vùng sông nước`
@@ -2430,7 +2503,7 @@ export function buildTourismCatalogSchemaGraph(options: TourismCatalogSchemaOpti
     about: {
       '@type': 'TouristDestination',
       name: `Điểm đến du lịch ${PROVINCE_NAME}`,
-      description: `Du lịch sinh thái, di sản làng nghề và miệt vườn ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+      description: `Du lịch sinh thái, di sản làng nghề và miệt vườn ${PROVINCE_INLINE_NAME}.`,
       geo: { '@type': 'GeoShape', box: SPATIAL_BOX },
     },
     speakable: buildSpeakableSpecification([
@@ -2510,6 +2583,7 @@ export interface StayCatalogSchemaOptions {
  * CollectionPage + LodgingBusiness/BedAndBreakfast ItemList + BreadcrumbList + GeoShape + FAQPage
  */
 export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/luu-tru')
   const total = options.totalCount ?? options.items.length
 
@@ -2517,8 +2591,8 @@ export function buildStayCatalogSchemaGraph(options: StayCatalogSchemaOptions): 
     '@type': 'CollectionPage',
     '@id': `${pageUrl}#collection`,
     url: pageUrl,
-    name: `Lưu trú ${PROVINCE_FULL_NAME}`,
-    description: `Hệ thống homestay miệt vườn, khách sạn trung tâm và khu nghỉ dưỡng sinh thái tại ${PROVINCE_FULL_NAME.toLowerCase()}.`,
+    name: `Lưu trú ${PROVINCE_INLINE_NAME}`,
+    description: `Hệ thống homestay miệt vườn, khách sạn trung tâm và khu nghỉ dưỡng sinh thái tại ${PROVINCE_INLINE_NAME}.`,
     inLanguage: 'vi-VN',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
@@ -2631,11 +2705,12 @@ export interface CuisineCatalogSchemaOptions {
 }
 
 export function buildCuisineCatalogSchemaGraph(options: CuisineCatalogSchemaOptions = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = options.canonicalUrl || canonicalUrl('/am-thuc')
   const items = options.items || []
   const total = options.totalCount ?? items.length
   const title = `Ẩm thực ${PROVINCE_NAME}: Đặc sản và món ngon địa phương`
-  const desc = PROVINCE_CONFIG.home.culinaryTrail.subtitle || `Món ngon và đặc sản địa phương ${PROVINCE_FULL_NAME.toLowerCase()}.`
+  const desc = PROVINCE_CONFIG.home.culinaryTrail.subtitle || `Món ngon và đặc sản địa phương ${PROVINCE_INLINE_NAME}.`
 
   const webpageNode: Record<string, any> = {
     '@type': 'CollectionPage',
@@ -2649,7 +2724,7 @@ export function buildCuisineCatalogSchemaGraph(options: CuisineCatalogSchemaOpti
     mainEntity: { '@id': `${pageUrl}#items` },
     about: {
       '@type': 'Thing',
-      name: `Ẩm thực và đặc sản ${PROVINCE_FULL_NAME.toLowerCase()}`,
+      name: `Ẩm thực và đặc sản ${PROVINCE_INLINE_NAME}`,
       description: desc,
     },
     spatialCoverage: {
@@ -2711,8 +2786,9 @@ export function buildMapPageSchemaGraph(options: {
   description?: string
   spatialBox?: string
 } = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = canonicalUrl('/ban-do')
-  const desc = options.description || `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+  const desc = options.description || `Bản đồ và danh sách địa chỉ điểm du lịch, đặc sản, lưu trú, làng nghề tại ${PROVINCE_INLINE_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
 
   const webpageNode: Record<string, any> = {
     '@type': 'WebPage',
@@ -2763,9 +2839,10 @@ export function buildCommunityPageSchemaGraph(options: {
   description?: string
   speakableSelectors?: string[]
 } = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = canonicalUrl('/cong-dong')
   const title = options.title || `Cộng đồng ${BRAND_NAME}`
-  const desc = options.description || `Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+  const desc = options.description || `Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho ${PROVINCE_INLINE_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
 
   const collectionNode: Record<string, any> = {
     '@type': 'CollectionPage',
@@ -2801,6 +2878,7 @@ export function buildSearchPageSchemaGraph(options: {
   description?: string
   searchActionTarget?: { '@type': 'EntryPoint'; urlTemplate: string }
 } = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = canonicalUrl('/tim-kiem')
   const q = (options.query || '').trim()
   const title = options.title || (q ? `"${q}" | Tìm kiếm | ${BRAND_NAME}` : `Tìm kiếm | ${BRAND_NAME}`)
@@ -2851,6 +2929,7 @@ export function buildLunarCalendarSchemaGraph(options: {
   yearMin: number
   yearMax: number
 }): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = canonicalUrl('/lich-van-nien')
   const webpageNode: Record<string, any> = {
     '@type': 'WebPage',
@@ -2916,6 +2995,7 @@ export function buildAreaHubSchemaGraph(options: {
   faqs?: FaqItem[]
   coords?: [number, number] | null
 }): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = canonicalUrl(`/khu-vuc/${options.areaKey}`)
   const adminNode: Record<string, any> = {
     '@type': 'AdministrativeArea',
@@ -2989,9 +3069,10 @@ export function buildAreaHubSchemaGraph(options: {
 export function buildItineraryCatalogSchemaGraph(options: {
   items?: Array<{ id?: string; title?: string; name?: string }>
 } = {}): Record<string, any> {
+  if (import.meta.client && !import.meta.test) return {}
   const pageUrl = canonicalUrl('/lich-trinh')
   const items = options.items || []
-  const desc = `Tuyến tham quan ${PROVINCE_FULL_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}) được thiết kế sẵn.`
+  const desc = `Tuyến tham quan ${PROVINCE_INLINE_NAME} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}) được thiết kế sẵn.`
 
   const collectionNode: Record<string, any> = {
     '@type': 'CollectionPage',

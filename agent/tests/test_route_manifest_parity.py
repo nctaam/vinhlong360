@@ -85,6 +85,12 @@ REVIEWED_NUXT_EXACT_SELECTORS = frozenset(
         "= /sitemap.xml",
         "= /sitemap-index.xml",
         "= /sitemap-media.xml",
+        "= /sw.js",
+        "= /css/admin-bundle.css",
+        "= /manifest.json",
+        "= /llms.txt",
+        "= /llms-full.txt",
+        "@node",
     }
 )
 REVIEWED_NUXT_CATCHALL_SENSITIVE_PREFIXES = frozenset(

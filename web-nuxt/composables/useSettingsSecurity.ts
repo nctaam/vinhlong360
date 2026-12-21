@@ -324,10 +324,10 @@ export function useSettingsSecurity(options: UseSettingsSecurityOptions = {}) {
     try {
       await $fetch(`/auth/trusted-devices/${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders() })
       trustedDevices.value = trustedDevices.value.filter(d => d.id !== id)
-      showToast('Đã xoá thiết bị', 'success')
+      showToast('Đã xóa thiết bị', 'success')
     } catch (e: unknown) {
       if (getStatusCode(e) === 401) { handleSessionExpired(); return }
-      showToast('Không thể xoá thiết bị', 'error')
+      showToast('Không thể xóa thiết bị', 'error')
     } finally {
       removingDeviceIds.delete(id)
     }

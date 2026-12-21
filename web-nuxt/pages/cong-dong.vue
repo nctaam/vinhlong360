@@ -4,7 +4,7 @@
 
     <header class="catalog-head">
       <h1>{{ pc('hero_title', `Cộng đồng ${PROVINCE_CONFIG.identity.provinceName}`) }}</h1>
-      <p>Chia sẻ trải nghiệm du lịch, đánh giá địa điểm và đặc sản tại {{ PROVINCE_CONFIG.identity.provinceFullName }}.</p>
+      <p>Chia sẻ trải nghiệm du lịch, đánh giá địa điểm và đặc sản tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
     </header>
 
     <div class="threads-layout">
@@ -805,7 +805,7 @@ onUnmounted(() => {
 })
 
 const communityDesc = computed(() =>
-  pc('seo_description', `Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho ${PROVINCE_CONFIG.identity.provinceFullName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`)
+  pc('seo_description', `Bảng tin cộng đồng chia sẻ trải nghiệm du lịch, đánh giá và báo cáo dữ liệu cho tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`)
 )
 const communityTitle = computed(() => pc('seo_title', `Cộng đồng - ${PROVINCE_CONFIG.identity.brandName}`))
 

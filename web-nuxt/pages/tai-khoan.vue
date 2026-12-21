@@ -19,8 +19,7 @@
     <template v-else>
       <section class="cp-hero">
         <NuxtLink :to="profileUrl" class="cp-avatar-link" aria-label="Xem hồ sơ công khai">
-          <img v-if="profileData.avatar_url" :src="profileData.avatar_url" alt="" class="cp-avatar" width="80" height="80" loading="lazy" decoding="async" />
-          <span v-else class="cp-avatar-fallback"><AvatarPlaceholder :initial="initial" /></span>
+          <span class="cp-avatar-fallback"><AvatarPlaceholder :src="profileData.avatar_url || profileData.avatar" :initial="initial" alt="" /></span>
         </NuxtLink>
         <div class="cp-identity">
           <h1 class="cp-name">{{ displayName }}</h1>

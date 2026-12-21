@@ -101,6 +101,8 @@ function mountDefaultLayout() {
         SearchDrawer: true,
         LazySearchDrawer: true,
         OfflineTerroirPanel: true,
+        LazyOfflineTerroirPanel: true,
+        Teleport: { template: '<div><slot /></div>' },
         SearchAutocomplete: true,
         ShellPublicBottomNav: true,
         ShellPublicContextBar: { template: '<div data-public-context-line />' },
@@ -205,26 +207,22 @@ describe('UI foundation shell', () => {
   it('restores focus to the public mobile menu trigger after Escape', async () => {
     const wrapper = await mountDefaultLayout()
     wrappers.push(wrapper)
-    vi.useFakeTimers()
-    try {
-      const trigger = wrapper.get('button[aria-label="Mở danh mục"]')
-      ;(trigger.element as HTMLElement).focus()
-      await trigger.trigger('click')
-      await nextTick()
-      await nextTick()
 
-      expect(wrapper.get('#main-nav').classes()).toContain('open')
-      expect(wrapper.get('#main-nav').element.contains(document.activeElement)).toBe(true)
+    const trigger = wrapper.get('button[aria-label="Mở danh mục"]')
+    ;(trigger.element as HTMLElement).focus()
+    await trigger.trigger('click')
+    await nextTick()
+    await nextTick()
 
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-      await vi.advanceTimersByTimeAsync(250)
-      await nextTick()
+    expect(wrapper.get('#main-nav').classes()).toContain('open')
+    expect(wrapper.get('#main-nav').element.contains(document.activeElement)).toBe(true)
 
-      expect(wrapper.get('#main-nav').classes()).not.toContain('open')
-      expect(document.activeElement).toBe(trigger.element)
-    } finally {
-      vi.useRealTimers()
-    }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick()
+    await nextTick()
+
+    expect(wrapper.get('#main-nav').classes()).not.toContain('open')
+    expect(document.activeElement).toBe(trigger.element)
   })
 
   it('keeps the compact mobile login control accessible as a secondary action', async () => {
@@ -245,7 +243,7 @@ describe('UI foundation shell', () => {
     const settings: AdminNavItem = { id: 'settings', label: 'Cài đặt', to: '/admin/cai-dat', icon: 'settings', prefix: true }
     const products: AdminNavItem = {
       id: 'kind-product',
-      label: 'Sản phẩm & OCOP',
+      label: 'Sản phẩm và OCOP',
       to: { path: '/admin/entities', query: { kind: 'product' } },
       icon: 'fruit',
     }
@@ -260,7 +258,7 @@ describe('UI foundation shell', () => {
   it('provides four Admin workstreams and Vietnamese breadcrumb labels without emoji', () => {
     expect(ADMIN_NAV_GROUPS.map(group => group.id)).toEqual(['overview', 'content', 'community', 'system'])
     expect(resolveAdminPageLabel('/admin/cai-dat/seo')).toBe('Cài đặt trang')
-    expect(resolveAdminPageLabel('/admin/entities', 'product')).toBe('Sản phẩm & OCOP')
+    expect(resolveAdminPageLabel('/admin/entities', 'product')).toBe('Sản phẩm và OCOP')
     expect(resolveAdminPageLabel('/admin/kiem-duyet')).toBe('Kiểm duyệt')
     expect(resolveAdminPageLabel('/admin/entities', 'product')).not.toMatch(/\p{Extended_Pictographic}/u)
   })
@@ -349,7 +347,7 @@ describe('UI foundation shell', () => {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       await nextTick()
       await nextTick()
-      expect(drawer.classes()).not.toContain('mobile-open')
+      expect(wrapper.get('aside[aria-label="Menu quản trị"]').classes()).not.toContain('mobile-open')
       expect(document.body.style.overflow).toBe('')
       expect(document.activeElement).toBe(trigger.element)
     } finally {

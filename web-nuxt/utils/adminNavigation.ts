@@ -41,7 +41,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   },
   {
     id: 'content',
-    label: 'Nội dung & dữ liệu',
+    label: 'Nội dung và dữ liệu',
     items: [
       {
         id: 'entities-all',
@@ -61,7 +61,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   },
   {
     id: 'community',
-    label: 'Cộng đồng & tin cậy',
+    label: 'Cộng đồng và tin cậy',
     items: [
       { id: 'case-corrections', label: 'Yêu cầu sửa thông tin', to: '/admin/yeu-cau', icon: 'clipboard-check', scope: 'service.operator' },
       { id: 'moderation', label: 'Kiểm duyệt', to: '/admin/kiem-duyet', icon: 'shield-check', badge: 'moderation', scope: 'moderation.manager' },
@@ -74,7 +74,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     id: 'system',
     label: 'Hệ thống',
     items: [
-      { id: 'provisional', label: 'Duyệt & công cụ', to: '/admin/duyet-tu-hoc', icon: 'flask', badge: 'provisional', scope: 'content.editor' },
+      { id: 'provisional', label: 'Duyệt và công cụ', to: '/admin/duyet-tu-hoc', icon: 'flask', badge: 'provisional', scope: 'content.editor' },
       { id: 'knowledge-agent', label: 'Trợ lý tri thức AI', to: '/admin/ai', icon: 'bot', scope: 'ops.deploy' },
       { id: 'audit-log', label: 'Nhật ký', to: '/admin/nhat-ky', icon: 'file-text', scope: 'security.admin' },
       { id: 'settings', label: 'Cài đặt trang', to: '/admin/cai-dat', icon: 'settings', scope: 'settings.admin', prefix: true },
@@ -93,7 +93,7 @@ export const ADMIN_PAGE_LABELS: Record<string, string> = {
   '/admin/duyet-anh': 'Duyệt ảnh',
   '/admin/users': 'Thành viên',
   '/admin/bao-cao': 'Báo cáo',
-  '/admin/duyet-tu-hoc': 'Duyệt & công cụ',
+  '/admin/duyet-tu-hoc': 'Duyệt và công cụ',
   '/admin/ai': 'Trợ lý tri thức AI',
   '/admin/nhat-ky': 'Nhật ký',
   '/admin/media': 'Thư viện ảnh',

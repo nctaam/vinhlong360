@@ -34,6 +34,13 @@ img[loading="lazy"].loaded, img[loading="lazy"][complete] { opacity: 1; }
    sáng, không thêm token nào, và xoá luôn một màu cứng khỏi CSS. */
 ::placeholder { color: var(--muted); opacity: 1; }
 
+/* Hide native browser search cancel button so custom clear controls never duplicate × */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 /* ── Autofill override (prevent ugly yellow/blue browser autofill) ── */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -263,7 +270,7 @@ html[data-reduced-motion="true"] .page-leave-to {
   :root { --corner-shape: squircle; }
   .card, .sidebar-card, .stop-card, .toast, .confirm-dialog, [class*="skeleton"] { corner-shape: var(--corner-shape, round); }
   button:not(.btn-icon), input, textarea, select, .badge, .tag, .chip { corner-shape: var(--corner-shape, round); }
-  .pill, .avatar { corner-shape: round; }
+  .pill, .avatar, .theme-mode-control button, .scroll-top { corner-shape: round; }
 }
 
 /* ── Stat-icon color variants (admin dashboard + data pages) ── */
@@ -650,7 +657,7 @@ body.has-journey-bar .chat-fab {
 .chat-panel.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 .chat-panel-head { background: var(--color-action); color: var(--color-on-action); padding: var(--space-3) var(--space-4); display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
 .chat-panel-head h2, .chat-panel-head h3 { margin: 0; font-size: var(--text-base); line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; flex: 1; }
-.chat-panel-head .cp-close { background: none; border: none; color: var(--text-on-dark); font-size: 1.4rem; cursor: pointer; opacity: .8; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-control); transition: opacity .3s, background .3s; }
+.chat-panel-head .cp-close { background: none; border: none; color: var(--text-on-dark); font-size: 1.4rem; cursor: pointer; opacity: .8; width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-control); transition: opacity .3s, background .3s; }
 .chat-panel-head .cp-close:hover { opacity: 1; background: rgba(var(--white-rgb), .15); }
 .chat-panel-head .cp-close:active { transform: scale(.9); transition-duration: .08s; }
 .chat-panel-head .cp-close:focus-visible { outline: 2px solid var(--text-on-dark); outline-offset: 2px; }
@@ -678,7 +685,7 @@ body.has-journey-bar .chat-fab {
 .chat-panel-msgs .csuggestions button:active { transform: scale(.95); transition-duration: .08s; }
 .chat-panel-msgs .csuggestions button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .chat-panel-msgs .cmsg.assistant .csuggestions { justify-content: flex-start; margin-top: var(--space-2); gap: var(--space-1); padding: 0; }
-.chat-panel-msgs .cmsg.assistant .csuggestions button { padding: 3px 10px; font-size: var(--text-xs); opacity: .55; border-color: transparent; background: var(--cream); }
+.chat-panel-msgs .cmsg.assistant .csuggestions button { padding: var(--space-2) var(--space-3); min-height: 44px; font-size: var(--text-xs); opacity: .55; border-color: transparent; background: var(--cream); }
 .chat-panel-msgs .cmsg.assistant .csuggestions button:hover { opacity: 1; border-color: var(--color-action); }
 .chat-panel-msgs .cmsg.assistant .csuggestions button:disabled { opacity: 1; cursor: default; border-color: var(--color-action); background: var(--clay-50); }
 
@@ -686,10 +693,11 @@ body.has-journey-bar .chat-fab {
 .chat-panel-input input { flex: 1; min-width: 0; padding: var(--space-2) var(--space-3); border: .5px solid var(--border-input); border-radius: var(--radius-control); font-size: var(--text-sm); outline: none; transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out); }
 .chat-panel-input input:focus { border-color: var(--color-action); box-shadow: var(--focus-ring); }
 .chat-panel-input input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
-.chat-panel-input button { padding: 0 var(--space-4); border: none; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); cursor: pointer; height: 44px; min-height: 44px; box-sizing: border-box; transition: opacity .3s, transform .35s var(--ease-out-expo), background .3s; }
+.chat-panel-input button { padding: 0 var(--space-4); border: none; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); cursor: pointer; height: 44px; min-width: 44px; min-height: 44px; flex-shrink: 0; box-sizing: border-box; transition: opacity .3s, transform .35s var(--ease-out-expo), background .3s; }
 .chat-panel-input button:not(:disabled):hover { background: var(--color-action-hover); }
 .chat-panel-input button:not(:disabled):active { transform: scale(.93); transition-duration: .08s; }
-.chat-panel-input button:disabled { opacity: var(--opacity-disabled); }
+.chat-panel-input button:disabled { opacity: 1; cursor: not-allowed; background: var(--color-surface-subtle); color: var(--color-text-muted); border: 1px solid var(--color-border-strong); }
+.dark .chat-panel-input button:disabled { background: var(--color-surface-raised); color: var(--color-text-muted); border-color: var(--color-border-strong); }
 .chat-panel-input button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ── Social / Feed ── */
@@ -791,7 +799,6 @@ a.thread-author:hover { color: var(--color-action); }
 .planner-builder { min-width: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(260px, 4fr) minmax(220px, 3fr); gap: var(--space-5); align-items: start; }
 .builder-header { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-5); }
 .builder-title { flex: 1; min-width: 200px; font-weight: 700; font-size: 1.05rem; }
-.builder-actions { display: flex; gap: var(--space-2); }
 .builder-empty { padding: var(--space-10) var(--space-5); }
 
 .stop-list { display: flex; flex-direction: column; gap: 0; }
@@ -872,10 +879,6 @@ a.thread-author:hover { color: var(--color-action); }
 .stat-item span { font-size: var(--text-xs); color: var(--muted); }
 .profile-tabs { display: flex; gap: var(--space-2); margin: var(--space-5) 0 var(--space-4); border-bottom: .5px solid var(--line); padding-bottom: var(--space-3); }
 
-/* ── Journey / Trip Dashboard (Wave 12 Open Inline Hairline Item) ── */
-.js-item { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 0 0 var(--space-3); background: transparent; border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; box-shadow: none; font-size: var(--text-sm); }
-.js-item:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.js-emoji { font-size: var(--icon-md); }
 /* ── Hamburger toggle ── */
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: 44px; min-height: 44px; border-radius: var(--radius-control); transition: background .3s var(--ease-out); }
 .nav-toggle:hover { background: var(--bg-warm); }
@@ -1003,7 +1006,8 @@ a.thread-author:hover { color: var(--color-action); }
 .dark .hero-search:focus-within { border-color: var(--color-action); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .18); }
 .dark .profile-avatar-wrap { border-color: var(--card); box-shadow: 0 2px 12px rgba(var(--black-rgb), .3); }
 @media (max-width: 480px) {
-  .chat-panel { bottom: 0; left: 0; right: 0; width: auto; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+  .chat-panel { bottom: 0; left: 0; right: 0; width: auto; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); transform: translateY(16px); }
+  .chat-panel.show { transform: translateY(0); }
   .block { padding-top: var(--space-10); }
   .builder-title { min-width: auto; width: 100%; }
   .planner-picker { max-height: 300px; }
@@ -1067,7 +1071,7 @@ html[data-high-contrast="true"] :where(.card, .step-card, .route-card, .cross-ca
   a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 2px solid Highlight; }
   .topbar, .site-footer { border-bottom: 1px solid CanvasText; }
   .card, .step-card, .route-card, .sidebar-card, .stop-card, .saved-plan-item { border: 1px solid CanvasText; }
-  .transport-mode, .thread-menu, .js-item { border: 1px solid CanvasText; }
+  .transport-mode, .thread-menu { border: 1px solid CanvasText; }
   .thread-post { border-bottom: 1px solid CanvasText; }
   input, select, textarea { border: 1px solid ButtonBorder; }
   .see-all, .thread-act, .btn-icon-sm, .picker-item { border: 1px solid ButtonText; }

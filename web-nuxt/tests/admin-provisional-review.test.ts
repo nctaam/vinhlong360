@@ -135,7 +135,7 @@ describe('admin provisional review snapshot', () => {
 
     expect(wrapper.text()).toContain('0900000000')
     expect(mocks.showToast).toHaveBeenCalledWith(
-      'Dữ liệu đã thay đổi. Vui lòng xem lại snapshot mới trước khi duyệt.',
+      'Dữ liệu đã thay đổi. Vui lòng xem lại bản chụp dữ liệu mới trước khi duyệt.',
       'error',
     )
 

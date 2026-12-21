@@ -43,9 +43,9 @@ const fields = [
       { field: 'desc', label: 'Mô tả', input_type: 'textarea' },
     ],
   },
-  { key: 'cta_primary_label', label: 'Nút chính — nhãn', input_type: 'text' },
-  { key: 'cta_primary_to', label: 'Nút chính — liên kết', input_type: 'text' },
-  { key: 'cta_secondary_label', label: 'Nút phụ — nhãn', input_type: 'text' },
+  { key: 'cta_primary_label', label: 'Nút chính: nhãn', input_type: 'text' },
+  { key: 'cta_primary_to', label: 'Nút chính: liên kết', input_type: 'text' },
+  { key: 'cta_secondary_label', label: 'Nút phụ: nhãn', input_type: 'text' },
 ]
 
 async function reload() {

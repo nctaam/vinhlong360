@@ -271,9 +271,9 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       expect(src).toContain("e.key === 'j' || e.key === 'J'")
       expect(src).toContain("e.key === 'k' || e.key === 'K'")
 
-      // Subsystem integrations
-      expect(src).toContain('<OfflineTerroirPanel')
-      expect(src).toContain('<SearchDrawer')
+      // Subsystem integrations (lazy-loaded on demand in Wave v15)
+      expect(src).toContain('<LazyOfflineTerroirPanel')
+      expect(src).toContain('<LazySearchDrawer')
     })
   })
 
@@ -307,10 +307,12 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       const luuTru = readSource('pages/luu-tru.vue')
       const sanPham = readSource('pages/san-pham.vue')
 
-      expect(duLich).toContain('catalog-sticky-bar')
-      expect(amThuc).toContain('catalog-sticky-bar')
-      expect(luuTru).toContain('catalog-sticky-bar')
-      expect(sanPham).toContain('catalog-sticky-bar')
+      const shell = readSource('components/CatalogPageShell.vue')
+      expect(shell).toContain('catalog-sticky-bar')
+      expect(duLich).toContain('<CatalogPageShell')
+      expect(amThuc).toContain('<CatalogPageShell')
+      expect(luuTru).toContain('<CatalogPageShell')
+      expect(sanPham).toContain('<CatalogPageShell')
       expect(duLich).not.toContain('grid--asymmetric')
       expect(amThuc).not.toContain('grid--asymmetric')
       expect(luuTru).not.toContain('grid--asymmetric')

@@ -142,7 +142,7 @@ export function useAdminEntityAttributes() {
       advancedError.value = ''
       return { ok: true, data: parsed }
     } catch {
-      const errorMsg = 'JSON không hợp lệ — kiểm tra lại dấu ngoặc/nháy.'
+      const errorMsg = 'JSON không hợp lệ, kiểm tra lại dấu ngoặc/nháy.'
       advancedError.value = errorMsg
       return { ok: false, error: errorMsg }
     }

@@ -45,9 +45,9 @@
 .detail-cover.cat-accommodation { background: var(--cat-accommodation); }
 .detail-cover.cat-dish { background: var(--cat-dish); }
 
-/* Hero background image — blur-up fade-in */
-.dc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; cursor: pointer; transition: transform .6s var(--ease-out-expo), opacity .5s var(--ease-out-expo), filter .6s var(--ease-out-expo); opacity: 0; filter: blur(8px) saturate(1.2); transform-origin: 50% 42%; }
-.dc-bg.loaded { opacity: 1; filter: blur(0) saturate(1.04); }
+/* Hero background image — visible immediately on SSR for LCP */
+.dc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; cursor: pointer; transition: transform .6s var(--ease-out-expo), opacity .35s var(--ease-out-expo); opacity: 1; transform-origin: 50% 42%; }
+.dc-bg.loaded { opacity: 1; }
 .detail-cover:hover .dc-bg.loaded { transform: scale(1.03); }
 /* Cinematic dual-direction optical scrim: multi-stop exponential curve protects text contrast
    under direct 100,000 lux Mekong sunlight without muddying the upper photography frame. */
@@ -103,17 +103,20 @@
 }
 .detail-identity-bar .dc-actions { margin-top: 0; }
 .detail-photo-caption {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: var(--space-1);
   margin: 0;
+  padding-inline-end: var(--space-2);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   line-height: var(--leading-snug);
+  width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
 }
-.detail-photo-caption span { overflow-wrap: break-word; }
-.detail-photo-caption .dc-credit-icon { width: 13px; height: 13px; flex-shrink: 0; }
+.detail-photo-caption span { min-width: 0; flex: 1 1 auto; overflow-wrap: break-word; }
+.detail-photo-caption .dc-credit-icon { width: 13px; height: 13px; margin-top: 2px; flex-shrink: 0; }
 .dc-type-chip { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill, 999px); background: var(--color-surface-subtle); border: 1px solid var(--color-border); font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: var(--weight-bold); color: var(--color-text); min-height: 30px; white-space: nowrap; line-height: var(--leading-normal); }
 .dc-ocop-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill, 999px); background: color-mix(in srgb, var(--color-material-amber) 18%, var(--color-surface)); border: 1px solid color-mix(in srgb, var(--color-material-amber) 42%, var(--color-border)); font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: .02em; color: var(--color-text); min-height: 30px; white-space: nowrap; line-height: var(--leading-normal); }
 .dc-heritage-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill, 999px); background: color-mix(in srgb, var(--color-material-clay) 14%, var(--color-surface)); border: 1px solid color-mix(in srgb, var(--color-material-clay) 38%, var(--color-border)); font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: .02em; color: var(--color-text); min-height: 30px; white-space: normal; max-width: 100%; overflow-wrap: break-word; line-height: var(--leading-snug); }
@@ -701,21 +704,7 @@
   .smart-pair-card, .smart-pair-card:active, .smart-pairing-cta, .smart-pairing-cta:active { transition: none; transform: none; }
 }
 
-/* ── Cover-story hero layer (Wave 2): dateline eyebrow + hook + phù-sa no-photo hero ── */
-.detail-cover .dc-eyebrow {
-  display: inline-block; margin-bottom: var(--space-2);
-  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700;
-  line-height: 1.4; letter-spacing: .12em; text-transform: uppercase;
-  color: rgba(var(--white-rgb), .92); padding-bottom: 4px;
-  border-bottom: 1px solid rgba(var(--white-rgb), .38);
-}
-.detail-cover .dc-hook {
-  margin: var(--space-2) 0 var(--space-1); max-width: 42ch;
-  font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-medium);
-  font-size: var(--text-base); line-height: 1.45; color: rgba(var(--white-rgb), .95);
-  text-shadow: var(--shadow-text);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
+/* ── Cover-story hero layer (Wave 2): phù-sa no-photo hero ── */
 /* No-photo entities: the per-entity gradient (inline bg) fills the hero */
 .detail-cover:not(.has-cover-img) { background-size: cover; background-position: center; }
 .detail-cover:not(.has-cover-img) .dc-inner { position: relative; z-index: 2; }
@@ -780,7 +769,7 @@
 }
 .dc-motif svg { width: 100%; height: auto; display: block; }
 @media (max-width: 640px) {
-  .detail-cover .dc-hook { font-size: var(--text-base); max-width: 100%; }
+  .detail-identity-bar { padding-inline: var(--space-1); }
   .dc-motif { width: 56%; opacity: .3; }
 }
 

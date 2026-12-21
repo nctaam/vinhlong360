@@ -224,21 +224,6 @@ const sections = computed(() => guideData.value?.sections || [])
 const troubleshooting = computed(() => guideData.value?.troubleshooting || [])
 
 const updatedDate = '26/06/2026'
-
-const guideAeoEntries = [
-  {
-    heading: 'Khám phá và lưu điểm không cần đăng ký',
-    text: 'Du khách tự do tra cứu danh bạ địa điểm, xem chỉ đường, mùa vụ và lưu danh sách yêu thích trực tiếp vào trình duyệt cá nhân.',
-  },
-  {
-    heading: 'Công cụ lập lịch trình tham quan',
-    text: 'Tự động tính khoảng cách, gợi ý điểm dừng theo tuyến sông Tiền, sông Hậu và tích hợp bản đồ vệ tinh thời gian thực.',
-  },
-  {
-    heading: 'Đóng góp và nâng hạng thành viên',
-    text: 'Chia sẻ đánh giá chân thực, báo sai thông tin để tích lũy điểm danh tiếng và nhận các huy hiệu danh dự từ cộng đồng.',
-  },
-]
 const search = ref('')
 const activeId = ref('')
 
@@ -314,18 +299,13 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
-const coreGuideFaqs = computed(() => {
-  const items = sections.value.flatMap(s => s.faqs ?? [])
-  return items.length ? items : guideAeoEntries.map(e => ({ q: e.heading, a: e.text }))
-})
-
-// Schema.org unified @graph: WebPage, Organization, WebSite, FAQPage (no BreadcrumbList duplicate)
+// Schema.org unified @graph: WebPage, Organization, WebSite (no hidden FAQPage)
 const guideSchema = computed(() =>
-  buildGuideSchemaGraph({
+  omitGraphFaq(buildGuideSchemaGraph({
     title: 'Hướng dẫn sử dụng Vĩnh Long 360',
     description: 'Hướng dẫn đầy đủ cách sử dụng Vĩnh Long 360: tìm kiếm, bản đồ, lịch trình, cộng đồng, hỏi đáp nhanh, cài đặt tài khoản và nhiều tính năng khác.',
-    faqs: coreGuideFaqs.value,
-  }),
+    faqs: [],
+  })),
 )
 
 useHead({

@@ -63,3 +63,53 @@ def test_entity_jsonld_omits_hidden_faq_and_filters_missing_images(monkeypatch) 
     ]
     assert not any("khong-ton-tai-v13.webp" in u for u in image_urls)
     assert any(u == f"{cfg.site_url}/img/entities/lo-gach-mang-thit.webp" for u in image_urls)
+
+
+def test_product_jsonld_excludes_place_fields_and_keeps_ocop_metadata() -> None:
+    by_id = {
+        "xa-binh-minh": {"id": "xa-binh-minh", "type": "place", "name": "Phường Bình Minh", "area": "vinh-long"},
+    }
+    entity = {
+        "id": "buoi-nam-roi-v15",
+        "type": "product",
+        "name": "Bưởi Năm Roi Bình Minh",
+        "summary": "Trái cây đặc sản đạt chuẩn OCOP.",
+        "placeId": "xa-binh-minh",
+        "coordinates": [10.07, 105.82],
+        "attributes": {
+            "address": "Bình Minh, Vĩnh Long",
+            "phone": "02703888999",
+            "opening_hours": "07:00-17:00",
+            "ocop_stars": 5,
+            "category": "Trái cây đặc sản",
+        },
+    }
+    ld = seo.build_entity_jsonld(entity, by_id)
+    assert ld["@type"] == "Product"
+    for forbidden_place_key in ("address", "geo", "hasMap", "openingHours", "telephone"):
+        assert forbidden_place_key not in ld, f"Product must not carry Place property {forbidden_place_key}"
+    assert "award" in ld
+    assert ld["category"] == "Sản phẩm OCOP"
+
+
+def test_recipe_jsonld_emits_ingredients_and_instructions_without_place_fields() -> None:
+    entity = {
+        "id": "bun-nuoc-leo-v15",
+        "type": "dish",
+        "name": "Bún nước lèo Trà Vinh",
+        "summary": "Món bún đặc trưng vị mắm bò hóc và ngải bún.",
+        "coordinates": [9.93, 106.34],
+        "attributes": {
+            "address": "Trung tâm Trà Vinh",
+            "phone": "02943888999",
+            "specialty": "Ẩm thực Nam Bộ",
+            "ingredients": "Bún tươi, mắm bò hóc, cá lóc, ngải bún, sả",
+            "how_to_eat": "Ăn nóng kèm rau sống, bắp chuối bào và chanh ớt.",
+        },
+    }
+    ld = seo.build_entity_jsonld(entity, {})
+    assert ld["@type"] == "Recipe"
+    assert ld["recipeIngredient"] == ["Bún tươi", "mắm bò hóc", "cá lóc", "ngải bún", "sả"]
+    assert ld["recipeInstructions"] == "Ăn nóng kèm rau sống, bắp chuối bào và chanh ớt."
+    for forbidden_place_key in ("address", "geo", "hasMap", "openingHours", "telephone"):
+        assert forbidden_place_key not in ld

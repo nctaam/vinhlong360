@@ -661,7 +661,7 @@ TYPE_LABELS_VI = {
     "dish": "Món ăn", "attraction": "Điểm đến", "place": "Xã/phường", "nature": "Thiên nhiên",
     "product": "Sản phẩm", "history": "Di tích", "accommodation": "Lưu trú",
     "craft_village": "Làng nghề", "event": "Sự kiện", "experience": "Trải nghiệm",
-    "landmark": "Địa danh", "culture": "Văn hoá", "facility": "Cơ quan",
+    "landmark": "Địa danh", "culture": "Văn hóa", "facility": "Cơ quan",
 }
 
 
@@ -1613,7 +1613,7 @@ CHAT_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vinhlong360 — Knowledge Agent</title>
+<title>Vĩnh Long 360 | Knowledge Agent</title>
 <style>
 * { box-sizing: border-box; margin: 0; }
 body { font-family: system-ui, -apple-system, sans-serif; background: #fbf7ef; color: #20312b; }
@@ -1689,8 +1689,8 @@ hr { border: none; border-top: 1px solid #e6e0d4; margin: 12px 0; }
 <body>
 <div class="chat-wrap">
   <div class="header">
-    <h1>vinhlong<span>360</span> Knowledge Agent</h1>
-    <p class="subtitle">Sổ tay thực địa tỉnh Vĩnh Long — du lịch, văn hóa, lịch sử, ẩm thực (124 xã/phường)</p>
+    <h1>Vĩnh Long <span>360</span> Knowledge Agent</h1>
+    <p class="subtitle">Sổ tay thực địa tỉnh Vĩnh Long: du lịch, văn hóa, lịch sử, ẩm thực (124 xã/phường)</p>
     <div class="stats-bar" id="statsBar"></div>
   </div>
   <div class="suggestions" id="initSuggestions">

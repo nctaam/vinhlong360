@@ -70,10 +70,12 @@ describe('Milestone 141: OCOP Honor Ledger Taste, Tactile Ergonomics & Schema Gr
     it('enforces purpose-based radius tokens and Stitch tactile ergonomics', () => {
       const pageSrc = readFileSync(resolve(root, 'pages/ocop.vue'), 'utf8')
 
-      // R30.8 Radius Token Law: no --radius-full; uses Clean Utility sticky bar & bands
+      // R30.8 Radius Token Law: no --radius-full; uses Clean Utility CatalogPageShell
+      const shellSrc = readFileSync(resolve(root, 'components/CatalogPageShell.vue'), 'utf8')
       expect(pageSrc).not.toContain('var(--radius-full)')
-      expect(pageSrc).toContain('catalog-sticky-bar')
-      expect(pageSrc).toContain('<CatalogPagination')
+      expect(pageSrc).toContain('<CatalogPageShell')
+      expect(shellSrc).toContain('catalog-sticky-bar')
+      expect(shellSrc).toContain('<CatalogPagination')
 
       // Zero raw hex in stylesheet
       const styleMatches = pageSrc.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []

@@ -254,7 +254,7 @@ describe('Clean Utility v4.0 public discovery composition', () => {
     const craftPill = wrapper.findAll('.catalog-cat-pill').find(btn => btn.text().includes('Làng nghề'))!
     expect(craftPill).toBeTruthy()
     expect(craftPill.attributes('aria-pressed')).toBe('true')
-    expect(wrapper.find('.catalog-reset-btn').exists()).toBe(true)
+    expect(wrapper.find('.afl-clear-all').exists()).toBe(true)
     expect(wrapper.get('[data-catalog-section="results"]').text()).toContain('Làng gốm Mang Thít')
     expect(wrapper.get('[data-catalog-section="results"]').text()).not.toContain('Nhà vườn Cù Lao An Bình')
   })

@@ -289,12 +289,13 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
   })
 
   describe('Regional Area Knowledge Graph (pages/khu-vuc/[area].vue)', () => {
-    it('publishes AdministrativeArea with WebPage, Speakable, and regional FAQ', () => {
+    it('publishes AdministrativeArea with WebPage and Speakable without hidden FAQPage', () => {
       const area = doc('pages/khu-vuc/[area].vue')
       expect(area).toContain('buildWebSiteSchema()')
       expect(area).toContain('buildOrganizationSchema()')
       expect(area).toContain('buildSpeakableSpecification')
-      expect(area).toContain('buildFaqPageSchema')
+      expect(area).not.toContain('buildFaqPageSchema')
+      expect(area).not.toContain("'@type': 'FAQPage'")
       expect(area).toContain("'@type': 'AdministrativeArea'")
       expect(area).toContain('PROVINCE_CONFIG.identity.provinceFullName')
       expect(area).toContain("safeJsonLd({")
@@ -1011,7 +1012,8 @@ describe('SEO / AIO / AEO / GEO Architecture Quality Gate', () => {
       expect(doc('pages/lich-trinh/index.vue')).not.toContain("ogImage: '/icons/icon-512.png'")
       expect(doc('pages/khu-vuc/[area].vue')).toContain("ogType: 'website'")
       expect(doc('pages/khu-vuc/[area].vue')).toContain('useCategoryCatalogPagination')
-      expect(doc('pages/khu-vuc/[area].vue')).toContain('<CatalogPagination')
+      expect(doc('pages/khu-vuc/[area].vue')).toContain('<CatalogPageShell')
+      expect(doc('components/CatalogPageShell.vue')).toContain('<CatalogPagination')
 
       // 4. Duplicate entity canonicalization on /dia-diem/[id] (while preserving centralized launch-head robots authority)
       const detail = doc('pages/dia-diem/[id].vue')

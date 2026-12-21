@@ -13,14 +13,14 @@ describe('/tim-kiem — Smart Cultural Chips & Zero-Result Recovery (Moc 126)', 
     expect(search).toContain('Cù lao An Bình')
     expect(search).toContain('Lò gốm Mang Thít')
     expect(search).toContain('Bưởi Năm Roi')
-    expect(search).toContain('Phà & Đò sông')
+    expect(search).toContain('Phà và đò sông')
     expect(search).toContain('Chùa Khmer')
   })
 
   it('renders smart category shortcuts upon zero-result recovery', () => {
     const search = readPage('pages/tim-kiem.vue')
     expect(search).toContain('zero-result-hub-shortcuts')
-    expect(search).toContain('Khám phá Du lịch')
+    expect(search).toContain('Khám phá du lịch')
     expect(search).toContain('to="/du-lich"')
     expect(search).toContain('Đặc sản và OCOP')
     expect(search).toContain('to="/san-pham"')

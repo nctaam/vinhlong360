@@ -1,4 +1,4 @@
-import { ref, watch, nextTick, onUnmounted, type ComputedRef } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted, type ComputedRef } from 'vue'
 import type { Router, RouteLocationNormalizedLoaded } from 'vue-router'
 import { normalizeRouteParam } from '~/utils/routePaths'
 
@@ -17,7 +17,7 @@ export interface UseDetailHeroTransitionOptions {
 
 export function useDetailHeroTransition(options: UseDetailHeroTransitionOptions) {
   const { router, route, heroImageIdentity } = options
-  const heroLoaded = ref(false)
+  const heroLoaded = ref(true)
   const heroImage = ref<HeroImageRef>(null)
 
   let pendingHeroNavigation: HeroNavigationAttempt | null = null
@@ -48,19 +48,28 @@ export function useDetailHeroTransition(options: UseDetailHeroTransitionOptions)
     removeHeroNavigationCompletionHook()
   })
 
-  function revealHeroImage(event?: Event) {
+  function resolveHeroImageElement(event?: Event): HTMLImageElement | null {
     const eventTarget = event?.currentTarget
+    if (eventTarget instanceof HTMLImageElement) return eventTarget
     const refTarget = heroImage.value
-    const image = eventTarget instanceof HTMLImageElement
-      ? eventTarget
-      : refTarget instanceof HTMLImageElement
-        ? refTarget
-        : (refTarget as any)?.$el instanceof HTMLImageElement
-          ? (refTarget as any).$el
-          : null
-    if (!image?.complete || image.naturalWidth <= 0) return
+    if (refTarget instanceof HTMLImageElement) return refTarget
+    const el = (refTarget as { $el?: unknown } | null)?.$el
+    return el instanceof HTMLImageElement ? el : null
+  }
+
+  function revealHeroImage(event?: Event) {
+    const image = resolveHeroImageElement(event)
+    if (!image?.complete) return
+    if (image.naturalWidth <= 0) {
+      heroLoaded.value = false
+      return
+    }
     heroLoaded.value = true
   }
+
+  onMounted(() => {
+    revealHeroImage()
+  })
 
   async function revealHeroImageAfterUpdate() {
     await nextTick()

@@ -78,12 +78,12 @@ describe('Moc 170: Admin Entity Deletion & Bulk Operations Architecture', () => 
 
     await deletion.deleteEntity('e1')
 
-    expect(confirmDialogMock).toHaveBeenCalledWith('Xóa entity "e1"?', { danger: true })
+    expect(confirmDialogMock).toHaveBeenCalledWith('Xóa mục dữ liệu "e1"?', { danger: true })
     expect(fetchMock).toHaveBeenCalledWith('/admin-api/entities/e1', expect.objectContaining({
       method: 'DELETE',
       headers: { Authorization: 'Bearer token-1' },
     }))
-    expect(showToastMock).toHaveBeenCalledWith('Đã xóa entity', 'success')
+    expect(showToastMock).toHaveBeenCalledWith('Đã xóa mục dữ liệu', 'success')
     expect(fetchEntitiesMock).toHaveBeenCalled()
   })
 
@@ -104,12 +104,12 @@ describe('Moc 170: Admin Entity Deletion & Bulk Operations Architecture', () => 
 
     await deletion.bulkDelete()
 
-    expect(confirmDialogMock).toHaveBeenCalledWith('Xóa 2 entity đã chọn?', { danger: true })
+    expect(confirmDialogMock).toHaveBeenCalledWith('Xóa 2 mục dữ liệu đã chọn?', { danger: true })
     expect(fetchMock).toHaveBeenCalledWith('/admin-api/entities/bulk-delete', expect.objectContaining({
       method: 'POST',
       body: ['e1', 'e2'],
     }))
-    expect(showToastMock).toHaveBeenCalledWith('Đã xóa 2/2 entity', 'success')
+    expect(showToastMock).toHaveBeenCalledWith('Đã xóa 2/2 mục dữ liệu', 'success')
     expect(selected.value.size).toBe(0)
     expect(fetchEntitiesMock).toHaveBeenCalled()
   })

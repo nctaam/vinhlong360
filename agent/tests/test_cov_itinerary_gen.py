@@ -290,7 +290,7 @@ class TestGenNote:
 class TestGenTips:
     def test_always_has_hotline(self):
         tips = ig._gen_tips([], [], None, "trung_binh")
-        assert any("hotline" in t.lower() for t in tips)
+        assert any("số điện thoại" in t.lower() for t in tips)
 
     def test_rainy_month(self):
         tips = ig._gen_tips([], [], 7, "trung_binh")

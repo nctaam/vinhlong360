@@ -33,7 +33,7 @@ export function formatZaloShareText(
   ]
   stops.forEach((s, idx) => {
     const loc = s.place_name ? ` (${s.place_name})` : ''
-    lines.push(`${idx + 1}. [${s.time}] ${s.name}${loc} — ${formatVnd(s.estimatedCost)}`)
+    lines.push(`${idx + 1}. [${s.time}] ${s.name}${loc} · ${formatVnd(s.estimatedCost)}`)
   })
   if (shareUrl) {
     lines.push('', `Xem và chỉnh trực tiếp: ${shareUrl}`)
@@ -167,7 +167,7 @@ export function formatOfflineAddressesText(title: string, stops: SmartStop[]): s
   stops.forEach((s, i) => {
     const addr = s.address || s.place_name || s.area || 'Vĩnh Long'
     const gps = s.coords ? ` | GPS: ${s.coords[0].toFixed(5)}, ${s.coords[1].toFixed(5)}` : ''
-    lines.push(`${i + 1}. [${s.time}] ${s.name} — ${addr}${gps}`)
+    lines.push(`${i + 1}. [${s.time}] ${s.name}: ${addr}${gps}`)
   })
   return lines.join('\n')
 }

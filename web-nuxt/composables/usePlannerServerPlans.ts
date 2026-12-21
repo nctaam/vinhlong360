@@ -313,7 +313,7 @@ export function usePlannerServerPlans(options: UsePlannerServerPlansOptions) {
       persistLocal(savedPlans.value)
       showToast('Đã xóa lịch trình', 'success')
     } catch (e: unknown) {
-      showToast(extractErrorMessage(e, 'Không thể xoá trên tài khoản'), 'error')
+      showToast(extractErrorMessage(e, 'Không thể xóa trên tài khoản'), 'error')
     } finally { planBusy.value = -1 }
   }
 
@@ -358,7 +358,7 @@ export function usePlannerServerPlans(options: UsePlannerServerPlansOptions) {
       }
       if (snapshot.is_public && import.meta.client) {
         const link = `${location.origin}/lich-trinh-chia-se/${planId}`
-        try { await navigator.clipboard?.writeText(link); showToast('Đã công khai — link đã sao chép', 'success') }
+        try { await navigator.clipboard?.writeText(link); showToast('Đã công khai và sao chép liên kết', 'success') }
         catch { showToast('Đã công khai', 'success') }
       } else {
         showToast('Đã chuyển về riêng tư', 'success')
@@ -390,7 +390,7 @@ export function usePlannerServerPlans(options: UsePlannerServerPlansOptions) {
     if (!plan) return
     const legs = routeResult.value?.legs || []
     const text = `${plan.title}\n\n` + plan.stops.map((s, i) => {
-      let line = `${i + 1}. ${s.name}${s.time ? ` (${s.time})` : ''}${s.notes ? ` — ${s.notes}` : ''}`
+      let line = `${i + 1}. ${s.name}${s.time ? ` (${s.time})` : ''}${s.notes ? `: ${s.notes}` : ''}`
       if (i < plan.stops.length - 1 && legs[i]) {
         line += `\n   → ${formatDistance(legs[i].distance)}, ${formatDuration(legs[i].duration)}`
       }

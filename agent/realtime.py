@@ -162,15 +162,15 @@ def _weather_suggestion(data: dict) -> str:
     rain = data.get("rain", {}).get("1h", 0)
 
     if rain > 5 or (200 <= weather_id <= 531):
-        return "Trời mưa — nên tham quan trong nhà: bảo tàng, chùa, làm bánh dân gian, thưởng thức ẩm thực"
+        return "Trời mưa, nên tham quan trong nhà: bảo tàng, chùa, làm bánh dân gian, thưởng thức ẩm thực"
     if temp > 35:
-        return "Trời rất nóng — nên đi sáng sớm hoặc chiều mát, mang theo nước, chọn hoạt động có bóng mát"
+        return "Trời rất nóng, nên đi sáng sớm hoặc chiều mát, mang theo nước, chọn hoạt động có bóng mát"
     if temp > 30:
-        return "Trời nắng nóng — nên đội nón, uống nhiều nước, tham quan vườn trái cây có bóng mát"
+        return "Trời nắng nóng, nên đội nón, uống nhiều nước, tham quan vườn trái cây có bóng mát"
     if temp < 25:
-        return "Thời tiết mát mẻ — lý tưởng cho đạp xe, đi bộ, tham quan ngoài trời"
+        return "Thời tiết mát mẻ, thuận lợi cho đạp xe, đi bộ, tham quan ngoài trời"
 
-    return "Thời tiết tốt — phù hợp mọi hoạt động ngoài trời"
+    return "Thời tiết tốt, phù hợp mọi hoạt động ngoài trời"
 
 
 def _fallback_weather(area: str) -> dict:
@@ -190,8 +190,8 @@ def _fallback_weather(area: str) -> dict:
         "icon": "10d" if is_rainy else "01d",
         "wind_speed_ms": 3.0,
         "rain_mm": 5 if is_rainy else 0,
-        "suggestion": "Mùa mưa — nên mang áo mưa, chọn hoạt động trong nhà buổi chiều" if is_rainy
-                      else "Mùa khô — thời tiết đẹp, phù hợp tham quan ngoài trời",
+        "suggestion": "Mùa mưa: nên mang áo mưa, chọn hoạt động trong nhà buổi chiều" if is_rainy
+                      else "Mùa khô: thời tiết đẹp, phù hợp tham quan ngoài trời",
         "fallback": True,
         "_ts": time.time(),
     }
@@ -297,8 +297,8 @@ def _load_upcoming_events() -> list[tuple[int, int, int, str, str, str]]:
             return events
     return [
         (1, 1, 7, "Tết Nguyên Đán", "all", "festival"),
-        (4, 30, 30, "Ngày Giải Phóng — Di tích lịch sử", "all", "festival"),
-        (9, 2, 2, "Quốc Khánh — Di tích lịch sử", "all", "history"),
+        (4, 30, 30, "Ngày Giải Phóng: Di tích lịch sử", "all", "festival"),
+        (9, 2, 2, "Quốc Khánh: Di tích lịch sử", "all", "history"),
     ]
 
 

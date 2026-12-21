@@ -145,7 +145,7 @@ export const SMART_PLANNER_PRESETS: readonly SmartPresetDef[] = [
   },
   {
     id: 'heritage-craft',
-    label: 'Di sản & làng nghề',
+    label: 'Di sản và làng nghề',
     icon: 'landmark',
     options: { duration: 'day', theme: 'heritage', pace: 'balanced', startTime: '07:30' },
   },
@@ -157,7 +157,7 @@ export const SMART_PLANNER_PRESETS: readonly SmartPresetDef[] = [
   },
   {
     id: 'island-eco',
-    label: 'Cù lao & sinh thái',
+    label: 'Cù lao và sinh thái',
     icon: 'leaf',
     options: { duration: 'day', theme: 'island', pace: 'relaxed', startTime: '07:30' },
   },
@@ -646,17 +646,17 @@ export function computeCostBreakdown(stops: SmartStop[], options: SmartPlannerOp
 export function buildPackingChecklist(stops: SmartStop[], options: SmartPlannerOptions): PackingItem[] {
   const items: PackingItem[] = [
     { id: 'cash', label: 'Tiền mặt mệnh giá nhỏ (10k–50k)', reason: 'Tiện trả tiền đò ngang, bến chợ và quán dân dã.', category: 'money' },
-    { id: 'sun', label: 'Nón rộng vành & kem chống nắng', reason: 'Thời tiết nắng ấm dọc bờ sông Cổ Chiên, Hàm Luông.', category: 'weather' },
+    { id: 'sun', label: 'Nón rộng vành và kem chống nắng', reason: 'Thời tiết nắng ấm dọc bờ sông Cổ Chiên, Hàm Luông.', category: 'weather' },
   ]
   const text = stops.map(s => `${s.name} ${s.place_name || ''}`).join(' ').toLowerCase()
   if (stops.some(s => s.type === 'history') || text.includes('chùa') || text.includes('đình') || text.includes('miếu')) {
     items.push({ id: 'temple', label: 'Trang phục lịch sự, kín đáo', reason: 'Phù hợp khi vào đình, chùa Khmer và văn miếu.', category: 'clothing' })
   }
   if (text.includes('cù lao') || text.includes('an bình') || text.includes('cồn') || stops.some(s => s.type === 'nature')) {
-    items.push({ id: 'river', label: 'Giày bệt chống trượt & túi chống nước', reason: 'Thuận tiện lên xuống bến đò và đi đường vườn.', category: 'river' })
+    items.push({ id: 'river', label: 'Giày bệt chống trượt và túi chống nước', reason: 'Thuận tiện lên xuống bến đò và đi đường vườn.', category: 'river' })
   }
   if (options.duration === 'two_days' || options.duration === 'three_days') {
-    items.push({ id: 'idcard', label: 'CCCD & đồ dùng cá nhân qua đêm', reason: 'Cần khi làm thủ tục nhận phòng homestay/khách sạn.', category: 'stay' })
+    items.push({ id: 'idcard', label: 'CCCD và đồ dùng cá nhân qua đêm', reason: 'Cần khi làm thủ tục nhận phòng homestay/khách sạn.', category: 'stay' })
   }
   return items
 }

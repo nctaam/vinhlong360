@@ -19,7 +19,7 @@
     </div>
 
     <h2 id="detail-aeo-summary-title" class="detail-aeo-summary__title">
-      Tóm tắt thực địa nhanh cho chuyến đi
+      Thông tin cần biết trước khi đi
     </h2>
 
     <p v-if="quickSummary" class="detail-aeo-summary__highlight">
@@ -30,7 +30,7 @@
       <div v-if="goldenHour" class="detail-aeo-summary__card">
         <div class="detail-aeo-summary__card-head">
           <IconLine name="sun" class="detail-aeo-summary__icon" aria-hidden="true" />
-          <span class="detail-aeo-summary__label">Thời điểm vàng</span>
+          <span class="detail-aeo-summary__label">Giờ nên đi</span>
         </div>
         <p class="detail-aeo-summary__value">{{ goldenHour }}</p>
       </div>
@@ -38,7 +38,7 @@
       <div v-if="transitInfo" class="detail-aeo-summary__card">
         <div class="detail-aeo-summary__card-head">
           <IconLine name="compass" class="detail-aeo-summary__icon" aria-hidden="true" />
-          <span class="detail-aeo-summary__label">Cách tiếp cận</span>
+          <span class="detail-aeo-summary__label">Đường đi</span>
         </div>
         <p class="detail-aeo-summary__value">{{ transitInfo }}</p>
       </div>
@@ -46,7 +46,7 @@
       <div v-if="durationAndCost" class="detail-aeo-summary__card">
         <div class="detail-aeo-summary__card-head">
           <IconLine name="clock" class="detail-aeo-summary__icon" aria-hidden="true" />
-          <span class="detail-aeo-summary__label">Thời lượng &amp; Chi phí</span>
+          <span class="detail-aeo-summary__label">Thời lượng và chi phí</span>
         </div>
         <p class="detail-aeo-summary__value">{{ durationAndCost }}</p>
       </div>
@@ -112,7 +112,7 @@ const TYPE_DEFAULTS: Record<string, { goldenHour: string; transit: string; durat
     tip: 'Mặc trang phục lịch sự, kín đáo và giữ trật tự khi vào khu vực chánh điện/nhà tưởng niệm.',
   },
   experience: {
-    goldenHour: '08:00 – 11:30 hoặc 14:30 – 17:00 (trải nghiệm miệt vườn & sông nước)',
+    goldenHour: '08:00 – 11:30 hoặc 14:30 – 17:00 (trải nghiệm miệt vườn và sông nước)',
     transit: 'Di chuyển bằng xe máy, ô tô hoặc phà qua cù lao theo hướng dẫn bản đồ',
     durationCost: '2 – 3 giờ · Tùy gói trải nghiệm thực tế',
     tip: 'Liên hệ trước nếu đi theo đoàn đông để nhà vườn chuẩn bị trái cây và bữa ăn dân dã.',

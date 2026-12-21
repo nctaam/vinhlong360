@@ -572,7 +572,7 @@ describe('UserCP regressions', () => {
   it('settings tabs support keyboard navigation and hide inactive profile panel', () => {
     const page = src('pages/cai-dat.vue')
     expect(page).toContain('onTabKeydown')
-    expect(page).toContain('Rời tab Hồ sơ?')
+    expect(page).toContain('Rời mục Hồ sơ?')
     expect(page).toContain('settings-hash-anchors')
     expect(page).toContain("window.addEventListener('hashchange', onPopState)")
     expect(page).toContain('syncHashTabSoon')

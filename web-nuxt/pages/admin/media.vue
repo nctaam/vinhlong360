@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Thư viện ảnh</h1>
-        <p class="media-subtitle">Tất cả hình ảnh từ các địa điểm — lọc ảnh trùng lặp và thiếu nguồn ảnh</p>
+        <p class="media-subtitle">Tất cả hình ảnh từ các địa điểm, lọc ảnh trùng lặp và thiếu nguồn ảnh</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchMedia()">
         <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới

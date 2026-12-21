@@ -60,7 +60,7 @@
           </div>
           <div class="sf-avatar-info">
             <span class="sf-label">Ảnh bìa</span>
-            <span class="sf-hint">Ảnh ngang, tỉ lệ 3:1. Tối đa 12 MB.</span>
+            <span class="sf-hint">Ảnh ngang, tỷ lệ 3:1. Tối đa 12 MB.</span>
             <button type="button" class="btn btn-ghost btn-sm" :disabled="uploadingCover" @click="($refs.coverInput as HTMLInputElement)?.click()">
               {{ uploadingCover ? 'Đang tải…' : 'Đổi ảnh bìa' }}
             </button>
@@ -83,12 +83,12 @@
 
         <label class="sf-field">
           <span class="sf-label">Họ và tên</span>
-          <input v-model="fullName" type="text" class="sf-input" autocomplete="name" aria-label="Họ và tên thật" maxlength="100" placeholder="Họ và tên thật" />
+          <input v-model="fullName" type="text" class="sf-input" autocomplete="name" aria-label="Họ và tên thật" maxlength="100" placeholder="Ví dụ: Nguyễn Minh An" />
         </label>
 
         <label class="sf-field">
           <span class="sf-label">Tên hiển thị</span>
-          <input v-model="displayName" type="text" class="sf-input" autocomplete="nickname" aria-label="Tên bạn muốn hiển thị" enterkeyhint="done" maxlength="50" required :aria-invalid="!!nameError" :aria-describedby="nameError ? 'cd-err-name' : undefined" placeholder="Tên bạn muốn hiển thị" />
+          <input v-model="displayName" type="text" class="sf-input" autocomplete="nickname" aria-label="Tên bạn muốn hiển thị" enterkeyhint="done" maxlength="50" required :aria-invalid="!!nameError" :aria-describedby="nameError ? 'cd-err-name' : undefined" placeholder="Tên hiển thị trên cộng đồng" />
           <span v-if="nameError" id="cd-err-name" class="sf-error" role="alert">{{ nameError }}</span>
         </label>
 
@@ -152,8 +152,8 @@
       </div>
 
       <div class="settings-card card sediment-head">
-        <h2>Xác thực 2 bước (2FA)</h2>
-        <div v-if="twoFALoading" class="sf-loading" role="status" aria-label="Đang tải trạng thái 2FA"><div class="spinner spinner-sm"></div> Đang tải…</div>
+        <h2>Xác thực 2 bước</h2>
+        <div v-if="twoFALoading" class="sf-loading" role="status" aria-label="Đang tải trạng thái xác thực 2 bước"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <template v-else-if="recoveryCodes.length">
           <p class="sf-hint">Lưu các mã khôi phục này ở nơi an toàn, mỗi mã dùng một lần khi mất thiết bị.</p>
           <ul class="recovery-list"><li v-for="c in recoveryCodes" :key="c"><code>{{ c }}</code></li></ul>
@@ -166,14 +166,14 @@
         <template v-else-if="twoFA.enabled">
           <p class="sf-hint"><IconLine name="check" aria-hidden="true" /> Đã bật. Còn {{ twoFA.recovery_remaining }} mã khôi phục.</p>
           <label class="sf-field">
-            <span class="sf-label">Nhập mã để tắt 2FA</span>
+            <span class="sf-label">Nhập mã để tắt xác thực 2 bước</span>
             <input v-model="disableCode" type="text" autocomplete="one-time-code" spellcheck="false" class="sf-input" placeholder="Mã 6 số hoặc mã khôi phục" aria-label="Mã 6 số hoặc mã khôi phục" />
           </label>
           <button type="button" class="btn btn-danger-text btn-sm" :disabled="securityBusy" @click="withBusy(() => disable2FA())">Tắt xác thực 2 bước</button>
         </template>
         <template v-else-if="setupData">
           <p class="sf-hint">Quét mã QR bằng Google Authenticator / Authy, rồi nhập mã 6 số.</p>
-          <img :src="setupData.qr" alt="QR 2FA" class="qr-img" width="180" height="180" loading="lazy" decoding="async" />
+          <img :src="setupData.qr" alt="Mã QR xác thực 2 bước" class="qr-img" width="180" height="180" loading="lazy" decoding="async" />
           <p class="sf-hint">Hoặc nhập khóa thủ công: <code>{{ setupData.secret }}</code></p>
           <label class="sf-field">
             <span class="sf-label">Mã xác nhận</span>
@@ -596,9 +596,9 @@ const tabLoaded = reactive(new Set<TabKey>())
 async function setTab(key: TabKey): Promise<boolean> {
   if (activeTab.value === key) return true
   if (activeTab.value === 'ho-so' && isDirty.value) {
-    const ok = await confirm('Bạn có thay đổi hồ sơ chưa lưu. Rời tab bây giờ sẽ giữ dữ liệu trên màn hình nhưng chưa cập nhật lên hệ thống.', {
-      title: 'Rời tab Hồ sơ?',
-      confirmText: 'Rời tab',
+    const ok = await confirm('Bạn có thay đổi hồ sơ chưa lưu. Rời mục này bây giờ sẽ giữ dữ liệu trên màn hình nhưng chưa cập nhật lên hệ thống.', {
+      title: 'Rời mục Hồ sơ?',
+      confirmText: 'Rời mục',
     })
     if (!ok) return false
   }

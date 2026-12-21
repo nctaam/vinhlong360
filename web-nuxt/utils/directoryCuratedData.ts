@@ -113,7 +113,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-cai-ngang-tambinh',
     name: 'Khu Di tích Lịch sử Cách mạng Căn cứ Cái Ngang',
-    lead: 'Bảo tàng Tỉnh Vĩnh Long quản lý và hướng dẫn thuyết minh',
+    lead: 'Bảo tàng tỉnh Vĩnh Long quản lý và hướng dẫn thuyết minh',
     locality: 'Xã Cái Ngang, tỉnh Vĩnh Long',
     address: 'Ấp 4, Xã Cái Ngang (xã Phú Lộc trước 07/2025; liên hệ Bảo tàng: Số 1 Phan Bội Châu, Phường Long Châu)',
     phone: '0270 3823 181',
@@ -133,7 +133,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-phat-ngoc-xa-loi',
     name: 'Chùa Phật Ngọc Xá Lợi Vĩnh Long',
-    lead: 'Ban Trị sự Giáo hội Phật giáo Việt Nam Tỉnh Vĩnh Long',
+    lead: 'Ban Trị sự Giáo hội Phật giáo Việt Nam tỉnh Vĩnh Long',
     locality: 'Phường Tân Ngãi, tỉnh Vĩnh Long',
     address: 'Đường Võ Văn Kiệt, Khóm Vĩnh Hòa, Phường Tân Ngãi (chân cầu Mỹ Thuận)',
     phone: '0937 486 940',
@@ -163,7 +163,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-tran-dai-nghia-tambinh',
     name: 'Khu Lưu niệm Giáo sư, Viện sĩ Trần Đại Nghĩa',
-    lead: 'Bảo tàng Tỉnh Vĩnh Long quản lý và thuyết minh',
+    lead: 'Bảo tàng tỉnh Vĩnh Long quản lý và thuyết minh',
     locality: 'Phường Tam Bình, tỉnh Vĩnh Long',
     address: 'Ấp Mỹ Phú 1, Phường Tam Bình (xã Tường Lộc trước 07/2025; liên hệ Bảo tàng: Số 1 Phan Bội Châu, Phường Long Châu)',
     phone: '0270 3823 181',
@@ -243,7 +243,7 @@ export const craftArtisans: GazetteerEntry[] = [
   {
     id: 'heritage-van-thanh-mieu-vinhlong',
     name: 'Văn Thánh Miếu Vĩnh Long (Di tích Lịch sử - Văn hóa Quốc gia)',
-    lead: 'Bảo tàng Tỉnh Vĩnh Long và Ban Quản trị Văn Thánh Miếu',
+    lead: 'Bảo tàng tỉnh Vĩnh Long và Ban Quản trị Văn Thánh Miếu',
     locality: 'Phường Phước Hậu, tỉnh Vĩnh Long',
     address: 'Đường Trần Phú, Phường Phước Hậu (Phường 4 trước 07/2025, ven sông Long Hồ)',
     phone: '0270 3823 181',
@@ -258,7 +258,7 @@ export const orchardOwners: GazetteerEntry[] = [
     name: 'Nhà dừa CocoHome Cù lao An Bình',
     lead: 'Khu Trải nghiệm Sinh thái và Homestay CocoHome',
     locality: 'Xã An Bình, tỉnh Vĩnh Long',
-    address: '203A/12 Tổ 10, Ấp Hòa Quí, Xã An Bình (xã Hòa Ninh trước 07/2025), Cù lao An Bình',
+    address: '203A/12 Tổ 10, Ấp Hòa Quý, Xã An Bình (xã Hòa Ninh trước 07/2025), Cù lao An Bình',
     phone: '0270 3505 356',
     notes: 'Công trình kiến trúc 3 gian 2 chái xây dựng từ hơn 4.000 cây dừa cổ thụ, kết hợp trải nghiệm làm bánh dân gian và vườn cây ăn trái.',
     tag: 'Nhà dừa sinh thái',
@@ -329,7 +329,7 @@ export const boatPiers: GazetteerEntry[] = [
   {
     id: 'pier-tourist-vinhlong',
     name: 'Bến Tàu Du lịch Vĩnh Long',
-    lead: 'Trung tâm Xúc tiến Du lịch Tỉnh Vĩnh Long',
+    lead: 'Trung tâm Xúc tiến Du lịch tỉnh Vĩnh Long',
     locality: 'Phường Long Châu, tỉnh Vĩnh Long',
     address: 'Số 1 đường Lưu Văn Liệt, Phường Long Châu (Phường 1 trước 07/2025)',
     phone: '0270 3822 188',
@@ -348,8 +348,8 @@ export const boatPiers: GazetteerEntry[] = [
   },
   {
     id: 'pier-ferry-thaycai',
-    name: 'Bến Đò ngang Du lịch Kênh Thầy Cai, Mỹ Phước',
-    lead: 'Đội Điều tiết Đò Du lịch Di sản Mang Thít',
+    name: 'Bến đò ngang du lịch kênh Thầy Cai, Mỹ Phước',
+    lead: 'Đội điều tiết đò du lịch di sản Mang Thít',
     locality: 'Xã Nhơn Phú, tỉnh Vĩnh Long',
     address: 'Bến đò Kênh Thầy Cai, Xã Nhơn Phú',
     phone: '0270 3842 305',

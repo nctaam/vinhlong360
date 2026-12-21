@@ -130,7 +130,7 @@ export default defineNuxtConfig({
         // bản /_fonts/. Chống nháy chữ nay do chính @nuxt/fonts lo, bằng họ
         // fallback có khớp metric ("Fraunces Fallback: Times New Roman"/Georgia/
         // Noto Serif — đo được trên document.fonts), đúng cơ chế chống CLS.
-        { rel: 'canonical', href: provinceSiteUrl },
+        { rel: 'canonical', href: `${provinceSiteUrl}/` },
         { rel: 'preconnect', href: provinceSiteUrl },
         { rel: 'dns-prefetch', href: `//${provinceIdentity.domain}` },
         { rel: 'preconnect', href: 'https://images.weserv.nl' },
@@ -150,14 +150,14 @@ export default defineNuxtConfig({
         { innerHTML: "document.documentElement.classList.add('js')", tagPosition: 'head' },
         ...(gtmId ? [
           {
-            key: 'gtm-loader',
-            src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
-            async: true,
+            key: 'gtm-datalayer',
+            innerHTML: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
             tagPosition: 'head' as const,
           },
           {
-            key: 'gtm-datalayer',
-            innerHTML: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
+            key: 'gtm-loader',
+            src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
+            async: true,
             tagPosition: 'head' as const,
           },
         ] : []),
@@ -294,6 +294,7 @@ export default defineNuxtConfig({
       '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/img/**': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
       '/icons/**': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
+      '/manifest.json': { headers: { 'cache-control': 'public, max-age=86400, immutable' } },
       // Every URL in MapLibre's split graph is stable. Revalidate the complete
       // graph so a deploy cannot mix main, shared, worker, loader, or CSS versions.
       '/maplibre-gl-loader.mjs': { headers: { 'cache-control': 'no-cache, must-revalidate' } },
@@ -310,7 +311,7 @@ export default defineNuxtConfig({
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
           'Cross-Origin-Opener-Policy': 'same-origin',
           'Cross-Origin-Resource-Policy': 'same-origin',
-          'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+          'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://maptiles.openmap.vn https://router.project-osrm.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests;",
         },
       },
     },

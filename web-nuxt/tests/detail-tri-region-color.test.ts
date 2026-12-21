@@ -406,14 +406,14 @@ describe('entity detail tri-region behavior', () => {
     expect(wrapper.get(`#${disclosureId}`).text()).toBe(heroDescriptor.full_disclosure)
   })
 
-  it('reveals the hero when a successful load event arrives after hydration', async () => {
+  it('renders the initial SSR hero visible for LCP and stays loaded when load fires after hydration', async () => {
     const imageState = stubHeroImageState({ complete: false, naturalWidth: 0, naturalHeight: 0 })
     const wrapper = await mountDetailHero()
     const image = wrapper.get<HTMLImageElement>('[data-entity-hero] .dc-bg')
 
-    expect(image.classes()).not.toContain('loaded')
-    expect(image.element.style.opacity).toBe('0')
-    expect(image.element.style.transition).toBe('none')
+    expect(image.classes()).toContain('loaded')
+    expect(image.element.style.opacity).toBe('')
+    expect(image.element.style.transition).toBe('')
     imageState.update({ complete: true, naturalWidth: 800, naturalHeight: 533 })
     await image.trigger('load')
 

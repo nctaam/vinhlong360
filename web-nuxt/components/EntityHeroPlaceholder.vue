@@ -1,5 +1,5 @@
 <template>
-  <div class="ehp" :class="`cat-${cat}`" :style="{ backgroundImage: bg }" :data-material-accent="resolvedMaterialAccent" role="img" :aria-label="descriptor?.alt || `Minh hoạ đồ hoạ ${label}`">
+  <div class="ehp" :class="`cat-${cat}`" :style="{ backgroundImage: bg }" :data-material-accent="resolvedMaterialAccent" role="img" :aria-label="descriptor?.alt || `Minh họa đồ họa ${label}`">
     <span class="ehp-wash" aria-hidden="true"></span>
     <span class="ehp-motif" aria-hidden="true" v-html="motif"></span>
     <span v-if="!descriptor" class="ehp-note">{{ disclosure }}</span>

@@ -3,7 +3,7 @@
     <div class="admin-head-row">
       <div>
         <h1>Báo cáo</h1>
-        <p class="rpt-subtitle">Quản lý báo cáo vi phạm & sai thông tin</p>
+        <p class="rpt-subtitle">Quản lý báo cáo vi phạm và sai thông tin</p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchAll">
         <span :class="{ 'refresh-spin': loading }"><IconLine name="rotate-cw" /></span> Làm mới

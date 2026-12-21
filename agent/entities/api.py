@@ -1776,10 +1776,10 @@ async def get_nearby_entities(
     validate_path_id(entity_id, "entity_id")
     entity = await asyncio.to_thread(_get_public_entity, entity_id)
     if not entity:
-        raise HTTPException(404, "Entity không tồn tại")
+        raise HTTPException(404, "Địa điểm không tồn tại")
     center = entity.get("coordinates")
     if not center or not isinstance(center, (list, tuple)) or len(center) < 2:
-        return {"entity_id": entity_id, "nearby": [], "message": "Entity không có tọa độ"}
+        return {"entity_id": entity_id, "nearby": [], "message": "Địa điểm chưa có tọa độ"}
     def _query():
         type_filters = [type] if type else None
         all_ents = db.list_entities(limit=3000, offset=0, public_only=True, entity_types=type_filters)
@@ -1991,7 +1991,7 @@ async def entities_map_search(
         raise HTTPException(400, "Giá trị north phải lớn hơn south")
     def _query():
         entities = db.list_entities(limit=_FULL_SCAN_LIMIT, public_only=True)
-        _warn_if_scan_truncated(entities, _FULL_SCAN_LIMIT, "entity trong khung bản đồ")
+        _warn_if_scan_truncated(entities, _FULL_SCAN_LIMIT, "địa điểm trong khung bản đồ")
         results = []
         for e in entities:
             coords = e.get("coordinates")
@@ -2082,7 +2082,7 @@ async def compare_entities(
                "Quá nhiều yêu cầu. Vui lòng thử lại sau.")
     id_list = [validate_path_id(i.strip(), "entity_id") for i in ids.split(",") if i.strip()][:5]
     if len(id_list) < 2:
-        raise HTTPException(400, "Cần ít nhất 2 entity để so sánh")
+        raise HTTPException(400, "Cần ít nhất 2 địa điểm để so sánh")
 
     def _query():
         batch = _get_public_entities_batch(id_list)

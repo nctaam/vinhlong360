@@ -46,7 +46,7 @@ async function reload() {
       key: 'tuyen_duong.routes',
       value,
       label: 'Danh sách tuyến đường',
-      description: 'Mảng JSON các tuyến. Xoá hết = quay về mặc định.',
+      description: 'Mảng JSON các tuyến. Xóa hết = quay về mặc định.',
       input_type: 'json',
       category: 'page',
     }]

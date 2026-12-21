@@ -45,7 +45,9 @@ describe('v11 catalog and detail standards', () => {
     ])
   })
 
-  it('all five catalog pages include an sr-only h2 before EntityCard results and omit hidden FAQPage', () => {
+  it('all five catalog pages include an h2 before EntityCard results via CatalogPageShell and omit hidden FAQPage', () => {
+    const shell = readSource('components/CatalogPageShell.vue')
+    expect(shell).toContain('<h2 class="catalog-results-heading">')
     const catalogPages = [
       'pages/du-lich.vue',
       'pages/dia-diem/index.vue',
@@ -56,7 +58,8 @@ describe('v11 catalog and detail standards', () => {
 
     for (const relPath of catalogPages) {
       const src = readSource(relPath)
-      expect(src, `${relPath} should contain <h2 class="sr-only">`).toContain('<h2 class="sr-only">')
+      expect(src, `${relPath} should render results via CatalogPageShell`).toContain('<CatalogPageShell')
+      expect(src, `${relPath} should pass results-heading to CatalogPageShell`).toContain('results-heading=')
       expect(src, `${relPath} should call omitGraphFaq(`).toContain('omitGraphFaq(')
     }
   })

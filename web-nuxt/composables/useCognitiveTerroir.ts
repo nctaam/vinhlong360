@@ -113,11 +113,11 @@ export function calculateAstronomicalTide(date: Date = new Date()): TideCalculat
   if ([29, 30, 1, 2, 3, 14, 15, 16, 17, 18].includes(dL)) {
     tidePhase = 'rong'
     tidePhaseLabel = 'Kỳ Nước rong'
-    tidePhaseDesc = 'Triều dâng cao theo tuần trăng (Rằm & Mùng một)'
+    tidePhaseDesc = 'Triều dâng cao theo tuần trăng (rằm và mùng một)'
   } else if ([7, 8, 9, 10, 22, 23, 24, 25].includes(dL)) {
     tidePhase = 'kem'
     tidePhaseLabel = 'Kỳ Nước kém'
-    tidePhaseDesc = 'Dòng chảy êm, biên độ nhỏ (Mùng bảy & Hăm ba)'
+    tidePhaseDesc = 'Dòng chảy êm, biên độ nhỏ (mùng bảy và hăm ba)'
   }
 
   // 2. Real-Time Water Elevation Curve h(t) (Vietnam Time UTC+7 for SSR/Client hydration parity)

@@ -72,7 +72,7 @@ export const ADMIN_KINDS: KindDef[] = [
     ],
   },
   {
-    kind: 'product', slug: 'san-pham', label: 'Sản phẩm & OCOP', icon: 'fruit', emoji: '🍊',
+    kind: 'product', slug: 'san-pham', label: 'Sản phẩm và OCOP', icon: 'fruit', emoji: '🍊',
     types: ['product', 'craft_village'],
     columns: [
       { key: 'ocop_star', label: 'Sao OCOP', widget: 'select', options: ['1', '2', '3', '4', '5'] },
@@ -86,7 +86,7 @@ export const ADMIN_KINDS: KindDef[] = [
     ],
   },
   {
-    kind: 'food', slug: 'am-thuc', label: 'Ẩm thực & Ăn uống', icon: 'bowl', emoji: '🍲',
+    kind: 'food', slug: 'am-thuc', label: 'Ẩm thực và ăn uống', icon: 'bowl', emoji: '🍲',
     types: ['dish', 'drink', 'restaurant', 'cafe'],
     columns: [
       { key: 'price_range', label: 'Giá', widget: 'text' },
@@ -113,7 +113,7 @@ export const ADMIN_KINDS: KindDef[] = [
     ],
   },
   {
-    kind: 'event', slug: 'su-kien', label: 'Sự kiện & Lễ hội', icon: 'calendar', emoji: '🎉',
+    kind: 'event', slug: 'su-kien', label: 'Sự kiện và lễ hội', icon: 'calendar', emoji: '🎉',
     types: ['event'],
     columns: [
       { key: 'date_start', label: 'Bắt đầu', widget: 'text' },
@@ -126,7 +126,7 @@ export const ADMIN_KINDS: KindDef[] = [
     ],
   },
   {
-    kind: 'facility', slug: 'co-quan', label: 'Cơ quan & Tiện ích', icon: 'building', emoji: '🏛️',
+    kind: 'facility', slug: 'co-quan', label: 'Cơ quan và tiện ích', icon: 'building', emoji: '🏛️',
     types: ['facility'],
     columns: [
       { key: 'office_kind', label: 'Loại cơ quan', widget: 'select', options: OFFICE_KINDS },

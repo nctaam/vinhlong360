@@ -103,7 +103,7 @@ export function useCommentActions() {
       return res?.comment ?? { id: commentId, content: trimmed }
     } catch (e: unknown) {
       if (getStatusCode(e) === 401) { handleSessionExpired(); return null }
-      showToast(extractErrorMessage(e, 'Không thể lưu bình luận — vui lòng thử lại'), 'error')
+      showToast(extractErrorMessage(e, 'Không thể lưu bình luận, vui lòng thử lại'), 'error')
       return null
     }
   }
@@ -115,20 +115,20 @@ export function useCommentActions() {
   async function deleteComment(comment: CommentLike): Promise<boolean> {
     const replyCount = comment.replies?.length || 0
     const message = replyCount
-      ? `Xoá bình luận này? ${replyCount} trả lời bên dưới cũng sẽ bị ẩn theo.`
-      : 'Xoá bình luận này?'
-    const ok = await confirmDialog(message, { confirmText: 'Xoá', danger: true })
+      ? `Xóa bình luận này? ${replyCount} trả lời bên dưới cũng sẽ bị ẩn theo.`
+      : 'Xóa bình luận này?'
+    const ok = await confirmDialog(message, { confirmText: 'Xóa', danger: true })
     if (!ok) return false
 
     const encoded = encodePathId(comment.id)
     if (!encoded) return false
     try {
       await $fetch(`/api/comments/${encoded}`, { method: 'DELETE', headers: authHeaders() })
-      showToast('Đã xoá bình luận', 'success')
+      showToast('Đã xóa bình luận', 'success')
       return true
     } catch (e: unknown) {
       if (getStatusCode(e) === 401) { handleSessionExpired(); return false }
-      showToast(extractErrorMessage(e, 'Không thể xoá bình luận — vui lòng thử lại'), 'error')
+      showToast(extractErrorMessage(e, 'Không thể xóa bình luận, vui lòng thử lại'), 'error')
       return false
     }
   }

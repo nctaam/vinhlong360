@@ -55,7 +55,7 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
 
   describe('Tier 1 & Tier 3: Source Provenance & Anti-AI-Slop Governance', () => {
     it('keeps source provenance cleanly consolidated in sidebar without duplicate top-of-article bars', () => {
-      expect(detailVue).toContain('<SourceTrustDrawer')
+      expect(detailVue).toContain('<LazySourceTrustDrawer')
       expect(detailVue).toContain('<SourceMark')
       expect(detailVue).not.toContain('article-sourcemark-bar')
       expect(detailVue).not.toContain('<DetailAeoSummary')

@@ -4,7 +4,7 @@
       <div>
         <h1>Duyệt ảnh</h1>
         <p class="img-subtitle">
-          Ảnh chờ duyệt từ nguồn thu thập cũ (hệ thống tự động đã dừng). Chỉ ảnh được duyệt mới hiển thị trên trang — kiểm tra quyền sử dụng, tác giả, nguồn, giấy phép và liên kết gốc trước khi duyệt.
+          Ảnh chờ duyệt từ nguồn thu thập cũ (hệ thống tự động đã dừng). Chỉ ảnh được duyệt mới hiển thị trên trang. Hãy kiểm tra quyền sử dụng, tác giả, nguồn, giấy phép và liên kết gốc trước khi duyệt.
         </p>
       </div>
       <button type="button" class="admin-refresh" :disabled="loading" @click="fetchQueue()">
@@ -33,8 +33,8 @@
       <!-- License legend: orient admins on which badges are safe to approve -->
       <div v-if="queue.length" class="img-legend">
         <span class="img-legend-item"><span class="img-legend-dot img-legend-ok" aria-hidden="true"></span> Giấy phép OK (CC0 / CC-BY / công cộng)</span>
-        <span class="img-legend-item"><span class="img-legend-dot img-legend-warn" aria-hidden="true"></span> Không rõ — kiểm tra trước khi duyệt</span>
-        <span class="admin-help" data-tip="% = độ khớp tên mục dữ liệu với tên ảnh Wikipedia. Dưới 60% thường sai — luôn xem ảnh gốc trước khi duyệt." tabindex="0" role="img" aria-label="Giải thích độ khớp">?</span>
+        <span class="img-legend-item"><span class="img-legend-dot img-legend-warn" aria-hidden="true"></span> Không rõ: kiểm tra trước khi duyệt</span>
+        <span class="admin-help" data-tip="% = độ khớp tên mục dữ liệu với tên ảnh Wikipedia. Dưới 60% thường sai; luôn xem ảnh gốc trước khi duyệt." tabindex="0" role="img" aria-label="Giải thích độ khớp">?</span>
       </div>
       <!-- Card grid: visual review needs the thumbnail front and centre -->
       <div v-if="queue.length" class="img-grid">
@@ -63,13 +63,13 @@
               <span class="img-type-badge">{{ s.entity_type || '—' }}</span>
               <span
                 v-if="s.license" class="img-lic-badge" :class="{ 'lic-warn': !licenseLooksOk(s.license) }"
-                :title="licenseLooksOk(s.license) ? 'Giấy phép cho phép dùng (vẫn nên ghi nguồn nếu là CC-BY).' : 'Giấy phép chưa rõ — xác minh trước khi duyệt.'"
+                :title="licenseLooksOk(s.license) ? 'Giấy phép cho phép dùng (vẫn nên ghi nguồn nếu là CC-BY).' : 'Giấy phép chưa rõ: xác minh trước khi duyệt.'"
               >
                 {{ s.license }}
               </span>
               <span
                 v-else class="img-lic-badge lic-warn"
-                title="Không có thông tin giấy phép — không nên duyệt khi chưa xác minh nguồn."
+                title="Không có thông tin giấy phép: không nên duyệt khi chưa xác minh nguồn."
               >không rõ giấy phép</span>
             </div>
             <div v-if="s.wp_title" class="img-detail">
@@ -94,7 +94,7 @@
 
           <div v-if="s.status === 'pending'" class="img-actions">
             <button type="button" class="btn-success" :disabled="acting === s.id" @click="approve(s.id)">
-              {{ acting === s.id ? '…' : 'Duyệt & gắn ảnh' }}
+              {{ acting === s.id ? '…' : 'Duyệt và gắn ảnh' }}
             </button>
             <button type="button" class="btn-danger" :disabled="acting === s.id" @click="startReject(s.id)">
               Từ chối
@@ -107,14 +107,14 @@
           <div v-if="rejectingId === s.id" class="img-reject">
             <input
               v-model="rejectReason" type="text" class="img-reason-input"
-              placeholder="Lý do từ chối (tuỳ chọn)…" aria-label="Lý do từ chối ảnh"
+              placeholder="Lý do từ chối (tùy chọn)…" aria-label="Lý do từ chối ảnh"
               @keyup.enter="confirmReject(s.id)" @keyup.esc="cancelReject"
             />
             <div class="img-reject-btns">
               <button type="button" class="btn-danger" :disabled="acting === s.id" @click="confirmReject(s.id)">
                 {{ acting === s.id ? '…' : 'Xác nhận' }}
               </button>
-              <button type="button" class="btn-ghost-sm" @click="cancelReject">Huỷ</button>
+              <button type="button" class="btn-ghost-sm" @click="cancelReject">Hủy</button>
             </div>
           </div>
         </div>

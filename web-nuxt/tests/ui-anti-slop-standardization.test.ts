@@ -113,7 +113,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const areaPage = readWeb('pages/khu-vuc/[area].vue')
     expect(areaPage).not.toContain('Góc nhìn bản địa')
-    expect(areaPage).toContain('PROVINCE_CONFIG.seo?.areaAeoDigest')
+    expect(areaPage).not.toContain('areaAeoDigest')
+    expect(areaPage).not.toContain('buildFaqPageSchema')
 
     const interestPage = readWeb('pages/kham-pha/[interest].vue')
     expect(interestPage).not.toContain('aeoContent')
@@ -527,7 +528,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(itinIndex).not.toContain('style="padding: var(--space-6); text-align: center; color: var(--muted)"')
 
     const areaPage = readWeb('pages/khu-vuc/[area].vue')
-    expect(areaPage).toContain('areaAeoDigest.value.entries')
+    expect(areaPage).not.toContain('areaAeoDigest')
+    expect(areaPage).not.toContain('buildFaqPageSchema')
 
     expect(readWeb('pages/lich-van-nien.vue')).not.toContain('\r\n')
   })
@@ -538,7 +540,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/planner/PlannerSchematicMap.vue')).not.toContain('role="img"')
 
     // Hidden JSON import file input carries accessible aria-label
-    expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('aria-label="Nhập tệp lịch trình JSON"')
+    expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('aria-label="Nhập tệp lịch trình (.json)"')
 
     // Stop card heading follows h2 -> h3 order (no skipped h3 -> h4)
     expect(readWeb('components/planner/PlannerSmartStopCard.vue')).toContain('<h3 class="ps-serif">')
@@ -656,7 +658,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     expect(readWeb('assets/css/components.css')).toContain('.btn-secondary { background: var(--color-success); color: var(--on-secondary); }')
     expect(readWeb('assets/css/events.css')).toContain('.register-toggle-tab.is-active.tone-amber { color: var(--color-warning); }')
-    expect(readWeb('pages/kham-pha/[interest].vue')).toContain('class="catalog-sticky-bar"')
+    expect(readWeb('pages/kham-pha/[interest].vue')).toContain('<CatalogPageShell')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('class="catalog-sticky-bar"')
     expect(readWeb('pages/lien-he.vue')).not.toContain('var(--mangthit-500)')
     expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('var(--amber-500)')
     expect(readWeb('pages/huong-dan-thanh-vien.vue')).not.toContain('var(--amber-700)')
@@ -683,7 +686,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 1. Live-backend WCAG 2.2 fixes: ARIA list children, H1->H2->H3 order, not-found H1s, touch targets, focus-visible
     const amThuc = readWeb('pages/am-thuc.vue')
     expect(amThuc).not.toContain('role="list"')
-    expect(amThuc).toContain('class="catalog-head"')
+    expect(amThuc).toContain('<CatalogPageShell')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('class="catalog-head"')
 
     const placesIndex = readWeb('pages/dia-diem/index.vue')
     expect(placesIndex).not.toContain('role="list"')
@@ -781,7 +785,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     // 2. Plain Vietnamese, anti-AI-slop & matching typographic quotes
     expect(readWeb('pages/du-lich.vue')).not.toContain('metadata nguồn')
     expect(readWeb('pages/dia-diem/[id].vue')).toContain('<SourceMark')
-    expect(readWeb('pages/am-thuc.vue')).toContain('enterkeyhint="search"')
+    expect(readWeb('pages/am-thuc.vue')).toContain('<CatalogPageShell')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('enterkeyhint="search"')
     expect(readWeb('pages/su-kien.vue')).not.toContain('chỉ một chạm')
     expect(readWeb('pages/su-kien.vue')).not.toContain('Chọn sổ lễ hội')
     expect(readWeb('pages/le-hoi.vue')).not.toContain('Chọn sổ lễ hội')
@@ -863,8 +868,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/shell/DisplaySettingsPopover.vue')).not.toContain('aria-label="Số chế độ đang bật"')
     expect(readWeb('components/CatalogSpotlight.vue')).toContain('class="cspot-satellites" role="group" aria-label="Gợi ý cùng chuyên mục"')
     expect(readWeb('pages/am-thuc.vue')).not.toContain('aria-label="Danh sách món ẩm thực"')
-    expect(readWeb('pages/ocop.vue')).toContain('class="catalog-sticky-bar"')
-    expect(readWeb('pages/ocop.vue')).toContain('type="search"')
+    expect(readWeb('pages/ocop.vue')).toContain('<CatalogPageShell')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('class="catalog-sticky-bar"')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('type="search"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('Nhấn “Chọn thêm điểm” hoặc “Tạo lịch trình” để bắt đầu.')
     expect(readWeb('pages/cai-dat.vue')).not.toContain('v-model="disableCode" type="text" inputmode="numeric"')
     const adminBundleCss = readWeb('public/css/admin-bundle.css')
@@ -969,8 +975,9 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/WhyThisDrawer.vue')).toContain('max-height: min(88dvh, 760px);')
     expect(readWeb('pages/403.vue')).toContain('min-height: min(72dvh, 760px);')
     expect(readWeb('pages/tao-lich-trinh.vue')).toContain('max-height: 50dvh;')
-    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('class="catalog-head"')
-    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('<CatalogPagination')
+    expect(readWeb('pages/khu-vuc/[area].vue')).toContain('<CatalogPageShell')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('class="catalog-head"')
+    expect(readWeb('components/CatalogPageShell.vue')).toContain('<CatalogPagination')
     expect(readWeb('pages/lich-trinh/[id].vue')).toContain('height: clamp(240px, 50dvh, 400px);')
     expect(readWeb('pages/lich-trinh/[id].vue')).toContain('height: clamp(200px, 45dvh, 300px);')
 
@@ -1182,7 +1189,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(shellCss).toMatch(/\.public-shell-command-row \.auth-user-name\s*\{[\s\S]*?text-overflow:\s*ellipsis;/)
     expect(shellCss).toMatch(/\.public-shell-command-row \.auth-btn-label,\s*\.public-shell-command-row \.auth-user-name\s*\{\s*display:\s*none;/)
     expect(shellCss).toMatch(/@media \(pointer: coarse\), \(max-width: 840px\)\s*\{\s*\.display-settings-trigger\s*\{\s*width:\s*44px;\s*min-width:\s*44px;\s*min-height:\s*44px;/)
-    expect(shellCss).toMatch(/@media \(max-width: 520px\)\s*\{[\s\S]*?\.public-shell-command-row \.header-divider,[\s\S]*?\.public-shell-command-row \.display-settings-wrapper,[\s\S]*?\.public-shell-command-row \.notif-bell\s*\{\s*display:\s*none;/)
+    expect(shellCss).not.toContain('.header-divider')
+    expect(shellCss).toMatch(/@media \(max-width: 520px\)\s*\{[\s\S]*?\.public-shell-command-row \.display-settings-wrapper,[\s\S]*?\.public-shell-command-row \.notif-bell\s*\{\s*display:\s*none;/)
 
     const userMenu = readWeb('components/UserMenu.vue')
     expect(userMenu).toContain('auth-user-unread-dot')
@@ -1319,7 +1327,13 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     const designMd = readWeb('DESIGN.md')
     expect(designMd).toContain('Warm Editorial Parchment')
 
-    // Clean Utility: search input precedes result grid in source order on unified catalogs
+    // Clean Utility: search input precedes result grid in source order via CatalogPageShell
+    const catalogShellSrc = readWeb('components/CatalogPageShell.vue')
+    const shellSearchIdx = catalogShellSrc.indexOf('type="search"')
+    const shellItemSlotIdx = catalogShellSrc.indexOf('name="item"')
+    expect(shellSearchIdx, 'CatalogPageShell missing search input').toBeGreaterThan(-1)
+    expect(shellItemSlotIdx, 'CatalogPageShell missing item slot').toBeGreaterThan(-1)
+    expect(shellSearchIdx, 'CatalogPageShell should place search bar before results').toBeLessThan(shellItemSlotIdx)
     for (const relPath of [
       'pages/luu-tru.vue',
       'pages/san-pham.vue',
@@ -1327,11 +1341,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
       'pages/dia-diem/index.vue',
     ]) {
       const src = readWeb(relPath)
-      const searchIdx = src.indexOf('type="search"')
-      const gridIdx = src.indexOf('<EntityCard')
-      expect(searchIdx, `${relPath} missing search input`).toBeGreaterThan(-1)
-      expect(gridIdx, `${relPath} missing EntityCard grid`).toBeGreaterThan(-1)
-      expect(searchIdx, `${relPath} should place search bar before EntityCard grid`).toBeLessThan(gridIdx)
+      expect(src, `${relPath} missing CatalogPageShell`).toContain('<CatalogPageShell')
+      expect(src, `${relPath} missing EntityCard grid`).toContain('<EntityCard')
     }
 
     // No redundant <CatalogInterstitial on catalog/route/seasonal/event pages
@@ -1522,7 +1533,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const diaDiemVue = readWeb('pages/dia-diem/index.vue')
     expect(diaDiemVue).not.toContain('backdrop-filter')
-    expect(diaDiemVue).toContain('class="catalog-head"')
+    expect(diaDiemVue).toContain('<CatalogPageShell')
 
     expect(readWeb('pages/kham-pha/[interest].vue')).not.toContain('var(--color-material-river), var(--color-material-amber)')
     expect(readWeb('pages/danh-ba.vue')).not.toContain('var(--color-material-river) 0%, var(--color-material-amber)')
@@ -1573,7 +1584,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const amThucVue = readWeb('pages/am-thuc.vue')
     expect(amThucVue).not.toContain('Nét riêng ẩm thực miệt vườn sông nước')
-    expect(amThucVue).toContain('class="catalog-head"')
+    expect(amThucVue).toContain('<CatalogPageShell')
 
     const mapVue = readWeb('pages/ban-do.vue')
     expect(mapVue).not.toContain('ngay cả khi bản đồ nền chưa tải')
@@ -1706,7 +1717,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('pages/am-thuc.vue')).not.toContain('wake-hero-eyebrow')
     const luuTru = readWeb('pages/luu-tru.vue')
     expect(luuTru).not.toContain('wake-hero-eyebrow')
-    expect(luuTru).toContain('class="catalog-sticky-bar"')
+    expect(luuTru).toContain('<CatalogPageShell')
     expect(readWeb('pages/ban-do.vue')).not.toContain('dateline-eyebrow')
 
     const cfg = JSON.parse(readRepo('config/province.config.json'))
