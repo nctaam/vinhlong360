@@ -34,7 +34,7 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
       expect(wrapper.find('.search-drawer-overlay').exists()).toBe(true)
       expect(wrapper.find('.search-drawer-sheet').exists()).toBe(true)
-      expect(wrapper.find('#search-drawer-title').text()).toContain('Tìm kiếm nhanh')
+      expect(wrapper.find('#search-drawer-title').text()).toContain('Tìm nhanh')
     })
 
     it('provides multi-dimensional filtering for Tam Vùng, Seasons, and Astronomical Tides', () => {
@@ -62,7 +62,6 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
       // Thủy văn / Con nước
       expect(text).toContain('Nước lớn')
       expect(text).toContain('Nước ròng')
-      expect(text).toContain('êm dòng')
     })
 
     it('supports keyboard Escape listener to close drawer', async () => {

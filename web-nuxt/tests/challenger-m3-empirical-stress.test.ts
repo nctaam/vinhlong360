@@ -8,14 +8,12 @@ import { PROVINCE_CONFIG } from '../utils/provinceConfig'
 const webNuxt = resolve(__dirname, '..')
 
 const files = {
-  showcase: resolve(webNuxt, 'components/home/HomeCuratedShowcase.vue'),
   index: resolve(webNuxt, 'pages/index.vue'),
   homeNocturneCss: resolve(webNuxt, 'assets/css/home-nocturne.css'),
   baseCss: resolve(webNuxt, 'assets/css/base.css'),
   variablesCss: resolve(webNuxt, 'assets/css/variables.css'),
 }
 
-const showcaseContent = readFileSync(files.showcase, 'utf8')
 const indexContent = readFileSync(files.index, 'utf8')
 const homeNocturneCss = readFileSync(files.homeNocturneCss, 'utf8')
 const baseCss = readFileSync(files.baseCss, 'utf8')
@@ -29,33 +27,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       expect(match).not.toBeNull()
       expect(parseInt(match![1], 10)).toBeGreaterThanOrEqual(44)
       expect(baseCss).toContain(':where(a[href], button, [role="button"], input:not([type="hidden"]), select, textarea, summary) { min-height: var(--touch-min); }')
-    })
-
-    it('enforces min-height >= 44px on HomeCuratedShowcase bookmarks and action buttons', () => {
-      const leadBookmarkMatch = showcaseContent.match(/\.home-bookmark-btn\s*\{[\s\S]*?min-width:\s*(\d+)px;[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(leadBookmarkMatch).not.toBeNull()
-      expect(parseInt(leadBookmarkMatch![1], 10)).toBeGreaterThanOrEqual(44)
-      expect(parseInt(leadBookmarkMatch![2], 10)).toBeGreaterThanOrEqual(44)
-
-      const satBookmarkMatch = showcaseContent.match(/\.home-bookmark-btn--sm\s*\{[\s\S]*?min-width:\s*(\d+)px;[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(satBookmarkMatch).not.toBeNull()
-      expect(parseInt(satBookmarkMatch![1], 10)).toBeGreaterThanOrEqual(44)
-      expect(parseInt(satBookmarkMatch![2], 10)).toBeGreaterThanOrEqual(44)
-
-      const leadActionsMatch = showcaseContent.match(/\.home-curated-lead__actions\s+\.btn\s*\{[\s\S]*?min-height:\s*(\d+)px;/)
-      expect(leadActionsMatch).not.toBeNull()
-      expect(parseInt(leadActionsMatch![1], 10)).toBeGreaterThanOrEqual(44)
-
-      const satLinkMatch = showcaseContent.match(/\.home-curated-satellite__link\s*\{[\s\S]*?min-height:\s*(?:var\(--touch-min,\s*(\d+)px\)|(\d+)px);/)
-      const val = parseInt(satLinkMatch?.[1] ?? satLinkMatch?.[2] ?? '0', 10)
-      expect(val).toBeGreaterThanOrEqual(44)
-    })
-
-    it('verifies HomeCuratedShowcase lead and satellite cards have focus-visible rings and active tactile feedback', () => {
-      expect(showcaseContent).toMatch(/\.home-curated-lead:focus-visible/)
-      expect(showcaseContent).toMatch(/\.home-curated-lead:active/)
-      expect(showcaseContent).toMatch(/\.home-curated-satellite:focus-visible/)
-      expect(showcaseContent).toMatch(/\.home-curated-satellite__link:active/)
     })
 
     it('enforces min-height >= 44px on pages/index.vue hero caption, nearby action, and section see-all links', () => {
@@ -73,25 +44,9 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
     })
   })
 
-  // ─── STRESS TEST 2: 62/38 Asymmetric Grid Layout Rule in HomeCuratedShowcase ───
-  describe('Stress Test 2: 62/38 Asymmetric Grid Layout Rule in HomeCuratedShowcase', () => {
-    it('enforces minmax(0, 1.35fr) minmax(0, 1fr) asymmetric grid ratio on desktop (>= 960px)', () => {
-      expect(showcaseContent).toMatch(/grid-template-columns:\s*minmax\(0,\s*1\.35fr\)\s*minmax\(0,\s*1fr\);/)
-      expect(showcaseContent).toMatch(/@media\s*\(min-width:\s*960px\)\s*\{\s*\.home-curated-showcase__layout\s*\{/)
-    })
-
-    it('guarantees responsive single-column fallback on mobile viewports', () => {
-      expect(showcaseContent).toMatch(/\.home-curated-showcase__layout\s*\{[\s\S]*?grid-template-columns:\s*1fr;/)
-    })
-
-    it('arranges satellite cards in a 2x2 grid on >= 640px viewport', () => {
-      expect(showcaseContent).toMatch(/@media\s*\(min-width:\s*640px\)\s*\{\s*\.home-curated-satellites\s*\{\s*grid-template-columns:\s*repeat\(2,\s*1fr\);/)
-    })
-  })
-
   // ─── STRESS TEST 3: Description Lengths Across All Cards (<= 120 chars / 2 lines) ───
-  describe('Stress Test 3: Description Lengths and Line Clamping Across All Cards', () => {
-    it('verifies HomeCuratedShowcase lead description and satellite summaries are <= 120 chars', () => {
+  describe('Stress Test 3: Description Lengths Across All Cards', () => {
+    it('verifies curated showcase lead description and satellite summaries in config are <= 120 chars', () => {
       expect(PROVINCE_CONFIG.home.curatedShowcase.lead.desc.length).toBeLessThanOrEqual(120)
 
       const satSummaries = PROVINCE_CONFIG.home.curatedShowcase.satellites.map(s => s.summary)
@@ -99,10 +54,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
       for (const s of satSummaries) {
         expect(s.length).toBeLessThanOrEqual(120)
       }
-
-      expect(showcaseContent).toMatch(/\.home-curated-satellite__summary\s*\{[\s\S]*?-webkit-line-clamp:\s*2;/)
-      expect(showcaseContent).toMatch(/\.home-curated-satellite__summary\s*\{[\s\S]*?-webkit-box-orient:\s*vertical;/)
-      expect(showcaseContent).toMatch(/\.home-curated-satellite__summary\s*\{[\s\S]*?display:\s*-webkit-box;/)
     })
   })
 
@@ -132,7 +83,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
     ]
 
     const components = [
-      { name: 'HomeCuratedShowcase', content: showcaseContent },
       { name: 'pages/index.vue', content: indexContent },
     ]
 
@@ -185,7 +135,6 @@ describe('Challenger M3: Empirical Adversarial Stress Verification Suite', () =>
     it('verifies zero raw hex colors across newly edited components', () => {
       const hexPattern = /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g
       const components = [
-        { name: 'HomeCuratedShowcase', content: showcaseContent },
         { name: 'pages/index.vue', content: indexContent },
       ]
 

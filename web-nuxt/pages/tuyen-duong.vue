@@ -562,7 +562,7 @@ useHead(() => {
 .route-links .btn { transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo); }
 .route-links .btn:active { transform: scale(.95); transition-duration: .08s; }
 .dark .route-header { background: rgba(var(--white-rgb), .02); color: var(--ink); }
-.dark .route-card:hover { box-shadow: var(--shadow-card-hover, var(--shadow-lg)); border-color: color-mix(in srgb, var(--alluvial-gold) 40%, var(--border-liquid-glass)); }
+.dark .route-card:hover { box-shadow: var(--shadow-lg); border-color: var(--color-action); }
 .dark .route-body p { color: rgba(var(--white-rgb),.85); }
 .dark .rail-text span { color: var(--color-text-muted); }
 .dark .rail-dot { background: var(--card); box-shadow: 0 0 0 2px var(--rail-tone, var(--color-action)) inset, 0 1px 3px rgba(var(--black-rgb),.4); }
@@ -628,7 +628,7 @@ useHead(() => {
   background: var(--card);
   border: 1px solid var(--border-liquid-glass, var(--line));
   border-radius: var(--radius-sheet);
-  box-shadow: var(--shadow-card-hover, var(--shadow-xl));
+  box-shadow: var(--shadow-xl);
   width: 100%;
   max-width: 920px;
   max-height: 90vh;

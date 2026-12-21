@@ -14,7 +14,7 @@ describe('R3: Cartography Field Ergonomics & Interactive Terroir Map', () => {
       expect(banDoVue).toContain(':class="{ \'is-fullbleed\': isFullBleed }"')
       expect(banDoVue).toContain('map-fullbleed-toggle')
       expect(banDoVue).toContain(':aria-pressed="isFullBleed"')
-      expect(banDoVue).toMatch(/Tràn viền|Bản đồ tràn viền/)
+      expect(banDoVue).toMatch(/Toàn màn hình|Tràn viền|Bản đồ tràn viền/)
     })
 
     it('provides an interactive spatial route preview with waypoint map on tuyen-duong', () => {

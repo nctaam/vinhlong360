@@ -156,8 +156,8 @@ describe('homepage Search-First Clean Utility v4', () => {
   })
 
   it.each([
-    { theme: 'light', canvas: [250, 247, 240, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [255, 255, 255, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [3, 90, 105, 1] as Rgba },
-    { theme: 'dark', canvas: [13, 17, 16, 1] as Rgba, heroBg: [0, 67, 78, 1] as Rgba, islandBg: [20, 25, 24, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [103, 186, 201, 1] as Rgba },
+    { theme: 'light', canvas: [250, 250, 248, 1] as Rgba, heroBg: [1, 62, 72, 1] as Rgba, islandBg: [255, 255, 255, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [7, 85, 98, 1] as Rgba },
+    { theme: 'dark', canvas: [10, 13, 13, 1] as Rgba, heroBg: [1, 62, 72, 1] as Rgba, islandBg: [19, 23, 23, 1] as Rgba, heroText: [255, 255, 255, 1] as Rgba, action: [106, 195, 204, 1] as Rgba },
   ])('renders Search-First hero copy cleanly with WCAG AAA contrast in $theme', async ({ theme, canvas, heroBg, islandBg, heroText, action }) => {
     document.documentElement.classList.add(theme)
     stylesheets.push(await installActualHomepageStyles({ srgbFallback: true }))

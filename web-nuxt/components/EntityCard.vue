@@ -5,16 +5,15 @@
     :data-color-recipe="colorRecipe || undefined"
     :data-material-accent="cardMaterialAccent"
   >
-    <div class="cover cover-img" :class="{ 'cover-generated': !activeDescriptor.url || imgError, [`cat-${typeMeta.cat}`]: true }" :style="(!activeDescriptor.url || imgError) ? { backgroundImage: placeholderBg } : undefined">
+    <div class="cover cover-img" :class="{ 'cover-generated cover-typographic': !activeDescriptor.url || imgError, [`cat-${typeMeta.cat}`]: true }">
       <template v-if="activeDescriptor.url && !imgError">
         <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
         <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
       </template>
       <template v-else>
+        <span class="cover-typographic-label" aria-hidden="true">{{ metaCategoryLabel }}</span>
         <span class="cover-svg-icon" aria-hidden="true" v-html="placeholderSvg" />
-        <span class="cover-disclosure" :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined">
-          <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
-        </span>
+        <span class="cover-typographic-note" aria-hidden="true">Chưa có ảnh thực tế</span>
       </template>
       <template v-if="allDescriptors.length > 1 && surface !== 'home'">
         <button v-if="activeSlide > 0" type="button" class="card-arrow card-arrow-prev" aria-label="Ảnh trước" @click.prevent="activeSlide--">
@@ -27,37 +26,16 @@
           <span v-for="(_, i) in allDescriptors.slice(0, 5)" :key="i" :class="['card-dot', { active: i === activeSlide }]" />
         </div>
       </template>
-      <span v-if="singleTag && surface !== 'home'" :class="['card-tag', `card-tag--${singleTag.tone}`]">
-        {{ singleTag.label }}
-      </span>
+      <ClientOnly><SaveButton class="card-save" :entity="entity" size="sm" :subtle="true" /></ClientOnly>
     </div>
     <NuxtLink :to="cardPath" class="card-b card-body-link">
-      <div class="card-identity">
-        <h3 class="card-name">{{ entity.name }}</h3>
-        <p v-if="placeName" class="place">
-          <IconLine name="pin" class="card-place-icon" aria-hidden="true" />
-          <span>{{ placeName }}</span>
-        </p>
-      </div>
+      <p v-if="cardMetaLine" class="card-meta">{{ cardMetaLine }}</p>
+      <h3 class="card-name">{{ entity.name }}</h3>
       <p v-if="storyTeaser" class="summary card-teaser">{{ storyTeaser }}</p>
-      <div v-if="surface !== 'home'" class="card-footer">
-        <span
-          v-if="activeDescriptor.url && !imgError"
-          :class="['cover-disclosure', 'cover-disclosure--meta', { 'sr-only': !displayDescriptor.short_label && !displayDescriptor.credit }]"
-          :data-material-accent="colorRecipe === 'tri-region-v1' ? 'neutral' : undefined"
-        >
-          <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
-        </span>
-        <span class="card-cta-cue" aria-hidden="true">
-          <span>Chi tiết</span>
-          <IconLine name="arrow-right" />
-        </span>
-      </div>
     </NuxtLink>
-    <span v-if="surface === 'home' && activeDescriptor.url && !imgError" class="sr-only">
+    <span class="sr-only">
       <ImageDisclosure :id="activeDisclosureId" :descriptor="displayDescriptor" presentation="short" />
     </span>
-    <ClientOnly><SaveButton class="card-save" :entity="entity" size="sm" :subtle="surface === 'home'" /></ClientOnly>
   </article>
 </template>
 
@@ -70,7 +48,7 @@ const PARAGRAPH_SPLIT_RE = /\n\s*\n/
 import { ocopBadgeLabel } from '~/utils/ocop'
 import { TYPE_META } from '~/composables/useConstants'
 import { isYearRound, seasonText, relevanceScore } from '~/composables/useSeason'
-import { generateCategoryPlaceholder, generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
+import { generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
 import { entityStoryTeaser } from '~/composables/useEntityStory'
 import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
 import type { ImageDescriptor } from '~/types/image'
@@ -139,7 +117,6 @@ const displayDescriptor = computed<ImageDescriptor>(() => {
 const disclosureInstance = useId().replace(ID_TOKEN_RE, '-')
 const entityToken = computed(() => String(props.entity.id || 'entity').replace(ID_TOKEN_RE, '-'))
 const activeDisclosureId = computed(() => `entity-card-${entityToken.value}-${disclosureInstance}-${activeSlide.value}`)
-const placeholderBg = computed(() => generateCategoryPlaceholder(props.entity.id, typeMeta.value.cat))
 const placeholderSvg = computed(() => generateCategoryIcon(typeMeta.value.cat))
 const isRemote = computed(() => typeof activeDescriptor.value.url === 'string' && isRemoteUrl(activeDescriptor.value.url))
 
@@ -173,16 +150,39 @@ const storyTeaser = computed(() => {
     .trim()
 })
 
+const SHORT_HERITAGE_RULES: Array<[RegExp, string]> = [
+  [/quốc gia đặc biệt/i, 'Di tích QG đặc biệt'],
+  [/cấp quốc gia|quốc gia/i, 'Di tích quốc gia'],
+  [/cấp tỉnh/i, 'Di tích cấp tỉnh'],
+  [/phi vật thể/i, 'Di sản phi vật thể'],
+  [/du lịch cộng đồng/i, 'Du lịch cộng đồng'],
+  [/làng nghề/i, 'Làng nghề truyền thống'],
+  [/khu bảo tồn/i, 'Khu bảo tồn'],
+]
+
+function shortenBadgeLabel(raw: string): string {
+  const clean = raw.trim().replace(/\s*\(.*?\)\s*/g, '').trim()
+  for (const [pattern, mapped] of SHORT_HERITAGE_RULES) {
+    if (pattern.test(clean)) return mapped
+  }
+  return clean
+}
+
 const ocopBadge = computed(() => {
-  if (typeof props.entity.ocop_label === 'string') return props.entity.ocop_label
-  return ocopBadgeLabel(props.entity as any)
+  const raw = typeof props.entity.ocop_label === 'string'
+    ? props.entity.ocop_label
+    : ocopBadgeLabel(props.entity as any)
+  if (!raw) return null
+  return raw.trim()
 })
 const heritageBadge = computed(() => {
   const h = props.entity.attributes?.heritage_level
   if (typeof h !== 'string' || !h.trim()) return null
   const clean = h.trim().replace(/\s*\(.*?\)\s*/g, '').trim()
-  if (clean.length <= 26) return clean
-  return `${clean.slice(0, 24).replace(/\s+\S*$/, '')}…`
+  for (const [pattern, mapped] of SHORT_HERITAGE_RULES) {
+    if (pattern.test(clean) && mapped.length <= 22) return mapped
+  }
+  return null
 })
 const peakLabel = computed(() => {
   const sf = props.seasonFilter
@@ -191,76 +191,58 @@ const peakLabel = computed(() => {
   return `Tháng ${sf}`
 })
 
-const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' } | null>(() => {
-  if (props.entity.type === 'product' && ocopBadge.value) return { label: ocopBadge.value, tone: 'ocop' }
-  if (isPeak.value && peakLabel.value) return { label: peakLabel.value, tone: 'accent' }
-  if (heritageBadge.value) return { label: heritageBadge.value, tone: 'accent' }
-  if (seasonLabel.value && !isYearRoundSeason.value) return { label: seasonLabel.value, tone: 'neutral' }
-  if (typeMeta.value?.label) return { label: typeMeta.value.label, tone: 'neutral' }
-  if (ocopBadge.value) return { label: ocopBadge.value, tone: 'ocop' }
-  return null
+const metaCategoryLabel = computed(() => {
+  if (props.entity.type === 'product' && ocopBadge.value) return ocopBadge.value
+  if (isPeak.value && peakLabel.value) return peakLabel.value
+  if (heritageBadge.value) return heritageBadge.value
+  if (seasonLabel.value && !isYearRoundSeason.value) return seasonLabel.value
+  if (typeMeta.value?.label) return shortenBadgeLabel(typeMeta.value.label)
+  if (ocopBadge.value) return ocopBadge.value
+  return ''
+})
+
+const cardMetaLine = computed(() => {
+  const parts = [metaCategoryLabel.value, placeName.value].filter(Boolean)
+  return parts.join(' · ')
 })
 </script>
 
 <style scoped>
 .cover-img { aspect-ratio: 4 / 3; height: auto; }
-.card-cover-link {
+.cover-img :deep(.card-save.save-btn--subtle),
+.cover-img :deep(.card-save) {
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-.card .card-cover-link:focus-visible,
-.card .card-body-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
 }
 .card-body-link {
   color: inherit;
   text-decoration: none;
 }
-.card-tag {
-  position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
-  z-index: 2;
-  pointer-events: none;
-  max-width: calc(100% - 68px);
+.card-body-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+.card-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 4px 10px;
-  border-radius: var(--radius-control);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-semibold);
-  line-height: 1.25;
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-}
-.card-tag--ocop {
-  background: var(--badge-ocop-bg);
-  color: var(--color-success);
-  border-color: color-mix(in srgb, var(--color-success) 30%, transparent);
-}
-.card-tag--accent {
-  background: var(--color-surface);
-  color: var(--color-action);
-  border-color: color-mix(in srgb, var(--color-action) 30%, transparent);
-}
-.card-identity {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 .card-name {
-  font-family: var(--font-editorial);
+  margin: 0;
+  font-family: var(--font-sans);
   font-weight: var(--weight-semibold);
-  font-size: 1.0625rem;
-  letter-spacing: -0.015em;
-  line-height: 1.32;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.38;
+  color: var(--color-text);
   overflow-wrap: break-word;
   text-wrap: pretty;
   display: -webkit-box;
@@ -268,49 +250,17 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.card-place-icon {
-  flex-shrink: 0;
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-}
 .card-teaser {
+  margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
   overflow-wrap: break-word;
   text-wrap: pretty;
-}
-.card-footer {
-  margin-top: auto;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-width: 0;
-}
-.card-cta-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-inline-start: auto;
-  color: var(--color-action);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  white-space: nowrap;
-}
-.cover-disclosure--meta {
-  position: static;
-  max-width: 100%;
-  pointer-events: auto;
-  min-width: 0;
-}
-.cover-disclosure--meta :deep(.image-disclosure) {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: var(--text-2xs);
-  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 @keyframes heart-pop {
@@ -328,7 +278,7 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
   z-index: 3;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text);
@@ -366,7 +316,7 @@ const singleTag = computed<{ label: string; tone: 'ocop' | 'accent' | 'neutral' 
 .card-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: rgba(var(--white-rgb), 0.65);
 }
 .card-dot.active {

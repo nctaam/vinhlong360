@@ -6,7 +6,7 @@
 
 **Goal:** Tiếp tục hoàn thiện trang chủ Vĩnh Long 360 theo hướng tinh gọn, hiện đại và loại bỏ chi tiết thừa: hiện đại hóa liên kết thẻ vệ tinh Folio I, loại bỏ dữ liệu mồ côi và trùng lặp trên Folios I-III, và tinh gọn nhãn chips thực địa Hero.
 
-**Architecture:** Tinh chỉnh trực tiếp các component ([HomeCuratedShowcase.vue](web-nuxt/components/home/HomeCuratedShowcase.vue), `HomeCulinaryTrail.vue`, `HomeRiversideStays.vue`, [index.vue](web-nuxt/pages/index.vue)), loại bỏ các trường dữ liệu thừa/mồ côi, bỏ gạch chân liên kết thẻ vệ tinh và xóa dấu phân cách thừa trên nhãn gợi ý.
+**Architecture:** Tinh chỉnh trực tiếp các component (`HomeCuratedShowcase.vue`, `HomeCulinaryTrail.vue`, `HomeRiversideStays.vue`, [index.vue](web-nuxt/pages/index.vue)), loại bỏ các trường dữ liệu thừa/mồ côi, bỏ gạch chân liên kết thẻ vệ tinh và xóa dấu phân cách thừa trên nhãn gợi ý.
 
 **Tech Stack:** Nuxt 3, Vue 3, Scoped CSS, Vitest, Happy-DOM, Python AST pre-commit checks.
 

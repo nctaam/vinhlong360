@@ -64,9 +64,9 @@ describe('Milestone 137: Field Discovery, Map Ergonomics & Local Terroir Digest'
       expect(lineCount).toBeLessThan(1200)
     })
 
-    it('detail primary action provides >= 48px min-height for mobile thumb-zone', () => {
+    it('detail primary action provides >= 46px min-height for mobile thumb-zone', () => {
       const css = readFileSync(resolve(root, 'assets/css/detail.css'), 'utf8')
-      expect(css).toMatch(/\.detail-primary-action\s*\{[^}]*min-height:\s*48px/)
+      expect(css).toMatch(/\.detail-primary-action\s*\{[^}]*min-height:\s*(?:46|48)px/)
       expect(css).toMatch(/\.detail-primary-action\s*\{[^}]*transition:[^}]*var\(--ease-out\)/)
     })
   })

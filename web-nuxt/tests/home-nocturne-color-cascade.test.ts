@@ -99,21 +99,21 @@ describe('Homepage Clean Utility computed color cascade', () => {
   it.each([
     {
       theme: 'light',
-      canvas: [250, 247, 240] as [number, number, number],
-      heroStageBg: [0, 67, 78] as [number, number, number],
+      canvas: [250, 250, 248] as [number, number, number],
+      heroStageBg: [1, 62, 72] as [number, number, number],
       surface: [255, 255, 255] as [number, number, number],
       heroText: [255, 255, 255] as [number, number, number],
-      text: [28, 25, 23] as [number, number, number],
-      muted: [87, 83, 78] as [number, number, number],
+      text: [18, 22, 22] as [number, number, number],
+      muted: [76, 83, 83] as [number, number, number],
     },
     {
       theme: 'dark',
-      canvas: [13, 17, 16] as [number, number, number],
-      heroStageBg: [0, 67, 78] as [number, number, number],
-      surface: [20, 25, 24] as [number, number, number],
+      canvas: [10, 13, 13] as [number, number, number],
+      heroStageBg: [1, 62, 72] as [number, number, number],
+      surface: [19, 23, 23] as [number, number, number],
       heroText: [255, 255, 255] as [number, number, number],
-      text: [241, 244, 243] as [number, number, number],
-      muted: [163, 174, 172] as [number, number, number],
+      text: [240, 242, 242] as [number, number, number],
+      muted: [171, 179, 179] as [number, number, number],
     },
   ])('keeps rendered hero and section heading text AA/AAA on $theme surfaces', async ({ theme, canvas, heroStageBg, surface, heroText, text }) => {
     document.documentElement.classList.add(theme)
@@ -140,25 +140,25 @@ describe('Homepage Clean Utility computed color cascade', () => {
     {
       theme: 'light',
       surface: [255, 255, 255] as [number, number, number],
-      action: [3, 90, 105] as [number, number, number],
+      action: [7, 85, 98] as [number, number, number],
       onAction: [255, 255, 255] as [number, number, number],
     },
     {
       theme: 'dark',
-      surface: [20, 25, 24] as [number, number, number],
-      action: [103, 186, 201] as [number, number, number],
-      onAction: [13, 17, 16] as [number, number, number],
+      surface: [19, 23, 23] as [number, number, number],
+      action: [106, 195, 204] as [number, number, number],
+      onAction: [10, 13, 13] as [number, number, number],
     },
   ])('keeps active hero search, River Teal links, and nearby action high-contrast in $theme', async ({ theme, surface, action, onAction }) => {
     document.documentElement.classList.add(theme)
     const wrapper = await mountCascade({})
 
-    const search = wrapper.get<HTMLElement>('[data-home-search]').element
+    const island = wrapper.get<HTMLElement>('.home-hero__search-island').element
     const input = wrapper.get<HTMLInputElement>('[data-home-search] input').element
     input.focus()
     expect(document.activeElement).toBe(input)
-    const searchStyle = getComputedStyle(search)
-    expect(rgb(searchStyle.backgroundColor)).toEqual(surface)
+    const islandStyle = getComputedStyle(island)
+    expect(rgb(islandStyle.backgroundColor)).toEqual(surface)
     expect(contrast(onAction, action)).toBeGreaterThanOrEqual(4.5)
 
     expect(['', 'none']).toContain(getComputedStyle(wrapper.get<HTMLElement>('.hero-nearby').element).textShadow)

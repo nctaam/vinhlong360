@@ -11,7 +11,7 @@
     search-aria-label="Tìm trong khu vực"
     :sort-by="sortBy"
     :sort-options="SORT_OPTIONS"
-    :result-count-text="`${total} địa điểm`"
+    :result-count-text="`${total} kết quả`"
     :map-href="mapHref"
     :view-mode="viewMode"
     :primary-pills="typeChips"

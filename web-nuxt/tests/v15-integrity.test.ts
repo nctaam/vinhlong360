@@ -123,7 +123,7 @@ describe('Wave v15 Integrity — Security, LCP, SEO, A11y & Catalog Architecture
   it('CatalogPageShell.vue is used by all 8 catalog routes and exposes accessible structure', () => {
     const shell = readWeb('components/CatalogPageShell.vue')
     expect(shell).toContain('<Breadcrumb :items="breadcrumbs" :json-ld="true" />')
-    expect(shell).toContain('<h2 class="catalog-results-heading">{{ resultsHeading }}</h2>')
+    expect(shell).toMatch(/<h2 class="catalog-results-heading(?:\s+sr-only)?">\{\{ resultsHeading \}\}<\/h2>/)
     expect(shell).toContain('class="afl-clear-all"')
     expect(shell).toContain('<CatalogPagination')
 

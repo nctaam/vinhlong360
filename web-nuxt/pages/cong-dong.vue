@@ -3,8 +3,8 @@
     <Breadcrumb :items="[{ label: 'Trang chủ', to: '/' }, { label: 'Cộng đồng' }]" :json-ld="true" />
 
     <header class="catalog-head">
-      <h1>{{ pc('hero_title', `Cộng đồng ${PROVINCE_CONFIG.identity.provinceName}`) }}</h1>
-      <p>Chia sẻ trải nghiệm du lịch, đánh giá địa điểm và đặc sản tại tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}.</p>
+      <h1>{{ pc('hero_title', 'Cộng đồng') }}</h1>
+      <p>Chia sẻ trải nghiệm du lịch, đánh giá địa điểm và đặc sản địa phương.</p>
     </header>
 
     <div class="threads-layout">

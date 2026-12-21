@@ -180,7 +180,7 @@ describe('Luồng người dùng: tìm kiếm', () => {
 
     const results = wrapper.get('[data-map-list-surface]')
     expect(results.text()).toContain('Gốm đỏ Mang Thít')
-    expect(results.get('a.card-body-link').attributes('href')).toBe('/dia-diem/gom-do-mang-thit')
+    expect(results.get('a.search-row-title').attributes('href')).toBe('/dia-diem/gom-do-mang-thit')
     expect(wrapper.text()).toContain('“gốm”')
     expect(wrapper.find('[role="alert"]').exists()).toBe(false)
     expect(wrapper.find('.empty-state').exists()).toBe(false)
@@ -193,7 +193,7 @@ describe('Luồng người dùng: tìm kiếm', () => {
 
     const empty = wrapper.get('.empty-state')
     expect(empty.attributes('role')).toBe('status')
-    expect(empty.get('.empty-title').text()).toBe('Chưa thấy đúng ý bạn')
+    expect(empty.get('.empty-title').text()).toBe('Không tìm thấy kết quả')
     // "Có nghĩa" = có câu giải thích thật, không phải một ô trống hay dấu ba chấm.
     expect(empty.get('.empty-text').text().length).toBeGreaterThan(20)
     // Và có ít nhất một lối đi tiếp, để đây không phải ngõ cụt.
@@ -344,7 +344,7 @@ describe('Luồng người dùng: mở trang chi tiết', () => {
     expect(sourceMark.text()).toContain('Chính thức')
     const trust = wrapper.get('[data-entity-trust-panel]')
     expect(trust.text()).toContain('Cổng thông tin tỉnh Vĩnh Long')
-    expect(trust.get('[data-report-action]').text()).toContain('Báo sai')
+    expect(trust.get('[data-report-action]').text()).toContain('Góp ý chỉnh sửa')
     // Byline không được khai khống "đã kiểm chứng" khi chưa có verifiedAt.
     expect(wrapper.text()).toContain('chưa kiểm chứng thực địa')
 
@@ -352,7 +352,7 @@ describe('Luồng người dùng: mở trang chi tiết', () => {
     const heroFigure = wrapper.get('[data-entity-hero]')
     const heroImage = heroFigure.get('img')
     expect(heroImage.attributes('alt')).toBe('Ảnh minh họa Chùa Vàm Ray')
-    expect(heroFigure.text()).toContain(aiDisclosure.entity_ai.short_label)
+    expect(wrapper.get('[data-image-disclosure]').text()).toContain(aiDisclosure.entity_ai.short_label)
     expect(describedText(wrapper, heroImage.attributes('aria-describedby')))
       .toBe(aiDisclosure.entity_ai.full_disclosure)
     // Ảnh AI không được tự nhận là ảnh thật.
@@ -378,18 +378,11 @@ describe('Luồng người dùng: entity chưa có ảnh', () => {
 
     const wrapper = await mountPage(SearchPage, '/tim-kiem?q=%C4%91%C3%ACnh', searchStubs)
 
-    const cover = wrapper.get('article.card .cover')
-    expect(cover.classes()).toContain('cover-generated')
-    expect(cover.find('img').exists()).toBe(false)
-    // Ô ảnh vẫn có motif loại được vẽ thật — không phải khoảng trắng.
-    // (Nền gradient data-URI không kiểm được ở đây: happy-dom loại bỏ giá trị
-    // background-image dạng url('data:image/svg+xml,...'), nên ta kiểm motif.)
-    const glyph = cover.get('.cover-svg-icon')
-    expect(glyph.find('svg').exists()).toBe(true)
-    expect(glyph.element.innerHTML).toMatch(/<(path|rect|circle|ellipse|line)\b/)
-    // Và nó tự khai là minh hoạ đồ hoạ, không phải ảnh thật.
-    expect(cover.text()).toContain(aiDisclosure.placeholder.full_disclosure)
-    expect(cover.find('[data-short-label]').exists()).toBe(false)
+    const row = wrapper.get('[data-map-list-surface] article')
+    expect(row.find('img').exists()).toBe(false)
+    expect(row.get('a.search-row-title').text()).toContain('Đình Long Thanh')
+    expect(row.text()).toContain('Đình làng thời khẩn hoang')
+    expect(row.find('[data-short-label]').exists()).toBe(false)
   })
 
   it('trang chi tiết không ảnh vẫn có hero được dán nhãn và mô tả cho trình đọc màn hình', async () => {
@@ -424,8 +417,8 @@ describe('Luồng người dùng: entity chưa có ảnh', () => {
     expect(heroFigure.get('.dc-placeholder').attributes('role')).toBe('img')
     expect(describedText(wrapper, heroFigure.attributes('aria-describedby')))
       .toBe(aiDisclosure.placeholder.full_disclosure)
-    // Nhãn hiện thành chữ ngay trên hero, không phải chỉ ẩn cho screen reader.
-    expect(heroFigure.text()).toContain(aiDisclosure.placeholder.full_disclosure)
+    // Nhãn hiện thành chữ ngay ở dòng chú thích ảnh dưới hero, không bị ẩn hoàn toàn.
+    expect(wrapper.get('[data-full-disclosure]').text()).toContain(aiDisclosure.placeholder.full_disclosure)
     // Không có nút "Xem ảnh" khi chưa có ảnh nào.
     expect(heroFigure.find('.dc-photo-btn').exists()).toBe(false)
   })

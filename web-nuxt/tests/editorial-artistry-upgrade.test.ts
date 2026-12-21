@@ -91,15 +91,12 @@ describe('Editorial Artistry & Anti-List-Monotony Architecture', () => {
     expect(timKiem).not.toContain('transition: all .2s var(--ease-out);')
   })
 
-  it('unboxes CatalogFaqAccordion, CatalogCrossLinks, JourneyActionRail, detail.css, and bai-viet/[id].vue in Wave 5 into open architectural ledgers', () => {
-    const faq = readWebFile('components/CatalogFaqAccordion.vue')
+  it('unboxes CatalogCrossLinks, JourneyActionRail, detail.css, and bai-viet/[id].vue in Wave 5 into open architectural ledgers', () => {
     const catalogCss = readWebFile('assets/css/catalog.css')
     const journeyRail = readWebFile('components/JourneyActionRail.vue')
     const detailCss = readWebFile('assets/css/detail.css')
     const baiViet = readWebFile('pages/bai-viet/[id].vue')
 
-    expect(faq).toContain('counter-reset: faq-entry;')
-    expect(faq).toContain('content: counter(faq-entry, decimal-leading-zero);')
     expect(catalogCss).toContain('.cross-card:first-child { border-inline-start: 0; padding-inline-start: 0; }')
     expect(journeyRail).toContain('border-inline-start: 1px solid var(--line);')
     expect(detailCss).not.toContain('counter-reset: archival-fact;')

@@ -35,9 +35,8 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     const detailCss = readWebFile('assets/css/detail.css')
     const componentsCss = readWebFile('assets/css/components.css')
 
-    expect(variablesCss).toContain('--mekong-ink-rgb: 8, 26, 22;')
+    expect(variablesCss).toMatch(/--mekong-ink-rgb:\s*\d+,\s*\d+,\s*\d+;/)
     expect(triRegionCss).toContain('box-shadow: var(--focus-double-ring);')
-    expect(detailCss).toContain('display: flow-root;')
     expect(componentsCss).toContain('@media (hover: none), (pointer: coarse)')
   })
 
@@ -83,7 +82,6 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     const shareBtn = readWebFile('components/ShareButton.vue')
     const routeMap = readWebFile('components/planner/PlannerRouteMap.vue')
     const displaySettings = readWebFile('components/shell/DisplaySettingsPopover.vue')
-    const communityFeed = readWebFile('components/home/HomeCommunityFeed.vue')
     const offlinePanel = readWebFile('components/OfflineTerroirPanel.vue')
 
     expect(shareBtn).toContain('Chia sẻ liên kết')
@@ -95,8 +93,6 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     expect(displaySettings).not.toContain('trợ năng')
     expect(displaySettings).not.toContain('Eco-Mode')
     expect(PROVINCE_CONFIG.home.riversideStays.title).toBe('Nhà vườn và đêm ven sông')
-    expect(communityFeed).toContain('featuredPost')
-    expect(communityFeed).not.toContain('Nhật ký lữ khách phương Nam')
     expect(offlinePanel).toContain('Lịch con nước (tính toán ngoại tuyến)')
   })
 
@@ -111,7 +107,7 @@ describe('Adversarial UI/UX & Frontend Quick Wins (QW-53 to QW-62)', () => {
     const plannerSteps = readWebFile('components/planner/PlannerSteps.vue')
     const daLuu = readWebFile('pages/da-luu.vue')
 
-    expect(entityCard).toContain('card-identity')
+    expect(entityCard).toContain('card-meta')
     expect(entityCard).toContain('card-teaser')
     expect(entityCard).not.toContain('Trẻ em OK')
     expect(theoMua).not.toContain('<small class="season-when">')

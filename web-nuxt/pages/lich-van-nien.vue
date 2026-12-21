@@ -4,7 +4,7 @@
 
     <header class="lvn-head">
       <h1>{{ pc('hero_title', 'Lịch vạn niên') }}</h1>
-      <p class="lvn-lede">{{ pc('hero_subtitle', 'Đối chiếu dương lịch, âm lịch Việt Nam (UTC+7), can chi và tiết khí theo thuật toán thiên văn.') }}</p>
+      <p class="lvn-lede">{{ pc('hero_subtitle', 'Tra cứu dương lịch, âm lịch Việt Nam (UTC+7), can chi và 24 tiết khí.') }}</p>
     </header>
 
     <ClientOnly>
@@ -13,13 +13,10 @@
         <section v-if="todayFacts" class="lvn-today" data-lvn-today>
           <span class="lvn-today-label">Hôm nay</span>
           <p class="lvn-today-line">
-            <strong>{{ weekdayLabel(todayFacts.jdn) }}, {{ pad(today.day) }}/{{ pad(today.month) }}/{{ today.year }}</strong>
-            <span class="lvn-sep" aria-hidden="true">·</span>
-            <em class="lvn-lunar-voice">{{ lunarPhrase(todayFacts.lunar) }}</em>
-            <span class="lvn-sep" aria-hidden="true">·</span>
-            <span>ngày {{ todayFacts.canChiDay }}</span>
-            <span class="lvn-sep" aria-hidden="true">·</span>
-            <span>tiết {{ todayFacts.tietKhi }}</span>
+            <strong class="lvn-today-seg">{{ weekdayLabel(todayFacts.jdn) }}, {{ pad(today.day) }}/{{ pad(today.month) }}/{{ today.year }}</strong>
+            <em class="lvn-lunar-voice lvn-today-seg">{{ lunarPhrase(todayFacts.lunar) }}</em>
+            <span class="lvn-today-seg">ngày {{ todayFacts.canChiDay }}</span>
+            <span class="lvn-today-seg">tiết {{ todayFacts.tietKhi }}</span>
           </p>
         </section>
 
@@ -300,14 +297,14 @@
 
     <!-- Ranh giới trung thực: nói rõ trang tính gì và cố ý không nói gì -->
     <section v-once class="block lvn-block lvn-scope">
-      <h2 class="lvn-h2">Trang này tính gì</h2>
+      <h2 class="lvn-h2">Cách tính lịch</h2>
       <p>
         Âm lịch, can chi ngày, tháng, năm, tiết khí và tháng nhuận đều là phép tính thiên văn
         xác định: vị trí điểm sóc và kinh độ Mặt Trời, quy về múi giờ UTC+7 mà lịch Việt Nam dùng
         từ năm 1968. Cùng một ngày sẽ luôn cho cùng một kết quả, và kết quả đó đối chiếu được với
         bất kỳ bảng lịch nào tính theo cùng quy ước.
       </p>
-      <h2 class="lvn-h2">Và cố ý không nói gì</h2>
+      <h2 class="lvn-h2">Phạm vi hiển thị</h2>
       <p>
         Lịch vạn niên truyền thống thường kèm ngày tốt hay xấu, giờ hoàng đạo, sao tốt hay xấu.
         Đó là <strong>quan niệm dân gian</strong>, không phải điều kiểm chứng được, và các sách lịch
@@ -732,10 +729,10 @@ useHead(() => ({
 .lvn-head { padding: var(--space-4) 0 var(--space-3); border-bottom: 1px solid var(--color-border); }
 .lvn-head h1 {
   margin: 0 0 var(--space-1);
-  font-family: var(--font-sans);
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  font-weight: var(--weight-bold);
-  line-height: 1.2;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
   letter-spacing: var(--tracking-tight);
   color: var(--color-text);
   text-wrap: balance;
@@ -761,7 +758,9 @@ useHead(() => ({
   font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
 }
-.lvn-today-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1h); margin: 0; color: var(--color-text); }
+.lvn-today-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; color: var(--color-text); }
+.lvn-today-seg { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.lvn-today-seg + .lvn-today-seg::before { content: '·'; margin-inline-end: var(--space-3); color: var(--color-text-muted); }
 .lvn-sep { color: var(--color-text-muted); }
 
 .lvn-block { padding-block: var(--space-6); }

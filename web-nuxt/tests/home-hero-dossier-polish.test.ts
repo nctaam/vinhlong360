@@ -4,16 +4,15 @@ import { resolve } from 'node:path'
 
 describe('Home Hero & Visual Hub Strip Clean Utility Polish', () => {
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-  const dossierVue = readFileSync(resolve(__dirname, '../components/home/HomeFeatureDossier.vue'), 'utf8')
   const indexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
 
-  it('enforces clean search surface and hero caption border styling', () => {
+  it('enforces clean search surface and hero editorial bar styling', () => {
     expect(homeCss).toContain('.home .hero-search')
     expect(homeCss).toContain('var(--radius-surface)')
     expect(homeCss).toContain('.home-hero__caption')
+    expect(homeCss).toContain('.home-hero__editorial-bar')
     expect(homeCss).not.toContain('.home-hub-card')
     expect(homeCss).not.toContain('.hero-quick-link')
-    expect(dossierVue).toContain('home-feature-dossier')
   })
 
   it('renders 4 independent homepage domain sections cleanly without tabs or quick-link pills', () => {
@@ -35,8 +34,8 @@ describe('Home Hero & Visual Hub Strip Clean Utility Polish', () => {
     expect(indexVue).not.toContain('home-hubs')
   })
 
-  it('enforces hover border feedback and reduced-motion guards on hero caption', () => {
-    expect(homeCss).toMatch(/\.home-hero__caption:hover\s*\{[^}]*border-color:\s*var\(--text-on-dark\)/)
+  it('enforces hover underline feedback and reduced-motion guards on hero caption', () => {
+    expect(homeCss).toMatch(/\.home-hero__caption:hover\s*\{[^}]*text-decoration:\s*underline/)
     expect(homeCss).toContain('@media (prefers-reduced-motion: reduce)')
   })
 })

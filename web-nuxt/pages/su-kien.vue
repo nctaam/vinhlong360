@@ -6,6 +6,12 @@
       <h1>{{ pc('hero_title') }}</h1>
       <p>{{ pc('hero_subtitle') }}</p>
 
+      <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
+        <!-- aria-current, KHÔNG phải aria-pressed — xem ghi chú ở le-hoi.vue. -->
+        <NuxtLink to="/le-hoi" class="register-toggle-tab"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
+        <NuxtLink to="/su-kien" class="register-toggle-tab is-active" aria-current="page"><IconLine name="megaphone" /> Sự kiện và hội chợ</NuxtLink>
+      </div>
+
       <NuxtLink v-if="liveNow" :to="entityPath(liveNow.id)" class="now-banner">
         <span class="now-banner-dot" aria-hidden="true"></span>
         <span class="now-banner-text">
@@ -15,15 +21,6 @@
         <span class="now-banner-countdown">{{ countdownLabel(liveNow) }}</span>
       </NuxtLink>
     </header>
-
-    <!-- Register toggle: contemporary (sự kiện, here) vs ancestral (lễ hội) -->
-    <section class="block">
-      <div class="register-toggle" role="group" aria-label="Chuyển đổi lễ hội và sự kiện">
-        <!-- aria-current, KHÔNG phải aria-pressed — xem ghi chú ở le-hoi.vue. -->
-        <NuxtLink to="/le-hoi" class="register-toggle-tab tone-leaf"><IconLine name="lantern" /> Lễ hội truyền thống</NuxtLink>
-        <NuxtLink to="/su-kien" class="register-toggle-tab is-active tone-amber" aria-current="page"><IconLine name="megaphone" /> Sự kiện và hội chợ</NuxtLink>
-      </div>
-    </section>
 
     <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time -->
     <section v-if="upcoming.length" class="block">
@@ -55,67 +52,68 @@
         </li>
       </ul>
       <button type="button" class="ical-bulk-btn" @click="downloadIcalBulk">
-        <IconLine name="calendar" /> Thêm tất cả sự kiện sắp tới vào lịch của bạn
+        <IconLine name="calendar" /> Lưu lịch sự kiện (.ics)
       </button>
     </section>
 
-    <!-- Region quick-picks -->
-    <section v-if="allEvents.length > 0 && areaCounts.length > 1" class="block">
-      <div class="sediment-head">
-        <h2>Chọn theo khu vực</h2>
-      </div>
-      <div class="quick-picks">
-        <button type="button"
-          v-for="(meta, key) in AREA_META" :key="key"
-          :class="['quick-pick', { active: areaFilter === key }]"
-          :aria-pressed="areaFilter === key"
-          @click="areaFilter = areaFilter === key ? 'all' : (key as string)"
-        >
-          <span class="quick-pick-icon"><IconLine :name="meta.icon || 'pin'" /></span>
-          <span class="quick-pick-label">{{ meta.name }}</span>
-          <span class="quick-pick-count">{{ countByArea(key as string) }} sự kiện</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Controls + Content -->
+    <!-- Controls + Content (unified flat toolbar: search + view + status + non-zero areas) -->
     <section class="block" aria-label="Duyệt tất cả sự kiện">
     <h2 class="sr-only">Danh sách sự kiện</h2>
     <div class="controls">
-      <div class="search-row">
-        <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
+      <div class="events-toolbar-primary">
+        <div class="search-row">
+          <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
+        </div>
+        <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" :class="['toggle-btn', { active: view === 'list' }]" :aria-pressed="view === 'list'" @click="view = 'list'"><IconLine name="list" /> Danh sách</button>
+          <button type="button" :class="['toggle-btn', { active: view === 'calendar' }]" :aria-pressed="view === 'calendar'" @click="view = 'calendar'"><IconLine name="calendar" /> Lịch</button>
+        </div>
       </div>
-      <FilterChips
-        :filters="statusFilterOptions"
-        :model-value="[statusFilter]"
-        single-select
-        aria-label="Lọc theo trạng thái"
-        @update:model-value="v => statusFilter = v[0] || 'all'"
-      />
-      <div v-if="q.trim() || statusFilter !== 'upcoming' || areaFilter !== 'all'" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
+      <div class="events-toolbar-chips">
+        <FilterChips
+          :filters="statusFilterOptions"
+          :model-value="[statusFilter]"
+          single-select
+          aria-label="Lọc theo trạng thái"
+          @update:model-value="v => { autoFallbackActive = false; statusFilter = v[0] || 'all' }"
+        />
+        <div v-if="areaCounts.length > 1" class="events-area-chips" role="group" aria-label="Lọc theo khu vực">
+          <button
+            v-for="area in areaCounts"
+            :key="area.key"
+            type="button"
+            :class="['events-area-chip', { active: areaFilter === area.key }]"
+            :aria-pressed="areaFilter === area.key"
+            @click="areaFilter = areaFilter === area.key ? 'all' : area.key"
+          >
+            <span>{{ area.name }}</span>
+            <span class="events-area-chip-count">{{ area.count }}</span>
+          </button>
+        </div>
+      </div>
+      <div v-if="q.trim() || statusFilter !== defaultStatusFilter || areaFilter !== 'all'" class="active-filter-ledger" role="region" aria-label="Bộ lọc đang áp dụng">
         <span class="afl-heading">Đang lọc:</span>
         <div class="afl-chips">
           <span v-if="q.trim()" class="afl-chip">
             <span class="afl-text">Tìm: “{{ q.trim() }}”</span>
             <button type="button" class="afl-remove" aria-label="Xóa từ khóa tìm kiếm" @click="q = ''"><IconLine name="x" aria-hidden="true" /></button>
           </span>
-          <span v-if="statusFilter !== 'upcoming'" class="afl-chip">
+          <span v-if="statusFilter !== defaultStatusFilter" class="afl-chip">
             <span class="afl-text">{{ statusFilterOptions.find(o => o.key === statusFilter)?.label || statusFilter }}</span>
-            <button type="button" class="afl-remove" aria-label="Bỏ lọc trạng thái" @click="statusFilter = 'upcoming'"><IconLine name="x" aria-hidden="true" /></button>
+            <button type="button" class="afl-remove" aria-label="Bỏ lọc trạng thái" @click="statusFilter = defaultStatusFilter"><IconLine name="x" aria-hidden="true" /></button>
           </span>
           <span v-if="areaFilter !== 'all'" class="afl-chip">
             <span class="afl-text">{{ AREA_META[areaFilter]?.name || areaFilter }}</span>
             <button type="button" class="afl-remove" aria-label="Bỏ lọc khu vực" @click="areaFilter = 'all'"><IconLine name="x" aria-hidden="true" /></button>
           </span>
-          <button type="button" class="afl-clear-all" @click="statusFilter = 'upcoming'; areaFilter = 'all'; q = ''">Xóa tất cả</button>
+          <button type="button" class="afl-clear-all" @click="statusFilter = defaultStatusFilter; areaFilter = 'all'; q = ''">Xóa tất cả</button>
         </div>
       </div>
     </div>
 
-    <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
-      <button type="button" :class="['toggle-btn', { active: view === 'list' }]" :aria-pressed="view === 'list'" @click="view = 'list'"><IconLine name="list" /> Danh sách</button>
-      <button type="button" :class="['toggle-btn', { active: view === 'calendar' }]" :aria-pressed="view === 'calendar'" @click="view = 'calendar'"><IconLine name="calendar" /> Lịch</button>
-    </div>
+    <p v-if="autoFallbackActive && statusFilter === 'all'" class="events-fallback-note" role="status">
+      Hiện chưa có sự kiện sắp diễn ra, đang hiển thị tất cả sự kiện đã ghi nhận.
+    </p>
 
     <EmptyState v-if="fetchError" icon-name="alert-triangle" title="Chưa tải được sự kiện" message="Kết nối đang chậm. Vui lòng thử tải lại.">
       <template #actions>
@@ -231,16 +229,19 @@ import { useId } from 'vue'
 
 const { f: pc } = usePageContent('su_kien')
 
+const route = useRoute()
+const hasExplicitStatusQuery = Boolean(route.query.trang_thai)
 const q = ref('')
 const areaFilter = ref('all')
 const statusFilter = ref('upcoming')
+const autoFallbackActive = ref(false)
 const view = ref('list')
 
 useFilterUrl({ vung: areaFilter, trang_thai: statusFilter }, { vung: 'all', trang_thai: 'upcoming' })
 
 const statusFilterOptions = [
   { key: 'upcoming', label: 'Sắp diễn ra', iconName: 'calendar' },
-  { key: 'past', label: 'Đã qua / Lưu trữ', iconName: 'clipboard-list' },
+  { key: 'past', label: 'Đã diễn ra', iconName: 'clipboard-list' },
   { key: 'all', label: 'Tất cả' },
 ]
 
@@ -267,6 +268,20 @@ const { data, error: fetchError } = await useAsyncData('events', () =>
 const allEvents = computed(() =>
   (data.value?.events || []).filter((e: Entity) => (e.attributes?.category || 'su-kien') !== 'le-hoi')
 )
+
+const hasAnyUpcoming = computed(() => allEvents.value.some((e: Entity) => eventStatus(e) === 'upcoming'))
+const defaultStatusFilter = computed(() => (allEvents.value.length > 0 && !hasAnyUpcoming.value) ? 'all' : 'upcoming')
+
+if (!hasExplicitStatusQuery && allEvents.value.length > 0 && !hasAnyUpcoming.value) {
+  statusFilter.value = 'all'
+  autoFallbackActive.value = true
+}
+watch(allEvents, (list) => {
+  if (!hasExplicitStatusQuery && list.length > 0 && !hasAnyUpcoming.value && statusFilter.value === 'upcoming') {
+    statusFilter.value = 'all'
+    autoFallbackActive.value = true
+  }
+})
 
 const eventImageDescriptors = computed(() => new Map(
   allEvents.value.map((event: Entity) => [event.id, describeEntityImages(event)[0] || null] as const),

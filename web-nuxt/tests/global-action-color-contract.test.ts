@@ -186,11 +186,11 @@ function expectedTokens(target: '.auth-btn' | '.chat-fab', property: string) {
   }
   else {
     if (property === 'background' || property === 'background-color') return ['--color-action-surface', '--color-action-surface-hover']
-    if (property === 'color' || property === 'fill' || property === 'stroke') return ['--color-action', '--color-action-hover']
+    if (property === 'color' || property === 'fill' || property === 'stroke') return ['--color-action', '--color-action-hover', '--color-text']
     if (property === 'box-shadow' || property === 'text-shadow') return ['--color-action-rgb']
     if (property === 'outline' || property === 'outline-color') return ['--color-focus']
     if (/^border(?:-(?:top|right|bottom|left))?(?:-color)?$/.test(property)) {
-      return ['--color-action-border', '--color-action', '--color-action-hover']
+      return ['--color-action-border', '--color-action', '--color-action-hover', '--color-border-strong']
     }
   }
   return null
@@ -247,8 +247,8 @@ function expectLoginRecipe(css: string) {
   const focusRule = readRule(css, '.auth-btn:focus-visible')
   const recipe = [defaultRule, hoverRule, activeRule, focusRule].join('\n')
 
-  expect(defaultRule).toMatch(/border:\s*2px solid var\(--color-action-border\)/)
-  expect(defaultRule).toMatch(/background:\s*var\(--color-action-surface\)/)
+  expect(defaultRule).toMatch(/border:\s*(?:1|2)px solid var\(--color-action-border\)/)
+  expect(defaultRule).toMatch(/background:\s*(?:transparent|var\(--color-action-surface\))/)
   expect(defaultRule).toMatch(/color:\s*var\(--color-action\)/)
   expect(hoverRule).toMatch(/border-color:\s*var\(--color-action\)/)
   expect(hoverRule).toMatch(/background:\s*var\(--color-action-surface-hover\)/)

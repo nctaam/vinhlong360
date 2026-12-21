@@ -632,7 +632,7 @@ describe.sequential('search route state evidence', () => {
   stateIt('search', 'empty', async () => {
     searchAllMock.mockResolvedValue({ entities: [], posts: [], users: [], totals: { entities: 0, posts: 0, users: 0 } })
     const wrapper = await mountPage(SearchPage, { route, global: { stubs: searchStubs } })
-    expect(wrapper.text()).toContain('Chưa thấy đúng ý bạn')
+    expect(wrapper.text()).toContain('Không tìm thấy kết quả')
     expect(wrapper.get('[data-recovery-action="browse"]').text()).toContain('Khám phá du lịch')
   })
 

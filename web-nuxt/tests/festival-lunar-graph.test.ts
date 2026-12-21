@@ -81,9 +81,9 @@ describe('Milestone 140: Festival Lunar Ribbon Liquid Glass & Event Schema Graph
       expect(cssSrc).toContain('var(--radius-pill, 999px)')
       expect(cssSrc).toContain('var(--radius-surface, 12px)')
 
-      // Liquid Glass & tactile physics on lunar ribbon
-      expect(cssSrc).toContain('backdrop-filter: blur(12px)')
-      expect(cssSrc).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+      // Clean tactile physics & pruned dead lunar-ribbon CSS (v16)
+      expect(cssWithoutComments).not.toContain('.lunar-ribbon')
+      expect(cssSrc).toContain('var(--color-action)')
 
       // Zero raw hex in events.css
       const cleanCss = cssWithoutComments.replace(/url\("data:[^"]+"\)/g, '')

@@ -795,12 +795,12 @@ describe('UserCP regressions', () => {
     expect(src('components/PostCard.vue')).toContain('entityPath(post.entity_id)')
     expect(src('components/PostCard.vue')).toContain('userPath(post.username || post.user_id)')
     const entityCard = src('components/EntityCard.vue')
-    // Clean Utility 3-tier EntityCard (DESIGN.md v4.0): 4:3 cover, single tag, identity + 1-line teaser
+    // Photo-first borderless EntityCard (DESIGN.md v8.0): 4:3 cover, meta line + title + 1-line teaser
     expect(entityCard).toContain('entityStoryTeaser')
-    expect(entityCard).toContain('card-identity')
+    expect(entityCard).toContain('card-meta')
     expect(entityCard).toContain('card-teaser')
     expect(entityCard).not.toContain('cover-grain')
-    expect(entityCard).toContain('font-family: var(--font-editorial)')
+    expect(entityCard).toContain('font-family: var(--font-sans)')
     expect(src('components/NotificationBell.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('notificationTargetPath(n)')
     expect(src('pages/thong-bao.vue')).toContain('encodePathId(n.id)')

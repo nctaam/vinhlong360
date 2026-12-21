@@ -42,7 +42,7 @@
         :tabindex="filterType === pt.value ? 0 : -1"
         :data-type="pt.value || 'all'"
         @click="$emit('select-type', pt.value)"
-      ><IconLine v-if="pt.icon" :name="pt.icon" aria-hidden="true" /> <span>{{ pt.label }}</span></button>
+      ><span>{{ pt.label }}</span></button>
     </div>
   </div>
 </template>
@@ -86,15 +86,13 @@ defineEmits<{
 .threads-filter-bar {
   display: flex;
   align-items: stretch;
-  border-bottom: .5px solid var(--line);
-  margin-top: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  margin-top: var(--space-4);
   margin-bottom: var(--space-2);
   position: sticky;
   top: 78px;
-  z-index: 20;
-  background: var(--surface-translucent, var(--bg));
-  backdrop-filter: var(--glass);
-  -webkit-backdrop-filter: var(--glass);
+  z-index: var(--z-sticky);
+  background: transparent;
 }
 .threads-filter {
   display: flex;
@@ -272,7 +270,7 @@ defineEmits<{
   border-color: var(--ink);
 }
 .dark .threads-filter-bar {
-  background: var(--surface-translucent, rgba(var(--black-rgb), .72));
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

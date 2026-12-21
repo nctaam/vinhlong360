@@ -13,13 +13,14 @@
   overflow: clip;
   isolation: isolate;
   margin: 0 0 var(--space-6);
-  padding: clamp(var(--space-6), 4vw, var(--space-8));
+  padding: var(--space-5) 0 var(--space-4);
   display: flex;
   align-items: center;
   gap: var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
 }
 .bm-inner { flex: 1 1 auto; min-width: 0; max-width: var(--measure-read); }
 .bm-header-seal {
@@ -86,18 +87,15 @@
 .legal-history li { margin: var(--space-2) 0; }
 .legal-history strong { color: var(--color-text); }
 .dark .brand-masthead {
-  background: var(--color-surface);
-  border-color: var(--color-border);
+  background: transparent;
+  border-bottom-color: var(--color-border);
 }
 @media (max-width: 640px) {
-  .brand-masthead { flex-direction: column; align-items: stretch; text-align: left; padding-block: var(--space-6); }
+  .brand-masthead { flex-direction: column; align-items: stretch; text-align: left; padding: var(--space-4) 0; }
   .bm-inner { max-width: none; }
 }
 
-/* Legal prose gets the measured reading width + relaxed leading; the intro
-   paragraph (drop-cap) is the one lede moment on an otherwise plain-spoken page. */
 .legal-body.editorial-body { margin-bottom: 0; }
-.legal-body.drop-cap { margin-bottom: var(--space-2); }
 
 /* ── Jump-link TOC — short reference list under the intro so a cross-link
    from another legal doc (or within this one) lands on the referenced
@@ -168,7 +166,6 @@
 /* ── Responsive scale-up ──────────────────────────────────────────── */
 @media (min-width: 640px) {
   .legal-page { padding: var(--space-8) var(--space-5) var(--space-16); }
-  .brand-masthead { margin-inline: calc(-1 * var(--space-5)); padding-inline: var(--space-5); }
 }
 @media (max-width: 600px) {
   .legal-metadata dl { grid-template-columns: 1fr; }

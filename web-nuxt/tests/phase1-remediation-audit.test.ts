@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
-import CatalogInterstitial from '../components/CatalogInterstitial.vue'
 
 describe('Phase 1 Remediation Audit Verification', () => {
   const root = resolve(process.cwd())
@@ -20,36 +18,9 @@ describe('Phase 1 Remediation Audit Verification', () => {
     })
   })
 
-  describe('DEF-ART-01: Anti-Slop Raw Emoji Eradication in CatalogInterstitial', () => {
-    const interstitialVue = readFileSync(resolve(root, 'components/CatalogInterstitial.vue'), 'utf8')
-
-    it('contains zero raw bulb emoji in source or props default', () => {
-      expect(interstitialVue).not.toContain('💡')
-      expect(interstitialVue).toContain('iconName?: string')
-      expect(interstitialVue).toContain('effectiveIconName')
-    })
-
-    it('renders IconLine with specified iconName and contains no emoji in DOM', async () => {
-      const wrapper = await mountSuspended(CatalogInterstitial, {
-        props: {
-          fact: 'Chương trình OCOP kiểm chứng chất lượng nghiêm ngặt.',
-          iconName: 'trophy',
-        },
-      })
-      expect(wrapper.text()).not.toContain('💡')
-      expect(wrapper.find('.line-icon').exists()).toBe(true)
-      expect(wrapper.find('.line-icon').classes()).toContain('li-trophy')
-    })
-
-    it('falls back gracefully to bulb IconLine when iconName is omitted', async () => {
-      const wrapper = await mountSuspended(CatalogInterstitial, {
-        props: {
-          fact: 'Thông tin bổ ích cho chuyến đi.',
-        },
-      })
-      expect(wrapper.text()).not.toContain('💡')
-      expect(wrapper.find('.line-icon').exists()).toBe(true)
-      expect(wrapper.find('.line-icon').classes()).toContain('li-bulb')
+  describe('DEF-ART-01: Orphan CatalogInterstitial removed in Wave v16', () => {
+    it('confirms orphaned CatalogInterstitial.vue has been removed', () => {
+      expect(existsSync(resolve(root, 'components/CatalogInterstitial.vue'))).toBe(false)
     })
   })
 
@@ -73,15 +44,7 @@ describe('Phase 1 Remediation Audit Verification', () => {
   })
 
   describe('DEF-UX-04 & DEF-UX-05: SourceMark Evidence Chain on Detail & Clean OCOP EntityCards', () => {
-    it('equips HomeFeatureDossier and entity detail page with SourceMark provenance props', () => {
-      const dossierVue = readFileSync(resolve(root, 'components/home/HomeFeatureDossier.vue'), 'utf8')
-      expect(dossierVue).toContain('sourceTitle?: string | null')
-      expect(dossierVue).toContain('sourceUrl?: string | null')
-      expect(dossierVue).toContain('verifiedAt?: string | null')
-      expect(dossierVue).toContain(':source-title="sourceTitle"')
-      expect(dossierVue).toContain(':source-url="sourceUrl"')
-      expect(dossierVue).toContain(':verified-at="verifiedAt"')
-
+    it('equips entity detail page with SourceMark and FreshnessLine provenance components', () => {
       const detailVue = readFileSync(resolve(root, 'pages/dia-diem/[id].vue'), 'utf8')
       expect(detailVue).toContain('<SourceMark')
       expect(detailVue).toContain('<FreshnessLine')

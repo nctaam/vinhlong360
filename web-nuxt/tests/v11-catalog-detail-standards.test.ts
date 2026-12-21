@@ -47,7 +47,7 @@ describe('v11 catalog and detail standards', () => {
 
   it('all five catalog pages include an h2 before EntityCard results via CatalogPageShell and omit hidden FAQPage', () => {
     const shell = readSource('components/CatalogPageShell.vue')
-    expect(shell).toContain('<h2 class="catalog-results-heading">')
+    expect(shell).toMatch(/<h2 class="catalog-results-heading(?:\s+sr-only)?">/)
     const catalogPages = [
       'pages/du-lich.vue',
       'pages/dia-diem/index.vue',
@@ -73,7 +73,7 @@ describe('v11 catalog and detail standards', () => {
     expect(detail).not.toContain('Tư liệu & Dấu mốc lịch sử')
     expect(detail).not.toContain('Nguồn dẫn &amp; Tư liệu chính thống')
     expect(detail).not.toContain('Biên tập & kiểm tra trực tiếp')
-    expect(detail).toContain('Tham quan và tiếp cận')
+    expect(detail).toContain('Di chuyển')
     expect(detail).toContain('Tư liệu và dấu mốc lịch sử')
     expect(detail).toContain('Nguồn dẫn và tư liệu')
     expect(detail).toContain('Biên tập và kiểm tra trực tiếp')
@@ -83,14 +83,14 @@ describe('v11 catalog and detail standards', () => {
     const cuisine = readSource('pages/am-thuc.vue')
     expect(cuisine).not.toContain('món &amp; quán')
     expect(cuisine).not.toContain('Đặc sản &amp; OCOP')
-    expect(cuisine).toContain('món và quán')
+    expect(cuisine).toContain('kết quả')
     expect(cuisine).toContain('Đặc sản OCOP')
   })
 
   it('sticky offsets and bottom focus scroll padding align with v10 header and JourneyBar', () => {
     const catalogCss = readSource('assets/css/catalog.css')
     expect(catalogCss).not.toContain('var(--shell-nav-offset, 68px)')
-    expect(catalogCss).toContain('top: var(--shell-nav-offset, var(--header-h, 70px));')
+    expect(catalogCss).toMatch(/top:\s*var\(--shell-nav-offset,\s*var\(--header-h,\s*(?:64|70)px\)\);/)
 
     const contactWidget = readSource('components/ContactWidget.vue')
     expect(contactWidget).toContain('top: calc(var(--shell-nav-offset, var(--header-h, 70px)) + var(--space-4));')

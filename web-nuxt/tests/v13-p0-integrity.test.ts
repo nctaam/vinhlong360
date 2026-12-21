@@ -84,7 +84,7 @@ describe('v13 P0 integrity and P1 CSS/A11y/token standards', () => {
 
   it('B4/B5/B7: heading order, valid place breadcrumb, CORP header, and high-contrast tokens', () => {
     const shell = readSource('components/CatalogPageShell.vue')
-    expect(shell).toContain('<h2 class="catalog-results-heading">{{ resultsHeading }}</h2>')
+    expect(shell).toMatch(/<h2 class="catalog-results-heading(?:\s+sr-only)?">\{\{ resultsHeading \}\}<\/h2>/)
     expect(readSource('pages/san-pham.vue')).toContain('results-heading="Danh sách sản phẩm"')
     expect(readSource('pages/khu-vuc/[area].vue')).toContain('results-heading="Địa điểm tiêu biểu"')
     expect(readSource('pages/dia-diem/[id].vue')).toContain("place: '/danh-ba'")
@@ -121,7 +121,6 @@ describe('v13 P0 integrity and P1 CSS/A11y/token standards', () => {
 
     for (const trimmed of [
       trimPlannerEntity(raw as unknown as Entity),
-      trimSeasonEntity(raw as unknown as Entity),
       trimEventEntity(raw as unknown as Entity),
       trimMapPin(raw),
     ]) {
@@ -140,6 +139,18 @@ describe('v13 P0 integrity and P1 CSS/A11y/token standards', () => {
         date_start_iso: '2026-08-20',
       })
     }
+
+    const seasonTrimmed = trimSeasonEntity(raw as unknown as Entity)
+    expect(seasonTrimmed).not.toHaveProperty('description')
+    expect(seasonTrimmed).not.toHaveProperty('reviews')
+    expect(seasonTrimmed).not.toHaveProperty('sources')
+    expect(seasonTrimmed).not.toHaveProperty('relationships')
+    expect(seasonTrimmed).not.toHaveProperty('faq')
+    expect(seasonTrimmed).not.toHaveProperty('images')
+    expect(seasonTrimmed).toHaveProperty('id', raw.id)
+    expect(seasonTrimmed).toHaveProperty('name', raw.name)
+    expect(seasonTrimmed).toHaveProperty('type', raw.type)
+    expect(seasonTrimmed).toHaveProperty('area', raw.area)
 
     const withoutDescriptors = {
       id: 'no-desc',

@@ -1,7 +1,7 @@
 <template>
   <aside class="threads-sidebar">
     <div class="sidebar-card sidebar-about reveal">
-      <h2 class="sediment-head">Cộng đồng {{ PROVINCE_CONFIG.identity.brandName }}</h2>
+      <h2>Cộng đồng {{ PROVINCE_CONFIG.identity.brandName }}</h2>
       <div class="sidebar-stats">
         <div class="sidebar-stat">
           <span class="stat-num">{{ feedStats.postCount }}</span>
@@ -12,22 +12,22 @@
           <span class="stat-label">đánh giá</span>
         </div>
       </div>
-      <NuxtLink to="/huong-dan-thanh-vien" class="sidebar-more">Xem quy tắc cộng đồng <IconLine name="arrow-right" class="sidebar-more-arrow" /></NuxtLink>
+      <NuxtLink to="/huong-dan-thanh-vien" class="sidebar-more">Quy tắc cộng đồng <IconLine name="arrow-right" class="sidebar-more-arrow" /></NuxtLink>
     </div>
 
     <div v-if="recentMentions.length" class="sidebar-card reveal">
-      <h2 class="sediment-head">Nhắc tới gần đây</h2>
+      <h2>Nhắc tới gần đây</h2>
       <ul class="mention-list">
         <li v-for="m in recentMentions" :key="m.entity_id">
           <NuxtLink :to="entityPath(m.entity_id)" class="mention-link">
-            {{ m.entity_name }}<span class="mention-count">{{ m.count }} lượt kể</span>
+            {{ m.entity_name }}<span class="mention-count">{{ m.count }} lượt nhắc</span>
           </NuxtLink>
         </li>
       </ul>
     </div>
 
     <div v-if="topMembers.length" class="sidebar-card reveal">
-      <h2 class="sediment-head">Thành viên tích cực</h2>
+      <h2>Thành viên tích cực</h2>
       <ol class="leaderboard-list">
         <li v-for="(m, i) in topMembers" :key="m.id">
           <NuxtLink :to="userPath(m.username || m.id)" class="lb-row">
@@ -42,7 +42,7 @@
     </div>
 
     <div v-if="isLoggedIn && suggestedUsers.length" class="sidebar-card reveal">
-      <h2 class="sediment-head">Có thể bạn quan tâm</h2>
+      <h2>Gợi ý theo dõi</h2>
       <ul class="suggest-list">
         <li v-for="s in suggestedUsers" :key="s.id" class="suggest-row">
           <NuxtLink :to="userPath(s.username || s.id)" class="suggest-user">
@@ -57,7 +57,7 @@
     </div>
 
     <div v-if="trendingTags.length" class="sidebar-card reveal">
-      <h2 class="sediment-head">Chủ đề thịnh hành</h2>
+      <h2>Chủ đề thịnh hành</h2>
       <div class="trending-tags">
         <NuxtLink
           v-for="t in trendingTags"

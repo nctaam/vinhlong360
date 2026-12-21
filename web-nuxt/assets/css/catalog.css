@@ -12,7 +12,7 @@
 .search-row select:focus { outline: none; border-color: transparent; box-shadow: none; }
 .search-row select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .chip-row { display: flex; gap: var(--space-2); flex-wrap: wrap; flex-wrap: balance; }
-.chip { border: .5px solid var(--line); background: var(--bg-alt); color: var(--ink); padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: background .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .15s var(--ease-spring); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.chip { border: .5px solid var(--line); background: var(--bg-alt); color: var(--ink); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: background .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .15s var(--ease-spring); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
 .chip:hover { border-color: var(--color-action); background: var(--card); box-shadow: var(--shadow-xs); }
 .chip:active { transform: scale(.95); transition-duration: .08s; }
 .chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
@@ -35,39 +35,17 @@
 }
 .result-meta { color: var(--ink); font-size: var(--text-sm); margin: var(--space-5) 0 var(--space-4); font-weight: var(--weight-medium); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--bg-alt); transition: background .3s var(--ease-out); }
 
-/* ── Catalog Hero (DESIGN.md v3.7: compact horizontal header so filters & results appear above the fold) ── */
+/* ── Lightweight open header fallback for secondary pages using .catalog-hero ── */
 .catalog-hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-6);
-  border-radius: var(--radius-surface);
-  padding: var(--space-4) var(--container-pad);
+  padding: var(--space-5) 0 var(--space-4);
   margin-bottom: var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  box-shadow: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
 }
-
-.catalog-hero-inner,
-.catalog-hero > .catalog-stats { position: relative; z-index: 1; }
-.catalog-hero > .dateline-eyebrow { flex: 1 0 100%; margin: 0; }
-.catalog-hero.cat-search { display: block; }
-
-/* Above-the-fold catalog rhythm (DESIGN.md v3.8): eliminate 80px void between hero and filter controls */
-.page > :is(.catalog-hero, .wake-hero, .atlas-hero) + .block {
-  padding-top: var(--space-3);
-}
-.page > :is(.catalog-hero, .wake-hero, .atlas-hero) + nav.block {
-  padding-top: var(--space-2);
-  padding-bottom: var(--space-2);
-}
-.page > :is(.catalog-hero, .wake-hero, .atlas-hero) + nav.block + .block {
-  padding-top: var(--space-3);
-}
+.catalog-hero h1 { margin: 0 0 var(--space-1); font-family: var(--font-editorial); font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
+.catalog-hero p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-normal); max-width: 64ch; }
 
 /* Adaptive Nocturne discovery slice: compact catalog results above the fold. */
 [data-page-recipe="discovery"] .catalog-results {
@@ -159,9 +137,9 @@
   flex-direction: column;
   flex: 1 1 auto;
   height: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
-  background: var(--color-surface);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 
@@ -181,32 +159,6 @@
     grid-column: 1;
   }
 }
-
-.catalog-hero-inner {
-  display: flex; align-items: center; gap: var(--space-4); flex: 1 1 28rem; min-width: 0;
-}
-/* Compact editorial H1 so search/filters and first cards stay visible above the fold */
-.catalog-hero h1 { margin: 0 0 var(--space-1); font-family: var(--font-editorial); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.22; font-weight: 600; letter-spacing: var(--tracking-tight); text-wrap: balance; overflow-wrap: break-word; }
-.catalog-hero p { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-normal); max-width: 58ch; }
-.catalog-stats {
-  display: flex;
-  gap: var(--space-4);
-  margin-top: 0;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border, var(--line));
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  box-shadow: none;
-  width: fit-content;
-  flex-wrap: wrap;
-  flex-shrink: 0;
-}
-.stat-item { position: relative; display: flex; flex-direction: column; padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); transition: background .3s var(--ease-out); cursor: default; }
-.catalog-stats .stat-item + .stat-item::before { content: ""; position: absolute; left: calc(-1 * var(--space-2)); top: 50%; transform: translateY(-50%); width: 1px; height: 20px; background: var(--line); }
-.stat-item:hover { background: var(--overlay-subtle); }
-.stat-num { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--color-brand); letter-spacing: var(--tracking-tight); transition: color .3s var(--ease-out); font-variant-numeric: tabular-nums; line-height: 1.2; }
-.stat-item:hover .stat-num { color: var(--color-brand); }
-.stat-label { font-size: var(--text-2xs); color: var(--muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); }
 
 /* ── Section desc ── */
 .section-desc { color: var(--muted); font-size: var(--text-sm); margin: calc(-1 * var(--space-2)) 0 var(--space-4); line-height: var(--leading-relaxed); }
@@ -313,17 +265,10 @@
 .catalog-more { display: block; margin: var(--space-5) auto 0; }
 
 /* ── Cross-links (bottom of catalog pages) ── */
-/* Editorial: "Khám phá thêm" cross-link head gets serif + phù-sa tick across all 14 catalog pages (audit fix) */
 .catalog-cross h2 {
   margin-bottom: var(--space-4);
-  font-family: var(--font-editorial); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.01em;
-  position: relative; padding-left: var(--space-3);
+  font-family: var(--font-editorial); font-weight: 500; line-height: var(--leading-snug); letter-spacing: -.015em;
   text-wrap: balance; overflow-wrap: break-word;
-}
-.catalog-cross h2::before {
-  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 3px; height: 1em; border-radius: var(--radius-pill, 999px);
-  background: var(--sediment-tick);
 }
 .cross-links {
   display: grid;
@@ -401,38 +346,7 @@
   .quick-pick { padding: var(--space-6) var(--space-2); min-height: 48px; }
 }
 
-/* ── Hero variants: crisp solid opaque surface across light & dark (DESIGN.md v3.6) ── */
-.catalog-hero.cat-product,
-.catalog-hero.cat-ocop,
-.catalog-hero.cat-festival,
-.catalog-hero.cat-event,
-.catalog-hero.cat-itinerary,
-.catalog-hero.cat-season,
-.catalog-hero[data-area-tone="primary"],
-.catalog-hero[data-area-tone="secondary"],
-.catalog-hero[data-area-tone="tertiary"],
-.catalog-hero.cat-directory,
-.catalog-hero.cat-experience,
-.catalog-hero.cat-accommodation,
-.catalog-hero.cat-search,
-.catalog-hero.cat-map,
-.catalog-hero.cat-interest,
-.catalog-hero.cat-route {
-  background: var(--color-surface);
-  background-image: none;
-}
-
-.catalog-hero.cat-map {
-  padding: var(--space-3) var(--container-pad);
-  margin-bottom: var(--space-3);
-}
-
 /* ── Dark mode (catalog) ── */
-.dark .catalog-hero {
-  background: var(--color-surface);
-  background-image: none;
-  border-color: var(--color-border);
-}
 .dark .cross-card:hover { background: rgba(var(--white-rgb), .02); }
 .dark .seasonal-banner { background: var(--color-surface); border-color: var(--color-border); }
 .dark .search-row:focus-within { box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .18); }
@@ -482,7 +396,7 @@
   color: var(--ink);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
   font-weight: var(--weight-medium);
   transition: background .18s var(--ease-out-expo), color .18s var(--ease-out-expo), border-color .18s var(--ease-out-expo), transform .18s var(--ease-out-expo);
 }
@@ -740,18 +654,7 @@
 
 /* Mobile */
 @media (max-width: 640px) {
-  /* Ngang phai la --container-pad, khong phai --space-4: o 375px .page va
-     .block.band deu 20px, de 16px o day thi hero lech 4px ra ngoai — dung cung
-     lỗi đã vá o khổ rộng (mep 110 so voi 105). Doc thi giu --space-5;
-     safe-area aware hero padding on notched phones. */
-  .catalog-hero {
-    padding: var(--space-5) var(--container-pad);
-    padding-inline-end: max(var(--container-pad), env(safe-area-inset-right));
-    padding-inline-start: max(var(--container-pad), env(safe-area-inset-left));
-  }
-  .catalog-hero-inner { flex-direction: column; gap: var(--space-3); }
   .catalog-hero h1 { font-size: var(--text-xl); }
-  .catalog-stats { flex-wrap: wrap; gap: var(--space-4); }
   .cross-links { grid-template-columns: repeat(2, 1fr); }
   .quick-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -922,12 +825,6 @@
   text-wrap: balance; overflow-wrap: break-word;
 }
 .page-article h2:first-child { margin-top: 0; }
-/* Editorial signature: drop-cap on the lead paragraph of each article intro */
-.page-article > p:first-of-type::first-letter {
-  font-family: var(--font-editorial); font-weight: 700;
-  float: left; font-size: 3.1em; line-height: 1.12;
-  padding: .06em .12em 0 0; margin-top: 0; color: var(--color-brand);
-}
 .page-article p {
   color: var(--ink); font-size: var(--text-base);
   line-height: var(--leading-relaxed); margin: 0 0 var(--space-3);
@@ -1315,90 +1212,9 @@
   }
 }
 
-/* ── Shared Wake Hero Masthead (am-thuc.vue & luu-tru.vue — compact horizontal header) ── */
-.wake-hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-6);
-  border-radius: var(--radius-surface);
-  padding: var(--space-4) var(--space-5);
-  margin-bottom: var(--space-4);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  background-image: none;
-}
-
-.wake-hero.cat-dish,
-.wake-hero.cat-accommodation {
-  background: var(--color-surface);
-  background-image: none;
-}
-.wake-hero-eyebrow {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: var(--weight-bold);
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-brand);
-}
-.wake-hero-title {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-editorial); font-weight: var(--weight-semibold);
-  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-  line-height: 1.22; letter-spacing: var(--tracking-tight);
-  color: var(--color-text); text-wrap: balance; overflow-wrap: break-word;
-}
-.wake-hero-sub {
-  margin: 0; color: var(--color-text-muted);
-  font-size: var(--text-sm); line-height: var(--leading-normal); max-width: 58ch;
-}
-.wake-hero-stats {
-  position: relative; z-index: 1;
-  display: flex; gap: var(--space-4); margin-top: 0; padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border, var(--line)); flex-wrap: wrap;
-  background: var(--color-surface);
-  border-radius: var(--radius-control);
-  width: fit-content;
-  flex-shrink: 0;
-  box-shadow: none;
-}
-.wake-hero-stats .stat-item {
-  padding: var(--space-1) 0 var(--space-1) var(--space-3); border-radius: 0;
-  background: transparent; border: 0; border-inline-start: 1px solid var(--color-border);
-}
-.wake-hero-stats .stat-item:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.wake-hero-stats .stat-item:hover { background: transparent; }
-.wake-hero-stats .stat-num {
-  font-size: var(--text-lg);
-  font-variant-numeric: tabular-nums; font-weight: var(--weight-bold);
-  color: var(--color-text); margin-right: var(--space-1); line-height: 1.2;
-}
-.wake-hero-stats .stat-label { color: var(--color-text-muted); font-size: var(--text-2xs); }
-@media (max-width: 640px) {
-  .wake-hero { padding: var(--space-4); }
-  .wake-hero-title { font-size: var(--text-xl); }
-}
-
 /* ── Catalog AEO Plaque Enclosure ── */
 .catalog-aeo-plaque {
   padding-block: var(--space-6);
-}
-
-/* ── Minimalist Flat Hub Hero Border (DESIGN.md v3.4: shadows reserved for floating layers) ── */
-.atlas-hero,
-.wake-hero,
-.catalog-hero {
-  border: 1px solid var(--color-border, var(--line));
-  box-shadow: none;
-  transition: border-color 0.2s var(--ease-out);
-}
-
-.dark .atlas-hero,
-.dark .wake-hero,
-.dark .catalog-hero {
-  border: 1px solid var(--color-border, var(--line));
-  box-shadow: none;
 }
 
 /* Tactile haptic feedback on catalog controls */
@@ -1413,27 +1229,28 @@
   }
 }
 
-/* ── Unified Clean Utility Catalog Header & 1-Row Sticky Filter Bar (DESIGN.md v5.0) ── */
+/* ── Open Editorial Catalog Header & Unified Sticky Filter Bar (DESIGN.md v8.0) ── */
 .page:has(.catalog-sticky-bar),
 .dd-page {
   max-width: 1280px;
 }
 
 .catalog-head {
-  padding: var(--space-3) var(--space-5);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
-  margin-block: var(--space-2) var(--space-2);
+  padding: var(--space-5) 0 var(--space-4);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  margin-block: 0 var(--space-3);
 }
 
 .catalog-head h1 {
-  margin: 0 0 2px;
+  margin: 0 0 var(--space-2);
   font-family: var(--font-editorial);
-  font-size: clamp(1.375rem, 2.2vw, 1.85rem);
-  font-weight: var(--weight-bold);
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: -0.025em;
   color: var(--color-text);
   text-wrap: balance;
 }
@@ -1441,21 +1258,21 @@
 .catalog-head p {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-  max-width: 72ch;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  max-width: 64ch;
 }
 
 .catalog-sticky-bar {
   position: sticky;
-  top: var(--shell-nav-offset, var(--header-h, 70px));
-  z-index: 20;
+  top: var(--shell-nav-offset, var(--header-h, 64px));
+  z-index: var(--z-sticky);
   background: color-mix(in oklch, var(--color-canvas) 95%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
-  padding-block: var(--space-2);
-  margin-bottom: var(--space-3);
+  padding-block: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 
 .catalog-sticky-inner {
@@ -1485,7 +1302,7 @@
   min-height: var(--touch-min);
   padding: var(--space-2) var(--space-4) var(--space-2) var(--space-9, 36px);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -1507,7 +1324,7 @@
   min-height: var(--touch-min, 44px);
   padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-sans);
@@ -1534,7 +1351,7 @@
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-pill);
   background: var(--color-action);
   color: var(--color-on-action);
   font-size: var(--text-2xs);
@@ -1556,9 +1373,9 @@
 
 .catalog-select {
   min-height: var(--touch-min);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -1596,9 +1413,9 @@
   align-items: center;
   gap: var(--space-1);
   min-height: var(--touch-min);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-xs);
@@ -1791,10 +1608,10 @@
   flex: 0 0 auto;
   scroll-snap-align: start;
   min-height: var(--touch-min, 44px);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
-  background: var(--color-surface);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -1806,8 +1623,8 @@
 
 .catalog-sub-pill {
   font-size: var(--text-xs);
-  border-radius: var(--radius-pill, 999px);
-  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
 }
 
 .catalog-cat-pill:hover,
@@ -1827,7 +1644,7 @@
 .catalog-pill-count {
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
-  opacity: 0.78;
+  opacity: 0.72;
 }
 
 .catalog-cat-pill:focus-visible,
@@ -1844,9 +1661,9 @@
   align-items: center;
   gap: var(--space-1);
   min-height: var(--touch-min, 44px);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-xs);
@@ -2005,121 +1822,25 @@
   }
 }
 
-/* ── Editorial 2:1 Lead Spotlight & Zero-Orphan Grid (bentre.net inspiration, v6.0) ── */
+/* ── Uniform Photo-First Catalog Grid (DESIGN.md v8.0) ── */
 @media (min-width: 641px) and (max-width: 1023px) {
   .catalog-results .grid:not(.list-view) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+    gap: var(--space-6) var(--space-5);
   }
 }
 
 @media (max-width: 640px) {
   .catalog-results .grid:not(.list-view) {
     grid-template-columns: 1fr;
-    gap: var(--space-4);
+    gap: var(--space-5);
   }
 }
 
 @media (min-width: 1024px) {
   .catalog-results .grid:not(.list-view) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-5);
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child {
-    grid-column: span 2;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child.card,
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child > .card {
-    position: relative;
-    min-height: 368px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .cover-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .cover-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      to top,
-      rgba(var(--nocturne-ink-rgb), 0.92) 0%,
-      rgba(var(--nocturne-ink-rgb), 0.64) 46%,
-      rgba(var(--nocturne-ink-rgb), 0.16) 100%
-    );
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-tag,
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-save {
-    z-index: 3;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-b {
-    position: relative;
-    z-index: 2;
-    flex: 0 0 auto;
-    margin-top: auto;
-    padding: var(--space-6);
-    background: transparent;
-    color: var(--text-on-dark);
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-name {
-    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
-    line-height: 1.22;
-    color: var(--text-on-dark);
-    text-shadow: var(--shadow-text);
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .place,
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .place .line-icon,
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-teaser,
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .cover-disclosure--meta .image-disclosure {
-    color: rgba(var(--white-rgb), 0.90);
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-footer {
-    border-top-color: rgba(var(--white-rgb), 0.22);
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :first-child .card-cta-cue {
-    color: var(--text-on-dark);
-  }
-
-  /* Zero-orphan horizontal split for trailing 3n card (12/24 per page) */
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :nth-child(3n):last-child {
-    grid-column: 1 / -1;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :nth-child(3n):last-child.card,
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :nth-child(3n):last-child > .card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :nth-child(3n):last-child .cover-img {
-    height: 100%;
-    min-height: 250px;
-    aspect-ratio: auto;
-  }
-
-  .catalog-results .grid:not(.list-view):has(> :nth-child(4)):has(> :first-child .cover-img:not(.cover-generated)) > :nth-child(3n):last-child .card-b {
-    justify-content: center;
-    padding: var(--space-6);
+    gap: var(--space-7) var(--space-6);
   }
 }
 

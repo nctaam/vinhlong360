@@ -80,19 +80,19 @@
               @click="outdoorContrast = !outdoorContrast"
             >
               <IconLine :name="outdoorContrast ? 'sun' : 'bulb'" aria-hidden="true" />
-              <span>{{ outdoorContrast ? 'Tương phản ngoài trời: BẬT' : 'Tương phản ngoài trời' }}</span>
+              <span>Ngoài trời</span>
             </button>
             <button
               type="button"
               class="map-fullbleed-toggle"
               :class="{ 'is-active': isFullBleed }"
               :aria-pressed="isFullBleed"
-              title="Khám phá bản đồ tràn viền"
-              aria-label="Bản đồ tràn viền"
+              title="Mở rộng bản đồ toàn màn hình"
+              aria-label="Bản đồ toàn màn hình"
               @click="isFullBleed = !isFullBleed"
             >
               <IconLine :name="isFullBleed ? 'minimize' : 'maximize'" aria-hidden="true" />
-              <span>{{ isFullBleed ? 'Thu gọn' : 'Tràn viền' }}</span>
+              <span>{{ isFullBleed ? 'Thu gọn' : 'Toàn màn hình' }}</span>
             </button>
           </div>
         </div>
@@ -264,7 +264,7 @@ const routeStopsIds = computed(() => {
 })
 const routePlanTitle = computed(() => {
   const raw = Array.isArray(route.query.title) ? route.query.title[0] : route.query.title
-  return typeof raw === 'string' && raw.trim() ? raw.trim() : 'Lộ trình từ trình lập lịch'
+  return typeof raw === 'string' && raw.trim() ? raw.trim() : 'Lịch trình đang xem'
 })
 function clearRouteStops() {
   const query = { ...route.query }
@@ -480,20 +480,40 @@ useHead(() => {
   align-items: stretch;
   flex-wrap: nowrap;
   overflow: visible;
-  padding: var(--space-4);
-  margin-top: var(--space-4);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-top: var(--space-3);
 }
 .controls.map-filters :deep(.fc-row) {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-inline-end: var(--space-5);
+  mask-image: linear-gradient(to right, var(--color-text) calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, var(--color-text) calc(100% - 28px), transparent 100%);
+}
+.controls.map-filters :deep(.fc-row::-webkit-scrollbar) {
+  display: none;
+}
+.controls.map-filters :deep(.chip) {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 @media (min-width: 1200px) {
   .controls.map-filters :deep(.fc-row) {
-    gap: var(--space-1);
+    gap: 6px;
+    padding-inline-end: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .controls.map-filters :deep(.chip) {
-    padding-inline: var(--space-2h, 10px);
+    padding-inline: 12px;
   }
 }
 .page :deep(.map-list-surface__map-pane) {
@@ -566,7 +586,7 @@ useHead(() => {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border-liquid-glass, var(--line));
     border-radius: var(--radius-pill, 999px);
-    box-shadow: var(--shadow-card-hover, var(--shadow-lg)), 0 8px 30px rgba(var(--black-rgb), 0.16);
+    box-shadow: var(--shadow-lg), 0 8px 30px rgba(var(--black-rgb), 0.16);
     padding: 6px var(--space-3);
     margin-top: 0;
   }
@@ -625,7 +645,7 @@ useHead(() => {
     -webkit-backdrop-filter: var(--glass-frosted-nav, saturate(1.8) blur(20px));
     border: 1px solid var(--border-liquid-glass, var(--line));
     border-radius: var(--radius-sheet);
-    box-shadow: var(--shadow-card-hover, var(--shadow-lg));
+    box-shadow: var(--shadow-lg);
     padding: var(--space-2) var(--space-3);
     margin-top: 0;
   }

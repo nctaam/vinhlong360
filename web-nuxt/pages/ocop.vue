@@ -4,7 +4,7 @@
     root-tag="div"
     root-class="page"
     :breadcrumbs="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm', to: '/san-pham' }, { label: 'OCOP' }]"
-    :title="pc('hero_title', 'Sản phẩm OCOP Vĩnh Long')"
+    title="Sản phẩm OCOP"
     :subtitle="ocopSubtitle"
     bar-aria-label="Tìm kiếm và lọc sản phẩm OCOP"
     :search-value="qInput"
@@ -14,7 +14,7 @@
     :season-options="seasonFilterOptions"
     :season-filter="seasonFilter"
     season-aria-label="Lọc theo tháng"
-    :result-count-text="`${total} sản phẩm OCOP`"
+    :result-count-text="`${total} kết quả`"
     map-href="/ban-do?type=product"
     :view-mode="viewMode"
     :primary-pills="starFilterOptions"
@@ -77,7 +77,9 @@ useReveal()
 const { f: pc } = usePageContent('ocop')
 const gridSection = ref<HTMLElement | null>(null)
 const ocopSubtitle = computed(() =>
-  (pc('hero_subtitle') || 'Danh mục sản phẩm đạt chứng nhận OCOP 3–5 sao tại Vĩnh Long.').replace(/\s*[—–]\s*/g, ': '),
+  (pc('hero_subtitle') || 'Danh mục sản phẩm đạt chứng nhận OCOP 3–5 sao.')
+    .replace(/\s*[—–]\s*/g, ': ')
+    .replace(/\s*(tại|của)?\s*(tỉnh\s+)?Vĩnh Long\.?$/i, '.'),
 )
 
 const {

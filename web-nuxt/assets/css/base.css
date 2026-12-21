@@ -127,11 +127,7 @@ h4 { font-size: var(--text-lg);  line-height: var(--lh-lg);  letter-spacing: var
 #main-content:focus { outline: none; }
 .noscript-banner { background: var(--warning); color: var(--ink); text-align: center; padding: var(--space-3) var(--space-4); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 
-/* ── Topbar (Apple frosted glass) ── */
-.topbar { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--glass-bg-heavy); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); border-bottom: .5px solid rgba(var(--ink-rgb),.06); padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); transition: background .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .4s var(--ease-out); }
-.topbar.scrolled { box-shadow: 0 1px 12px rgba(var(--ink-rgb),.06), 0 4px 24px rgba(var(--ink-rgb),.04); border-bottom-color: rgba(var(--ink-rgb),.1); }
-.dark .topbar { border-bottom-color: var(--glass-light); }
-.dark .topbar.scrolled { box-shadow: var(--shadow-lg); border-bottom-color: var(--glass-border); }
+/* ── Legacy topbar brand & search base ── */
 .brand { display: flex; align-items: baseline; gap: 1px; min-height: 44px; padding: var(--space-1) 0; }
 .brand .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -.5px; color: var(--color-brand); }
 .brand .logo .dot { color: var(--color-brand); }
@@ -642,7 +638,9 @@ body.has-journey-bar .chat-fab {
   body.has-journey-bar .chat-fab {
     bottom: calc(var(--bottom-dock-offset) + var(--space-3));
   }
-  body:has(.map-list-surface) .chat-fab {
+  body:has(.map-list-surface) .chat-fab,
+  body:has(.lvn-cal) .chat-fab,
+  body:has(.calendar) .chat-fab {
     display: none;
   }
 }

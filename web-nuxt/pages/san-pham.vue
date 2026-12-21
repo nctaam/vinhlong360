@@ -4,7 +4,7 @@
     root-tag="div"
     root-class="page"
     :breadcrumbs="[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]"
-    :title="pc('hero_title', 'Đặc sản địa phương')"
+    title="Đặc sản"
     :subtitle="marketSubtitle"
     bar-aria-label="Tìm kiếm và lọc đặc sản"
     :search-value="qInput"
@@ -14,7 +14,7 @@
     :season-options="seasonFilterOptions"
     :season-filter="seasonFilter"
     season-aria-label="Lọc theo tháng"
-    :result-count-text="`${total} sản phẩm`"
+    :result-count-text="`${total} kết quả`"
     map-href="/ban-do?type=product"
     :view-mode="viewMode"
     :sub-pills="subBucketOptions"
@@ -82,7 +82,11 @@ import CatalogPageShell, { type CatalogActiveFilter } from '~/components/Catalog
 
 useReveal()
 const { f: pc } = usePageContent('san_pham')
-const marketSubtitle = computed(() => String(pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ', '))
+const marketSubtitle = computed(() =>
+  String(pc('hero_subtitle') || 'Trái cây miệt vườn, quà quê và sản phẩm chế biến đặc trưng địa phương.')
+    .replace(/\s*[—–]\s*/g, ', ')
+    .replace(/\s*(tại|của)?\s*(tỉnh\s+)?Vĩnh Long\.?$/i, '.')
+)
 const currentMonth = new Date().getMonth() + 1
 const gridSection = ref<HTMLElement | null>(null)
 

@@ -7,7 +7,6 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="search-drawer-title"
-        aria-describedby="search-drawer-desc"
         @click.self="closeDrawer"
         @keydown.esc.stop="closeDrawer"
       >
@@ -21,12 +20,8 @@
           <!-- Drawer Header -->
           <div class="search-drawer-header">
             <div class="search-drawer-title-group">
-              <div class="search-drawer-eyebrow">
-                <VernacularGlyph name="mekong-boat-eye" :size="18" accent="silt" />
-                <span id="search-drawer-desc">Tìm kiếm địa điểm và khu vực</span>
-              </div>
               <h2 id="search-drawer-title" class="search-drawer-heading">
-                Tìm kiếm nhanh
+                Tìm nhanh
               </h2>
             </div>
 
@@ -111,11 +106,11 @@
               </div>
             </section>
 
-            <!-- Dimension 3: Con Nước Triều Thiên Văn -->
+            <!-- Dimension 3: Con nước -->
             <section class="search-drawer-filter-group" aria-labelledby="filter-tide-label">
               <h3 id="filter-tide-label" class="search-drawer-filter-label">
                 <VernacularGlyph name="three-plank-sampan" :size="16" accent="cochien" />
-                <span>Nhịp con nước trong ngày</span>
+                <span>Con nước</span>
               </h3>
               <div class="search-drawer-chips" role="group" aria-label="Chọn con nước">
                 <button
@@ -196,7 +191,7 @@
                   Không tìm thấy kết quả phù hợp với từ khóa <em>“{{ searchQuery.trim() }}”</em> theo tiêu chí lọc hiện tại.
                 </template>
                 <template v-else>
-                  Không có điểm đến nào thỏa mãn đồng thời các bộ lọc Khu vực, Mùa vụ và Con nước đã chọn.
+                  Không có điểm đến khớp bộ lọc hiện tại.
                 </template>
               </p>
               <button
@@ -252,16 +247,16 @@ const isOpen = computed(() => props.open || props.modelValue)
 const searchQuery = ref('')
 const activeRegion = ref<'all' | 'mang-thit' | 'cu-lao-an-binh' | 'co-chien'>('all')
 const activeSeason = ref<'all' | 'nuoc_noi' | 'trai_cay' | 'xuan_hoa' | 'kho_nang'>('all')
-const activeTide = ref<'all' | 'rong' | 'kem' | 'lon' | 'rong_can'>('all')
+const activeTide = ref<'all' | 'lon' | 'rong_can'>('all')
 
 const drawerRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 
 const REGIONS = [
-  { key: 'all' as const, label: `Toàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}` },
-  { key: 'mang-thit' as const, label: 'Mang Thít (Đất nung)' },
-  { key: 'cu-lao-an-binh' as const, label: 'Cù lao An Bình (Miệt vườn)' },
-  { key: 'co-chien' as const, label: 'Sông Cổ Chiên (Sông nước)' },
+  { key: 'all' as const, label: 'Toàn tỉnh' },
+  { key: 'mang-thit' as const, label: 'Mang Thít' },
+  { key: 'cu-lao-an-binh' as const, label: 'Cù lao An Bình' },
+  { key: 'co-chien' as const, label: 'Sông Cổ Chiên' },
 ]
 
 const SEASONS = [
@@ -273,11 +268,9 @@ const SEASONS = [
 ]
 
 const TIDE_OPTIONS = [
-  { key: 'all' as const, label: 'Mọi con nước' },
-  { key: 'rong' as const, label: 'Nước rong (+1.75m)' },
-  { key: 'kem' as const, label: 'Nước kém (êm dòng)' },
-  { key: 'lon' as const, label: 'Nước lớn (ghe xuôi)' },
-  { key: 'rong_can' as const, label: 'Nước ròng (lộ bãi gốm)' },
+  { key: 'all' as const, label: 'Mọi lúc' },
+  { key: 'lon' as const, label: 'Nước lớn' },
+  { key: 'rong_can' as const, label: 'Nước ròng' },
 ]
 
 const CURATED_SUGGESTIONS = [
@@ -289,7 +282,7 @@ const CURATED_SUGGESTIONS = [
     category: 'Di sản Làng nghề',
     title: 'Quần thể lò gạch gốm đỏ Mang Thít và kênh Thầy Cai',
     snippet: 'Hơn 1.000 lò nung gạch thủ công hình vòm tròn trải dài ven kênh Thầy Cai, rực đỏ sắc gạch nung dưới nắng sớm.',
-    coords: '10.223° N, 106.068° E',
+    coords: 'Huyện Mang Thít',
     to: '/dia-diem/lang-nghe-gom-do-mang-thit',
     tag: 'Làng nghề trăm năm',
     sourceTitle: 'Sở VHTTDL Vĩnh Long',
@@ -302,7 +295,7 @@ const CURATED_SUGGESTIONS = [
     category: 'Sinh thái Miệt vườn',
     title: 'Cù lao An Bình: vườn chôm chôm và nhãn xuồng',
     snippet: 'Vùng cù lao xanh mát giữa hai nhánh sông Tiền và Cổ Chiên, nổi tiếng với vườn chôm chôm, nhãn xuồng và homestay nhà vườn.',
-    coords: '10.271° N, 105.989° E',
+    coords: 'Xã An Bình',
     to: '/dia-diem/cu-lao-an-binh',
     tag: 'Du lịch miệt vườn',
     sourceTitle: 'UBND Tỉnh Vĩnh Long',
@@ -311,11 +304,11 @@ const CURATED_SUGGESTIONS = [
     id: 'sug-3',
     region: 'co-chien',
     season: 'nuoc_noi',
-    tide: 'rong',
+    tide: 'lon',
     category: 'Hành trình Sông nước',
     title: 'Tuyến đò ngang sông Cổ Chiên và bến phà Đình Khao',
     snippet: 'Xuôi dòng nước lớn ngắm rặng bần ven sông, ăn canh chua cá linh bông điên điển mùa nước nổi.',
-    coords: '10.260° N, 106.012° E',
+    coords: 'Sông Cổ Chiên',
     to: '/tuyen-duong',
     tag: 'Thuận dòng nước',
     sourceTitle: 'Cục Du lịch Quốc gia',
@@ -559,8 +552,8 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
 }
 
 .search-drawer-input:focus {
-  border-color: var(--alluvial-gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--alluvial-gold) 20%, transparent);
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-action) 18%, transparent);
 }
 
 .search-drawer-input:focus-visible {
@@ -636,8 +629,9 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
 }
 
 .search-drawer-chip.active {
-  background: var(--color-surface-raised);
-  border-color: var(--alluvial-gold);
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
   font-weight: var(--weight-title-sm);
 }
 
@@ -651,7 +645,7 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
 
 .search-drawer-chip.active .chip-indicator,
 .search-drawer-chip.active .tide-dot {
-  background: var(--alluvial-gold);
+  background: var(--color-on-action);
 }
 
 .chip-region-mang-thit.active {
@@ -725,7 +719,7 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
 .search-drawer-plaque {
   padding: var(--space-fib-2) var(--space-fib-3);
   background: var(--color-surface-subtle);
-  border: 1.5px solid var(--alluvial-gold);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-surface);
   display: flex;
   flex-direction: column;
@@ -742,11 +736,11 @@ useModalA11y(isOpen, drawerRef, { onClose: closeDrawer, inertBackground: true, i
 .plaque-category-badge {
   text-transform: uppercase;
   font-weight: var(--weight-title-sm);
-  color: var(--color-material-clay);
+  color: var(--color-action);
 }
 
 .plaque-coords {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--color-text-muted);
 }
 

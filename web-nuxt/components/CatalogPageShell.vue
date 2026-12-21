@@ -116,7 +116,7 @@
               @click="emit('select-primary', 'all')"
             >
               <span>{{ primaryAllLabel }}</span>
-              <span v-if="primaryAllCount !== null && primaryAllCount !== undefined" class="catalog-pill-count">({{ primaryAllCount }})</span>
+              <span v-if="primaryAllCount !== null && primaryAllCount !== undefined" class="catalog-pill-count">{{ primaryAllCount }}</span>
             </button>
             <button
               v-for="pill in primaryPills"
@@ -127,7 +127,7 @@
               @click="onPrimaryClick(pill.key)"
             >
               <span>{{ pill.label }}</span>
-              <span v-if="pill.count !== null && pill.count !== undefined" class="catalog-pill-count">({{ pill.count }})</span>
+              <span v-if="pill.count !== null && pill.count !== undefined" class="catalog-pill-count">{{ pill.count }}</span>
             </button>
           </div>
           <button
@@ -165,7 +165,7 @@
               @click="emit('select-sub', 'all')"
             >
               <span>{{ subAllLabel }}</span>
-              <span v-if="subAllCount !== null && subAllCount !== undefined" class="catalog-pill-count">({{ subAllCount }})</span>
+              <span v-if="subAllCount !== null && subAllCount !== undefined" class="catalog-pill-count">{{ subAllCount }}</span>
             </button>
             <button
               v-for="pill in subPills"
@@ -176,7 +176,7 @@
               @click="emit('select-sub', subActiveKey === pill.key ? 'all' : pill.key)"
             >
               <span>{{ pill.label }}</span>
-              <span v-if="pill.count !== null && pill.count !== undefined" class="catalog-pill-count">({{ pill.count }})</span>
+              <span v-if="pill.count !== null && pill.count !== undefined" class="catalog-pill-count">{{ pill.count }}</span>
             </button>
           </div>
           <button
@@ -220,7 +220,7 @@
       :data-catalog-section="resultsSectionKey || undefined"
       :aria-label="resultsAriaLabel"
     >
-      <h2 class="catalog-results-heading">{{ resultsHeading }}</h2>
+      <h2 class="catalog-results-heading sr-only">{{ resultsHeading }}</h2>
 
       <slot name="results">
         <EmptyState

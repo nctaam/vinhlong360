@@ -145,7 +145,7 @@ graph TD
   - `HomeDecisionLedger.vue`: Vành đệm của 4 thumbnail đĩa tròn được viền hợp kim phù sa (`--harvest-500`), tạo cảm giác như những chiếc đĩa gốm mộc tráng men miệt vườn.
 - **Tệp tin sửa đổi:**
   - `web-nuxt/components/home/HomeCategoryIndex.vue` (đã gỡ bỏ khi tinh gọn trang chủ)
-  - [`web-nuxt/components/home/HomeDecisionLedger.vue`](../../../web-nuxt/components/home/HomeDecisionLedger.vue)
+  - `web-nuxt/components/home/HomeDecisionLedger.vue` (đã gỡ bỏ ở Wave v16)
   - [`web-nuxt/assets/css/home-nocturne.css`](../../../web-nuxt/assets/css/home-nocturne.css)
 - **Kiểm định:** Chạy `npx vitest run web-nuxt/tests/home-decision-category.test.ts`.
 

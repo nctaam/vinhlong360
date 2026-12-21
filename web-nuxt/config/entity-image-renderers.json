@@ -267,14 +267,14 @@
     },
     {
       "file": "pages/tim-kiem.vue",
-      "surface": "search-entity-card-consumer",
-      "access_path": "entity.images",
+      "surface": "search-result-row",
+      "access_path": "result.image_descriptors",
       "source_class": "ai-generated",
-      "descriptor_producer": "EntityCard",
+      "descriptor_producer": "describeEntityImages",
       "render_policy": "render",
       "presentation": "short",
       "accessibility": "aria-describedby-full-copy",
-      "test_file": "tests/entity-card-disclosure.test.ts"
+      "test_file": "tests/search-tri-region-color.test.ts"
     },
     {
       "file": "pages/xa-phuong/[id].vue",

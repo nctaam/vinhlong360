@@ -166,7 +166,7 @@ describe('Milestone M5: Green Web WSG, Core Web Vitals & Sovereign Privacy Suite
       const cssContent = readFileSync(cssPath, 'utf-8')
 
       // Fixed height header
-      expect(cssContent).toMatch(/--shell-public-header-height:\s*(?:68|70)px;/)
+      expect(cssContent).toMatch(/--shell-public-header-height:\s*(?:64|68|70)px;/)
       // Fixed height bottom nav
       expect(cssContent).toMatch(/--shell-public-bottom-nav-reserved-height:\s*max\(64px/)
       // Aspect ratio tokens

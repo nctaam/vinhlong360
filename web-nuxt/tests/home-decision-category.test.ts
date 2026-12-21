@@ -11,7 +11,7 @@ describe('Home Utility Strip and Category Tabs', () => {
   })
 
   it('enforces fast ease-out transitions and reduced-motion guards on hero actions', () => {
-    expect(homeCss).toContain('var(--duration-fast) var(--ease-out)')
+    expect(homeCss).toMatch(/var\(--duration-fast\)\s+var\(--ease-(?:out|ui)/)
     expect(homeCss).toContain('@media (prefers-reduced-motion: reduce)')
   })
 

@@ -16,8 +16,7 @@
   --state-pressed: color-mix(in oklch, var(--state-color) 18%, transparent);
   --state-disabled: color-mix(in oklch, var(--color-text-muted) 22%, transparent);
   --state-loading: color-mix(in oklch, var(--color-action) 22%, transparent);
-  --shadow-card-ambient: 0 2px 14px -2px rgba(var(--black-rgb), 0.55), 0 0 0 1px rgba(var(--white-rgb), 0.08), inset 0 1px 0 rgba(var(--white-rgb), 0.08);
-  --shadow-card-hover: 0 16px 44px -6px rgba(var(--black-rgb), 0.82), 0 0 0 1px color-mix(in srgb, var(--alluvial-gold) 45%, rgba(var(--white-rgb), 0.15)), inset 0 1px 0 rgba(var(--white-rgb), 0.18);
+  --shadow-float: 0 2px 14px -2px rgba(var(--black-rgb), 0.55), 0 0 0 1px rgba(var(--white-rgb), 0.08);
 }
 
 /* ScrollToTop */
@@ -123,25 +122,11 @@ html.dark .type-filter-row .chip.chip-filter.active {
 /* ── Explore by interest (kham-pha/[interest]) ── */
 .dark .interest-nav .chip.active { box-shadow: var(--shadow-sm); }
 
-/* ── Admin: users ── */
-.dark .status-active { background: color-mix(in srgb, var(--color-success) 18%, transparent); color: var(--color-success); }
-.dark .status-banned { background: rgba(var(--color-error-rgb), .16); color: var(--error); }
-
-/* ── Admin: reports (bao-cao) ── */
-.dark .status-pending { background: color-mix(in srgb, var(--color-material-amber) 18%, transparent); color: var(--color-warning); }
-.dark .status-resolved { background: color-mix(in srgb, var(--color-success) 18%, transparent); color: var(--color-success); }
-.dark .status-dismissed { background: rgba(var(--white-rgb), .06); color: rgba(var(--white-rgb), .4); }
-
 /* Event cards */
 /* Cùng vết M3 residue với .spotlight ở dưới: gỡ nền để .event-mini không thành
    hòn đảo xám tím duy nhất sau khi .spotlight trở về --card. */
 .dark .event-mini { border-color: rgba(var(--white-rgb), .14); }
 .dark .ec-countdown { color: var(--accent-text); background: rgba(var(--accent-rgb), .12); }
-
-/* ── Admin: data quality ── */
-.dark .dq-diff-item { background: rgba(var(--white-rgb), .04); }
-.dark .dq-apply-result { background: rgba(var(--color-success-rgb), .1); border-color: var(--color-success); color: var(--color-success); }
-.dark .dq-skipped-list { background: rgba(var(--color-warning-rgb), .06); }
 
 /* ── SearchAutocomplete ── */
 .dark .ac-chip { background: var(--glass-subtle); border-color: var(--glass-border); }

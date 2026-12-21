@@ -6,7 +6,7 @@ describe('Public Shell Polish', () => {
   const shellCss = readFileSync(resolve(__dirname, '../assets/css/shell.css'), 'utf8')
 
   it('implements frosted glass backdrop and standard control radius in shell.css', () => {
-    expect(shellCss).toContain('--glass-frosted-nav')
+    expect(shellCss).toContain('backdrop-filter: blur(')
     expect(shellCss).toContain('--radius-control')
   })
 

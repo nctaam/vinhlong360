@@ -157,11 +157,13 @@ describe('Tri-Region color contract', () => {
     const nearby = readCssBlock(css, '.home .hero-nearby {')
     const nearbyFocus = readCssBlock(css, '.home .hero-nearby:focus-visible {')
     const heroCaption = readCssBlock(css, '.home-hero__caption {')
+    const editorialBar = readCssBlock(css, '.home-hero__editorial-bar {')
 
     expect(searchIsland).toMatch(/background:\s*var\(--color-surface\)/)
     expect(nearby).toMatch(/color:\s*var\(--color-action\)/)
     expect(nearbyFocus).toMatch(/outline:\s*2px solid var\(--color-focus\)/)
-    expect(heroCaption).toContain('1px solid')
+    expect(heroCaption).toMatch(/color:\s*var\(--text-on-dark\)/)
+    expect(editorialBar).toContain('1px solid')
   })
 
   it('lets a nested neutral material reset an inherited page accent', async () => {
@@ -280,9 +282,9 @@ describe('Tri-Region color contract', () => {
     const outputNames = stdout.trim().split(/\r?\n/).map(line => line.split(/\s+/)[0])
 
     expect(outputNames).toEqual(expectedNames)
-    expect(stdout).toContain('body-light 16.35 7.0')
-    expect(stdout).toContain('filled-action-light-srgb 7.86 4.5')
-    expect(stdout).toContain('filled-action-dark-srgb 8.55 4.5')
+    expect(stdout).toContain('body-light 17.44 7.0')
+    expect(stdout).toContain('filled-action-light-srgb 8.45 4.5')
+    expect(stdout).toContain('filled-action-dark-srgb 9.56 4.5')
   })
 
   it('fails closed when an audited numeric token parses as non-finite', { timeout: contrastSubprocessTimeout }, async () => {
@@ -476,7 +478,7 @@ describe('Tri-Region color contract', () => {
 `
 
     await expect(runContrastWithHomeCss(`${homeSource}\n${safeRelationalSelectors}`)).resolves.toMatchObject({
-      stdout: expect.stringContaining('filled-action-light-srgb 7.86 4.5'),
+      stdout: expect.stringContaining('filled-action-light-srgb 8.45 4.5'),
       stderr: '',
     })
   })
@@ -560,7 +562,7 @@ describe('Tri-Region color contract', () => {
   ])('accepts valid CSS with $name', { timeout: contrastSubprocessTimeout }, async ({ fixture }) => {
     const homeSource = await readHomeNocturneCss()
     await expect(runContrastWithHomeCss(`${homeSource}\n${fixture}`)).resolves.toMatchObject({
-      stdout: expect.stringContaining('filled-action-light-srgb 7.86 4.5'),
+      stdout: expect.stringContaining('filled-action-light-srgb 8.45 4.5'),
       stderr: '',
     })
   })
@@ -579,7 +581,7 @@ line";
 `
 
     await expect(runContrastWithHomeCss(`${homeSource}\n${safeStrings}`)).resolves.toMatchObject({
-      stdout: expect.stringContaining('filled-action-light-srgb 7.86 4.5'),
+      stdout: expect.stringContaining('filled-action-light-srgb 8.45 4.5'),
       stderr: '',
     })
   })

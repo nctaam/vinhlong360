@@ -452,3 +452,11 @@ onBeforeUnmount(() => {
   rowElements.clear()
 })
 </script>
+
+<style scoped>
+@media (min-width: 761px) {
+  .map-list-surface__toggle {
+    display: none;
+  }
+}
+</style>

@@ -101,7 +101,7 @@ it('shows semantic search state and source labels for real results', async () =>
   expect((wrapper.get('input[type="search"]').element as HTMLInputElement).value).toBe('gốm')
   expect(wrapper.get('[data-color-role="action-primary"]')).toBeTruthy()
   expect(wrapper.find('[data-source-mark]').exists()).toBe(false)
-  expect(wrapper.get('.cover-disclosure').attributes('data-material-accent')).toBe('neutral')
+  expect(wrapper.get('a.search-row-title').text()).toContain('Gốm đỏ Mang Thít')
   expect(wrapper.get('[data-material-accent="clay"]').text()).toContain('Gốm đỏ Mang Thít')
 })
 

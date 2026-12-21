@@ -68,7 +68,7 @@ describe('Discovery Clean Utility catalog behavior (du-lich)', () => {
     wrappers.push(wrapper)
     await flushUi()
 
-    expect(wrapper.get('.catalog-head h1').text()).toContain('Du lịch Vĩnh Long')
+    expect(wrapper.get('.catalog-head h1').text()).toContain('Du lịch')
     expect(wrapper.find('.cspot').exists()).toBe(false)
     expect(wrapper.find('.catalog-interstitial').exists()).toBe(false)
     expect(wrapper.find('[data-catalog-section="evidence"]').exists()).toBe(false)

@@ -11,12 +11,8 @@
       :title="triggerTooltip"
       @click="toggleOpen"
     >
-      <VernacularGlyph name="field-compass" :size="16" aria-hidden="true" />
-      <span class="display-settings-trigger-text sr-only-md-down">Cỡ chữ và hiển thị</span>
-      <span v-if="hasActiveMode" class="display-settings-counter" aria-hidden="true">
-        {{ activeCount }}
-      </span>
-      <IconLine name="chevron-down" class="display-settings-caret" :class="{ 'is-rotated': isOpen }" aria-hidden="true" />
+      <span class="display-settings-glyph" aria-hidden="true">Aa</span>
+      <span v-if="hasActiveMode" class="display-settings-dot" aria-hidden="true"></span>
     </button>
 
     <Transition name="popover-fade">
@@ -29,8 +25,8 @@
       >
         <div class="display-settings-header">
           <div class="display-settings-titles">
-            <span class="display-settings-title">Cỡ chữ và hiển thị</span>
-            <span class="display-settings-subtitle">Tùy chỉnh cỡ chữ và độ tương phản</span>
+            <span class="display-settings-title">Hiển thị</span>
+            <span class="display-settings-subtitle">Cỡ chữ và chế độ đọc</span>
           </div>
           <button
             ref="closeBtnRef"
@@ -39,7 +35,7 @@
             aria-label="Đóng bảng tùy chọn"
             @click="closePopover(true)"
           >
-            <IconLine name="chevron-up" aria-hidden="true" />
+            <IconLine name="x" aria-hidden="true" />
           </button>
         </div>
 

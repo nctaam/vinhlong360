@@ -37,15 +37,10 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(stayIds).toContain('nha-dua-cocohome')
   })
 
-  it('Task 5: Curated showcase satellites display architectural index numbering and verified Văn Thánh Miếu slug', () => {
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-    expect(showcaseVue).toContain('home-curated-satellite__num')
-    expect(showcaseVue).toContain('PROVINCE_CONFIG.home.curatedShowcase')
+  it('Task 5: Curated showcase config references verified Văn Thánh Miếu slug', () => {
     const satPaths = PROVINCE_CONFIG.home.curatedShowcase.satellites.map(s => s.to)
     expect(satPaths).toContain('/dia-diem/van-thanh-mieu')
     expect(satPaths).not.toContain('/dia-diem/van-thanh-mieu-vinh-long')
-    expect(showcaseVue).not.toContain('home-curated-satellite__coords')
-    expect(showcaseVue).toMatch(/\.home-curated-satellite__num\s*\{[^}]*font-variant-numeric:\s*tabular-nums/)
   })
 
   it('Task 6: Homepage header links enforce tabular numerics while orphaned continuation rules stay pruned', () => {
@@ -55,33 +50,11 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(nocturneCss).not.toContain('.home-continuation__link-title')
   })
 
-  it('Task 7: Curated satellite index renders open typographic rows without photographic scrim overlays', () => {
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-    expect(showcaseVue).toContain('home-curated-satellite__title')
-    expect(showcaseVue).not.toContain('home-curated-satellite__scrim')
-  })
-
-  it('Task 8: Hero Feature Dossier coordinates consistently render compass icon', () => {
-    const dossierVue = readFileSync(resolve(__dirname, '../components/home/HomeFeatureDossier.vue'), 'utf8')
-    expect(dossierVue).toMatch(/home-feature-dossier__coords[\s\S]*?<IconLine\s+name="compass"/)
-  })
-
   it('Task 9: Pruned orphaned hotline and product lead CSS rules keep home-nocturne.css lean', () => {
     expect(nocturneCss).not.toContain('.home-hotline-btn__num')
     expect(nocturneCss).not.toContain('.home-continuation__link-sub')
     // Verify orphaned product lead name is pruned from heading balance group
     expect(nocturneCss).not.toMatch(/:is\([^)]*\.home-product-lead__name[^)]*\)/)
-  })
-
-  it('Task 11: Curated lead heritage card employs calmed lower-third optical scrim without pill badges', () => {
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-    expect(showcaseVue).toMatch(/home-curated-lead__scrim[\s\S]*?transparent 45%/)
-    expect(showcaseVue).not.toContain('home-curated-lead__badge')
-  })
-
-  it('Task 12: Hero Feature Dossier action link consistently renders arrow-right icon', () => {
-    const dossierVue = readFileSync(resolve(__dirname, '../components/home/HomeFeatureDossier.vue'), 'utf8')
-    expect(dossierVue).toMatch(/home-feature-dossier__action[\s\S]*?Khám phá[\s\S]*?<IconLine\s+name="arrow-right"/)
   })
 
   it('Task 13: Orphaned product lead layout rules completely pruned from home-nocturne.css', () => {
@@ -119,14 +92,6 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshNocturneCss).toContain('font-variant-numeric: tabular-nums;')
   })
 
-  it('Task 19: Curated showcase action buttons consistently animate directional arrows on hover', () => {
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-
-    // Folio I Lead button and Satellite link arrows
-    expect(showcaseVue).toMatch(/\.home-curated-lead__actions\s+\.btn:hover\s+\.line-icon:last-child\s*\{[^}]*transform:\s*translateX\(3px\)/)
-    expect(showcaseVue).toMatch(/\.home-curated-satellite__link:hover\s+\.line-icon\s*\{[^}]*transform:\s*translateX\(3px\)/)
-  })
-
   it('Task 20: Catalog AEO Plaque CTA button enforces tactile active press scale', () => {
     const aeoVue = readFileSync(resolve(__dirname, '../components/CatalogAeoPlaque.vue'), 'utf8')
     expect(aeoVue).toMatch(/\.catalog-aeo-plaque__cta:active\s*\{[^}]*transform:\s*scale\(0\.98\);/)
@@ -140,15 +105,9 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(nocturneCss).not.toContain('.home-utility-card')
   })
 
-  it('Task 23: Section header counts enforce tabular-nums and showcase supports card-level hover directional arrow animation', () => {
+  it('Task 23: Section header counts enforce tabular-nums', () => {
     const nocturneCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-
-    // Tabular numbers for section header links
     expect(nocturneCss).toMatch(/tabular-nums[\s\S]*?\.see-all|\.see-all[\s\S]*?tabular-nums/)
-
-    // Card-level hover directional arrows
-    expect(showcaseVue).toMatch(/\.home-curated-lead:hover\s+\.home-curated-lead__actions\s+\.btn\s+\.line-icon:last-child/)
   })
 
   it('Task 24: Hero section decluttered with plain subtitle and no search hint clutter', () => {
@@ -166,14 +125,6 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(freshNocturneCss).toContain('.hero-lead {')
   })
 
-  it('Task 25: Folio I decluttered: removed redundant tips on lead heritage card', () => {
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-
-    // 1. Folio I: redundant .home-curated-lead__tips removed
-    expect(showcaseVue).not.toContain('home-curated-lead__tips')
-    expect(showcaseVue).not.toContain('home-curated-lead__tip')
-  })
-
   it('Task 26: Folio IV and Closing decluttered: redundant AEO plaque, HomeContinuation, and dead divider removed from homepage', () => {
     const indexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
 
@@ -183,17 +134,8 @@ describe('Deep & Simple Homepage UI Refinements', () => {
     expect(indexVue).not.toContain('home-river-divider')
   })
 
-  it('Task 27: Folio I and Hero decluttered: modernized satellite link, removed orphaned/redundant data fields, streamlined terroir chips label', () => {
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
+  it('Task 27: Hero Gateway streamlined without extra pill strip or colloquial filler', () => {
     const freshIndexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
-
-    // 1. Folio I: satellite link modern (no underline) and dead data fields pruned
-    expect(showcaseVue).not.toMatch(/\.home-curated-satellite__link\s*\{[^}]*text-decoration:\s*underline/)
-    expect(showcaseVue).not.toContain('readonly bestTime: string')
-    expect(showcaseVue).not.toContain('bestTime:')
-    expect(showcaseVue).not.toContain('highlight:')
-
-    // 4. Hero Gateway: streamlined without extra pill strip or colloquial "Rẽ lối lẹ" filler
     expect(freshIndexVue).not.toContain('hero-quick-index')
     expect(freshIndexVue).not.toContain('Rẽ lối lẹ')
   })
@@ -208,9 +150,6 @@ describe('Deep & Simple Homepage UI Refinements', () => {
   it('Task 29: All field coordinates across homepage are removed to prevent visual clutter', () => {
     const freshIndexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
     expect(freshIndexVue).not.toContain('home-feature-dossier__coords')
-
-    const showcaseVue = readFileSync(resolve(__dirname, '../components/home/HomeCuratedShowcase.vue'), 'utf8')
-    expect(showcaseVue).not.toContain('coordinates:')
   })
 })
 

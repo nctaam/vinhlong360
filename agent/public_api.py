@@ -2008,6 +2008,7 @@ _HOMEPAGE_VISUAL_EXCLUDE_IDS = frozenset({
     "ca-lang-ho-nhung-giam",
     "khach-san-kim-chi-hoang-gia",
     "khu-luu-niem-tran-dai-nghia",
+    "lo-gach-mang-thit",
 })
 
 _HERO_SHOWCASE_PREFERRED_IDS = (
@@ -2557,6 +2558,28 @@ def _select_hero_gallery(
     return [proj for item in picked if (proj := _project_homepage_lead(item))]
 
 
+def _is_mang_thit_cluster(entity: dict) -> bool:
+    """Nhận diện thực thể thuộc cụm chủ đề Mang Thít để tránh lặp trong 5 thẻ đầu Bento."""
+    slug = str(entity.get("id") or "").lower()
+    name = str(entity.get("name") or "").lower()
+    return "mang-thit" in slug or "mang thít" in name
+
+
+def _dedup_mang_thit_top(items: list[dict], top_n: int = 5) -> list[dict]:
+    """Giữ tối đa 1 thực thể thuộc cụm Mang Thít trong top_n thẻ đầu của danh sách trải nghiệm."""
+    head: list[dict] = []
+    deferred: list[dict] = []
+    has_mang_thit = False
+    for item in items:
+        if len(head) < top_n and _is_mang_thit_cluster(item):
+            if has_mang_thit:
+                deferred.append(item)
+                continue
+            has_mang_thit = True
+        head.append(item)
+    return head + deferred
+
+
 def _pick_homepage_pools(
     public: list[dict], exclude_ids: set[str]
 ) -> tuple[list[dict], list[dict], list[dict], int, list[dict], int]:
@@ -2565,7 +2588,7 @@ def _pick_homepage_pools(
         sorted((e for e in public if e["type"] in _TOURISM_TYPES), key=_disk_media_score_key, reverse=True)
     )
     raw_experiences = _diverse_pick(tourism, max_per_type=2, max_per_area=4, limit=16, exclude_ids=exclude_ids)
-    experiences = _cap_by_place(raw_experiences, max_per_place=2, limit=8)
+    experiences = _dedup_mang_thit_top(_cap_by_place(raw_experiences, max_per_place=2, limit=10), top_n=5)[:8]
     products_pool = sorted((e for e in public if e["type"] == "product"), key=_disk_media_score_key, reverse=True)
     products = _cap_by_place(_dedup_by_name(products_pool, limit=16), max_per_place=2, limit=8)
     stays_all = sorted((e for e in public if e.get("type") == "accommodation"), key=_disk_media_score_key, reverse=True)

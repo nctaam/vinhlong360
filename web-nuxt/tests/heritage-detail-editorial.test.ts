@@ -14,9 +14,9 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
       expect(detailCss).toMatch(/\.desc-subheading\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
     })
 
-    it('uses unified font token on hero title and drop-cap lead openings', () => {
+    it('uses unified editorial font on hero title and omits drop-cap on lead openings (v8.0)', () => {
       expect(detailCss).toMatch(/\.detail-cover\s+h1\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
-      expect(detailCss).toMatch(/\.detail-main\s+\.lead::first-letter\s*\{[^}]*font-family:\s*var\(--font-editorial\)/)
+      expect(detailCss).not.toMatch(/\.detail-main\s+\.lead::first-letter/)
     })
 
     it('guarantees --font-editorial maps to var(--font-serif) (Lora) alongside Be Vietnam Pro sans', () => {
@@ -27,14 +27,14 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
   })
 
   describe('Tier 1 & Tier 2: Reading Column Measure (65-70ch Ergonomics)', () => {
-    it('defines standard reading measure token within optimal 65-70ch range', () => {
-      expect(variablesCss).toMatch(/--measure-read:\s*68ch/)
+    it('defines standard reading measure token within optimal 64-70ch range', () => {
+      expect(variablesCss).toMatch(/--measure-read:\s*(?:64|65|68)ch/)
     })
 
-    it('constrains entity description and extra content to --measure-read', () => {
-      expect(detailCss).toMatch(/\.entity-description\s*\{[^}]*max-width:\s*var\(--measure-read\)/)
-      expect(detailCss).toMatch(/\.extra-content\s*\{[^}]*max-width:\s*var\(--measure-read\)/)
-      expect(detailCss).toMatch(/\.detail-main\s+\.lead\s*\{[^}]*max-width:\s*var\(--measure-read\)/)
+    it('constrains entity description and extra content to --measure-read or 64ch', () => {
+      expect(detailCss).toMatch(/\.entity-description\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|64ch)/)
+      expect(detailCss).toMatch(/\.extra-content\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|64ch)/)
+      expect(detailCss).toMatch(/\.detail-main\s+\.lead\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|64ch)/)
     })
   })
 

@@ -58,7 +58,7 @@ Expected: FAIL.
 
 - [ ] **Step 3: Implement minimal code**
 
-1. Tại [HomeCuratedShowcase.vue](web-nuxt/components/home/HomeCuratedShowcase.vue):
+1. Tại `HomeCuratedShowcase.vue`:
    - Thêm vào `.home-curated-lead__actions .btn`:
      ```css
      .home-curated-lead__actions .btn .line-icon:last-child {

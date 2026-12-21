@@ -5,7 +5,6 @@ import { resolve } from 'node:path'
 describe('Homepage Smart Terroir Elevation & Ergonomics', () => {
   const indexVue = readFileSync(resolve(__dirname, '../pages/index.vue'), 'utf8')
   const homeCss = readFileSync(resolve(__dirname, '../assets/css/home-nocturne.css'), 'utf8')
-  const dossierVue = readFileSync(resolve(__dirname, '../components/home/HomeFeatureDossier.vue'), 'utf8')
 
   it('keeps hero free of quick-link or terroir pill clutter', () => {
     expect(indexVue).not.toContain('hero-quick-index')
@@ -16,11 +15,6 @@ describe('Homepage Smart Terroir Elevation & Ergonomics', () => {
   it('provides hover, focus-visible, and smooth transition for hero caption', () => {
     expect(homeCss).toContain('.home-hero__caption')
     expect(homeCss).toMatch(/\.home-hero__caption:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--text-on-dark\)/)
-  })
-
-  it('removes decorative Terroir Heritage Stamp pill from the Feature Dossier', () => {
-    expect(dossierVue).not.toContain('home-feature-dossier__stamp')
-    expect(dossierVue).not.toContain('Thổ nhưỡng di sản')
   })
 
   it('keeps hero search wrapper centered and renders crisp hero lead copy', () => {

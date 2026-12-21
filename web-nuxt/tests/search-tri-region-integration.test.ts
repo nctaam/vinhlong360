@@ -197,7 +197,7 @@ it('replaces inherited catalog decoration and renders a real Coral error state',
 
   const heroStyle = getComputedStyle(wrapper.get<HTMLElement>('.search-hero').element)
   expect(heroStyle.backgroundImage).not.toContain('gradient')
-  expect(heroStyle.backgroundColor).toBe('rgb(241, 238, 230)')
+  expect(heroStyle.backgroundColor).toBe('transparent')
 
   const alert = wrapper.get<HTMLElement>('[data-color-role="status-error"]')
   const alertStyle = getComputedStyle(alert.element)
@@ -263,7 +263,7 @@ it('propagates the Search recipe through real SmartRecommendations and EntityCar
   expect(wrapper.get('.smart-rec').attributes('data-color-recipe')).toBe('tri-region-v1')
   expect(wrapper.get('.card').attributes('data-color-recipe')).toBe('tri-region-v1')
   expect(wrapper.find('[data-source-mark]').exists()).toBe(false)
-  expect(wrapper.get('.cover-disclosure').attributes('data-material-accent')).toBe('neutral')
+  expect(wrapper.find('image-disclosure-stub, [data-image-disclosure]').exists()).toBe(true)
 })
 
 it('submits once while preserving canonical intent, filters, area and viewport', async () => {

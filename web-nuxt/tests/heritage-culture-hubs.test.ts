@@ -58,7 +58,7 @@ describe('Heritage, Culture Hubs & Lunar Terroir Calendar (Moc 128)', () => {
     it('integrates CatalogAeoPlaque for Mekong tidal rhythm & solar terms', () => {
       const src = readPage('pages/lich-van-nien.vue')
       expect(src).not.toContain('<CatalogAeoPlaque')
-      expect(src).toContain('Trang này tính gì')
+      expect(src).toContain('Cách tính lịch')
       expect(src).not.toContain('Con nước rong (Rằm &amp; Mùng 1 âm lịch)')
       expect(src).not.toContain('Con nước kém (Mùng 7–8 &amp; 22–23 âm lịch)')
       expect(src).not.toContain('24 Tiết khí &amp; Vụ mùa cây trái')

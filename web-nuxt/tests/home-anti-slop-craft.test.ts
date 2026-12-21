@@ -53,12 +53,6 @@ describe('Homepage Anti-AI-Slop Craftsmanship & Terroir Depth', () => {
     }
   })
 
-  it('eradicates decorative heritage stamp pill and sparkles from HomeFeatureDossier', () => {
-    const dossierVue = readFileSync(resolve(__dirname, '../components/home/HomeFeatureDossier.vue'), 'utf8')
-    expect(dossierVue).not.toContain('name="sparkle"')
-    expect(dossierVue).not.toContain('home-feature-dossier__stamp')
-  })
-
   it('enforces platform-wide eradication of AI sparkles across all Vue files', () => {
     const rootDir = resolve(__dirname, '..')
     const vueFiles = [

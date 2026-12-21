@@ -32,8 +32,8 @@
         <button type="button" class="btn btn-primary" data-color-role="action-primary" @click="doSearch">Tìm</button>
       </search>
 
-      <div class="search-quick-culture" role="group" aria-label="Tìm kiếm phổ biến">
-        <span class="sqc-label">Tìm kiếm phổ biến:</span>
+      <div class="search-quick-culture" role="group" aria-label="Tìm nhiều">
+        <span class="sqc-label">Tìm nhiều:</span>
         <div class="sqc-chips">
           <button
             v-for="chip in quickSearchChips"
@@ -82,7 +82,8 @@
       <!-- Địa điểm / sản phẩm -->
       <template v-if="results.length">
         <h2 class="result-strap" aria-live="polite">
-          <span class="result-strap-query">Kết quả tìm kiếm cho “{{ q }}”</span> · {{ resultStrapLine }}
+          <span class="result-strap-query">{{ results.length }} kết quả cho “{{ q }}”</span>
+          <span v-if="resultStrapLine" class="result-strap-summary"> · {{ resultStrapLine }}</span>
         </h2>
         <MapListSurface
           :results="results"
@@ -100,21 +101,56 @@
           @scroll-key-change="searchView.setScrollKey"
         >
           <template #result="{ result }">
-            <div class="search-map-entity-card" data-entity-contract="entity-row">
-              <EntityCard :entity="result" color-recipe="tri-region-v1" />
-              <FreshnessLine
-                v-if="result.source_freshness?.freshness_status === 'stale'"
-                status="stale"
-                :updated-label="String(result.source_freshness?.updated_at || '').slice(0, 10)"
-              />
-            </div>
+            <article class="search-map-entity-card" :class="{ 'has-thumb': Boolean(searchResultImage(result)) }" data-entity-contract="entity-row">
+              <div v-if="searchResultImage(result)" class="search-row-thumb">
+                <NuxtImg
+                  v-if="isRemoteUrl(searchResultImage(result)!.url || '')"
+                  :src="searchResultImage(result)!.url || ''"
+                  :alt="searchResultImage(result)!.alt"
+                  :aria-describedby="searchResultDisclosureId(result)"
+                  width="80"
+                  height="80"
+                  sizes="80px"
+                  loading="lazy"
+                  decoding="async"
+                  @error="markResultImageError(result.id)"
+                />
+                <img
+                  v-else
+                  :src="searchResultImage(result)!.url || ''"
+                  :alt="searchResultImage(result)!.alt"
+                  :aria-describedby="searchResultDisclosureId(result)"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  decoding="async"
+                  @error="markResultImageError(result.id)"
+                />
+                <span class="sr-only">
+                  <ImageDisclosure :id="searchResultDisclosureId(result)" :descriptor="searchResultImage(result)!" presentation="short" />
+                </span>
+              </div>
+              <div class="search-row-copy">
+                <p class="search-row-meta">
+                  <span>{{ TYPE_META[result.type]?.label || result.type }}</span>
+                  <template v-if="result.place_name || result.area"> · {{ result.place_name || result.area }}</template>
+                </p>
+                <NuxtLink :to="entityPath(result.id)" class="search-row-title">{{ result.name }}</NuxtLink>
+                <p v-if="result.card_teaser || result.summary" class="search-row-summary">{{ truncateText(result.card_teaser || result.summary || '', 110) }}</p>
+                <FreshnessLine
+                  v-if="result.source_freshness?.freshness_status === 'stale'"
+                  status="stale"
+                  :updated-label="String(result.source_freshness?.updated_at || '').slice(0, 10)"
+                />
+              </div>
+            </article>
           </template>
         </MapListSurface>
       </template>
 
-      <!-- Cũng có trong cộng đồng: người dùng + bài viết, thứ yếu so với kết quả địa điểm -->
+      <!-- Bài viết cộng đồng: người dùng + bài viết, thứ yếu so với kết quả địa điểm -->
       <section v-if="userResults.length || postResults.length" class="block search-section-secondary">
-        <div class="section-head sediment-head"><h2>Cũng có trong cộng đồng</h2></div>
+        <div class="section-head sediment-head"><h2>Bài viết cộng đồng</h2></div>
         <div v-if="userResults.length" class="people-list">
           <NuxtLink v-for="u in userResults" :key="u.id" :to="userPath(u.username || u.id)" class="person-chip">
             <span class="avatar person-avatar">{{ (u.display_name || '?').charAt(0).toUpperCase() }}</span>
@@ -147,7 +183,7 @@
 
       <!-- Không có kết quả nào — đây là khoảnh khắc phục hồi, không phải ngõ cụt -->
       <template v-if="!results.length && !postResults.length && !userResults.length">
-        <EmptyState title="Chưa thấy đúng ý bạn" message="Bạn có thể rút gọn từ khóa hoặc chọn một gợi ý bên dưới." color-recipe="tri-region-v1">
+        <EmptyState title="Không tìm thấy kết quả" message="Bạn có thể rút gọn từ khóa hoặc chọn một gợi ý bên dưới." color-recipe="tri-region-v1">
           <template #actions>
             <button
               v-for="action in zeroResultRecoverySteps"
@@ -194,10 +230,10 @@
         </ClientOnly>
       </NuxtErrorBoundary>
 
-      <!-- Row C: Tiếp tục nơi bạn dừng lại — filmstrip, không phải lưới phẳng -->
+      <!-- Row C: Đã xem gần đây — filmstrip, không phải lưới phẳng -->
       <ClientOnly>
         <section v-if="recentItems.length" class="block">
-          <div class="section-head sediment-head"><h2>Tiếp tục nơi bạn dừng lại</h2></div>
+          <div class="section-head sediment-head"><h2>Đã xem gần đây</h2></div>
           <div class="scroll-row recent-filmstrip">
             <NuxtLink v-for="(r, index) in recentItems" :key="r.id" :to="entityPath(r.id)" class="recent-card">
               <span class="recent-image-wrap">
@@ -245,7 +281,7 @@ import PageState from '~/components/public/PageState.vue'
 import { generateCategoryIcon, generateCategoryPlaceholder } from '~/composables/useCategoryPlaceholder'
 import type { ImageDescriptor } from '~/types/image'
 import type { RecentItem } from '~/composables/useRecentlyViewed'
-import { describeEntityPlaceholder } from '~/utils/imageDescriptors'
+import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
 import { normalizeCoords } from '~/composables/useCoords'
 import { viewportTileBounds } from '~/utils/publicStateUrl'
 import { resolveFreshnessStatus } from '~/utils/regionalColor'
@@ -263,6 +299,22 @@ const journeyThread = useJourneyThread({
 })
 const journeyOwner = computed(() => isLoggedIn.value ? String(user.value?.id || 'authenticated') : 'guest')
 const recentImageErrors = ref<Record<string, boolean>>({})
+const resultImageErrors = ref<Record<string, boolean>>({})
+
+function searchResultImage(entity: any): ImageDescriptor | null {
+  if (!entity || resultImageErrors.value[entity.id]) return null
+  const descriptor = describeEntityImages(entity)[0]
+  return descriptor?.url ? descriptor : null
+}
+
+function markResultImageError(id: string) {
+  resultImageErrors.value = { ...resultImageErrors.value, [id]: true }
+}
+
+function searchResultDisclosureId(entity: { id: string }): string {
+  const token = String(entity.id || 'result').replace(/[^A-Za-z0-9_-]+/g, '-')
+  return `search-result-img-${token}`
+}
 
 function snapshotSearchJourney() {
   const returnPath = searchView.url.value
@@ -468,11 +520,8 @@ function pluralLabel(label: string, count: number) {
 const resultStrapLine = computed(() => {
   const n = results.value.length
   if (!n) return ''
-  const parts = typeBreakdown.value.map(t => pluralLabel(t.label, t.count))
-  if (parts.length <= 1) return `tìm thấy ${parts[0] || `${n} kết quả`}.`
-  const last = parts[parts.length - 1]
-  const head = parts.slice(0, -1).join(', ')
-  return `tìm thấy ${head} và ${last}.`
+  const topGroups = typeBreakdown.value.slice(0, 3).map(t => pluralLabel(t.label, t.count))
+  return topGroups.join(' · ')
 })
 
 function doSearch() {
@@ -569,18 +618,74 @@ useHead(() => {
 .search-row-spaced { margin-bottom: var(--space-5); }
 .sug-loading { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 
-/* Result strap-line — narrator's-voice reframe of the old SERP meta line + type-badge row. */
+/* Result strap-line — compact count + top 3 categories */
 .result-strap {
   margin: 0 0 var(--space-4);
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: var(--weight-normal);
-  font-size: var(--text-lg);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: var(--weight-medium);
+  font-size: var(--text-base);
   line-height: var(--leading-snug);
-  color: var(--ink-700);
+  color: var(--color-text-muted);
 }
-.result-strap-query { color: var(--ink); font-weight: var(--weight-semibold); font-style: normal; }
-.dark .result-strap { color: var(--ink-tertiary); }
+.result-strap-query { color: var(--color-text); font-weight: var(--weight-semibold); }
+.result-strap-summary { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* Compact horizontal search result row in MapListSurface */
+.search-map-entity-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
+.search-row-thumb {
+  flex: 0 0 80px;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--color-surface-subtle);
+}
+.search-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.search-row-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.search-row-meta {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-row-title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: var(--leading-snug);
+}
+.search-row-title:hover { color: var(--color-action); text-decoration: underline; }
+.search-row-summary {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 /* Search input error feedback */
 .search-row.error input { border-color: var(--error); box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), .12); }
@@ -703,7 +808,16 @@ useHead(() => {
    .dateline-eyebrow is defined locally (not imported from assets/css/events.css,
    which is opted-in per-page only by le-hoi.vue/su-kien.vue) — same convention as the
    dateline eyebrow used elsewhere, kept scoped here per this unit's edit boundary. */
-.search-hero { display: flex; flex-direction: column; }
+.search-hero {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
 .search-hero .dateline-eyebrow {
   position: relative;
   display: block;

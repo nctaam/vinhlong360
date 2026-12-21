@@ -100,16 +100,16 @@
   filter: none;
   background: var(--color-surface-subtle);
   color: var(--color-text-muted);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border);
   box-shadow: none;
 }
 .btn[aria-busy="true"] { cursor: progress; background-image: linear-gradient(var(--state-loading), var(--state-loading)); }
 
-.btn-primary { background: linear-gradient(135deg, var(--color-action) 0%, color-mix(in srgb, var(--color-action) 85%, var(--color-canvas)) 100%); color: var(--color-on-action); }
+.btn-primary { background: var(--color-action); color: var(--color-on-action); }
 .btn-primary:disabled {
   background: var(--color-surface-subtle);
   color: var(--color-text-muted);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border);
   opacity: 1;
   filter: none;
   box-shadow: none;
@@ -137,11 +137,11 @@
 .btn-sm { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); min-height: 44px; }
 .btn-icon { padding: 0; border-radius: 50%; inline-size: var(--touch-min); block-size: var(--touch-min); min-inline-size: var(--touch-min); min-block-size: var(--touch-min); display: inline-flex; align-items: center; justify-content: center; }
 
-/* ── Inputs (Apple HIG) ── */
+/* ── Inputs (Porcelain Crisp Hairline) ── */
 .input, .textarea, .select {
   width: 100%; padding: var(--space-3) var(--space-4);
-  border: .5px solid var(--line); border-radius: var(--radius-control);
-  font-size: var(--text-base); background: var(--bg-alt); color: var(--ink);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-control);
+  font-size: var(--text-base); background: var(--color-surface); color: var(--color-text);
   transition: border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), background .2s var(--ease-out);
   min-height: 44px; appearance: none; -webkit-appearance: none;
 }
@@ -259,10 +259,10 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
 /* ── Auth section (topbar) ── */
 .auth-area { display: flex; align-items: center; gap: var(--space-3); margin-inline-start: auto; }
 .auth-btn {
-  padding: var(--space-2) 18px; border-radius: var(--radius-control); font-weight: 700; font-size: var(--text-sm);
-  cursor: pointer; border: 2px solid var(--color-action-border); background: var(--color-action-surface); color: var(--color-action);
+  padding: var(--space-2) 16px; border-radius: var(--radius-control); font-weight: 600; font-size: var(--text-sm);
+  cursor: pointer; border: 1px solid var(--color-action-border); background: transparent; color: var(--color-action);
   min-height: 44px; white-space: nowrap;
-  transition: background .3s var(--ease-out), color .3s var(--ease-out), transform .35s var(--ease-out-expo);
+  transition: background .2s var(--ease-ui, var(--ease-out)), color .2s var(--ease-ui, var(--ease-out)), border-color .2s var(--ease-ui, var(--ease-out)), transform 120ms ease-out;
 }
 .auth-btn:hover {
   border-color: var(--color-action);
@@ -270,7 +270,7 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
   color: var(--color-action-hover);
 }
 .auth-btn:active {
-  transform: scale(.95);
+  transform: scale(.97);
   transition-duration: .08s;
   border-color: var(--color-action-hover);
   background: var(--color-action-surface-hover);

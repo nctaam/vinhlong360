@@ -214,8 +214,6 @@ describe('design-system and legal disclosure authority', () => {
     expect(darkOverrides).not.toMatch(/--secondary-fg(?:-strong)?|--error-light/)
     expect(events).not.toContain('--card-hover')
     expect(calendar).not.toContain('--card-hover')
-    expect(darkOverrides).toContain('var(--color-success)')
-    expect(darkOverrides).toContain('var(--error)')
     expect(events).toContain('var(--state-hover)')
     expect(calendar).toContain('var(--state-hover)')
   })

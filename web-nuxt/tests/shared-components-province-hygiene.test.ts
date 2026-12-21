@@ -11,7 +11,6 @@ const PARAMETERIZED_COMPONENTS = [
   'components/SearchDrawer.vue',
   'components/cases/CorrectionIntakeForm.vue',
   'components/community/CommunitySidebar.vue',
-  'components/community/CommunityAlmanacMasthead.vue',
 ]
 
 describe('Wave 10B: shared UI components province-config hygiene', () => {
@@ -36,13 +35,10 @@ describe('Wave 10B: shared UI components province-config hygiene', () => {
     expect(src).not.toContain('vinhlong360')
   })
 
-  it('CommunitySidebar & CommunityAlmanacMasthead use PROVINCE_CONFIG tokens cleanly', () => {
+  it('CommunitySidebar uses PROVINCE_CONFIG tokens cleanly', () => {
     const sidebar = readFileSync(resolve(appRoot, 'components/community/CommunitySidebar.vue'), 'utf8')
-    const masthead = readFileSync(resolve(appRoot, 'components/community/CommunityAlmanacMasthead.vue'), 'utf8')
     expect(sidebar).not.toContain('vinhlong360')
     expect(sidebar).not.toContain('Vĩnh Long')
-    expect(masthead).not.toContain('vinhlong360')
-    expect(masthead).not.toContain('VĨNH LONG')
   })
 
   it('SearchDrawer replaces Toàn tỉnh Vĩnh Long with PROVINCE_CONFIG.identity.provinceName', () => {

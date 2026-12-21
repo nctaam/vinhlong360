@@ -76,8 +76,41 @@ export function stripBulkyEntityFields<T>(input: T): T {
   return out as T
 }
 
+const SEASON_ATTR_ALLOWLIST = new Set<string>([
+  'heritage_level',
+  'image_author',
+  'image_source',
+  'image_type',
+])
+
 export function trimSeasonEntity(entity: Entity): Entity {
-  return stripBulkyEntityFields(entity)
+  if (!isPlainObject(entity)) return entity
+  const raw = entity as Record<string, unknown>
+  const out: Record<string, unknown> = {}
+
+  for (const key of ['id', 'name', 'type', 'place_name', 'area', 'season', 'card_teaser', 'ocop_label'] as const) {
+    if (raw[key] !== undefined && raw[key] !== null) out[key] = raw[key]
+  }
+
+  const legacyImagesKey = 'images'
+  const rawLegacyImages = raw[legacyImagesKey]
+  if (Array.isArray(raw.image_descriptors) && raw.image_descriptors.length > 0) {
+    out.image_descriptors = [raw.image_descriptors[0]]
+  } else if (Array.isArray(rawLegacyImages) && rawLegacyImages.length > 0) {
+    out[legacyImagesKey] = [rawLegacyImages[0]]
+  }
+
+  if (isPlainObject(raw.attributes)) {
+    const attrs: Record<string, unknown> = {}
+    for (const key of SEASON_ATTR_ALLOWLIST) {
+      if (raw.attributes[key] !== undefined && raw.attributes[key] !== null) {
+        attrs[key] = raw.attributes[key]
+      }
+    }
+    if (Object.keys(attrs).length > 0) out.attributes = attrs
+  }
+
+  return out as unknown as Entity
 }
 
 export function trimMapPin<T>(pin: T): T {

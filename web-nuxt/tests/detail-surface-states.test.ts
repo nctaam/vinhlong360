@@ -136,8 +136,8 @@ describe('detail dossier surface states', () => {
     }
   })
 
-  it('keeps entity focus order semantic and places related content after recommendations', () => {
-    const regions = ['identity', 'trust', 'action', 'facts', 'narrative', 'related']
+  it('keeps entity focus order semantic and places trust after facts and related content after recommendations', () => {
+    const regions = ['identity', 'action', 'facts', 'trust', 'narrative', 'related']
     const offsets = regions.map(region => entityDetailSource.indexOf(`data-detail-region="${region}"`))
 
     expect(offsets.every(offset => offset >= 0)).toBe(true)

@@ -1,12 +1,12 @@
-/* ── Grid + 3-Tier Cards (Clean Utility Surface — DESIGN.md v4.0) ── */
+/* ── Grid + Borderless Photo-First Cards (DESIGN.md v8.0) ── */
 .grid {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6) var(--space-5);
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   container-type: inline-size;
 }
 @container (max-width: 720px) {
-  .grid { gap: var(--space-4); }
+  .grid { gap: var(--space-5) var(--space-4); }
 }
 @container (max-width: 480px) {
   .grid { grid-template-columns: 1fr; }
@@ -19,12 +19,12 @@
   position: relative;
   container-type: inline-size;
   container-name: entity-card;
-  background: var(--color-surface, var(--card));
-  border: 1px solid var(--color-border, var(--line));
-  border-radius: var(--radius-surface);
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
   box-shadow: none;
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -42,17 +42,9 @@
   flex: 1 1 auto;
   height: auto;
 }
-@media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    border-color: var(--color-action);
-    transform: translateY(-2px);
-  }
-}
-.card:active { transform: scale(0.99); transition-duration: .08s; }
-.card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 
 .cover {
-  height: 96px;
   flex-shrink: 0;
   width: 100%;
   display: flex;
@@ -61,31 +53,6 @@
   position: relative;
   color: var(--color-text-muted);
 }
-.cover > span:not(.cover-disclosure):not(.card-tag) { font-size: var(--icon-xl); }
-
-.cover-disclosure {
-  position: absolute;
-  bottom: var(--space-2);
-  left: var(--space-2);
-  z-index: 2;
-  pointer-events: none;
-  max-width: calc(100% - var(--space-4));
-}
-.cover-disclosure .image-disclosure {
-  font-size: var(--text-2xs);
-  line-height: 1.25;
-  padding: 2px 6px;
-  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  max-width: 100%;
-  display: inline-block;
-}
-.cover-disclosure span { font-size: inherit; filter: none; }
 
 .cover-img {
   position: relative;
@@ -93,8 +60,18 @@
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
+  border-radius: var(--radius-surface);
   overflow: hidden;
   background: var(--color-surface-subtle);
+}
+.cover-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 .cover-img img {
   width: 100%;
@@ -102,37 +79,66 @@
   object-fit: cover;
   display: block;
   opacity: 1;
-  transition: transform .35s var(--ease-out-expo);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .cover-img img { transform: scale(var(--img-hover-scale, 1.03)); }
+  .card:hover .cover-img img { transform: scale(1.03); }
+  .card:hover .card-name { color: var(--color-action); }
 }
 
-.cover-generated {
+/* Typographic architectural fallback for entities missing photography */
+.cover-generated,
+.cover-typographic {
   background: var(--color-surface-subtle);
-  background-image: none !important;
+  background-image: none;
+  border: 1px solid var(--color-border);
+}
+.cover-typographic::after { display: none; }
+.cover-typographic-label {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  max-width: calc(100% - 64px);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .cover-svg-icon {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 48px;
-  height: 48px;
-  opacity: .45;
+  width: 20px;
+  height: 20px;
+  opacity: 0.32;
   color: var(--color-text-muted);
   pointer-events: none;
 }
-.cover-svg-icon svg { width: 100%; height: 100%; display: block; }
+.cover-svg-icon svg { width: 100%; height: 100%; display: block; stroke-width: 1.5; }
+.cover-typographic-note {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+  opacity: 0.78;
+  pointer-events: none;
+}
 
-.card-save { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; }
+.card-save,
+.cover-img .card-save.save-btn--subtle { position: absolute; top: 10px; right: 10px; z-index: 2; }
 .card-arrow { z-index: 2; }
 
 .card-b {
-  padding: var(--space-4);
+  padding: var(--space-3) 0 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   flex: 1;
   min-width: 0;
 }
@@ -144,63 +150,32 @@
 }
 @container entity-card (max-width: 340px) {
   .card-b {
-    padding: var(--space-3);
-    gap: var(--space-2);
+    padding: var(--space-2) 0 0;
+    gap: 3px;
   }
   .card h3,
   .card .card-b .card-name {
-    font-size: var(--text-base);
-    line-height: 1.3;
-  }
-  .card .summary {
-    font-size: var(--text-sm);
-    -webkit-line-clamp: 2;
-  }
-  .card .cover .card-tag {
-    top: var(--space-2);
-    left: var(--space-2);
-    max-width: calc(100% - 60px);
-    padding: 3px var(--space-2);
-  }
-  .card-save {
-    top: var(--space-2);
-    right: var(--space-2);
-  }
-  .card .card-b .card-footer {
-    padding-top: var(--space-1);
-    gap: var(--space-1);
-  }
-  .card .card-footer .card-cta-cue {
-    font-size: var(--text-2xs);
-  }
-  .badges {
-    gap: var(--space-1);
-  }
-  .badge {
-    padding: 2px var(--space-2);
-  }
-}
-@container entity-card (max-width: 240px) {
-  .card-b {
-    padding: var(--space-3);
-    gap: var(--space-1h, 6px);
+    font-size: 0.96875rem;
+    line-height: 1.35;
   }
 }
 
 .card h3 {
   margin: 0;
-  font-family: var(--font-editorial);
-  font-size: 1.0625rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
   font-weight: var(--weight-semibold);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  letter-spacing: -0.015em;
-  line-height: 1.32;
+  letter-spacing: -0.01em;
+  line-height: 1.38;
+  color: var(--color-text);
   overflow-wrap: break-word;
   text-wrap: pretty;
+  transition: color 180ms var(--ease-out);
 }
 
 .card .place {
@@ -219,12 +194,12 @@
 .card .summary {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: max(0.875rem, var(--text-sm));
+  font-size: var(--text-sm);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: var(--leading-normal);
+  line-height: 1.45;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
@@ -244,7 +219,7 @@
   font-size: var(--text-2xs);
   font-weight: var(--weight-semibold);
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
   letter-spacing: .01em;
   white-space: nowrap;
 }
@@ -264,7 +239,7 @@
 .badge {
   font-size: var(--text-2xs);
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
   font-weight: var(--weight-medium);
   white-space: nowrap;
   line-height: var(--leading-normal);
@@ -318,7 +293,6 @@
 }
 
 /* Dark mode */
-.dark .card:hover { border-color: var(--color-action); }
 .dark .card .place { color: var(--color-text-muted); }
 .dark .badge.ocop,
 .dark .badge.ocop-3,
@@ -336,7 +310,5 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .card:hover { transform: none; }
-  .card:active { transform: none; }
   .card:hover .cover-img img { transform: none; }
 }

@@ -93,8 +93,8 @@ export default defineNuxtConfig({
         { name: 'description', content: provinceIdentity.seoDescription },
         { property: 'og:title', content: provinceIdentity.seoTitle },
         { property: 'og:description', content: provinceIdentity.ogDescription },
-        { name: 'theme-color', content: '#035A69', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#0D1110', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#075562', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0A0D0D', media: '(prefers-color-scheme: dark)' },
         { name: 'color-scheme', content: 'light dark' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
@@ -153,12 +153,14 @@ export default defineNuxtConfig({
             key: 'gtm-datalayer',
             innerHTML: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
             tagPosition: 'head' as const,
+            tagPriority: 61,
           },
           {
             key: 'gtm-loader',
             src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`,
             async: true,
             tagPosition: 'head' as const,
+            tagPriority: 62,
           },
         ] : []),
         { innerHTML: "if('serviceWorker' in navigator&&location.protocol==='https:'&&!['localhost','127.0.0.1','::1'].includes(location.hostname)){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}", type: 'text/javascript' },
@@ -264,9 +266,9 @@ export default defineNuxtConfig({
 
   vite: {
     build: {
-      // Admin shell CSS is loaded separately via /css/admin-shell.css in layouts/admin.vue.
-      // Keep cssCodeSplit: false so public CSS stays deduplicated under R30.7 <= 187 KiB gz.
-      cssCodeSplit: false,
+      // Wave v16: enable per-route CSS code splitting so `/` only ships critical
+      // shared + homepage CSS while keeping total *.css gz strictly under R30.7 (<= 187 KiB).
+      cssCodeSplit: true,
     },
     // MapLibre is loaded as same-origin split ESM assets by maplibre-loader;
     // keep the package out of Nuxt's client graph (ARCH-006/D01).

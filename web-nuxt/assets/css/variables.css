@@ -5,43 +5,43 @@
 
 :root {
   color-scheme: light;  /* native UI (thanh cuộn, form, ô chọn) khớp theme sáng */
-  /* ── WARM EDITORIAL PARCHMENT PALETTE: warm paper #FAF7F0 + River Teal accent + neutral dark ── */
+  /* ── CONTEMPORARY RIVER MAGAZINE PALETTE (DESIGN.md v8.0): Porcelain #FAFAF8 + Deep River Teal + Obsidian #0A0D0D ── */
   --muted-hc-light: #344440;
   --ink-tertiary-hc-light: #404044;
   --muted-hc-dark: #B8B8BD;
   --ink-tertiary-hc-dark: #B0B0B5;
-  --alluvial-paper: #FAF7F0;
+  --alluvial-paper: #FAFAF8;
   --surface-white: #FFFFFF;
-  --mekong-ink: #1C1917;
-  --mekong-muted: #57534E;
-  --river-700: #00434E;
-  --mangthit-600: #035A69;
-  --mangthit-700: #00434E;
-  --orchard-600: #1E6B42;
+  --mekong-ink: #121616;
+  --mekong-muted: #4C5353;
+  --river-700: #013E48;
+  --mangthit-600: #075562;
+  --mangthit-700: #013E48;
+  --orchard-600: #215F37;
   --harvest-600: #B07A20;
-  --harvest-700: #8A5608;
-  --coral-error: #B92E2C;
-  --alluvial-line: #E7DFD2;
-  --alluvial-line-strong: #CFC4B2;
-  --night-canvas: #0D1110;
-  --night-surface: #141918;
-  --night-raised: #1D2423;
-  --night-line-strong: #323B39;
-  --night-text: #F1F4F3;
-  --night-muted: #AEB9B7;
-  --night-river: #67BAC9;
-  --night-river-hover: #7DC4D1;
-  --night-clay: #5EB1C0;
-  --night-leaf: #6EB48B;
-  --night-amber: #D7A863;
-  --night-error: #E57A75;
+  --harvest-700: #7C4B00;
+  --coral-error: #A8282A;
+  --alluvial-line: #E0E0DC;
+  --alluvial-line-strong: #B9B9B4;
+  --night-canvas: #0A0D0D;
+  --night-surface: #131717;
+  --night-raised: #1D2323;
+  --night-line-strong: #3D4444;
+  --night-text: #F0F2F2;
+  --night-muted: #ABB3B3;
+  --night-river: #6AC3CC;
+  --night-river-hover: #87D3DB;
+  --night-clay: #6AC3CC;
+  --night-leaf: #7EB38C;
+  --night-amber: #D9AB6E;
+  --night-error: #E58179;
   --mask-opaque: #000000;
-  --river-legacy-dark: #5EB1C0;
+  --river-legacy-dark: #6AC3CC;
 
   /* Semantic roles consumed by all new shell and component work. */
   --color-canvas: var(--alluvial-paper);
   --color-surface: var(--surface-white);
-  --color-surface-subtle: #F3EDE2;
+  --color-surface-subtle: #F1F1EE;
   --color-surface-raised: #FFFFFF;
   --color-text: var(--mekong-ink);
   --color-text-muted: var(--mekong-muted);
@@ -49,11 +49,11 @@
   --color-border-subtle: color-mix(in srgb, var(--color-border) 60%, transparent);
   --color-border-strong: var(--alluvial-line-strong);
   --color-accent: var(--accent);
-  --color-action-rgb: 3, 90, 105;
-  --color-brand-rgb: 3, 90, 105;
-  --color-success-rgb: 30, 107, 66;
-  --color-warning-rgb: 146, 94, 12;
-  --color-error-rgb: 193, 53, 51;
+  --color-action-rgb: 7, 85, 98;
+  --color-brand-rgb: 7, 85, 98;
+  --color-success-rgb: 33, 95, 55;
+  --color-warning-rgb: 124, 75, 0;
+  --color-error-rgb: 168, 40, 42;
   --color-mask-opaque: var(--mask-opaque);
   --color-action: var(--river-600);
   --color-action-hover: var(--river-700);
@@ -80,32 +80,14 @@
   --color-material-river: var(--river-600);
   --color-material-amber: var(--harvest-600);
   --color-material-neutral: var(--mekong-muted);
-  --color-admin-chrome: #0D1110;
-  --color-admin-chrome-dark: #080B0A;
-  --color-admin-text: #F1F4F3;
-  --color-admin-text-muted: #B6C2C0;
-  --color-admin-label: #8E9B99;
-  --color-admin-action: #5EB1C0;
-  --color-admin-action-strong: #7DC4D1;
-  --color-admin-brand: #5EB1C0;
-  --color-admin-badge: #C13533;
-  --color-admin-avatar: #035A69;
-  --color-admin-divider: rgba(255, 255, 255, .1);
-  --color-admin-border: rgba(255, 255, 255, .18);
-  --color-admin-hover-border: rgba(255, 255, 255, .08);
-  --color-admin-hover: rgba(255, 255, 255, .055);
-  --color-admin-active-border: rgba(125, 174, 186, .28);
-  --color-admin-active: rgba(125, 174, 186, .12);
   --color-shell-scrim: rgba(0, 0, 0, .52);
 
   /* Shell/component contracts (R30.8 4-token radii: control / surface / sheet / pill). */
-  --radius-control: 10px;
-  --radius-control-refined: 12px;
-  --radius-surface: 16px;
-  --radius-surface-refined: 18px;
-  --radius-sheet: 24px;
+  --radius-control: 8px;
+  --radius-surface: 12px;
+  --radius-sheet: 20px;
   --radius-pill: 999px;
-  --shell-public-header-height: 70px;
+  --shell-public-header-height: 64px;
   --header-h: var(--shell-public-header-height);
   --toast-top: calc(var(--header-h) + 12px);
   --bottom-dock-offset: 0px;
@@ -136,17 +118,17 @@
   --leaf-600: #2E7D5B;
   --leaf-700: #1F5C41;
   /* River (sông nước phù sa) */
-  --river-600: #035A69;
+  --river-600: #075562;
   --river-400: var(--night-river);
-  /* Sand / neutral surface steps */
-  --sand-50:  #FCF9F3;
-  --sand-100: #F3EDE2;
-  --sand-200: #EBE3D5;
-  --sand-300: #E7DFD2;
-  --sand-400: #CFC4B2;
-  --ink-700:  #57534E;
-  --ink-800:  #332F2B;
-  --ink-900:  #1C1917;
+  /* Neutral Porcelain surface steps */
+  --sand-50:  #FAFAF8;
+  --sand-100: #F1F1EE;
+  --sand-200: #E8E8E4;
+  --sand-300: #E0E0DC;
+  --sand-400: #B9B9B4;
+  --ink-700:  #4C5353;
+  --ink-800:  #2A3030;
+  --ink-900:  #121616;
   --white:    #FFFFFF;
   --black:    #000000;
 
@@ -270,7 +252,7 @@
   --river-rgb: 91, 108, 196;
   --clay-rgb: var(--color-brand-rgb);
   --leaf-rgb: var(--color-success-rgb);
-  --ink-rgb: 43, 38, 34;
+  --ink-rgb: 18, 22, 22;
   --danger-rgb: var(--color-error-rgb);
   --blue-rgb: 52, 120, 246;
   --warning-rgb: var(--color-warning-rgb);
@@ -299,8 +281,8 @@
   --wake-teal-rgb: 51, 100, 110;
   --wake-ember-rgb: 200, 140, 50;
   --wake-dust-rgb: 160, 140, 100;
-  --nocturne-ink-rgb: 8, 9, 12;
-  --mekong-ink-rgb: 8, 26, 22;
+  --nocturne-ink-rgb: 10, 13, 13;
+  --mekong-ink-rgb: 18, 22, 22;
   --sys-green-rgb: 52, 199, 89;    /* systemGreen  #34C759 */
   --sys-pink-rgb: 255, 55, 95;     /* systemPink   #FF375F */
   --sys-brown-rgb: 162, 132, 94;   /* systemBrown  #A2845E */
@@ -309,8 +291,7 @@
   --gray-rgb: 142, 142, 147;   /* Apple systemGray — theme-invariant neutral */
   --focus-ring: 0 0 0 4px rgba(var(--primary-rgb), .12);
   --focus-outline: var(--color-focus);
-  --shadow-card-ambient: 0 1px 3px rgba(var(--mekong-ink-rgb, 8, 26, 22), 0.03), 0 6px 20px -4px rgba(var(--mekong-ink-rgb, 8, 26, 22), 0.05), 0 0 0 1px rgba(var(--mekong-ink-rgb, 8, 26, 22), 0.03);
-  --shadow-card-hover: 0 4px 12px rgba(var(--mekong-ink-rgb, 8, 26, 22), 0.03), 0 20px 44px -8px rgba(var(--mekong-ink-rgb, 8, 26, 22), 0.10), 0 0 0 1px color-mix(in srgb, var(--alluvial-gold) 35%, var(--border-liquid-glass));
+  --shadow-float: 0 1px 2px rgba(var(--mekong-ink-rgb), 0.04), 0 12px 32px -8px rgba(var(--mekong-ink-rgb), 0.09);
   --glass-frosted-nav: saturate(190%) blur(20px);
 
   /* ── Overlay / scrim tokens ── */
@@ -343,8 +324,8 @@
   --font-optical-sizing-policy: normal;
   --typography-glyph-fixture: 'Ệ ộ Ẵ ữ Ề Ậ';
   --scrim-hero: linear-gradient(to top, rgba(8, 9, 12, .84) 0%, rgba(8, 9, 12, .40) 46%, rgba(8, 9, 12, .10) 100%);
-  --measure-read: 68ch;              /* editorial body measure */
-  --line-height-relaxed: 1.625;      /* relaxed editorial reading line height */
+  --measure-read: 64ch;              /* editorial body measure */
+  --line-height-relaxed: 1.68;       /* relaxed editorial reading line height */
   --space-editorial: clamp(3rem, 2rem + 5vw, 6rem); /* vertical rhythm between story sections */
   --ease-cinematic: cubic-bezier(.22, 1, .36, 1);
   --dur-kenburns: 20s;
@@ -468,7 +449,7 @@
 
   /* ── WCAG 2.2 AAA SC 2.4.13 Double-Ring Focus Tokens ── */
   --focus-ring-inner: #ffffff;
-  --focus-ring-outer: #035A69;
+  --focus-ring-outer: #075562;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --focus-double-ring: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring-outer);
@@ -666,8 +647,8 @@
   /* ── Badge colors ── */
   --badge-season-bg: #EAF3F4;
   --badge-ocop-bg: #E8F3EC;
-  --badge-year-bg: #F3EDE2;
-  --nav-hover: #EFE8DB;
+  --badge-year-bg: #F1F1EE;
+  --nav-hover: #F1F1EE;
 
   /* ── Legacy aliases (giữ tới khi bỏ frontend legacy) ── */
   --green: var(--secondary);
@@ -697,39 +678,39 @@
    remain the computed floor for stale Android and in-app Zalo webviews. */
 @supports (color: oklch(0% 0 0)) {
   :root {
-    --alluvial-paper: oklch(97.5% 0.011 85);
+    --alluvial-paper: oklch(98.5% 0.003 105);
     --surface-white: oklch(100% 0 0);
-    --mekong-ink: oklch(21% 0.008 65);
-    --mekong-muted: oklch(44% 0.011 65);
-    --river-600: oklch(43% 0.075 215);
-    --river-700: oklch(35% 0.06 215);
-    --mangthit-600: oklch(43% 0.075 215);
-    --mangthit-700: oklch(35% 0.06 215);
-    --orchard-600: oklch(45% 0.095 152);
+    --mekong-ink: oklch(19.5% 0.006 200);
+    --mekong-muted: oklch(43.5% 0.008 200);
+    --river-600: oklch(41.5% 0.070 212);
+    --river-700: oklch(33.5% 0.058 212);
+    --mangthit-600: oklch(41.5% 0.070 212);
+    --mangthit-700: oklch(33.5% 0.058 212);
+    --orchard-600: oklch(43.0% 0.095 152);
     --harvest-600: oklch(62% 0.12 75);
-    --harvest-700: oklch(47% 0.105 72);
-    --coral-error: oklch(50% 0.165 25);
-    --alluvial-line: oklch(90.3% 0.014 82);
-    --alluvial-line-strong: oklch(82% 0.02 80);
-    --color-surface-subtle: oklch(94.5% 0.016 82);
+    --harvest-700: oklch(44.5% 0.105 72);
+    --coral-error: oklch(47.0% 0.160 25);
+    --alluvial-line: oklch(90.5% 0.005 105);
+    --alluvial-line-strong: oklch(78.5% 0.007 105);
+    --color-surface-subtle: oklch(95.7% 0.004 105);
     --color-border-subtle: color-mix(in oklch, var(--color-border) 60%, transparent);
     --color-action-surface-hover: color-mix(in oklch, var(--color-action) 16%, transparent);
     --color-brand-surface: color-mix(in oklch, var(--color-brand) 10%, transparent);
     --color-source-official-surface: color-mix(in oklch, var(--color-source-official) 10%, transparent);
     --color-source-verified-surface: color-mix(in oklch, var(--color-source-verified) 10%, transparent);
     --color-source-community-surface: color-mix(in oklch, var(--color-source-community) 10%, transparent);
-    --night-canvas: oklch(17% 0.006 175);
-    --night-surface: oklch(21% 0.007 175);
-    --night-raised: oklch(25.5% 0.008 175);
-    --night-line-strong: oklch(34.5% 0.008 175);
-    --night-text: oklch(96% 0.004 175);
-    --night-muted: oklch(77% 0.012 175);
-    --night-river: oklch(74% 0.088 205);
-    --night-river-hover: oklch(78% 0.075 210);
-    --night-clay: oklch(71% 0.08 210);
-    --night-leaf: oklch(70% 0.075 152);
-    --night-amber: oklch(76% 0.09 75);
-    --night-error: oklch(70% 0.125 25);
+    --night-canvas: oklch(15.5% 0.005 195);
+    --night-surface: oklch(20.0% 0.006 195);
+    --night-raised: oklch(25.0% 0.008 195);
+    --night-line-strong: oklch(38.0% 0.010 195);
+    --night-text: oklch(96.0% 0.003 195);
+    --night-muted: oklch(76.0% 0.009 195);
+    --night-river: oklch(76.5% 0.086 204);
+    --night-river-hover: oklch(82.0% 0.076 204);
+    --night-clay: oklch(76.5% 0.086 204);
+    --night-leaf: oklch(72.5% 0.075 152);
+    --night-amber: oklch(77.5% 0.090 75);
+    --night-error: oklch(72.0% 0.125 25);
   }
 }
 
@@ -746,18 +727,18 @@
   --color-text: var(--mekong-ink);
   --color-text-muted: var(--mekong-muted);
   --color-border: var(--alluvial-line);
-  --color-action-rgb: 3, 90, 105;
-  --color-brand-rgb: 3, 90, 105;
-  --color-success-rgb: 30, 107, 66;
-  --color-warning-rgb: 146, 94, 12;
-  --color-error-rgb: 193, 53, 51;
+  --color-action-rgb: 7, 85, 98;
+  --color-brand-rgb: 7, 85, 98;
+  --color-success-rgb: 33, 95, 55;
+  --color-warning-rgb: 124, 75, 0;
+  --color-error-rgb: 168, 40, 42;
   --color-action: var(--river-600);
   --color-action-hover: var(--river-700);
   --color-on-action: var(--surface-white);
   --color-brand: var(--river-600);
   --color-focus: var(--river-600);
   --focus-ring-inner: #ffffff;
-  --focus-ring-outer: #035A69;
+  --focus-ring-outer: #075562;
   --focus-double-ring: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring-outer);
   --color-success: var(--orchard-600);
   --color-warning: var(--harvest-700);
@@ -803,11 +784,11 @@
   --color-text: var(--mekong-ink);
   --color-text-muted: var(--mekong-muted);
   --color-border: var(--alluvial-line);
-  --color-action-rgb: 3, 90, 105;
-  --color-brand-rgb: 3, 90, 105;
-  --color-success-rgb: 30, 107, 66;
-  --color-warning-rgb: 146, 94, 12;
-  --color-error-rgb: 193, 53, 51;
+  --color-action-rgb: 7, 85, 98;
+  --color-brand-rgb: 7, 85, 98;
+  --color-success-rgb: 33, 95, 55;
+  --color-warning-rgb: 124, 75, 0;
+  --color-error-rgb: 168, 40, 42;
   --color-action: var(--river-600);
   --color-action-hover: var(--river-700);
   --color-on-action: var(--surface-white);
@@ -835,17 +816,17 @@
   --theme-public-default: nocturne;
   --color-canvas: var(--night-canvas);
   --color-surface: var(--night-surface);
-  --color-surface-subtle: #181E1D;
+  --color-surface-subtle: #181D1D;
   --color-surface-raised: var(--night-raised);
   --color-text: var(--night-text);
   --color-text-muted: var(--night-muted);
-  --color-border: #252D2B;
+  --color-border: #282E2E;
   --color-border-strong: var(--night-line-strong);
-  --color-action-rgb: 94, 177, 192;
-  --color-brand-rgb: 94, 177, 192;
-  --color-success-rgb: 110, 180, 139;
-  --color-warning-rgb: 215, 168, 99;
-  --color-error-rgb: 229, 122, 117;
+  --color-action-rgb: 106, 195, 204;
+  --color-brand-rgb: 106, 195, 204;
+  --color-success-rgb: 126, 179, 140;
+  --color-warning-rgb: 217, 171, 110;
+  --color-error-rgb: 229, 129, 121;
   --color-action: var(--night-river);
   --color-action-hover: var(--night-river-hover);
   --color-on-action: var(--night-canvas);
@@ -890,13 +871,13 @@
   --badge-ocop-bg: #1e3328;
   --badge-year-bg: #2a2d2a;
   --river-rgb: 123, 140, 224;
-  --ink-rgb: 245, 245, 247;
+  --ink-rgb: 240, 242, 242;
   --blue-rgb: 80, 145, 255;
   --purple-rgb: 200, 120, 240;
   --indigo-rgb: 120, 118, 240;
   --teal-rgb: 50, 220, 210;
   --red-rgb: 255, 100, 90;
-  --focus-ring: 0 0 0 3px rgba(94, 177, 192, .28);
+  --focus-ring: 0 0 0 3px rgba(106, 195, 204, .28);
   --focus-outline: var(--color-focus);
   --focus-ring-outer: var(--night-river);
   --overlay-dark: rgba(0,0,0,.40);
@@ -997,14 +978,14 @@
      axe không bắt được hai lỗi này: --ink-900 chỉ hiện khi mở hộp thoại, còn
      bản quét "light" của R30.6 thực ra chạy chế độ tối hai lần (đã sửa cùng đợt
      ở scripts/axe_scan.mjs). */
-  --ink-700: #95A19F;
-  --ink-900: #F1F4F3;
-  --ink-800: #C8D0CE;
+  --ink-700: #ABB3B3;
+  --ink-900: #F0F2F2;
+  --ink-800: #C8D0D0;
   --date-badge-bg: var(--river-700);
   --date-badge-ink: #FFFFFF;
   --date-badge-ring: var(--night-river);
-  --primary-fg: #5EB1C0;
-  --primary-fg-strong: #7DC4D1;
+  --primary-fg: #6AC3CC;
+  --primary-fg-strong: #87D3DB;
   --secondary-fg: #4BA97D;
   --tertiary-fg: #6BA6B2;
   /* Category solid accents (dark — lighter for contrast) */
@@ -1016,22 +997,22 @@
 
 @supports (color: oklch(0% 0 0)) {
   .dark {
-    --color-canvas: oklch(17% 0.006 175);
-    --color-surface: oklch(21% 0.007 175);
-    --color-surface-subtle: oklch(23% 0.007 175);
-    --color-surface-raised: oklch(25.5% 0.008 175);
-    --color-text: oklch(96% 0.004 175);
-    --color-text-muted: oklch(77% 0.012 175);
-    --color-border: oklch(29% 0.008 175);
+    --color-canvas: oklch(15.5% 0.005 195);
+    --color-surface: oklch(20.0% 0.006 195);
+    --color-surface-subtle: oklch(22.5% 0.007 195);
+    --color-surface-raised: oklch(25.0% 0.008 195);
+    --color-text: oklch(96.0% 0.003 195);
+    --color-text-muted: oklch(76.0% 0.009 195);
+    --color-border: oklch(29.5% 0.008 195);
     --color-border-subtle: color-mix(in oklch, var(--color-border) 65%, transparent);
     --color-border-strong: var(--night-line-strong);
-    --color-action: oklch(74% 0.088 205);
-    --color-action-hover: oklch(78% 0.075 210);
-    --color-brand: oklch(74% 0.088 205);
+    --color-action: oklch(76.5% 0.086 204);
+    --color-action-hover: oklch(82.0% 0.076 204);
+    --color-brand: oklch(76.5% 0.086 204);
     --color-focus: var(--night-river);
-    --color-success: oklch(70% 0.075 152);
-    --color-warning: oklch(76% 0.09 75);
-    --color-error: oklch(70% 0.125 25);
+    --color-success: oklch(72.5% 0.075 152);
+    --color-warning: oklch(77.5% 0.090 75);
+    --color-error: oklch(72.0% 0.125 25);
   }
 }
 

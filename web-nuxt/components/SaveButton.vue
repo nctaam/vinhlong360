@@ -85,24 +85,54 @@ function onToggle() {
 .save-btn-sm { padding: var(--space-1) var(--space-2); min-height: 44px; min-width: 44px; font-size: var(--text-xs); }
 
 .save-btn--subtle {
-  background: rgba(var(--nocturne-ink-rgb), 0.68);
+  position: relative;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--nocturne-ink-rgb), 0.36);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--text-on-dark);
-  border-color: rgba(var(--white-rgb), 0.24);
+  border: 0;
+  transition: opacity 180ms var(--ease-ui, var(--ease-out)),
+              background-color 180ms var(--ease-ui, var(--ease-out)),
+              transform 180ms var(--ease-ui, var(--ease-out));
 }
-.save-btn--subtle:hover {
-  background: rgba(var(--nocturne-ink-rgb), 0.82);
-  color: var(--text-on-dark);
-  border-color: var(--text-on-dark);
+.save-btn--subtle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .save-btn--subtle {
+    opacity: 0.72;
+  }
+  .save-btn--subtle:hover {
+    opacity: 1;
+    background: rgba(var(--nocturne-ink-rgb), 0.56);
+    color: var(--text-on-dark);
+  }
 }
 .save-btn--subtle:focus-visible {
+  opacity: 1;
   outline: 2px solid var(--text-on-dark);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(var(--nocturne-ink-rgb), 0.88);
 }
 .save-btn--subtle.saved {
+  opacity: 1;
   background: var(--color-surface);
   color: var(--save-red);
-  border-color: color-mix(in srgb, var(--save-red) 35%, var(--line));
+  border: 0;
 }
 
 .save-icon {

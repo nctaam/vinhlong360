@@ -8,7 +8,7 @@ describe('Interactive Heritage Map Ergonomics & Terroir Utility', () => {
   it('includes outdoor contrast toggle button with accessible aria-pressed state', () => {
     expect(mapVue).toContain('map-contrast-toggle')
     expect(mapVue).toContain(':aria-pressed="outdoorContrast"')
-    expect(mapVue).toContain('Tương phản ngoài trời')
+    expect(mapVue).toContain('Ngoài trời')
   })
 
   it('contains quick water presets with vector icons and terracotta active styling', () => {

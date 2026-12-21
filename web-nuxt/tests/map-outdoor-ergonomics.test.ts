@@ -35,7 +35,7 @@ describe('/ban-do — Outdoor ergonomics & Riverine/Pottery presets', () => {
 
     await contrastBtn.trigger('click')
     expect(rootSection.attributes('data-outdoor-contrast')).toBe('high')
-    expect(contrastBtn.text()).toContain('Tương phản ngoài trời: BẬT')
+    expect(contrastBtn.text()).toContain('Ngoài trời')
 
     await contrastBtn.trigger('click')
     expect(rootSection.attributes('data-outdoor-contrast')).toBe('normal')

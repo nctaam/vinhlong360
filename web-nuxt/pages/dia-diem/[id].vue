@@ -50,10 +50,9 @@
           :entity-image-descriptors="entityImageDescriptors"
           :has-entity-images="hasEntityImages"
         />
-        <ImageDisclosure :id="heroDisclosureId" :descriptor="heroDisplayDescriptor" presentation="short" class="dc-disclosure" />
       </div>
 
-      <!-- Compact metadata & actions strip below Hero cover (2A) -->
+      <!-- Compact metadata & actions strip below Hero cover -->
       <div class="detail-identity-bar">
         <div class="detail-identity-meta">
           <span class="dc-type-row">
@@ -65,9 +64,14 @@
               <IconLine name="shield-check" aria-hidden="true" /> {{ entity.attributes.heritage_level }}
             </span>
           </span>
-          <p v-if="entity.attributes?.image_author || heroPhotoCaption" class="detail-photo-caption" data-photo-credit>
+          <p class="detail-photo-caption" data-photo-credit>
             <IconLine name="camera" class="dc-credit-icon" aria-hidden="true" />
-            <span><template v-if="heroPhotoCaption">{{ heroPhotoCaption }} · </template><template v-if="entity.attributes?.image_author">Ảnh: {{ entity.attributes.image_author }}</template><template v-if="entity.attributes?.image_source"> · Nguồn: {{ entity.attributes.image_source }}</template></span>
+            <span>
+              <ImageDisclosure :id="heroDisclosureId" :descriptor="heroDisplayDescriptor" presentation="short" class="dc-disclosure-inline" />
+              <template v-if="heroPhotoCaption"> · {{ heroPhotoCaption }}</template>
+              <template v-if="entity.attributes?.image_author"> · Ảnh: {{ entity.attributes.image_author }}</template>
+              <template v-if="entity.attributes?.image_source"> · Nguồn: {{ entity.attributes.image_source }}</template>
+            </span>
           </p>
         </div>
         <DetailActionSuite :entity-id="entity.id" :entity-type="entity.type" />
@@ -102,48 +106,6 @@
     <div class="detail-body">
       <!-- Sidebar -->
       <aside class="detail-aside" aria-label="Thông tin bổ sung">
-        <div class="detail-trust-region" data-detail-region="trust" data-entity-trust-panel>
-          <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập Vĩnh Long 360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap" tabindex="-1">phương pháp biên tập</NuxtLink></p>
-          <p v-if="trustSourceTitle" class="sr-only">{{ trustSourceTitle }}</p>
-
-          <button
-            v-if="trustVisible"
-            type="button"
-            tabindex="-1"
-            class="trust-open sr-only"
-            data-action="open-source-trust"
-            aria-haspopup="dialog"
-            :aria-expanded="trustDrawerOpen"
-            @click="trustDrawerOpen = true"
-          >
-            Xem nguồn và cách đánh giá
-          </button>
-
-          <NuxtLink
-            :to="reportUrl"
-            :class="['quality-report', { 'sr-only': trustVisible }]"
-            :tabindex="trustVisible ? -1 : undefined"
-            data-report-action
-          >
-            Báo sai hoặc bổ sung nguồn
-          </NuxtLink>
-
-          <LazySourceTrustDrawer
-            v-if="trustDrawerOpen"
-            :open="trustDrawerOpen"
-            :source-tier="trustTier"
-            :source-title="trustSourceTitle"
-            :source-url="trustSourceUrl"
-            :verified-at="trustVerifiedAt"
-            :updated-at="trustUpdatedAt"
-            :freshness-status="trustFreshnessStatus"
-            :community-context="trustCommunityContext"
-            :conflicts="trustConflicts"
-            @close="trustDrawerOpen = false"
-            @report="reportTrustIssue"
-          />
-        </div>
-
         <ActionDock class="detail-action-dock" data-detail-region="action" data-detail-action-safe-area>
           <template #primary>
             <a
@@ -188,7 +150,7 @@
         </div>
 
         <div data-detail-region="facts">
-          <h2 class="facts-heading sediment-head"><IconLine class="facts-heading-icon" name="clipboard-list" aria-hidden="true" />{{ ss('labels.detail.info_heading', 'Thông tin') }}</h2>
+          <h2 class="facts-heading">{{ ss('labels.detail.info_heading', 'Thông tin') }}</h2>
           <div class="facts-card">
             <section class="fact-group">
               <h3 class="fg-label">Tổng quan</h3>
@@ -224,7 +186,7 @@
             </section>
 
             <section v-if="hasVisitFacts" class="fact-group">
-              <h3 class="fg-label">Tham quan và tiếp cận</h3>
+              <h3 class="fg-label">Di chuyển</h3>
               <dl>
                 <div v-if="entity.attributes?.suggested_duration" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="clock" aria-hidden="true" /><span>Thời gian tham quan</span></dt>
@@ -235,7 +197,7 @@
                   <dd class="v">{{ entity.attributes.transport }}</dd>
                 </div>
                 <div v-if="entity.attributes?.vehicle_access" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="compass" aria-hidden="true" /><span>Tiếp cận xe</span></dt>
+                  <dt class="k"><IconLine class="fact-ic" name="compass" aria-hidden="true" /><span>Đường vào</span></dt>
                   <dd class="v">{{ entity.attributes.vehicle_access }}</dd>
                 </div>
                 <div v-if="entity.attributes?.parking" class="fact">
@@ -258,7 +220,7 @@
                 </div>
                 <div v-if="entity.attributes?.coords_approximate && hasCoords" class="fact fact-approx">
                   <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>{{ ss('labels.detail.fact_location', 'Vị trí') }}</span></dt>
-                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Gần đúng (trung tâm xã, phường), chưa có tọa độ chính xác') }}</dd>
+                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Tọa độ ước lượng theo trung tâm xã, phường') }}</dd>
                 </div>
                 <div v-if="entity.attributes?.website" class="fact">
                   <dt class="k"><IconLine class="fact-ic" name="globe" aria-hidden="true" /><span>{{ ss('labels.detail.fact_website', 'Website') }}</span></dt>
@@ -284,6 +246,48 @@
             <LazyAIBestTime v-if="ff('ai_best_time') && !entity.season?.months && !atAGlanceBestTime" :entity-id="id" :entity-name="entity.name" />
           </ClientOnly>
         </NuxtErrorBoundary>
+
+        <div class="detail-trust-region" data-detail-region="trust" data-entity-trust-panel>
+          <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập Vĩnh Long 360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap" tabindex="-1">phương pháp biên tập</NuxtLink></p>
+          <p v-if="trustSourceTitle" class="sr-only">{{ trustSourceTitle }}</p>
+
+          <button
+            v-if="trustVisible"
+            type="button"
+            tabindex="-1"
+            class="trust-open sr-only"
+            data-action="open-source-trust"
+            aria-haspopup="dialog"
+            :aria-expanded="trustDrawerOpen"
+            @click="trustDrawerOpen = true"
+          >
+            Xem nguồn và cách đánh giá
+          </button>
+
+          <NuxtLink
+            :to="reportUrl"
+            :class="['quality-report', { 'sr-only': trustVisible }]"
+            :tabindex="trustVisible ? -1 : undefined"
+            data-report-action
+          >
+            Góp ý chỉnh sửa
+          </NuxtLink>
+
+          <LazySourceTrustDrawer
+            v-if="trustDrawerOpen"
+            :open="trustDrawerOpen"
+            :source-tier="trustTier"
+            :source-title="trustSourceTitle"
+            :source-url="trustSourceUrl"
+            :verified-at="trustVerifiedAt"
+            :updated-at="trustUpdatedAt"
+            :freshness-status="trustFreshnessStatus"
+            :community-context="trustCommunityContext"
+            :conflicts="trustConflicts"
+            @close="trustDrawerOpen = false"
+            @report="reportTrustIssue"
+          />
+        </div>
       </aside>
 
       <article class="detail-main" data-detail-region="narrative" aria-label="Thông tin chi tiết">
@@ -334,7 +338,7 @@
 
         <!-- Key historical and archival facts -->
         <section v-if="entity.attributes?.key_facts?.length" class="detail-key-facts reveal" aria-labelledby="key-facts-heading">
-          <h2 id="key-facts-heading" class="section-subtitle sediment-head">
+          <h2 id="key-facts-heading" class="section-subtitle">
             <IconLine name="landmark" aria-hidden="true" /> Tư liệu và dấu mốc lịch sử
           </h2>
           <ul class="key-facts-list">
@@ -348,7 +352,7 @@
         </section>
 
         <section v-if="sourceCitations.length" class="detail-key-facts detail-source-citations reveal" aria-labelledby="source-citations-heading">
-          <h2 id="source-citations-heading" class="section-subtitle sediment-head">
+          <h2 id="source-citations-heading" class="section-subtitle">
             <IconLine name="file-text" aria-hidden="true" /> Nguồn dẫn và tư liệu
           </h2>
           <ul class="key-facts-list">
@@ -375,7 +379,7 @@
 
         <!-- Month strip -->
         <div v-if="entity.season?.months" class="season-block reveal">
-          <h2 class="section-subtitle sediment-head">{{ ss('labels.detail.season_heading', 'Mùa vụ') }}</h2>
+          <h2 class="section-subtitle">{{ ss('labels.detail.season_heading', 'Mùa vụ') }}</h2>
           <div class="month-strip" role="group" aria-label="Lịch mùa vụ theo tháng">
             <span
               v-for="m in 12"
@@ -425,8 +429,8 @@
         <section v-if="smartPairingStops.length" class="smart-pairing-block" aria-labelledby="smart-pairing-heading">
           <div class="smart-pairing-head">
             <div>
-              <h2 id="smart-pairing-heading" class="sediment-head">Điểm dừng thuận đường</h2>
-              <p class="smart-pairing-sub">Gợi ý điểm dừng liền kề thuận đường để ghép lịch trình.</p>
+              <h2 id="smart-pairing-heading">Điểm dừng gần đây</h2>
+              <p class="smart-pairing-sub">Gợi ý điểm liền kề để ghép cùng chuyến đi.</p>
             </div>
             <NuxtLink :to="planAddUrl" class="smart-pairing-cta">
               <IconLine name="route" aria-hidden="true" /> Ghép lịch trình
@@ -456,7 +460,7 @@
         <!-- AI Recommendations (shown only when pairing/relationships are sparse) -->
         <NuxtErrorBoundary>
           <ClientOnly>
-            <LazySmartRecommendations v-if="!smartPairingStops.length && !(entity.relationships?.length)" context="entity" :entity-id="id" :title="ss('labels.detail.recommendations_title', 'Bạn cũng có thể thích')" :limit="4" />
+            <LazySmartRecommendations v-if="!smartPairingStops.length && !(entity.relationships?.length)" context="entity" :entity-id="id" :title="ss('labels.detail.recommendations_title', 'Gợi ý liên quan')" :limit="4" />
             <template #fallback><div class="detail-skeleton"><div class="sk-grid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div></div></template>
           </ClientOnly>
         </NuxtErrorBoundary>

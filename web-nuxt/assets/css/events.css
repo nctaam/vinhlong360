@@ -32,108 +32,34 @@
   right: 0;
 }
 
-/* ── Lunar ribbon (optional hero device; kept flat and token-compliant) ── */
-.lunar-ribbon {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
-  box-shadow: none;
-}
-
-.lunar-ribbon-tick {
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  min-width: 24px;
-  min-height: 24px;
-  border-radius: var(--radius-pill, 999px);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: none;
-}
-.lunar-ribbon-tick::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-pill, 999px);
-  background: var(--card);
-  border: 2px solid var(--color-brand);
-  transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-/* Real 24×24 interactive box satisfies WCAG 2.2 SC 2.5.8 target-size, while
-   ::before expands the invisible touch area to 44×44 without enlarging the
-   10px visual dot rendered on ::after. */
-.lunar-ribbon-tick::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-}
-.lunar-ribbon-tick:hover::after,
-.lunar-ribbon-tick:focus-visible::after {
-  transform: scale(1.25);
-  box-shadow: none;
-}
-.lunar-ribbon-tick:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.dark .lunar-ribbon-tick::after { background: var(--bg-alt); }
-
 /* ── Live "đang diễn ra" banner ── */
 .now-banner {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-rel);
   display: flex;
   align-items: center;
   gap: var(--space-3);
   min-height: 44px;
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  background: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
-  border: 1px solid color-mix(in srgb, var(--color-success) 32%, var(--color-border));
-  border-radius: var(--radius-surface, 12px);
+  background: var(--color-action-surface);
+  border: 1px solid color-mix(in srgb, var(--color-action) 30%, var(--color-border));
+  border-radius: var(--radius-surface);
   color: var(--color-text);
   text-decoration: none;
   box-shadow: none;
   transition: border-color .2s var(--ease-ui, var(--ease-out)), background .2s var(--ease-ui, var(--ease-out));
 }
-.now-banner:hover { border-color: var(--color-success); box-shadow: none; transform: none; }
+.now-banner:hover { border-color: var(--color-action); box-shadow: none; transform: none; }
 .now-banner:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.register-su-kien .now-banner {
-  background: color-mix(in srgb, var(--color-material-amber) 12%, var(--color-surface));
-  border-color: color-mix(in srgb, var(--color-material-amber) 34%, var(--color-border));
-}
-.register-su-kien .now-banner:hover { border-color: var(--color-warning); }
-.dark .now-banner { background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-success) 38%, var(--color-border)); }
-.dark .register-su-kien .now-banner { background: color-mix(in srgb, var(--color-material-amber) 14%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-material-amber) 38%, var(--color-border)); }
+.dark .now-banner { background: var(--color-action-surface); border-color: color-mix(in srgb, var(--color-action) 36%, var(--color-border)); }
 
 .now-banner-dot {
   flex-shrink: 0;
   width: 9px;
   height: 9px;
-  border-radius: var(--radius-pill, 999px);
-  background: var(--color-success);
-}
-.register-su-kien .now-banner-dot {
-  background: var(--color-material-amber);
+  border-radius: var(--radius-pill);
+  background: var(--color-action);
 }
 .now-banner-text {
   flex: 1;
@@ -148,10 +74,9 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   letter-spacing: .02em;
-  color: var(--color-success);
+  color: var(--color-action);
   white-space: nowrap;
 }
-.register-su-kien .now-banner-countdown { color: var(--color-warning); }
 
 /* ── Ceremonial ledger (vertical, full-width rows) ── */
 .ledger {
@@ -191,9 +116,8 @@
   color: var(--color-text-muted);
   white-space: nowrap;
 }
-.ledger-status.is-now { color: var(--color-success); }
-.ledger-status.is-soon { color: var(--color-warning); }
-.register-su-kien .ledger-status.is-now { color: var(--color-warning); }
+.ledger-status.is-now { color: var(--color-action); }
+.ledger-status.is-soon { color: var(--color-action); }
 .ledger-name {
   flex: 2;
   min-width: 0;
@@ -221,45 +145,50 @@
   .ledger-place { flex-basis: 100%; }
 }
 
-/* ── Register toggle (tab switch between lễ hội and sự kiện) ── */
+/* ── Register toggle (thin editorial underline tabs — 1 accent River Teal) ── */
 .register-toggle {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
-  width: fit-content;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  width: 100%;
   max-width: 100%;
 }
 .register-toggle-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) 0 var(--space-3);
   min-height: 44px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill, 999px);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  border-radius: 0;
+  background: transparent;
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   color: var(--color-text-muted);
   text-decoration: none;
   white-space: nowrap;
-  transition: background .18s var(--ease-ui, var(--ease-out)), color .18s var(--ease-ui, var(--ease-out)), border-color .18s var(--ease-ui, var(--ease-out));
+  transition: color .18s var(--ease-ui, var(--ease-out)), border-color .18s var(--ease-ui, var(--ease-out));
 }
 .register-toggle-tab:hover { color: var(--color-text); }
-.register-toggle-tab.is-active {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border-color: var(--color-border);
+.register-toggle-tab.is-active,
+.register-toggle-tab.is-active.tone-leaf,
+.register-toggle-tab.is-active.tone-amber {
+  background: transparent;
+  color: var(--color-action);
+  border-bottom-color: var(--color-action);
+  font-weight: var(--weight-semibold);
   box-shadow: none;
 }
-.register-toggle-tab.is-active.tone-leaf { color: var(--color-success); }
-.register-toggle-tab.is-active.tone-amber { color: var(--color-warning); }
-.register-toggle-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.dark .register-toggle { background: var(--color-surface-subtle); border-color: var(--color-border); }
-.dark .register-toggle-tab.is-active { background: var(--color-surface-raised); border-color: var(--color-border-strong); }
+.register-toggle-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 
 /* ── ical bulk-subscribe button ── */
 .ical-bulk-btn {
@@ -361,17 +290,70 @@
   white-space: nowrap;
 }
 
-/* ── Controls panel (flat Clean Utility search + filter chips) ── */
+/* ── Unified flat toolbar (unboxed controls: area + search + status + view) ── */
 .events-page .controls {
   margin: 0 0 var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface, 12px);
-  padding: var(--space-4);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 0 0 var(--space-4);
   box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+.events-toolbar-primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.events-toolbar-primary .search-row {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.events-toolbar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.events-area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.events-area-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .18s var(--ease-ui, var(--ease-out)), background .18s var(--ease-ui, var(--ease-out)), color .18s var(--ease-ui, var(--ease-out));
+}
+.events-area-chip:hover { border-color: var(--color-action); color: var(--color-action); }
+.events-area-chip.active {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: var(--weight-semibold);
+}
+.events-area-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.events-area-chip-count { opacity: .8; font-variant-numeric: tabular-nums; }
+.events-fallback-note {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 .events-page .controls .search-row {
   background: var(--color-surface-subtle);
@@ -394,13 +376,13 @@
 }
 .events-page .controls .chip {
   border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--color-surface-subtle);
   color: var(--color-text);
   box-shadow: none;
 }
 .events-page .controls .chip:hover {
   border-color: var(--color-action);
-  background: var(--color-surface-subtle);
+  background: var(--color-surface);
   transform: none;
   box-shadow: none;
 }
@@ -429,9 +411,8 @@
   font-style: normal;
   font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
-  color: var(--color-success);
+  color: var(--color-action);
 }
-.register-su-kien .lunar-label { color: var(--color-warning); }
 
 /* ── Event list ── */
 .event-list {
@@ -612,11 +593,12 @@
 .view-toggle {
   display: inline-flex;
   gap: var(--space-1);
-  padding: var(--space-1);
-  margin-bottom: var(--space-4);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+  border: 0;
   border-radius: var(--radius-control);
+  flex-shrink: 0;
 }
 .toggle-btn {
   display: inline-flex;
@@ -776,8 +758,7 @@
   opacity: 1;
   transition: color .18s var(--ease-ui, var(--ease-out));
 }
-.cal-cell:not(.cal-empty):hover .cal-lunar { color: var(--color-success); }
-.register-su-kien .cal-cell:not(.cal-empty):hover .cal-lunar { color: var(--color-warning); }
+.cal-cell:not(.cal-empty):hover .cal-lunar { color: var(--color-action); }
 .cal-lunar.lunar-first {
   font-size: var(--text-xs);
   color: var(--color-error);
@@ -805,7 +786,6 @@
 .dark .event-date-badge {
   box-shadow: none;
 }
-.dark .lunar-ribbon { background: var(--color-surface); border-color: var(--color-border); }
 
 /* ── Responsive: tablet ── */
 @media (min-width: 769px) and (max-width: 1024px) {
@@ -815,8 +795,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lunar-ribbon-tick:hover,
-  .lunar-ribbon-tick:focus-visible { transform: translate(-50%, -50%); }
   .cal-lunar,
   .event-date-badge { transition: none; }
   .now-banner-dot { animation: none; }
@@ -837,9 +815,8 @@
 
 /* ── Responsive: mobile ── */
 @media (max-width: 640px) {
-  .lunar-ribbon { flex-wrap: wrap; }
-  .register-toggle { flex-wrap: wrap; border-radius: var(--radius-sheet); }
-  .register-toggle-tab { flex: 1 1 100%; justify-content: center; border-radius: var(--radius-surface, 12px); }
+  .register-toggle { gap: var(--space-4); }
+  .register-toggle-tab { flex: 0 0 auto; justify-content: flex-start; }
   .event-row { flex-wrap: wrap; }
   .event-media { width: 100%; order: -1; }
   .event-thumb { width: 100%; height: 120px; }

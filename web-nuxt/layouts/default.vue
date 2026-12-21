@@ -151,6 +151,13 @@
                   <NuxtLink v-for="c in g.children" :key="c.to" :to="c.to" :class="{ active: route.path === c.to }" :aria-current="route.path === c.to ? 'page' : undefined" @click="closeAll">{{ c.label }}</NuxtLink>
                 </template>
               </section>
+              <section class="public-shell-catalog-group public-shell-catalog-assist" aria-label="Hỗ trợ nhanh">
+                <p class="public-shell-catalog-label">Hỗ trợ nhanh</p>
+                <button type="button" class="public-shell-display-item" @click="openChatFromDrawer">
+                  <span>Hỏi đáp Vĩnh Long</span>
+                  <IconLine name="message" aria-hidden="true" />
+                </button>
+              </section>
               <section class="public-shell-catalog-group public-shell-catalog-display" aria-label="Cỡ chữ và hiển thị">
                 <p class="public-shell-catalog-label">Cỡ chữ và hiển thị</p>
                 <button type="button" class="public-shell-display-item" role="switch" :aria-checked="isElderMode" @click="toggleElderMode()">
@@ -242,6 +249,7 @@ const { isLoggedIn, user } = useAuth()
 const { get: ss } = useSiteSettings()
 const { tide, isOffline, isElderMode, isHighGlare, isEcoTerroir, toggleElderMode, toggleHighGlare, toggleEcoMode } = useCognitiveTerroir()
 const searchDrawerOpen = ref(false)
+const chatOpen = useState<boolean>('vl360-chat-open', () => false)
 const topbarSearchRef = ref<{ focusInput?: () => void } | null>(null)
 
 const currentHour = useState<number>(`${PROVINCE_STORAGE_PREFIX}-current-hour`, () => (new Date().getUTCHours() + 7) % 24)
@@ -343,10 +351,10 @@ const primaryNavItems = [
 
 const utilityNavItems = [
   { to: '/theo-mua', label: 'Đặc sản theo mùa', desc: 'Mùa trái cây và lễ hội theo tháng', icon: 'calendar' },
-  { to: '/le-hoi', label: 'Lễ hội truyền thống', desc: 'Lễ hội đình miếu và lễ truyền thống', icon: 'lantern' },
+  { to: '/le-hoi', label: 'Lễ hội truyền thống', desc: 'Lễ hội đình miếu và văn hóa dân gian', icon: 'lantern' },
   { to: '/danh-ba', label: 'Danh bạ 124 xã, phường', desc: 'Thông tin trụ sở và địa bàn hành chính', icon: 'book' },
   { to: '/lich-van-nien', label: 'Lịch vạn niên', desc: 'Âm lịch và ngày lễ địa phương', icon: 'clock' },
-  { to: '/tuyen-duong', label: 'Tuyến đường gợi ý', desc: 'Tuyến tham quan liên vùng', icon: 'route' },
+  { to: '/tuyen-duong', label: 'Tuyến đường gợi ý', desc: 'Gợi ý cung đường khám phá', icon: 'route' },
 ] as const
 
 const utilitiesOpen = ref(false)
@@ -506,6 +514,11 @@ const catalogOpen = ref(false)
 function closeNav() {
   if (!mobileNav.value) return
   mobileNav.value = false
+}
+
+function openChatFromDrawer() {
+  closeNav()
+  chatOpen.value = true
 }
 
 useModalA11y(mobileNav, mobileNavEl, { onClose: closeNav, inertBackground: true })

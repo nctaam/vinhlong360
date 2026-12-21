@@ -77,7 +77,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
   const homeNocturneCss = readFileSync(resolve(webNuxt, 'assets/css/home-nocturne.css'), 'utf8')
   const variablesCss = readFileSync(resolve(webNuxt, 'assets/css/variables.css'), 'utf8')
   const shellCss = readFileSync(resolve(webNuxt, 'assets/css/shell.css'), 'utf8')
-  const curatedShowcaseVue = readFileSync(resolve(webNuxt, 'components/home/HomeCuratedShowcase.vue'), 'utf8')
 
   // ───────────────────────────────────────────────────────────────────────────
   // OBJECTIVE 1.1: Multi-Criteria Search Input Resilience
@@ -159,14 +158,6 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
       expect(homeNocturneCss).toMatch(/\.home-section__head\s+\.see-all\s*\{[\s\S]*?min-height:\s*44px;/)
       expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby\s*\{[\s\S]*?min-height:\s*44px;/)
     })
-
-    it('asserts HomeCuratedShowcase satellite link meets WCAG 2.2 AAA >= 44px requirement', () => {
-      // HomeCuratedShowcase.vue line 530 defines min-height: var(--touch-min, 44px);
-      const match = curatedShowcaseVue.match(/\.home-curated-satellite__link\s*\{[\s\S]*?min-height:\s*(?:var\(--touch-min,\s*(\d+)px\)|(\d+)px);/)
-      expect(match).not.toBeNull()
-      const minHeight = parseInt(match?.[1] ?? match?.[2] ?? '0', 10)
-      expect(minHeight).toBeGreaterThanOrEqual(44)
-    })
   })
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -178,8 +169,7 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
       expect(homeNocturneCss).toMatch(/width:\s*min\(100%,\s*760px\);/)
     })
 
-    it('enforces minmax(0, ...) grid tracks in curated showcase and homepage grids to prevent horizontal overflow blowout', () => {
-      expect(curatedShowcaseVue).toMatch(/grid-template-columns:\s*minmax\(0,\s*1\.35fr\)\s*minmax\(0,\s*1fr\);/)
+    it('enforces minmax(0, ...) grid tracks in homepage grids to prevent horizontal overflow blowout', () => {
       expect(homeNocturneCss).toMatch(/grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/)
     })
 
@@ -254,7 +244,7 @@ describe('Challenger 1: Empirical Adversarial Stress & Edge Case Harness', () =>
 
     it('enforces focus-visible indicator and hover feedback on homepage hero caption and nearby button', () => {
       expect(homeNocturneCss).toMatch(/\.home\s+\.hero-nearby:focus-visible\s*\{[^}]*outline:\s*2px\s+solid\s+var\(--color-focus\)/)
-      expect(homeNocturneCss).toMatch(/\.home-hero__caption:hover\s*\{[^}]*border-color:\s*var\(--text-on-dark\)/)
+      expect(homeNocturneCss).toMatch(/\.home-hero__caption:hover\s*\{[^}]*text-decoration:\s*underline/)
     })
   })
 

@@ -5,6 +5,25 @@
  * to keep ~210 KB of admin CSS out of the public CSS monolith.
  * ========================================================================== */
 
+:root {
+  --color-admin-chrome: #0A0D0D;
+  --color-admin-chrome-dark: #080B0A;
+  --color-admin-text: #F1F4F3;
+  --color-admin-text-muted: #B6C2C0;
+  --color-admin-label: #8E9B99;
+  --color-admin-action: #6AC3CC;
+  --color-admin-action-strong: #87D2DA;
+  --color-admin-brand: #6AC3CC;
+  --color-admin-badge: #C13533;
+  --color-admin-avatar: #075562;
+  --color-admin-divider: rgba(255, 255, 255, .1);
+  --color-admin-border: rgba(255, 255, 255, .18);
+  --color-admin-hover-border: rgba(255, 255, 255, .08);
+  --color-admin-hover: rgba(255, 255, 255, .055);
+  --color-admin-active-border: rgba(106, 195, 204, .28);
+  --color-admin-active: rgba(106, 195, 204, .12);
+}
+
 /* ── [1/5] layouts/admin.vue (base admin shell & shared utilities) ── */
 .admin-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
 .dense-workbench :is(button, [role="button"], input, select, textarea) {

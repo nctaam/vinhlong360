@@ -240,7 +240,7 @@ function monthTone(m: number) {
 }
 
 const { data, error: fetchError } = await useAsyncData('season-entities', () =>
-  apiFetch<{ entities: Entity[]; total: number }>(`/api/entities?type=${WEDGE_TYPES.join(',')}&limit=500`),
+  apiFetch<{ entities: Entity[]; total: number }>(`/api/entities?type=${WEDGE_TYPES.join(',')}&fields=card&limit=500`),
   {
     transform: (res) => ({
       total: Number(res?.total || 0),
@@ -355,12 +355,12 @@ useHead(() => {
     month: month.value,
     quarterTag: seasonQuarter.value.tag,
     quarterNote: seasonQuarter.value.note,
-    totalInSeason: wedge.value?.length || 0,
-    items: (wedge.value || []).map((e: Entity) => ({
+    totalInSeason: inSeasonItems.value.length,
+    items: inSeasonItems.value.slice(0, 24).map((e: Entity) => ({
       id: e.id,
       name: e.name,
       type: e.type,
-      summary: e.summary,
+      summary: (e as Record<string, any>).card_teaser || e.summary || '',
     })),
     canonicalUrl: pageUrl,
   })))

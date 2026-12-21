@@ -57,7 +57,7 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
     it('bảo đảm EntityCard.vue không chứa font-size .65rem vi mô', () => {
       const content = readFile('components/EntityCard.vue')
       expect(content).not.toMatch(/font-size:\s*\.65rem/)
-      expect(content).toContain('var(--text-2xs)')
+      expect(readFile('assets/css/cards.css')).toContain('var(--text-xs)')
     })
 
     it('bảo đảm theo-mua.vue .season-badge sử dụng var(--text-2xs)', () => {

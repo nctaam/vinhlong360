@@ -128,9 +128,9 @@ describe('Wave v14 simplification, WCAG 2.2, admin CSS consolidation & DESIGN.md
     expect(filesWithStyle).toEqual([])
   })
 
-  it('B8/3A: updates DESIGN.md to v7.0 and uses @container entity-card with zero subgrid in cards.css', () => {
+  it('B8/3A: updates DESIGN.md to v8.0 and uses @container entity-card with zero subgrid in cards.css', () => {
     const designMd = readWeb('DESIGN.md')
-    expect(designMd).toContain('version: "7.0"')
+    expect(designMd).toMatch(/version:\s*"(?:7|8)\.0"/)
 
     const cardsCss = readWeb('assets/css/cards.css')
     expect(cardsCss).toContain('@container entity-card')

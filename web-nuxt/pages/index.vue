@@ -54,6 +54,7 @@
                     data-color-role="action-primary"
                     :placeholder="heroSearchPlaceholder"
                   />
+                  <span class="home-hero__search-divider" aria-hidden="true" />
                   <NuxtLink to="/ban-do?near=1" class="hero-nearby">
                     <IconLine name="pin" aria-hidden="true" />
                     <span>Gần bạn</span>
@@ -62,47 +63,64 @@
               </div>
             </search>
           </div>
+        </div>
 
+        <div class="home-hero__editorial-bar">
           <NuxtLink
             v-if="activeHero.id && activeHero.name"
             :to="entityPath(activeHero.id)"
             class="home-hero__caption"
           >
             <span class="home-hero__caption-text">
-              <strong>{{ activeHero.name }}</strong>
-              <span v-if="activeHero.place">{{ activeHero.place }}</span>
+              <strong>{{ activeHero.name }}</strong><template v-if="activeHero.place"> · <span>{{ activeHero.place }}</span></template>
             </span>
-            <IconLine name="arrow-right" aria-hidden="true" />
+            <span class="home-hero__caption-arrow" aria-hidden="true">↗</span>
           </NuxtLink>
-        </div>
 
-        <div
-          v-if="heroSlides.length > 1"
-          class="home-hero__rail"
-          role="group"
-          aria-label="Chọn ảnh bìa điểm đến"
-        >
-          <button
-            v-for="(slide, idx) in heroSlides"
-            :key="slide.id"
-            type="button"
-            :class="['home-hero__tile', { 'is-active': idx === activeHeroIndex }]"
-            :aria-pressed="idx === activeHeroIndex"
-            :title="slide.name"
-            @click="selectHeroSlide(idx)"
+          <div
+            v-if="heroSlides.length > 1"
+            class="home-hero__rail"
+            role="group"
+            aria-label="Chọn ảnh bìa điểm đến"
           >
-            <span class="home-hero__tile-media">
-              <img
-                :src="slide.url"
-                :alt="slide.alt"
-                width="48"
-                height="36"
-                :loading="idx === 0 ? 'eager' : 'lazy'"
-                decoding="async"
-              />
-            </span>
-            <span class="home-hero__tile-name">{{ heroTileLabel(slide.name) }}</span>
-          </button>
+            <button
+              v-for="(slide, idx) in heroSlides"
+              :key="slide.id"
+              type="button"
+              :class="['home-hero__tile', { 'is-active': idx === activeHeroIndex }]"
+              :aria-pressed="idx === activeHeroIndex"
+              :title="slide.name"
+              @click="selectHeroSlide(idx)"
+            >
+              <span class="home-hero__tile-num">{{ String(idx + 1).padStart(2, '0') }}</span>
+              <span class="home-hero__tile-name">{{ heroTileLabel(slide.name) }}</span>
+            </button>
+          </div>
+
+          <div
+            v-if="heroSlides.length > 1"
+            class="home-hero__mobile-pager"
+            role="group"
+            aria-label="Chuyển ảnh bìa điểm đến"
+          >
+            <button
+              type="button"
+              class="home-hero__pager-btn"
+              aria-label="Ảnh bìa trước"
+              @click="selectHeroSlide(activeHeroIndex - 1)"
+            >
+              <span aria-hidden="true">‹</span>
+            </button>
+            <span class="home-hero__pager-count">{{ activeHeroIndex + 1 }} / {{ heroSlides.length }}</span>
+            <button
+              type="button"
+              class="home-hero__pager-btn"
+              aria-label="Ảnh bìa tiếp theo"
+              @click="selectHeroSlide(activeHeroIndex + 1)"
+            >
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -214,7 +232,7 @@
         </section>
 
         <p class="home-media-colophon">
-          Hình ảnh trên trang là ảnh minh họa, đang được bổ sung ảnh chụp thực tế.
+          Một số hình ảnh mang tính minh họa và đang được cập nhật ảnh thực tế.
         </p>
       </template>
     </template>

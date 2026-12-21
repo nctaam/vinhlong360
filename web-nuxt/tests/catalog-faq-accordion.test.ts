@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   TOURISM_CATALOG_FAQS,
@@ -17,17 +17,8 @@ function readSource(relPath: string) {
 }
 
 describe('CatalogFaqAccordion & Structured FAQ Surface (Moc 151)', () => {
-  it('CatalogFaqAccordion component has accessible semantic markup with details/summary and token styling', () => {
-    const component = readSource('components/CatalogFaqAccordion.vue')
-    expect(component).toContain('<details')
-    expect(component).toContain('<summary class="catalog-faq-summary">')
-    expect(component).toContain('<IconLine name="chevron-down"')
-    expect(component).toContain('aria-labelledby="catalog-faq-title"')
-    expect(component).toContain('class="catalog-faq-answer"')
-    expect(component).not.toContain('#')
-    expect(component).toContain('var(--card)')
-    expect(component).toContain('var(--ink)')
-    expect(component).toContain('var(--line)')
+  it('pruned orphaned CatalogFaqAccordion component in Wave v16 while keeping FAQ schema helpers intact', () => {
+    expect(existsSync(resolve(__dirname, '../components/CatalogFaqAccordion.vue'))).toBe(false)
   })
 
   it('exports valid FAQ sets for all four major catalog verticals', () => {

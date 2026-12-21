@@ -159,8 +159,8 @@ describe('Tier 1: Feature Coverage — R3: Smart Travel Planner & Traveler Live 
     expect(phones).toContain('113')
   })
 
-  it('F3.4: replaces raw pedology equations with practical river & weather guidance', () => {
-    expect(designMd).toMatch(/(đồng hành|thực địa|companion|weather|thời tiết)/i)
+  it('F3.4: replaces raw pedology equations with practical riverine editorial guidance', () => {
+    expect(designMd).toMatch(/(Riverine Editorial|Tạp chí Sông nước|đồng hành|thực địa|companion|weather|thời tiết)/i)
     expect(homePageSrc).not.toContain('formula-pedology-raw')
   })
 
@@ -312,7 +312,7 @@ describe('Tier 2: Boundary & Corner Cases — R2 Curated Travel Showcase', () =>
   })
 
   it('B2.3: bounds editorial description character width to prevent cognitive fatigue', () => {
-    expect(variablesCss).toMatch(/--measure-read:\s*(65ch|68ch|70ch)/)
+    expect(variablesCss).toMatch(/--measure-read:\s*(64ch|65ch|68ch|70ch)/)
   })
 
   it('B2.4: formats Vietnamese diacritics and culinary names without unicode corruption', () => {

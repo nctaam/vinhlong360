@@ -47,7 +47,7 @@ const requiredBoundaries = [
   ['pages/ocop.vue', 'ocop-entity-card-consumer', 'ai-generated'],
   ['pages/san-pham.vue', 'product-entity-card-consumer', 'ai-generated'],
   ['pages/theo-mua.vue', 'season-entity-card-consumer', 'ai-generated'],
-  ['pages/tim-kiem.vue', 'search-entity-card-consumer', 'ai-generated'],
+  ['pages/tim-kiem.vue', 'search-result-row', 'ai-generated'],
   ['pages/xa-phuong/[id].vue', 'ward-entity-card-consumer', 'ai-generated'],
   ['components/NearbyEntities.vue', 'nearby-delegated', 'ai-generated'],
   ['components/SmartRecommendations.vue', 'smart-delegated', 'ai-generated'],

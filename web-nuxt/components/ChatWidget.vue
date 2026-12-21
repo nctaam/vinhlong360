@@ -89,7 +89,7 @@ const { authHeaders } = useAuth()
 const chatTitle = computed(() => ss('chat.title', PROVINCE_CONFIG.identity.chatTitle))
 const chatPlaceholder = computed(() => ss('chat.placeholder', PROVINCE_CONFIG.identity.chatPlaceholder))
 const chatDisclaimer = computed(() => ss('chat.disclaimer', 'Thông tin mang tính tham khảo, vui lòng kiểm tra lại trước khi đi.'))
-const open = ref(false)
+const open = useState<boolean>('vl360-chat-open', () => false)
 const inputText = ref('')
 interface ChatMessage {
   id: string

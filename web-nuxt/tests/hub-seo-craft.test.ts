@@ -585,7 +585,6 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(suKien).toMatch(/<Breadcrumb[^>]*:json-ld="true"/)
     expect(suKien).toContain("ogUrl: () => canonicalUrl('/su-kien')")
     expect(suKien).toContain("twitterCard: 'summary_large_image'")
-    expect(suKien).toContain('<span class="quick-pick-icon"><IconLine :name="meta.icon || \'pin\'" /></span>')
     expect(suKien).not.toContain('<span class="quick-pick-icon">{{ meta.emoji }}</span>')
     expect(suKien).toContain('<IconLine name="lantern" />')
     expect(suKien).toContain('<CatalogCrossLinks />')

@@ -5,7 +5,6 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" ref="modalEl">
       <div class="modal-head modal-head-editorial">
         <div class="modal-head-text">
-          <span class="modal-eyebrow">{{ PROVINCE_CONFIG.identity.brandDisplayName }} · Tài khoản</span>
           <h2 id="auth-modal-title">{{ modalTitle }}</h2>
         </div>
         <button type="button" class="modal-close" aria-label="Đóng" @click="close"><IconLine name="x" /></button>
@@ -624,13 +623,8 @@ function onOtpPaste(e: ClipboardEvent) {
 
 <style scoped>
 /* ── Editorial masthead (visual reskin only — logic/focus untouched) ── */
-.modal-head-editorial { align-items: flex-start; }
+.modal-head-editorial { align-items: center; }
 .modal-head-text { min-width: 0; }
-.modal-eyebrow {
-  display: block; margin-bottom: var(--space-1);
-  font-family: var(--font-sans); font-size: var(--text-2xs); font-weight: 700; line-height: var(--leading-snug);
-  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-}
 .modal-head-editorial #auth-modal-title {
   font-family: var(--font-editorial); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.01em;
   text-wrap: balance; overflow-wrap: break-word; margin: 0;

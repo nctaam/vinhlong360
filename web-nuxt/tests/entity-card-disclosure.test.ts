@@ -95,7 +95,7 @@ describe('EntityCard image disclosure', () => {
     expect(withoutRecipe.attributes('data-color-recipe')).toBeUndefined()
     expect(withoutRecipe.attributes('data-material-accent')).toBeUndefined()
     expect(withoutRecipe.classes()).toEqual(['card', 'cat-craft'])
-    expect(withoutRecipe.get('.cover-disclosure').attributes('data-material-accent')).toBeUndefined()
+    expect(withoutRecipe.find('[data-image-disclosure]').exists()).toBe(true)
 
     const withRecipe = await mountSuspended(EntityCard, {
       props: {
@@ -108,7 +108,7 @@ describe('EntityCard image disclosure', () => {
     expect(withRecipe.attributes('data-color-recipe')).toBe('tri-region-v1')
     expect(withRecipe.attributes('data-material-accent')).toBe('clay')
     expect(withRecipe.findAll('[data-source-mark]')).toHaveLength(0)
-    expect(withRecipe.get('.cover-disclosure').attributes('data-material-accent')).toBe('neutral')
+    expect(withRecipe.find('[data-image-disclosure]').exists()).toBe(true)
   })
 
   it('uses a supplied descriptor over a conflicting legacy URL and associates the full copy', async () => {
@@ -168,7 +168,8 @@ describe('EntityCard image disclosure', () => {
         props: { entity: entity({ images }) },
         global: globals,
       })
-      expect(wrapper.get('.cover-generated').text()).toContain(aiDisclosure.placeholder.full_disclosure)
+      expect(wrapper.get('.cover-generated').text()).toContain('Chưa có ảnh thực tế')
+      expect(wrapper.get('[data-full-disclosure]').text()).toBe(aiDisclosure.placeholder.full_disclosure)
       expect(wrapper.find('[data-short-label]').exists()).toBe(false)
       expect(wrapper.find('img').exists()).toBe(false)
     }

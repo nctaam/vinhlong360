@@ -164,7 +164,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
   cong_dong: {
     slug: 'cong_dong', title: 'Cộng đồng', icon: 'message', route: '/cong-dong',
     fields: [
-      { field: 'hero_title', label: 'Tiêu đề (ẩn, cho trình đọc màn hình và tìm kiếm)', input_type: 'text', default: `Cộng đồng ${_BRAND}` },
+      { field: 'hero_title', label: 'Tiêu đề (ẩn, cho trình đọc màn hình và tìm kiếm)', input_type: 'text', default: 'Cộng đồng' },
       { field: 'seo_title', label: 'Tiêu đề trang', input_type: 'text', default: `Cộng đồng du lịch ${_PNAME} | ${_BRAND}` },
       { field: 'seo_description', label: 'Mô tả tìm kiếm', input_type: 'textarea', default: `Chia sẻ trải nghiệm, đánh giá và kết nối với cộng đồng du lịch ${_PFULL_INLINE}.` },
       { field: 'og_title', label: 'Tiêu đề chia sẻ (MXH)', input_type: 'text', default: `Cộng đồng | ${_BRAND}` },
@@ -186,7 +186,7 @@ export const PAGE_MANIFESTS: Record<string, PageManifest> = {
     slug: 'lich_van_nien', title: 'Lịch vạn niên', icon: 'moon', route: '/lich-van-nien',
     fields: heroSeoFields({
       heroTitle: 'Lịch vạn niên',
-      heroSubtitle: 'Đối chiếu dương lịch, âm lịch Việt Nam (UTC+7), can chi và tiết khí theo thuật toán thiên văn.',
+      heroSubtitle: 'Tra cứu dương lịch, âm lịch Việt Nam (UTC+7), can chi và 24 tiết khí.',
       seoTitle: `Lịch vạn niên: âm lịch, can chi, tiết khí | ${_BRAND}`,
       seoDescription: 'Tra âm lịch, can chi ngày, tháng, năm và tiết khí theo múi giờ Việt Nam UTC+7. Đổi ngày dương sang âm và ngược lại. Không có mục ngày tốt, ngày xấu.',
       ogTitle: `Lịch vạn niên | ${_BRAND}`,
