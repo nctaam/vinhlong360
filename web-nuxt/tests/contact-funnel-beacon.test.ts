@@ -353,7 +353,7 @@ describe('hợp đồng nguồn — CTA của trang chi tiết & danh bạ đã 
     for (const tag of contactTags) {
       const action = /\bdata-contact-action="(phone|zalo|website|map)"/.exec(tag)?.[1]
       expect(action).toBeTruthy()
-      expect(tag).toContain(`@click="trackContactView(f.id, '${action}')"`)
+      expect(tag).toMatch(new RegExp(`@click="trackContactView\\((?:f|item)\\.id,\\s*'${action}'\\)"`))
     }
   })
 

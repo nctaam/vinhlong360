@@ -23,10 +23,10 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
       expect(content).not.toMatch(/font-size:\s*10px/)
     })
 
-    it('bảo đảm base.css .caret sử dụng token var(--text-2xs)', () => {
+    it('bảo đảm base.css không còn .caret vi mô (.65rem) hoặc CSS mồ côi', () => {
       const content = readFile('assets/css/base.css')
       expect(content).not.toMatch(/\.caret\s*\{[^}]*font-size:\s*\.65rem/)
-      expect(content).toMatch(/\.caret\s*\{[^}]*font-size:\s*var\(--text-2xs/)
+      expect(content).not.toMatch(/\.caret\s*\{/)
     })
 
     it('bảo đảm components.css .notif-badge sử dụng token var(--text-2xs)', () => {
@@ -48,10 +48,10 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
       expect(content).not.toMatch(/font-size:\s*\.6rem/)
     })
 
-    it('bảo đảm danh-ba.vue .fac-verified sử dụng var(--text-2xs)', () => {
+    it('bảo đảm danh-ba.vue không chứa font-size .65rem vi mô', () => {
       const content = readFile('pages/danh-ba.vue')
+      expect(content).not.toMatch(/font-size:\s*\.65rem/)
       expect(content).not.toMatch(/\.fac-verified\s*\{[^}]*font-size:\s*\.65rem/)
-      expect(content).toMatch(/\.fac-verified\s*\{[^}]*font-size:\s*var\(--text-2xs/)
     })
 
     it('bảo đảm EntityCard.vue không chứa font-size .65rem vi mô', () => {
@@ -60,10 +60,10 @@ describe('Mốc 106: Micro-Typography Gate & WCAG 2.2 SC 1.4.4 Compliance', () =
       expect(readFile('assets/css/cards.css')).toContain('var(--text-xs)')
     })
 
-    it('bảo đảm theo-mua.vue .season-badge sử dụng var(--text-2xs)', () => {
+    it('bảo đảm theo-mua.vue không chứa font-size .65rem vi mô', () => {
       const content = readFile('pages/theo-mua.vue')
+      expect(content).not.toMatch(/font-size:\s*\.65rem/)
       expect(content).not.toMatch(/\.season-badge\s*\{[^}]*font-size:\s*\.65rem/)
-      expect(content).toMatch(/\.season-badge\s*\{[^}]*font-size:\s*var\(--text-2xs/)
     })
 
     it('bảo đảm CSS shell quản trị (admin-bundle.css) không chứa font-size .65rem hoặc .6rem', () => {

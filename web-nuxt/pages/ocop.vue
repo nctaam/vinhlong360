@@ -71,14 +71,14 @@
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { ocopStars } from '~/utils/ocop'
+import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 import CatalogPageShell, { type CatalogActiveFilter } from '~/components/CatalogPageShell.vue'
 
 useReveal()
 const { f: pc } = usePageContent('ocop')
 const gridSection = ref<HTMLElement | null>(null)
 const ocopSubtitle = computed(() =>
-  (pc('hero_subtitle') || 'Danh mục sản phẩm đạt chứng nhận OCOP 3–5 sao.')
-    .replace(/\s*[—–]\s*/g, ': ')
+  sanitizeDisplayProse(pc('hero_subtitle') || 'Danh mục sản phẩm đạt chứng nhận OCOP 3–5 sao.')
     .replace(/\s*(tại|của)?\s*(tỉnh\s+)?Vĩnh Long\.?$/i, '.'),
 )
 
@@ -180,28 +180,30 @@ useSeoMeta({
 
 useHead(() => {
   const pageUrl = canonicalUrl('/ocop')
-  const schemaGraph = omitGraphFaq(omitGraphBreadcrumb(buildOcopLedgerSchemaGraph({
-    items: entities.value.map((e: Entity) => ({
-      id: e.id,
-      name: e.name,
-      summary: e.summary,
-      stars: typeof e.ocop_stars === 'number' ? e.ocop_stars : ocopStars(e as any),
-      category: e.attributes?.category,
-    })),
-    totalCount: total.value || entities.value.length,
-    topStarTier: topStarTier.value,
-    canonicalUrl: pageUrl,
-  })))
+  const schemaGraph = import.meta.server
+    ? omitGraphFaq(omitGraphBreadcrumb(buildOcopLedgerSchemaGraph({
+        items: entities.value.map((e: Entity) => ({
+          id: e.id,
+          name: e.name,
+          summary: e.summary,
+          stars: typeof e.ocop_stars === 'number' ? e.ocop_stars : ocopStars(e as any),
+          category: e.attributes?.category,
+        })),
+        totalCount: total.value || entities.value.length,
+        topStarTier: topStarTier.value,
+        canonicalUrl: pageUrl,
+      })))
+    : null
 
   return {
     link: [{ rel: 'canonical', href: pageUrl }],
-    script: [
-      {
-        key: 'site-website-jsonld',
-        type: 'application/ld+json',
-        innerHTML: safeJsonLd(schemaGraph),
-      },
-    ],
+    script: schemaGraph
+      ? [{
+          key: 'site-website-jsonld',
+          type: 'application/ld+json',
+          innerHTML: safeJsonLd(schemaGraph),
+        }]
+      : [],
   }
 })
 </script>

@@ -116,7 +116,8 @@ def test_collection_excludes_non_public_entities(sample_data):
 # ── ImageObject (B6) ─────────────────────────────────────────────────────────
 
 
-def test_image_object_only_when_images_present(sample_entities):
+def test_image_object_only_when_images_present(sample_entities, monkeypatch):
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/editorial.webp")
     by_id = _by_id(sample_entities)
     # Unknown legacy HTTPS media is not enough to establish AI provenance.
     cam = seo.build_entity_jsonld(by_id["cam-sanh-vinh-long"], by_id)
@@ -139,7 +140,8 @@ def test_image_object_only_when_images_present(sample_entities):
     assert "image" not in bun
 
 
-def test_image_object_ignores_legacy_attribution_fallbacks():
+def test_image_object_ignores_legacy_attribution_fallbacks(monkeypatch):
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/lang-nghe.webp")
     by_id = {}
     entity = {
         "id": "lang-nghe",
@@ -163,7 +165,8 @@ def test_image_object_skips_non_http_values():
     assert out == []
 
 
-def test_image_object_does_not_read_per_url_legacy_credits():
+def test_image_object_does_not_read_per_url_legacy_credits(monkeypatch):
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/a.webp")
     entity = {
         "id": "lang-nghe",
         "name": "Lang nghe",
@@ -648,6 +651,7 @@ def test_media_sitemap_includes_image_title(monkeypatch):
     }
     monkeypatch.setattr(seo, "_load", lambda: data)
     monkeypatch.setattr(seo, "_load_db_data", lambda: None)  # ep fallback JSON (endpoint gio DB-first)
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/img.webp")
     resp = seo.sitemap_media()
     xml = resp.body.decode()
     assert "<image:title>Test Entity</image:title>" in xml
@@ -683,6 +687,7 @@ def test_media_sitemap_ignores_legacy_license_credits(monkeypatch):
     }
     monkeypatch.setattr(seo, "_load", lambda: data)
     monkeypatch.setattr(seo, "_load_db_data", lambda: None)  # ep fallback JSON (endpoint gio DB-first)
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/img.webp")
     xml = seo.sitemap_media().body.decode()
     assert "<image:license>" not in xml
     assert f"<image:geo_location>{seo.AREA_NAMES['vinh-long']}</image:geo_location>" in xml
@@ -703,6 +708,7 @@ def test_media_sitemap_excludes_non_public(monkeypatch):
     }
     monkeypatch.setattr(seo, "_load", lambda: data)
     monkeypatch.setattr(seo, "_load_db_data", lambda: None)  # ep fallback JSON (endpoint gio DB-first)
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url in {"/img/entities/a.webp", "/img/entities/b.webp"})
     resp = seo.sitemap_media()
     xml = resp.body.decode()
     assert "/dia-diem/e1" in xml
@@ -864,13 +870,11 @@ def test_entity_jsonld_endpoint_includes_faq(monkeypatch):
     monkeypatch.setattr(seo, "_load_db_data", lambda: None)  # ep fallback JSON (endpoint gio DB-first)
     monkeypatch.setattr(seo, "_by_id_cache", None)
     result = seo.entity_jsonld("with-tip")
-    assert "@graph" in result
-    types = [r.get("@type") for r in result["@graph"]]
-    assert "TouristAttraction" in types
-    assert "FAQPage" in types
+    # Since v13-v14, entity_jsonld returns the single entity node (FAQPage is built separately via build_faq_jsonld to prevent duplicate FAQPage graphs).
     assert result["@context"] == "https://schema.org"
-    for item in result["@graph"]:
-        assert "@context" not in item
+    assert result["@type"] == "TouristAttraction"
+    faq = seo.build_faq_jsonld(data["entities"][0])
+    assert faq is not None and faq["@type"] == "FAQPage"
 
 
 # ── _load graceful degradation ────────────────────────────────────────────
@@ -1000,7 +1004,8 @@ def test_entity_jsonld_list_attributes_ignored():
     assert "openingHours" not in ld
 
 
-def test_entity_jsonld_mixed_images_filtered():
+def test_entity_jsonld_mixed_images_filtered(monkeypatch):
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/ok.webp")
     entity = {
         "id": "mixed-img",
         "name": "Test",
@@ -1013,7 +1018,8 @@ def test_entity_jsonld_mixed_images_filtered():
     ]
 
 
-def test_og_meta_uses_only_classified_ai_entity_media():
+def test_og_meta_uses_only_classified_ai_entity_media(monkeypatch):
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/editorial.webp")
     unknown = seo.build_og_meta({
         "id": "unknown",
         "name": "Unknown",
@@ -2256,6 +2262,7 @@ def test_sitemap_media_has_caption(monkeypatch):
     }
     monkeypatch.setattr(seo, "_load", lambda: data)
     monkeypatch.setattr(seo, "_load_db_data", lambda: None)  # ep fallback JSON (endpoint gio DB-first)
+    monkeypatch.setattr(seo, "is_existing_entity_image_url", lambda url: url == "/img/entities/cap-e.webp")
     resp = seo.sitemap_media()
     xml = resp.body.decode()
     assert "<image:caption>Beautiful place in VL</image:caption>" in xml

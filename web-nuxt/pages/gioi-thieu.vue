@@ -4,10 +4,7 @@
 
     <section class="brand-masthead about-masthead">
       <div class="bm-inner">
-        <div class="bm-header-seal">
-          <h1>{{ doc.title }}</h1>
-          <SourceMark tier="official" />
-        </div>
+        <h1>{{ doc.title }}</h1>
         <p class="bm-sub">Dự án phi lợi nhuận tổng hợp tư liệu công khai về tỉnh Vĩnh Long.</p>
       </div>
     </section>
@@ -33,15 +30,14 @@
       </aside>
 
       <div class="about-main">
-        <div class="legal-body about-intro editorial-body drop-cap" v-html="introHtml"></div>
+        <div class="legal-body about-intro editorial-body" v-html="introHtml"></div>
 
         <article
           v-for="(s, i) in doc.sections"
           :key="i"
           :id="`gioi-thieu-${i + 1}`"
-          class="legal-section about-section sediment-head"
+          class="legal-section about-section"
           :class="{
-            'highlight-badge': i < 3,
             'mission-section': i === 0,
             'noncommercial-section': i === 2,
           }"
@@ -68,7 +64,7 @@
           <div class="about-section-content">
             <h2><IconLine name="shield-check" aria-hidden="true" /> Tôn chỉ biên tập và phương pháp thẩm định thông tin</h2>
             <div class="legal-body">
-              <p>Nội dung trên Vĩnh Long 360 do <strong>Ban biên tập Vĩnh Long 360</strong> độc lập xây dựng và quản trị. Chúng tôi theo đuổi sứ mệnh <strong>phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin địa phương, và không làm trung gian thương mại.</p>
+              <p>Nội dung trên Vĩnh Long 360 do <strong>Ban biên tập Vĩnh Long 360</strong> độc lập xây dựng và quản trị. Chúng tôi <strong>hoạt động phi lợi nhuận, giới thiệu di sản và văn hóa địa phương</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin địa phương, và không làm trung gian thương mại.</p>
 
               <h3>1. Quy trình thẩm định dữ liệu 3 tầng</h3>
               <p>Mỗi mục thông tin về di tích, làng nghề, danh nhân và sản phẩm OCOP đều được đối chiếu qua 3 tầng thẩm định độc lập:</p>
@@ -179,9 +175,10 @@ useHead(() => ({
 
 .brand-masthead.about-masthead {
   margin-inline: 0;
-  padding: clamp(var(--space-5), 3vw, var(--space-8));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
+  padding: var(--space-4) 0 var(--space-5);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -272,36 +269,27 @@ useHead(() => ({
 }
 
 .about-section h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
+  font-weight: var(--weight-semibold);
   font-size: var(--text-lg);
   margin: 0 0 var(--space-3);
 }
 
-.highlight-badge {
-  background: transparent;
-  border-block-start: 1.5px solid var(--color-brand);
-  padding: var(--space-5) 0 0;
-  margin-top: var(--space-6);
-}
-
-.mission-section {
-  border-block-start: 2px solid var(--color-action);
-  background: transparent;
-}
-
 .about-mission-quote {
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
-  line-height: var(--leading-snug);
-  font-weight: var(--weight-semibold);
-  border-block: 0;
-  border-inline-start: 2px solid var(--color-brand);
-  padding: var(--space-2) 0 var(--space-2) var(--space-5);
-  margin: var(--space-4) 0 var(--space-5);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+  line-height: var(--leading-relaxed);
+  font-weight: var(--weight-normal);
+  color: var(--color-text);
+  border: 0;
+  padding: var(--space-2) 0;
+  margin: var(--space-3) 0 var(--space-4);
 }
 
 .about-mission-quote :deep(cite) {
+  display: block;
+  font-family: var(--font-sans);
   font-style: normal;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -341,7 +329,7 @@ useHead(() => ({
   padding: var(--space-6) 0;
   background: transparent;
   border: 0;
-  border-block-start: 2px solid var(--color-brand);
+  border-block-start: 1px solid var(--color-border);
   border-block-end: 1px solid var(--color-border);
   border-radius: 0;
   box-shadow: none;
@@ -351,9 +339,9 @@ useHead(() => ({
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   color: var(--color-text);
   margin: 0 0 var(--space-4);
   padding-bottom: var(--space-3);

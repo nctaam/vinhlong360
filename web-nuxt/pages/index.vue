@@ -21,7 +21,7 @@
             sizes="sm:100vw md:100vw lg:1280px"
             fetchpriority="high"
             loading="eager"
-            decoding="sync"
+            decoding="async"
             @error="markHeroImgFailed(activeHero.url)"
           />
           <img
@@ -35,7 +35,7 @@
             height="620"
             fetchpriority="high"
             loading="eager"
-            decoding="sync"
+            decoding="async"
             @error="markHeroImgFailed(activeHero.url)"
           />
           <div class="home-hero-stage__scrim" aria-hidden="true" />
@@ -285,8 +285,6 @@ function trimEntityAttributes(attrs: unknown): Record<string, any> | undefined {
 }
 
 function trimHomepageEntity(entity: any): Entity {
-  const rawDesc = typeof entity?.description === 'string' ? entity.description : ''
-  const trimmedDesc = rawDesc.length > 400 ? rawDesc.slice(0, 400) : rawDesc
   const out: Record<string, any> = {
     id: entity.id,
     name: entity.name,
@@ -295,7 +293,9 @@ function trimHomepageEntity(entity: any): Entity {
   for (const key of ['area', 'place_area', 'place_name', 'placeName', 'summary', 'card_teaser', 'ocop_label', 'ocop_stars', 'images', 'image_descriptor', 'image_descriptors', 'source_freshness']) {
     if (entity[key] !== undefined && entity[key] !== null) out[key] = entity[key]
   }
-  if (trimmedDesc) out.description = trimmedDesc
+  if (!out.card_teaser && !out.summary && typeof entity?.description === 'string' && entity.description.trim()) {
+    out.description = entity.description.length > 260 ? entity.description.slice(0, 260) : entity.description
+  }
   const attrs = trimEntityAttributes(entity.attributes)
   if (attrs) out.attributes = attrs
   return out as Entity
@@ -583,9 +583,9 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 })
 
-const homeSchema = computed(() => buildHomeSchemaGraph({
-  upcomingEvents: upcomingEvents.value,
-}))
+const homeSchema = computed(() => (import.meta.server
+  ? buildHomeSchemaGraph({ upcomingEvents: upcomingEvents.value })
+  : null))
 
 useHead({
   link: computed(() => [
@@ -599,13 +599,13 @@ useHead({
         }]
       : []),
   ]),
-  script: computed(() => [
-    {
-      key: 'site-website-jsonld',
-      type: 'application/ld+json',
-      innerHTML: safeJsonLd(homeSchema.value),
-    },
-  ]),
+  script: computed(() => (homeSchema.value
+    ? [{
+        key: 'site-website-jsonld',
+        type: 'application/ld+json',
+        innerHTML: safeJsonLd(homeSchema.value),
+      }]
+    : [])),
 })
 </script>
 

@@ -7,8 +7,8 @@
   >
     <div class="cover cover-img" :class="{ 'cover-generated cover-typographic': !activeDescriptor.url || imgError, [`cat-${typeMeta.cat}`]: true }">
       <template v-if="activeDescriptor.url && !imgError">
-        <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
-        <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" loading="lazy" width="400" height="300" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+        <NuxtImg v-if="isRemote" ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" :loading="surface === 'home' ? 'eager' : 'lazy'" width="400" height="300" sizes="sm:100vw md:50vw lg:400px" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
+        <img v-else ref="coverImgRef" :src="activeDescriptor.url" :alt="activeDescriptor.alt" :key="activeDescriptor.url" :loading="surface === 'home' ? 'eager' : 'lazy'" width="400" height="300" decoding="async" :aria-describedby="activeDisclosureId" @load="($event.target as HTMLElement)?.classList.add('loaded')" @error="imgError = true" />
       </template>
       <template v-else>
         <span class="cover-typographic-label" aria-hidden="true">{{ metaCategoryLabel }}</span>

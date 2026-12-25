@@ -130,10 +130,6 @@
   animation: none;
 }
 
-[data-color-system="tri-region-v1"][data-page-recipe="search"] :is(.sediment-head h2, h2.sediment-head, .catalog-cross h2)::before {
-  background: var(--color-material-neutral);
-}
-
 [data-color-system="tri-region-v1"][data-page-recipe="search"] :is(.quick-pick, .recent-card):hover {
   border-color: var(--color-action);
   background: var(--color-action-surface);

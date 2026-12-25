@@ -4,10 +4,7 @@
 
     <section class="brand-masthead contact-masthead">
       <div class="bm-inner">
-        <div class="bm-header-seal">
-          <h1>{{ pc('hero_title') }}</h1>
-          <SourceMark tier="official" />
-        </div>
+        <h1>{{ pc('hero_title') }}</h1>
         <p class="bm-sub">{{ (pc('hero_subtitle') || '').replace(/\s*[—–]\s*/g, ': ') }}</p>
         <p class="bm-sla">Người thật đọc từng tin nhắn, không phải hệ thống tự động. Yêu cầu sửa thông tin có mã tra cứu và hạn cập nhật riêng.</p>
       </div>
@@ -15,7 +12,6 @@
 
     <div class="contact-cards">
       <section v-if="isClaim" class="contact-card card-claim">
-        <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="tag" /></span></div>
         <h2>Đăng ký quản lý trang</h2>
         <p>Bạn là chủ cơ sở kinh doanh, homestay, nhà vườn, hoặc điểm du lịch? Đăng ký để cập nhật thông tin, ảnh, giờ mở cửa và nhận đánh giá từ khách.</p>
         <div class="card-action">
@@ -27,10 +23,9 @@
       <!-- Cổng tiếp nhận yêu cầu sửa thông tin -->
       <section class="contact-card card-correction card-correction--prominent">
         <div class="correction-card-header">
-          <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="pencil" /></span></div>
+          <h2>Sửa thông tin chưa đúng</h2>
           <span class="correction-status-label">Tiếp nhận và kiểm chứng góp ý</span>
         </div>
-        <h2>Sửa thông tin chưa đúng</h2>
         <p class="card-ombudsman-desc">Số điện thoại, địa chỉ, giờ mở cửa hay thông tin di tích, bản đồ, OCOP chưa đúng? Gửi yêu cầu để nhận mã tra cứu và theo dõi quá trình kiểm tra nguồn, cập nhật.</p>
         <div class="card-action correction-actions">
           <NuxtLink to="/yeu-cau/sua-thong-tin" class="btn btn-primary"><IconLine name="pencil" /> Gửi yêu cầu sửa thông tin</NuxtLink>
@@ -39,7 +34,6 @@
       </section>
 
       <section class="contact-card card-general">
-        <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="message" /></span></div>
         <h2>Gửi yêu cầu khác</h2>
         <p>Dữ liệu cá nhân, khiếu nại bản quyền, hoặc việc chưa có kênh riêng. Khiếu nại nội dung và khôi phục tài khoản hiện xử lý qua email, chưa có trang theo dõi trực tuyến.</p>
         <div class="card-action">
@@ -48,7 +42,6 @@
       </section>
 
       <section class="contact-card card-partner">
-        <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="users" /></span></div>
         <h2>Hợp tác quảng bá</h2>
         <p>Đối tác du lịch, OCOP, cơ quan địa phương muốn giới thiệu sản phẩm, điểm đến trên Vĩnh Long 360.</p>
         <div class="card-action">
@@ -57,13 +50,11 @@
       </section>
 
       <section class="contact-card card-report">
-        <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="flag" /></span></div>
         <h2>Báo cáo vi phạm</h2>
         <p>Dùng nút <strong>Báo cáo</strong> ngay trên mỗi bài đăng hoặc bình luận. Đội kiểm duyệt xem xét theo thứ tự tiếp nhận.</p>
       </section>
 
       <section class="contact-card card-privacy">
-        <div class="card-icon" aria-hidden="true"><span class="card-icon-vector"><IconLine name="shield-check" /></span></div>
         <h2>Dữ liệu cá nhân</h2>
         <p>Theo <NuxtLink to="/chinh-sach-bao-mat">Chính sách bảo mật</NuxtLink>: truy cập/chỉnh sửa (10 ngày), rút đồng ý (15 ngày), xóa dữ liệu ({{ accountErasureDeadlineDays }} ngày). Bạn cũng có thể tự xóa tài khoản trong phần tài khoản.</p>
       </section>
@@ -129,9 +120,10 @@ useHead(() => ({
 
 .brand-masthead.contact-masthead {
   margin-inline: 0;
-  padding: clamp(var(--space-5), 3vw, var(--space-8));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
+  padding: var(--space-4) 0 var(--space-5);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -155,79 +147,20 @@ useHead(() => ({
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  counter-reset: contact-channel;
 }
 
-/* Wave 9: Open Architectural Contact Ledger — unboxed from 4-sided cards */
+/* Open editorial contact ledger */
 .contact-card {
-  counter-increment: contact-channel;
   background: transparent;
   border: 0;
   border-block-start: 1px solid var(--color-border);
   border-radius: 0;
   padding: var(--space-5) 0 var(--space-3);
   box-shadow: none;
-  transition: border-color .2s var(--ease-ui, ease);
-}
-
-.contact-card::before {
-  content: "KÊNH " counter(contact-channel, decimal-leading-zero);
-  display: block;
-  margin-bottom: var(--space-2);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-caps);
-  color: var(--color-text-muted);
-}
-
-.contact-card:hover {
-  border-block-start-color: var(--color-brand);
-}
-
-.card-report,
-.card-privacy {
-  cursor: default;
-}
-
-.card-report:hover,
-.card-privacy:hover {
-  border-block-start-color: var(--color-border);
-}
-
-.card-icon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-10, 40px);
-  height: var(--space-10, 40px);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  margin-bottom: var(--space-3);
-  transition: border-color .2s var(--ease-ui, ease);
-}
-
-.card-icon-vector {
-  display: inline-flex;
-  font-size: 1.2rem;
-  color: var(--color-action);
-  transition: color .2s var(--ease-ui, ease);
-}
-
-.contact-card:hover .card-icon {
-  border-color: var(--color-action);
-}
-
-.card-report:hover .card-icon,
-.card-privacy:hover .card-icon {
-  border-color: var(--color-border);
 }
 
 .contact-card h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   margin: 0 0 var(--space-2);
@@ -277,28 +210,27 @@ useHead(() => ({
 
 .card-claim {
   border-block-start-color: var(--color-action);
-  border-block-start-width: 2px;
   background: transparent;
 }
 
 .card-correction--prominent {
-  border-block-start-color: var(--color-brand);
-  border-block-start-width: 2px;
+  border-block-start: 0;
+  padding-top: var(--space-2);
   background: transparent;
   box-shadow: none;
 }
 
 .correction-card-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   flex-wrap: wrap;
 }
 
-.correction-card-header .card-icon {
-  margin-bottom: 0;
+.correction-card-header h2 {
+  margin: 0;
 }
 
 .correction-status-label {
@@ -309,9 +241,9 @@ useHead(() => ({
 }
 
 .card-ombudsman-desc {
-  font-size: var(--text-xs);
-  color: var(--ink-secondary);
-  line-height: var(--leading-snug);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
   margin-bottom: var(--space-3);
 }
 
@@ -351,7 +283,7 @@ useHead(() => ({
     flex-direction: column;
     align-items: stretch;
     text-align: left;
-    padding: var(--space-5);
+    padding: var(--space-3) 0 var(--space-4);
   }
   .bm-inner {
     max-width: none;

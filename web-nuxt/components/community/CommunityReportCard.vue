@@ -118,7 +118,7 @@ onMounted(() => {
 }
 .report-entity-card:focus-within { border-inline-start-color: var(--color-action); box-shadow: none; }
 .report-entity-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.report-kicker { margin: 0; font-size: var(--text-2xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-material-amber); }
+.report-kicker { margin: 0; font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-material-amber); }
 .report-entity-card h2 { margin: 2px 0 var(--space-1); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--ink); }
 .report-entity-card p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
 .report-form-inline { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }

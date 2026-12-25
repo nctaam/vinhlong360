@@ -23,7 +23,7 @@
       <header class="brand-masthead guide-hero">
         <div class="bm-inner">
           <h1>Hướng dẫn sử dụng</h1>
-          <p class="bm-sub">Cẩm nang đầy đủ mọi tính năng trên Vĩnh Long 360, từ tìm kiếm, bản đồ, lịch trình đến cộng đồng và quản lý tài khoản.</p>
+          <p class="bm-sub">Hướng dẫn tìm kiếm, xem bản đồ, tạo lịch trình và quản lý tài khoản trên Vĩnh Long 360.</p>
         </div>
       </header>
 
@@ -43,7 +43,7 @@
       </details>
 
       <!-- ==================== BẮT ĐẦU NHANH ==================== -->
-      <section id="bat-dau" class="guide-section guide-quickstart sediment-head">
+      <section id="bat-dau" class="guide-section guide-quickstart">
         <h2><IconLine name="compass" class="gs-icon" aria-hidden="true" />Bắt đầu nhanh</h2>
         <p class="section-intro">Lần đầu dùng Vĩnh Long 360? Chỉ cần 5 bước để khám phá đầy đủ.</p>
         <ol class="quickstart-steps">
@@ -99,7 +99,7 @@
       </section>
 
       <!-- ==================== SECTIONS ==================== -->
-      <section v-for="(s, sIdx) in filteredSections" :key="s.id" :id="s.id" class="guide-section sediment-head">
+      <section v-for="(s, sIdx) in filteredSections" :key="s.id" :id="s.id" class="guide-section">
         <h2><IconLine :name="s.icon" class="gs-icon" aria-hidden="true" />{{ plainCopy(s.title) }}</h2>
         <p class="section-intro">{{ plainCopy(s.intro) }}</p>
 
@@ -122,7 +122,7 @@
             <!-- Sub-topics -->
             <div v-if="t.subtopics?.length" class="subtopics">
               <div v-for="sub in t.subtopics" :key="sub.title" class="subtopic">
-                <h3>{{ plainCopy(sub.title) }}</h3>
+                <p v-if="plainCopy(sub.title)" class="subtopic-title">{{ plainCopy(sub.title) }}</p>
                 <p>{{ plainCopy(sub.desc) }}</p>
                 <ol v-if="sub.steps?.length" class="guide-steps guide-steps--sub">
                   <li v-for="(step, i) in sub.steps" :key="i">{{ plainCopy(step) }}</li>
@@ -168,7 +168,7 @@
       </p>
 
       <!-- ==================== KHẮC PHỤC SỰ CỐ ==================== -->
-      <section id="khac-phuc" class="guide-section sediment-head">
+      <section id="khac-phuc" class="guide-section">
         <h2><IconLine name="settings" class="gs-icon" aria-hidden="true" />Khắc phục sự cố</h2>
         <p class="section-intro">Gặp vấn đề khi sử dụng? Thử các giải pháp dưới đây trước khi liên hệ hỗ trợ.</p>
         <p class="section-intro"><strong>Mẹo nhanh:</strong> phím <kbd>Esc</kbd> đóng trình xem ảnh hoặc khung hỏi đáp, phím <kbd>←</kbd> <kbd>→</kbd> (hoặc vuốt) chuyển ảnh, gõ <kbd>@</kbd> khi soạn bài để gắn thẻ người hoặc địa điểm.</p>
@@ -353,12 +353,12 @@ useHead({
 
 /* Hero */
 .guide-hero.brand-masthead {
-  display: flex; align-items: center; gap: var(--space-6); padding: clamp(var(--space-5), 3vw, var(--space-6));
-  margin-bottom: var(--space-6); background: var(--color-surface); border-radius: var(--radius-surface);
-  border: 1px solid var(--color-border); box-shadow: none;
+  display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) 0 var(--space-5);
+  margin-bottom: var(--space-6); background: transparent; border-radius: 0;
+  border: 0; border-bottom: 1px solid var(--color-border); box-shadow: none;
 }
 .bm-inner { flex: 1 1 auto; min-width: 0; max-width: var(--measure-read); }
-.guide-hero h1 { font-family: var(--font-sans); font-weight: var(--weight-bold); margin: 0 0 var(--space-1); font-size: clamp(1.5rem, 2.8vw, 2.15rem); line-height: 1.2; letter-spacing: var(--tracking-tight); color: var(--color-text); }
+.guide-hero h1 { font-family: var(--font-editorial); font-weight: var(--weight-semibold); margin: 0 0 var(--space-2); font-size: clamp(1.75rem, 2.8vw, 2.35rem); line-height: 1.22; letter-spacing: var(--tracking-tight); color: var(--color-text); }
 .bm-sub { margin: 0; font-family: var(--font-sans); color: var(--color-text-muted); font-size: var(--text-base); line-height: var(--leading-normal); max-width: var(--measure-read); }
 
 /* Quickstart — open 5-chapter editorial ledger */
@@ -399,21 +399,15 @@ useHead({
 
 .subtopics { margin: var(--space-3) 0; border-block-start: 1px solid var(--color-border); }
 .subtopic { padding: var(--space-3) 0; background: transparent; border: 0; border-block-end: 1px solid var(--color-border); }
-.subtopic > h3 { font-size: var(--text-sm); font-weight: var(--weight-bold); margin: 0 0 var(--space-1); }
-.subtopic > p { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; line-height: var(--leading-relaxed); }
+.subtopic-title { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0 0 var(--space-1); line-height: var(--leading-snug); }
+.subtopic > p:not(.subtopic-title) { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; line-height: var(--leading-relaxed); }
 
-/* Callouts */
-.tip-box, .warn-box, .dyk-box { max-width: var(--measure-read); margin-top: var(--space-3); padding: var(--space-2) 0 var(--space-2) var(--space-4); border: 0; border-radius: 0; font-size: var(--text-sm); background: transparent; }
-.tip-box { border-inline-start: 2px solid var(--color-material-amber); }
-.warn-box { border-inline-start: 2px solid var(--color-material-clay); }
-.dyk-box { border-inline-start: 2px solid var(--color-material-river); }
+/* Callouts — unified v8.0 hairline */
+.tip-box, .warn-box, .dyk-box { max-width: var(--measure-read); margin-top: var(--space-3); padding: var(--space-2) 0 var(--space-2) var(--space-4); border: 0; border-inline-start: 1px solid var(--color-border); border-radius: 0; font-size: var(--text-sm); background: transparent; }
 .tip-line, .warn-line { margin: 0; line-height: var(--leading-relaxed); color: var(--color-text); }
 .tip-line + .tip-line, .warn-line + .warn-line { margin-top: var(--space-2); }
 .dyk-box p { margin: 0; line-height: var(--leading-relaxed); }
-.callout-icon { margin-right: var(--space-1); vertical-align: -0.15em; font-size: 1.1em; }
-.tip-box .callout-icon { color: var(--color-material-amber); }
-.warn-box .callout-icon { color: var(--color-material-clay); }
-.dyk-box .callout-icon { color: var(--color-material-river); }
+.callout-icon { margin-right: var(--space-1); vertical-align: -0.15em; font-size: 1.1em; color: var(--color-text-muted); }
 .inline-chat-icon { width: 15px; height: 15px; vertical-align: -0.15em; color: var(--color-action); margin: 0 2px; }
 
 .see-also { margin-top: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: var(--text-xs); }
@@ -451,7 +445,7 @@ useHead({
   .mobile-toc-nav a { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--color-text); text-decoration: none; border-radius: var(--radius-control); }
   .mobile-toc-nav a:hover { background: var(--color-surface-subtle); }
   .guide-layout { padding: var(--space-4) var(--container-pad) var(--space-10); }
-  .guide-hero.brand-masthead { flex-direction: column; text-align: left; padding: var(--space-5); }
+  .guide-hero.brand-masthead { flex-direction: column; text-align: left; padding: var(--space-3) 0 var(--space-4); }
   .guide-hero .bm-inner { max-width: none; }
   .qs-step { gap: var(--space-3); }
   .topic-body { padding: 0 0 var(--space-3); }

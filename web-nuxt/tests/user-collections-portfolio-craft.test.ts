@@ -9,20 +9,19 @@ const doc = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
 describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', () => {
   // ─── TIER 1: FEATURE COVERAGE (Core Requirements) ───────────────────────────
   describe('Tier 1: Feature Coverage — Heritage Portfolio Craft & Privacy Certification', () => {
-    it('F3-1: applies clean v5.0 border tokens and flat surface styling on pages/da-luu.vue', () => {
+    it('F3-1: applies clean border tokens and flat open hairline styling on pages/da-luu.vue', () => {
       const src = doc('pages/da-luu.vue')
       expect(src).toContain('data-color-system="tri-region-v1"')
       expect(src).toContain('var(--color-border)')
       expect(src).toContain('box-shadow: none')
-      expect(src).toMatch(/\.saved-empty-catalyst\s*\{[\s\S]*?var\(--color-border\)/)
-      expect(src).toMatch(/\.saved-sugg-card\s*\{[\s\S]*?var\(--color-border\)/)
+      expect(src).toMatch(/\.saved-empty-catalyst\s*\{[\s\S]*?border:\s*0;[\s\S]*?box-shadow:\s*none/)
+      expect(src).toMatch(/\.saved-suggestions-list\s*\{[\s\S]*?border-block-start:\s*1px solid var\(--color-border\)/)
     })
 
-    it('F3-2: renders asymmetric 1.35fr/1fr discovery grid and Mang Thít terracotta lead card in empty state', () => {
+    it('F3-2: renders open 3-column hairline discovery list and Mang Thít terracotta lead entry in empty state', () => {
       const src = doc('pages/da-luu.vue')
-      expect(src).toMatch(/grid-template-columns:\s*1\.35fr\s+1fr/)
-      expect(src).toContain('saved-sugg-lead')
-      expect(src).toMatch(/border-left:\s*3px solid var\(--color-brand\)/)
+      expect(src).toMatch(/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/)
+      expect(src).toContain('saved-sugg-item')
       expect(src).toContain('Lò gạch gốm đỏ ven kênh Thầy Cai')
       expect(src).toContain('Làng nghề gốm đỏ')
     })
@@ -74,7 +73,6 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
 
     it('B3-2: adheres to design system semantic radii tokens across user pages', () => {
       const srcSaved = doc('pages/da-luu.vue')
-      expect(srcSaved).toContain('var(--radius-sheet)')
       expect(srcSaved).toContain('var(--radius-surface)')
       expect(srcSaved).toContain('var(--radius-control)')
       expect(srcSaved).toContain('var(--radius-pill')

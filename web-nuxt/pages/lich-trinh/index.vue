@@ -166,7 +166,7 @@
 
     <!-- Editorial (placed below itinerary shelves so visual cards appear first) -->
     <section v-once class="page-article">
-      <h2 class="sediment-head">Lịch trình có sẵn, đi ngay không cần lên kế hoạch</h2>
+      <h2>Lịch trình có sẵn, đi ngay không cần lên kế hoạch</h2>
       <p>Mỗi lịch trình được xây dựng từ thông tin thực tế, sắp xếp các điểm đến hợp lý về khoảng cách và thời gian. Bạn chỉ cần chọn lịch trình phù hợp với số ngày đi, sở thích (văn hóa, ẩm thực, thiên nhiên) và phương tiện (xe máy, ô tô, xuồng). Mỗi điểm dừng đều có giờ mở cửa, giá tham khảo và lưu ý di chuyển.</p>
       <p>Bạn có thể kết hợp nhiều lịch trình hoặc tùy chỉnh bằng cách bỏ bớt điểm dừng, thêm điểm mới và đổi thứ tự. Tất cả lịch trình đều miễn phí và có thể lưu vào tài khoản để xem lại khi di chuyển.</p>
     </section>
@@ -178,9 +178,10 @@
 
 <script setup lang="ts">
 import type { Itinerary } from '~/types'
-import PlannerSmartStudio from '~/components/planner/PlannerSmartStudio.vue'
 import { AREA_META, CURRENT_AREA_META } from '~/composables/useConstants'
 import { stripBulkyEntityFields } from '~/utils/ssrPayloadTrim'
+
+const PlannerSmartStudio = defineAsyncComponent(() => import('~/components/planner/PlannerSmartStudio.vue'))
 
 useReveal()
 

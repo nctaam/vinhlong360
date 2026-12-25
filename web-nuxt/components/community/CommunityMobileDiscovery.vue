@@ -55,7 +55,7 @@ defineProps<{
 @media (max-width: 820px) {
   .mobile-discovery { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
   .md-section { display: flex; align-items: center; gap: var(--space-2); }
-  .md-label { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; min-width: 52px; }
+  .md-label { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--muted); white-space: nowrap; min-width: 52px; }
   .md-scroll { display: flex; gap: var(--space-2); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-block: 2px; }
   .md-scroll::-webkit-scrollbar { display: none; }
   .md-tag { font-size: .8rem; padding: var(--space-1) 10px; border-radius: var(--radius-full); background: var(--surface-2); color: var(--color-action); white-space: nowrap; text-decoration: none; font-weight: 500; }

@@ -15,7 +15,7 @@
     <div v-if="!isLoggedIn" class="saved-guest-banner" role="status">
       <div class="saved-guest-banner-text">
         <IconLine name="info" class="saved-guest-banner-icon" />
-        <span>Danh sách đang lưu trên trình duyệt này. Đăng nhập để đồng bộ và mở khóa lưu bài viết, lịch trình.</span>
+        <span>Danh sách đang lưu trên trình duyệt này. Đăng nhập để đồng bộ và lưu thêm bài viết, lịch trình.</span>
       </div>
       <button type="button" class="btn btn-primary btn-sm" @click="openAuth()">Đăng nhập để đồng bộ</button>
     </div>
@@ -48,7 +48,7 @@
       <!-- Saved entities -->
       <div v-if="tab === 'entities'" id="saved-panel-entities" class="saved-panel" role="tabpanel" aria-labelledby="saved-tab-entities">
         <div v-if="entitiesError && !entitiesLoading" class="saved-inline-warning" role="status">
-          Không thể đồng bộ từ hệ thống, đang hiển thị dữ liệu khả dụng trên thiết bị này.
+          Không thể đồng bộ từ hệ thống, đang hiển thị danh sách lưu trên thiết bị này.
         </div>
         <div v-if="entitiesLoading" class="saved-quiet-loading" role="status" aria-live="polite">
           <span class="spinner spinner-sm" aria-hidden="true"></span>
@@ -70,34 +70,27 @@
         </div>
         <div v-else :class="['saved-empty', { 'saved-empty-catalyst': !savedQuery }]">
           <div v-if="!savedQuery" class="saved-catalyst-box">
-            <span class="saved-catalyst-icon" aria-hidden="true"><IconLine name="bookmark" /></span>
             <h2 class="saved-catalyst-title">Bạn chưa lưu địa điểm nào</h2>
             <p class="saved-catalyst-desc">Bấm biểu tượng lưu trên mỗi điểm đến, làng nghề hoặc quán ăn để xem lại nhanh khi cần.</p>
             
             <div class="saved-suggestions-block">
-              <span class="saved-suggestions-title">Gợi ý điểm đến nổi bật tại Vĩnh Long:</span>
-              <div class="saved-suggestions-grid">
-                <NuxtLink to="/dia-diem?q=Mang+Thít" class="saved-sugg-card saved-sugg-lead">
-                  <div class="sugg-top">
-                    <span class="sugg-badge sugg-clay">Mang Thít</span>
-                    <span class="sugg-terroir">Làng nghề gốm đỏ</span>
-                  </div>
-                  <strong class="sugg-lead-title">Lò gạch gốm đỏ ven kênh Thầy Cai</strong>
-                  <p class="sugg-lead-desc">Quần thể di sản lò gạch thủ công nung đỏ truyền thống trải dài bên dòng sông Cổ Chiên và kênh Thầy Cai.</p>
+              <span class="saved-suggestions-title">Gợi ý điểm đến nổi bật tại Vĩnh Long</span>
+              <div class="saved-suggestions-list">
+                <NuxtLink to="/dia-diem?q=Mang+Thít" class="saved-sugg-item">
+                  <span class="sugg-place">Mang Thít · Làng nghề gốm đỏ</span>
+                  <strong>Lò gạch gốm đỏ ven kênh Thầy Cai</strong>
                   <span class="sugg-sub">Di sản làng nghề · khoảng 14 km</span>
                 </NuxtLink>
-                <div class="saved-sugg-secondary">
-                  <NuxtLink to="/dia-diem?q=An+Bình" class="saved-sugg-card">
-                    <span class="sugg-badge sugg-leaf">Cù lao An Bình</span>
-                    <strong>Cù lao An Bình miệt vườn sinh thái</strong>
-                    <span class="sugg-sub">Vườn trái cây bốn mùa · 5–10 phút phà An Bình</span>
-                  </NuxtLink>
-                  <NuxtLink to="/dia-diem?q=Trà+Ôn" class="saved-sugg-card">
-                    <span class="sugg-badge sugg-river">Trà Ôn</span>
-                    <strong>Chợ nổi ngã ba sông Hậu</strong>
-                    <span class="sugg-sub">Văn hóa sông nước Cửu Long · khoảng 38 km</span>
-                  </NuxtLink>
-                </div>
+                <NuxtLink to="/dia-diem?q=An+Bình" class="saved-sugg-item">
+                  <span class="sugg-place">Cù lao An Bình</span>
+                  <strong>Cù lao An Bình miệt vườn sinh thái</strong>
+                  <span class="sugg-sub">Vườn trái cây bốn mùa · 5–10 phút phà An Bình</span>
+                </NuxtLink>
+                <NuxtLink to="/dia-diem?q=Trà+Ôn" class="saved-sugg-item">
+                  <span class="sugg-place">Trà Ôn</span>
+                  <strong>Chợ nổi ngã ba sông Hậu</strong>
+                  <span class="sugg-sub">Văn hóa sông nước Cửu Long · khoảng 38 km</span>
+                </NuxtLink>
               </div>
             </div>
           </div>
@@ -109,8 +102,8 @@
             <NuxtLink :to="savedQuery ? searchLink : '/dia-diem'" class="btn btn-primary btn-sm">
               <IconLine name="compass" /> {{ savedQuery ? 'Tìm trên hệ thống' : 'Xem tất cả địa điểm' }}
             </NuxtLink>
-            <NuxtLink v-if="!savedQuery" to="/du-lich" class="btn btn-ghost btn-sm">
-              <IconLine name="calendar" /> Cẩm nang theo mùa
+            <NuxtLink v-if="!savedQuery" to="/theo-mua" class="btn btn-ghost btn-sm">
+              <IconLine name="calendar" /> Xem gợi ý theo mùa
             </NuxtLink>
           </div>
         </div>
@@ -138,7 +131,7 @@
             <span>Đang đồng bộ bài viết đã lưu…</span>
           </div>
           <div v-else-if="filteredPosts.length" class="saved-posts-list">
-            <div v-for="post in filteredPosts" :key="post.id" class="saved-post card">
+            <div v-for="post in filteredPosts" :key="post.id" class="saved-post">
               <NuxtLink :to="postPath(post.id)" class="saved-post-link">
                 <span class="saved-post-title">{{ post.content?.slice(0, 100) || 'Bài viết' }}{{ post.content?.length > 100 ? '…' : '' }}</span>
                 <span class="saved-post-meta">
@@ -176,7 +169,7 @@
           v-if="!isLoggedIn"
           icon-name="compass"
           title="Đăng nhập để xem lịch trình đã lưu"
-          message="Các lịch trình cá nhân hóa được đồng bộ và lưu trữ trong tài khoản của bạn."
+          message="Lịch trình bạn tạo sẽ được lưu trong tài khoản."
           color-recipe="tri-region-v1"
         >
           <template #actions>
@@ -192,7 +185,7 @@
             <span>Đang đồng bộ lịch trình đã lưu…</span>
           </div>
           <div v-else-if="filteredItineraries.length" class="saved-posts-list">
-            <div v-for="plan in filteredItineraries" :key="plan.id" class="saved-post card">
+            <div v-for="plan in filteredItineraries" :key="plan.id" class="saved-post">
               <NuxtLink :to="itineraryPath(plan.id)" class="saved-post-link">
                 <span class="saved-post-title">{{ plan.title || `Lịch trình ${plan.days || ''}` }}</span>
                 <span class="saved-post-meta">{{ timeAgo(plan.savedAt || plan.created_at) }}</span>
@@ -647,20 +640,14 @@ useHead(() => ({
 .saved-remove:active { transform: scale(.92); }
 .saved-remove:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Posts list — open numbered personal dossier ledger */
-.saved-posts-list { display: flex; flex-direction: column; gap: 0; counter-reset: saved-ledger; border-block-start: 1px solid var(--color-border); }
+/* Posts & itineraries — open 1px hairline list */
+.saved-posts-list { display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--color-border); }
 .saved-post {
-  counter-increment: saved-ledger;
   padding: var(--space-3) 0; display: flex; align-items: center; gap: var(--space-3);
   background: transparent; border: 0;
   border-block-end: 1px solid var(--color-border);
   border-radius: 0; box-shadow: none;
   transition: background-color var(--duration-fast) var(--ease-ui);
-}
-.saved-post::before {
-  content: counter(saved-ledger, decimal-leading-zero);
-  font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums;
-  font-size: var(--text-base); color: var(--color-brand); min-width: 1.8rem;
 }
 .saved-post:hover {
   background: var(--color-surface-subtle);
@@ -696,34 +683,24 @@ useHead(() => ({
 .saved-empty p { margin: 0; }
 
 .saved-empty-catalyst {
-  padding: var(--space-6) var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sheet);
+  padding: var(--space-4) 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
   width: 100%;
-  margin: 0 auto;
+  text-align: left;
+  align-items: flex-start;
 }
 .saved-catalyst-box {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  text-align: center;
-}
-.saved-catalyst-icon {
-  font-size: 1.5rem;
-  color: var(--color-brand);
-  background: var(--color-brand-surface);
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-pill);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
 }
 .saved-catalyst-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   line-height: 1.24;
@@ -749,104 +726,56 @@ useHead(() => ({
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
-  text-align: left;
 }
-.saved-suggestions-grid {
+.saved-suggestions-list {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: var(--space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
   width: 100%;
-  align-items: stretch;
+  border-block-start: 1px solid var(--color-border);
+  padding-top: var(--space-3);
 }
-.saved-sugg-secondary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-.saved-sugg-lead {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-left: 3px solid var(--color-brand);
-}
-.sugg-top {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.sugg-terroir {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  font-weight: var(--weight-medium);
-}
-.sugg-lead-title {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
-  line-height: 1.35;
-  margin-top: var(--space-1);
-}
-.sugg-lead-desc {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  margin: var(--space-1) 0;
-}
-.saved-sugg-card {
+.saved-sugg-item {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   min-height: 44px;
-  padding: var(--space-4);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
+  padding: var(--space-2) 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   text-decoration: none;
   text-align: left;
-  box-shadow: none;
-  transition: transform var(--duration-fast) var(--ease-ui),
-              border-color var(--duration-fast) var(--ease-ui),
-              background-color var(--duration-fast) var(--ease-ui);
+  transition: color var(--duration-fast) var(--ease-ui);
 }
-.saved-sugg-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-action);
-  background: var(--color-surface);
-  box-shadow: none;
+.saved-sugg-item:hover strong {
+  color: var(--color-action);
 }
-.saved-sugg-card:active {
-  transform: scale(.98);
-}
-.saved-sugg-card:focus-visible {
+.saved-sugg-item:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+  border-radius: var(--radius-control);
 }
-.saved-sugg-card strong {
+.saved-sugg-item strong {
   font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
   color: var(--color-text);
   line-height: 1.35;
+}
+.sugg-place {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
 }
 .sugg-sub {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
-.sugg-badge {
-  align-self: flex-start;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-}
-.sugg-clay { background: transparent; border: 1px solid var(--color-action-border); color: var(--color-brand); }
-.sugg-leaf { background: transparent; border: 1px solid var(--color-success); color: var(--color-success); }
-.sugg-river { background: transparent; border: 1px solid var(--color-action-border); color: var(--color-action); }
 .saved-empty-actions {
   display: flex;
   gap: var(--space-3);
   margin-top: var(--space-3);
   flex-wrap: wrap;
-  justify-content: center;
 }
 
 /* Dark */
@@ -857,20 +786,18 @@ useHead(() => ({
   .saved-page { padding: var(--space-4) var(--space-3); }
   .saved-header { flex-direction: column; }
   .saved-header .btn { width: 100%; justify-content: center; }
-  .saved-overview { grid-template-columns: 1fr; }
-  .saved-overview-item { border-inline-start: 0; border-block-start: 1px solid var(--color-border); padding-inline: 0; }
-  .saved-overview-item:first-child { border-block-start: 0; }
   .saved-tools { grid-template-columns: 1fr; }
   .saved-tools .btn { width: 100%; justify-content: center; }
   .saved-tab { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
-  .saved-suggestions-grid { grid-template-columns: 1fr; }
+  .saved-suggestions-list { grid-template-columns: 1fr; gap: 0; }
+  .saved-sugg-item + .saved-sugg-item { border-block-start: 1px solid var(--color-border); padding-top: var(--space-3); }
 }
 @media (prefers-reduced-motion: reduce) {
   .saved-tab,
   .saved-remove,
   .saved-post,
   .saved-post-link,
-  .saved-sugg-card {
+  .saved-sugg-item {
     transition: none !important;
     transform: none !important;
   }

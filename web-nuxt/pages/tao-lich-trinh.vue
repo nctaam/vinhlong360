@@ -5,50 +5,30 @@
     <header class="planner-head">
       <h1>Tạo lịch trình</h1>
       <p>Tự chọn điểm dừng và sắp xếp lộ trình theo ý muốn.</p>
+      <p class="smart-upgrade-callout" role="region" aria-label="Trình lập lịch trình tự động">
+        <span>Muốn gợi ý nhanh lịch trình theo chi phí và thời gian?</span>
+        <NuxtLink to="/lich-trinh?tab=builder" class="smart-upgrade-link">Mở trình lập tự động</NuxtLink>
+      </p>
     </header>
 
-    <!-- Guided flow indicator -->
-    <div class="smart-upgrade-callout" role="region" aria-label="Trình lập lịch trình tự động"><span>Cần gợi ý nhanh tuyến đi theo ngân sách, nhịp độ và con nước?</span><NuxtLink to="/lich-trinh?tab=builder" class="btn btn-sm btn-outline"><IconLine name="wand" aria-hidden="true" /> Mở trình lập tự động</NuxtLink></div>
-
     <PlannerSteps :stop-count="stops.length" :active-step="activeStep" @select-step="step => activeStep = step" />
-
-    <!-- Mobile Wizard Stepper Nav -->
-    <div class="planner-wizard-nav" role="tablist" aria-label="Các bước tạo lịch trình">
-      <button type="button" role="tab" :aria-selected="activeStep === 1" :tabindex="activeStep === 1 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 1 }]" @click="activeStep = 1" @keydown="onWizardTabKeydown($event, 1)">
-        1. Chọn ({{ stops.length }})
-      </button>
-      <button type="button" role="tab" :aria-selected="activeStep === 2" :tabindex="activeStep === 2 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 2 }]" @click="activeStep = 2" @keydown="onWizardTabKeydown($event, 2)">
-        2. Sắp xếp
-      </button>
-      <button type="button" role="tab" :aria-selected="activeStep === 3" :tabindex="activeStep === 3 ? 0 : -1" :class="['pw-tab', 'planner-wizard-step', { active: activeStep === 3 }]" @click="activeStep = 3" @keydown="onWizardTabKeydown($event, 3)">
-        3. Xem và lưu
-      </button>
-    </div>
 
     <div class="planner-layout" :data-active-step="activeStep">
       <!-- Left: Entity picker -->
       <div class="planner-picker">
-        <!-- Source tabs: All vs Favorites -->
-        <FilterChips
-          :filters="sourceTabOptions"
-          :model-value="[sourceTab]"
-          single-select
-          class="chip-row-spaced"
-          aria-label="Nguồn"
-          @update:model-value="v => sourceTab = v[0] || 'all'"
-        />
+        <div class="picker-toolbar">
+          <div class="picker-source-tabs" role="group" aria-label="Nguồn">
+            <button type="button" :class="['picker-tab', { active: sourceTab === 'all' }]" :aria-pressed="sourceTab === 'all'" @click="sourceTab = 'all'">Tất cả</button>
+            <button type="button" :class="['picker-tab', { active: sourceTab === 'saved' }]" :aria-pressed="sourceTab === 'saved'" @click="sourceTab = 'saved'">Đã lưu ({{ favCount }})</button>
+          </div>
+          <select v-if="sourceTab === 'all'" v-model="typeFilter" class="picker-type-select" aria-label="Lọc theo loại">
+            <option value="all">Tất cả loại hình</option>
+            <option v-for="t in typeChips" :key="t.value" :value="t.value">{{ t.label }}</option>
+          </select>
+        </div>
         <div class="search-row search-row-spaced">
           <input v-model="searchQ" type="search" enterkeyhint="search" aria-label="Tìm điểm đến" placeholder="Tìm điểm đến, đặc sản…" />
         </div>
-        <FilterChips
-          v-if="sourceTab === 'all'"
-          :filters="typeFilterOptions"
-          :model-value="[typeFilter]"
-          single-select
-          class="chip-row-spaced"
-          aria-label="Lọc theo loại"
-          @update:model-value="v => typeFilter = v[0] || 'all'"
-        />
         <div class="picker-list">
           <button
             v-for="e in pickerResults"
@@ -58,7 +38,6 @@
             @click="addStop(e)"
           >
             <img :src="plannerItemThumb(e)" :alt="getTypeMeta(e.type).label" class="picker-thumb" loading="lazy" decoding="async" width="44" height="44" />
-            <IconLine class="picker-emoji" :name="getTypeMeta(e.type).icon" aria-hidden="true" />
             <div class="picker-info">
               <strong :title="e.name">{{ e.name }}</strong>
               <small>{{ e.place_name || '' }} · {{ getTypeMeta(e.type).label }}</small>
@@ -126,7 +105,7 @@
         </p>
 
         <div v-if="stops.length >= 2" class="planner-budget" data-planner-budget>
-          <label for="planner-time-budget">Ngân sách thời gian di chuyển</label>
+          <label for="planner-time-budget">Giới hạn thời gian di chuyển</label>
           <div class="planner-budget__control">
             <input
               id="planner-time-budget"
@@ -214,7 +193,6 @@
               >
                 <div class="stop-card-head">
                   <img :src="plannerItemThumb(stop)" :alt="getTypeMeta(stop.type).label" class="stop-thumb" loading="lazy" decoding="async" width="44" height="44" />
-                  <IconLine class="stop-emoji" :name="getTypeMeta(stop.type).icon" aria-hidden="true" />
                   <div class="stop-card-info">
                     <strong>{{ stop.name }}</strong>
                     <small>{{ stop.place_name || '' }} · {{ getTypeMeta(stop.type).label }}</small>
@@ -452,15 +430,6 @@ const searchQ = ref('')
 const typeFilter = ref('all')
 const publicApi = usePublicApi()
 
-const sourceTabOptions = computed(() => [
-  { key: 'all', label: 'Tất cả' },
-  { key: 'saved', label: 'Đã lưu', count: favCount.value },
-])
-const typeFilterOptions = computed(() => [
-  { key: 'all', label: 'Tất cả' },
-  ...typeChips.map(t => ({ key: t.value, label: t.label })),
-])
-
 function resetPickerFilters() {
   searchQ.value = ''
   typeFilter.value = 'all'
@@ -486,134 +455,51 @@ async function updateMap(result: RouteResult | null = routeResult.value) {
 
 // ── Domain 1: Route Optimization Composable ───────────────────
 const {
-  routeResult,
-  routeLoading,
-  routeError,
-  optimizing,
-  optimizationMessage,
-  optimizationPreview,
-  suspendAutoRoute,
-  currentRoutableStops,
-  canOptimizeRoute,
-  optimizeRouteTitle,
-  visibleOpeningHourConflicts,
-  invalidatePlannerSchedule,
-  announceOptimization,
-  optimizePlanRoute,
-  confirmOptimizationPreview,
-  cancelOptimizationPreview,
-  computeRoute,
-  autoRouteScheduler,
-  scheduleRouteCalc,
+  routeResult, routeLoading, routeError, optimizing, optimizationMessage, optimizationPreview,
+  suspendAutoRoute, currentRoutableStops, canOptimizeRoute, optimizeRouteTitle,
+  visibleOpeningHourConflicts, invalidatePlannerSchedule, announceOptimization,
+  optimizePlanRoute, confirmOptimizationPreview, cancelOptimizationPreview,
+  computeRoute, autoRouteScheduler, scheduleRouteCalc,
 } = usePlannerRouteOptimization({
-  stops,
-  transportMode,
-  plannerScheduleMetadata,
-  plannerInputState,
-  itineraryScheduleV2,
-  optimizerEnabled,
-  isPlannerLifecycleActive,
-  updateMap,
-  showToast,
-  stopAnnounce,
+  stops, transportMode, plannerScheduleMetadata, plannerInputState,
+  itineraryScheduleV2, optimizerEnabled, isPlannerLifecycleActive, updateMap, showToast, stopAnnounce,
 })
 
 // ── Domain 2: Draft State & Offline Persistence Composable ────
 const {
-  plannerOnline,
-  draftSavedAt,
-  draftSource,
-  localDraftRevision,
-  localDirty,
-  activeServerPlanId,
-  baseServerRevision,
-  plannerRevisionConflict,
-  plannerDraftGeneration,
-  plannerConflictEl,
-  draftPersistenceReady,
-  isDraftPersistenceReady,
-  setDraftPersistenceReady,
-  advancePlannerDraftGeneration,
-  clearActiveServerPlan,
-  persistPlannerDraft,
-  restorePlannerDraft,
-  updatePlannerConnectivity,
-  choosePlannerConflict,
+  plannerOnline, draftSavedAt, draftSource, localDraftRevision, localDirty,
+  activeServerPlanId, baseServerRevision, plannerRevisionConflict, plannerDraftGeneration,
+  plannerConflictEl, draftPersistenceReady, isDraftPersistenceReady, setDraftPersistenceReady,
+  advancePlannerDraftGeneration, clearActiveServerPlan, persistPlannerDraft,
+  restorePlannerDraft, updatePlannerConnectivity, choosePlannerConflict,
 } = usePlannerDraftState({
-  planTitle,
-  stops,
-  travelBudgetMinutes,
-  plannerScheduleMetadata,
-  plannerInputState,
-  plannerMetadataForLoadedStop,
-  invalidatePlannerSchedule,
-  saving,
+  planTitle, stops, travelBudgetMinutes, plannerScheduleMetadata, plannerInputState,
+  plannerMetadataForLoadedStop, invalidatePlannerSchedule, saving,
   acceptServerComparisonBase: (snapshot) => acceptServerComparisonBase(snapshot),
 })
 
 // ── Domain 3: Frictions & Recovery Composable ──────────────────
 const {
-  stalePlannerStops,
-  plannerFrictionNotices,
-  plannerSummaryWarnings,
-  plannerConflictDifferences,
-  handleFrictionRecovery,
+  stalePlannerStops, plannerFrictionNotices, plannerSummaryWarnings,
+  plannerConflictDifferences, handleFrictionRecovery,
 } = usePlannerFrictions({
-  stops,
-  visibleOpeningHourConflicts,
-  routeResult,
-  travelBudgetMinutes,
-  plannerOnline,
-  localDraftRevision,
-  draftSavedAt,
-  draftSource,
-  routeError,
-  plannerRevisionConflict,
+  stops, visibleOpeningHourConflicts, routeResult, travelBudgetMinutes, plannerOnline,
+  localDraftRevision, draftSavedAt, draftSource, routeError, plannerRevisionConflict,
   refreshPlannerStopEvidence,
 })
 
 // ── Server Plans Composable ───────────────────────────────────
 const {
-  savePlan,
-  loadPlan,
-  deletePlan,
-  publishPlan,
-  sharePlan,
-  publishBlockedByConflict,
-  replaceSavedServerPlan,
-  acceptServerComparisonBase,
-  persistLocal,
+  savePlan, loadPlan, deletePlan, publishPlan, sharePlan,
+  publishBlockedByConflict, replaceSavedServerPlan, acceptServerComparisonBase, persistLocal,
 } = usePlannerServerPlans({
-  planTitle,
-  stops,
-  savedPlans,
-  saving,
-  planBusy,
-  savePulse,
-  activeServerPlanId,
-  baseServerRevision,
-  localDraftRevision,
-  draftSource,
-  localDirty,
-  plannerRevisionConflict,
-  plannerDraftGeneration,
-  revisionSafeSaveEnabled,
-  plannerConflictEl,
-  plannerScheduleMetadata,
-  routeResult,
-  optimizationMessage,
-  isDraftPersistenceReady,
-  setDraftPersistenceReady,
-  persistPlannerDraft,
-  invalidatePlannerSchedule,
-  refreshPlannerStopEvidence,
-  plannerMetadataForLoadedStop,
-  clearActiveServerPlan,
-  advancePlannerDraftGeneration,
-  showToast,
-  confirmDialog,
-  isLoggedIn,
-  authHeaders,
+  planTitle, stops, savedPlans, saving, planBusy, savePulse,
+  activeServerPlanId, baseServerRevision, localDraftRevision, draftSource, localDirty,
+  plannerRevisionConflict, plannerDraftGeneration, revisionSafeSaveEnabled, plannerConflictEl,
+  plannerScheduleMetadata, routeResult, optimizationMessage, isDraftPersistenceReady,
+  setDraftPersistenceReady, persistPlannerDraft, invalidatePlannerSchedule,
+  refreshPlannerStopEvidence, plannerMetadataForLoadedStop, clearActiveServerPlan,
+  advancePlannerDraftGeneration, showToast, confirmDialog, isLoggedIn, authHeaders,
 })
 
 // ── Entity Picker Data Fetching ───────────────────────────────
@@ -646,6 +532,7 @@ const plannerAsyncData = useAsyncData<PickerDataCarrier>('planner-entities', asy
     resolved: true,
   }
 }, {
+  server: false,
   watch: [plannerQueryKey],
   default: () => ({ key: plannerQueryKey.value, data: emptyEntityList(), resolved: false }),
 })
@@ -703,36 +590,14 @@ const pickerResults = computed(() => {
 
 // ── Stop Operations (Drag, Drop, Reorder, Durations) ──────────
 const {
-  draggedStopIndex,
-  dragOverStopIndex,
-  stopAccessFactsMap,
-  beginStopDrag,
-  handleStopDragOver,
-  handleStopDragLeave,
-  dropStop,
-  endStopDrag,
-  moveStop,
-  removeStop,
-  plannerRouteLeg,
-  scheduledIntervalForStop,
-  stopAccessFact,
-  isVehicleAccessRestricted,
-  plannerVisitDuration,
-  plannerTravelDuration,
-  plannerTotalDurationPartial,
-  plannerTotalDuration,
+  draggedStopIndex, dragOverStopIndex, stopAccessFactsMap,
+  beginStopDrag, handleStopDragOver, handleStopDragLeave, dropStop, endStopDrag,
+  moveStop, removeStop, plannerRouteLeg, scheduledIntervalForStop,
+  stopAccessFact, isVehicleAccessRestricted, plannerVisitDuration,
+  plannerTravelDuration, plannerTotalDurationPartial, plannerTotalDuration,
 } = usePlannerStopOperations({
-  stops,
-  allEntities,
-  favList,
-  transportMode,
-  routeResult,
-  currentRoutableStops,
-  plannerScheduleMetadata,
-  plannerInputState,
-  invalidatePlannerSchedule,
-  optimizationMessage,
-  stopAnnounce,
+  stops, allEntities, favList, transportMode, routeResult, currentRoutableStops,
+  plannerScheduleMetadata, plannerInputState, invalidatePlannerSchedule, optimizationMessage, stopAnnounce,
 })
 
 function extractCoords(entity: Entity): [number, number] | null {
@@ -762,22 +627,6 @@ function plannerItemThumb(item?: { id?: string; type?: string; primary_image?: s
     return verifiedUrl
   }
   return plannerTypeThumb(item?.type)
-}
-
-function onWizardTabKeydown(event: KeyboardEvent, step: 1 | 2 | 3) {
-  let nextStep: 1 | 2 | 3 | null = null
-  if (event.key === 'ArrowRight') nextStep = (step === 3 ? 1 : (step + 1)) as 1 | 2 | 3
-  else if (event.key === 'ArrowLeft') nextStep = (step === 1 ? 3 : (step - 1)) as 1 | 2 | 3
-  else if (event.key === 'Home') nextStep = 1
-  else if (event.key === 'End') nextStep = 3
-  if (nextStep) {
-    event.preventDefault()
-    activeStep.value = nextStep
-    nextTick(() => {
-      const btns = (event.currentTarget as HTMLElement)?.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-      btns?.[nextStep! - 1]?.focus()
-    })
-  }
 }
 
 async function refreshPlannerStopEvidence(stopId: string): Promise<boolean> {
@@ -976,167 +825,134 @@ await plannerAsyncData
 </script>
 
 <style scoped>
-/* ── Clean Utility Planner Header (DESIGN.md v5.0) ── */
-.planner-head {
-  padding-block: var(--space-4) var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: var(--space-4);
-}
+/* ── Editorial Planner Header (DESIGN.md v8.0) ── */
+.planner-head { padding-block: var(--space-4) var(--space-3); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-4); }
 .planner-head h1 {
   margin: 0 0 var(--space-1);
-  font-family: var(--font-sans);
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-tight);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: var(--color-text);
   text-wrap: balance;
 }
-.planner-head p {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
-  max-width: var(--measure-read);
+.planner-head p { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); line-height: var(--leading-normal); max-width: var(--measure-read); }
+.smart-upgrade-callout {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0 0; padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm); color: var(--color-text-muted);
 }
+.smart-upgrade-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--color-action); font-weight: var(--weight-semibold);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.smart-upgrade-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 
-.search-row input,
-.builder-title,
-.planner-budget input,
-.stop-time-input,
-.stop-note-input {
-  min-height: 44px;
-}
-.transport-mode .chip,
-.optimize-route-btn,
-.smart-upgrade-callout .btn,
-.picker-empty .btn,
-.planner-action-dock .btn {
-  min-height: 44px;
-}
+.search-row input, .builder-title, .planner-budget input, .stop-time-input, .stop-note-input,
+.transport-mode .chip, .optimize-route-btn, .picker-empty .btn, .planner-action-dock .btn, .planner-summary-toggle { min-height: 44px; }
 
+/* Open hairline layout — zero nested card-in-card borders */
+.planner-picker {
+  background: transparent; border: 0; border-inline-end: 1px solid var(--color-border);
+  border-radius: 0; padding: 0 var(--space-5) 0 0; box-shadow: none;
+}
+.picker-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.picker-source-tabs { display: inline-flex; gap: var(--space-3); border-bottom: 1px solid var(--color-border); }
+.picker-tab {
+  min-height: 44px; padding: var(--space-1) 0 var(--space-2);
+  border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  background: transparent; color: var(--color-text-muted);
+  font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer;
+}
+.picker-tab.active { color: var(--color-action); border-bottom-color: var(--color-action); font-weight: var(--weight-semibold); }
+.picker-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.picker-type-select {
+  min-height: 44px; padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); font-size: var(--text-sm);
+}
+.picker-type-select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.planner-picker .search-row-spaced { padding: 0; border: 0; background: transparent; margin-bottom: var(--space-3); }
+.planner-picker .search-row-spaced input[type=search] { border: 1px solid var(--color-border); background: var(--color-surface); }
+
+.picker-list { max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-top: 1px solid var(--color-border); }
+.picker-item {
+  width: 100%; border: 0; border-bottom: 1px solid var(--color-border); background: transparent; color: inherit; font: inherit; text-align: left;
+  flex-shrink: 0; min-height: 44px; display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-1); border-radius: 0; cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-ui);
+}
+.picker-item:hover { background: var(--color-surface-subtle); }
+.picker-item.adding { background: var(--color-action-surface-hover); }
+.picker-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.picker-thumb, .stop-thumb { width: 44px; height: 44px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; background: var(--color-surface-subtle); }
+.picker-info { flex: 1; min-width: 0; }
+.picker-info strong { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text); }
+.picker-info small { color: var(--color-text-muted); font-size: var(--text-xs); }
+.picker-empty { text-align: center; padding: var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.builder-header { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
 .builder-title-wrap { position: relative; flex: 1; min-width: 0; }
 .title-counter { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: var(--text-xs); color: var(--color-text-muted); pointer-events: none; }
 .title-counter.warn { color: var(--color-error); font-weight: var(--weight-semibold); }
 .max-stops-warn { font-size: var(--text-sm); color: var(--color-warning); margin: var(--space-2) 0; }
 .optimization-status { margin: calc(var(--space-2) * -1) 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.55; }
 .optimize-route-btn { white-space: nowrap; }
-.stop-card-actions .btn-icon-sm { min-width: 44px; min-height: 44px; }
-@media (pointer: coarse) { .stop-card-actions .btn-icon-sm { min-width: 44px; min-height: 44px; } }
-.picker-list { max-height: 50vh; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
-.picker-list::-webkit-scrollbar { width: 6px; }
-.picker-list::-webkit-scrollbar-track { background: transparent; }
-.picker-list::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: var(--radius-control); }
-.picker-list::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
-.picker-item {
-  width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
-  flex-shrink: 0;
-  min-height: 44px;
-  display: flex; align-items: center; gap: var(--space-3);
-  padding: var(--space-3); border-radius: var(--radius-control);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui);
-}
-.picker-item:hover { background: var(--color-surface-subtle); }
-.picker-item:active { transform: scale(.98); transition-duration: var(--duration-instant); }
-.picker-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-surface); }
-.picker-thumb, .stop-thumb { width: 44px; height: 44px; border-radius: var(--radius-control); object-fit: cover; border: 1px solid var(--color-border); flex-shrink: 0; background: var(--color-surface-subtle); }
-.picker-emoji { font-size: var(--text-lg); flex-shrink: 0; color: var(--color-text-muted); }
-.picker-info { flex: 1; min-width: 0; }
-.picker-info strong { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text); }
-.picker-info small { color: var(--color-text-muted); font-size: var(--text-xs); }
-.picker-empty { text-align: center; padding: var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); }
-.builder-header { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
-.builder-actions { display: flex; gap: var(--space-2); }
-.stop-item { display: flex; gap: var(--space-3); position: relative; transition: opacity var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
-.stop-item.is-dragging { opacity: .45; transform: scale(.985); }
-.stop-item.drag-over .stop-card { border-color: var(--color-action); outline: 2px solid var(--color-action); outline-offset: -2px; box-shadow: none; background: var(--color-action-surface); }
-:deep(.step-dot) { box-shadow: none !important; }
-:deep(.planner-picker) { box-shadow: none; }
-.btn-primary,
-:deep(.btn-primary),
-.btn-ghost,
-:deep(.btn-ghost),
-.btn-outline,
-:deep(.btn-outline) { background-image: none; box-shadow: none; }
-.btn-primary,
-:deep(.btn-primary) { background-color: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
-.btn-primary:hover:not(:disabled),
-:deep(.btn-primary:hover:not(:disabled)) { background-color: var(--color-action-hover); border-color: var(--color-action-hover); }
-.planner-summary-toggle { min-height: 44px; }
-.stop-num { width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand); color: var(--color-on-action); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: 1; box-shadow: none; }
-.stop-connector { position: absolute; left: 13px; top: 28px; bottom: -12px; width: 2px; background: var(--color-border-strong); }
-.stop-mangthit-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-brand); background: var(--color-brand-surface); border: 1px solid var(--color-action-border); border-radius: var(--radius-pill); padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stop-card { flex: 1; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--space-3) 0 var(--space-4); margin-bottom: 0; box-shadow: none; transition: border-color var(--duration-fast) var(--ease-ui), background-color var(--duration-fast) var(--ease-ui); }
-.stop-card:hover { border-color: var(--color-border-strong); box-shadow: none; }
+
+.stop-list { margin-bottom: var(--space-4); }
+.stop-item { display: flex; gap: var(--space-3); position: relative; transition: opacity var(--duration-fast) var(--ease-ui); }
+.stop-item.is-dragging { opacity: .45; }
+.stop-item.drag-over .stop-card { outline: 2px solid var(--color-action); outline-offset: -2px; background: var(--color-action-surface); }
+.stop-num { width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-on-action); display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; flex-shrink: 0; z-index: var(--z-rel); }
+.stop-connector { position: absolute; left: 13px; top: 28px; bottom: -12px; width: 1px; background: var(--color-border-strong); }
+.stop-card { flex: 1; background: transparent; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--space-3) 0 var(--space-4); margin-bottom: 0; box-shadow: none; }
 .stop-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .stop-card-head { display: flex; align-items: center; gap: var(--space-3); }
-.stop-emoji { font-size: var(--text-lg); color: var(--color-text-muted); }
 .stop-card-info { flex: 1; min-width: 0; }
-.stop-card-info strong { display: block; font-size: var(--text-sm); overflow-wrap: break-word; word-break: break-word; color: var(--color-text); }
+.stop-card-info strong { display: block; font-size: var(--text-sm); overflow-wrap: break-word; color: var(--color-text); }
 .stop-card-info small { color: var(--color-text-muted); font-size: var(--text-xs); overflow-wrap: break-word; }
-.stop-access-fact { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-action); background: var(--color-action-surface); border: 1px solid var(--color-action-border); border-radius: var(--radius-pill); padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stop-access-fact.is-restricted { color: var(--color-warning); background: var(--color-surface-subtle); border-color: var(--color-warning); font-weight: var(--weight-semibold); }
+.stop-mangthit-badge, .stop-access-fact {
+  display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs);
+  color: var(--color-action); background: var(--color-action-surface); border-radius: var(--radius-pill);
+  padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.stop-access-fact.is-restricted { color: var(--color-warning); background: var(--color-surface-subtle); font-weight: var(--weight-semibold); }
 .scheduled-interval { display: block; margin-top: var(--space-2); color: var(--color-action); font-size: var(--text-xs); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .stop-card-actions { display: flex; gap: var(--space-1); }
-.stop-list { margin-bottom: var(--space-4); }
-.stop-card-actions button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-control); transition: background-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
+.stop-card-actions button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-control); }
 .stop-card-actions button:hover { background: var(--color-surface-subtle); }
-.stop-card-actions button:active { transform: scale(.94); transition-duration: var(--duration-instant); }
 .stop-card-actions button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.dark .picker-item:hover { background: var(--color-surface-raised); }
-.dark .stop-card { background: transparent; border-color: var(--color-border); }
-.dark .stop-card-actions button:hover { background: var(--color-surface-raised); }
-.dark .stop-card:hover { border-color: var(--color-border-strong); }
-.dark .route-leg-info, .dark .route-total { background: var(--color-surface-raised); }
+
+/* Unbox summary & action dock + remove redundant NHÌN NHANH eyebrow */
+:deep(.step-dot) { box-shadow: none !important; }
+:deep(.planner-summary) { background: transparent; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; padding: var(--space-4) 0; box-shadow: none; }
+:deep(.planner-summary__eyebrow) { display: none; }
+.planner-action-dock { background: transparent; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; padding: var(--space-4) 0 0; box-shadow: none; }
+.premium-empty-state { background: transparent; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; padding: var(--space-5) 0; box-shadow: none; }
+.btn-primary, :deep(.btn-primary), .btn-ghost, :deep(.btn-ghost), .btn-outline, :deep(.btn-outline) { background-image: none; box-shadow: none; }
+.btn-primary, :deep(.btn-primary) { background-color: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.btn-primary:hover:not(:disabled), :deep(.btn-primary:hover:not(:disabled)) { background-color: var(--color-action-hover); border-color: var(--color-action-hover); }
+
 .dark .builder-title, .dark .stop-time-input, .dark .stop-note-input { background: var(--color-surface-raised); border-color: var(--color-border); color: var(--color-text); }
 
-.smart-upgrade-callout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); box-shadow: none; }
-
-/* ── Mobile-first 3-step wizard stepper ── */
-.planner-wizard-nav { display: none; }
 @media (max-width: 900px) {
-  :deep(.planner-steps) { display: none; }
-  .planner-wizard-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin-bottom: var(--space-4); }
-  .pw-tab { min-width: 0; min-height: 44px; padding: var(--space-2) var(--space-1); border-radius: var(--radius-control); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1.25; text-align: center; cursor: pointer; box-shadow: none; transition: background-color var(--duration-fast) var(--ease-ui), color var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui), transform var(--duration-fast) var(--ease-ui); }
-  .pw-tab:hover { border-color: var(--color-action); color: var(--color-text); }
-  .pw-tab:active { transform: scale(0.97); }
-  .pw-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  .pw-tab.active { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); font-weight: var(--weight-bold); box-shadow: none; }
+  .planner-picker { position: static; max-height: none; border-inline-end: 0; padding-inline-end: 0; }
   .planner-layout { padding-bottom: var(--space-16); }
-  .planner-wizard-step-action { padding: var(--space-3) 0; flex-shrink: 0; }
+  .planner-wizard-step-action { padding: var(--space-3) 0; }
   .planner-wizard-step-action .btn-wizard-next { width: 100%; min-height: 44px; }
-  .planner-picker { position: static; max-height: none; }
-  .planner-picker .chip-row-spaced,
-  .planner-picker .search-row-spaced { flex-shrink: 0; }
   .picker-list { min-height: 240px; max-height: 55dvh; }
   .planner-layout[data-active-step="1"] .planner-builder { display: none; }
   .planner-layout[data-active-step="2"] .planner-picker, .planner-layout[data-active-step="3"] .planner-picker { display: none; }
 }
 
-/* ── Clean picker empty state surface ── */
-.premium-empty-state { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); padding: var(--space-6) var(--space-4); position: relative; overflow: hidden; box-shadow: none; }
-.premium-empty-state > * { position: relative; z-index: 1; }
-.dark .premium-empty-state { background: var(--color-surface); border-color: var(--color-border); }
-
-.planner-picker .search-row-spaced { padding: 0; border: 0; background: transparent; }
-.planner-picker .search-row-spaced input[type=search] { border: 1px solid var(--color-border); background: var(--color-surface); }
-.picker-item.adding { background: var(--color-action-surface-hover); }
-
-/* ── Move buttons: draggable affordance on hover ──────────── */
-.stop-card-actions button.move:hover { background: var(--color-surface-subtle); border-radius: var(--radius-control); }
-
-/* ── Save button: smooth deceleration feedback on save ─────── */
 .save-pulse { animation: save-pop .2s var(--ease-ui); }
 @keyframes save-pop { 0% { transform: scale(1); } 40% { transform: scale(.98); } 100% { transform: scale(1); } }
-
-/* ── Route loading: pulsing text while computing ──────────── */
 .route-loading { animation: route-loading-pulse 1.2s var(--ease-ui) infinite; }
 @keyframes route-loading-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .picker-item:hover, .picker-item:active, .picker-item.adding, .stop-card:hover { transform: none; }
   .save-pulse { animation: none; }
   .route-loading { animation: none; opacity: .75; }
 }

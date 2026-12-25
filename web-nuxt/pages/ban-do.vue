@@ -437,27 +437,30 @@ useSeoMeta({
   description: mapPageDesc,
   ogTitle: `Bản đồ du lịch | ${PROVINCE_CONFIG.identity.brandName}`,
   ogDescription: 'Khám phá vị trí và đối chiếu địa chỉ trên danh sách luôn khả dụng.',
-  ogImage: () => canonicalUrl('/icons/icon-512.png'),
+  ogImage: () => canonicalUrl('/img/og-default.jpg'),
   ogUrl: () => canonicalUrl('/ban-do'),
   twitterCard: 'summary_large_image',
 })
 
 useHead(() => {
   const pageUrl = canonicalUrl('/ban-do')
+  const jsonLdScript = import.meta.server
+    ? [{
+        key: 'site-website-jsonld',
+        type: 'application/ld+json' as const,
+        innerHTML: safeJsonLd({
+          ...buildMapPageSchemaGraph({
+            totalPins: mapPins.value.length,
+            description: mapPageDesc,
+            spatialBox: PROVINCE_CONFIG.bounds.spatialBox,
+          }),
+        }),
+      }]
+    : []
   return {
     meta: buildGeoMetaTags(),
     link: [{ rel: 'canonical', href: pageUrl }],
-    script: [{
-      key: 'site-website-jsonld',
-      type: 'application/ld+json',
-      innerHTML: safeJsonLd({
-        ...buildMapPageSchemaGraph({
-          totalPins: mapPins.value.length,
-          description: mapPageDesc,
-          spatialBox: PROVINCE_CONFIG.bounds.spatialBox,
-        }),
-      }),
-    }],
+    script: jsonLdScript,
   }
 })
 </script>

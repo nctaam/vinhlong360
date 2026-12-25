@@ -17,7 +17,7 @@
             <button
               v-for="m in 12" :key="m" type="button"
               class="stl-cell"
-              :class="['q-' + quarterOf(m).key, { 'is-now': m === month }]"
+              :class="{ 'is-now': m === month }"
               :aria-pressed="m === month"
               :aria-label="`Tháng ${m}, ${quarterOf(m).tag} (${countByMonth(m)} mục)`"
               :title="`Tháng ${m}: ${countByMonth(m)} mục`"
@@ -28,14 +28,10 @@
           </div>
         </div>
         <div class="season-picker-meta">
-          <div class="stl-legend">
-            <span v-for="q in QUARTER_LEGEND" :key="q.key" class="stl-legend-item">
-              <span class="stl-swatch" :class="'q-' + q.key" aria-hidden="true" />{{ q.tag }}
-            </span>
-          </div>
           <p class="catalog-result-count" aria-live="polite">
             Tháng {{ month }} · {{ seasonQuarter.tag }} · {{ inSeasonItems.length }} mục đang mùa
           </p>
+          <span class="season-tide-cue">{{ seasonalTideCue }}</span>
         </div>
       </div>
     </section>
@@ -48,9 +44,8 @@
     <SkeletonGrid v-if="!data && !fetchError" :count="12" />
 
     <!-- Peak highlights (honor row) -->
-    <section ref="resultsSection" v-if="peakItems.length" class="block band season-band">
+    <section ref="resultsSection" v-if="peakItems.length" class="block season-band">
       <div class="seasonal-banner peak-banner">
-        <span class="seasonal-banner-icon" aria-hidden="true"><IconLine name="flame" /></span>
         <div>
           <h2 class="seasonal-banner-title">Cao điểm tháng {{ month }}</h2>
           <p>Các địa điểm và đặc sản đang vào mùa chính trong tháng.</p>
@@ -70,7 +65,7 @@
     <!-- Type sections -->
     <template v-for="(cat, ci) in typeSections" :key="cat.type">
       <div v-if="ci > 0" class="type-section-divider" aria-hidden="true" />
-      <section :class="['block', { band: ci % 2 === 0, 'season-band': ci % 2 === 0 }]">
+      <section class="block season-band">
         <div class="section-head">
           <h2>{{ cat.label }}</h2>
           <span class="see-all-count">{{ cat.items.length }} mục</span>
@@ -88,43 +83,30 @@
       </section>
     </template>
 
-    <!-- Per-type empty states (when data is loaded but a wedge type has nothing this month) -->
-    <section v-if="data && emptyTypes.length" class="block">
-      <div class="empty-type-grid">
-        <div v-for="t in emptyTypes" :key="t.type" class="empty-type-card">
-          <span class="empty-type-icon" aria-hidden="true"><IconLine :name="t.icon" /></span>
-          <strong>Chưa có {{ t.label.toLowerCase() }} vào mùa tháng {{ month }}</strong>
-          <p>Dữ liệu đang được cập nhật. Thử chọn tháng khác để tìm mục phù hợp.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- B2B callout (§1.4: liên hệ/hỏi-giá only, no order form) -->
     <aside class="b2b-callout">
-      <span class="b2b-callout-icon" aria-hidden="true"><IconLine name="users" /></span>
       <div class="b2b-callout-text">
-        Cần <strong>mua sỉ nông sản theo mùa</strong> hoặc kết nối HTX / nhà vườn?
-        Liên hệ trực tiếp cơ sở ở mỗi mục.
+        Cần <strong>mua sỉ nông sản theo mùa</strong> hoặc kết nối HTX, nhà vườn? Liên hệ trực tiếp cơ sở ở mỗi mục.
       </div>
       <NuxtLink to="/lien-he" class="b2b-callout-link">Gửi yêu cầu <IconLine name="arrow-right" class="b2b-arrow" aria-hidden="true" /></NuxtLink>
     </aside>
 
     <!-- Editorial -->
     <section v-once class="page-article">
-      <div class="sediment-head"><h2>Khí hậu Vĩnh Long và du lịch theo mùa</h2></div>
+      <h2>Khí hậu Vĩnh Long và du lịch theo mùa</h2>
       <p>Vùng đồng bằng sông Cửu Long có khí hậu nhiệt đới gió mùa với hai mùa rõ rệt. <strong>Mùa khô</strong> (tháng 12-4) trời nắng ấm, ít mưa, nhiệt độ 25-32°C, rất thuận tiện để đi lại, đạp xe xuyên vườn và tham quan làng nghề. <strong>Mùa mưa</strong> (tháng 5-11) có những cơn mưa rào buổi chiều nhưng sáng thường nắng đẹp, và đây là mùa trái cây rộ nhất.</p>
 
-      <div class="sediment-head"><h2>Mùa nước nổi và đặc sản theo mùa</h2></div>
+      <h2>Mùa nước nổi và đặc sản theo mùa</h2>
       <p>Từ tháng 8 đến tháng 11, nước từ thượng nguồn Mekong đổ về làm mực nước sông dâng cao, tràn vào đồng ruộng. Đây là quy luật tự nhiên mang phù sa màu mỡ cho vụ lúa kế tiếp. Mùa nước nổi đem về nhiều đặc sản mùa vụ riêng có: cá linh non kho mía, bông điên điển xào tỏi, lẩu mắm bông súng, chuột đồng quay lu.</p>
       <p>Đi xuồng giữa vùng đồng nước, hái bông điên điển nở vàng hay tát mương bắt cá là hoạt động chỉ có trong vài tháng ngắn ngủi mỗi năm tại vùng đồng bằng sông nước.</p>
 
-      <div class="sediment-head"><h2>Lịch mùa vụ 12 tháng</h2></div>
+      <h2>Lịch mùa vụ 12 tháng</h2>
       <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 5–7:</strong> Cao điểm trái cây với sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
     </section>
 
     <!-- Full grid -->
     <section v-if="remainingRanked.length" class="block">
-      <div class="sediment-head"><h2>Tất cả đang mùa</h2></div>
+      <h2>Tất cả đang mùa</h2>
       <div class="grid">
         <div
           v-for="(e, i) in visibleRanked" :key="e.id"
@@ -168,12 +150,6 @@ const TYPE_DESC: Record<string, string> = {
   product: 'Trái cây, nông sản chính vụ tươi ngon, giá hợp lý.',
   dish: 'Món ăn theo mùa với nguyên liệu tươi ngon nhất trong năm.',
 }
-const TYPE_EYEBROW: Record<string, string> = {
-  experience: 'Trải nghiệm',
-  product: 'Nông sản',
-  dish: 'Ẩm thực',
-}
-const SEASON_ICONS = ['droplet', 'leaf', 'leaf', 'sprout', 'sprout', 'sun', 'sun', 'sun', 'fruit', 'fruit', 'droplet', 'droplet']
 </script>
 
 <script setup lang="ts">
@@ -209,11 +185,6 @@ watch(month, (m) => {
   nextTick(() => resultsSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 })
 
-const seasonIcon = computed(() => SEASON_ICONS[month.value - 1] || 'calendar')
-
-/* Mekong quarters → mood label + note (evocative, not factual claims).
-   Extracted to a pure fn so both the hero ring (current month) and the
-   season-timeline band (all 12 months) share one source of truth. */
 function quarterOf(m: number) {
   if (m === 12) return { key: 'spring', tag: 'mùa khô mát mẻ', note: 'Mùa khô trở lại, bưởi Năm Roi chín vàng và thời tiết mát mẻ nhất năm.' }
   if (m >= 1 && m <= 3) return { key: 'spring', tag: 'mùa xuân miệt vườn', note: 'Tiết trời mát mẻ, hợp đạp xe nhà vườn và chèo xuồng sông nước.' }
@@ -224,27 +195,20 @@ function quarterOf(m: number) {
 }
 const seasonQuarter = computed(() => quarterOf(month.value))
 
-/* Legend for the season-timeline band — one entry per distinct quarter key,
-   in calendar order (T1 first). Static: quarter boundaries don't change. */
-const QUARTER_LEGEND = [1, 4, 6, 9, 11].map(m => quarterOf(m))
-
 const heroSubtitle = computed(() =>
   `Gợi ý trải nghiệm, đặc sản và món ăn đúng mùa trong tháng ${month.value} tại Vĩnh Long.`,
 )
-
-/* Month color tone for the picker accent (green growing / blue water). */
-function monthTone(m: number) {
-  if (m >= 1 && m <= 3) return 'var(--color-material-leaf)'        // mát mẻ / sinh trưởng
-  if (m >= 4 && m <= 8) return 'var(--color-material-amber)'       // nắng / chính vụ
-  return 'var(--color-material-river)'                             // nước nổi
-}
 
 const { data, error: fetchError } = await useAsyncData('season-entities', () =>
   apiFetch<{ entities: Entity[]; total: number }>(`/api/entities?type=${WEDGE_TYPES.join(',')}&fields=card&limit=500`),
   {
     transform: (res) => ({
       total: Number(res?.total || 0),
-      entities: Array.isArray(res?.entities) ? res.entities.map(trimSeasonEntity) : [],
+      entities: Array.isArray(res?.entities)
+        ? res.entities
+            .filter(e => Array.isArray(e?.season?.months) && e.season.months.length > 0)
+            .map(trimSeasonEntity)
+        : [],
     }),
   },
 )
@@ -268,20 +232,8 @@ const ranked = computed(() =>
 const PAGE_SIZE = 24
 const visibleCount = ref(PAGE_SIZE)
 const inSeasonItems = computed(() => wedge.value.filter((e: Entity) => isInSeason(e)))
-const allPeakItems = computed(() => wedge.value.filter((e: Entity) => isPeak(e)))
-const peakCount = computed(() => allPeakItems.value.length)
-const peakItems = computed(() => allPeakItems.value.slice(0, 4))
+const peakItems = computed(() => wedge.value.filter((e: Entity) => isPeak(e)).slice(0, 4))
 const peakIds = computed(() => new Set(peakItems.value.map((e: Entity) => e.id)))
-
-const typeStats = computed(() =>
-  WEDGE_TYPES
-    .map(t => ({
-      type: t,
-      label: TYPE_META[t]?.label || t,
-      count: inSeasonItems.value.filter((e: Entity) => e.type === t).length,
-    }))
-    .filter(s => s.count > 0)
-)
 
 const typeSections = computed(() =>
   WEDGE_TYPES
@@ -289,7 +241,6 @@ const typeSections = computed(() =>
       type: t,
       icon: TYPE_META[t]?.icon || 'sprout',
       label: TYPE_META[t]?.label || t,
-      eyebrow: TYPE_EYEBROW[t] || TYPE_META[t]?.label || t,
       desc: TYPE_DESC[t] || '',
       items: ranked.value.filter((e: Entity) => e.type === t && !peakIds.value.has(e.id)),
     }))
@@ -305,17 +256,6 @@ const featuredSeasonIds = computed(() => {
 })
 const remainingRanked = computed(() => ranked.value.filter((e: Entity) => !featuredSeasonIds.value.has(e.id)))
 const visibleRanked = computed(() => remainingRanked.value.slice(0, visibleCount.value))
-
-/* Designed empty-per-type: wedge types that have nothing in season this month. */
-const emptyTypes = computed(() =>
-  WEDGE_TYPES
-    .filter(t => ranked.value.filter((e: Entity) => e.type === t).length === 0)
-    .map(t => ({
-      type: t,
-      icon: TYPE_META[t]?.icon || 'sprout',
-      label: TYPE_META[t]?.label || t,
-    }))
-)
 
 const monthCountMap = computed(() => {
   const counts = new Map<number, number>()
@@ -379,311 +319,86 @@ useHead(() => {
 </script>
 
 <style scoped>
-.season-tide-wrap { margin-top: var(--space-2); max-width: 100%; }
-
-.season-moment-text strong {
-  display: block;
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  color: var(--ink);
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-.season-moment-text strong em { font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); color: var(--color-brand); }
-.season-moment-text p {
-  margin: var(--space-1) 0 0;
-  font-size: var(--text-sm);
-  color: var(--muted);
-  line-height: var(--leading-relaxed);
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-
-.season-tide-wrap {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
+/* DESIGN.md v8.0 Editorial Seasonal Almanac — single accent (--color-action), open hairlines */
+.season-tide-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); max-width: 100%; }
 
 .pull-quote {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.8rem);
-  line-height: var(--leading-snug);
-  color: var(--ink);
-  border-left: 3px solid var(--alluvial-gold);
-  padding: var(--space-2) 0 var(--space-2) var(--space-4);
-  margin: var(--space-editorial, 2rem) 0;
-  background: transparent;
-  border-radius: 0;
+  font-family: var(--font-editorial); font-style: italic;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.8rem); line-height: var(--leading-snug);
+  color: var(--ink); border-left: 3px solid var(--alluvial-gold);
+  padding: var(--space-2) 0 var(--space-2) var(--space-4); margin: var(--space-editorial, 2rem) 0;
 }
-
-.pull-quote cite {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-style: normal;
-  color: var(--muted);
-  margin-top: var(--space-2);
-}
-
 .season-tide-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin-top: var(--space-2);
-  padding: 0.2rem var(--space-2);
-  border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--color-material-river) 12%, transparent);
-  color: var(--color-material-river);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-medium);
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 2px var(--space-2); border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--color-material-river) 10%, transparent);
+  color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-medium);
 }
 
-/* Hero retinting per quarter (§1.2) — scrubbing the ring changes the whole
-   hero's color temperature, not just an emoji. Cross-fades via `transition`
-   on `background` so a month change reads as a 400–600ms wash, not a pop.
-   Layers on top of catalog.css's base .cat-season gradient (not replacing
-   the shared component — additive override scoped to this page). */
-/* Clean solid opaque hero surface across all seasons (DESIGN.md v3.6) */
-.catalog-hero.cat-season {
-  position: relative;
-  background: var(--color-surface);
-  background-image: none;
+.season-picker-bar { display: flex; flex-direction: column; gap: var(--space-2); }
+.season-picker-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.season-timeline--top { margin: 0; overflow-x: auto; scrollbar-width: thin; }
+.stl-track { display: grid; grid-template-columns: repeat(12, minmax(44px, 1fr)); gap: var(--space-1); }
+.stl-cell {
+  position: relative; height: 44px; min-height: 44px; min-width: 44px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+  font-size: var(--text-xs); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums;
+  transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out), color .2s var(--ease-out);
 }
+.stl-cell::before { content: ""; position: absolute; top: 50%; left: 50%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); }
+.stl-cell:hover { border-color: var(--color-action); color: var(--color-action); }
+.stl-cell:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.stl-cell.is-now { background: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); }
+.stl-m { color: inherit; }
 
-/* Section eyebrow + dividers */
-.section-eyebrow {
-  font-size: var(--text-xs); font-weight: var(--weight-semibold);
-  text-transform: uppercase; letter-spacing: var(--tracking-caps);
-  color: var(--muted); margin-bottom: var(--space-1);
+.type-section-divider { height: 1px; margin: var(--space-6) 0; background: var(--color-border); }
+.season-band { padding-block: var(--space-4); margin-block: var(--space-2); background: transparent; border: 0; }
+.peak-banner {
+  background: transparent; border: 0; border-bottom: 1px solid var(--color-border);
+  border-radius: 0; padding: 0 0 var(--space-3); margin: 0 0 var(--space-4); box-shadow: none;
 }
-.type-section-divider {
-  height: .5px; margin: var(--space-8) 0;
-  background: linear-gradient(to right, transparent, var(--line), transparent);
-}
+.peak-banner h2 { margin: 0 0 var(--space-1); font-family: var(--font-editorial); font-weight: 500; }
+.peak-banner p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
 
-/* Signature: compact seasonal band & non-overlapping inline badge */
-.season-band { padding-block: var(--space-5); margin-block: var(--space-4); }
-.peak-banner { position: relative; margin-top: 0; }
-.peak-banner::after {
-  content: ''; position: absolute; inset: -1px; border-radius: inherit;
-  background: radial-gradient(circle at 50% 0%, rgba(var(--color-brand-rgb), .08), transparent 80%);
-  z-index: -1; pointer-events: none;
-}
 @media (min-width: 769px) {
   .season-shelf-row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-4);
-    overflow: visible;
-    padding-inline: 0;
-    mask-image: none;
-    -webkit-mask-image: none;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4);
+    overflow: visible; padding-inline: 0; mask-image: none; -webkit-mask-image: none;
   }
   .season-shelf-row > * { flex: initial; }
 }
-/* Stagger on month change / reveal */
 .season-item { position: relative; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
-.season-item-head { display: flex; align-items: center; min-height: 22px; }
-.scroll-row > .season-item,
-.grid > .season-item { animation: seasonItemIn .5s var(--ease-out-expo) both; }
-@keyframes seasonItemIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Badges — inline pill above card so it never collides with EntityCard .card-tag */
-.season-badge {
-  position: static;
-  display: inline-flex;
-  align-items: center;
-  background: var(--color-surface-subtle);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  font-size: var(--text-2xs); font-weight: var(--weight-semibold);
-  white-space: nowrap;
-  padding: 2px var(--space-2); border-radius: var(--radius-pill, 999px);
-}
-.season-badge.peak {
-  background: var(--color-action);
-  color: var(--color-on-action); border-color: var(--color-action); font-weight: var(--weight-semibold);
-}
-
-/* Per-type empty states — Open Architectural Hairline Ledger */
-.empty-type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
-.empty-type-card {
-  text-align: left; padding: var(--space-4) 0;
-  background: transparent;
-  border: 0;
-  border-block: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-}
-.empty-type-icon { display: block; font-size: 1.5rem; margin-bottom: var(--space-2); opacity: .85; }
-.empty-type-card strong { display: block; font-family: var(--font-editorial); font-size: var(--text-base); color: var(--ink); }
-.empty-type-card p { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--muted); line-height: var(--leading-relaxed); }
-
-/* B2B callout (§1.4: contact only, no order form — Open Architectural Strip) */
-.b2b-callout {
-  display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4);
-  align-items: center; position: relative; overflow: visible;
-  background: transparent;
-  border: 0;
-  border-block: 1px solid var(--line);
-  border-inline-start: 2px solid var(--color-brand);
-  box-shadow: none;
-  border-radius: 0; padding: var(--space-4) 0 var(--space-4) var(--space-4);
-  margin: var(--space-6) 0;
-  transition: border-color .3s var(--ease-out);
-}
-.b2b-callout:hover {
-  border-inline-start-color: var(--alluvial-gold);
-  box-shadow: none;
-}
-.b2b-callout-icon { font-size: 1.5rem; flex-shrink: 0; }
-.b2b-callout-text { font-size: var(--text-sm); line-height: var(--leading-relaxed); }
-.b2b-callout-text strong { font-family: var(--font-editorial); color: var(--color-brand); }
-.b2b-callout-link {
-  display: inline-flex; align-items: center; gap: var(--space-1);
-  padding: var(--space-2) var(--space-3); border-radius: var(--radius-control);
-  background: var(--color-action); color: var(--color-on-action);
-  font-weight: var(--weight-semibold); font-size: var(--text-sm); white-space: nowrap;
-  min-height: 44px; transition: background .3s var(--ease-out), transform .3s var(--ease-out);
-}
-.b2b-callout-link:hover { background: var(--color-action-hover); transform: translateX(2px); }
-.b2b-callout-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.b2b-arrow {
-  display: inline-block;
-  margin-left: var(--space-1);
-  font-size: .95rem;
-  transition: transform var(--duration-fast) var(--ease-out-expo);
-}
-.b2b-callout-link:hover .b2b-arrow {
-  transform: translateX(3px);
-}
-.season-when-icon {
-  margin-right: 4px;
-  vertical-align: -0.1em;
-}
-
-.see-all-count { font-size: var(--text-sm); color: var(--muted); }
-
-/* ── Season article wrapper + timeline caption ──
-   catalog.css's `.page-article h2:first-child { margin-top: 0 }` no longer
-   matches once the first heading is wrapped in a .sediment-head div (the
-   div, not the h2, is now the first-child) — restore the zero-top-margin
-   here so wrapping the heading doesn't reintroduce a stray top gap. */
-.page-article > .sediment-head:first-child h2 { margin-top: 0; }
-.timeline-caption { color: var(--muted); font-size: var(--text-sm); margin-top: calc(-1 * var(--space-2)); }
+.see-all-count { font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .season-almanac-summary { margin-top: var(--space-4); }
 
-/* ── Season timeline — Lịch mùa vụ 12 tháng (§1.3) ──
-   A single horizontal bar spanning Jan→Dec, colored by quarter, with the
-   current month as a live marker. Linear echo of the ring's logic — a
-   second, calmer instrument (no looping motion of its own; the only
-   "live" cue is the static is-now ring, matching the ring's restraint). ── */
-.season-picker-bar { display: flex; flex-direction: column; gap: var(--space-2); }
-.season-picker-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
-.season-timeline { margin: var(--space-5) 0 var(--space-2); }
-.season-timeline--top { margin: 0; overflow-x: auto; scrollbar-width: thin; }
-.stl-track {
-  display: grid; grid-template-columns: repeat(12, minmax(44px, 1fr)); gap: 3px;
-  border-radius: var(--radius-control); overflow: hidden;
-}
-.stl-cell {
-  position: relative; height: 44px; border: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; padding: 0;
-  color: var(--ink); font-size: var(--text-2xs); font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-  min-height: 44px; min-width: 44px;
-  transition: filter .2s var(--ease-out), transform .2s var(--ease-out-expo);
-}
-.stl-cell::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  min-width: 44px;
-  min-height: 44px;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-}
-.stl-cell.q-spring  { background: var(--color-material-leaf); }
-.stl-cell.q-bloom   { background: color-mix(in srgb, var(--color-material-amber) 60%, var(--color-material-leaf)); }
-.stl-cell.q-summer  { background: var(--color-material-amber); }
-.stl-cell.q-harvest { background: color-mix(in srgb, var(--color-material-amber) 55%, var(--color-material-river)); }
-.stl-cell.q-flood   { background: var(--color-material-river); }
-.stl-cell:hover { filter: brightness(1.12); transform: translateY(-2px); }
-.stl-cell:focus-visible { outline: 2px solid var(--card); outline-offset: -3px; z-index: 1; }
-/* Current-month marker: a static ring, not a pulsing glow (one ambient/
-   viewport is already spent on the hero ring — this stays calm, per the
-   §3 golden rule). */
-.stl-cell.is-now { box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 4px rgba(var(--black-rgb), .25); }
-/* Nhãn tháng có NỀN RIÊNG thay vì nằm thẳng trên màu quý. */
-.stl-m { background: var(--card); color: var(--ink); border-radius: var(--radius-control); padding: 0 var(--space-1); }
-.stl-cell.is-now .stl-m { font-weight: var(--weight-extrabold); }
-.stl-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: 0; }
-.stl-legend-item { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--muted); }
-.stl-swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
-.stl-swatch.q-spring  { background: var(--color-material-leaf); }
-.stl-swatch.q-bloom   { background: color-mix(in srgb, var(--color-material-amber) 60%, var(--color-material-leaf)); }
-.stl-swatch.q-summer  { background: var(--color-material-amber); }
-.stl-swatch.q-harvest { background: color-mix(in srgb, var(--color-material-amber) 55%, var(--color-material-river)); }
-.stl-swatch.q-flood   { background: var(--color-material-river); }
+/* Per-type empty states — Open Architectural Hairline Ledger */
 
-/* ── Dark mode ─────────────────────────────── */
-.dark .season-moment { border-top-color: rgba(var(--white-rgb), .1); }
-.dark .season-ring { box-shadow: inset 0 0 0 1px rgba(var(--white-rgb), .12); }
-.dark .season-badge {
-  background: linear-gradient(135deg, rgba(var(--black-rgb), .72), rgba(var(--black-rgb), .82));
-  color: var(--text-on-dark, var(--white));
-  box-shadow: 0 1px 3px rgba(var(--black-rgb), .5), inset 0 1px 0 rgba(var(--white-rgb), .06);
+/* B2B callout (§1.4: contact only, no order form — open 1px hairline row) */
+.b2b-callout {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+  background: transparent; border: 0; border-block: 1px solid var(--color-border); border-radius: 0;
+  padding: var(--space-4) 0; margin: var(--space-6) 0; box-shadow: none;
 }
-.dark .season-badge.peak {
-  background: var(--color-action);
-  color: var(--color-on-action);
-  box-shadow: 0 1px 3px rgba(var(--color-action-rgb), .6), 0 0 12px rgba(var(--color-action-rgb), .25);
+.b2b-callout-text { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-text); flex: 1 1 280px; }
+.b2b-callout-text strong { font-family: var(--font-editorial); color: var(--color-text); }
+.b2b-callout-link {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-control);
+  background: var(--color-action); color: var(--color-on-action);
+  font-weight: var(--weight-semibold); font-size: var(--text-sm); white-space: nowrap;
+  transition: background-color .2s var(--ease-out);
 }
-.dark .month-grid .quick-pick:not(.active) { background: var(--bg-alt); border-color: var(--line); }
-.dark .month-grid .quick-pick.active {
-  background: var(--color-action-surface);
-  border-color: var(--color-action);
-  color: var(--ink);
-}
-.dark .month-grid .quick-pick:hover { border-color: rgba(var(--white-rgb), .15); }
-.dark .stl-cell.is-now { box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 4px rgba(var(--black-rgb), .4); }
+.b2b-callout-link:hover { background: var(--color-action-hover); }
+.b2b-callout-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.b2b-arrow { display: inline-block; margin-left: var(--space-1); font-size: .95rem; }
 
-/* ── Responsive ────────────────────────────── */
-@media (max-width: 700px) {
-  .season-moment { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); }
-}
 @media (max-width: 640px) {
-  .month-grid { grid-template-columns: repeat(3, 1fr); }
-  .month-grid .quick-pick { padding: var(--space-5) var(--space-2); min-height: 48px; }
-  .b2b-callout { grid-template-columns: auto 1fr; }
-  .b2b-callout-link { grid-column: 1 / -1; justify-content: center; }
-  .stl-cell { font-size: var(--text-2xs, 11px); min-height: 44px; min-width: 44px; }
-  .stl-cell::before { min-width: 44px; min-height: 44px; }
-  .stl-legend { gap: var(--space-1) var(--space-3); }
-}
-@media (max-width: 480px) {
-  .season-moment { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); justify-items: start; }
-  .season-badge { font-size: var(--text-2xs); padding: 2px var(--space-2); top: var(--space-1); left: var(--space-1); }
+  .b2b-callout-link { width: 100%; justify-content: center; }
   .stl-track { gap: 2px; }
 }
-
-/* ── Reduced motion ────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .catalog-hero-icon { animation: none; }
-  .peak-banner .seasonal-banner-icon { animation: none; }
-  .scroll-row > .season-item,
-  .grid > .season-item { animation: none; }
-  .season-item:hover .season-badge.peak { transform: none; }
-  .b2b-callout-link { transition: none; }
-  .b2b-callout-link:hover { transform: none; }
-  .catalog-hero.cat-season { transition: none; }
-  .ring-notch-tick { transition: none; }
-  .stl-cell { transition: none; }
-  .stl-cell:hover { transform: none; }
+  .stl-cell, .b2b-callout-link { transition: none; }
 }
 </style>

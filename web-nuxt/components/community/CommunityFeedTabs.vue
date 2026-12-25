@@ -1,6 +1,6 @@
 <template>
   <div class="threads-filter-wrapper">
-    <!-- Main tabs -->
+    <!-- Tier 1: Feed tabs + compact inline search + guest compose CTA (1 row on desktop) -->
     <div class="threads-filter-bar">
       <div class="threads-filter" role="tablist" aria-label="Bộ lọc bảng tin" @keydown="$emit('tab-keydown', $event)">
         <button
@@ -8,8 +8,8 @@
           :key="tab.key"
           type="button"
           role="tab"
-          :class="['threads-tab', { active: activeTab === tab.key }]"
-          :aria-selected="activeTab === tab.key"
+          :class="['threads-tab', { active: !searchMode && activeTab === tab.key }]"
+          :aria-selected="!searchMode && activeTab === tab.key"
           :tabindex="activeTab === tab.key ? 0 : -1"
           :data-tab="tab.key"
           @click="$emit('select-tab', tab.key)"
@@ -17,21 +17,64 @@
           <svg v-if="tab.key === 'bookmarks'" class="icon-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>{{ tab.label }}
         </button>
       </div>
-      <button type="button" class="threads-refresh" :disabled="loading" aria-label="Tải lại bảng tin" @click="$emit('refresh')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="{ spinning: loading }"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-      </button>
+
+      <div class="threads-toolbar-right">
+        <div class="threads-inline-search" role="search">
+          <button
+            type="button"
+            class="tis-submit"
+            aria-label="Tìm bài viết"
+            @click="$emit('search')"
+          >
+            <IconLine name="search" aria-hidden="true" />
+          </button>
+          <input
+            :value="searchValue"
+            class="tis-input"
+            type="search"
+            enterkeyhint="search"
+            maxlength="100"
+            placeholder="Tìm bài viết…"
+            aria-label="Tìm bài viết trong cộng đồng"
+            @input="$emit('update:searchValue', ($event.target as HTMLInputElement).value)"
+            @keyup.enter="$emit('search')"
+          />
+          <button
+            v-if="searchMode || searchValue"
+            type="button"
+            class="tis-clear"
+            aria-label="Xóa tìm kiếm"
+            @click="$emit('clear-search')"
+          >
+            <IconLine name="x" aria-hidden="true" />
+          </button>
+        </div>
+
+        <button
+          v-if="showGuestLogin"
+          type="button"
+          class="btn btn-outline btn-sm threads-guest-cta"
+          @click="$emit('login')"
+        >
+          Đăng nhập để viết bài
+        </button>
+
+        <button type="button" class="threads-refresh" :disabled="loading" aria-label="Tải lại bảng tin" @click="$emit('refresh')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="{ spinning: loading }"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
     </div>
 
     <slot name="discovery" />
 
     <!-- Đang lọc theo hashtag -->
-    <div v-if="activeTag" class="tag-banner" role="status">
+    <div v-if="activeTag && !searchMode" class="tag-banner" role="status">
       <span>Đang xem <strong>#{{ activeTag }}</strong></span>
       <button type="button" class="tag-clear" @click="$emit('clear-tag')"><IconLine name="x" /> Bỏ lọc</button>
     </div>
 
-    <!-- Post type filter (only for feed tabs, not bookmarks) -->
-    <div v-if="activeTab !== 'bookmarks'" class="type-filter-row" role="tablist" aria-label="Lọc loại bài viết" @keydown="$emit('type-keydown', $event)">
+    <!-- Tier 2: Post type filter (1 compact row below hairline) -->
+    <div v-if="!searchMode && activeTab !== 'bookmarks'" class="type-filter-row" role="tablist" aria-label="Lọc loại bài viết" @keydown="$emit('type-keydown', $event)">
       <button
         v-for="pt in filterTypeOptions"
         :key="pt.value || 'all'"
@@ -63,14 +106,21 @@ export interface FilterTypeOption {
   icon?: string
 }
 
-defineProps<{
+withDefaults(defineProps<{
   visibleFeedTabs: FeedTabItem[]
   activeTab: FeedTab
   loading: boolean
   activeTag: string
   filterType: PostTypeValue
   filterTypeOptions: FilterTypeOption[]
-}>()
+  searchValue?: string
+  searchMode?: boolean
+  showGuestLogin?: boolean
+}>(), {
+  searchValue: '',
+  searchMode: false,
+  showGuestLogin: false,
+})
 
 defineEmits<{
   (e: 'select-tab', tab: FeedTab): void
@@ -79,30 +129,37 @@ defineEmits<{
   (e: 'select-type', type: PostTypeValue): void
   (e: 'tab-keydown', event: KeyboardEvent): void
   (e: 'type-keydown', event: KeyboardEvent): void
+  (e: 'update:searchValue', val: string): void
+  (e: 'search'): void
+  (e: 'clear-search'): void
+  (e: 'login'): void
 }>()
 </script>
 
 <style scoped>
 .threads-filter-bar {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
   border-bottom: 1px solid var(--color-border);
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
   margin-bottom: var(--space-2);
   position: sticky;
   top: 78px;
   z-index: var(--z-sticky);
-  background: transparent;
+  background: var(--color-canvas);
 }
 .threads-filter {
   display: flex;
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
+  gap: var(--space-1);
 }
 .threads-tab {
-  flex: 1;
+  flex: 0 0 auto;
   text-align: center;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-3);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
@@ -111,6 +168,7 @@ defineEmits<{
   color: var(--muted);
   cursor: pointer;
   min-height: 44px;
+  white-space: nowrap;
   transition: color .25s var(--ease-out);
   position: relative;
 }
@@ -118,8 +176,8 @@ defineEmits<{
   content: '';
   position: absolute;
   bottom: -1px;
-  left: 20%;
-  right: 20%;
+  left: 12%;
+  right: 12%;
   height: 2px;
   background: var(--ink);
   border-radius: 1px;
@@ -146,6 +204,74 @@ defineEmits<{
 .dark .threads-tab.active {
   color: var(--ink);
 }
+
+.threads-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.threads-inline-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 1 1 180px;
+  max-width: 240px;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-ui);
+}
+.threads-inline-search:focus-within {
+  border-color: var(--color-action);
+}
+.tis-submit,
+.tis-clear {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.tis-submit:hover,
+.tis-clear:hover {
+  color: var(--color-text);
+}
+.tis-submit:focus-visible,
+.tis-clear:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-control);
+}
+.tis-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  padding: var(--space-1) 0;
+  outline: none;
+}
+.tis-input::placeholder {
+  color: var(--color-text-muted);
+}
+.threads-guest-cta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 44px;
+}
+
 .threads-refresh {
   flex-shrink: 0;
   width: 44px;
@@ -180,12 +306,11 @@ defineEmits<{
   }
 }
 
-/* ── Type filter ── */
+/* ── Type filter (Tier 2) ── */
 .type-filter-row {
   display: flex;
   gap: var(--space-2);
-  padding: var(--space-3) 0;
-  margin-top: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -196,10 +321,10 @@ defineEmits<{
 .chip-filter {
   font-size: var(--text-xs);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-full);
-  border: .5px solid var(--line);
-  background: var(--card);
-  color: var(--muted);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
   cursor: pointer;
   white-space: nowrap;
   min-height: 44px;
@@ -209,8 +334,8 @@ defineEmits<{
   transition: background .2s, color .2s, border-color .2s, transform .25s var(--ease-out-expo);
 }
 .chip-filter:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--color-text);
+  color: var(--color-text);
 }
 .chip-filter:active {
   transform: scale(.95);
@@ -221,9 +346,9 @@ defineEmits<{
   outline-offset: 2px;
 }
 .chip-filter.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  border-color: var(--color-action);
   font-weight: var(--weight-semibold);
 }
 
@@ -234,18 +359,18 @@ defineEmits<{
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background: var(--bg-alt);
-  border: .5px solid var(--line);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   margin-top: var(--space-2);
   font-size: var(--text-xs);
-  color: var(--ink);
+  color: var(--color-text);
 }
 .tag-clear {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--muted);
+  color: var(--color-text-muted);
   font-size: var(--text-xs);
   display: inline-flex;
   align-items: center;
@@ -256,21 +381,29 @@ defineEmits<{
   transition: color .2s, background .2s;
 }
 .tag-clear:hover {
-  color: var(--ink);
+  color: var(--color-text);
   background: var(--overlay-subtle);
 }
 
-.dark .chip-filter {
-  background: var(--bg-alt);
-  border-color: var(--line);
-}
-.dark .chip-filter.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-}
-.dark .threads-filter-bar {
-  background: transparent;
+@media (max-width: 720px) {
+  .threads-filter-bar {
+    flex-wrap: wrap;
+    padding-bottom: var(--space-2);
+    gap: var(--space-2);
+  }
+  .threads-filter {
+    flex: 1 1 100%;
+  }
+  .threads-toolbar-right {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .threads-inline-search {
+    max-width: none;
+  }
+  .tis-input {
+    font-size: var(--text-base);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

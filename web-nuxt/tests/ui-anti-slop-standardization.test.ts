@@ -645,8 +645,8 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(readWeb('components/planner/PlannerSteps.vue')).toContain('<button type="button" class="planner-step-btn"')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).toContain('min-height: var(--touch-min, 44px)')
     expect(readWeb('components/planner/PlannerSmartStudio.vue')).not.toContain('min-height: 36px')
-    expect(readWeb('pages/da-luu.vue')).toContain('.sugg-clay { background: transparent;')
-    expect(readWeb('pages/da-luu.vue')).toContain('.sugg-leaf { background: transparent;')
+    expect(readWeb('pages/da-luu.vue')).not.toContain('.sugg-clay')
+    expect(readWeb('pages/da-luu.vue')).not.toContain('.sugg-leaf')
     expect(readWeb('pages/tai-khoan.vue')).toContain(':heading-level="1"')
     expect(readWeb('error.vue')).toContain('.error-search-input:focus-visible')
     expect(readWeb('error.vue')).toContain('color: var(--color-on-action);')
@@ -828,7 +828,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(routes).toContain('<li\n                  v-for="(stop, idx) in previewRoute.stops"\n                  :key="idx"\n                  class="preview-rail-li"')
     expect(routes).not.toContain('.route-meta {')
     expect(routes).toContain('.route-header .route-name {')
-    expect(routes).toContain('.route-header.area-ben-tre { border-block-start-color: var(--color-material-leaf); }')
+    expect(routes).not.toContain('.route-header.area-ben-tre')
     expect(routes).toContain('max-height: 95dvh;')
 
     // 3. Stage 17 dead CSS, prohibited generic aria-label, geometry, quotes & inputmode fixes
@@ -1847,7 +1847,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
     const tuyenDuong = readWeb('pages/tuyen-duong.vue')
     expect(tuyenDuong).not.toContain('border-block-start-color: var(--cat-experience)')
-    expect(tuyenDuong).toContain('border-block-start-color: var(--color-material-clay)')
+    expect(tuyenDuong).toContain('border-block-end: 1px solid var(--color-border)')
 
     expect(readWeb('assets/css/legal.css')).toContain('align-items: stretch; text-align: left;')
     expect(readWeb('components/Breadcrumb.vue')).not.toContain('border-bottom: .5px solid var(--line);')

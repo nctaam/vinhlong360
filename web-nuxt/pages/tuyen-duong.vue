@@ -15,7 +15,7 @@
           <button type="button"
             v-for="(meta, key) in CURRENT_AREA_META"
             :key="key"
-            :class="['chip', 'chip-area', `area-${key}`, { active: areaFilter === key }]"
+            :class="['chip', { active: areaFilter === key }]"
             :aria-pressed="areaFilter === key"
             @click="areaFilter = key as string"
           ><IconLine :name="meta.icon || 'pin'" class="chip-area-icon" /> {{ meta.name }}</button>
@@ -26,23 +26,16 @@
     <p v-if="areaFilter !== 'all' || Object.keys(CURRENT_AREA_META).length > 1" class="result-meta" aria-live="polite">{{ filtered.length }} tuyến đường</p>
 
     <div v-if="filtered.length" class="route-grid">
-      <article v-for="r in filtered" :key="r.id" class="route-card" :class="`area-${r.area}`" :aria-label="r.name + ' - ' + r.duration">
-        <div :class="['route-header', `area-${r.area}`]">
-          <img :src="routeCover(r)" alt="" class="route-thumb" width="64" height="64" loading="lazy" decoding="async" />
-          <div>
+      <article v-for="r in filtered" :key="r.id" class="route-card" :aria-label="r.name + ' - ' + r.duration">
+        <div class="route-header">
+          <img :src="routeCover(r)" alt="" class="route-thumb" width="96" height="72" loading="lazy" decoding="async" />
+          <div class="route-header-copy">
             <h2 class="route-name">{{ r.name }}</h2>
+            <p class="route-meta-line">{{ r.stops.length }} điểm dừng · {{ r.duration }} · {{ r.distance }}</p>
           </div>
         </div>
         <div class="route-body">
           <p>{{ r.description }}</p>
-
-          <!-- Stat trio, styled like the hero's CountUp stats — visual rhyme
-               between hero and card (premium cue §2.7). -->
-          <div class="route-stat-trio">
-            <div class="rstat"><span class="rstat-num">{{ r.stops.length }}</span><span class="rstat-label">điểm dừng</span></div>
-            <div class="rstat"><span class="rstat-num">{{ r.duration }}</span><span class="rstat-label">thời gian</span></div>
-            <div class="rstat"><span class="rstat-num">{{ r.distance }}</span><span class="rstat-label">quãng đường</span></div>
-          </div>
 
           <!-- "Tuyến này hợp mùa nào?" — cross-link tying the road to the almanac. -->
           <NuxtLink v-if="routeSeasonTag(r)" :to="`/theo-mua?mua=${routeSeasonTag(r)!.month}`" class="route-season-tag">
@@ -50,9 +43,6 @@
           </NuxtLink>
 
           <h3 class="route-stops-head">Điểm dừng chân</h3>
-          <!-- Signature: day-strip rail — a route stops being a bulleted <ol>
-               and becomes a small drawn path, dot by dot, in the route's own
-               color (clay/leaf/river via area-*). -->
           <ol class="route-rail">
             <li v-for="(stop, i) in r.stops" :key="i" class="rail-stop">
               <span class="rail-dot" aria-hidden="true">{{ i + 1 }}</span>
@@ -94,7 +84,7 @@
 
     <!-- Editorial (placed below route cards so users scan visual routes first) -->
     <section v-once class="page-article">
-      <div class="sediment-head route-article-head"><h2>Tự khám phá Vĩnh Long bằng xe máy hoặc ô tô</h2></div>
+      <h2>Tự khám phá Vĩnh Long bằng xe máy hoặc ô tô</h2>
       <p>Các tuyến đường dưới đây được xây dựng cho người muốn <strong>tự đi</strong> mà không cần tour hay hướng dẫn viên. Mỗi tuyến ghi rõ khoảng cách, thời gian di chuyển và các điểm dừng theo thứ tự hợp lý. Đường liên vùng kết nối giữa các xã, phường của tỉnh Vĩnh Long phần lớn là đường nhựa tốt, phù hợp cả xe máy lẫn ô tô 4-7 chỗ.</p>
       <p>Nếu đi xe máy, ưu tiên khởi hành sáng sớm (trước 7h) để tránh nắng và tận dụng ánh sáng đẹp. Nên mang theo áo mưa vì vùng này hay có mưa rào chiều, đặc biệt từ tháng 6 đến tháng 11. Đường vào các làng nghề đôi khi hẹp và dốc cầu, cần chạy chậm khi qua khu dân cư.</p>
     </section>
@@ -117,7 +107,7 @@
           aria-modal="true"
           :aria-labelledby="'route-preview-title-' + previewRoute.id"
         >
-          <div class="route-preview-header" :class="`area-${previewRoute.area}`">
+          <div class="route-preview-header">
             <div class="route-preview-header-copy">
               <span class="route-preview-kicker">
                 {{ AREA_META[previewRoute.area]?.name || 'Lộ trình khám phá' }} · {{ previewRoute.duration }} · {{ previewRoute.distance }}
@@ -317,16 +307,6 @@ function routeSeasonTag(r: RouteDef) {
   return ROUTE_SEASON[r.id] || null
 }
 
-function routeIcon(r: RouteDef): string {
-  if (r.emoji === 'fruit' || r.emoji === '\u{1F34A}') return 'fruit'
-  if (r.emoji === 'leaf' || r.emoji === '\u{1F965}') return 'leaf'
-  if (r.emoji === 'landmark' || r.emoji === '\u{1F6D5}') return 'landmark'
-  if (r.emoji === 'craft' || r.emoji === '\u{1F3FA}') return 'craft'
-  if (r.emoji === 'food' || r.emoji === '\u{1F372}') return 'food'
-  if (r.emoji === 'compass' || r.emoji === '\u{1F30A}' || r.emoji === '\u{1F6F6}') return 'compass'
-  return AREA_META[r.area]?.icon || 'route'
-}
-
 const ROUTE_COVER_MAP: Record<string, string> = {
   'vong-trai-cay-vinh-long': '/img/spread/cu-lao-an-binh-640.webp',
   'lang-nghe-mang-thit': '/img/entities/lo-gach-mang-thit.webp',
@@ -441,588 +421,150 @@ useHead(() => {
 </script>
 
 <style scoped>
-.route-grid { display: flex; flex-direction: column; gap: var(--space-6); counter-reset: route-dossier; }
-.route-card { counter-increment: route-dossier; position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); overflow: hidden; box-shadow: none; transition: border-color .2s var(--ease-out); }
-.route-card:hover { border-color: var(--color-action); }
-.route-header { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-5) var(--space-6); background: color-mix(in srgb, var(--bg-warm) 65%, transparent); color: var(--ink); border-block-start: 3px solid var(--color-action); border-block-end: 1px solid var(--line); transition: background-color .3s var(--ease-out); }
-.route-header::after { content: "TUYẾN " counter(route-dossier, decimal-leading-zero); margin-inline-start: auto; font-family: var(--font-sans); font-style: normal; font-weight: var(--weight-semibold); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); color: var(--color-text-muted); white-space: nowrap; }
-.route-header .route-name { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.24; letter-spacing: var(--tracking-tight); color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
-.route-thumb { width: 64px; height: 64px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); box-shadow: var(--shadow-xs); }
-.route-emoji { font-size: var(--text-2xl); display: inline-flex; align-items: center; justify-content: center; color: var(--color-action); }
+/* DESIGN.md v8.0 Editorial Hairline Route Ledger — single accent (--color-action) */
+.route-grid { display: flex; flex-direction: column; border-block-start: 1px solid var(--color-border); counter-reset: route-dossier; }
+.route-card { counter-increment: route-dossier; position: relative; background: transparent; border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; padding: var(--space-6) 0; box-shadow: none; }
+.route-header { display: flex; gap: var(--space-4); align-items: center; padding: 0 0 var(--space-4); background: transparent; color: var(--color-text); border: 0; }
+.route-header::after { content: "TUYẾN " counter(route-dossier, decimal-leading-zero); margin-inline-start: auto; font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--color-text-muted); white-space: nowrap; }
+.route-header-copy { min-width: 0; }
+.route-header .route-name { margin: 0 0 var(--space-1); font-family: var(--font-editorial); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-text); text-wrap: balance; overflow-wrap: break-word; }
+.route-meta-line { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.route-thumb { width: 96px; height: 72px; border-radius: var(--radius-surface); object-fit: cover; flex-shrink: 0; background: var(--color-surface-subtle); }
 .chip-area-icon { margin-right: .25rem; font-size: .95em; }
-.route-header.area-vinh-long { border-block-start-color: var(--color-material-clay); }
-.route-header.area-ben-tre { border-block-start-color: var(--color-material-leaf); }
-.route-header.area-tra-vinh { border-block-start-color: var(--color-material-river); }
-.route-header.area-lien-vung { border-block-start-color: var(--color-action); }
-.route-name { font-family: var(--font-editorial); font-style: normal; }
-.route-body { padding: var(--space-5) var(--space-6); }
-.route-body p { margin: 0 0 var(--space-3); line-height: var(--leading-relaxed); color: var(--ink); }
-.route-stops-head { font-size: var(--text-base); font-weight: var(--weight-semibold); margin: var(--space-4) 0 var(--space-3); }
+.route-body { padding: 0; }
+.route-body > p { margin: 0 0 var(--space-3); max-width: var(--measure-read); line-height: var(--leading-relaxed); color: var(--color-text); }
+.route-stops-head { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text-muted); margin: var(--space-4) 0 var(--space-3); }
 
-/* ── Stat trio — rhymes with the hero's CountUp stats (premium cue §2.7) ── */
-.route-stat-trio {
-  display: flex; gap: var(--space-4); margin: 0 0 var(--space-4);
-  padding: var(--space-3) 0; border-top: .5px solid var(--line); border-bottom: .5px solid var(--line);
-}
-.rstat { display: flex; flex-direction: column; gap: 1px; flex: 1 1 0; min-width: 0; }
-.rstat-num { font-size: var(--text-lg); font-weight: var(--weight-extrabold); color: var(--color-action); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: break-word; }
-.rstat-label { font-size: var(--text-2xs); color: var(--muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); }
-
-/* ── Season cross-tag → /theo-mua (§2.5 highest-leverage cross-link) ── */
 .route-season-tag {
-  display: inline-flex; align-items: center; gap: var(--space-1);
-  font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-action);
-  background: rgba(var(--color-action-rgb), .1); border: .5px solid rgba(var(--color-action-rgb), .22);
-  padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill, 999px);
-  margin-bottom: var(--space-4); min-height: 44px;
-  transition: background .25s var(--ease-out), border-color .25s var(--ease-out);
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px;
+  font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-action);
+  text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-control);
+  margin-bottom: var(--space-2);
 }
-.route-season-tag:hover { background: rgba(var(--color-action-rgb), .18); border-color: rgba(var(--color-action-rgb), .35); }
 .route-season-tag:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* ── Signature: day-strip rail — the path drawing itself, dot by dot ──
-   Replaces the plain <ol> bullet list. Vertical hairline + numbered dots,
-   tinted per area (echoes the tri-province sediment gradient when a route
-   crosses all 3 — see .area-lien-vung below). */
 .route-rail { position: relative; list-style: none; margin: 0 0 var(--space-4); padding: 0 0 0 var(--space-8); }
-.route-rail::before {
-  content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px;
-  background: linear-gradient(180deg, var(--rail-tone, var(--color-action)) 0%, color-mix(in srgb, var(--rail-tone, var(--color-action)) 35%, transparent) 100%);
-  border-radius: var(--radius-pill, 999px);
-}
-.route-card.area-vinh-long .route-rail { --rail-tone: var(--color-material-clay); }
-.route-card.area-ben-tre .route-rail { --rail-tone: var(--color-material-leaf); }
-.route-card.area-tra-vinh .route-rail { --rail-tone: var(--color-material-river); }
-.route-card.area-lien-vung .route-rail::before {
-  background: var(--color-action);
-}
-.rail-stop {
-  position: relative; display: flex; align-items: baseline; gap: var(--space-3);
-  padding: 2px var(--space-2) 2px var(--space-2); margin-bottom: var(--space-3); margin-left: 0;
-  border-radius: var(--radius-control); line-height: var(--leading-normal);
-  transition: transform .3s var(--ease-out), background .25s var(--ease-out);
-  animation: railStopIn .4s var(--ease-out) both;
-}
+.route-rail::before { content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 1px; background: var(--color-border-strong); border-radius: var(--radius-pill, 999px); }
+.rail-stop { position: relative; display: flex; align-items: baseline; gap: var(--space-3); padding: 2px 0; margin-bottom: var(--space-2); line-height: var(--leading-normal); }
 .rail-stop:last-child { margin-bottom: 0; }
-@supports (animation-delay: calc(sibling-index() * 0.1s)) {
-  .rail-stop { animation-delay: min(calc(sibling-index() * 40ms), 240ms); }
-}
-@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
-  .rail-stop:nth-child(1) { animation-delay: 40ms; }
-  .rail-stop:nth-child(2) { animation-delay: 80ms; }
-  .rail-stop:nth-child(3) { animation-delay: 120ms; }
-  .rail-stop:nth-child(4) { animation-delay: 160ms; }
-  .rail-stop:nth-child(5) { animation-delay: 200ms; }
-  .rail-stop:nth-child(n+6) { animation-delay: 240ms; }
-}
-@keyframes railStopIn { from { opacity: 0; transform: translateY(4px); } }
 .rail-dot {
-  position: absolute; left: -31px; top: 1px;
-  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: var(--text-2xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
-  background: var(--card); color: var(--rail-tone, var(--color-action));
-  box-shadow: 0 0 0 2px var(--rail-tone, var(--color-action)) inset, var(--shadow-xs);
-  transition: transform .3s var(--ease-out-expo), background .25s var(--ease-out), color .25s var(--ease-out);
+  position: absolute; left: -31px; top: 1px; width: 22px; height: 22px; border-radius: var(--radius-pill, 999px);
+  display: flex; align-items: center; justify-content: center; font-size: var(--text-2xs); font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums; background: var(--color-surface); color: var(--color-action);
+  border: 1px solid var(--color-action);
 }
 .rail-text { min-width: 0; flex: 1; overflow-wrap: break-word; }
-.rail-text strong { color: var(--ink); transition: color .25s var(--ease-out); }
-.rail-text span { color: var(--muted); font-size: var(--text-sm); }
-.rail-stop:hover { transform: translateX(2px); background: var(--overlay-subtle); }
-.rail-stop:hover .rail-dot { transform: scale(1.1); background: var(--rail-tone, var(--color-action)); color: var(--color-on-action); }
-.rail-stop:hover .rail-text strong { color: var(--color-action); }
-/* hovering a dot nudges the connecting line's tone brighter — "this is a path" */
-.route-rail:has(.rail-stop:hover)::before { filter: saturate(1.3) brightness(1.08); }
+.rail-text strong { color: var(--color-text); }
+.rail-text span { color: var(--color-text-muted); font-size: var(--text-sm); }
 
 /* Wave 9: Open Left-Rule Field Note — unboxed from nested card-in-card */
 .route-tips {
   background: transparent; padding: var(--space-1) 0 var(--space-1) var(--space-3); border-radius: 0;
-  font-size: var(--text-sm); margin-bottom: var(--space-3); line-height: var(--leading-normal);
-  border: 0; border-inline-start: 2px solid var(--color-brand); box-shadow: none;
+  font-size: var(--text-sm); margin-bottom: var(--space-4); line-height: var(--leading-normal);
+  border: 0; border-inline-start: 2px solid var(--color-action); box-shadow: none; max-width: var(--measure-read);
 }
-.route-tips-eyebrow {
-  display: block; font-size: var(--text-2xs); font-weight: var(--weight-bold);
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-brand);
-  margin-bottom: 2px;
-}
-/* staggered entrance for route cards, tying into the batch signature rhythm */
-.route-grid > .route-card { animation: card-rise .55s var(--ease-out-expo) both; }
-@supports (animation-delay: calc(sibling-index() * 0.1s)) {
-  .route-grid > .route-card { animation-delay: min(calc((sibling-index() - 1) * 0.04s + 0.02s), 0.22s); }
-}
-@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
-  .route-grid > .route-card:nth-child(1) { animation-delay: .02s; }
-  .route-grid > .route-card:nth-child(2) { animation-delay: .06s; }
-  .route-grid > .route-card:nth-child(3) { animation-delay: .10s; }
-  .route-grid > .route-card:nth-child(4) { animation-delay: .14s; }
-  .route-grid > .route-card:nth-child(5) { animation-delay: .18s; }
-  .route-grid > .route-card:nth-child(n+6) { animation-delay: .22s; }
-}
+.route-tips-eyebrow { display: block; font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-action); margin-bottom: 2px; }
 .route-links { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.route-links .btn { transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo); }
-.route-links .btn:active { transform: scale(.95); transition-duration: .08s; }
-.dark .route-header { background: rgba(var(--white-rgb), .02); color: var(--ink); }
-.dark .route-card:hover { box-shadow: var(--shadow-lg); border-color: var(--color-action); }
-.dark .route-body p { color: rgba(var(--white-rgb),.85); }
-.dark .rail-text span { color: var(--color-text-muted); }
-.dark .rail-dot { background: var(--card); box-shadow: 0 0 0 2px var(--rail-tone, var(--color-action)) inset, 0 1px 3px rgba(var(--black-rgb),.4); }
-.dark .route-season-tag { background: rgba(var(--color-action-rgb), .16); border-color: rgba(var(--color-action-rgb), .3); }
-.dark .route-season-tag:hover { background: rgba(var(--color-action-rgb), .24); }
-.dark .route-card.area-lien-vung .route-rail::before { background: var(--color-action); }
 
-/* Mobile: tighten card padding so emoji + name don't crowd narrow screens */
 @media (max-width: 640px) {
-  .route-header { padding: var(--space-4) var(--space-5); }
-  .route-body { padding: var(--space-4) var(--space-5); }
-  .rail-stop { line-height: var(--leading-relaxed); }
-  .route-stat-trio { gap: var(--space-3); }
-  .rstat-num { font-size: var(--text-base); }
+  .route-thumb { width: 72px; height: 54px; }
+  .route-header { align-items: flex-start; }
+  .route-header::after { display: none; }
 }
-
-/* Reduced motion rules moved to end of stylesheet for cascade precedence */
-
-/* ── Editorial essay heading — sediment-head sits inside .page-article, so
-   restore the zero-top-margin the article's own `h2:first-child` rule
-   expected before the wrapper div was introduced. ── */
-.route-article-head h2 { margin-top: 0; }
-
-/* ── Area-tinted filter chips — chips preview the route palette they filter,
-   so filter and content read as one system before you even click (§2.3). ── */
-.chip-area.area-vinh-long { border-color: color-mix(in srgb, var(--color-material-clay) 35%, var(--line)); }
-.chip-area.area-ben-tre { border-color: color-mix(in srgb, var(--color-material-leaf) 35%, var(--line)); }
-.chip-area.area-tra-vinh { border-color: color-mix(in srgb, var(--color-material-river) 35%, var(--line)); }
-.chip-area.area-lien-vung { border-color: color-mix(in srgb, var(--color-material-clay) 35%, var(--line)); }
-.chip-area.active.area-vinh-long { background: var(--color-material-clay); border-color: var(--color-material-clay); color: var(--white); }
-.chip-area.active.area-ben-tre { background: var(--color-material-leaf); border-color: var(--color-material-leaf); color: var(--white); }
-.chip-area.active.area-tra-vinh { background: var(--color-material-river); border-color: var(--color-material-river); color: var(--white); }
-
-/* ── Contact CTA — visually distinct from the neutral map/area exits, since
-   it's the page's one path from "read about a trip" to "ask a real person"
-   (§2.6). Reuses the existing .btn.btn-ghost system, just a warmer tint. ── */
-.route-contact-cta { color: var(--color-action); }
-.route-contact-cta:hover { background: var(--color-action-surface); }
 
 /* ── Interactive Route Preview Modal ── */
-.route-preview-btn {
-  color: var(--color-action);
-}
-.route-preview-btn:hover {
-  background: rgba(var(--color-action-rgb), 0.1);
-}
 .route-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(var(--black-rgb), 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: var(--space-4);
-  animation: modalFadeIn 0.2s var(--ease-out);
-}
-@keyframes modalFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  position: fixed; inset: 0; background: rgba(var(--black-rgb), 0.72);
+  display: flex; align-items: center; justify-content: center;
+  z-index: var(--z-modal); padding: var(--space-4);
 }
 .route-preview-dialog {
-  background: var(--card);
-  border: 1px solid var(--border-liquid-glass, var(--line));
-  border-radius: var(--radius-sheet);
-  box-shadow: var(--shadow-xl);
-  width: 100%;
-  max-width: 920px;
-  max-height: 90vh;
-  max-height: 90dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: dialogSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes dialogSlideUp {
-  from { transform: translateY(16px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  background: var(--card); border: 1px solid var(--color-border); border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-xl); width: 100%; max-width: 920px; max-height: 90dvh;
+  display: flex; flex-direction: column; overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .route-preview-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4) var(--space-6);
-  color: var(--text-on-dark, var(--white));
-  background: var(--color-action);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-4) var(--space-6); color: var(--color-on-action); background: var(--color-action);
 }
-.route-preview-header.area-vinh-long { background: var(--cat-experience); }
-.route-preview-header.area-ben-tre {
-  background: var(--cat-product);
-  color: var(--mekong-ink);
-}
-.route-preview-header.area-ben-tre .route-preview-title,
-.route-preview-header.area-ben-tre .route-preview-kicker,
-.route-preview-header.area-ben-tre .route-preview-close {
-  color: var(--mekong-ink);
-}
-.route-preview-header.area-tra-vinh { background: var(--cat-attraction); }
-.route-preview-header.area-lien-vung { background: var(--color-action); }
-.route-preview-kicker {
-  display: block;
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  opacity: 0.9;
-}
-.route-preview-title {
-  margin: 0;
-  font-size: var(--text-xl);
-  font-family: var(--font-editorial);
-  font-style: normal;
-  font-weight: var(--weight-bold);
-  line-height: 1.24;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
+.route-preview-kicker { display: block; font-size: var(--text-xs); opacity: 0.9; }
+.route-preview-title { margin: 0; font-size: var(--text-xl); font-family: var(--font-editorial); font-weight: 500; line-height: 1.24; text-wrap: balance; overflow-wrap: break-word; }
 .route-preview-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: var(--radius-pill, 999px);
-  background: rgba(var(--white-rgb), 0.2);
-  color: currentColor;
-  border: none;
-  cursor: pointer;
-  transition: background 0.2s var(--ease-out), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border-radius: var(--radius-pill, 999px); background: rgba(var(--white-rgb), 0.2); color: currentColor; border: 0; cursor: pointer;
 }
-.route-preview-close:hover {
-  background: rgba(var(--white-rgb), 0.35);
-}
-.route-preview-close:active {
-  transform: scale(0.98);
-}
-.route-preview-close:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-.route-preview-body {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  max-height: calc(90vh - 80px);
-  max-height: calc(90dvh - 80px);
-}
-.route-preview-map-pane {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-.route-preview-map-canvas {
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-surface);
-  overflow: hidden;
-}
-.route-map-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.route-path-line {
-  stroke-linecap: round;
-  animation: routeDash 20s linear infinite;
-}
-@keyframes routeDash {
-  to { stroke-dashoffset: -100; }
-}
-.route-waypoint-pin {
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  outline: none;
-}
-.route-waypoint-pin:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
+.route-preview-close:hover { background: rgba(var(--white-rgb), 0.35); }
+.route-preview-close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.route-preview-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-4); padding: var(--space-5); overflow-y: auto; overscroll-behavior: contain; max-height: calc(90dvh - 80px); }
+.route-preview-map-pane { display: flex; flex-direction: column; gap: var(--space-3); }
+.route-preview-map-canvas { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius-surface); overflow: hidden; }
+.route-map-svg { width: 100%; height: auto; display: block; }
+.route-path-line { stroke-linecap: round; }
+.route-waypoint-pin { cursor: pointer; outline: none; }
+.route-waypoint-pin:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .waypoint-circle {
-  fill: var(--card);
-  stroke: var(--color-action);
-  stroke-width: 3;
-  transform-box: fill-box;
-  transform-origin: center;
+  fill: var(--card); stroke: var(--color-action); stroke-width: 3;
+  transform-box: fill-box; transform-origin: center;
   transition: fill 0.2s var(--ease-out), stroke 0.2s var(--ease-out), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.waypoint-num {
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  fill: var(--ink);
-}
-.waypoint-name-label {
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-medium);
-  fill: var(--muted);
-  pointer-events: none;
-}
-.route-waypoint-pin:hover .waypoint-circle,
-.route-waypoint-pin:focus-visible .waypoint-circle {
-  fill: var(--color-action);
-  transform: scale(1.15);
-  transform-origin: center;
-}
-.route-waypoint-pin:hover .waypoint-num,
-.route-waypoint-pin:focus-visible .waypoint-num {
-  fill: var(--color-on-action, var(--white));
-}
-.route-waypoint-pin:hover .waypoint-name-label,
-.route-waypoint-pin:focus-visible .waypoint-name-label {
-  fill: var(--color-action);
-  font-weight: var(--weight-bold);
-}
-.route-waypoint-pin.is-active .waypoint-circle {
-  fill: var(--color-action);
-  stroke: var(--card);
-  stroke-width: 4;
-  filter: drop-shadow(0 2px 5px rgba(var(--black-rgb), 0.25));
-}
-.route-waypoint-pin.is-active .waypoint-num {
-  fill: var(--color-on-action, var(--white));
-}
-.route-waypoint-pin.is-active .waypoint-name-label {
-  fill: var(--color-action);
-  font-weight: var(--weight-bold);
-}
-.route-waypoint-info-card {
-  background: transparent;
-  border: 0;
-  border-block-start: 1px solid var(--line);
-  border-radius: 0;
-  padding: var(--space-3) 0 0;
-}
-.waypoint-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--space-2);
-}
-.waypoint-order-badge {
-  font-size: var(--text-2xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  font-weight: var(--weight-bold);
-  color: var(--color-brand);
-}
-.waypoint-card-nav {
-  display: flex;
-  gap: var(--space-2);
-}
-.waypoint-card-nav .btn {
-  min-height: 44px;
-}
-.waypoint-card-title {
-  margin: 0 0 var(--space-1);
-  font-size: var(--text-base);
-  font-weight: var(--weight-bold);
-  color: var(--ink);
-}
-.waypoint-card-note {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-.route-preview-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-.route-preview-sidebar-title {
-  margin: 0;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  font-weight: var(--weight-bold);
-  color: var(--muted);
-}
-.route-preview-stops-rail {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-block-start: 1px solid var(--line);
-  max-height: 280px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.preview-rail-li {
-  display: block;
-}
+.waypoint-num { font-size: var(--text-2xs); font-weight: var(--weight-bold); fill: var(--ink); }
+.waypoint-name-label { font-size: var(--text-2xs); font-weight: var(--weight-medium); fill: var(--muted); pointer-events: none; }
+.route-waypoint-pin:hover .waypoint-circle, .route-waypoint-pin:focus-visible .waypoint-circle { fill: var(--color-action); transform: scale(1.12); }
+.route-waypoint-pin:hover .waypoint-num, .route-waypoint-pin:focus-visible .waypoint-num,
+.route-waypoint-pin.is-active .waypoint-num { fill: var(--color-on-action); }
+.route-waypoint-pin:hover .waypoint-name-label, .route-waypoint-pin:focus-visible .waypoint-name-label,
+.route-waypoint-pin.is-active .waypoint-name-label { fill: var(--color-action); font-weight: var(--weight-bold); }
+.route-waypoint-pin.is-active .waypoint-circle { fill: var(--color-action); stroke: var(--card); stroke-width: 4; }
+.route-waypoint-info-card { border-block-start: 1px solid var(--line); padding: var(--space-3) 0 0; }
+.waypoint-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.waypoint-order-badge { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-action); font-variant-numeric: tabular-nums; }
+.waypoint-card-nav { display: flex; gap: var(--space-2); }
+.waypoint-card-nav .btn { min-height: 44px; }
+.waypoint-card-title { margin: 0 0 var(--space-1); font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--ink); }
+.waypoint-card-note { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.route-preview-sidebar { display: flex; flex-direction: column; gap: var(--space-3); }
+.route-preview-sidebar-title { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--muted); }
+.route-preview-stops-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-block-start: 1px solid var(--line); max-height: 280px; overflow-y: auto; overscroll-behavior: contain; }
+.preview-rail-li { display: block; }
 .preview-rail-item {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-2);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  border: 0;
-  border-block-end: 1px solid var(--line);
-  border-inline-start: 2px solid transparent;
-  border-radius: 0;
-  cursor: pointer;
-  min-height: 44px;
-  transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%; display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2);
+  background: transparent; color: inherit; font: inherit; text-align: left; border: 0;
+  border-block-end: 1px solid var(--line); border-inline-start: 2px solid transparent;
+  cursor: pointer; min-height: 44px; transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
-.preview-rail-item:hover {
-  background: var(--overlay-subtle);
-}
-.preview-rail-item:active {
-  transform: scale(0.98);
-}
-.preview-rail-item:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}
-.preview-rail-item.is-selected {
-  background: color-mix(in srgb, var(--color-action) 8%, transparent);
-  border-inline-start-color: var(--color-action);
-}
+.preview-rail-item:hover { background: var(--overlay-subtle); }
+.preview-rail-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.preview-rail-item.is-selected { background: var(--color-action-surface); border-inline-start-color: var(--color-action); }
 .preview-rail-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  min-width: 24px;
-  min-height: 24px;
-  border-radius: 50%;
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  background: var(--bg-alt);
-  color: var(--color-action);
-  border: 1px solid var(--line);
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; min-width: 24px;
+  border-radius: var(--radius-pill, 999px); font-size: var(--text-2xs); font-weight: var(--weight-bold);
+  background: var(--bg-alt); color: var(--color-action); border: 1px solid var(--line);
 }
-.preview-rail-item.is-selected .preview-rail-badge {
-  background: var(--color-action);
-  color: var(--color-on-action, var(--white));
-  border-color: var(--color-action);
-}
-.preview-rail-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.preview-rail-meta strong {
-  font-size: var(--text-sm);
-  color: var(--ink);
-}
-.preview-rail-meta span {
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-.route-preview-dialog-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-}
-.preview-action-btn {
-  min-height: 44px;
-}
-.dark .route-modal-backdrop {
-  background: rgba(var(--black-rgb), 0.75);
-}
-.dark .route-preview-dialog {
-  background: var(--card);
-  border-color: var(--line);
-}
-.dark .preview-rail-item:hover {
-  background: var(--overlay-light);
-}
-@media (max-width: 768px) {
-  .route-preview-body {
-    grid-template-columns: 1fr;
-  }
-  .route-preview-dialog {
-    max-height: 95vh;
-    max-height: 95dvh;
-  }
-}
+.preview-rail-item.is-selected .preview-rail-badge { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.preview-rail-meta { display: flex; flex-direction: column; gap: 1px; }
+.preview-rail-meta strong { font-size: var(--text-sm); color: var(--ink); }
+.preview-rail-meta span { font-size: var(--text-xs); color: var(--muted); }
+.route-preview-dialog-actions { display: flex; flex-direction: column; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.preview-action-btn { min-height: 44px; }
 
+@media (max-width: 768px) {
+  .route-preview-body { grid-template-columns: 1fr; }
+  .route-preview-dialog { max-height: 95dvh; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .route-card,
-  .route-card:hover,
-  .rail-stop,
-  .rail-stop:hover,
-  .rail-dot,
-  .rail-stop:hover .rail-dot,
-  .route-links .btn,
-  .route-links .btn:active,
-  .route-waypoint-pin,
-  .waypoint-circle,
-  .route-waypoint-pin:hover .waypoint-circle,
-  .route-waypoint-pin:focus-visible .waypoint-circle,
-  .route-preview-close,
-  .route-preview-close:active,
-  .preview-rail-item,
-  .preview-rail-item:active {
-    transition: none;
-    transform: none;
-  }
-  .route-rail:has(.rail-stop:hover)::before { filter: none; }
-  .route-grid > .route-card,
-  .rail-stop,
-  .route-modal-backdrop,
-  .route-preview-dialog,
-  .route-path-line {
-    animation: none;
-  }
+  .waypoint-circle, .route-preview-dialog, .preview-rail-item { transition: none; transform: none; }
 }
 
 /* ── High-Glare Outdoor Contrast Mode (>= 14:1) ── */
-[data-outdoor-contrast="high"] .route-card {
-  border: 2px solid var(--contrast-glare-border);
-  background: var(--contrast-glare-bg);
-  box-shadow: none;
-}
-[data-outdoor-contrast="high"] .route-preview-dialog {
-  border: 2px solid var(--contrast-glare-border);
-  background: var(--contrast-glare-bg);
-}
-[data-outdoor-contrast="high"] .route-preview-map-canvas {
-  filter: var(--contrast-glare-map-filter, contrast(1.6) saturate(1.2) brightness(0.95));
-}
-[data-outdoor-contrast="high"] .route-map-svg {
-  background: var(--contrast-glare-bg);
-}
-[data-outdoor-contrast="high"] .route-path-line {
-  stroke: var(--contrast-glare-border) !important;
-  stroke-width: 4px !important;
-  stroke-dasharray: none !important;
-}
-[data-outdoor-contrast="high"] .waypoint-circle {
-  fill: var(--contrast-glare-bg) !important;
-  stroke: var(--contrast-glare-border) !important;
-  stroke-width: 3px !important;
-}
-[data-outdoor-contrast="high"] .route-waypoint-pin.is-active .waypoint-circle {
-  fill: var(--contrast-glare-fg) !important;
-}
-[data-outdoor-contrast="high"] .waypoint-num {
-  fill: var(--contrast-glare-fg) !important;
-  font-weight: 700 !important;
-}
-[data-outdoor-contrast="high"] .route-waypoint-pin.is-active .waypoint-num {
-  fill: var(--contrast-glare-bg) !important;
-}
-[data-outdoor-contrast="high"] .waypoint-name-label {
-  fill: var(--contrast-glare-fg) !important;
-  font-weight: 700 !important;
-}
+[data-outdoor-contrast="high"] .route-card { border-block-end: 2px solid var(--contrast-glare-border); background: var(--contrast-glare-bg); }
+[data-outdoor-contrast="high"] .route-preview-dialog { border: 2px solid var(--contrast-glare-border); background: var(--contrast-glare-bg); }
+[data-outdoor-contrast="high"] .route-preview-map-canvas { filter: var(--contrast-glare-map-filter, contrast(1.6) saturate(1.2) brightness(0.95)); }
+[data-outdoor-contrast="high"] .route-map-svg { background: var(--contrast-glare-bg); }
+[data-outdoor-contrast="high"] .route-path-line { stroke: var(--contrast-glare-border) !important; stroke-width: 4px !important; stroke-dasharray: none !important; }
+[data-outdoor-contrast="high"] .waypoint-circle { fill: var(--contrast-glare-bg) !important; stroke: var(--contrast-glare-border) !important; stroke-width: 3px !important; }
+[data-outdoor-contrast="high"] .route-waypoint-pin.is-active .waypoint-circle { fill: var(--contrast-glare-fg) !important; }
+[data-outdoor-contrast="high"] .waypoint-num { fill: var(--contrast-glare-fg) !important; font-weight: 700 !important; }
+[data-outdoor-contrast="high"] .route-waypoint-pin.is-active .waypoint-num { fill: var(--contrast-glare-bg) !important; }
+[data-outdoor-contrast="high"] .waypoint-name-label { fill: var(--contrast-glare-fg) !important; font-weight: 700 !important; }
 </style>

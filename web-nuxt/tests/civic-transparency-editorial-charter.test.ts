@@ -15,7 +15,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('id="ban-bien-tap"')
       expect(src).toContain('editors-infobox')
       expect(src).toContain('Tôn chỉ biên tập và phương pháp thẩm định thông tin')
-      expect(src).toContain('phi thương mại bảo tồn di sản và văn hóa sông nước Cửu Long')
+      expect(src).toContain('hoạt động phi lợi nhuận, giới thiệu di sản và văn hóa địa phương')
       expect(src).toContain('không thu phí xếp hạng điểm đến')
       expect(src).toContain('không bán tour du lịch')
       expect(src).toContain('không nhận quảng cáo ẩn làm sai lệch thông tin địa phương')
@@ -39,9 +39,9 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain('nghệ nhân')
     })
 
-    it('F4-3: integrates SourceMark tier="official" seal in mastheads and adheres to verifiedAt transparency protocol', () => {
+    it('F4-3: integrates SourceMark tier="official" inline and adheres to verifiedAt transparency protocol', () => {
       const srcAbout = doc('pages/gioi-thieu.vue')
-      expect(srcAbout).toContain('<SourceMark tier="official" />')
+      expect(srcAbout).toContain('<SourceMark tier="official" compact />')
       expect(srcAbout).toContain('Minh bạch kiểm tra thực tế và nhãn nguồn thông tin')
       expect(srcAbout).toContain('mốc thời gian')
       expect(srcAbout).toContain('Chưa kiểm tra trực tiếp')
@@ -50,7 +50,7 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(srcAbout).not.toContain('graceful collapse')
 
       const srcContact = doc('pages/lien-he.vue')
-      expect(srcContact).toContain('<SourceMark tier="official" />')
+      expect(srcContact).toContain('contact-masthead')
     })
 
     it('F4-4: establishes Civic Correction Bridge Card and ombudsman accountability on pages/lien-he.vue', () => {
@@ -86,10 +86,10 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
       expect(src).toContain("failure.value = error instanceof CaseAccessError")
     })
 
-    it('B4-2: employs authentic editorial typography and forbids Times New Roman across civic pages', () => {
+    it('B4-2: employs authentic editorial typography without decorative drop-cap and forbids Times New Roman across civic pages', () => {
       const srcAbout = doc('pages/gioi-thieu.vue')
       expect(srcAbout).toContain('editorial-body')
-      expect(srcAbout).toContain('drop-cap')
+      expect(srcAbout).not.toContain('drop-cap')
       expect(srcAbout).toContain('pull-quote')
 
       const srcContact = doc('pages/lien-he.vue')

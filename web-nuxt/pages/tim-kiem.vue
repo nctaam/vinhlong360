@@ -136,7 +136,7 @@
                   <template v-if="result.place_name || result.area"> · {{ result.place_name || result.area }}</template>
                 </p>
                 <NuxtLink :to="entityPath(result.id)" class="search-row-title">{{ result.name }}</NuxtLink>
-                <p v-if="result.card_teaser || result.summary" class="search-row-summary">{{ truncateText(result.card_teaser || result.summary || '', 110) }}</p>
+                <p v-if="result.card_teaser || result.summary" class="search-row-summary">{{ truncateText(sanitizeDisplayProse(result.card_teaser || result.summary || ''), 110) }}</p>
                 <FreshnessLine
                   v-if="result.source_freshness?.freshness_status === 'stale'"
                   status="stale"
@@ -146,6 +146,11 @@
             </article>
           </template>
         </MapListSurface>
+        <div v-if="canLoadMoreSearch" class="search-load-more-wrap">
+          <button type="button" class="btn btn-outline btn-sm" :disabled="loadingMoreResults" @click="loadMoreSearchResults">
+            {{ loadingMoreResults ? 'Đang tải…' : `Xem thêm kết quả (${results.length}/${totalAvailableEntities})` }}
+          </button>
+        </div>
       </template>
 
       <!-- Bài viết cộng đồng: người dùng + bài viết, thứ yếu so với kết quả địa điểm -->
@@ -286,6 +291,8 @@ import { normalizeCoords } from '~/composables/useCoords'
 import { viewportTileBounds } from '~/utils/publicStateUrl'
 import { resolveFreshnessStatus } from '~/utils/regionalColor'
 import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
+import { trimSearchEntity } from '~/utils/ssrPayloadTrim'
+import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 useReveal()
 const { f: pc } = usePageContent('tim_kiem')
 const { recentItems } = useRecentlyViewed()
@@ -408,16 +415,59 @@ const emptySearchData = () => ({ entities: [], posts: [], users: [], totals: { e
 type SearchData = Awaited<ReturnType<typeof searchAll>>
 type SearchDataCarrier = { readonly key: string; readonly data: SearchData }
 
+const INITIAL_SEARCH_LIMIT = 24
+const searchLimit = ref(INITIAL_SEARCH_LIMIT)
+const loadingMoreResults = ref(false)
+
+function trimSearchPayload(payload: SearchData): SearchData {
+  if (!payload || typeof payload !== 'object') return payload
+  const out: Record<string, any> = { ...payload }
+  if (Array.isArray(out.entities)) out.entities = out.entities.map(trimSearchEntity)
+  if (Array.isArray(out.results)) out.results = out.results.map(trimSearchEntity)
+  if (Array.isArray(out.posts)) {
+    out.posts = out.posts.slice(0, 6).map((p: any) => ({
+      id: p.id,
+      display_name: p.display_name,
+      post_type_label: p.post_type_label,
+      content: typeof p.content === 'string' && p.content.length > 200 ? `${p.content.slice(0, 199)}…` : p.content,
+    }))
+  }
+  if (Array.isArray(out.users)) {
+    out.users = out.users.slice(0, 8).map((u: any) => ({
+      id: u.id,
+      username: u.username,
+      display_name: u.display_name,
+      post_count: u.post_count,
+    }))
+  }
+  return out as SearchData
+}
+
 const searchAsyncData = useAsyncData<SearchDataCarrier>(
   'search-results',
   async () => {
     const key = q.value
-    const value = key ? await searchAll(q.value, 100) : emptySearchData()
+    const value = key ? await searchAll(q.value, searchLimit.value) : emptySearchData()
     return { key, data: value as SearchData }
   },
-  { watch: [q] }
+  {
+    watch: [q, searchLimit],
+    transform: (carrier) => ({ key: carrier.key, data: trimSearchPayload(carrier.data) }),
+  },
 )
 const { data, error: searchError, status, refresh } = searchAsyncData
+watch(q, () => { searchLimit.value = INITIAL_SEARCH_LIMIT })
+const totalAvailableEntities = computed(() => Number(effectiveSearchData.value?.totals?.entities || rawResults.value.length))
+const canLoadMoreSearch = computed(() => !searching.value && rawResults.value.length > 0 && rawResults.value.length < totalAvailableEntities.value && searchLimit.value < 100)
+async function loadMoreSearchResults() {
+  if (loadingMoreResults.value || !canLoadMoreSearch.value) return
+  loadingMoreResults.value = true
+  try {
+    searchLimit.value = Math.min(100, searchLimit.value + 35)
+  } finally {
+    loadingMoreResults.value = false
+  }
+}
 const lastSuccessfulSearchData = ref<SearchDataCarrier | null>(null)
 watch(data, (value) => {
   if (value) lastSuccessfulSearchData.value = value
@@ -588,28 +638,31 @@ useSeoMeta({
   description: () => searchDesc.value,
   ogTitle: () => q.value.trim() ? `"${q.value.trim()}" | ${PROVINCE_CONFIG.identity.brandName}` : pc('og_title', searchTitle.value),
   ogDescription: () => pc('og_description', searchDesc.value),
-  ogImage: () => canonicalUrl('/icons/icon-512.png'),
+  ogImage: () => canonicalUrl('/img/og-default.jpg'),
   ogUrl: () => canonicalUrl('/tim-kiem'),
   twitterCard: 'summary_large_image',
   robots: () => q.value.trim() ? 'noindex, follow' : 'index, follow',
 })
 useHead(() => {
   const pageUrl = canonicalUrl('/tim-kiem')
+  const jsonLdScript = import.meta.server
+    ? [{
+        key: 'site-website-jsonld',
+        type: 'application/ld+json' as const,
+        innerHTML: safeJsonLd({
+          ...buildSearchPageSchemaGraph({
+            query: q.value,
+            title: searchTitle.value,
+            description: searchDesc.value,
+            searchActionTarget: { '@type': 'EntryPoint', urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}' },
+          }),
+        }),
+      }]
+    : []
   return {
     meta: buildGeoMetaTags(),
     link: [{ rel: 'canonical', href: pageUrl }],
-    script: [{
-      key: 'site-website-jsonld',
-      type: 'application/ld+json',
-      innerHTML: safeJsonLd({
-        ...buildSearchPageSchemaGraph({
-          query: q.value,
-          title: searchTitle.value,
-          description: searchDesc.value,
-          searchActionTarget: { '@type': 'EntryPoint', urlTemplate: 'https://vinhlong360.vn/tim-kiem?q={search_term_string}' },
-        }),
-      }),
-    }],
+    script: jsonLdScript,
   }
 })
 </script>
@@ -630,6 +683,7 @@ useHead(() => {
 }
 .result-strap-query { color: var(--color-text); font-weight: var(--weight-semibold); }
 .result-strap-summary { font-size: var(--text-sm); color: var(--color-text-muted); }
+.search-load-more-wrap { display: flex; justify-content: center; margin-top: var(--space-4); }
 
 /* Compact horizontal search result row in MapListSurface */
 .search-map-entity-card {

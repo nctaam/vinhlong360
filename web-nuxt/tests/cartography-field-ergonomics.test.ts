@@ -74,11 +74,10 @@ describe('R3: Cartography Field Ergonomics & Interactive Terroir Map', () => {
   })
 
   describe('Tier 1 & Tier 3: Route Header Contrast AAA Remediation', () => {
-    it('ensures Bến Tre route header achieves high contrast on amber product gradient', () => {
+    it('ensures route header uses high-contrast editorial text on open transparent canvas (Wave v17 single-accent)', () => {
       expect(tuyenDuongVue).toContain('area-ben-tre')
-      // Contrast rule ensures text is legible against light gold/orange background
-      const benTreHeaderRegex = /\.route-header\.area-ben-tre\s*\{[\s\S]*?(?:color:\s*var\(--(?:mekong-ink|ink)\)|color:\s*#181e28)/
-      expect(tuyenDuongVue).toMatch(benTreHeaderRegex)
+      // Wave v17 replaced decorative colored route header fills with transparent canvas + --color-text (AAA >= 15:1)
+      expect(tuyenDuongVue).toMatch(/\.route-header\s*\{[\s\S]*?background:\s*transparent;[\s\S]*?color:\s*var\(--color-text\)/)
     })
   })
 })

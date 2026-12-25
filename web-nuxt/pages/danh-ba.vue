@@ -7,14 +7,14 @@
       <p>{{ pc('hero_subtitle') }}</p>
     </header>
 
-    <!-- 24/7 Emergency Tourism Rescue Hotlines (Compact Priority Strip) -->
-    <section class="block dir-emergency emergency-hotline-strip" aria-labelledby="dir-emergency-title" data-dir-emergency>
+    <!-- 24/7 Emergency Tourism Rescue Hotlines (Open Hairline Strip) -->
+    <section
+      class="block dir-emergency emergency-hotline-strip"
+      aria-label="Cứu hộ du lịch và đường dây nóng khẩn cấp 24/7"
+      data-dir-emergency
+    >
       <div class="section-head dir-emergency-head">
-        <div class="dir-emergency-badge">
-          <IconLine name="shield" aria-hidden="true" />
-          <span>Khẩn cấp 24/7</span>
-        </div>
-        <h2 id="dir-emergency-title">Cứu hộ du lịch và đường dây nóng khẩn cấp 24/7</h2>
+        <h2 id="dir-emergency-title">Đường dây nóng khẩn cấp 24/7</h2>
       </div>
 
       <div class="dir-emergency-priority-layout">
@@ -26,25 +26,20 @@
             class="dir-emergency-card dir-emergency-card--lead"
             :title="item.desc"
           >
-            <div class="dir-emergency-card-meta">
-              <span class="dir-emergency-icon dir-emergency-icon--priority" aria-hidden="true">
-                <IconLine :name="item.icon" />
-              </span>
-              <div class="dir-emergency-card-copy">
-                <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
-                <p class="dir-emergency-card-desc">{{ item.desc }}</p>
-              </div>
+            <div class="dir-emergency-card-copy">
+              <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
+              <p class="dir-emergency-card-desc">{{ item.desc }}</p>
             </div>
             <a
               :href="telHref(item.phone)"
               class="dir-emergency-call dir-emergency-call--priority"
               data-emergency-action="phone"
+              data-contact-action="phone"
               data-contact-surface="directory-emergency"
               :data-contact-entity-id="item.id"
               :aria-label="`Gọi trực tiếp ${item.name}: ${item.phone}`"
               @click="trackContactView(item.id, 'phone')"
             >
-              <IconLine name="phone" aria-hidden="true" />
               <span>{{ item.phone }}</span>
             </a>
           </article>
@@ -58,24 +53,19 @@
             class="dir-emergency-card dir-emergency-card--support"
             :title="item.desc"
           >
-            <div class="dir-emergency-card-meta">
-              <span class="dir-emergency-icon" aria-hidden="true">
-                <IconLine :name="item.icon" />
-              </span>
-              <div class="dir-emergency-card-copy">
-                <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
-              </div>
+            <div class="dir-emergency-card-copy">
+              <h3 class="dir-emergency-card-name">{{ item.name }}</h3>
             </div>
             <a
               :href="telHref(item.phone)"
               class="dir-emergency-call"
               data-emergency-action="phone"
+              data-contact-action="phone"
               data-contact-surface="directory-emergency"
               :data-contact-entity-id="item.id"
               :aria-label="`Gọi trực tiếp ${item.name}: ${item.phone}`"
               @click="trackContactView(item.id, 'phone')"
             >
-              <IconLine name="phone" aria-hidden="true" />
               <span>{{ item.phone }}</span>
             </a>
           </article>
@@ -119,12 +109,15 @@
       id="gazetteer-panel-artisans"
       class="block gazetteer-panel"
       role="tabpanel"
-      aria-label="Nghệ nhân và làng nghề truyền thống"
+      aria-label="Nghệ nhân và làng nghề truyền thống Vương quốc gốm đỏ"
     >
       <div class="gazetteer-panel-header">
-        <h3 class="gazetteer-panel-title">Di sản, làng nghề và ẩm thực lâu đời</h3>
+        <div class="gazetteer-panel-title-row">
+          <h3 class="gazetteer-panel-title">Di sản, làng nghề và ẩm thực lâu đời</h3>
+          <SourceMark tier="official" compact />
+        </div>
         <p class="gazetteer-panel-dek">
-          Hồ sơ liên lạc của các di tích lịch sử - văn hóa cấp quốc gia, nghệ nhân làng nghề gốm Mang Thít (gốm đỏ) và các cơ sở ẩm thực truyền thống hoạt động lâu năm tại địa phương.
+          Thông tin liên hệ các di tích, nghệ nhân làng nghề gốm đỏ Mang Thít và quán ăn lâu năm.
         </p>
       </div>
 
@@ -132,7 +125,6 @@
         <article v-for="item in craftArtisans" :key="item.id" class="gazetteer-entry-card">
           <div class="entry-header">
             <span class="entry-tag">{{ item.tag }}</span>
-            <SourceMark tier="official" compact />
           </div>
           <div class="entry-title-row">
             <img :src="gazetteerThumb(item.id)" :alt="item.name" class="entry-thumb" loading="lazy" decoding="async" width="52" height="52" />
@@ -172,7 +164,10 @@
       aria-label="Chủ vườn và cây ăn trái địa phương"
     >
       <div class="gazetteer-panel-header">
-        <h3 class="gazetteer-panel-title">Chủ vườn cây ăn trái và chỉ dẫn địa lý</h3>
+        <div class="gazetteer-panel-title-row">
+          <h3 class="gazetteer-panel-title">Chủ vườn cây ăn trái và chỉ dẫn địa lý</h3>
+          <SourceMark tier="official" compact />
+        </div>
         <p class="gazetteer-panel-dek">
           Danh mục vườn bưởi Năm Roi Hoàng Gia, sầu riêng Ri6, chôm chôm cù lao và vựa cam sành sông Mang Thít.
         </p>
@@ -182,7 +177,6 @@
         <article v-for="item in orchardOwners" :key="item.id" class="gazetteer-entry-card">
           <div class="entry-header">
             <span class="entry-tag entry-tag--orchard">{{ item.tag }}</span>
-            <SourceMark tier="official" compact />
           </div>
           <div class="entry-title-row">
             <img :src="gazetteerThumb(item.id)" :alt="item.name" class="entry-thumb" loading="lazy" decoding="async" width="52" height="52" />
@@ -222,7 +216,10 @@
       aria-label="Bến phà và bến tàu du lịch"
     >
       <div class="gazetteer-panel-header">
-        <h3 class="gazetteer-panel-title">Bến phà và bến tàu vượt sông Cổ Chiên</h3>
+        <div class="gazetteer-panel-title-row">
+          <h3 class="gazetteer-panel-title">Bến phà và bến tàu vượt sông Cổ Chiên</h3>
+          <SourceMark tier="official" compact />
+        </div>
         <p class="gazetteer-panel-dek">
           Đầu mối bến bãi giao thông thủy nội địa, bến đò, phà An Bình vượt sông và bến tàu trên tuyến sông Tiền.
         </p>
@@ -232,7 +229,6 @@
         <article v-for="item in boatPiers" :key="item.id" class="gazetteer-entry-card">
           <div class="entry-header">
             <span class="entry-tag entry-tag--pier">{{ item.tag }}</span>
-            <SourceMark tier="official" compact />
           </div>
           <div class="entry-title-row">
             <img :src="gazetteerThumb(item.id)" :alt="item.name" class="entry-thumb" loading="lazy" decoding="async" width="52" height="52" />
@@ -269,7 +265,7 @@
       id="gazetteer-panel-facilities"
       class="block gazetteer-panel"
       role="tabpanel"
-      :aria-label="`Cơ quan hành chính ${PROVINCE_CONFIG.identity.wardCount} xã/phường`"
+      :aria-label="`Cơ quan hành chính ${PROVINCE_CONFIG.identity.wardCount} xã, phường`"
     >
       <!-- Error state -->
       <EmptyState v-if="placesError && !places?.length" icon-name="alert-triangle" title="Không thể tải dữ liệu" message="Vui lòng thử lại sau.">
@@ -279,9 +275,9 @@
       </EmptyState>
 
       <!-- Region quick-picks -->
-      <section v-if="!placesError" class="block band">
+      <section v-if="!placesError" class="block">
         <div class="section-head">
-          <h3 class="sediment-head">Địa bàn tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</h3>
+          <h3>Địa bàn tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</h3>
         </div>
         <div class="quick-picks region-quick-picks district-filter-tabs" role="group" :aria-label="`Địa bàn tỉnh ${PROVINCE_CONFIG.identity.provinceName}`">
           <button type="button"
@@ -293,7 +289,7 @@
           >
             <span class="quick-pick-icon" aria-hidden="true"><IconLine :name="AREA_META[g.area]?.icon || 'pin'" /></span>
             <span class="quick-pick-label">{{ g.label }}</span>
-            <span class="quick-pick-count">{{ g.wards.length }} xã/phường</span>
+            <span class="quick-pick-count">{{ g.wards.length }} xã, phường</span>
           </button>
         </div>
       </section>
@@ -301,29 +297,27 @@
       <!-- Ward picker -->
       <section ref="wardSection" class="block">
         <label class="ward-pick">
-          <span class="control-label">Chọn xã, phường ({{ PROVINCE_CONFIG.identity.wardCount }} xã/phường toàn tỉnh):</span>
-          <select v-model="wardId" aria-label="Chọn xã/phường">
-            <option value="">Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường</option>
+          <span class="control-label">Chọn xã, phường ({{ PROVINCE_CONFIG.identity.wardCount }} xã, phường toàn tỉnh):</span>
+          <select v-model="wardId" aria-label="Chọn xã, phường">
+            <option value="">Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường</option>
             <optgroup v-for="g in filteredGroups" :key="g.area" :label="`${PROVINCE_CONFIG.identity.provinceFullName} - ${g.label}`">
               <option v-for="w in g.wards" :key="w.id" :value="w.id">{{ w.name }}</option>
             </optgroup>
           </select>
         </label>
-        <p class="ward-caveat">Sau sáp nhập, toàn bộ {{ PROVINCE_CONFIG.identity.wardCount }} xã/phường thuộc 1 tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất, thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
+        <p class="ward-caveat">Sau sáp nhập, toàn bộ {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường thuộc 1 tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất, thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
       </section>
 
       <p class="sr-only" role="status" aria-live="polite">{{ statusAnnouncement }}</p>
 
-      <p class="dir-report-link"><NuxtLink to="/lien-he">Báo thông tin sai</NuxtLink>.</p>
-
-      <div v-if="!wardId" class="empty-hint">
+      <div v-if="!wardId" class="empty-hint" aria-label="Chọn một xã/phường">
         <span class="empty-hint-icon" aria-hidden="true"><IconLine name="building" /></span>
-        <h3 class="empty-hint-title">Chọn một xã/phường</h3>
-        <p>Chọn khu vực rồi chọn xã/phường ở trên để xem danh bạ cơ quan hành chính.</p>
+        <h3 class="empty-hint-title">Chọn một xã, phường</h3>
+        <p>Chọn khu vực rồi chọn xã, phường ở trên để xem danh bạ cơ quan hành chính.</p>
       </div>
       <template v-else>
         <p class="ward-hub-link">
-          <NuxtLink :to="`/xa-phuong/${wardId}`"><IconLine name="home" /> Xem trang đầy đủ xã/phường này (du lịch · lưu trú · đặc sản) <IconLine name="arrow-right" class="danhba-arrow" /></NuxtLink>
+          <NuxtLink :to="`/xa-phuong/${wardId}`"><IconLine name="home" /> Xem trang đầy đủ xã, phường này (du lịch · lưu trú · đặc sản) <IconLine name="arrow-right" class="danhba-arrow" /></NuxtLink>
         </p>
         <div v-if="loading && !facilitiesError" class="fac-loading" role="status" aria-label="Đang tải dữ liệu" aria-busy="true">
           <div class="spinner"></div>
@@ -342,7 +336,6 @@
             </div>
             <div v-if="attr(f, 'hours')" class="fac-row"><IconLine name="clock" /> {{ attr(f, 'hours') }}</div>
             <footer v-if="sourceUrl(f) || f.updatedAt" class="fac-src">
-              <SourceMark v-if="isOfficialSource(f)" tier="official" compact />
               Nguồn: <a v-if="sourceUrl(f)" :href="sourceUrl(f)" target="_blank" rel="nofollow noopener">{{ sourceName(f) || 'nguồn' }}</a>
               <span v-else>{{ sourceName(f) }}</span>
               <time v-if="f.updatedAt" :datetime="f.updatedAt"> · cập nhật {{ relativeUpdated(f.updatedAt) }}</time>
@@ -357,7 +350,7 @@
             <button type="button" class="btn btn-outline btn-sm" @click="loadFacilities">Thử lại</button>
           </template>
         </EmptyState>
-        <EmptyState v-else icon-name="list" title="Chưa có danh bạ" message="Chưa có dữ liệu danh bạ cho xã/phường này. Dữ liệu đang được bổ sung từ nguồn chính thống.">
+        <EmptyState v-else icon-name="list" title="Chưa có danh bạ" message="Chưa có dữ liệu danh bạ cho xã, phường này. Dữ liệu đang được bổ sung từ nguồn chính thống.">
           <template #actions>
             <NuxtLink :to="`/xa-phuong/${wardId}`" class="btn btn-primary btn-sm"><IconLine name="compass" aria-hidden="true" /> Xem chi tiết xã, phường</NuxtLink>
             <NuxtLink to="/ban-do" class="btn btn-outline btn-sm"><IconLine name="map" aria-hidden="true" /> Xem trên bản đồ</NuxtLink>
@@ -452,8 +445,8 @@ const statusAnnouncement = computed(() => {
   if (!wardId.value) return 'Vui lòng chọn xã hoặc phường để xem danh bạ'
   if (loading.value) return 'Đang tải danh bạ cơ quan…'
   if (facilitiesError.value) return 'Lỗi khi tải danh bạ. Vui lòng thử lại.'
-  if (!facilities.value.length) return `Chưa có danh bạ cơ quan cho ${selectedWard.value?.name || 'xã/phường đã chọn'}.`
-  return `Đã tìm thấy ${facilities.value.length} cơ quan hành chính tại ${selectedWard.value?.name || 'xã/phường đã chọn'}.`
+  if (!facilities.value.length) return `Chưa có danh bạ cơ quan cho ${selectedWard.value?.name || 'xã, phường đã chọn'}.`
+  return `Đã tìm thấy ${facilities.value.length} cơ quan hành chính tại ${selectedWard.value?.name || 'xã, phường đã chọn'}.`
 })
 
 function attr(f: Entity, k: string): string {
@@ -558,7 +551,7 @@ const gazetteerTabs = computed(() => [
   { id: 'artisans' as const, label: 'Di sản và nghệ nhân', icon: 'vase', count: craftArtisans.value.length },
   { id: 'orchards' as const, label: 'Nhà vườn và cây ăn trái', icon: 'fruit', count: orchardOwners.value.length },
   { id: 'piers' as const, label: 'Bến phà và bến tàu', icon: 'compass', count: boatPiers.value.length },
-  { id: 'facilities' as const, label: 'Cơ quan 124 xã/phường', icon: 'landmark', count: totalWards.value },
+  { id: 'facilities' as const, label: 'Cơ quan 124 xã, phường', icon: 'landmark', count: totalWards.value },
 ])
 
 function onGazetteerTabKeydown(event: KeyboardEvent, index: number) {
@@ -609,7 +602,7 @@ async function loadFacilities() {
 watch(wardId, loadFacilities)
 
 const defaultDirectoryTitle = `Danh bạ hành chính | ${PROVINCE_CONFIG.identity.brandName}`
-const defaultDirectoryDesc = `Danh bạ ${PROVINCE_CONFIG.identity.wardCount} xã/phường, cơ quan hành chính tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
+const defaultDirectoryDesc = `Danh bạ ${PROVINCE_CONFIG.identity.wardCount} xã, phường, cơ quan hành chính tỉnh ${PROVINCE_CONFIG.identity.provinceName} hợp nhất (${PROVINCE_CONFIG.areas.items.length} vùng trước ${PROVINCE_CONFIG.identity.mergedDate}).`
 
 // Đồ thị tri thức hợp nhất: '@type': 'CollectionPage', GovernmentService, ContactPoint, GovernmentOffice, FAQPage
 const directorySchema = computed(() => omitGraphFaq(omitGraphBreadcrumb(buildDirectorySchemaGraph({
@@ -645,451 +638,123 @@ useHead(() => ({
 </script>
 
 <style scoped>
+/* DESIGN.md v8.0 Editorial Directory — unboxed hairlines, Lora headings, single accent */
 .dir-page { max-width: var(--maxw); margin-inline: auto; }
-.empty-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-4); color: var(--muted); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-surface); }
-.empty-hint-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: var(--radius-surface); background: var(--bg-warm); color: var(--color-brand); font-size: 1.75rem; line-height: 1; margin-bottom: var(--space-1); }
-.empty-hint-title { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.3; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
+.empty-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-4); color: var(--color-text-muted); text-align: center; border-block: 1px solid var(--color-border); }
+.empty-hint-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: var(--color-action); font-size: 1.5rem; }
+.empty-hint-title { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 500; line-height: 1.3; color: var(--color-text); }
 .empty-hint p { margin: 0; font-size: var(--text-sm); max-width: 38ch; }
-.ward-pick { display: flex; flex-direction: column; gap: var(--space-2); max-width: 420px; padding: var(--space-3) 0; border: 0; border-block: .5px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.ward-pick { display: flex; flex-direction: column; gap: var(--space-2); max-width: 420px; padding: var(--space-3) 0; border-block: 1px solid var(--color-border); }
 .ward-pick .control-label { font-weight: var(--weight-semibold); }
-.ward-pick select { padding: var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-surface); font-size: 1rem; min-height: 44px; background: var(--bg-alt); transition: border-color .3s var(--ease-out), box-shadow .35s var(--ease-out-expo); }
-.ward-pick select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .15), var(--shadow-xs); }
-.ward-caveat { margin: var(--space-2) 0 0; max-width: 60ch; font-size: var(--text-xs); color: var(--muted); line-height: var(--leading-relaxed); }
-.dir-report-link { font-size: var(--text-sm); color: var(--muted); margin: var(--space-6) 0 var(--space-5); }
-.dir-report-link a { color: var(--color-action); font-weight: var(--weight-semibold); }
-.dir-report-link a:hover { text-decoration: underline; }
-.fac-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-block-start: 1px solid var(--line); }
+.ward-pick select { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); font-size: 1rem; min-height: 44px; background: var(--color-surface); color: var(--color-text); }
+.ward-pick select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-action); }
+.ward-caveat { margin: var(--space-2) 0 0; max-width: 60ch; font-size: var(--text-xs); color: var(--color-text-muted); line-height: var(--leading-relaxed); }
 
-.fac { position: relative; overflow: hidden; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--space-4) 0 var(--space-4) var(--space-4); background: transparent; box-shadow: none; transition: background-color .25s var(--ease-out); }
-.fac::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-  background: var(--color-brand);
-}
-.fac:hover { background: var(--overlay-subtle); }
-.fac-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); margin-bottom: var(--space-2); }
-.fac strong { font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-base); line-height: 1.3; color: var(--ink); overflow-wrap: break-word; }
-.fac-kind { align-self: flex-start; font-size: var(--text-xs); color: var(--color-brand); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: var(--tracking-wide); background: rgba(var(--color-brand-rgb), .12); border-radius: var(--radius-control); padding: 2px var(--space-2); line-height: 1.5; }
-.fac-row { font-size: var(--text-sm); margin: 2px 0; color: var(--ink-secondary); display: flex; align-items: center; gap: var(--space-2); }
-.fac-row a { transition: color .3s var(--ease-out); }
-.fac-row a:hover { color: var(--color-action); }
+.fac-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-block-start: 1px solid var(--color-border); }
+.fac { padding: var(--space-4) 0; border-block-end: 1px solid var(--color-border); background: transparent; }
+.fac-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: var(--space-2); }
+.fac strong { font-family: var(--font-editorial); font-weight: 500; font-size: var(--text-base); line-height: 1.3; color: var(--color-text); overflow-wrap: break-word; }
+.fac-kind { font-size: var(--text-xs); color: var(--color-action); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: var(--space-1); }
+.fac-row { font-size: var(--text-sm); margin: 2px 0; color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2); }
 .fac-row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
-.fac-row a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); font-weight: var(--weight-semibold); border-radius: var(--radius-control); }
-.fac-row a[href^="tel:"]:hover { color: var(--color-action-hover); text-decoration: underline; }
-.fac-src { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 0; padding: var(--space-2) 0 0; font-size: var(--text-xs); background: transparent; border-top: .5px solid var(--line); }
-.fac-src a { color: var(--ink-secondary); text-decoration: underline; transition: color .3s var(--ease-out); }
-.fac-src a:hover { color: var(--color-action); }
-.fac-verified { font-size: var(--text-2xs); display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-right: 2px; border-radius: 50%; background: var(--color-source-verified-surface); color: var(--color-source-verified); font-weight: var(--weight-bold); vertical-align: middle; }
+.fac-row a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.fac-row a[href^="tel:"]:hover { text-decoration: underline; }
+.fac-src { color: var(--color-text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-xs); }
+.fac-src a { color: var(--color-text-muted); text-decoration: underline; }
 .ward-hub-link { margin: 0 0 var(--space-4); }
-.ward-hub-link a { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-action); font-weight: var(--weight-semibold); transition: opacity .3s var(--ease-out); min-height: 44px; }
-.ward-hub-link a:active { opacity: .7; }
+.ward-hub-link a { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-action); font-weight: var(--weight-semibold); min-height: 44px; }
 .ward-hub-link a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
-.danhba-arrow { display: inline-flex; transition: transform .3s var(--ease-out-expo); }
+.danhba-arrow { display: inline-flex; transition: transform .2s var(--ease-out); }
 .ward-hub-link a:hover .danhba-arrow { transform: translateX(3px); }
-.fac-report { margin-top: var(--space-2); background: none; border: none; padding: var(--space-2) var(--space-3); margin-left: calc(-1 * var(--space-3)); color: var(--muted); font-size: var(--text-xs); cursor: pointer; text-decoration: underline; transition: color .3s var(--ease-out), background .3s var(--ease-out); min-height: 44px; border-radius: var(--radius-control); display: inline-flex; align-items: center; gap: var(--space-1); }
-.fac-report:hover:not(:disabled) { color: var(--color-action); background: rgba(var(--color-action-rgb), .06); }
-.fac-report:active:not(:disabled) { transform: scale(.97); }
-.fac-report:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.fac-report { margin-top: var(--space-1); padding: var(--space-1) 0; color: var(--color-text-muted); font-size: var(--text-xs); text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-1); }
+.fac-report:hover { color: var(--color-action); }
+.fac-report:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
+.fac-loading { display: flex; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-6) 0; border-block: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-sm); }
 
-.fac-loading { display: flex; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); background: transparent; border: 0; border-block: 1px solid var(--line); border-radius: 0; color: var(--muted); font-size: var(--text-sm); }
-
-/* ── 24/7 Emergency Tourism Hotline — Compact Priority Strip ── */
-.dir-emergency {
-  margin-block-end: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-surface);
-}
-.dir-emergency-head {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin-block-end: var(--space-3);
-}
-.dir-emergency-head h2 {
-  margin: 0;
-  font-size: var(--text-base);
-  line-height: 1.3;
-}
-.dir-emergency-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 2px var(--space-2);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  white-space: nowrap;
-  color: var(--color-action);
-  background: var(--color-action-surface);
-  border-radius: var(--radius-control);
-  margin-block-end: 0;
-}
-.dir-emergency-priority-layout {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-block-start: 0;
-}
-.dir-emergency-leads {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
-}
+/* ── 24/7 Emergency Hotline — Unboxed 2-Column Hairline List ── */
+.dir-emergency { margin-block-end: var(--space-5); padding: 0 0 var(--space-4); background: transparent; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; }
+.dir-emergency-head { margin-block-end: var(--space-2); }
+.dir-emergency-head h2 { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 500; line-height: 1.25; color: var(--color-text); }
+.dir-emergency-priority-layout { display: flex; flex-direction: column; border-top: 1px solid var(--color-border); }
+.dir-emergency-leads, .dir-emergency-support { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-6); }
 @media (min-width: 720px) {
-  .dir-emergency-leads {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-}
-.dir-emergency-support {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
-  padding-top: var(--space-2);
-  border-block-start: 1px solid var(--line);
-}
-@media (min-width: 720px) {
-  .dir-emergency-support {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
+  .dir-emergency-leads, .dir-emergency-support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .dir-emergency-card {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--bg-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  box-shadow: none;
-  transition: border-color 0.2s var(--ease-out);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-2) 0; background: transparent; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0;
 }
-.dir-emergency-card:hover {
-  border-color: var(--color-action-border);
-  box-shadow: none;
-}
-.dir-emergency-card--lead {
-  padding-inline-start: var(--space-3);
-  border-inline-start: 3px solid var(--color-action);
-  background: var(--color-canvas);
-}
-.dir-emergency-card-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.dir-emergency-card-copy {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.dir-emergency-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-action-surface);
-  color: var(--color-action);
-  font-size: 0.95rem;
-}
-.dir-emergency-icon--priority {
-  background: var(--color-action);
-  color: var(--color-on-action, var(--white));
-}
-.dir-emergency-card-name {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  line-height: 1.25;
-  color: var(--ink);
-  font-family: var(--font-editorial);
-  overflow-wrap: break-word;
-}
-.dir-emergency-card-desc {
-  display: none;
-  margin: 2px 0 0;
-  font-size: var(--text-2xs);
-  color: var(--color-text-muted);
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-@media (min-width: 960px) {
-  .dir-emergency-card--lead .dir-emergency-card-desc {
-    display: block;
-  }
-}
+.dir-emergency-card--lead .dir-emergency-card-name { font-weight: var(--weight-semibold); }
+.dir-emergency-card-copy { min-width: 0; flex: 1 1 auto; }
+.dir-emergency-card-name { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.3; color: var(--color-text); overflow-wrap: break-word; }
+.dir-emergency-card-desc { margin: 2px 0 0; font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.35; }
 .dir-emergency-call {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  border-radius: var(--radius-control);
-  background: var(--color-action-surface);
-  color: var(--color-action);
-  border: 1px solid var(--color-action-border);
-  text-decoration: none;
-  min-height: 44px;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  display: inline-flex; align-items: center; justify-content: flex-end; flex-shrink: 0;
+  min-height: 44px; padding: var(--space-1) var(--space-2);
+  font-size: var(--text-base); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
+  white-space: nowrap; color: var(--color-action); text-decoration: none; border-radius: var(--radius-control);
 }
-.dir-emergency-call:hover {
-  background: var(--color-action);
-  color: var(--color-on-action);
-}
-.dir-emergency-call--priority {
-  background: var(--color-action);
-  color: var(--color-on-action);
-  border-color: var(--color-action);
-  font-size: var(--text-sm);
-  min-height: 48px;
-  box-shadow: none;
-}
-.dir-emergency-call--priority:hover {
-  background: var(--color-action-hover);
-  color: var(--color-on-action);
-}
+.dir-emergency-call:hover { text-decoration: underline; }
+.dir-emergency-call:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.dir-emergency-call--priority { min-height: 48px; font-size: var(--text-lg); color: var(--color-action); }
 
-/* ── Monocle Gazetteer Tabs & Editorial Panels ── */
-.gazetteer-nav-block {
-  margin-block-end: var(--space-6);
-}
-.gazetteer-kicker {
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
-  color: var(--muted);
-  margin: 0 0 var(--space-1);
-}
-.gazetteer-dek {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  max-width: 52rem;
-  line-height: 1.55;
-  margin-block-start: var(--space-1);
-}
-.gazetteer-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-block-start: var(--space-4);
-  border-bottom: 1px solid var(--line);
-  padding-bottom: var(--space-3);
-}
+/* ── Gazetteer Tabs & Hairline Editorial Panels ── */
+.gazetteer-nav-block { margin-block-end: var(--space-4); }
+.gazetteer-head { display: flex; flex-direction: column; gap: var(--space-1); }
+.gazetteer-head h2 { margin: 0; font-family: var(--font-editorial); font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 500; line-height: 1.24; letter-spacing: -0.02em; color: var(--color-text); }
+.gazetteer-dek { font-size: var(--text-sm); color: var(--color-text-muted); max-width: 52rem; line-height: 1.5; margin: 0; }
+.gazetteer-tabs { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-block-start: var(--space-3); border-bottom: 1px solid var(--color-border); }
 @media (max-width: 640px) {
-  .gazetteer-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: var(--space-2);
-    scrollbar-width: none;
-  }
-  .gazetteer-tab {
-    flex-shrink: 0;
-  }
+  .gazetteer-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .gazetteer-tab { flex-shrink: 0; }
 }
 .gazetteer-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  white-space: nowrap;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--ink-secondary);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  cursor: pointer;
-  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  padding: var(--space-2) 0; white-space: nowrap; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  color: var(--color-text-muted); background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
-.gazetteer-tab:hover {
-  color: var(--ink);
-  border-color: var(--border);
-  background: var(--card);
-}
-.gazetteer-tab:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-.gazetteer-tab.active {
-  color: var(--color-on-action, var(--white));
-  background: var(--color-brand);
-  border-color: var(--color-brand);
-  box-shadow: var(--shadow-xs);
-}
-.gazetteer-tab-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.1rem 0.45rem;
-  font-size: var(--text-2xs);
-  border-radius: var(--radius-pill);
-  background: rgba(var(--black-rgb), 0.08);
-  color: inherit;
-}
-.gazetteer-tab.active .gazetteer-tab-badge {
-  background: rgba(var(--white-rgb), 0.25);
-  color: var(--color-on-action, var(--white));
-}
-.gazetteer-panel {
-  margin-block-end: var(--space-8);
-}
-.gazetteer-panel-header {
-  margin-block-end: var(--space-4);
-}
-.gazetteer-panel-title {
-  font-family: var(--font-editorial);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.28;
-  color: var(--ink);
-  margin: 0 0 var(--space-1);
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-.gazetteer-panel-dek {
-  font-size: var(--text-sm);
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.5;
-}
-.gazetteer-card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 var(--space-6);
-  counter-reset: gazetteer-entry;
-  border-block-start: 1px solid var(--line);
-}
-@media (min-width: 640px) {
-  .gazetteer-card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .gazetteer-card-grid > .gazetteer-entry-card:first-child:nth-last-child(n + 3) {
-    grid-column: span 2;
-    padding-inline-start: var(--space-4);
-    border-inline-start: 3px solid var(--color-brand);
-  }
-}
-.gazetteer-entry-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-5) 0;
-  background: transparent;
-  border: 0;
-  border-block-end: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  counter-increment: gazetteer-entry;
-  transition: background-color 0.2s var(--ease-out);
-}
-.gazetteer-entry-card:hover {
-  background: var(--overlay-subtle);
-}
-.entry-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-block-end: var(--space-2);
-}
-.entry-header::before {
-  content: "MỤC " counter(gazetteer-entry, decimal-leading-zero);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--color-brand);
-  letter-spacing: 0.04em;
-}
-.entry-tag {
-  display: inline-block;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-brand);
-  background: rgba(var(--clay-rgb), 0.1);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-control);
-}
-.entry-tag--orchard { color: var(--color-material-leaf, var(--color-brand)); background: rgba(var(--leaf-rgb), 0.1); }
-.entry-tag--pier { color: var(--color-material-river); background: rgba(var(--river-rgb), 0.1); }
-.entry-title-row { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); }
-.entry-thumb { width: 52px; height: 52px; border-radius: var(--radius-control); object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; background: var(--bg-warm); }
-.entry-title { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; color: var(--ink); margin: 0; line-height: 1.35; text-wrap: balance; overflow-wrap: break-word; }
-.entry-lead { font-size: var(--text-sm); color: var(--ink); margin: 0 0 var(--space-1); }
-.entry-locality { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--muted); margin: 0 0 var(--space-1); }
-.entry-address { font-size: var(--text-xs); color: var(--muted); margin: 0 0 var(--space-2); }
-.entry-notes { font-size: var(--text-xs); color: var(--ink-secondary); line-height: 1.5; margin: 0 0 var(--space-4); flex-grow: 1; }
-.entry-actions { display: flex; flex-direction: column; gap: var(--space-2); border-top: 1px solid var(--line); padding-top: var(--space-3); }
-.gazetteer-call-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--color-action);
-  background: var(--color-action-surface);
-  border: 1px solid var(--color-action-border);
-  border-radius: var(--radius-control);
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.gazetteer-call-btn:hover {
-  background: var(--color-action);
-  color: var(--color-on-action);
-}
-.gazetteer-call-btn:focus-visible,
-.gazetteer-report-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-radius: var(--radius-control);
-}
-.gazetteer-report-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--muted);
-  text-decoration: underline;
-  min-height: 44px;
-  transition: color 0.15s ease;
-}
-.gazetteer-report-link:hover {
-  color: var(--color-action);
-}
+.gazetteer-tab:hover { color: var(--color-text); }
+.gazetteer-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.gazetteer-tab.active { color: var(--color-action); border-bottom-color: var(--color-action); font-weight: var(--weight-semibold); }
+.gazetteer-tab-badge { font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: inherit; opacity: .75; }
 
-/* Reduced motion */
+.gazetteer-panel { margin-block-end: var(--space-8); }
+.gazetteer-panel-header { margin-block-end: var(--space-4); }
+.gazetteer-panel-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-1); }
+.gazetteer-panel-title { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 500; line-height: 1.28; color: var(--color-text); margin: 0; }
+.gazetteer-panel-dek { font-size: var(--text-sm); color: var(--color-text-muted); margin: 0; line-height: 1.5; }
+
+.gazetteer-card-grid { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-6); counter-reset: gazetteer-entry; border-block-start: 1px solid var(--color-border); }
+@media (min-width: 640px) { .gazetteer-card-grid { grid-template-columns: repeat(2, 1fr); } }
+.gazetteer-entry-card {
+  position: relative; display: flex; flex-direction: column; padding: var(--space-4) 0;
+  background: transparent; border: 0; border-block-end: 1px solid var(--color-border);
+  counter-increment: gazetteer-entry;
+}
+.entry-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-block-end: var(--space-2); }
+.entry-header::before { content: counter(gazetteer-entry, decimal-leading-zero); font-variant-numeric: tabular-nums; font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-muted); }
+.entry-tag { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-action); }
+.entry-tag--orchard, .entry-tag--pier { color: var(--color-action); }
+.entry-title-row { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); }
+.entry-thumb { width: 52px; height: 52px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; background: var(--color-surface-subtle); }
+.entry-title { font-family: var(--font-editorial); font-size: var(--text-base); font-weight: 500; color: var(--color-text); margin: 0; line-height: 1.35; overflow-wrap: break-word; }
+.entry-lead { font-size: var(--text-sm); color: var(--color-text); margin: 0 0 var(--space-1); }
+.entry-locality { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); margin: 0 0 var(--space-1); }
+.entry-address { font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+.entry-notes { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.5; margin: 0 0 var(--space-3); flex-grow: 1; }
+.entry-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-2); }
+.gazetteer-call-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  font-size: var(--text-sm); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums;
+  color: var(--color-action); text-decoration: none; border-radius: var(--radius-control);
+}
+.gazetteer-call-btn:hover { text-decoration: underline; }
+.gazetteer-call-btn:focus-visible, .gazetteer-report-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
+.gazetteer-report-link { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-muted); text-decoration: underline; min-height: 44px; }
+.gazetteer-report-link:hover { color: var(--color-action); }
+
 @media (prefers-reduced-motion: reduce) {
-  .fac-report:active:not(:disabled) { transform: none; }
   .ward-hub-link a:hover .danhba-arrow { transform: none; }
-  .dir-emergency-card:hover { transform: none; }
 }
 </style>

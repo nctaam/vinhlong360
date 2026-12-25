@@ -411,6 +411,43 @@ export function omitGraphFaq<T extends Record<string, any>>(graph: T): T {
   }
 }
 
+/**
+ * Normalize backend JSON-LD nodes before embedding into a unified @graph so
+ * the primary entity uses `${pageUrl}#entity` and never shares `@id` with the
+ * WebPage node (`${pageUrl}#webpage`).
+ */
+export function normalizeDetailGraphNodes(
+  nodes: Record<string, unknown>[],
+  pageUrl: string,
+): Record<string, unknown>[] {
+  if (import.meta.client && !import.meta.test) return []
+  const entityId = `${pageUrl}#entity`
+  const webpageId = `${pageUrl}#webpage`
+  const seenIds = new Set<string>()
+  const out: Record<string, unknown>[] = []
+
+  for (const node of nodes) {
+    if (!node || typeof node !== 'object') continue
+    const next: Record<string, unknown> = { ...node }
+    const nodeType = next['@type']
+    if (nodeType !== 'WebPage' && next['@id'] === pageUrl) {
+      next['@id'] = entityId
+    }
+    const meop = next.mainEntityOfPage
+    if (meop && typeof meop === 'object' && !Array.isArray(meop)) {
+      next.mainEntityOfPage = { '@id': webpageId }
+    }
+    const id = typeof next['@id'] === 'string' ? next['@id'] : ''
+    if (id) {
+      if (seenIds.has(id)) continue
+      seenIds.add(id)
+    }
+    out.push(next)
+  }
+
+  return out
+}
+
 import { normalizeCoords } from './useCoords'
 import { ocopBadgeLabel } from '../utils/ocop'
 

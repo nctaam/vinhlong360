@@ -46,7 +46,6 @@
   --color-text: var(--mekong-ink);
   --color-text-muted: var(--mekong-muted);
   --color-border: var(--alluvial-line);
-  --color-border-subtle: color-mix(in srgb, var(--color-border) 60%, transparent);
   --color-border-strong: var(--alluvial-line-strong);
   --color-accent: var(--accent);
   --color-action-rgb: 7, 85, 98;
@@ -88,38 +87,30 @@
   --radius-sheet: 20px;
   --radius-pill: 999px;
   --shell-public-header-height: 64px;
+  --shell-admin-sidebar-width: 272px;
+  --shell-admin-sidebar-collapsed-width: 76px;
   --header-h: var(--shell-public-header-height);
   --toast-top: calc(var(--header-h) + 12px);
   --bottom-dock-offset: 0px;
   --shell-public-bottom-nav-reserved-height: max(64px, calc(64px + env(safe-area-inset-bottom, 0px)));
   --contact-widget-mobile-reserved-height: calc(var(--contact-cta-height) + var(--space-6) + 1px);
   --shell-mobile-fixed-stack-reserved-height: calc(var(--shell-public-bottom-nav-reserved-height) + var(--contact-widget-mobile-reserved-height));
-  --shell-admin-sidebar-width: 272px;
-  --shell-admin-sidebar-collapsed-width: 76px;
   /* ── TẦNG 1: PRIMITIVE — thang màu thô, đặt tên theo cảnh quan Tây Nam Bộ ── */
   /* Clay (gạch nung Mang Thít) */
   --clay-50:  #F7E9E3;
-  --clay-100: #EFD2C7;
   --clay-400: #C4694E;
-  --clay-500: #b95f38;
   --clay-600: #9C3D22;
   --clay-700: #7A2E18;
   --mangthit-500: #b95f38;
-  --terracotta-rgb: 185, 95, 56;
   /* Amber (đặc sản / nắng) */
-  --amber-100: #FAEBD0;
   --amber-500: #E8A33D;
   --amber-600: #C4872A;
-  --amber-700: #9a6d1e; /* A11Y-01: amber đậm cho text (contrast trên nền sáng) */
+  --amber-700: #9a6d1e;
   --alluvial-gold: #c99446;
-  --alluvial-gold-rgb: 201, 148, 70;
   /* Leaf (miệt vườn / dừa) */
-  --leaf-100: #E7F3EC;
-  --leaf-600: #2E7D5B;
   --leaf-700: #1F5C41;
   /* River (sông nước phù sa) */
   --river-600: #075562;
-  --river-400: var(--night-river);
   /* Neutral Porcelain surface steps */
   --sand-50:  #FAFAF8;
   --sand-100: #F1F1EE;
@@ -130,7 +121,6 @@
   --ink-800:  #2A3030;
   --ink-900:  #121616;
   --white:    #FFFFFF;
-  --black:    #000000;
 
   /* ── TẦNG 2: SEMANTIC — alias ngữ nghĩa (giữ tên cũ để tương thích) ── */
   --primary: var(--color-brand);
@@ -138,34 +128,20 @@
   --primary-light: var(--clay-400);
   --accent: var(--amber-500);
   --accent-dark: var(--amber-600);
-  /* Đậm hơn #9A6612 cũ: giá trị đó chỉ đủ AA trên nền SÁNG NHẤT (paper 4.58,
-     white 4.78 — đều sát mép) và TRƯỢT trên nền ấm --bg-warm (4.23), vốn là
-     nền của footer. axe bắt .footer-logo .tld ở 19/25 trang chế độ sáng
-     (2026-08-06). Giá trị mới đạt AA trên cả ba nền sáng: 4.86 / 5.26 / 5.50. */
-  --accent-text: #8E5D10;  /* amber dark enough for AA when used as TEXT on light bg */
-  --accent-fg: var(--accent-text);
+  --accent-text: #8E5D10;
   --secondary: var(--color-success);
   --secondary-dark: var(--leaf-700);
   --tertiary: var(--color-action);
-  /* Brand foreground (dùng làm CHỮ) — light = base; dark lighten (xem .dark) để đạt WCAG trên nền tối */
   --primary-fg: var(--primary);
-  /* Huy hiệu ngày (.event-date-badge): nền thương hiệu ĐẬM + chữ trắng.
-     Đo: trắng/#95402b = 6.89 · chip/card sáng = 6.72. */
   --date-badge-bg: var(--primary);
   --date-badge-ink: #FFFFFF;
-  --date-badge-ring: transparent;   /* sáng: chip đã 9.86 so với card, không cần viền */
   --primary-fg-strong: var(--primary-dark);
   --secondary-fg: var(--secondary);
-  --tertiary-fg: var(--tertiary);
-  /* On-color pairs (M3: text/icon on filled containers) */
+  /* On-color pairs */
   --on-primary: #FFFFFF;
   --on-secondary: #FFFFFF;
-  --on-accent: #2B2622;
-  --on-tertiary: #2e2004;
   --on-error: #FFFFFF;
-  --on-warning: #FFFFFF;
-  /* Container colors (M3: tinted surfaces for chips/cards) */
-  --accent-container: color-mix(in oklch, var(--accent) 15%, var(--card));
+  /* Container colors */
   --error-container: color-mix(in oklch, var(--error) 10%, var(--card));
 
   --bg: var(--color-canvas);
@@ -216,13 +192,8 @@
   --medal-ink: var(--mekong-ink);
   --save-red-bg: rgba(var(--save-red-rgb), .08);
   --save-red-border: rgba(var(--save-red-rgb), .25);
-  /* State layer opacities (M3) */
-  --state-hover-opacity: 0.08;
-  --state-focus-opacity: 0.12;
-  --state-pressed-opacity: 0.10;
-  --state-dragged-opacity: 0.16;
+  /* State layer opacities */
   --opacity-disabled-content: 0.38;
-  --opacity-disabled-container: 0.12;
   /* Glass tokens (light mode — dark mode overrides below) */
   --glass-subtle: rgba(var(--ink-rgb), .02);
   --glass-light: rgba(var(--ink-rgb), .04);
@@ -235,12 +206,11 @@
   /* Map fallback bg */
   --map-bg: var(--sand-300);
 
-  /* ── State layer backgrounds (M3 — computed from ink + opacity tokens) ── */
+  /* ── State layer backgrounds ── */
   --state-color: var(--ink);
   --state-hover:    color-mix(in oklch, var(--state-color) 8%, transparent);
   --state-focus:    color-mix(in oklch, var(--state-color) 12%, transparent);
   --state-pressed:  color-mix(in oklch, var(--state-color) 10%, transparent);
-  --state-dragged:  color-mix(in oklch, var(--state-color) 16%, transparent);
   --state-disabled: color-mix(in oklch, var(--color-text-muted) 12%, transparent);
   --state-loading: color-mix(in oklch, var(--color-action) 12%, transparent);
   --state-error: color-mix(in oklch, var(--color-error) 12%, transparent);
@@ -248,7 +218,6 @@
   /* ── RGB channels (for rgba() usage without inline fallbacks) ── */
   --primary-rgb: var(--color-brand-rgb);
   --accent-rgb: 232, 163, 61;
-  --secondary-rgb: var(--color-success-rgb);
   --river-rgb: 91, 108, 196;
   --clay-rgb: var(--color-brand-rgb);
   --leaf-rgb: var(--color-success-rgb);
@@ -261,41 +230,22 @@
   --teal-rgb: 0, 199, 190;
   --red-rgb: 255, 69, 58;
   --success-rgb: var(--color-success-rgb);
-  /* Primitive trắng/đen: theme-invariant → single-def, KHÔNG dark-override.
-     Dùng cho overlay rgba(var(--white-rgb), a) — pixel-identical mọi theme. */
   --white-rgb: 255, 255, 255;
   --black-rgb: 0, 0, 0;
-  /* Primitive Apple-system bo sung (R30.3 pha 2, 2026-08-30): thay cac hex
-     roi rac trong admin/badge — cung ho voi --gray-rgb/--purple-rgb o tren. */
-  --sys-red-rgb: 255, 69, 58;     /* systemRed    #FF453A */
-  /* SCENE PALETTES (R30.3 pha 3): mau nghe-thuat co ten, khong phai semantic.
-     wake-* = dai binh-minh cua /luu-tru (night-blue -> dawn-amber -> day-sand);
-     nocturne-ink = nen den-anh-xanh cua hero trang chu. */
-  --wake-night-rgb: 28, 42, 61;
-  --wake-dusk-rgb: 42, 63, 86;
-  --wake-sand-rgb: 217, 199, 163;
-  --wake-deepnight-rgb: 13, 20, 32;
-  --wake-predawn-rgb: 22, 34, 47;
-  --wake-darksand-rgb: 46, 40, 24;
-  --wake-abyss-rgb: 8, 12, 20;
-  --wake-teal-rgb: 51, 100, 110;
-  --wake-ember-rgb: 200, 140, 50;
-  --wake-dust-rgb: 160, 140, 100;
+  --sys-red-rgb: 255, 69, 58;
   --nocturne-ink-rgb: 10, 13, 13;
   --mekong-ink-rgb: 18, 22, 22;
-  --sys-green-rgb: 52, 199, 89;    /* systemGreen  #34C759 */
-  --sys-pink-rgb: 255, 55, 95;     /* systemPink   #FF375F */
-  --sys-brown-rgb: 162, 132, 94;   /* systemBrown  #A2845E */
-  --link-blue-rgb: 0, 113, 227;    /* Apple link   #0071E3 */
-  --fill-gray-rgb: 120, 120, 128;  /* systemFill base */
-  --gray-rgb: 142, 142, 147;   /* Apple systemGray — theme-invariant neutral */
+  --sys-green-rgb: 52, 199, 89;
+  --sys-brown-rgb: 162, 132, 94;
+  --gray-rgb: 142, 142, 147;
+  --link-blue-rgb: 0, 113, 227;
+  --fill-gray-rgb: 120, 120, 128;
   --focus-ring: 0 0 0 4px rgba(var(--primary-rgb), .12);
   --focus-outline: var(--color-focus);
   --shadow-float: 0 1px 2px rgba(var(--mekong-ink-rgb), 0.04), 0 12px 32px -8px rgba(var(--mekong-ink-rgb), 0.09);
   --glass-frosted-nav: saturate(190%) blur(20px);
 
   /* ── Overlay / scrim tokens ── */
-  --overlay-dark: rgba(0,0,0,.72);
   --overlay-light: rgba(255,255,255,.15);
   --overlay-subtle: rgba(128,128,128,.04);
 
@@ -319,64 +269,29 @@
   --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
   --font-serif: 'Lora', Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --font-display: var(--font-serif);
   --font-editorial: var(--font-serif);
   --font-optical-sizing-policy: normal;
   --typography-glyph-fixture: 'Ệ ộ Ẵ ữ Ề Ậ';
-  --scrim-hero: linear-gradient(to top, rgba(8, 9, 12, .84) 0%, rgba(8, 9, 12, .40) 46%, rgba(8, 9, 12, .10) 100%);
-  --measure-read: 64ch;              /* editorial body measure */
-  --line-height-relaxed: 1.68;       /* relaxed editorial reading line height */
-  --space-editorial: clamp(3rem, 2rem + 5vw, 6rem); /* vertical rhythm between story sections */
-  --ease-cinematic: cubic-bezier(.22, 1, .36, 1);
+  --measure-read: 64ch;
+  --line-height-relaxed: 1.68;
+  --space-editorial: clamp(3rem, 2rem + 5vw, 6rem);
   --dur-kenburns: 20s;
-  --text-2xs:  0.6875rem; /* 11 — badges, metadata labels (fixed, no scaling) */
-  --text-xs:   clamp(0.75rem, 0.7256rem + 0.122vw, 0.8125rem);    /* 12→13 */
-  --text-sm:   clamp(0.875rem, 0.8262rem + 0.2439vw, 1rem);       /* 14→16 */
-  --text-base: clamp(1rem, 0.9512rem + 0.2439vw, 1.125rem);       /* 16→18 */
-  --text-lg:   clamp(1.125rem, 1.0274rem + 0.4878vw, 1.375rem);   /* 18→22 */
-  --text-xl:   clamp(1.375rem, 1.2286rem + 0.7317vw, 1.75rem);    /* 22→28 */
-  --text-2xl:  clamp(1.75rem, 1.5549rem + 0.9756vw, 2.25rem);     /* 28→36 */
-  --text-3xl:  clamp(2.25rem, 1.957rem + 1.4634vw, 3rem);         /* 36→48 */
-  --text-4xl:  clamp(2.75rem, 2.3598rem + 1.9512vw, 3.5rem);      /* 44→56 */
-  --text-5xl:  clamp(3.25rem, 2.7622rem + 2.439vw, 4rem);        /* 52→64 */
-  /* Per-size line-height (4px grid) */
-  --lh-2xs: 1rem;        /* 16px */
-  --lh-xs: 1rem;         /* 16px */
-  --lh-sm: 1.25rem;      /* 20px */
-  --lh-base: 1.5rem;     /* 24px */
-  --lh-lg: 1.75rem;      /* 28px */
-  /* NĂM BẬC LỚN DÙNG SỐ KHÔNG ĐƠN VỊ, không phải rem cố định.
-     Lý do đo được: --text-* là clamp() CO GIÃN còn --lh-* là rem ĐỨNG YÊN, nên
-     màn càng rộng thì tỉ lệ càng sụp. Đo ở 1280px với chữ "Cộng đồng":
-        bậc   cỡ chữ  lh cũ   tỉ lệ   hộp glyph   dư chỗ
-        xl     28     32      1.14      35        −3
-        2xl    36     40      1.11      46        −6
-        3xl    48     52      1.08      61        −9
-        4xl    56     64      1.14      71        −7
-        5xl    64     72      1.13      81        −9
-     Dấu tiếng Việt chồng CẢ TRÊN LẪN DƯỚI nên tỉ lệ mực thật của Be Vietnam Pro
-     là 1,33 — năm bậc này đều nằm dưới, tức chữ TRÀN khỏi hộp dòng. Một dòng thì
-     overflow:visible nên không thấy; hai dòng trở lên ở màn rộng thì dấu dòng
-     dưới chạm chữ dòng trên.
-     1.35 = trên ngưỡng 1,33 một chút. Số không đơn vị ⇒ leading co giãn CÙNG cỡ
-     chữ, nên tỉ lệ giữ nguyên ở mọi khổ màn. Các bậc 2xs…lg giữ rem vì đo được
-     dư chỗ ≥ 0 (chỉ chạm mép, không tràn). */
+  --text-2xs:  0.6875rem;
+  --text-xs:   clamp(0.75rem, 0.7256rem + 0.122vw, 0.8125rem);
+  --text-sm:   clamp(0.875rem, 0.8262rem + 0.2439vw, 1rem);
+  --text-base: clamp(1rem, 0.9512rem + 0.2439vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1.0274rem + 0.4878vw, 1.375rem);
+  --text-xl:   clamp(1.375rem, 1.2286rem + 0.7317vw, 1.75rem);
+  --text-2xl:  clamp(1.75rem, 1.5549rem + 0.9756vw, 2.25rem);
+  --text-3xl:  clamp(2.25rem, 1.957rem + 1.4634vw, 3rem);
+  --lh-lg: 1.75rem;
   --lh-xl: 1.35;
   --lh-2xl: 1.35;
   --lh-3xl: 1.35;
-  --lh-4xl: 1.35;
-  --lh-5xl: 1.35;
-  /* Per-size letter-spacing (M3: negative for large, positive for small) */
-  --ls-2xs: 0.03em;
-  --ls-xs: 0.02em;
-  --ls-sm: 0.01em;
-  --ls-base: 0;
   --ls-lg: -0.01em;
   --ls-xl: -0.015em;
   --ls-2xl: -0.02em;
   --ls-3xl: -0.025em;
-  --ls-4xl: -0.03em;
-  --ls-5xl: -0.035em;
   --leading-heading: 1.2;
   --leading-tight:   1.15;
   --leading-snug:    1.3;
@@ -392,43 +307,29 @@
   --tracking-tighter: -0.032em;
 
   /* ── Spacing scale (lưới 8pt, base 4px) ── */
-  --space-0:  0px;
   --space-05: 2px;
   --space-half: 2px;
   --space-1:  4px;
   --space-1h: 6px;
-  --space-2h:  10px; /* nửa bậc, cùng lối đặt tên với --space-1h (6px) */
+  --space-2h:  10px;
   --space-2:  8px;
   --space-3:  12px;
   --space-4:  16px;
   --space-5:  20px;
   --space-6:  24px;
-  --space-7:   28px; /* dùng ở 9 chỗ (admin cai-dat/*) trước khi có định nghĩa */
+  --space-7:   28px;
   --space-8:  32px;
   --space-10: 40px;
   --space-12: 48px;
-  --space-14:  56px; /* dùng ở catalog.css trước khi có định nghĩa */
   --space-16: 64px;
   --space-20: 80px;
-  --space-24: 96px;
-  /* Semantic spacing aliases */
-  --space-page-gutter: var(--space-5);
-  --space-section:     var(--space-16);
-  --space-card-pad:    var(--space-4);
-  --space-card-gap:    var(--space-5);
-  --space-stack:       var(--space-4);
-  --space-stack-sm:    var(--space-2);
-  --space-inline:      var(--space-2);
-  --space-inline-sm:   var(--space-1);
-  --space-component:   var(--space-3);
 
-  /* ── FIBONACCI SPACING SCALE (Aldine & Macro-Rhythm Breathing Space) ── */
+  /* ── FIBONACCI SPACING SCALE ── */
   --space-fib-1: 8px;
   --space-fib-2: 13px;
   --space-fib-3: 21px;
   --space-fib-4: 34px;
   --space-fib-5: 55px;
-  --space-fib-6: 89px;
 
   /* ── ELDER READING MODE (Chế Độ Kính Lão Điền Dã - 125%) ── */
   --font-scale-elder: 1.25;
@@ -450,153 +351,65 @@
   /* ── WCAG 2.2 AAA SC 2.4.13 Double-Ring Focus Tokens ── */
   --focus-ring-inner: #ffffff;
   --focus-ring-outer: #075562;
-  --focus-ring-width: 2px;
-  --focus-ring-offset: 2px;
   --focus-double-ring: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring-outer);
 
   /* ── Semantic font-size role aliases ── */
   --font-size-label:     var(--text-2xs);
   --font-size-caption:   var(--text-xs);
-  --font-size-body-sm:   var(--text-sm);
   --font-size-body:      var(--text-base);
   --font-size-title-sm:  var(--text-lg);
   --font-size-title:     var(--text-xl);
   --font-size-headline:  var(--text-2xl);
-  --font-size-display:   var(--text-3xl);
-  /* Weight pairings per role */
-  --weight-label: 500;
-  --weight-caption: 400;
-  --weight-body: 400;
   --weight-title-sm: 500;
   --weight-title: 600;
-  --weight-headline: 600;
-  --weight-display: 400;
 
-  /* ── Surface container names (M3 mapping) ── */
-  --surface-container-low: var(--sand-50);
+  /* ── Surface container ── */
   --surface-container: var(--sand-100);
-  --surface-container-high: var(--sand-200);
-
-  /* ── Outline tokens ── */
-  --outline: var(--border);
-
-  /* ── Inverse + scrim ── */
-  --scrim: rgba(0,0,0,0.72);
-  --inverse-surface: var(--ink-900);
-  --on-inverse-surface: var(--sand-50);
-  --inverse-primary: var(--clay-400);
-
-  /* ── Text emphasis hierarchy (Apple HIG) ── */
-  --text-high: var(--ink);
-  --text-medium: var(--muted);
-  --text-low: var(--ink-tertiary);
 
   /* ── Image aspect ratios ── */
   --ratio-hero: 16 / 9;
   --ratio-card: 5 / 3;
   --ratio-card-tall: 4 / 3;
-  --ratio-square: 1 / 1;
-  --ratio-wide: 21 / 9;
 
-  /* ── Card variant tokens (M3: elevated/filled/outlined) ── */
-  --card-elevated-bg: var(--card); --card-elevated-shadow: var(--shadow-sm); --card-elevated-shadow-hover: var(--shadow-md); --card-elevated-border: .5px solid transparent;
-  --card-filled-bg: var(--bg-alt); --card-filled-shadow: none; --card-filled-shadow-hover: var(--shadow-sm); --card-filled-border: none;
-  --card-outlined-bg: var(--card); --card-outlined-shadow: none; --card-outlined-shadow-hover: var(--shadow-xs); --card-outlined-border: 1px solid var(--line);
-
-  /* ── Divider tokens ── */
-  --divider-subtle: 1px solid rgba(var(--ink-rgb), 0.06);
-  --divider-default: 1px solid var(--line);
-  --divider-strong: 1px solid rgba(var(--ink-rgb), 0.15);
-
-  /* ── Elevation roles (semantic shadow aliases) ── */
-  --elevation-flat: none;
-  --elevation-card: var(--shadow-sm);
-  --elevation-card-hover: var(--shadow-md);
+  /* ── Elevation roles ── */
   --elevation-sticky: var(--shadow-sm);
   --elevation-dropdown: var(--shadow-lg);
   --elevation-dialog: var(--shadow-xl);
-  --elevation-tooltip: var(--shadow-md);
-  --elevation-overlay: var(--shadow-xl);
-  --elevation-highlight: inset 0 .5px 0 rgba(255,255,255,.55);
-  --elevation-border: .5px solid rgba(var(--ink-rgb), .06);
 
   /* ── Touch target tokens (WCAG 2.5.8) ── */
   --touch-min: 44px;
-  --touch-min-wcag: 24px;
-  --touch-gap: 8px;
 
   /* ── Icon size scale ── */
-  --icon-xs: 0.75rem;   /* 12px */
-  --icon-sm: 1rem;      /* 16px */
-  --icon-md: 1.25rem;   /* 20px */
-  --icon-base: 1.5rem;  /* 24px */
-  --icon-lg: 2rem;      /* 32px */
-  --icon-xl: 2.5rem;    /* 40px */
-  --icon-2xl: 3rem;     /* 48px */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-base: 1.5rem;
 
   /* ── Skeleton shimmer tokens ── */
   --sk-base: var(--bg-warm);
   --sk-highlight: var(--line);
-  --sk-gradient: linear-gradient(90deg, var(--sk-base) 25%, var(--sk-highlight) 50%, var(--sk-base) 75%);
   --sk-duration: 1.5s;
   --sk-radius-line: var(--radius-control);
 
-  /* ── Radius / motion / elevation / z-index (Apple HIG) ── */
-  /* Thang bo góc CŨ (--radius-none/xs/sm/md/lg/xl) đã GỠ 2026-08-30 — bước cuối
-     của B2 (thêm đường mới → verify → mới xoá đường cũ). Phần verify do R30.8 làm
-     xong: đợt F1 di trú toàn bộ sang tầng MỤC ĐÍCH (md→surface, sm/xs→control,
-     lg/xl→sheet) và ratchet ghim ở 0. Đo lại trước khi xoá: grep
-     `var(--radius-(none|xs|sm|md|lg|xl))` trên assets/ pages/ components/ layouts/
-     composables/ utils/ plugins/ tests/ app.vue error.vue = 0 kết quả, và 6 khai
-     báo này là 6 khai báo DUY NHẤT trong kho.
-
-     Giữ hai cái dưới: `--radius` bị đánh ngữ nghĩa và đã trỏ sang tầng mục đích;
-     `--radius-full` (pill/tròn) dùng chung cho cả hai thang, không phải nợ. */
   --radius: var(--radius-sheet);
   --radius-full: 9999px;
   --maxw: 1280px;
 
-  /* Lề trong của CỘT NỘI DUNG. Trước khi có token này, mỗi section tự chọn:
-     .page và .breadcrumb dùng --space-5 (20px), .catalog-hero dùng --space-6
-     (24px). Đo trên /lich-trinh ở 1280px: các khối CÙNG CẤP bắt đầu ở 105 /
-     109 / 110 / 122px — lệch 5–17px, mắt đọc ra ngay là không thẳng hàng. */
   --container-pad: var(--space-5);
   --duration-instant: .08s;
   --duration-fast: .15s;
   --duration-normal: .25s;
-  --duration-moderate: .3s;
-  --duration-slow: .4s;
-  --duration-slower: .5s;
-  --duration-entrance: .8s;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(.4, 0, .2, 1);
-  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-standard-accel: cubic-bezier(0.4, 0, 1, 1);
   --ease-spring: cubic-bezier(.16, 1, .3, 1);
-  --ease-spring-gentle: cubic-bezier(.16, 1, .3, 1);
-  --ease-bounce: cubic-bezier(.16, 1, .3, 1);
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
   --ease-soft: cubic-bezier(.2, 1, .4, 1);
-  /* ── LIVING AMBIENT KINETICS & TERROIR FLOW ── */
   --ease-terroir-flow: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring-snap: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-tide-pulse: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-terroir: 600ms;
   --duration-sheet: 400ms;
-  /* M3-aligned duration scale (16 tokens, 50ms increments) */
-  --dur-short1: 50ms;   --dur-short2: 100ms;  --dur-short3: 150ms;  --dur-short4: 200ms;
-  --dur-medium1: 250ms; --dur-medium2: 300ms; --dur-medium3: 350ms; --dur-medium4: 400ms;
-  --dur-long1: 450ms;   --dur-long2: 500ms;   --dur-long3: 550ms;   --dur-long4: 600ms;
-  --dur-xlong1: 700ms;  --dur-xlong2: 800ms;  --dur-xlong3: 900ms;  --dur-xlong4: 1000ms;
-  /* M3 easing functions */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-standard-decel: cubic-bezier(0, 0, 0.2, 1);
-  --ease-standard-accel: cubic-bezier(0.4, 0, 1, 1);
-  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1.0);
-  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
   --img-hover-scale: 1.04;
-  --transition-card: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo), border-color .3s var(--ease-out);
   --shadow-xs: 0 1px 2px rgba(var(--mekong-ink-rgb, 8, 26, 22), .03);
   --shadow-sm: 0 1px 3px rgba(var(--mekong-ink-rgb, 8, 26, 22), .04), 0 2px 8px rgba(var(--mekong-ink-rgb, 8, 26, 22), .03);
   --shadow-md: 0 2px 8px rgba(var(--mekong-ink-rgb, 8, 26, 22), .06), 0 8px 24px rgba(var(--mekong-ink-rgb, 8, 26, 22), .06);
@@ -606,12 +419,6 @@
   --glass-heavy: saturate(200%) blur(40px);
   --glass-bg: rgba(255, 255, 255, .72);
   --glass-bg-heavy: rgba(255, 255, 255, .88);
-  /* ── Breakpoint reference tokens (M3 window-size classes; @media cannot read var()) ── */
-  --bp-compact:  599px;
-  --bp-medium:   600px;
-  --bp-expanded: 840px;
-  --bp-large:    1200px;
-  --bp-xlarge:   1600px;
 
   /* ── Surface elevation (flat in light; ramped in dark — see .dark below) ── */
   --surface-2: var(--card);
@@ -650,10 +457,7 @@
   --badge-year-bg: #F1F1EE;
   --nav-hover: #F1F1EE;
 
-  /* ── Legacy aliases (giữ tới khi bỏ frontend legacy) ── */
-  --green: var(--secondary);
-  --green-dark: var(--secondary-dark);
-  --orange: var(--accent);
+  /* ── Legacy aliases ── */
   --cream: var(--bg);
 
   /* ── Category gradients ── */
@@ -663,8 +467,6 @@
   --cat-craft: linear-gradient(135deg, #9C3D22, #C4694E);
   --cat-accommodation: linear-gradient(135deg, var(--river-700), var(--river-600));
   --cat-dish: linear-gradient(135deg, #D94F3D, #F07A5F);
-  --cat-itinerary: linear-gradient(135deg, #9C3D22, #E8A33D);
-  --cat-org: linear-gradient(135deg, #6B7B73, #97A89C);
   --cat-place: linear-gradient(135deg, #33646E, #4E8A96);
 
   /* ── Category solid accents (borders, chips) ── */
@@ -693,7 +495,6 @@
     --alluvial-line: oklch(90.5% 0.005 105);
     --alluvial-line-strong: oklch(78.5% 0.007 105);
     --color-surface-subtle: oklch(95.7% 0.004 105);
-    --color-border-subtle: color-mix(in oklch, var(--color-border) 60%, transparent);
     --color-action-surface-hover: color-mix(in oklch, var(--color-action) 16%, transparent);
     --color-brand-surface: color-mix(in oklch, var(--color-brand) 10%, transparent);
     --color-source-official-surface: color-mix(in oklch, var(--color-source-official) 10%, transparent);
@@ -855,7 +656,6 @@
   --border-input: #8e8e94;
   --card: var(--color-surface);
   --surface-translucent: rgba(32, 32, 36, .88);
-  --shadow: 0 1px 3px rgba(0, 0, 0, .3), 0 8px 32px rgba(0, 0, 0, .35);
   --shadow-xs: 0 1px 2px rgba(var(--mekong-ink-rgb, 8, 26, 22), .15);
   --shadow-sm: 0 1px 3px rgba(var(--mekong-ink-rgb, 8, 26, 22), .2), 0 2px 8px rgba(var(--mekong-ink-rgb, 8, 26, 22), .18);
   --shadow-md: 0 2px 8px rgba(var(--mekong-ink-rgb, 8, 26, 22), .28), 0 8px 24px rgba(var(--mekong-ink-rgb, 8, 26, 22), .28);
@@ -880,7 +680,6 @@
   --focus-ring: 0 0 0 3px rgba(106, 195, 204, .28);
   --focus-outline: var(--color-focus);
   --focus-ring-outer: var(--night-river);
-  --overlay-dark: rgba(0,0,0,.40);
   --overlay-light: rgba(255,255,255,.14);
   --overlay-subtle: rgba(255,255,255,.08);
   --shadow-text: 0 1px 4px rgba(0,0,0,.6);
@@ -905,29 +704,10 @@
   --brand-zalo-hover: #5da0ff;
   --map-bg: var(--bg-alt);
   --surface: var(--card);
-  --text: var(--ink);
   --text-muted: var(--muted);
-  /* Surface elevation: see primary-tinted block above */
-  /* On-color pairs (dark) */
-  /* Ba cặp này TỪNG giữ nguyên #FFFFFF trong khi --primary/--secondary/--tertiary
-     đều sáng lên ở chế độ tối — hợp đồng "on-X đọc được trên X" tự lật ngược.
-     Đo trên app đang chạy: trắng trên --primary 2.98:1, trên --secondary 2.80,
-     trên --tertiary 2.43. Hai cặp kề bên (--on-error, --on-warning) đã được lật
-     đúng, ba cặp này bị bỏ sót.
-     --on-primary có 11 nơi dùng, đều cặp với background: var(--primary) — trong
-     đó pages/lich-trinh-chia-se/[id].vue:64 (.sp-num) hiện ngay lúc tải, không
-     sau cờ tính năng nào. axe không thấy được phần còn lại vì chúng nằm trong
-     drawer chỉ mở khi bấm, hoặc trong admin cần đăng nhập.
-     Dùng --night-canvas như hai token cùng họ mới hơn đã làm (:628, :710) —
-     không thêm màu cứng nào. Đo lại: 6.38 / 6.79 / 7.83. */
   --on-primary: var(--night-canvas);
   --on-secondary: var(--night-canvas);
-  --on-accent: #2B2622;
-  --on-tertiary: var(--night-canvas);
   --on-error: #601410;
-  --on-warning: #4A2800;
-  /* Container colors (dark — higher mix %) */
-  --accent-container: color-mix(in oklch, var(--accent) 22%, var(--card));
   --error-container: color-mix(in oklch, var(--error) 18%, var(--card));
   /* Status (dark) */
   --success: var(--color-success);
@@ -942,53 +722,15 @@
   /* Surface elevation: primary-tinted (Nocturne alluvial elevation) */
   --surface-2: color-mix(in oklch, var(--night-surface) 94%, var(--primary) 6%);
   --surface-3: color-mix(in oklch, var(--night-raised) 92%, var(--primary) 8%);
-  /* Dark mode semantic overrides */
-  --text-high: var(--ink);
-  --text-medium: var(--muted);
-  --text-low: var(--ink-tertiary);
-  --outline: #48484a;
-  --elevation-highlight: inset 0 .5px 0 rgba(255,255,255,.06);
-  --elevation-border: .5px solid rgba(255,255,255,.08);
-  --inverse-surface: var(--sand-50);
-  --on-inverse-surface: var(--ink-900);
-  --inverse-primary: var(--clay-600);
-  --scrim: rgba(0,0,0,0.82);
-  --surface-container-low: var(--night-surface);
   --surface-container: color-mix(in oklch, var(--night-surface) 50%, var(--night-raised) 50%);
-  --surface-container-high: var(--night-raised);
-  --divider-subtle: 1px solid rgba(255,255,255,.06);
-  --divider-default: 1px solid var(--line);
-  --divider-strong: 1px solid rgba(255,255,255,.15);
-  /* Thang chữ --ink-* CHƯA TỪNG có bản chế-độ-tối: khối .dark không định nghĩa
-     --ink-700/--ink-900 nên chế độ tối kế thừa nguyên giá trị của chế độ sáng —
-     mà giá trị đó được chỉnh riêng cho nền kem (xem chú thích ở :126 "để đạt
-     WCAG 4.5:1 trên cream/white"). Đo trên app đang chạy (2026-08-23):
-       --ink-700 #586860 trên --card #111d1b = 2.93  (78 chỗ dùng)
-       --ink-900 #2B2622 trên --bg   #071210 = 1.27  (10 chỗ, có ConfirmDialog:
-                                                      nền --bg + chữ --ink-900,
-                                                      tức gần như vô hình)
-     Giá trị dưới đây giữ nguyên tông màu, chỉ nâng độ sáng tới khi đạt ngưỡng,
-     và giữ đúng TRẬT TỰ bậc như chế độ sáng (ink > ink-900 > muted > ink-700):
-       --ink     #EDEBE5  14.49 | --ink-900 #DCD6D2  12.01
-       --muted   #A4B1AE   7.80 | --ink-700 #86998F   5.73
-     --ink-700 chỉnh theo nền tối SÁNG NHẤT đang dùng (#2a2d2a), không theo --card:
-     bản đầu #74897E vừa khít --card (4.63) nhưng rớt 4.37 trên #162220 — axe bắt
-     đúng chỗ đó ở .smart-rec-reason. Token dùng 78 nơi thì phải chọn theo nền
-     khó nhất, không theo nền tiêu biểu.
-     axe không bắt được hai lỗi này: --ink-900 chỉ hiện khi mở hộp thoại, còn
-     bản quét "light" của R30.6 thực ra chạy chế độ tối hai lần (đã sửa cùng đợt
-     ở scripts/axe_scan.mjs). */
   --ink-700: #ABB3B3;
   --ink-900: #F0F2F2;
   --ink-800: #C8D0D0;
   --date-badge-bg: var(--river-700);
   --date-badge-ink: #FFFFFF;
-  --date-badge-ring: var(--night-river);
   --primary-fg: #6AC3CC;
   --primary-fg-strong: #87D3DB;
   --secondary-fg: #4BA97D;
-  --tertiary-fg: #6BA6B2;
-  /* Category solid accents (dark — lighter for contrast) */
   --cat-attraction-accent: #3dbfb0;
   --cat-dish-accent: #ef6f5e;
   --cat-craft-accent: #d4863e;
@@ -1004,7 +746,6 @@
     --color-text: oklch(96.0% 0.003 195);
     --color-text-muted: oklch(76.0% 0.009 195);
     --color-border: oklch(29.5% 0.008 195);
-    --color-border-subtle: color-mix(in oklch, var(--color-border) 65%, transparent);
     --color-border-strong: var(--night-line-strong);
     --color-action: oklch(76.5% 0.086 204);
     --color-action-hover: oklch(82.0% 0.076 204);
@@ -1036,58 +777,30 @@
   --contact-cta-height: 48px;
   --contact-cta-radius: var(--radius-full);
 
-  /* Detail page */
-  --detail-section-gap: var(--space-8);
-  --detail-divider: 1px solid var(--line);
-
   /* ── Seasonal theming ── */
   --season-accent: var(--secondary);
-  --season-tint: rgba(185, 219, 198, .06);
   --season-hero-gradient: linear-gradient(135deg, rgba(46,125,91,.08), rgba(232,163,61,.04));
 }
 
-/* Tết/Xuân (Jan-Feb): warm gold + red, festive */
 .season-tet {
   --season-accent: #c9362c;
-  --season-tint: rgba(201, 54, 44, .05);
   --season-hero-gradient: linear-gradient(135deg, rgba(201,54,44,.08), rgba(232,163,61,.06));
 }
-/* Hè (Mar-Jun): bright green, sunny */
 .season-he {
   --season-accent: #2e7d5b;
-  --season-tint: rgba(46,125,91,.06);
   --season-hero-gradient: linear-gradient(135deg, rgba(46,125,91,.08), rgba(232,163,61,.04));
 }
-/* Mùa nước (Jul-Nov): deep teal, water tones */
 .season-nuoc {
   --season-accent: #2a6b7a;
-  --season-tint: rgba(42,107,122,.06);
   --season-hero-gradient: linear-gradient(135deg, rgba(42,107,122,.08), rgba(75,169,125,.04));
 }
-/* Bản chế-độ-tối của bốn màu mùa.
- *
- * Bốn giá trị ở trên là hex ghim cứng, không có bản tối — cùng lỗ hổng với thang
- * --ink-* trước đây. Đo trên app đang chạy, --season-accent trên --card tối:
- *   tết 3.33 · hè 3.46 · nước 2.87 · thu 3.99 — CẢ BỐN đều dưới 4.5.
- *
- * Hiện --season-accent có 0 nơi dùng, nên chưa hỏng gì. Nhưng hệ thiết kế đang
- * KHAI một màu nhấn theo mùa mà dùng làm chữ thì hỏng 100% ở chế độ tối, và lỗi
- * đó chỉ lộ ra đúng vào mùa tương ứng — loại lỗi tệ nhất để phát hiện muộn.
- * Vá theo B2 (thêm đường mới, không xoá gì): giá trị nâng sáng tới khi đạt ≥4.6
- * trên nền tối SÁNG NHẤT đang dùng (#2a2d2a), giữ nguyên tông màu của từng mùa.
- * Đo lại sau khi đặt: 5.7+ trên --card, 6.3 trên --bg.
- */
 .dark.season-tet  { --season-accent: #DF766E; }
 .dark.season-he   { --season-accent: #3DA779; }
 .dark.season-nuoc { --season-accent: #3FA1B7; }
 .dark.season-thu  { --season-accent: #DC7C25; }
 
-/* Cuối năm (Dec): harvest earth, warm */
 .season-thu {
-  /* #b5651d chỉ đạt 4.05:1 trên --bg sáng — mùa DUY NHẤT dưới ngưỡng ở chế độ
-     sáng, và nó chỉ hiện ra vào tháng 12. Làm đậm tới khi đạt trên nền khó nhất. */
   --season-accent: #A85D1B;
-  --season-tint: rgba(181,101,29,.05);
   --season-hero-gradient: linear-gradient(135deg, rgba(181,101,29,.06), rgba(232,163,61,.06));
 }
 

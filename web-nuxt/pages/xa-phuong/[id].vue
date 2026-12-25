@@ -1,6 +1,6 @@
 <template>
   <section v-if="wardFetchResolution?.kind === 'not_found'" class="page" data-color-system="tri-region-v1">
-    <EmptyState :heading-level="1" title="Không tìm thấy xã/phường" message="Có thể đơn vị hành chính đã được sắp xếp lại hoặc đường dẫn chưa đúng.">
+    <EmptyState :heading-level="1" title="Không tìm thấy xã, phường" message="Có thể đơn vị hành chính đã được sắp xếp lại hoặc đường dẫn chưa đúng.">
       <template #actions>
         <NuxtLink to="/danh-ba" class="btn btn-primary">Danh bạ hành chính</NuxtLink>
         <button type="button" class="btn btn-ghost" @click="goBack">Quay lại</button>
@@ -9,7 +9,7 @@
   </section>
 
   <section v-else-if="wardFetchResolution?.kind === 'hidden'" class="page" data-color-system="tri-region-v1">
-    <EmptyState :heading-level="1" title="Nội dung chưa công khai" message="Đơn vị này hiện không có trên bề mặt công khai.">
+    <EmptyState :heading-level="1" title="Nội dung chưa công khai" message="Đơn vị này hiện chưa hiển thị công khai.">
       <template #actions>
         <button type="button" class="btn btn-primary" @click="goBack">Quay lại</button>
         <NuxtLink to="/danh-ba" class="btn btn-ghost">Danh bạ hành chính</NuxtLink>
@@ -18,7 +18,7 @@
   </section>
 
   <section v-else-if="wardFetchResolution?.kind === 'error'" class="page ward-recovery-page" data-color-system="tri-region-v1">
-    <h1 class="sr-only">Không thể tải trang xã/phường</h1>
+    <h1 class="sr-only">Không thể tải trang xã, phường</h1>
     <PageState
       :state="{ kind: 'error', retry: { label: 'Thử lại' } }"
       title="Không thể tải trang"
@@ -41,7 +41,7 @@
     </Breadcrumb>
 
     <!-- Hero -->
-    <header class="wp-hero ward-header" data-detail-region="identity" :class="`area-${data.place.area}`">
+    <header class="wp-hero ward-header" data-detail-region="identity">
       <div class="wp-hero-inner">
         <h1>
           <span>{{ data.place.name }}</span>
@@ -251,6 +251,7 @@ import type { Entity } from '~/types'
 import type { DetailFetchResolution } from '~/utils/detailExperience'
 import { OFFICE_KIND } from '~/composables/useConstants'
 import { trackContactView } from '~/composables/useContactBeacon'
+import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 import { isCurrentLaunchResult } from '~/composables/useLaunchSafety'
 import { parseDescriptionSections, resolveDetailAction, resolveDetailFetchError } from '~/utils/detailExperience'
 import { describeEntityImages } from '~/utils/imageDescriptors'
@@ -284,6 +285,7 @@ interface WardOverviewResult {
   readonly overview: WardOverviewResponse | null
   readonly failed: boolean
   readonly error: unknown | null
+  readonly redirectTo?: string | null
 }
 
 interface WardPolicyCarrierResult {
@@ -311,13 +313,26 @@ watch(() => route.fullPath, (next, previous) => {
 const goBack = () => goBackOr('/danh-ba')
 
 
+function wardAliasCandidates(rawId: string): string[] {
+  if (!rawId) return []
+  if (rawId.startsWith('phuong-') && rawId.length > 7) return [`p-${rawId.slice(7)}`]
+  if (rawId.startsWith('x-') && rawId.length > 2) return [`xa-${rawId.slice(2)}`]
+  if (!rawId.startsWith('p-') && !rawId.startsWith('xa-') && rawId !== 'vinh-long') {
+    return [`p-${rawId}`, `xa-${rawId}`]
+  }
+  return []
+}
+
 function sanitizeWardError(err: unknown): Record<string, unknown> | null {
   if (!err) return null
   const rec = (typeof err === 'object' && err !== null) ? (err as Record<string, unknown>) : {}
   const status = Number(rec.statusCode || rec.status || (rec.response as any)?.status || 500)
-  const detail = typeof (rec.data as any)?.detail === 'string'
+  const rawDetail = typeof (rec.data as any)?.detail === 'string'
     ? (rec.data as any).detail
-    : (status === 404 ? 'not_found' : '')
+    : (typeof (rec.response as any)?._data?.detail === 'string' ? (rec.response as any)._data.detail : '')
+  const detail = (rawDetail === 'hidden' || rawDetail === 'private')
+    ? rawDetail
+    : (status === 404 ? 'not_found' : rawDetail)
   return {
     statusCode: status,
     data: { detail },
@@ -353,13 +368,34 @@ const [
   },
 ] = await Promise.all([
   useAsyncData(computed(() => `ward-${id.value}`), async () => {
+    const nuxtApp = useNuxtApp()
     const generation = wardLaunchGeneration.current()
     const requestId = id.value
     try {
       const overview = trimWardOverview(await apiFetch<WardOverviewResponse>(`/api/places/${encodedId.value}/overview`))
-      return { generation, requestId, overview, failed: false, error: null } satisfies WardOverviewResult
+      return { generation, requestId, overview, failed: false, error: null, redirectTo: null } satisfies WardOverviewResult
     } catch (error) {
-      return { generation, requestId, overview: null, failed: true, error: sanitizeWardError(error) } satisfies WardOverviewResult
+      const sanitized = sanitizeWardError(error)
+      if (sanitized?.statusCode === 404 && (sanitized.data as any)?.detail === 'not_found') {
+        for (const candidate of wardAliasCandidates(requestId)) {
+          try {
+            const alt = await nuxtApp.runWithContext(() => apiFetch<WardOverviewResponse>(`/api/places/${encodePathId(candidate)}/overview`))
+            if (alt?.place?.id) {
+              return {
+                generation,
+                requestId,
+                overview: null,
+                failed: false,
+                error: null,
+                redirectTo: `/xa-phuong/${encodePathId(alt.place.id)}`,
+              } satisfies WardOverviewResult
+            }
+          } catch {
+            // Try next alias candidate
+          }
+        }
+      }
+      return { generation, requestId, overview: null, failed: true, error: sanitized, redirectTo: null } satisfies WardOverviewResult
     }
   }, { watch: [id, () => route.fullPath], deep: false }),
   useAsyncData(
@@ -381,6 +417,10 @@ const [
   ),
 ])
 
+if (wardOverviewResult.value?.redirectTo) {
+  await navigateTo(wardOverviewResult.value.redirectTo, { redirectCode: 301, replace: true })
+}
+
 const acceptedWardOverview = shallowRef<WardOverviewResult | null>(null)
 const currentWardOverview = computed(() => {
   const result = acceptedWardOverview.value
@@ -392,6 +432,9 @@ const fetchFailed = computed(() => currentWardOverview.value?.failed === true)
 function acceptCurrentWardOverview(result: WardOverviewResult | null | undefined) {
   if (!isCurrentLaunchResult(wardLaunchGeneration, result, id.value)) return
   acceptedWardOverview.value = result
+  if (import.meta.client && result?.redirectTo) {
+    void navigateTo(result.redirectTo, { replace: true })
+  }
 }
 
 acceptCurrentWardOverview(wardOverviewResult.value)
@@ -415,7 +458,7 @@ const wardPolicyResolution = computed<DetailFetchResolution | null>(() => {
   return error ? resolveDetailFetchError(error) : null
 })
 const wardFetchResolution = computed<DetailFetchResolution | null>(() => {
-  if (data.value?.place) return null
+  if (data.value?.place || currentWardOverview.value?.redirectTo) return null
   const resolutions = [wardOverviewResolution.value, wardPolicyResolution.value].filter(
     (resolution): resolution is DetailFetchResolution => Boolean(resolution),
   )
@@ -485,13 +528,13 @@ watch(
   { flush: 'post' },
 )
 if (import.meta.server && wardFetchResolution.value?.kind === 'not_found') {
-  throw createError({ statusCode: 404, statusMessage: 'Không tìm thấy xã/phường' })
+  throw createError({ statusCode: 404, statusMessage: 'Không tìm thấy xã, phường' })
 }
 
 const attrs = computed(() => data.value?.place?.attributes || {})
 
 function stripInlineMarkdown(s: string): string {
-  return (s || '')
+  return sanitizeDisplayProse((s || '')
     .replace(/\r\n?/g, '\n')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -501,7 +544,7 @@ function stripInlineMarkdown(s: string): string {
     .replace(/`([^`]+)`/g, '$1')
     .replace(/^\s*[-*+]\s+/gm, '')
     .replace(/^\s*#{1,6}\s+/gm, '')
-    .trim()
+    .trim())
 }
 
 const wardSummaryText = computed(() => stripInlineMarkdown(String(data.value?.place?.summary || '')))
@@ -638,12 +681,12 @@ const representativeImageDescriptor = computed(() => {
 })
 const representativeImageMeta = computed(() => buildImageMeta(representativeImageDescriptor.value))
 
-const placeName = computed(() => data.value?.place?.name || 'Xã/Phường')
+const placeName = computed(() => data.value?.place?.name || 'Xã, phường')
 useSeoMeta({
   title: () => data.value?.place?.name ? `${data.value.place.name}, tỉnh Vĩnh Long | Vĩnh Long 360` : 'Xã, phường | Vĩnh Long 360',
-  description: () => data.value?.place?.summary || `Tổng hợp địa điểm du lịch, cơ sở lưu trú, sản phẩm đặc sản và danh bạ hành chính của ${placeName.value}, tỉnh Vĩnh Long.`,
+  description: () => wardSummaryText.value || `Tổng hợp địa điểm du lịch, cơ sở lưu trú, sản phẩm đặc sản và danh bạ hành chính của ${placeName.value}, tỉnh Vĩnh Long.`,
   ogTitle: () => `${placeName.value} | Vĩnh Long 360`,
-  ogDescription: () => data.value?.place?.summary || `Du lịch, đặc sản và danh bạ ${placeName.value}.`,
+  ogDescription: () => wardSummaryText.value || `Du lịch, đặc sản và danh bạ ${placeName.value}.`,
   ogImage: () => representativeImageMeta.value.ogImage,
   ogImageAlt: () => representativeImageMeta.value.ogImageAlt,
   twitterImage: () => representativeImageMeta.value.twitterImage,
@@ -660,8 +703,8 @@ const { mapEl, mapReady, mapLoadError } = useWardDetailMap({
 
 const breadcrumbItems = computed(() => [
   { label: 'Trang chủ', to: '/' },
-  { label: 'Danh bạ xã/phường', to: '/danh-ba' },
-  { label: data.value?.place?.name || 'Xã/phường' },
+  { label: 'Danh bạ xã, phường', to: '/danh-ba' },
+  { label: data.value?.place?.name || 'Xã, phường' },
 ])
 
 const placeJsonLd = computed(() => {
@@ -707,7 +750,7 @@ const placeJsonLd = computed(() => {
     '@id': `${placeUrl}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Danh bạ xã/phường', item: `${SITE_URL}/danh-ba` },
+      { '@type': 'ListItem', position: 2, name: 'Danh bạ xã, phường', item: `${SITE_URL}/danh-ba` },
       { '@type': 'ListItem', position: 3, name: p.name, item: placeUrl },
     ],
   }
@@ -774,16 +817,18 @@ useHead({
 
 <style scoped>
 .wp { max-width: var(--maxw); margin: 0 auto; padding: var(--space-8) var(--container-pad) var(--space-16); }
-.ward-recovery-page { display: grid; gap: var(--space-4); }
+.ward-recovery-page { display: grid; gap: var(--space-4); justify-items: start; }
+.ward-recovery-page :deep(.page-state) { width: 100%; max-width: 42rem; }
 .ward-recovery-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
-/* Hero (Clean Utility flat header, zero multi-stop gradients) */
+/* Hero (DESIGN.md v8.0 open editorial header directly on canvas + 1px bottom hairline) */
 .wp-hero {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
-  padding: var(--space-5) var(--space-6);
-  margin-top: var(--space-4);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: var(--space-4) 0 var(--space-5);
+  margin-top: var(--space-2);
   color: var(--color-text);
   box-shadow: none;
 }
@@ -798,10 +843,10 @@ useHead({
 }
 .wp-hero h1 {
   margin: 0 0 var(--space-1);
-  font-family: var(--font-sans);
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   line-height: 1.2;
   color: var(--color-text);
   text-wrap: balance;
@@ -916,8 +961,9 @@ useHead({
 
 /* Sidebar specification ledger — Wave 9 Open Architectural Ledger */
 .wp-aside { grid-area: aside; display: flex; flex-direction: column; gap: var(--space-4); padding-inline-end: var(--space-5); border-inline-end: 1px solid var(--color-border); position: sticky; top: 84px; align-self: start; }
-.wp-aside :deep(.entity-trust-panel) { margin: 0; }
-.ward-action-dock { margin: 0; }
+.ward-action-dock { order: 1; margin: 0; }
+.wp-facts-card { order: 2; }
+.wp-aside :deep(.entity-trust-panel) { order: 3; margin: 0; }
 .ward-action-dock :deep(.action-dock__primary) { flex: 1 1 100%; }
 .ward-primary-action { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); color: var(--color-on-action); font-weight: var(--weight-bold); text-align: center; background: var(--color-action); border-radius: var(--radius-control); }
 .ward-primary-action:hover { background: var(--color-action-hover); }
@@ -960,7 +1006,7 @@ useHead({
   .ward-action-dock[data-detail-action-safe-area] { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 480px) {
-  .wp-hero { padding: var(--space-4); border-radius: var(--radius-surface); }
+  .wp-hero { padding: var(--space-3) 0 var(--space-4); }
   .wp-map-container { height: 260px; border-radius: var(--radius-control); }
   .wp-empty-card { padding: var(--space-6) var(--space-4); }
 }

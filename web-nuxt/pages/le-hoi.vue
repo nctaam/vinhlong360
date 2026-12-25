@@ -23,9 +23,7 @@
 
     <!-- Ceremonial ledger: full-width rows ordered strictly by nearness in time -->
     <section v-if="upcoming.length" class="block">
-      <div class="sediment-head">
-        <h2>Sắp diễn ra</h2>
-      </div>
+      <h2>Sắp diễn ra</h2>
       <ul class="ledger" aria-label="Lễ hội sắp diễn ra, theo thứ tự gần nhất">
         <li v-for="e in upcoming" :key="e.id" class="ledger-item">
         <NuxtLink
@@ -48,17 +46,6 @@
       <button type="button" class="ical-bulk-btn" @click="downloadIcalBulk">
         <IconLine name="calendar" /> Lưu lịch lễ hội (.ics)
       </button>
-    </section>
-
-    <!-- Off-season mini-preview (no upcoming festivals) -->
-    <section v-else-if="data && !fetchError && allEvents.length" class="block">
-      <p class="lehoi-offseason"><IconLine name="moon" /> Hiện chưa có lễ hội sắp diễn ra. Xem lịch bên dưới để tra cứu theo tháng.</p>
-      <div v-if="offseasonNext.length" class="offseason-preview">
-        <p v-for="e in offseasonNext" :key="e.id" class="offseason-preview-item">
-          <span class="lunar-label" v-if="e.attributes?.lunar_date"><IconLine name="moon" /> {{ e.attributes.lunar_date }}</span>
-          <NuxtLink :to="entityPath(e.id)"><strong>{{ e.name }}</strong></NuxtLink>
-        </p>
-      </div>
     </section>
 
     <!-- Controls + Content (unified flat toolbar: search + view + status + non-zero areas) -->
@@ -209,15 +196,15 @@
 
     <!-- Editorial -->
     <section v-once class="page-article">
-      <div class="sediment-head sediment-head-first"><h2>Văn hóa lễ hội Vĩnh Long</h2></div>
+      <h2>Văn hóa lễ hội Vĩnh Long</h2>
       <p>Vùng đất tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025) có nhiều lễ hội truyền thống của ba cộng đồng Kinh, Khmer và Hoa. Mỗi cộng đồng có một hệ thống lễ hội riêng biệt từ đình miếu ven sông, chùa Khmer đến hội quán và các dịp giỗ kỵ danh nhân.</p>
 
-      <div class="sediment-head"><h2>Lễ hội tiêu biểu</h2></div>
+      <h2>Lễ hội tiêu biểu</h2>
       <p><strong>Lễ Kỳ Yên</strong> là lễ hội phổ biến nhất, tổ chức tại đình làng khắp vùng vào đầu năm âm lịch, cầu cho mưa thuận gió hòa, mùa màng bội thu.</p>
       <p><strong>Lễ Ok Om Bok</strong> (lễ Cúng Trăng của người Khmer vùng Trà Vinh trước 7-2025) diễn ra vào rằm tháng 10 âm lịch với nghi thức thả đèn nước tại Ao Bà Om và đua ghe ngo trên sông Long Bình.</p>
       <p><strong>Lễ Nghinh Ông</strong> diễn ra ở các vùng ven biển, tri ân Cá Ông (cá voi), vị thần bảo hộ ngư dân. Ngoài ra còn có các lễ giỗ danh nhân như lễ giỗ cụ Phan Thanh Giản tại Văn Thánh Miếu, lễ giỗ danh nhân Nguyễn Đình Chiểu, lễ hội Lăng Ông Tiền quân Thống chế Điều bát Nguyễn Văn Tồn, cùng nhiều ngày hội nông nghiệp như Hội trái cây ngon, Ngày hội Thanh trà. Mỗi lễ hội thường kéo dài 2-3 ngày với phần lễ trang nghiêm và phần hội sôi nổi.</p>
 
-      <div class="sediment-head"><h2>Đi lễ hội cần biết gì?</h2></div>
+      <h2>Đi lễ hội cần biết gì?</h2>
       <p>Hầu hết lễ hội truyền thống mở cửa tự do, không thu phí. Trang phục lịch sự khi vào khu vực chánh điện hoặc chánh đường. Nếu đến chùa Khmer, nên bỏ giày dép trước khi vào và tránh chạm đầu người khác. Thời gian tốt nhất để xem nghi lễ chính thường là buổi sáng; phần hội chợ, văn nghệ diễn ra chiều và tối.</p>
     </section>
 
@@ -447,14 +434,6 @@ const liveNow = computed(() => {
   }) || null
 })
 
-/** Off-season mini-preview: next 3 festivals by name when nothing is upcoming — replaces a dead-end apology. */
-const offseasonNext = computed(() => {
-  return allEvents.value
-    .filter((e: Entity) => eventStart(e))
-    .sort((a: Entity, b: Entity) => eventStart(a).localeCompare(eventStart(b)))
-    .slice(0, 3)
-})
-
 /**
  * Bulk .ics: one VCALENDAR with a VEVENT per upcoming festival — client-side only, no backend change.
  * Line assembly lives in utils/safe.ts so the all-day DTEND rule (exclusive end = last day + 1,
@@ -555,16 +534,17 @@ useHead(() => {
   color: var(--color-text-muted);
 }
 
-/* Off-season note when there are no upcoming festivals */
-.lehoi-offseason {
-  margin: 0;
-  padding: var(--space-4) 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+/* DESIGN.md v8.0: remove thick left vertical bar on first festival row & keep controls unboxed */
+.events-page .event-list > .event-row:first-child {
+  border-inline-start: 0;
+  padding-inline-start: var(--space-3);
+}
+.events-page .controls {
   background: transparent;
-  border-radius: 0;
   border: 0;
-  border-block: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 0 0 var(--space-3);
 }
 
 /* Thumbnail placeholder colour if image fails / while loading */

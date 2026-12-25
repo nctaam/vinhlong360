@@ -33,7 +33,7 @@
     </nav>
 
     <!-- Tab: Hồ sơ -->
-    <div v-show="activeTab === 'ho-so'" id="panel-ho-so" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-ho-so" :hidden="activeTab !== 'ho-so'" :tabindex="activeTab === 'ho-so' ? 0 : -1">
+    <div v-show="activeTab === 'ho-so'" id="panel-ho-so" class="settings-section" role="tabpanel" aria-labelledby="tab-ho-so" :hidden="activeTab !== 'ho-so'" :tabindex="activeTab === 'ho-so' ? 0 : -1">
       <h2>Hồ sơ cá nhân</h2>
       <form class="settings-form" @submit.prevent="save">
         <div class="sf-avatar-section">
@@ -119,7 +119,7 @@
 
     <!-- Tab: Bảo mật -->
     <div v-if="activeTab === 'bao-mat'" id="panel-bao-mat" role="tabpanel" aria-labelledby="tab-bao-mat">
-      <div class="settings-card card sediment-head">
+      <div class="settings-section">
         <h2>Mật khẩu</h2>
         <p v-if="hasPasswordKnown && !hasPassword" class="sf-hint">Bạn chưa đặt mật khẩu. Đặt mật khẩu để đăng nhập nhanh hơn.</p>
         <form class="settings-form" @submit.prevent="savePassword">
@@ -151,7 +151,7 @@
         </form>
       </div>
 
-      <div class="settings-card card sediment-head">
+      <div class="settings-section">
         <h2>Xác thực 2 bước</h2>
         <div v-if="twoFALoading" class="sf-loading" role="status" aria-label="Đang tải trạng thái xác thực 2 bước"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <template v-else-if="recoveryCodes.length">
@@ -187,7 +187,7 @@
         </template>
       </div>
 
-      <div class="settings-card card sediment-head">
+      <div class="settings-section">
         <h2>Phiên đăng nhập</h2>
         <div v-if="sessionsLoading" class="sf-loading" role="status" aria-label="Đang tải phiên"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <div v-else-if="sessions.length" class="sessions-list">
@@ -202,11 +202,11 @@
         </div>
         <p v-else class="sf-hint">Không có phiên nào.</p>
         <p v-if="hiddenSystemSessions" class="sf-hint session-system-note">
-          Đã ẩn {{ hiddenSystemSessions }} phiên hệ thống để danh sách chỉ còn các phiên người dùng cần quản lý.
+          Chỉ hiển thị các thiết bị bạn đang đăng nhập.
         </p>
       </div>
 
-      <div v-if="twoFA.enabled" class="settings-card card sediment-head">
+      <div v-if="twoFA.enabled" class="settings-section">
         <h2>Thiết bị tin cậy</h2>
         <div v-if="trustedDevices.length" class="sessions-list">
           <div v-for="d in trustedDevices" :key="d.id" class="session-item">
@@ -220,7 +220,7 @@
         <p v-else class="sf-hint">Chưa có thiết bị tin cậy nào.</p>
       </div>
 
-      <div class="settings-card card sediment-head">
+      <div class="settings-section">
         <h2>Lịch sử đăng nhập</h2>
         <div v-if="loginHistoryLoading" class="sf-loading" role="status" aria-label="Đang tải lịch sử"><div class="spinner spinner-sm"></div> Đang tải…</div>
         <div v-else-if="loginHistory.length" class="sessions-list">
@@ -237,7 +237,7 @@
     </div>
 
     <!-- Tab: Thông báo -->
-    <div v-if="activeTab === 'thong-bao'" id="panel-thong-bao" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-thong-bao">
+    <div v-if="activeTab === 'thong-bao'" id="panel-thong-bao" class="settings-section" role="tabpanel" aria-labelledby="tab-thong-bao">
       <h2>Tùy chọn thông báo</h2>
       <p class="sf-hint sf-hint-spaced">Chọn loại thông báo bạn muốn nhận.</p>
       <div v-if="notifPrefsLoading" class="sf-loading" role="status" aria-label="Đang tải tùy chọn"><div class="spinner spinner-sm"></div> Đang tải…</div>
@@ -256,7 +256,7 @@
     </div>
 
     <!-- Tab: Giao diện -->
-    <div v-if="activeTab === 'giao-dien'" id="panel-giao-dien" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-giao-dien">
+    <div v-if="activeTab === 'giao-dien'" id="panel-giao-dien" class="settings-section" role="tabpanel" aria-labelledby="tab-giao-dien">
       <h2>Giao diện</h2>
       <div class="sf-field">
         <span class="sf-label">Chế độ màu</span>
@@ -273,45 +273,34 @@
     </div>
 
     <!-- Tab: Quyền riêng tư -->
-    <div v-if="activeTab === 'rieng-tu'" id="panel-rieng-tu" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-rieng-tu">
-      <div class="privacy-cert-header">
-        <div class="privacy-cert-title-group">
-          <span class="privacy-cert-badge"><IconLine name="shield-check" aria-hidden="true" /> Cam kết minh bạch</span>
-          <h2>Bảng điều khiển quyền riêng tư</h2>
-        </div>
-        <p class="sf-hint">Minh bạch dữ liệu cá nhân, không theo dõi người dùng, tuân thủ Nghị định 13/2023/NĐ-CP.</p>
-      </div>
+    <div v-if="activeTab === 'rieng-tu'" id="panel-rieng-tu" class="settings-section" role="tabpanel" aria-labelledby="tab-rieng-tu">
+      <h2>Quyền riêng tư và dữ liệu</h2>
+      <p class="sf-hint sf-hint-spaced">Minh bạch dữ liệu cá nhân, không theo dõi người dùng, tuân thủ Nghị định 13/2023/NĐ-CP.</p>
 
-      <div class="privacy-cert-grid">
-        <div class="privacy-cert-card">
-          <div class="pcc-head">
-            <IconLine name="shield" aria-hidden="true" class="pcc-icon" />
+      <ul class="privacy-list">
+        <li class="privacy-list-item">
+          <div>
             <strong>Không theo dõi người dùng</strong>
+            <p class="sf-hint">Không gắn trình theo dõi, không nhúng mã quảng cáo bên thứ ba và không bán dữ liệu hành vi.</p>
           </div>
-          <p class="sf-hint">Không gắn trình theo dõi, không nhúng mã quảng cáo bên thứ ba và không bán dữ liệu hành vi.</p>
-          <span class="pcc-status"><IconLine name="check" aria-hidden="true" /> Tuyệt đối</span>
-        </div>
-        <div class="privacy-cert-card">
-          <div class="pcc-head">
-            <IconLine name="database" aria-hidden="true" class="pcc-icon" />
+        </li>
+        <li class="privacy-list-item">
+          <div>
             <strong>Kiểm soát cục bộ</strong>
+            <p class="sf-hint">Cài đặt cá nhân và dữ liệu tạm được lưu trực tiếp trên trình duyệt của bạn.</p>
           </div>
-          <p class="sf-hint">Cài đặt cá nhân và dữ liệu tạm được lưu trực tiếp trên trình duyệt của bạn.</p>
           <button type="button" class="btn btn-secondary btn-sm" @click="clearLocalData">Xóa bộ nhớ đệm thiết bị</button>
-        </div>
-        <div class="privacy-cert-card">
-          <div class="pcc-head">
-            <IconLine name="file-text" aria-hidden="true" class="pcc-icon" />
+        </li>
+        <li class="privacy-list-item">
+          <div>
             <strong>Quyền sở hữu (NĐ 13)</strong>
+            <p class="sf-hint">Quyền được biết, truy cập, chỉnh sửa và yêu cầu xóa dữ liệu cá nhân bất kỳ lúc nào.</p>
           </div>
-          <p class="sf-hint">Quyền được biết, truy cập, chỉnh sửa và yêu cầu xóa dữ liệu cá nhân bất kỳ lúc nào.</p>
           <NuxtLink to="/chinh-sach-bao-mat" class="btn btn-ghost btn-sm">Chính sách bảo mật</NuxtLink>
-        </div>
-      </div>
+        </li>
+      </ul>
 
-      <div class="privacy-controls-divider">
-        <h3>Phạm vi hiển thị cộng đồng</h3>
-      </div>
+      <h3 class="privacy-subhead">Phạm vi hiển thị cộng đồng</h3>
 
       <div v-if="privacyLoading" class="sf-loading" role="status" aria-label="Đang tải cài đặt"><div class="spinner spinner-sm"></div> Đang tải…</div>
       <div v-else class="settings-form">
@@ -361,7 +350,7 @@
 
 
     <!-- Tab: Người chặn -->
-    <div v-if="activeTab === 'chan'" id="panel-chan" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-chan">
+    <div v-if="activeTab === 'chan'" id="panel-chan" class="settings-section" role="tabpanel" aria-labelledby="tab-chan">
       <h2>Người bị chặn</h2>
       <div v-if="blockedLoading" class="sf-hint">Đang tải…</div>
       <div v-else-if="blockedUsers.length" class="sessions-list">
@@ -376,7 +365,7 @@
     </div>
 
     <!-- Tab: Người tắt tiếng -->
-    <div v-if="activeTab === 'tat-tieng'" id="panel-tat-tieng" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-tat-tieng">
+    <div v-if="activeTab === 'tat-tieng'" id="panel-tat-tieng" class="settings-section" role="tabpanel" aria-labelledby="tab-tat-tieng">
       <h2>Người bị tắt tiếng</h2>
       <p class="sf-hint sf-hint-spaced">Bài viết và bình luận của người bị tắt tiếng sẽ ẩn khỏi bảng tin của bạn, nhưng họ vẫn có thể xem nội dung của bạn.</p>
       <div v-if="mutedLoading" class="sf-loading" role="status"><div class="spinner spinner-sm"></div> Đang tải…</div>
@@ -392,7 +381,7 @@
     </div>
 
     <!-- Tab: Bài đã ẩn -->
-    <div v-if="activeTab === 'bai-da-an'" id="panel-bai-da-an" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-bai-da-an">
+    <div v-if="activeTab === 'bai-da-an'" id="panel-bai-da-an" class="settings-section" role="tabpanel" aria-labelledby="tab-bai-da-an">
       <h2>Bài viết đã ẩn</h2>
       <p class="sf-hint sf-hint-spaced">
         Những bài bạn đã ẩn sẽ không xuất hiện trong bảng tin cộng đồng của bạn nữa.
@@ -426,7 +415,7 @@
     </div>
 
     <!-- Tab: Dữ liệu và pháp lý -->
-    <div v-if="activeTab === 'du-lieu'" id="panel-du-lieu" class="settings-card card sediment-head" role="tabpanel" aria-labelledby="tab-du-lieu">
+    <div v-if="activeTab === 'du-lieu'" id="panel-du-lieu" class="settings-section" role="tabpanel" aria-labelledby="tab-du-lieu">
       <h2>Dữ liệu và pháp lý</h2>
 
       <div class="dl-section">
@@ -452,7 +441,7 @@
     </div>
 
     <!-- Tab: Nguy hiểm -->
-    <div v-if="activeTab === 'nguy-hiem'" id="panel-nguy-hiem" class="settings-card card settings-danger sediment-head" role="tabpanel" aria-labelledby="tab-nguy-hiem">
+    <div v-if="activeTab === 'nguy-hiem'" id="panel-nguy-hiem" class="settings-section settings-danger" role="tabpanel" aria-labelledby="tab-nguy-hiem">
       <h2>Vùng nguy hiểm</h2>
       <div class="danger-actions">
         <div class="danger-item">
@@ -733,218 +722,161 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.settings-page { max-width: 920px; margin: 0 auto; }
-
-.dateline-eyebrow { display: flex; align-items: center; gap: .4rem; margin: 0 0 .35rem; font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-700); }
-.dateline-eyebrow::before { content: ""; width: 14px; height: 1.5px; background: var(--color-brand); flex-shrink: 0; }
-
-.settings-title { font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-xl); margin: 0 0 .4rem; }
-.settings-dek { color: var(--ink-700); font-size: var(--text-sm); max-width: 56ch; margin: 0 0 var(--space-5); line-height: var(--leading-relaxed); }
+.settings-page { max-width: 820px; margin: 0 auto; }
+.settings-title { font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-xl); margin: 0 0 var(--space-1); }
+.settings-dek { color: var(--color-text-muted); font-size: var(--text-sm); max-width: 56ch; margin: 0 0 var(--space-5); line-height: var(--leading-relaxed); }
 .settings-hash-anchors { position: relative; height: 0; overflow: hidden; }
 .settings-hash-anchors span { position: absolute; top: -96px; width: 1px; height: 1px; }
-.settings-card, .settings-guest {
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  box-shadow: none;
-  transition: border-color var(--duration-normal) var(--ease-out);
-}
-.settings-guest {
-  max-width: 34rem;
-  margin: var(--space-8) auto;
-  text-align: center;
-}
-.settings-guest .btn {
-  display: inline-flex;
-  margin-inline: auto;
-}
-.settings-card:hover { border-color: var(--color-action); }
-.settings-guest h1 { margin: 0 0 1.25rem; font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-xl); }
-.settings-guest p { color: var(--ink-700); margin-bottom: 1rem; }
-.privacy-cert-header { margin-bottom: var(--space-4); }
-.privacy-cert-title-group { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-1); }
-.privacy-cert-title-group h2 { margin: 0; }
-.privacy-cert-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-control); background: var(--color-action-surface); color: var(--color-action); font-size: var(--text-xs); font-weight: 600; border: 1px solid var(--border-liquid-glass, var(--line)); }
-/* Wave 7: Open Architectural Decree-13 Charter Strip — unboxed from 3 cards */
-.privacy-cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-bottom: var(--space-5); border-block: 1px solid var(--border-liquid-glass, var(--line)); }
-.privacy-cert-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.privacy-cert-card:first-child { padding-inline-start: 0; }
-.privacy-cert-card + .privacy-cert-card { border-inline-start: 1px solid var(--border-liquid-glass, var(--line)); }
-.pcc-head { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
-.pcc-icon { color: var(--color-brand); font-size: 1.1rem; flex-shrink: 0; }
-.pcc-status { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--color-action); margin-top: auto; }
-.privacy-controls-divider { border-top: 1px solid var(--line); padding-top: var(--space-4); margin-bottom: var(--space-3); }
-.privacy-controls-divider h3 { font-size: var(--text-base); margin: 0; font-weight: 600; }
 
-.settings-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
-@media (max-width: 768px) { .settings-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .settings-tabs::-webkit-scrollbar { display: none; } }
+.settings-guest { max-width: 34rem; margin: var(--space-8) auto; padding: var(--space-6) 0; text-align: center; border: 0; background: transparent; box-shadow: none; }
+.settings-guest h1 { margin: 0 0 var(--space-3); font-family: var(--font-editorial); font-weight: 600; font-size: var(--text-xl); }
+.settings-guest p { color: var(--color-text-muted); margin-bottom: var(--space-4); }
+.settings-guest .btn { display: inline-flex; margin-inline: auto; }
+
+.settings-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
 .settings-tab {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px;
-  padding: .6rem 1rem; border: none; background: none;
-  font-size: var(--text-sm); font-weight: 500; color: var(--muted);
-  cursor: pointer; white-space: nowrap; position: relative;
-  border-bottom: 2px solid transparent; margin-bottom: -1px;
-  transition: color var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              transform var(--duration-fast) var(--ease-out);
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: var(--space-2) var(--space-3);
+  border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none;
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); cursor: pointer; white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
 }
-.settings-tab:hover { color: var(--ink); }
-.settings-tab:active { transform: scale(.98); }
+.settings-tab:hover { color: var(--color-text); }
 .settings-tab.active { color: var(--color-action); border-bottom-color: var(--color-action); font-weight: 600; }
-.settings-tab.active .settings-tab-icon { transform: scale(1.15); }
 .settings-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; border-radius: var(--radius-control); }
-.settings-tab-icon { font-size: 1rem; transition: transform .25s var(--ease-out-expo); }
-.settings-form { display: flex; flex-direction: column; gap: 1.25rem; }
-.sf-field { display: flex; flex-direction: column; gap: .4rem; }
+.settings-tab-icon { font-size: 1rem; }
+
+.settings-section { padding: 0; border: 0; background: transparent; }
+.settings-section + .settings-section { margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+.settings-section h2 { margin: 0 0 var(--space-4); font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
+
+.settings-form { display: flex; flex-direction: column; gap: var(--space-5); }
+.sf-field { display: flex; flex-direction: column; gap: var(--space-1); }
 .sf-label { font-weight: 600; font-size: var(--text-sm); }
-.sf-hint { font-weight: 400; color: var(--ink-700); font-size: var(--text-sm); }
+.sf-hint { font-weight: 400; color: var(--color-text-muted); font-size: var(--text-sm); }
+.sf-hint-spaced { margin: 0 0 var(--space-4); }
 .sf-input {
-  width: 100%; padding: .65rem .8rem; border: 1px solid var(--border-input);
-  border-radius: var(--radius-surface); background: var(--bg); color: var(--ink-900);
-  font: inherit; transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out), background .25s var(--ease-out);
+  width: 100%; padding: var(--space-2) var(--space-3); min-height: 44px;
+  border: 1px solid var(--border-input); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); font: inherit;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
-.sf-input:hover:not(:focus) { border-color: var(--ink-700); }
-.sf-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; background: var(--card); }
+.sf-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-action); }
 .sf-textarea { resize: vertical; min-height: 90px; }
-.sf-error { color: var(--danger); font-size: var(--text-sm); }
+.sf-error { color: var(--color-error); font-size: var(--text-sm); }
+.sf-loading { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); padding: var(--space-4) 0; }
+.sf-actions { display: flex; gap: var(--space-3); align-items: center; }
+.sf-readonly { opacity: .65; cursor: not-allowed; background: var(--color-surface-subtle); }
+.sf-readonly-group { margin-bottom: var(--space-1); }
+.sf-username-row { display: flex; align-items: center; border: 1px solid var(--border-input); border-radius: var(--radius-control); overflow: hidden; }
+.sf-username-prefix { padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); color: var(--color-text-muted); font-size: var(--text-sm); white-space: nowrap; border-right: 1px solid var(--border-input); flex-shrink: 0; }
+.sf-username-input { border: 0; border-radius: 0; flex: 1; min-width: 0; }
+
+.sf-avatar-section, .sf-cover-section { display: flex; align-items: center; gap: var(--space-4); }
+.sf-avatar-preview { width: 80px; height: 80px; border-radius: var(--radius-pill); overflow: hidden; flex-shrink: 0; border: 1px solid var(--color-border); }
+.sf-cover-preview { width: 200px; height: 68px; border-radius: var(--radius-surface); overflow: hidden; flex-shrink: 0; border: 1px solid var(--color-border); }
+.sf-avatar-img, .sf-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sf-cover-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--color-surface-subtle); color: var(--color-text-muted); font-size: var(--text-sm); }
+.sf-avatar-info { display: flex; flex-direction: column; gap: var(--space-1); align-items: flex-start; }
+
 .pw-strength { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); }
 .pw-bar { display: flex; gap: 3px; flex: 1; max-width: 160px; }
-.pw-segment { height: 4px; flex: 1; border-radius: 2px; background: var(--line); transition: background .2s; }
+.pw-segment { height: 4px; flex: 1; border-radius: var(--radius-control); background: var(--color-border); }
 .pw-label { font-size: var(--text-xs); font-weight: 500; min-width: 80px; }
-.sf-loading { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-700); font-size: var(--text-sm); padding: var(--space-4) 0; }
-.sf-hint-spaced { margin-bottom: var(--space-4); }
-.sf-username-row { display: flex; align-items: center; gap: 0; border: 1px solid var(--border-input); border-radius: var(--radius-surface); overflow: hidden; }
-.sf-username-prefix { padding: .65rem .6rem; background: var(--bg-warm); color: var(--ink-700); font-size: var(--text-sm); white-space: nowrap; border-right: 1px solid var(--border-input); flex-shrink: 0; }
-.sf-username-input { border: none !important; border-radius: 0 !important; flex: 1; min-width: 0; }
-.sf-readonly { opacity: .6; cursor: not-allowed; background: var(--bg-warm); }
-.sf-readonly-group { margin-bottom: var(--space-1); }
-.sf-actions { display: flex; gap: .75rem; align-items: center; }
-.sf-avatar-section { display: flex; align-items: center; gap: 1rem; }
-.sf-avatar-preview {
-  width: 80px; height: 80px; border-radius: 50%; overflow: hidden;
-  position: relative; flex-shrink: 0; border: 2px solid var(--border-input);
+
+.sessions-list, .notif-prefs, .dl-consent-list, .privacy-list {
+  display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0;
+  border-top: 1px solid var(--color-border);
 }
-.sf-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sf-avatar-info { display: flex; flex-direction: column; gap: .25rem; }
-.sf-avatar-info .sf-hint { font-size: .8rem; }
-.btn-sm { padding: .3rem .7rem; font-size: var(--text-sm); }
-.settings-card h2 { margin: 0 0 1rem; font-size: var(--text-lg); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
-.settings-card + .settings-card { margin-top: 1.25rem; }
-/* Wave 7: Open Architectural Sessions, Notifications & Consent Ledgers */
-.sessions-list { display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--border-input); }
-.session-item { display: flex; align-items: center; gap: .75rem; padding: .65rem 0; border: 0; border-block-end: 1px solid var(--border-input); border-radius: 0; }
-.session-item.current { border-block-end-color: var(--color-action); background: color-mix(in srgb, var(--color-action-surface) 55%, transparent); padding-inline: .6rem; }
-.session-info { flex: 1; display: flex; flex-direction: column; gap: .15rem; }
-.session-ua { font-weight: 600; font-size: var(--text-sm); }
-.session-badge { font-size: .75rem; font-weight: 600; color: var(--color-action); background: var(--color-action-surface); padding: .15rem .5rem; border-radius: var(--radius-pill, 999px); }
-.session-system-note { margin: .75rem 0 0; padding: .65rem .75rem; border-radius: var(--radius-surface); background: var(--bg-alt); }
+.session-item, .notif-pref-item, .dl-consent-item, .privacy-list-item {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border);
+}
+.session-item.current { border-bottom-color: var(--color-action); background: var(--color-action-surface); padding-inline: var(--space-3); }
+.session-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.session-ua, .dl-consent-ver { font-weight: 600; font-size: var(--text-sm); }
+.session-badge { font-size: var(--text-xs); font-weight: 600; color: var(--color-action); background: var(--color-action-surface); padding: 2px var(--space-2); border-radius: var(--radius-pill); }
+.session-system-note { margin: var(--space-3) 0 0; }
+.privacy-list { margin-bottom: var(--space-5); }
+.privacy-list-item p { margin: 2px 0 0; }
+.privacy-subhead { font-size: var(--text-base); font-weight: 600; margin: 0 0 var(--space-3); }
+
 .recovery-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-1); margin: var(--space-2) 0; }
 .recovery-list code { font-size: var(--text-sm); letter-spacing: 0.05em; }
 .rc-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.qr-img { display: block; margin: var(--space-2) 0; border-radius: var(--radius-control); background: var(--white); padding: var(--space-2); }
-.settings-danger { border: 1px solid rgba(var(--danger-rgb), .35); background: color-mix(in srgb, var(--error) 4%, var(--card)); }
-.danger-actions { display: flex; flex-direction: column; gap: .75rem; }
-.danger-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.danger-item p { margin: 0; }
-.btn-danger-text { color: var(--danger) !important; }
-.notif-prefs { display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--border-input); }
-.notif-pref-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .75rem 0; border: 0; border-block-end: 1px solid var(--border-input);
-  border-radius: 0; cursor: pointer;
-  transition: background var(--duration-fast), transform var(--duration-fast) var(--ease-out);
-}
-.notif-pref-item:hover { background: var(--bg-warm); }
-.notif-pref-item:active { transform: scale(.99); }
+.qr-img { display: block; margin: var(--space-2) 0; border-radius: var(--radius-control); background: var(--color-surface); padding: var(--space-2); }
+
+.notif-pref-item { cursor: pointer; }
 .notif-pref-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.notif-pref-info { display: flex; align-items: center; gap: .75rem; }
-.notif-pref-icon { font-size: 1.25rem; flex-shrink: 0; }
+.notif-pref-info { display: flex; align-items: center; gap: var(--space-3); }
+.notif-pref-icon { font-size: 1.15rem; flex-shrink: 0; color: var(--color-text-muted); }
 .notif-pref-info strong { display: block; font-size: var(--text-sm); }
-.notif-pref-info .sf-hint { display: block; margin-top: .1rem; }
-.toggle { appearance: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 11px 0; box-sizing: border-box; background: var(--muted); background-clip: content-box; border-radius: var(--radius-pill, 999px); position: relative; cursor: pointer; transition: background .25s var(--ease-out); flex-shrink: 0; margin: 0; }
-.toggle::after { content: ''; position: absolute; top: 13px; left: 2px; width: 18px; height: 18px; background: var(--white, var(--white)); border-radius: 50%; transition: transform .25s var(--ease-out-expo); box-shadow: 0 1px 3px rgba(var(--black-rgb),.15); }
+.toggle {
+  appearance: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 11px 0;
+  box-sizing: border-box; background: var(--color-text-muted); background-clip: content-box;
+  border-radius: var(--radius-pill); position: relative; cursor: pointer; flex-shrink: 0; margin: 0;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.toggle::after {
+  content: ''; position: absolute; top: 13px; left: 2px; width: 18px; height: 18px;
+  background: var(--color-on-action); border-radius: var(--radius-pill);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
 .toggle:checked { background: var(--color-action); background-clip: content-box; }
 .toggle:checked::after { transform: translateX(22px); }
 .toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.toggle:active::after { width: 22px; }
 
-/* ── Cover photo ── */
-.sf-cover-section { display: flex; align-items: flex-start; gap: 1rem; overflow: hidden; }
-.sf-cover-preview {
-  width: 200px; height: 68px; border-radius: var(--radius-surface); overflow: hidden;
-  position: relative; flex-shrink: 0; border: 2px solid var(--border-input);
+.theme-options { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); min-height: 44px;
+  border: 1px solid var(--border-input); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text-muted); cursor: pointer; font-size: var(--text-sm);
 }
-.sf-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sf-cover-placeholder {
-  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  background: var(--bg-warm); color: var(--ink-700); font-size: var(--text-sm);
-}
-/* ── Data & legal ── */
-.dl-section { margin-bottom: 1.25rem; }
-.dl-section h3 { font-size: var(--text-base); margin: 0 0 .3rem; }
-.dl-consent-list { display: flex; flex-direction: column; gap: 0; margin-top: .5rem; border-block-start: 1px solid var(--border-input); }
-.dl-consent-item { display: flex; gap: .75rem; align-items: center; padding: .5rem 0; border: 0; border-block-end: 1px solid var(--border-input); border-radius: 0; }
-.dl-consent-ver { font-weight: 600; font-size: var(--text-sm); }
-.dl-consent-time { font-size: var(--text-xs); color: var(--ink-700); }
+.theme-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.theme-btn.active { border-color: var(--color-action); background: var(--color-action-surface); color: var(--color-text); font-weight: 600; }
+.theme-icon { font-size: 1.05rem; }
+
+.dl-section { margin-bottom: var(--space-5); }
+.dl-section h3 { font-size: var(--text-base); margin: 0 0 var(--space-1); }
+.dl-consent-list { margin-top: var(--space-2); }
+.dl-consent-time { font-size: var(--text-xs); color: var(--color-text-muted); }
 [data-action="load-consent-history"] { min-height: 44px; }
-.delete-confirm .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.delete-confirm { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-3); padding: .9rem; border: 1px solid rgba(var(--danger-rgb), .28); border-radius: var(--radius-surface); background: color-mix(in oklab, var(--danger) 5%, var(--bg)); }
-.delete-confirm p { margin: .2rem 0 0; color: var(--ink-700); font-size: var(--text-xs); }
+
+.settings-danger h2 { color: var(--color-error); }
+.danger-actions { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--color-border); }
+.danger-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.danger-item p { margin: 2px 0 0; }
+.btn-danger-text { color: var(--color-error); }
+.delete-confirm {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  margin-top: var(--space-3); padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-error) 35%, var(--color-border));
+  border-radius: var(--radius-surface); background: color-mix(in srgb, var(--color-error) 5%, transparent);
+}
+.delete-confirm p { margin: 2px 0 0; color: var(--color-text-muted); font-size: var(--text-xs); }
 .delete-confirm-actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
 .delete-confirm .btn { min-height: 44px; }
-.account-status { margin: var(--space-3) 0 0; padding: .75rem .85rem; border: 1px solid color-mix(in srgb, var(--color-brand) 30%, var(--border)); border-radius: var(--radius-control); background: color-mix(in srgb, var(--color-brand) 4%, var(--bg-alt)); color: var(--ink-700); font-size: var(--text-sm); }
+.delete-confirm .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.account-status { margin: var(--space-3) 0 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-subtle); color: var(--color-text-muted); font-size: var(--text-sm); }
 
-.login-fail { border-color: rgba(var(--danger-rgb), .3) !important; }
-.login-ok { color: var(--color-success); font-weight: 600; font-size: var(--text-base); }
-.login-bad { color: var(--danger); font-weight: 600; font-size: var(--text-base); }
+.login-fail { border-bottom-color: color-mix(in srgb, var(--color-error) 40%, var(--color-border)); }
+.login-ok { color: var(--color-success); font-weight: 600; }
+.login-bad { color: var(--color-error); font-weight: 600; }
 
-/* ── Theme toggle ── */
-.theme-options { display: flex; gap: .5rem; flex-wrap: wrap; }
-.theme-btn {
-  display: flex; align-items: center; gap: .4rem; padding: .6rem 1rem; min-height: 44px;
-  border: 2px solid var(--border-input); border-radius: var(--radius-surface);
-  background: var(--bg); color: var(--ink-700); cursor: pointer; font-size: var(--text-sm);
-  transition: border-color var(--duration-fast), background var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+@media (max-width: 768px) {
+  .settings-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .settings-tabs::-webkit-scrollbar { display: none; }
 }
-.theme-btn:hover { border-color: var(--muted); }
-.theme-btn:active { transform: scale(.97); }
-.theme-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.theme-btn.active { border-color: var(--color-action); background: color-mix(in oklab, var(--color-action) 8%, transparent); color: var(--ink); font-weight: 600; }
-.theme-icon { font-size: 1.1rem; }
-
-/* ── Dark mode ── */
-.dark .sf-input { background: var(--bg-alt); border-color: var(--line); color: var(--ink); }
-.dark .session-item { border-color: var(--line); }
-.dark .session-item.current { border-color: var(--color-action); background: var(--color-action-surface); }
-.dark .settings-danger { border-color: rgba(var(--danger-rgb), .3); }
-.dark .sf-avatar-preview { border-color: var(--line); }
-.dark .sf-username-row { border-color: var(--line); }
-.dark .sf-username-prefix { background: var(--bg-alt); border-color: var(--line); }
-.dark .notif-pref-item { border-color: var(--line); }
-.dark .notif-pref-item:hover { background: var(--bg-alt); }
-.dark .sf-readonly { background: var(--bg); }
-.dark .account-status { background: var(--bg-alt); }
-.dark .delete-confirm { background: color-mix(in oklab, var(--danger) 8%, var(--bg-alt)); }
-
-/* ── Mobile ── */
 @media (max-width: 600px) {
   .settings-page { padding: var(--space-4) var(--space-3); }
-  .settings-card, .settings-guest { padding: var(--space-4); }
-  .sf-avatar-section { flex-direction: column; align-items: flex-start; }
-  .danger-item { flex-direction: column; align-items: flex-start; gap: .5rem; }
-  .delete-confirm { align-items: flex-start; flex-direction: column; }
+  .sf-avatar-section, .sf-cover-section, .danger-item, .privacy-list-item, .delete-confirm { flex-direction: column; align-items: flex-start; }
   .delete-confirm-actions { width: 100%; flex-direction: column-reverse; }
   .delete-confirm-actions .btn { width: 100%; }
   .settings-tabs { gap: 0; }
-  .settings-tab { padding: .5rem .65rem; font-size: var(--text-xs); }
+  .settings-tab { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
   .sf-input { font-size: var(--text-base, 16px); }
-  .sf-username-prefix { font-size: var(--text-xs); padding: .65rem .4rem; }
+  .sf-username-prefix { font-size: var(--text-xs); padding: var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .settings-tab, .settings-tab-icon, .sf-input, .toggle, .toggle::after,
-  .notif-pref-item, .theme-btn, .sf-avatar-preview, .sf-cover-preview {
-    transition: none !important;
-    transform: none !important;
-  }
+  .settings-tab, .sf-input, .toggle, .toggle::after { transition: none; transform: none; }
 }
 </style>

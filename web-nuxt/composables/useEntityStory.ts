@@ -58,11 +58,29 @@ function isNoisyProse(s: string, entityName = ''): boolean {
   )
 }
 
-function cleanNarrativePhrase(s: string): string {
-  return s
-    .replace(/,?\s*được dữ liệu địa bàn ghi nhận\s*/gi, ' ')
+/**
+ * Normalize em-dash (—) and spaced en-dash between letters ( – ) in display prose
+ * without touching database content. Preserves numeric/date/time/month ranges
+ * such as "1990–2000", "T5–T7", "8:00–17:00", "3–5 sao", "2-3 ngày".
+ */
+export function sanitizeDisplayProse(text: string): string {
+  if (!text || typeof text !== 'string') return ''
+  return text
+    .replace(/^([^.,;!?]{2,36})\s+—\s+/, '$1: ')
+    .replace(/\s+—\s+/g, ', ')
+    .replace(/(?<=[A-Za-zÀ-ỹ])—(?=[A-Za-zÀ-ỹ])/g, ', ')
+    .replace(/(?<=[A-Za-zÀ-ỹ])\s+–\s+(?=[A-Za-zÀ-ỹ])/g, ', ')
     .replace(/\s{2,}/g, ' ')
     .trim()
+}
+
+function cleanNarrativePhrase(s: string): string {
+  return sanitizeDisplayProse(
+    s
+      .replace(/,?\s*được dữ liệu địa bàn ghi nhận\s*/gi, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim(),
+  )
 }
 
 function capitalizeLeading(s: string): string {
@@ -125,5 +143,5 @@ export function entityDateline(entity: Record<string, any>, typeLabel: string): 
 }
 
 export default function useEntityStory() {
-  return { entityStoryTeaser, entityDateline }
+  return { entityStoryTeaser, entityDateline, sanitizeDisplayProse }
 }

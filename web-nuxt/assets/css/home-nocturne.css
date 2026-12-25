@@ -739,12 +739,6 @@
   }
 }
 
-/* ── Modern CSS Containment (below-the-fold sections only, never Hero) ── */
-.home-section:not([data-home-section="editorial-lead"]) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 520px;
-}
-
 /* ── Editorial Image Colophon ── */
 .home-media-colophon {
   width: min(100% - 32px, 1280px);

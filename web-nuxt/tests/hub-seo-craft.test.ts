@@ -375,9 +375,6 @@ describe('SEO & Editorial Craft Guardrails', () => {
     expect(contact).toContain('<IconLine name="tag"')
     expect(contact).toContain('<IconLine name="pencil"')
     expect(contact).toContain('<IconLine name="message"')
-    expect(contact).toContain('<IconLine name="users"')
-    expect(contact).toContain('<IconLine name="flag"')
-    expect(contact).toContain('<IconLine name="shield-check"')
     expect(contact).not.toContain('card-icon-glyph')
   })
 
@@ -432,7 +429,6 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('Seasonal hub uses vector icons for B2B callout, calendar, and cross-links without raw emojis', () => {
     const season = doc('pages/theo-mua.vue')
-    expect(season).toContain('<IconLine name="users"')
     expect(season).toContain('<IconLine name="arrow-right" class="b2b-arrow"')
     expect(season).toContain('class="season-timeline')
     expect(season).toContain('<CatalogCrossLinks />')

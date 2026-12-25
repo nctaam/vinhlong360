@@ -67,13 +67,21 @@ def _require_rollout(name: str) -> None:
 # dạng gói tuỳ ngữ cảnh. Chỉ viết một lối là vỡ ở lối kia.
 if __package__:
     from .ai_disclosure import load_ai_disclosure
-    from .image_descriptor import describe_entity_images
-    from .media_policy import is_existing_entity_image_url, is_renderable_entity_descriptor
+    from .image_descriptor import ImageDescriptor, describe_entity_images
+    from .media_policy import (
+        is_canonical_legacy_entity_image,
+        is_existing_entity_image_url,
+        is_renderable_entity_descriptor,
+    )
     from .publication_status import PUBLISHED_V1_EXCLUSIONS
 else:
     from ai_disclosure import load_ai_disclosure
-    from image_descriptor import describe_entity_images
-    from media_policy import is_existing_entity_image_url, is_renderable_entity_descriptor
+    from image_descriptor import ImageDescriptor, describe_entity_images
+    from media_policy import (
+        is_canonical_legacy_entity_image,
+        is_existing_entity_image_url,
+        is_renderable_entity_descriptor,
+    )
     from publication_status import PUBLISHED_V1_EXCLUSIONS
 
 
@@ -123,6 +131,119 @@ def _load_ground_truth_overlays() -> tuple[dict[str, dict], dict[str, dict], dic
         return summary_fixes, dossier_fixes, place_fixes, type_fixes
     except Exception:
         return {}, {}, {}, {}
+
+
+_EDITORIAL_OVERLAY_PATH = Path(__file__).resolve().parent.parent / "outputs" / "editorial-overlay-wave1.json"
+_EDITORIAL_OVERLAY_LOCK = _threading.Lock()
+_editorial_overlay_cache: tuple[Path, float, dict[str, dict]] | None = None
+_EDITORIAL_ATTR_WHITELIST: frozenset[str] = frozenset({
+    "key_facts",
+    "travel_tips",
+    "kbyg_tips",
+    "source_citations",
+    "heritage_level",
+    "address",
+    "hours",
+    "admission",
+    "best_time",
+    "transit_guidance",
+    "cultural_notes",
+    "culinary_secrets",
+    "stay_experience",
+    "ocop_star",
+    "highlight",
+})
+
+
+def _load_editorial_overlay(path: Path | None = None) -> dict[str, dict]:
+    """Read-only loader for outputs/editorial-overlay-wave1.json with mtime cache."""
+    global _editorial_overlay_cache
+    target = path or _EDITORIAL_OVERLAY_PATH
+    try:
+        if not target.exists():
+            return {}
+        mtime = target.stat().st_mtime
+        with _EDITORIAL_OVERLAY_LOCK:
+            if (
+                _editorial_overlay_cache is not None
+                and _editorial_overlay_cache[0] == target
+                and _editorial_overlay_cache[1] == mtime
+            ):
+                return _editorial_overlay_cache[2]
+        payload = json.loads(target.read_text(encoding="utf-8"))
+        raw_entities = payload.get("entities") if isinstance(payload, dict) else None
+        if not isinstance(raw_entities, dict):
+            return {}
+        parsed = {str(k): v for k, v in raw_entities.items() if isinstance(v, dict)}
+        with _EDITORIAL_OVERLAY_LOCK:
+            _editorial_overlay_cache = (target, mtime, parsed)
+        return parsed
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def _clone_overlay_value(val):
+    if isinstance(val, list):
+        return [dict(item) if isinstance(item, dict) else item for item in val]
+    if isinstance(val, dict):
+        return dict(val)
+    return val
+
+
+def _merge_editorial_attrs(base_attrs: object, patch_attrs: object) -> dict:
+    merged = dict(base_attrs) if isinstance(base_attrs, dict) else {}
+    if not isinstance(patch_attrs, dict):
+        return merged
+    for key, val in patch_attrs.items():
+        if key in _EDITORIAL_ATTR_WHITELIST:
+            merged[key] = _clone_overlay_value(val)
+    return merged
+
+
+def _apply_editorial_text(out: dict, patch: dict) -> None:
+    for key in ("summary", "description"):
+        val = patch.get(key)
+        if isinstance(val, str) and val.strip():
+            out[key] = val
+    src = patch.get("source")
+    if isinstance(src, list) and src:
+        out["source"] = _clone_overlay_value(src)
+
+
+def _apply_editorial_attrs(out: dict, patch: dict) -> None:
+    patch_attrs = patch.get("attributes")
+    if not isinstance(patch_attrs, dict):
+        return
+    merged_attrs = _merge_editorial_attrs(out.get("attributes"), patch_attrs)
+    out["attributes"] = merged_attrs
+    for mirror_key in ("address", "hours", "best_time", "highlight"):
+        if mirror_key in patch_attrs and mirror_key in out:
+            out[mirror_key] = merged_attrs[mirror_key]
+
+
+def _apply_editorial_gallery(out: dict, patch: dict) -> None:
+    gallery = patch.get("gallery_images")
+    if not isinstance(gallery, list):
+        return
+    cloned = [dict(item) for item in gallery if isinstance(item, dict)]
+    if cloned:
+        out["_editorial_gallery_images"] = cloned
+
+
+def _apply_editorial_overlay(entity: dict, overlay_map: dict[str, dict] | None = None) -> dict:
+    """Merge verified Wave 1 editorial overlay into an entity dict without mutating input."""
+    eid = entity.get("id")
+    if not eid:
+        return entity
+    overlays = overlay_map if overlay_map is not None else _load_editorial_overlay()
+    patch = overlays.get(eid)
+    if not isinstance(patch, dict):
+        return entity
+    out = dict(entity)
+    _apply_editorial_text(out, patch)
+    _apply_editorial_attrs(out, patch)
+    _apply_editorial_gallery(out, patch)
+    return out
 
 
 _SUMMARY_FIXES, _DOSSIER_FIXES, _PLACE_ID_FIXES, _TYPE_FIXES = _load_ground_truth_overlays()
@@ -217,7 +338,7 @@ _INLINE_META_SUBS: tuple[tuple[re.Pattern, str], ...] = (
 )
 _MOJIBAKE_FIXES: dict[str, str] = {
     "ho-truc-giang": (
-        "Hồ Trúc Giang hình thành từ khoảng đầu thập niên 1930 ngay trung tâm thành phố Bến Tre, "
+        "Hồ Trúc Giang hình thành từ khoảng đầu thập niên 1930 ngay trung tâm phường An Hội (thành phố Bến Tre cũ), "
         "trên khu đất từng bị đào lấy đất rồi tích nước thành hồ. Tên Trúc Giang gắn với giai đoạn "
         "tỉnh lỵ Kiến Hòa, còn người dân quen gọi nơi này là Bờ Hồ. Đường dạo quanh hồ rợp bóng me tây "
         "và phượng vĩ lâu năm; mùa hè, sắc phượng phản chiếu xuống mặt nước tạo khung cảnh rất riêng của "
@@ -247,21 +368,21 @@ _MOJIBAKE_FIXES: dict[str, str] = {
         "ven biển với dải cồn cát tự nhiên và thảm thực vật ngập mặn phong phú."
     ),
     "agribank-chi-nhanh-vinh-long-vinh-long": (
-        "Cơ sở giao dịch chính của Agribank tại số 28 Hưng Đạo Vương, Phường Long Châu (Phường 1, TP. Vĩnh Long cũ), "
+        "Cơ sở giao dịch chính của Agribank tại số 28 Hưng Đạo Vương, phường Long Châu, tỉnh Vĩnh Long, "
         "cung cấp dịch vụ ngân hàng, tài chính và hệ thống ATM hỗ trợ thẻ quốc tế cho người dân và du khách."
     ),
 }
 _PROSE_PATCHES: dict[str, tuple[str | None, str | None]] = {
     "xuong-thu-cong-cocohand-vuon-dua-huu-co": (
-        "Cơ sở sản xuất tranh dừa thủ công mỹ nghệ Cocohand tại ấp Bình Đông 1, xã Hương Mỹ, kết hợp tham quan vườn dừa hữu cơ rộng hơn 11.000m².",
-        "Cơ sở sản xuất tranh dừa thủ công mỹ nghệ Cocohand tại ấp Bình Đông 1, xã Hương Mỹ, kết hợp tham quan vườn dừa hữu cơ rộng hơn 11.000m². Khuôn viên có tổ ong lấy mật truyền thống và ao cá, tạo cảnh quan miệt vườn đặc trưng.",
+        "Cơ sở sản xuất tranh dừa thủ công mỹ nghệ Cocohand tại ấp Bình Đông 1, xã Hương Mỹ, kết hợp tham quan vườn dừa hữu cơ rộng hơn 11.000 m².",
+        "Cơ sở sản xuất tranh dừa thủ công mỹ nghệ Cocohand tại ấp Bình Đông 1, xã Hương Mỹ, kết hợp tham quan vườn dừa hữu cơ rộng hơn 11.000 m². Khuôn viên có tổ ong lấy mật truyền thống và ao cá, tạo cảnh quan miệt vườn đặc trưng.",
     ),
     "khu-du-lich-sinh-thai-sala": (
-        "Khu du lịch sinh thái rộng 20 ha tại xã Mỹ Thạnh Trung, tổng đầu tư hơn 40 tỷ đồng, cách trung tâm TP. Vĩnh Long khoảng 25 km.",
+        "Khu du lịch sinh thái rộng 20 ha tại xã Mỹ Thạnh Trung, tổng đầu tư hơn 40 tỷ đồng, cách trung tâm phường Long Châu khoảng 25 km.",
         None,
     ),
     "com-chay-au-lac-vinh-long": (
-        "Quán cơm chay Âu Lạc bình dân trên đường Trần Văn Ơn, Phường Long Châu (Phường 1, TP. Vĩnh Long cũ).",
+        "Quán cơm chay Âu Lạc bình dân trên đường Trần Văn Ơn, phường Long Châu, tỉnh Vĩnh Long.",
         None,
     ),
     "cong-vien-29": (
@@ -270,23 +391,23 @@ _PROSE_PATCHES: dict[str, tuple[str | None, str | None]] = {
     ),
     "hai-dang-ba-dong": (
         None,
-        "Ngọn hải đăng ở ấp Nhà Mát, Phường Trường Long Hòa, một trong những điểm tham quan tại khu vực biển Ba Động. Công trình mang giá trị lịch sử, cảnh quan biển và là điểm ngắm bình minh, chụp ảnh.",
+        "Ngọn hải đăng ở ấp Nhà Mát, phường Trường Long Hòa, một trong những điểm tham quan tại khu vực biển Ba Động. Công trình mang giá trị lịch sử, cảnh quan biển và là điểm ngắm bình minh, chụp ảnh.",
     ),
     "chua-van-phuoc": (
         None,
-        "Ngôi chùa tại Bến Tre được mệnh danh là 'tiên cảnh chốn trần gian', là điểm du lịch tâm linh và chiêm bái nổi tiếng giữa rừng ngập mặn Bình Đại.",
+        "Ngôi chùa tại khu vực Bình Đại là điểm du lịch tâm linh và chiêm bái quen thuộc giữa vùng rừng ngập mặn ven biển tỉnh Vĩnh Long.",
     ),
     "kem-baskin-robbins---sense-city": (
         None,
-        "Chi nhánh kem và tráng miệng quốc tế tại tầng trệt Trung tâm thương mại Sense City, số 26A Trần Quốc Tuấn, Phường Bến Tre.",
+        "Chi nhánh kem và tráng miệng quốc tế tại tầng trệt Trung tâm thương mại Sense City, số 26A Trần Quốc Tuấn, phường Bến Tre.",
     ),
     "festival-gach-gom-do-kinh-te-xanh-tinh-vinh-long-vinh-long": (
         None,
-        "Giữa rừng lò gạch đỏ trăm tuổi dọc kinh Thầy Cai, Festival Gạch Gốm Đỏ – Kinh tế Xanh tỉnh Vĩnh Long lần I (16–23/11/2024) thắp sáng 'vương quốc' Mang Thít. Sân khấu nổi trên chiếc sà lan 3.000 tấn neo giữa làng nghề, hội chợ 700–800 gian hàng công thương – nông nghiệp – du lịch mở rộng ra đường Võ Văn Kiệt. Phó Thủ tướng Hồ Đức Phớc dự khai mạc; kỷ lục Việt Nam 102 món từ tàu hủ ky ra đời ngay tại đây. Festival gắn với Đề án Di sản đương đại Mang Thít quy mô 3.060 ha.",
+        "Giữa vùng lò gạch đỏ trăm tuổi dọc kinh Thầy Cai, Festival Gạch Gốm Đỏ và Kinh tế Xanh tỉnh Vĩnh Long lần I (16–23/11/2024) diễn ra tại khu vực Mang Thít. Sân khấu nổi đặt trên sà lan 3.000 tấn neo giữa làng nghề, hội chợ 700–800 gian hàng công thương, nông nghiệp và du lịch mở rộng ra đường Võ Văn Kiệt. Phó Thủ tướng Hồ Đức Phớc dự khai mạc; kỷ lục Việt Nam 102 món từ tàu hủ ky ra đời tại sự kiện này. Festival gắn với Đề án Di sản đương đại Mang Thít quy mô 3.060 ha.",
     ),
     "lang-van-coffee": (
         None,
-        "Quán cà phê tại Quốc Lộ 60, TP. Bến Tre với không gian sân vườn rộng rãi, thoáng mát, phục vụ đa dạng cà phê và thức uống giải khát.",
+        "Quán cà phê tại Quốc lộ 60, phường An Hội, tỉnh Vĩnh Long với không gian sân vườn rộng rãi, thoáng mát, phục vụ đa dạng cà phê và thức uống giải khát.",
     ),
     "xa-hung-khanh-trung": (
         "Xã Hưng Khánh Trung thuộc tỉnh Vĩnh Long (khu vực Chợ Lách cũ), hình thành từ việc sáp nhập xã Vĩnh Hòa và xã Hưng Khánh Trung B theo Nghị quyết 1687/NQ-UBTVQH15.",
@@ -301,59 +422,59 @@ _PROSE_PATCHES: dict[str, tuple[str | None, str | None]] = {
         None,
     ),
     "cho-ben-tre": (
-        "Chợ Bến Tre tại phường An Hội là trái tim thương mại của xứ Dừa, nơi mùi thơm kẹo dừa Thanh Long, kẹo chuối ngào đường và mứt dừa non lan tỏa khắp các lối đi.",
+        "Chợ Bến Tre tại phường An Hội là đầu mối thương mại lâu năm của xứ dừa, nơi bày bán kẹo dừa Thanh Long, kẹo chuối ngào đường và mứt dừa non.",
         None,
     ),
     "cu-lao-my-hoa": (
-        "Cù lao Mỹ Hòa nằm giữa dòng sông Hậu hiền hòa như một chiếc bè trái cây khổng lồ, nơi trồng giống bưởi Năm Roi trứ danh của Vĩnh Long.",
+        "Cù lao Mỹ Hòa nằm giữa dòng sông Hậu, là vùng phù sa màu mỡ chuyên canh giống bưởi Năm Roi đặc trưng của tỉnh Vĩnh Long.",
         None,
     ),
     "cong-vien-an-hoi": (
-        "Công viên An Hội nằm ngay trên Đại lộ Đồng Khởi, trải dài như một dải lụa xanh mướt giữa trung tâm thành phố.",
+        "Công viên An Hội nằm ngay trên Đại lộ Đồng Khởi, tạo khoảng không gian cây xanh rộng rãi giữa khu vực trung tâm phường An Hội.",
         None,
     ),
     "ba-nhi-bun-bo-hue-vinh-long": (
-        "Quán Ba Nhì tại số 258 Nguyễn Văn Thiệt, Phường 3, TP. Vĩnh Long, nổi tiếng với nước dùng xương bò hầm sả và mắm ruốc đậm đà phong vị miền Trung.",
+        "Quán Ba Nhì tại số 258 Nguyễn Văn Thiệt, phường Phước Hậu, tỉnh Vĩnh Long, nổi tiếng với nước dùng xương bò hầm sả và mắm ruốc theo phong vị miền Trung.",
         None,
     ),
     "quan-nhau-san-vuon-tu-da-vinh-long": (
-        "Quán Nhậu Sân Vườn Tư Đa tại số 123/3 Tám Tháng Ba, Thanh Đức, chuyên các món đặc sản đồng quê Nam Bộ trong không gian sân vườn thoáng mát.",
+        "Quán Nhậu Sân Vườn Tư Đa tại số 123/3 Tám Tháng Ba, phường Thanh Đức, chuyên các món đặc sản đồng quê Nam Bộ trong không gian sân vườn thoáng mát.",
         None,
     ),
     "am-thuc-san-vuon-1985-vinh-long": (
-        "Ẩm Thực Sân Vườn 1985 tại TP. Vĩnh Long sở hữu không gian sân vườn cây xanh hoài cổ Nam Bộ, phục vụ các món ăn gia đình và ẩm thực truyền thống.",
+        "Ẩm Thực Sân Vườn 1985 tại khu vực trung tâm tỉnh Vĩnh Long sở hữu không gian sân vườn cây xanh hoài cổ Nam Bộ, phục vụ các món ăn gia đình và ẩm thực truyền thống.",
         None,
     ),
     "tiem-an-dong-khanh-vinh-long": (
-        "Tiệm Ăn Đồng Khánh tại số 49B Đường 2/9, Phường 1, TP. Vĩnh Long, nổi tiếng với món hủ tiếu khô sốt cà chua đặc trưng của người Hoa.",
+        "Tiệm Ăn Đồng Khánh tại số 49B Đường 2/9, phường Long Châu, tỉnh Vĩnh Long, nổi tiếng với món hủ tiếu khô sốt cà chua đặc trưng của người Hoa.",
         None,
     ),
     "hu-tieu-nam-vang-99-vinh-long": (
-        "Quán Hủ Tiếu Nam Vang 99 tại số 182 Nguyễn Văn Thiệt, Phường 3, TP. Vĩnh Long, phục vụ hủ tiếu với nước dùng xương heo hầm ngọt thanh.",
+        "Quán Hủ Tiếu Nam Vang 99 tại số 182 Nguyễn Văn Thiệt, phường Phước Hậu, tỉnh Vĩnh Long, phục vụ hủ tiếu với nước dùng xương heo hầm ngọt thanh.",
         None,
     ),
     "quan-thuan-phuc-vinh-long": (
-        "Quán Thuận Phúc tại số 135 Phạm Thái Bường, Phường 4, TP. Vĩnh Long, phục vụ đa dạng các món ăn gia đình và điểm tâm sáng.",
+        "Quán Thuận Phúc tại số 135 Phạm Thái Bường, phường Phước Hậu, tỉnh Vĩnh Long, phục vụ đa dạng các món ăn gia đình và điểm tâm sáng.",
         None,
     ),
     "hu-tieu-xua-va-nay-vinh-long": (
-        "Quán Hủ Tiếu Xưa và Nay tại số 1 Đường Mười Bốn Tháng Chín, Phường 5, TP. Vĩnh Long, nấu hủ tiếu theo hương vị truyền thống miền Tây.",
+        "Quán Hủ Tiếu Xưa và Nay tại số 1 Đường Mười Bốn Tháng Chín, phường Thanh Đức, tỉnh Vĩnh Long, nấu hủ tiếu theo hương vị truyền thống Nam Bộ.",
         None,
     ),
     "hu-tieu-go-duyen-hai-tra-vinh": (
-        "Quán hủ tiếu gõ Duyên Hải tại trung tâm thị xã Duyên Hải, Trà Vinh (cũ), phục vụ hủ tiếu nước dùng hải sản tươi từ vùng duyên hải.",
+        "Quán hủ tiếu gõ Duyên Hải tại trung tâm phường Duyên Hải, tỉnh Vĩnh Long, phục vụ hủ tiếu nước dùng hải sản tươi từ vùng duyên hải.",
         None,
     ),
     "ca-tra": (
-        "Cá tra được nuôi phổ biến ở các vùng ven sông lớn của tỉnh Vĩnh Long và Bến Tre (cũ), là loài thủy sản nước ngọt mang giá trị kinh tế cao của đồng bằng.",
+        "Cá tra được nuôi phổ biến ở các vùng ven sông lớn của tỉnh Vĩnh Long (gồm cả vùng Bến Tre cũ), là loài thủy sản nước ngọt mang giá trị kinh tế cao của đồng bằng.",
         None,
     ),
     "mieu-quan-tien-hien-phan-cong-an": (
-        "Miếu quan tiền hiền Phan Công An nằm sát bờ sông Mỹ Thạnh, là di tích lịch sử - văn hóa ghi dấu công lao tiền nhân khai hoang mở cõi.",
+        "Miếu quan tiền hiền Phan Công An nằm sát bờ sông Mỹ Thạnh, là di tích lịch sử, văn hóa ghi dấu công lao tiền nhân khai hoang mở cõi.",
         None,
     ),
     "khach-san-vin-vinh-long": (
-        "Khách Sạn Vin Vĩnh Long tại PG2-08A và PG2-18 Phạm Thái Bường, Phường Phước Hậu, TP. Vĩnh Long, tiêu chuẩn 2 sao tiện nghi cho du khách.",
+        "Khách Sạn Vin Vĩnh Long tại PG2-08A và PG2-18 Phạm Thái Bường, phường Phước Hậu, tỉnh Vĩnh Long, tiêu chuẩn 2 sao tiện nghi cho du khách.",
         None,
     ),
 }
@@ -572,7 +693,8 @@ def _apply_ground_truth_overlay(e: dict) -> dict:
     e = _apply_summary_fix(e, _SUMMARY_FIXES.get(eid))
     e = _apply_dossier_fix(e, _DOSSIER_FIXES.get(eid))
     e = _apply_place_and_type_fixes(e, eid)
-    return _repair_corrupted_prose(e)
+    e = _repair_corrupted_prose(e)
+    return _apply_editorial_overlay(e)
 
 
 _NON_PUBLIC_STATUSES = frozenset({"provisional", "archived", "deleted"})
@@ -637,24 +759,24 @@ def _extract_stop_tip(attrs: object) -> str:
 
 _PLACEHOLDER_STOP_FIXES: dict[str, list[dict] | dict] = {
     "placeholder-tour-p06-1": [
-        {"id": "lang-hoa-kieng-cai-mon-cho-lach", "time": "08:00", "note": "Thưởng lãm vương quốc hoa kiểng Cái Mơn – Chợ Lách rực rỡ sắc xuân"},
+        {"id": "lang-hoa-kieng-cai-mon-cho-lach", "time": "08:00", "note": "Tham quan làng hoa kiểng Cái Mơn, Chợ Lách vào mùa xuân"},
         {"id": "lang-ong-tien-quan-thong-che-dieu-bat", "time": "10:30", "note": "Thắp hương cầu bình an đầu năm tại di tích Lăng Ông Trà Ôn"},
         {"id": "cu-lao-an-binh", "time": "14:00", "note": "Du ngoạn sông nước và thưởng thức trái cây miệt vườn cù lao An Bình"},
     ],
     "placeholder-tour-p09-1": [
-        {"id": "lo-gach-mang-thit", "time": "07:30", "note": "Săn ảnh di sản vương quốc lò gạch gốm đỏ Mang Thít bên dòng Thầy Cai"},
-        {"id": "ao-ba-om", "time": "11:00", "note": "Góc máy nghệ thuật dưới tán sao, dầu cổ thụ hàng trăm năm quanh Ao Bà Om"},
-        {"id": "bien-ba-dong", "time": "16:00", "note": "Bắt trọn khoảnh khắc hoàng hôn và hàng điện gió vươn mình trên biển Ba Động"},
+        {"id": "lo-gach-mang-thit", "time": "07:30", "note": "Chụp ảnh di sản làng lò gạch gốm đỏ Mang Thít bên dòng Thầy Cai"},
+        {"id": "ao-ba-om", "time": "11:00", "note": "Tham quan và chụp ảnh dưới tán sao, dầu cổ thụ hàng trăm năm quanh Ao Bà Om"},
+        {"id": "bien-ba-dong", "time": "16:00", "note": "Ngắm hoàng hôn và hàng điện gió ven bờ biển Ba Động"},
     ],
     "placeholder-tour-p10-2": {"id": "khu-du-lich-lan-vuong", "time": "10:00", "note": "Hoạt động team building chèo xuồng, tát mương bắt cá tại Khu du lịch Lan Vương"},
     "placeholder-tour-p10-3": {"id": "keo-dua-mo-cay-dish", "time": "12:00", "note": "Thưởng thức ẩm thực xứ Dừa và trải nghiệm quy trình làm kẹo dừa thủ công"},
-    "placeholder-ben-tre-tong-tai-romantic-2day-001-1": {"id": "con-quy-song-tien-chau-thanh-ben-tre", "time": "Ngày 1 – 08:00 - 09:30", "note": "Đón gió sông Tiền và mở đầu hành trình khám phá tứ linh cù lao xứ Dừa"},
-    "placeholder-ben-tre-tong-tai-romantic-2day-001-6": {"id": "homestay-dua-ben-tre", "time": "Ngày 2 – 06:30 - 07:30", "note": "Đón bình minh tinh khôi rạng ngời giữa không gian vườn dừa yên tĩnh"},
+    "placeholder-ben-tre-tong-tai-romantic-2day-001-1": {"id": "con-quy-song-tien-chau-thanh-ben-tre", "time": "Ngày 1 – 08:00 - 09:30", "note": "Đón gió sông Tiền và bắt đầu tuyến tham quan cụm cù lao xứ Dừa"},
+    "placeholder-ben-tre-tong-tai-romantic-2day-001-6": {"id": "homestay-dua-ben-tre", "time": "Ngày 2 – 06:30 - 07:30", "note": "Đón bình minh sớm giữa không gian vườn dừa yên tĩnh"},
     "placeholder-ben-tre-tong-tai-romantic-2day-001-7": {"id": "banh-canh-ben-tre", "time": "Ngày 2 – 08:00 - 09:00", "note": "Điểm tâm sáng món ngon miệt vườn tại không gian ven sông lộng gió"},
     "placeholder-ben-tre-tong-tai-romantic-2day-001-8": {"id": "du-lich-sinh-thai-miet-vuon-mo-cay-bac", "time": "Ngày 2 – 09:30 - 10:30", "note": "Dạo bước chụp ảnh lưu niệm bên rặng dừa xanh và vườn sinh thái"},
     "placeholder-ben-tre-tong-tai-romantic-2day-001-9": {"id": "tom-cang-xanh-song-tien", "time": "Ngày 2 – 11:00 - 12:00", "note": "Thưởng thức lẩu tôm càng sông nấu chua ngọt thanh mát trước khi trả phòng"},
     "placeholder-ben-tre-tong-tai-romantic-2day-001-12": {"id": "ben-pha-dinh-khao-vinh-long", "time": "Ngày 2 – 16:30 - 17:30", "note": "Vượt phà Đình Khao sang đất Vĩnh Long ngắm hoàng hôn buông trên sông Cổ Chiên"},
-    "placeholder-ben-tre-tong-tai-romantic-2day-001-13": {"id": "tuyen-song-co-chien-hoang-hon-bo-ke-vinh-long", "time": "Ngày 2 – 17:45 - 18:30", "note": "Kết thúc hành trình lãng mạn ngọt ngào bên bờ sông Cổ Chiên thơ mộng"},
+    "placeholder-ben-tre-tong-tai-romantic-2day-001-13": {"id": "tuyen-song-co-chien-hoang-hon-bo-ke-vinh-long", "time": "Ngày 2 – 17:45 - 18:30", "note": "Kết thúc tuyến tham quan bằng buổi chiều dạo mát bên bờ sông Cổ Chiên"},
 }
 
 
@@ -822,11 +944,23 @@ def _enrich_place(entities: list[dict]):
         _apply_cached_place(e, cached_place=place_snapshot.get(pid) if pid else None)
 
 
+_PUBLIC_MEDIA_STRIP_KEYS = (
+    "image",
+    "images",
+    "image_url",
+    "image_urls",
+    "image_descriptor",
+    "image_descriptors",
+    "gallery_images",
+    "_editorial_gallery_images",
+)
+
+
 def _project_public_entity_media(entity: dict, *, limit: int | None = None) -> dict:
     """Return an owned public projection with descriptor-only entity media."""
     entity = _apply_ground_truth_overlay(entity)
     projected = dict(entity)
-    for key in ("image", "images", "image_url", "image_urls", "image_descriptor", "image_descriptors"):
+    for key in _PUBLIC_MEDIA_STRIP_KEYS:
         projected.pop(key, None)
     projected.pop("verifiedAt", None)
     descriptors = _gallery_editorial_images(entity)
@@ -861,18 +995,88 @@ def _warn_if_scan_truncated(rows, limit: int, where: str) -> bool:
     return True
 
 
+def _normalized_gallery_dimensions(entry: dict) -> tuple[int | None, int | None]:
+    width, height = entry.get("width"), entry.get("height")
+    if type(width) is int and type(height) is int and width > 0 and height > 0:
+        return width, height
+    return None, None
+
+
+def _resolve_editorial_gallery_entries(entity: object) -> list:
+    if not isinstance(entity, dict):
+        return []
+    for key in ("_editorial_gallery_images", "gallery_images"):
+        entries = entity.get(key)
+        if isinstance(entries, list):
+            return entries
+    eid = entity.get("id")
+    if isinstance(eid, str) and eid:
+        patch = _load_editorial_overlay().get(eid)
+        if isinstance(patch, dict) and isinstance(patch.get("gallery_images"), list):
+            return patch["gallery_images"]
+    return []
+
+
+def _build_editorial_gallery_descriptor(
+    entry: object, entity_name: str, index: int
+) -> dict | None:
+    if not isinstance(entry, dict):
+        return None
+    url = entry.get("url")
+    if not is_canonical_legacy_entity_image(url) or not is_existing_entity_image_url(url):
+        return None
+    raw_alt = entry.get("alt")
+    fallback_alt = (
+        f"Ảnh minh họa {entity_name} ({index})" if entity_name else f"Ảnh minh họa ({index})"
+    )
+    alt = raw_alt.strip() if isinstance(raw_alt, str) and raw_alt.strip() else fallback_alt
+    width, height = _normalized_gallery_dimensions(entry)
+    copy = _GALLERY_DISCLOSURE.entity_ai
+    descriptor = ImageDescriptor(
+        url=url,
+        alt=alt,
+        source_class="ai-generated",
+        source_kind="entity-editorial",
+        disclosure_key="entity-ai",
+        short_label=copy.short_label,
+        full_disclosure=copy.full_disclosure,
+        credit=None,
+        source_url=None,
+        width=width,
+        height=height,
+    )
+    return dict(vars(descriptor))
+
+
+def _append_editorial_gallery_images(
+    entity: object, images: list[dict], seen_urls: set[str]
+) -> None:
+    if not isinstance(entity, dict):
+        return
+    if not images and ("image_descriptors" in entity or "image_descriptor" in entity):
+        return
+    entity_name = str(entity.get("name") or "").strip()
+    for entry in _resolve_editorial_gallery_entries(entity):
+        extra = _build_editorial_gallery_descriptor(entry, entity_name, len(images) + 1)
+        if extra is not None and extra["url"] not in seen_urls:
+            images.append(extra)
+            seen_urls.add(extra["url"])
+
+
 def _gallery_editorial_images(entity: dict) -> list[dict]:
     images = []
+    seen_urls: set[str] = set()
     for descriptor in describe_entity_images(
         entity,
         disclosure=_GALLERY_DISCLOSURE,
     ):
         serialized = dict(vars(descriptor))
-        if (
-            is_renderable_entity_descriptor(serialized)
-            and is_existing_entity_image_url(serialized.get("url"))
-        ):
+        url = serialized.get("url")
+        if is_renderable_entity_descriptor(serialized) and is_existing_entity_image_url(url):
             images.append(serialized)
+            if isinstance(url, str):
+                seen_urls.add(url)
+    _append_editorial_gallery_images(entity, images, seen_urls)
     return images
 
 

@@ -1,3 +1,5 @@
+import { sanitizeDisplayProse } from '~/composables/useEntityStory'
+
 type UnknownRecord = Record<string, unknown>
 
 export type DetailFetchResolution =
@@ -166,12 +168,12 @@ export function parseDescriptionSections(description?: string | null, summary?: 
     const h3 = block.match(H3_HEADING_RE)
     if (h3) {
       if (current.paragraphs.length || current.heading) sections.push(current)
-      current = { level: 3, heading: h3[1] ?? '', paragraphs: [] }
+      current = { level: 3, heading: sanitizeDisplayProse(h3[1] ?? ''), paragraphs: [] }
     } else if (h2) {
       if (current.paragraphs.length || current.heading) sections.push(current)
-      current = { level: 2, heading: h2[1] ?? '', paragraphs: [] }
+      current = { level: 2, heading: sanitizeDisplayProse(h2[1] ?? ''), paragraphs: [] }
     } else {
-      current.paragraphs.push(block)
+      current.paragraphs.push(sanitizeDisplayProse(block))
     }
   }
   if (current.paragraphs.length || current.heading) sections.push(current)
@@ -219,7 +221,7 @@ const EXTRA_SECTION_SPECS: readonly ExtraSectionSpec[] = [
   { key: 'significance', icon: 'landmark', title: 'Ý nghĩa', when: a => Boolean(a.highlight || a.famous_for) },
   { key: 'atmosphere', icon: 'leaf', title: 'Không gian' },
   { key: 'famous_for', icon: 'star', title: 'Điểm đặc trưng', when: a => Boolean(a.highlight) },
-  { key: 'note_for_tourists', icon: 'bulb', title: 'Lưu ý cho Du khách' },
+  { key: 'note_for_tourists', icon: 'bulb', title: 'Lưu ý cho du khách' },
 ]
 
 export function buildDetailExtraSections(attrs?: UnknownRecord | null): DetailExtraSection[] {
@@ -229,7 +231,7 @@ export function buildDetailExtraSections(attrs?: UnknownRecord | null): DetailEx
     const value = attrs[spec.key]
     if (typeof value !== 'string' || !value) continue
     if (spec.when && !spec.when(attrs)) continue
-    sections.push({ icon: spec.icon, title: spec.title, text: value })
+    sections.push({ icon: spec.icon, title: spec.title, text: sanitizeDisplayProse(value) })
   }
   return sections
 }

@@ -249,6 +249,8 @@ mkdir -p "$STAGE_ROOT"
 TAR_EXTRA=()
 [ -f "requirements.txt" ] && TAR_EXTRA+=(requirements.txt)
 [ -f "init.sql" ] && TAR_EXTRA+=(init.sql)
+[ -f "outputs/editorial-overlay-wave1.json" ] && TAR_EXTRA+=(outputs/editorial-overlay-wave1.json)
+[ -f "outputs/ground-truth-9router-verification-2026-10-21.json" ] && TAR_EXTRA+=(outputs/ground-truth-9router-verification-2026-10-21.json)
 
 tar -czf "$CODE_TAR" \
   --exclude=".env" \

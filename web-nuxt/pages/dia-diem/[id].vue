@@ -57,12 +57,14 @@
         <div class="detail-identity-meta">
           <span class="dc-type-row">
             <span class="dc-type-chip"><IconLine :name="typeMeta.icon" class="dc-emoji" aria-hidden="true" />{{ typeMeta.label }}</span>
-            <span v-if="ocopBadge" class="dc-ocop-chip">
-              <IconLine name="star" aria-hidden="true" /> {{ ocopBadge }}
-            </span>
-            <span v-if="entity.attributes?.heritage_level" class="dc-heritage-chip">
-              <IconLine name="shield-check" aria-hidden="true" /> {{ entity.attributes.heritage_level }}
-            </span>
+            <template v-if="ocopBadge">
+              <span class="dc-meta-sep" aria-hidden="true">·</span>
+              <span class="dc-ocop-chip"><IconLine name="star" aria-hidden="true" /> {{ ocopBadge }}</span>
+            </template>
+            <template v-if="entity.attributes?.heritage_level">
+              <span class="dc-meta-sep" aria-hidden="true">·</span>
+              <span class="dc-heritage-chip"><IconLine name="shield-check" aria-hidden="true" /> {{ entity.attributes.heritage_level }}</span>
+            </template>
           </span>
           <p class="detail-photo-caption" data-photo-credit>
             <IconLine name="camera" class="dc-credit-icon" aria-hidden="true" />
@@ -308,7 +310,7 @@
         </div>
 
         <p class="lead">
-          {{ entity.summary }}
+          {{ entitySummaryText }}
         </p>
 
         <!-- Mô tả chi tiết -->
@@ -337,12 +339,12 @@
         </div>
 
         <!-- Key historical and archival facts -->
-        <section v-if="entity.attributes?.key_facts?.length" class="detail-key-facts reveal" aria-labelledby="key-facts-heading">
+        <section v-if="entityKeyFacts.length" class="detail-key-facts reveal" aria-labelledby="key-facts-heading">
           <h2 id="key-facts-heading" class="section-subtitle">
             <IconLine name="landmark" aria-hidden="true" /> Tư liệu và dấu mốc lịch sử
           </h2>
           <ul class="key-facts-list">
-            <li v-for="(fact, fi) in entity.attributes.key_facts" :key="fi" class="key-fact-item">
+            <li v-for="(fact, fi) in entityKeyFacts" :key="fi" class="key-fact-item">
               <span class="key-fact-marker" aria-hidden="true">
                 <IconLine name="shield-check" />
               </span>
@@ -392,8 +394,8 @@
             <span class="ms-cell on ms-legend-swatch"></span> {{ ss('labels.detail.season_legend_in', 'Có mùa') }}
             <span class="ms-cell on peak ms-legend-swatch"></span> {{ ss('labels.detail.season_legend_peak', 'Rộ nhất') }}
           </div>
-          <p v-if="entity.attributes?.season_note" class="season-note">{{ entity.attributes.season_note }}</p>
-          <p v-if="entity.attributes?.peak_event" class="season-note peak-event"><IconLine name="calendar" aria-hidden="true" /> {{ entity.attributes.peak_event }}</p>
+          <p v-if="entitySeasonNote" class="season-note">{{ entitySeasonNote }}</p>
+          <p v-if="entityPeakEvent" class="season-note peak-event"><IconLine name="calendar" aria-hidden="true" /> {{ entityPeakEvent }}</p>
         </div>
 
         <!-- Nearby entities (fallback when smart pairing has no stops) -->
@@ -532,7 +534,7 @@
     </EmptyState>
   </section>
   <section v-else-if="detailFetchResolution?.kind === 'hidden'" class="page">
-    <EmptyState :heading-level="1" title="Nội dung chưa công khai" message="Nội dung này hiện không có trên bề mặt công khai. Bạn có thể quay lại kết quả trước đó hoặc khám phá nội dung khác.">
+    <EmptyState :heading-level="1" title="Nội dung chưa công khai" message="Nội dung này hiện chưa hiển thị công khai. Bạn có thể quay lại kết quả trước đó hoặc khám phá nội dung khác.">
       <template #actions>
         <button type="button" class="btn btn-primary" @click="goBack">Quay lại</button>
         <NuxtLink to="/du-lich" class="btn btn-ghost">Khám phá điểm đến</NuxtLink>
@@ -566,6 +568,7 @@ import { adminUnitCrumb, withAdminUnitBreadcrumb } from '~/utils/adminUnit'
 import { aiDisclosure } from '~/utils/aiDisclosure'
 import { currentGalleryDescriptors, type GalleryDescriptorCarrier } from '~/utils/entityGallery'
 import { describeEntityImages, parseGalleryDescriptor } from '~/utils/imageDescriptors'
+import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 import { stripBulkyEntityFields, trimSeasonEntity } from '~/utils/ssrPayloadTrim'
 import { resolveDetailAction, resolveDetailFetchError, parseDescriptionSections, type DetailFetchResolution, type DescSection } from '~/utils/detailExperience'
 import { resolveFreshnessStatus, resolveRegionalAccent, resolveSourceTier } from '~/utils/regionalColor'
@@ -934,7 +937,11 @@ const adminUnitBreadcrumb = computed(() => adminUnitCrumb(entity.value))
 
 const seasonLabel = computed(() => seasonText(entity.value?.season))
 
-// P0-3: bỏ paragraph description đầu nếu chỉ lặp lại summary (đã render làm lead
+const entitySummaryText = computed(() => sanitizeDisplayProse(entity.value?.summary || ''))
+const entityKeyFacts = computed(() => (entity.value?.attributes?.key_facts || []).map((f: unknown) => sanitizeDisplayProse(String(f || ''))).filter(Boolean))
+const entitySeasonNote = computed(() => sanitizeDisplayProse(String(entity.value?.attributes?.season_note || '')))
+const entityPeakEvent = computed(() => sanitizeDisplayProse(String(entity.value?.attributes?.peak_event || '')))
+
 const descriptionSections = computed<DescSection[]>(() =>
   parseDescriptionSections(entity.value?.description, entity.value?.summary))
 const hasRichDescription = computed(() => descriptionSections.value.some(s => s.level > 0))
@@ -943,7 +950,7 @@ const totalDescParagraphs = computed(() => descriptionSections.value.reduce((n, 
 const descExpanded = ref(false)
 
 const heroPhotoCaption = computed(() => {
-  const cap = String(entity.value?.attributes?.image_caption || '').trim()
+  const cap = sanitizeDisplayProse(String(entity.value?.attributes?.image_caption || '').trim())
   if (!cap || cap === entity.value?.name || cap === entity.value?.summary) return ''
   return cap
 })
@@ -1055,39 +1062,20 @@ const trustConflicts = computed(() => {
 const trustCommunityContext = computed(() => trustTier.value === 'community'
   ? 'Nguồn cộng đồng đã qua bước kiểm duyệt nội dung; không phải thông tin chính thức.'
   : false)
-// P0-7: chỉ hiện trust-card khi CÓ nguồn công khai thật (đừng quảng cáo "chưa có nguồn").
 const trustVisible = computed(() => ff('trust_drawer_v1') && !!trustSourceUrl.value)
 const trustDrawerOpen = ref(false)
-
-async function reportTrustIssue() {
-  trustDrawerOpen.value = false
-  await navigateTo(reportUrl.value)
-}
-
-// P0-5: byline biên tập (Who) — LUÔN hiện, mọi trang. Trung thực theo
-// attributes.verifiedAt (người đặt tay); hiện chưa entity nào có → mặc định
-// "chưa kiểm chứng thực địa".
+async function reportTrustIssue() { trustDrawerOpen.value = false; await navigateTo(reportUrl.value) }
 const bylineText = computed(() => sourceFreshness.value?.verified_at
   ? `Biên tập và kiểm tra trực tiếp · ${formatDateVN(sourceFreshness.value.verified_at)}`
   : 'Tổng hợp từ nguồn công khai, chưa kiểm chứng thực địa')
-
-// GĐ10.4: normalizeCoords gom vào composables/useCoords.ts (Nuxt auto-import).
-
-// Xem ~/utils/ocop.ts: `attributes.ocop` là văn xuôi, và bản parseInt cũ vừa
-// trả 0 cho gần như mọi sản phẩm vừa để chuỗi thô lọt lên giao diện.
 const ocopBadge = computed(() => ocopBadgeLabel(entity.value))
-
-// ── Reactive SEO meta: updates when entity changes (client-side navigation) ──
 const seoDesc = computed(() => {
   const e = entity.value
   if (!e) return ''
   const raw = e.description ? e.description.split(/\n\s*\n/)[0]?.trim() || e.summary || '' : e.summary || ''
-  if (raw.length <= 160) return raw
-  return raw.slice(0, 157).replace(/\s+\S*$/, '') + '…'
+  return raw.length <= 160 ? raw : raw.slice(0, 157).replace(/\s+\S*$/, '') + '…'
 })
-
 const heroImageMeta = computed(() => buildImageMeta(heroDescriptor.value))
-
 const canonicalTargetId = computed(() => {
   const e = entity.value
   if (!e) return ''
@@ -1117,6 +1105,7 @@ const entityGeoMeta = computed(() => buildGeoMetaTags(
 
 // JSON-LD + canonical
 const fallbackJsonLdScripts = computed(() => {
+  if (import.meta.client && !import.meta.test) return []
   const e = entity.value
   if (!e) return []
   const graph = buildEntityDetailSchemaGraph({ entity: e, typeLabel: typeMeta.value.label, areaName: areaName.value, adminUnitBreadcrumb: adminUnitBreadcrumb.value, heroDescriptor: heroDescriptor.value, typeBreadcrumbUrl: typeBreadcrumbUrl.value })
@@ -1145,14 +1134,15 @@ function flattenBackendGraphNodes(items: Record<string, unknown>[]): Record<stri
 }
 
 const backendJsonLdScripts = computed(() => {
-  const nodes = flattenBackendGraphNodes(normalizeJsonLdPayload(backendJsonLd.value))
-  if (!nodes.length) return []
+  if (import.meta.client && !import.meta.test) return []
   const pageUrl = entity.value ? entityDetailUrl(entity.value.id) : canonicalUrl('/dia-diem')
+  const nodes = normalizeDetailGraphNodes(flattenBackendGraphNodes(normalizeJsonLdPayload(backendJsonLd.value)), pageUrl)
+  if (!nodes.length) return []
   const graphNodes: Record<string, unknown>[] = []
   if (!nodes.some(n => n['@type'] === 'WebSite')) graphNodes.push(buildWebSiteSchema())
   if (!nodes.some(n => n['@type'] === 'Organization')) graphNodes.push(buildOrganizationSchema())
   if (!nodes.some(n => n['@type'] === 'WebPage')) {
-    graphNodes.push({ '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: entity.value?.name || 'Địa điểm', description: seoDesc.value, inLanguage: 'vi-VN', isPartOf: { '@id': `${SITE_URL}/#website` }, publisher: { '@id': `${SITE_URL}/#organization` }, speakable: buildSpeakableSpecification(['.detail-cover h1', '.detail-main .lead', '.desc-content p']) })
+    graphNodes.push({ '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: entity.value?.name || 'Địa điểm', description: seoDesc.value, inLanguage: 'vi-VN', isPartOf: { '@id': `${SITE_URL}/#website` }, mainEntity: { '@id': `${pageUrl}#entity` }, publisher: { '@id': `${SITE_URL}/#organization` }, speakable: buildSpeakableSpecification(['.detail-cover h1', '.detail-main .lead', '.desc-content p']) })
   }
   graphNodes.push(...nodes)
   return [{ key: 'site-website-jsonld', type: 'application/ld+json' as const, innerHTML: safeJsonLd({ '@context': 'https://schema.org', '@graph': graphNodes }) }]

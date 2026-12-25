@@ -279,6 +279,7 @@ export default defineNuxtConfig({
     // node + server/client diff for hydration mismatches (off by default → no prod cost).
     define: {
       __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: process.env.HYDRATION_DEBUG === '1' ? 'true' : 'false',
+      ...(process.env.VITEST ? {} : { 'import.meta.test': 'false' }),
     },
   },
 

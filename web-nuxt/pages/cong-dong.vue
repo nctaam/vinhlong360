@@ -103,8 +103,6 @@
           </div>
         </div>
 
-        <CommunityComposeGuest v-else-if="!ugcUnavailable" @login="openAuth()" />
-
         <!-- Bài đã lên lịch -->
         <CommunityScheduledPosts
           v-if="isLoggedIn && scheduledPosts.length"
@@ -112,32 +110,28 @@
           @cancel="cancelScheduled"
         />
 
-        <CommunitySearchSection
-          v-model="searchInput"
-          :search-mode="searchMode"
-          :search-query="searchQuery"
-          :display-posts-count="displayPosts.length"
-          :search-users="searchUsers"
-          :ugc-unavailable="ugcUnavailable"
-          @search="runSearch"
-          @clear="clearSearch"
-        />
-
-        <!-- Feed tabs contracted via :data-tab="tab.key" -->
+        <!-- 2-tier feed controls — Feed tabs contracted via :data-tab="tab.key" -->
         <CommunityFeedTabs
-          v-if="!searchMode && !ugcUnavailable"
+          v-if="!ugcUnavailable"
           :visible-feed-tabs="visibleFeedTabs"
           :active-tab="activeTab"
           :loading="loading"
           :active-tag="activeTag"
           :filter-type="filterType"
           :filter-type-options="filterTypeOptions"
+          :search-value="searchInput"
+          :search-mode="searchMode"
+          :show-guest-login="!isLoggedIn && !ugcUnavailable"
           @select-tab="setTab"
           @refresh="refreshFeed"
           @clear-tag="clearTag"
           @select-type="setFilterType"
           @tab-keydown="onFeedTabKeydown"
           @type-keydown="onTypeFilterKeydown"
+          @update:search-value="searchInput = $event"
+          @search="runSearch"
+          @clear-search="clearSearch"
+          @login="openAuth()"
         >
           <template #discovery>
             <!-- Mobile discovery strip (sidebar content for small screens) -->
@@ -148,6 +142,18 @@
             />
           </template>
         </CommunityFeedTabs>
+
+        <CommunitySearchSection
+          v-model="searchInput"
+          :show-input="false"
+          :search-mode="searchMode"
+          :search-query="searchQuery"
+          :display-posts-count="displayPosts.length"
+          :search-users="searchUsers"
+          :ugc-unavailable="ugcUnavailable"
+          @search="runSearch"
+          @clear="clearSearch"
+        />
 
         <!-- Posts -->
         <SkeletonGrid v-if="(loading || bookmarksLoading || searchLoading) && !displayPosts.length" :count="3" />
@@ -815,27 +821,30 @@ useSeoMeta({
   description: () => communityDesc.value,
   ogTitle: () => pc('og_title', communityTitle.value),
   ogDescription: () => pc('og_description', communityDesc.value),
-  ogImage: () => canonicalUrl('/icons/icon-512.png'),
+  ogImage: () => canonicalUrl('/img/og-default.jpg'),
   ogUrl: () => canonicalUrl('/cong-dong'),
   twitterCard: 'summary_large_image',
 })
 
 useHead(() => {
   const pageUrl = canonicalUrl('/cong-dong')
+  const jsonLdScript = import.meta.server
+    ? [{
+        key: 'site-website-jsonld',
+        type: 'application/ld+json' as const,
+        innerHTML: safeJsonLd({
+          ...buildCommunityPageSchemaGraph({
+            title: communityTitle.value,
+            description: communityDesc.value,
+            speakableSelectors: ['h1', '.threads-layout h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek'],
+          }),
+        }),
+      }]
+    : []
   return {
     meta: buildGeoMetaTags(),
     link: [{ rel: 'canonical', href: pageUrl }],
-    script: [{
-      key: 'site-website-jsonld',
-      type: 'application/ld+json',
-      innerHTML: safeJsonLd({
-        ...buildCommunityPageSchemaGraph({
-          title: communityTitle.value,
-          description: communityDesc.value,
-          speakableSelectors: ['h1', '.threads-layout h2', '.catalog-aeo-plaque__title', '.catalog-aeo-plaque__dek'],
-        }),
-      }),
-    }],
+    script: jsonLdScript,
   }
 })
 </script>

@@ -6,7 +6,10 @@
     :data-map-state="effectiveMapState"
     :data-outdoor-contrast="outdoorContrast ? 'high' : undefined"
   >
-    <header class="map-list-surface__toolbar">
+    <header
+      class="map-list-surface__toolbar"
+      :class="{ 'map-list-surface__toolbar--mobile-only': !showCount }"
+    >
       <p v-if="showCount" aria-live="polite">{{ countLabel || `${results.length} kết quả` }}</p>
       <div class="map-list-surface__toggle" role="group" aria-label="Chế độ kết quả">
         <button type="button" :aria-pressed="panel === 'list'" @click="emit('panel-change', 'list')">
@@ -455,6 +458,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 @media (min-width: 761px) {
+  .map-list-surface__toolbar--mobile-only,
   .map-list-surface__toggle {
     display: none;
   }

@@ -364,7 +364,7 @@ it('adds the coordinated map sibling without changing the existing search respon
   await flushUi()
 
   expect(wrapper.find('[data-map-list-surface-stub]').exists()).toBe(true)
-  expect(searchAllMock).toHaveBeenCalledWith('gốm', 100)
+  expect(searchAllMock).toHaveBeenCalledWith('gốm', 30)
 })
 
 it('changes search result ids only after the explicit spatial commit', async () => {

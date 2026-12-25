@@ -782,10 +782,4 @@ button.scroll-top {
 .sediment-head h2, h2.sediment-head {
   font-family: var(--font-editorial); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.01em;
   text-wrap: balance; overflow-wrap: break-word;
-  position: relative; padding-left: var(--space-4);
-}
-.sediment-head h2::before, h2.sediment-head::before {
-  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: 4px; height: 1.05em; border-radius: var(--radius-pill, 999px);
-  background: var(--sediment-tick);
 }
