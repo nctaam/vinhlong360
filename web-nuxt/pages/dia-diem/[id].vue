@@ -802,10 +802,22 @@ const areaName = computed(() => {
   return localized || area || ''
 })
 
+const PRESS_IMAGE_TYPES = new Set(['documentary', 'journalistic', 'official', 'press'])
+
+function withPressAttribution(descriptor: ImageDescriptor): ImageDescriptor {
+  const attrs = entity.value?.attributes
+  if (descriptor.disclosure_key === 'entity-ai' && attrs?.image_author && attrs?.image_source && PRESS_IMAGE_TYPES.has(String(attrs.image_type || '').toLowerCase())) {
+    return { ...descriptor, short_label: 'Ảnh tư liệu', full_disclosure: `Ảnh tư liệu: ${attrs.image_author} (${attrs.image_source}).` }
+  }
+  return descriptor
+}
+
 const entityImageDescriptors = computed<ImageDescriptor[]>(() => {
-  if (galleryDescriptors.value?.length) return [...galleryDescriptors.value]
-  const descriptors = describeEntityImages(entity.value || {})
-  return descriptors.length ? descriptors : [createPlaceholderDescriptor()]
+  const base = galleryDescriptors.value?.length
+    ? [...galleryDescriptors.value]
+    : describeEntityImages(entity.value || {})
+  const list = base.length ? base : [createPlaceholderDescriptor()]
+  return list.map((descriptor, index) => (index === 0 ? withPressAttribution(descriptor) : descriptor))
 })
 
 function createPlaceholderDescriptor(): Readonly<ImageDescriptor> {
@@ -825,16 +837,8 @@ function createPlaceholderDescriptor(): Readonly<ImageDescriptor> {
   })
 }
 
-const PRESS_IMAGE_TYPES = new Set(['documentary', 'journalistic', 'official', 'press'])
 const heroDescriptor = computed(() => entityImageDescriptors.value[0] || createPlaceholderDescriptor())
-const heroDisplayDescriptor = computed<ImageDescriptor>(() => {
-  const base = heroDescriptor.value
-  const attrs = entity.value?.attributes
-  if (base.disclosure_key === 'entity-ai' && attrs?.image_author && attrs?.image_source && PRESS_IMAGE_TYPES.has(String(attrs.image_type || '').toLowerCase())) {
-    return { ...base, short_label: 'Ảnh tư liệu', full_disclosure: `Ảnh tư liệu: ${attrs.image_author} (${attrs.image_source}).` }
-  }
-  return base
-})
+const heroDisplayDescriptor = computed<ImageDescriptor>(() => heroDescriptor.value)
 const heroImageIdentity = computed(() => `${id.value}:${heroDescriptor.value.url || 'placeholder'}`)
 const hasEntityImages = computed(() => (
   entityImageDescriptors.value.some(descriptor => descriptor.url !== null)

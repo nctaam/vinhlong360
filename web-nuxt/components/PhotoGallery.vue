@@ -93,7 +93,7 @@ function goToSlide(idx: number) {
   </div>
 
   <!-- Desktop: asymmetric grid -->
-  <div v-else class="pg-grid" role="group" :aria-label="`Bộ ảnh ${alt}`">
+  <div v-else :class="['pg-grid', `pg-grid--${Math.min(renderableImages.length, 5)}`]" role="group" :aria-label="`Bộ ảnh ${alt}`">
     <button type="button" class="pg-main" @click="openLightbox(0)" :aria-label="`Ảnh chính: ${firstImage?.alt || alt}`">
       <NuxtImg v-if="firstImage?.url && isRemote(firstImage.url)" data-gallery-media :src="firstImage.url" :alt="firstImage.alt" class="pg-main-img" :aria-describedby="disclosureId('main', 0)" loading="eager" fetchpriority="high" width="640" height="427" sizes="sm:100vw md:60vw lg:640px" decoding="async" @error="onImgError" />
       <img v-else-if="firstImage?.url" data-gallery-media :src="firstImage.url" :alt="firstImage.alt" class="pg-main-img" :aria-describedby="disclosureId('main', 0)" loading="eager" fetchpriority="high" width="640" height="427" decoding="async" @error="onImgError" />
@@ -215,10 +215,45 @@ function goToSlide(idx: number) {
   position: relative;
   display: grid;
   grid-template-columns: 3fr 2fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 1fr;
   gap: var(--gallery-gap);
   border-radius: var(--radius-sheet);
   overflow: hidden;
+  max-height: 440px;
+}
+.pg-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  max-height: 400px;
+}
+.pg-grid--2 .pg-main,
+.pg-grid--2 .pg-thumbs {
+  grid-row: auto;
+}
+.pg-grid--2 .pg-thumbs {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.pg-grid--2 .pg-main .pg-main-img,
+.pg-grid--2 .pg-thumb-img {
+  aspect-ratio: 3 / 2;
+  height: 100%;
+  max-height: 400px;
+}
+.pg-grid--3 {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr;
+  max-height: 440px;
+}
+.pg-grid--3 .pg-thumbs {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.pg-grid--4,
+.pg-grid--5 {
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr;
+  max-height: 440px;
 }
 
 .pg-main {
@@ -280,17 +315,20 @@ function goToSlide(idx: number) {
   position: absolute;
   z-index: 2;
   left: var(--space-2);
-  right: var(--space-2);
+  right: auto;
   bottom: var(--space-2);
+  max-width: calc(100% - var(--space-4));
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: var(--space-1) var(--space-2);
+  padding: 3px 8px;
   border-radius: var(--radius-control);
   color: var(--text-on-dark);
-  background: rgba(var(--black-rgb), .7);
-  font-size: var(--text-2xs);
-  line-height: 1.35;
+  background: rgba(var(--black-rgb), .64);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  font-size: 11px;
+  line-height: 1.3;
   text-align: left;
   pointer-events: none;
 }
@@ -299,8 +337,10 @@ function goToSlide(idx: number) {
 /* "Xem trọn bộ N ảnh" pill — hairline museum-label register, not an app badge */
 .pg-show-all {
   position: absolute;
-  bottom: var(--space-3);
+  top: var(--space-3);
   right: var(--space-3);
+  bottom: auto;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);

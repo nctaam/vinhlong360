@@ -181,12 +181,13 @@ onUnmounted(() => {
 
 <style scoped>
 .lb-caption {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--space-5) + 48px);
-  transform: translateX(-50%);
+  position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
   z-index: 1;
-  width: min(720px, calc(100vw - 48px));
+  width: auto;
+  max-width: min(720px, calc(100vw - 48px));
   display: flex;
   flex-direction: column;
   gap: var(--space-1);

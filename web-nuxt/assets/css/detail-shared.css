@@ -56,13 +56,13 @@ a.hl-action[href^="https://zalo"]:hover { background: var(--brand-zalo-hover); }
 }
 
 /* Lightbox (dùng bởi ImageGallery + PostCard) */
-.lightbox { position: fixed; inset: 0; z-index: var(--z-lightbox); background: rgba(var(--black-rgb), .94); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; align-items: center; justify-content: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.lightbox { position: fixed; inset: 0; z-index: var(--z-lightbox); background: rgba(var(--black-rgb), .94); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: max(var(--space-10), env(safe-area-inset-top)) max(var(--space-10), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-10), env(safe-area-inset-left)); }
 .lb-fade-enter-active { transition: opacity .3s var(--ease-out-expo); }
 .lb-fade-enter-active .lb-img { transition: transform .4s var(--ease-out-expo), opacity .3s var(--ease-out); }
 .lb-fade-leave-active { transition: opacity .25s var(--ease-out); }
 .lb-fade-enter-from, .lb-fade-leave-to { opacity: 0; }
 .lb-fade-enter-from .lb-img { transform: scale(.92); }
-.lb-img { width: auto; height: auto; max-width: 90vw; max-height: 85vh; max-height: 85dvh; object-fit: contain; border-radius: var(--radius-surface); box-shadow: 0 16px 64px rgba(var(--black-rgb), .5); transition: transform .35s var(--ease-out-expo), opacity .3s var(--ease-out); user-select: none; -webkit-user-drag: none; touch-action: manipulation; }
+.lb-img { width: auto; height: auto; max-width: min(88vw, 1200px); max-height: min(72vh, 720px); max-height: min(72dvh, 720px); object-fit: contain; border-radius: var(--radius-surface); box-shadow: 0 16px 64px rgba(var(--black-rgb), .5); transition: transform .35s var(--ease-out-expo), opacity .3s var(--ease-out); user-select: none; -webkit-user-drag: none; touch-action: manipulation; }
 .lb-close, .lb-prev, .lb-next { position: absolute; font-size: 1.6rem; color: var(--text-on-dark); background: rgba(var(--white-rgb), .08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: .5px solid rgba(var(--white-rgb), .14); cursor: pointer; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; transition: background .3s var(--ease-out), transform .3s var(--ease-out-expo); }
 .lb-close { top: var(--space-4); right: var(--space-5); line-height: 1; width: 44px; height: 44px; background: rgba(var(--white-rgb), .1); }
 .lb-close:hover { background: rgba(var(--white-rgb), .22); transform: scale(1.08); }
@@ -73,7 +73,7 @@ a.hl-action[href^="https://zalo"]:hover { background: var(--brand-zalo-hover); }
 .lb-prev:hover, .lb-next:hover { background: rgba(var(--white-rgb), .2); transform: translateY(-50%) scale(1.08); }
 .lb-prev:active, .lb-next:active { transform: translateY(-50%) scale(.92); }
 .lb-close:focus-visible, .lb-prev:focus-visible, .lb-next:focus-visible { outline: 2px solid var(--text-on-dark); outline-offset: 2px; }
-.lb-counter { position: absolute; bottom: var(--space-5); left: 50%; transform: translateX(-50%); color: var(--text-on-dark); font-size: var(--text-sm); font-weight: var(--weight-semibold); background: rgba(var(--black-rgb), .45); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); letter-spacing: .02em; border: .5px solid rgba(var(--white-rgb), .12); }
+.lb-counter { position: static; transform: none; color: var(--text-on-dark); font-size: var(--text-sm); font-weight: var(--weight-semibold); background: rgba(var(--black-rgb), .45); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); letter-spacing: .02em; border: .5px solid rgba(var(--white-rgb), .12); }
 
 /* Map (trang ban-do) */
 .map-filters { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-3); }
