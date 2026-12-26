@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tests for Wave 1-3 Editorial Linter (ED-01..ED-20), overlay (410 entities, 100% verified), and entity_read runtime overlay."""
+"""Tests for Wave 1-4 Editorial Linter (ED-01..ED-20), overlay (535/535 entities: 410/410 non-place + 124/124 places: 48/48 Ben Tre, 35/35 Vinh Long, 41/41 Tra Vinh + 1/1 province vinh-long), and entity_read runtime overlay."""
 from __future__ import annotations
 
 import copy
@@ -166,28 +166,30 @@ def test_wave1_overlay_passes_100_percent_with_gold_score(capsys):
     assert WAVE1_OVERLAY_PATH.exists()
     raw_payload = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))
     assert raw_payload.get("schema_version") == "editorial-overlay-v1"
-    assert raw_payload.get("wave") == "wave3-batch14-complete"
+    assert raw_payload.get("wave") == "wave4-batch20-complete"
     assert raw_payload.get("generated_at")
-    assert len(raw_payload.get("entities", {})) == 410
+    assert len(raw_payload.get("entities", {})) == 535
 
     results = linter.lint_overlay_file(WAVE1_OVERLAY_PATH)
-    assert len(results) == 410
+    assert len(results) == 535
     ids = {r["entity_id"] for r in results}
-    assert len(ids) == 410
-    assert {"nha-co-cai-cuong", "cho-noi-dua-song-thom-mo-cay", "chua-ang"}.issubset(ids)
+    assert len(ids) == 535
+    assert {"nha-co-cai-cuong", "cho-noi-dua-song-thom-mo-cay", "chua-ang", "vinh-long"}.issubset(ids)
     for r in results:
         assert r["passed"] is True, f"{r['entity_id']} failed: {r['issues']}"
         assert r["hard_gates_failed"] == []
         assert not _has_hard_or_error(r["issues"]), f"{r['entity_id']} has HARD/ERROR: {r['issues']}"
-        assert r["score"] >= 90
+        assert r["issues"] == [], f"{r['entity_id']} has unexpected WARN/issue: {r['issues']}"
+        assert r["score"] == 100, f"{r['entity_id']} expected score 100, got {r['score']}"
 
     exit_code = linter.main(["--overlay", str(WAVE1_OVERLAY_PATH), "--format", "json"])
     assert exit_code == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["summary"]["total"] == 410
-    assert payload["summary"]["passed"] == 410
+    assert payload["summary"]["total"] == 535
+    assert payload["summary"]["passed"] == 535
     assert payload["summary"]["failed"] == 0
-    assert payload["summary"]["avg_score"] >= 99.9
+    assert payload["summary"]["avg_score"] == 100.0
+    assert payload["summary"]["grades"] == {"GOLD": 535}
 
 
 def _assert_benchmark_entities(entities: dict, benchmarks: dict[str, tuple[str, ...]], min_h2: int = 2) -> None:
@@ -997,7 +999,69 @@ _SPOTLIGHT_GALLERY_IDS = (
     "khu-di-tich-cach-mang-cai-ngang",
     "chua-khmer-phu-ly",
     "lang-ong-tien-quan-thong-che-dieu-bat",
+    "bun-nuoc-leo-tra-vinh",
+    "ca-tai-tuong-chien-xu",
+    "banh-canh-bot-xat-ben-tre",
+    "homestay-ut-trinh",
+    "nha-dua-cocohome",
+    "le-hoi-ok-om-bok",
+    "le-chol-chhnam-thmay",
+    "le-hoi-cung-bien-my-long",
+    "mekong-riverside-homestay",
+    "ca-loc-nuong-trui",
+    "cho-noi-tra-on",
+    "mat-hoa-dua-va-duong-hoa-dua-tra-vinh-ocop-5-sao",
+    "banh-xeo-mien-tay",
+    "khu-du-lich-lan-vuong",
+    "cam-sanh-tam-binh",
+    "khoai-lang-binh-tan",
+    "banh-phong-son-doc",
+    "chua-co-nodol",
+    "le-hoi-van-thanh-mieu",
+    "khu-du-lich-vinh-sang",
 )
+
+_BATCH19_GALLERY_IDS = (
+    "mat-hoa-dua-va-duong-hoa-dua-tra-vinh-ocop-5-sao",
+    "banh-xeo-mien-tay",
+    "khu-du-lich-lan-vuong",
+    "cam-sanh-tam-binh",
+)
+
+_BATCH20_GALLERY_IDS = (
+    "khoai-lang-binh-tan",
+    "banh-phong-son-doc",
+    "chua-co-nodol",
+    "le-hoi-van-thanh-mieu",
+    "khu-du-lich-vinh-sang",
+)
+
+_HOMEPAGE_DISH_GALLERY_IDS = frozenset({
+    "bun-nuoc-leo-tra-vinh",
+    "ca-tai-tuong-chien-xu",
+    "banh-canh-bot-xat-ben-tre",
+    "ca-loc-nuong-trui",
+})
+
+_HOMEPAGE_STAY_GALLERY_IDS = frozenset({
+    "homestay-ut-trinh",
+    "nha-dua-cocohome",
+    "mekong-riverside-homestay",
+})
+
+_ICH_FESTIVAL_GALLERY_IDS = frozenset({
+    "le-hoi-ok-om-bok",
+    "le-chol-chhnam-thmay",
+    "le-hoi-cung-bien-my-long",
+})
+
+_HOMEPAGE_DESTINATION_GALLERY_IDS = frozenset({
+    "cho-noi-tra-on",
+    "cu-lao-an-binh",
+    "ao-ba-om",
+    "con-chim",
+    "lo-gach-mang-thit",
+})
 
 
 def _assert_spotlight_gallery_projection(eid: str, raw_entity: dict) -> None:
@@ -1018,14 +1082,22 @@ def _assert_spotlight_gallery_projection(eid: str, raw_entity: dict) -> None:
     assert second["alt"]
 
 
-def test_overlay_forty_five_spotlight_entities_project_two_gallery_descriptors(tmp_path):
+def test_overlay_sixty_five_spotlight_entities_project_two_gallery_descriptors(tmp_path):
     import shutil
     import database
 
-    assert len(_SPOTLIGHT_GALLERY_IDS) == 45
+    assert len(_SPOTLIGHT_GALLERY_IDS) == 65
+    spotlight_set = set(_SPOTLIGHT_GALLERY_IDS)
+    assert _HOMEPAGE_DISH_GALLERY_IDS.issubset(spotlight_set)
+    assert _HOMEPAGE_STAY_GALLERY_IDS.issubset(spotlight_set)
+    assert _ICH_FESTIVAL_GALLERY_IDS.issubset(spotlight_set)
+    assert _HOMEPAGE_DESTINATION_GALLERY_IDS.issubset(spotlight_set)
+    assert set(_BATCH19_GALLERY_IDS).issubset(spotlight_set)
+    assert set(_BATCH20_GALLERY_IDS).issubset(spotlight_set)
+
     entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
     with_gallery = {eid for eid, ent in entities.items() if ent.get("gallery_images")}
-    assert with_gallery == set(_SPOTLIGHT_GALLERY_IDS)
+    assert with_gallery == spotlight_set
 
     db_copy = tmp_path / "vinhlong360_gallery_ro.db"
     shutil.copy2(REPO_ROOT / "agent" / "data" / "vinhlong360.db", db_copy)
@@ -1035,3 +1107,587 @@ def test_overlay_forty_five_spotlight_entities_project_two_gallery_descriptors(t
         raw_entity = local_db.get_entity(eid)
         assert raw_entity is not None, f"Missing DB entity {eid}"
         _assert_spotlight_gallery_projection(eid, raw_entity)
+
+
+_OFFICIAL_WARD_IDS = frozenset({
+    "p-an-hoi",
+    "p-phu-khuong",
+    "p-ben-tre",
+    "p-son-dong",
+    "p-phu-tan",
+    "p-long-chau",
+    "p-phuoc-hau",
+    "p-tan-hanh",
+    "p-thanh-duc",
+    "p-tan-ngai",
+    "p-binh-minh",
+    "p-cai-von",
+    "p-dong-thanh",
+    "p-tra-vinh",
+    "p-long-duc",
+    "p-nguyet-hoa",
+    "p-hoa-thuan",
+    "p-duyen-hai",
+    "p-truong-long-hoa",
+})
+
+_RECLASSIFIED_P_COMMUNES: dict[str, str] = {
+    "p-ba-tri": "Xã Ba Tri",
+    "p-binh-dai": "Xã Bình Đại",
+    "p-mo-cay": "Xã Mỏ Cày",
+    "p-phu-tuc": "Xã Phú Túc",
+    "p-tan-thuy": "Xã Tân Thủy",
+    "p-tien-thuy": "Xã Tiên Thủy",
+    "p-cang-long": "Xã Càng Long",
+    "p-hung-hoa": "Xã Hùng Hòa",
+    "p-tan-hoa": "Xã Tân Hòa",
+    "p-tap-ngai": "Xã Tập Ngãi",
+    "p-tieu-can": "Xã Tiểu Cần",
+    "p-long-ho": "Xã Long Hồ",
+    "p-tam-binh": "Xã Tam Bình",
+    "p-tan-quoi": "Xã Tân Quới",
+    "p-tra-on": "Xã Trà Ôn",
+    "p-vung-liem": "Xã Trung Thành",
+}
+
+_SAMPLE_COMMUNE_OVERVIEW_IDS = (
+    "p-ba-tri",
+    "p-mo-cay",
+    "p-phu-tuc",
+    "p-tieu-can",
+    "p-long-ho",
+    "p-vung-liem",
+)
+
+_SAMPLE_WARD_BENCHMARKS = {
+    "p-long-chau": ("1687/NQ-UBTVQH15", "Phường 1", "Trường An"),
+    "p-phuoc-hau": ("1687/NQ-UBTVQH15", "Văn Thánh Miếu", "Phường 3"),
+    "p-dong-thanh": ("1687/NQ-UBTVQH15", "Thanh trà", "Phù Ly"),
+    "p-hoa-thuan": ("1687/NQ-UBTVQH15", "Đại học Trà Vinh", "Hòa Thuận"),
+    "p-an-hoi": ("1687/NQ-UBTVQH15", "Mỹ Thạnh An", "Hàm Luông"),
+    "p-nguyet-hoa": ("1687/NQ-UBTVQH15", "Ao Bà Om", "Chùa Âng"),
+}
+
+
+_BATCH17_XA_COMMUNES: dict[str, str] = {
+    "xa-an-binh": "Xã An Bình",
+    "xa-nhon-phu": "Xã Nhơn Phú",
+    "xa-luc-si-thanh": "Xã Lục Sĩ Thành",
+    "xa-quoi-thien": "Xã Quới Thiện",
+    "xa-cai-nhum": "Xã Cái Nhum",
+    "xa-ngai-tu": "Xã Ngãi Tứ",
+    "xa-cho-lach": "Xã Chợ Lách",
+    "xa-vinh-thanh": "Xã Vĩnh Thành",
+    "xa-phu-phung": "Xã Phú Phụng",
+    "xa-tan-xuan": "Xã Tân Xuân",
+    "xa-bao-thanh": "Xã Bảo Thạnh",
+    "xa-dong-khoi": "Xã Đồng Khởi",
+    "xa-thanh-phu": "Xã Thạnh Phú",
+    "xa-thanh-hai": "Xã Thạnh Hải",
+    "xa-thanh-phong": "Xã Thạnh Phong",
+    "xa-thoi-thuan": "Xã Thới Thuận",
+    "xa-dai-dien": "Xã Đại Điền",
+    "xa-phu-thuan": "Xã Phú Thuận",
+    "xa-nhi-long": "Xã Nhị Long",
+    "xa-cau-ke": "Xã Cầu Kè",
+    "xa-ham-giang": "Xã Hàm Giang",
+    "xa-my-long": "Xã Mỹ Long",
+    "xa-tam-ngai": "Xã Tam Ngãi",
+    "xa-hoa-minh": "Xã Hòa Minh",
+}
+
+_SAMPLE_BATCH17_XA_OVERVIEW_IDS = (
+    "xa-an-binh",
+    "xa-nhon-phu",
+    "xa-cho-lach",
+    "xa-thanh-hai",
+    "xa-cau-ke",
+    "xa-hoa-minh",
+)
+
+_BATCH18_XA_COMMUNES: dict[str, str] = {
+    "xa-phuoc-long": "Xã Phước Long",
+    "xa-an-dinh": "Xã An Định",
+    "xa-hung-nhuong": "Xã Hưng Nhượng",
+    "xa-luong-hoa": "Xã Lương Hòa",
+    "xa-luong-phu": "Xã Lương Phú",
+    "xa-phuoc-my-trung": "Xã Phước Mỹ Trung",
+    "xa-thanh-phuoc": "Xã Thạnh Phước",
+    "xa-thanh-thoi": "Xã Thành Thới",
+    "xa-an-hiep": "Xã An Hiệp",
+    "xa-an-ngai-trung": "Xã An Ngãi Trung",
+    "xa-an-qui": "Xã An Qui",
+    "xa-chau-hoa": "Xã Châu Hòa",
+    "xa-dai-an": "Xã Đại An",
+    "xa-vinh-kim": "Xã Vinh Kim",
+    "xa-an-phu-tan": "Xã An Phú Tân",
+    "xa-cau-ngang": "Xã Cầu Ngang",
+    "xa-chau-thanh": "Xã Châu Thành",
+    "xa-song-loc": "Xã Song Lộc",
+    "xa-quoi-an": "Xã Quới An",
+    "xa-tan-long-hoi": "Xã Tân Long Hội",
+    "xa-trung-hiep": "Xã Trung Hiệp",
+    "xa-nhi-truong": "Xã Nhị Trường",
+    "xa-phong-thanh": "Xã Phong Thạnh",
+    "xa-giong-trom": "Xã Giồng Trôm",
+}
+
+_SAMPLE_BATCH18_XA_OVERVIEW_IDS = (
+    "xa-luong-phu",
+    "xa-an-hiep",
+    "xa-dai-an",
+    "xa-chau-thanh",
+    "xa-song-loc",
+    "xa-trung-hiep",
+)
+
+_BATCH18_BENCHMARKS: dict[str, tuple[str, ...]] = {
+    "xa-an-hiep": ("1687/NQ-UBTVQH15", "Phan Ngọc Tòng", "Cồn Đất"),
+    "xa-song-loc": ("1687/NQ-UBTVQH15", "Chùa Lò Gạch", "Khmer"),
+    "xa-trung-hiep": ("1687/NQ-UBTVQH15", "Đình Bình Phụng", "Thành Mới"),
+    "xa-luong-hoa": ("1687/NQ-UBTVQH15", "Nguyễn Thị Định", "Phong Điền"),
+    "xa-luong-phu": ("1687/NQ-UBTVQH15", "Mỹ Lồng", "Nguyễn Ngọc Thăng"),
+    "xa-dai-an": ("1687/NQ-UBTVQH15", "Chùa Cò", "Nguyên tiêu"),
+    "xa-chau-thanh": ("1687/NQ-UBTVQH15", "Chùa Hang", "Đa Lộc"),
+    "xa-vinh-kim": ("1687/NQ-UBTVQH15", "tôm khô Vinh Kim", "Trà Cuôn"),
+    "xa-giong-trom": ("1687/NQ-UBTVQH15", "Đình Bình Hòa", "Chợ Giồng Trôm"),
+}
+
+
+_BATCH19_XA_COMMUNES: dict[str, str] = {
+    # 12 xã cuối Bến Tre cũ (hoàn tất 48/48 = 100%)
+    "xa-chau-hung": "Xã Châu Hưng",
+    "xa-giao-long": "Xã Giao Long",
+    "xa-hung-khanh-trung": "Xã Hưng Khánh Trung",
+    "xa-huong-my": "Xã Hương Mỹ",
+    "xa-loc-thuan": "Xã Lộc Thuận",
+    "xa-my-chanh-hoa": "Xã Mỹ Chánh Hòa",
+    "xa-nhuan-phu-tan": "Xã Nhuận Phú Tân",
+    "xa-quoi-dien": "Xã Quới Điền",
+    "xa-tan-hao": "Xã Tân Hào",
+    "xa-tan-phu": "Xã Tân Phú",
+    "xa-tan-thanh-binh": "Xã Tân Thành Bình",
+    "xa-thanh-tri": "Xã Thạnh Trị",
+    # 13 xã cuối Vĩnh Long cũ (hoàn tất 35/35 = 100%)
+    "xa-binh-phuoc": "Xã Bình Phước",
+    "xa-hau-loc": "Xã Cái Ngang",
+    "xa-hieu-phung": "Xã Hiếu Phụng",
+    "xa-hieu-thanh": "Xã Hiếu Thành",
+    "xa-hoa-binh": "Xã Hòa Bình",
+    "xa-hoa-hiep": "Xã Hòa Hiệp",
+    "xa-my-thuan": "Xã Mỹ Thuận",
+    "xa-phu-quoi": "Xã Phú Quới",
+    "xa-song-phu": "Xã Song Phú",
+    "xa-tan-luoc": "Xã Tân Lược",
+    "xa-tra-con": "Xã Trà Côn",
+    "xa-trung-ngai": "Xã Trung Ngãi",
+    "xa-vinh-xuan": "Xã Vĩnh Xuân",
+}
+
+_SAMPLE_BATCH19_XA_OVERVIEW_IDS = (
+    "xa-hau-loc",
+    "xa-giao-long",
+    "xa-phu-quoi",
+    "xa-tan-luoc",
+    "xa-my-chanh-hoa",
+    "xa-tan-phu",
+)
+
+_BATCH19_BENCHMARKS: dict[str, tuple[str, ...]] = {
+    "xa-hau-loc": ("1687/NQ-UBTVQH15", "Xã Cái Ngang", "3744/QĐ-BVHTTDL"),
+    "xa-giao-long": ("1687/NQ-UBTVQH15", "Giao Long", "Hội Tôn"),
+    "xa-phu-quoi": ("1687/NQ-UBTVQH15", "Hòa Phú", "50,58 km²"),
+    "xa-tan-luoc": ("1687/NQ-UBTVQH15", "khoai lang tím Nhật", "56,39 km²"),
+    "xa-hieu-phung": ("1687/NQ-UBTVQH15", "Đình làng Hiếu Phụng", "81/QĐ-UBND"),
+    "xa-tan-phu": ("1687/NQ-UBTVQH15", "Cồn Tiên", "1.170,18 ha"),
+    "xa-my-chanh-hoa": ("1687/NQ-UBTVQH15", "Sân chim Vàm Hồ", "67,6 ha"),
+    "xa-vinh-xuan": ("1687/NQ-UBTVQH15", "Đình Vĩnh Xuân", "57,79 km²"),
+}
+
+
+_BATCH20_XA_COMMUNES: dict[str, str] = {
+    # 16 xã cuối Trà Vinh cũ (hoàn tất 41/41 = 100% Trà Vinh, 124/124 = 100% xã/phường toàn tỉnh)
+    "xa-an-truong": "Xã An Trường",
+    "xa-binh-phu": "Xã Bình Phú",
+    "xa-hiep-my": "Xã Hiệp Mỹ",
+    "xa-hung-my": "Xã Hưng Mỹ",
+    "xa-tan-an": "Xã Tân An",
+    "xa-long-hoa": "Xã Long Hòa",
+    "xa-tra-cu": "Xã Trà Cú",
+    "xa-long-hiep": "Xã Long Hiệp",
+    "xa-luu-nghiep-anh": "Xã Lưu Nghiệp Anh",
+    "xa-tap-son": "Xã Tập Sơn",
+    "xa-don-chau": "Xã Đôn Châu",
+    "xa-ngu-lac": "Xã Ngũ Lạc",
+    "xa-dong-hai": "Xã Đông Hải",
+    "xa-long-huu": "Xã Long Hữu",
+    "xa-long-thanh": "Xã Long Thành",
+    "xa-long-vinh": "Xã Long Vĩnh",
+}
+
+_PROVINCE_PLACE_ID = "vinh-long"
+
+_SAMPLE_BATCH20_XA_OVERVIEW_IDS = (
+    "xa-an-truong",
+    "xa-tra-cu",
+    "xa-ngu-lac",
+    "xa-long-thanh",
+    "xa-long-vinh",
+)
+
+_BATCH20_BENCHMARKS: dict[str, tuple[str, ...]] = {
+    "vinh-long": ("19 phường", "105 xã", "6.296,20 km²", "1687/NQ-UBTVQH15", "202/2025/QH15"),
+    "xa-an-truong": ("1687/NQ-UBTVQH15", "72,61 km²", "Chi bộ Đảng"),
+    "xa-tra-cu": ("1687/NQ-UBTVQH15", "37,33 km²", "thị trấn Trà Cú"),
+    "xa-ngu-lac": ("1687/NQ-UBTVQH15", "60,92 km²", "Chùa Trà Khúp"),
+    "xa-long-thanh": ("1687/NQ-UBTVQH15", "51,51 km²", "Long Khánh"),
+    "xa-long-vinh": ("1687/NQ-UBTVQH15", "810/QĐ-TTg", "Chùa Tà Lôn"),
+}
+
+
+def test_wave4_batch15_covers_all_19_official_wards_and_zero_warn_pilots():
+    entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    assert len(_OFFICIAL_WARD_IDS) == 19
+    assert len(_RECLASSIFIED_P_COMMUNES) == 16
+    assert len(_BATCH17_XA_COMMUNES) == 24
+    assert len(_BATCH18_XA_COMMUNES) == 24
+    assert len(_BATCH19_XA_COMMUNES) == 25
+    assert len(_BATCH20_XA_COMMUNES) == 16
+    assert _PROVINCE_PLACE_ID in entities
+    assert _OFFICIAL_WARD_IDS.issubset(entities.keys())
+    assert set(_RECLASSIFIED_P_COMMUNES.keys()).issubset(entities.keys())
+    assert set(_BATCH17_XA_COMMUNES.keys()).issubset(entities.keys())
+    assert set(_BATCH18_XA_COMMUNES.keys()).issubset(entities.keys())
+    assert set(_BATCH19_XA_COMMUNES.keys()).issubset(entities.keys())
+    assert set(_BATCH20_XA_COMMUNES.keys()).issubset(entities.keys())
+
+    db_all = linter.load_db_entities(linter.DEFAULT_DB_PATH, include_places=True)
+    db_non_places = linter.load_db_entities(linter.DEFAULT_DB_PATH, include_places=False)
+    assert len(db_all) == 539
+    assert set(entities.keys()).issubset(db_all.keys())
+    assert set(db_all.keys()) - set(entities.keys()) == _QUARANTINED_PHANTOM_IDS
+
+    place_ids_in_overlay = {eid for eid in entities if db_all[eid].get("type") == "place"}
+    non_place_ids_in_overlay = set(entities.keys()) - place_ids_in_overlay
+    all_p_ids = {eid for eid, ent in db_all.items() if ent.get("type") == "place" and eid.startswith("p-")}
+    expected_places = (
+        _OFFICIAL_WARD_IDS
+        | set(_RECLASSIFIED_P_COMMUNES.keys())
+        | set(_BATCH17_XA_COMMUNES.keys())
+        | set(_BATCH18_XA_COMMUNES.keys())
+        | set(_BATCH19_XA_COMMUNES.keys())
+        | set(_BATCH20_XA_COMMUNES.keys())
+        | {_PROVINCE_PLACE_ID}
+    )
+    assert place_ids_in_overlay == expected_places
+    assert all_p_ids.issubset(place_ids_in_overlay)
+    assert len(place_ids_in_overlay) == 125
+    assert len(non_place_ids_in_overlay) == 410
+    assert set(db_non_places.keys()) - non_place_ids_in_overlay == _QUARANTINED_PHANTOM_IDS
+
+    _assert_benchmark_entities(entities, _SAMPLE_WARD_BENCHMARKS, min_h2=3)
+    for pid in ("nha-co-cai-cuong", "cho-noi-dua-song-thom-mo-cay", "chua-ang"):
+        assert len(entities[pid].get("gallery_images") or []) == 1
+
+
+def _mount_readonly_db_for_api(tmp_path, monkeypatch):
+    from collections import OrderedDict
+    import shutil
+    import database
+    import public_api
+
+    db_copy = tmp_path / "vinhlong360_wards_ro.db"
+    shutil.copy2(REPO_ROOT / "agent" / "data" / "vinhlong360.db", db_copy)
+    local_db = database.Database(str(db_copy))
+    orig_db = database.db
+    monkeypatch.setattr(database, "db", local_db)
+    for mod in list(sys.modules.values()):
+        if mod is not None and getattr(mod, "db", None) is orig_db:
+            monkeypatch.setattr(mod, "db", local_db)
+    monkeypatch.setattr(entity_read, "_place_cache", OrderedDict())
+    monkeypatch.setattr(public_api, "_homepage_cache", {"data": None, "month": None, "ts": 0.0})
+    return public_api
+
+
+def _assert_ward_overview_payload(wid: str, payload: dict, expected_desc: str) -> None:
+    place = payload["place"]
+    attrs = place["attributes"]
+    assert place["id"] == wid
+    assert place["description"] == expected_desc
+    assert _count_h2_headings(place["description"]) >= 3
+    assert "gallery_images" not in place
+    assert "_editorial_gallery_images" not in place
+    assert attrs.get("area_km2") is not None
+    assert attrs.get("population") is not None
+    assert isinstance(attrs.get("terroir_anchors"), list) and len(attrs["terroir_anchors"]) >= 1
+    assert isinstance(attrs.get("source_citations"), list) and len(attrs["source_citations"]) >= 3
+
+
+def test_wave4_batch15_place_overview_api_returns_upgraded_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for wid in _SAMPLE_WARD_BENCHMARKS:
+        resp = client.get(f"/api/places/{wid}/overview")
+        assert resp.status_code == 200, f"{wid} returned {resp.status_code}: {resp.text}"
+        _assert_ward_overview_payload(wid, resp.json(), overlay_entities[wid]["description"])
+
+
+def _assert_commune_runtime_record(pid: str, expected_name: str) -> None:
+    rec = entity_read._get_public_entity(pid)
+    assert rec is not None, f"Missing public place {pid}"
+    assert rec["level"] == "xa", f"{pid} expected level='xa', got {rec.get('level')!r}"
+    assert rec["name"].startswith("Xã "), f"{pid} name must start with 'Xã ', got {rec['name']!r}"
+    assert rec["name"] == expected_name, f"{pid} expected name {expected_name!r}, got {rec['name']!r}"
+    assert rec.get("sub_category") == "commune"
+    attrs = rec.get("attributes") or {}
+    assert attrs.get("headquarters")
+    assert attrs.get("area_km2") is not None
+    assert attrs.get("population") is not None
+
+
+def test_wave4_batch16_reclassified_communes_and_child_place_name(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for pid, expected_name in _RECLASSIFIED_P_COMMUNES.items():
+        _assert_commune_runtime_record(pid, expected_name)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for cid in _SAMPLE_COMMUNE_OVERVIEW_IDS:
+        resp = client.get(f"/api/places/{cid}/overview")
+        assert resp.status_code == 200, f"{cid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        _assert_ward_overview_payload(cid, body, overlay_entities[cid]["description"])
+        assert body["place"]["level"] == "xa"
+        assert body["place"]["name"] == _RECLASSIFIED_P_COMMUNES[cid]
+
+    child_resp = client.get("/api/entities/khu-luu-niem-thu-tuong-vo-van-kiet")
+    assert child_resp.status_code == 200
+    child_data = child_resp.json()
+    assert child_data["place_name"] == "Xã Trung Thành"
+
+
+def _assert_batch17_commune_attrs(cid: str, expected_name: str) -> None:
+    _assert_commune_runtime_record(cid, expected_name)
+    rec = entity_read._get_public_entity(cid)
+    attrs = (rec or {}).get("attributes") or {}
+    assert isinstance(attrs.get("terroir_anchors"), list) and len(attrs["terroir_anchors"]) >= 3
+    assert isinstance(attrs.get("source_citations"), list) and len(attrs["source_citations"]) >= 5
+
+
+def test_wave4_batch17_communes_overlay_and_place_overview_api(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for cid, expected_name in _BATCH17_XA_COMMUNES.items():
+        _assert_batch17_commune_attrs(cid, expected_name)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for cid in _SAMPLE_BATCH17_XA_OVERVIEW_IDS:
+        resp = client.get(f"/api/places/{cid}/overview")
+        assert resp.status_code == 200, f"{cid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        _assert_ward_overview_payload(cid, body, overlay_entities[cid]["description"])
+        assert body["place"]["level"] == "xa"
+        assert body["place"]["name"] == _BATCH17_XA_COMMUNES[cid]
+        assert body["place"]["attributes"].get("headquarters")
+
+
+def _assert_batch18_commune_attrs(cid: str, expected_name: str) -> None:
+    _assert_commune_runtime_record(cid, expected_name)
+    rec = entity_read._get_public_entity(cid)
+    attrs = (rec or {}).get("attributes") or {}
+    assert isinstance(attrs.get("terroir_anchors"), list) and len(attrs["terroir_anchors"]) >= 1
+    assert isinstance(attrs.get("source_citations"), list) and len(attrs["source_citations"]) >= 5
+
+
+def _public_place_text_blob(ent: dict) -> str:
+    attrs = ent.get("attributes") or {}
+    parts = [
+        ent.get("summary") or "",
+        ent.get("description") or "",
+        attrs.get("administrative_history") or "",
+        *(attrs.get("terroir_anchors") or []),
+        *(attrs.get("key_facts") or []),
+        *(attrs.get("travel_tips") or []),
+    ]
+    return "\n".join(str(p) for p in parts).lower()
+
+
+def test_wave4_batch18_communes_overlay_phantom_guards_and_api(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for cid, expected_name in _BATCH18_XA_COMMUNES.items():
+        _assert_batch18_commune_attrs(cid, expected_name)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    _assert_benchmark_entities(overlay_entities, _BATCH18_BENCHMARKS, min_h2=3)
+
+    an_hiep_blob = _public_place_text_blob(overlay_entities["xa-an-hiep"])
+    assert "nón lá" not in an_hiep_blob
+    assert "lang-nghe-dan-non-la-an-hiep" not in an_hiep_blob
+
+    song_loc_blob = _public_place_text_blob(overlay_entities["xa-song-loc"])
+    assert "bâng trau" not in song_loc_blob
+    assert "chua-bang-trau-song-loc" not in song_loc_blob
+
+    for cid in _SAMPLE_BATCH18_XA_OVERVIEW_IDS:
+        resp = client.get(f"/api/places/{cid}/overview")
+        assert resp.status_code == 200, f"{cid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        _assert_ward_overview_payload(cid, body, overlay_entities[cid]["description"])
+        assert body["place"]["level"] == "xa"
+        assert body["place"]["name"] == _BATCH18_XA_COMMUNES[cid]
+        assert body["place"]["attributes"].get("headquarters")
+
+    tra_on_resp = client.get("/api/entities/cho-noi-tra-on")
+    assert tra_on_resp.status_code == 200
+    tra_on_body = tra_on_resp.json()
+    assert len(tra_on_body["image_descriptors"]) == 2
+    assert tra_on_body["image_descriptors"][1]["url"] == "/img/entities/cho-noi-tra-on-2.webp"
+    assert "gallery_images" not in tra_on_body
+
+
+def _assert_batch19_commune_attrs(cid: str, expected_name: str) -> None:
+    _assert_commune_runtime_record(cid, expected_name)
+    rec = entity_read._get_public_entity(cid)
+    attrs = (rec or {}).get("attributes") or {}
+    assert isinstance(attrs.get("terroir_anchors"), list) and len(attrs["terroir_anchors"]) >= 1
+    assert isinstance(attrs.get("source_citations"), list) and len(attrs["source_citations"]) >= 3
+
+
+def _assert_batch19_gallery_endpoint(client, eid: str) -> None:
+    resp = client.get(f"/api/entities/{eid}")
+    assert resp.status_code == 200, f"{eid} returned {resp.status_code}: {resp.text}"
+    body = resp.json()
+    assert "gallery_images" not in body
+    assert "_editorial_gallery_images" not in body
+    assert len(body["image_descriptors"]) == 2
+    assert body["image_descriptors"][1]["url"] == f"/img/entities/{eid}-2.webp"
+
+
+def test_wave4_batch19_communes_overlay_cai_ngang_and_api(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for cid, expected_name in _BATCH19_XA_COMMUNES.items():
+        _assert_batch19_commune_attrs(cid, expected_name)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    _assert_benchmark_entities(overlay_entities, _BATCH19_BENCHMARKS, min_h2=3)
+
+    for cid in _SAMPLE_BATCH19_XA_OVERVIEW_IDS:
+        resp = client.get(f"/api/places/{cid}/overview")
+        assert resp.status_code == 200, f"{cid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        _assert_ward_overview_payload(cid, body, overlay_entities[cid]["description"])
+        assert body["place"]["level"] == "xa"
+        assert body["place"]["name"] == _BATCH19_XA_COMMUNES[cid]
+        assert body["place"]["attributes"].get("headquarters")
+
+    cai_ngang_resp = client.get("/api/entities/khu-di-tich-cach-mang-cai-ngang")
+    assert cai_ngang_resp.status_code == 200
+    assert cai_ngang_resp.json()["place_name"] == "Xã Cái Ngang"
+
+    for gid in _BATCH19_GALLERY_IDS:
+        _assert_batch19_gallery_endpoint(client, gid)
+
+
+def _assert_batch20_commune_attrs(cid: str, expected_name: str) -> None:
+    rec = entity_read._get_public_entity(cid)
+    assert rec is not None, f"Missing public place {cid}"
+    assert rec["level"] == "xa", f"{cid} expected level='xa', got {rec.get('level')!r}"
+    assert rec["name"] == expected_name, f"{cid} expected name {expected_name!r}, got {rec['name']!r}"
+    attrs = rec.get("attributes") or {}
+    assert attrs.get("headquarters")
+    assert attrs.get("area_km2") is not None
+    assert attrs.get("population") is not None
+    assert isinstance(attrs.get("terroir_anchors"), list) and len(attrs["terroir_anchors"]) >= 1
+    assert isinstance(attrs.get("source_citations"), list) and len(attrs["source_citations"]) >= 3
+
+
+def _assert_batch20_phantom_guards(overlay_entities: dict) -> None:
+    an_truong_blob = _public_place_text_blob(overlay_entities["xa-an-truong"])
+    assert "ang ka nguol" not in an_truong_blob
+    assert "chua-ang-ka-nguol-an-truong" not in an_truong_blob
+
+    ngu_lac_blob = _public_place_text_blob(overlay_entities["xa-ngu-lac"])
+    assert "chùa cần thơ" not in ngu_lac_blob
+    assert "cần thơ" not in ngu_lac_blob
+    assert "chua-can-tho-ngu-lac" not in ngu_lac_blob
+
+
+def _assert_vinh_long_province_endpoint(client, overlay_entities: dict) -> None:
+    resp = client.get("/api/entities/vinh-long")
+    assert resp.status_code == 200, f"vinh-long returned {resp.status_code}: {resp.text}"
+    body = resp.json()
+    assert body["id"] == "vinh-long"
+    assert body["level"] == "tinh"
+    assert "gallery_images" not in body
+    assert "_editorial_gallery_images" not in body
+    attrs = body.get("attributes") or {}
+    assert attrs.get("area_km2") == 6296.2
+    assert attrs.get("population") == 4257581
+    assert attrs.get("headquarters")
+    blob = _public_place_text_blob(overlay_entities["vinh-long"])
+    assert "19 phường" in blob
+    assert "105 xã" in blob
+    assert "6.296,20 km²" in blob
+
+
+def test_wave4_batch20_complete_communes_province_phantoms_and_api(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for cid, expected_name in _BATCH20_XA_COMMUNES.items():
+        _assert_batch20_commune_attrs(cid, expected_name)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    _assert_benchmark_entities(overlay_entities, _BATCH20_BENCHMARKS, min_h2=3)
+    _assert_batch20_phantom_guards(overlay_entities)
+    _assert_vinh_long_province_endpoint(client, overlay_entities)
+
+    for cid in _SAMPLE_BATCH20_XA_OVERVIEW_IDS:
+        resp = client.get(f"/api/places/{cid}/overview")
+        assert resp.status_code == 200, f"{cid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        _assert_ward_overview_payload(cid, body, overlay_entities[cid]["description"])
+        assert body["place"]["level"] == "xa"
+        assert body["place"]["name"] == _BATCH20_XA_COMMUNES[cid]
+        assert body["place"]["attributes"].get("headquarters")
+
+    for gid in _BATCH20_GALLERY_IDS:
+        _assert_batch19_gallery_endpoint(client, gid)

@@ -152,6 +152,14 @@ _EDITORIAL_ATTR_WHITELIST: frozenset[str] = frozenset({
     "stay_experience",
     "ocop_star",
     "highlight",
+    "area_km2",
+    "population",
+    "merged_from",
+    "terroir_anchors",
+    "former_district",
+    "waterway_access",
+    "headquarters",
+    "sub_category",
 })
 
 
@@ -200,6 +208,15 @@ def _merge_editorial_attrs(base_attrs: object, patch_attrs: object) -> dict:
     return merged
 
 
+def _apply_editorial_place_fields(out: dict, patch: dict) -> None:
+    if out.get("type") != "place":
+        return
+    for key in ("name", "level", "sub_category"):
+        val = patch.get(key)
+        if isinstance(val, str) and val.strip():
+            out[key] = val.strip()
+
+
 def _apply_editorial_text(out: dict, patch: dict) -> None:
     for key in ("summary", "description"):
         val = patch.get(key)
@@ -208,6 +225,7 @@ def _apply_editorial_text(out: dict, patch: dict) -> None:
     src = patch.get("source")
     if isinstance(src, list) and src:
         out["source"] = _clone_overlay_value(src)
+    _apply_editorial_place_fields(out, patch)
 
 
 def _apply_editorial_attrs(out: dict, patch: dict) -> None:
@@ -881,17 +899,27 @@ def _public_facilities_by_place(place_id: str | None = None) -> list[dict]:
 EXTERNAL_GATEWAY_PLACE_IDS: frozenset[str] = frozenset({"gateway-hcm"})
 
 
+def _resolve_place_display_name(place_id: str, fallback_name: str) -> str:
+    patch = _load_editorial_overlay().get(place_id)
+    if isinstance(patch, dict):
+        override = patch.get("name")
+        if isinstance(override, str) and override.strip():
+            return override.strip()
+    return fallback_name
+
+
 def _get_place(place_id: str) -> dict | None:
     if not place_id or place_id in EXTERNAL_GATEWAY_PLACE_IDS:
         return None
     with _place_cache_lock:
         if place_id in _place_cache:
             _place_cache.move_to_end(place_id)
-            return _place_cache[place_id]
+            cached = _place_cache[place_id]
+            return {"name": _resolve_place_display_name(place_id, cached["name"]), "area": cached.get("area")}
     place = db.get_entity(place_id)
     if not place:
         return None
-    entry = {"name": place["name"], "area": place.get("area")}
+    entry = {"name": _resolve_place_display_name(place_id, place["name"]), "area": place.get("area")}
     with _place_cache_lock:
         _place_cache[place_id] = entry
         _place_cache.move_to_end(place_id)
@@ -913,7 +941,7 @@ def _apply_cached_place(e: dict, *, cached_place: dict | object = _PLACE_MISSING
         else:
             p = cached_place
         if isinstance(p, dict):
-            e["place_name"] = p["name"]
+            e["place_name"] = _resolve_place_display_name(pid, p["name"])
             e["place_area"] = explicit_area or p.get("area")
     elif explicit_area:
         e["place_area"] = explicit_area
@@ -927,7 +955,10 @@ def _warm_and_snapshot_places(needed_ids: set[str]) -> dict[str, dict | None]:
         batch = db.get_entities_batch(uncached)
         with _place_cache_lock:
             for pid, place in batch.items():
-                _place_cache[pid] = {"name": place["name"], "area": place.get("area")}
+                _place_cache[pid] = {
+                    "name": _resolve_place_display_name(pid, place["name"]),
+                    "area": place.get("area"),
+                }
             while len(_place_cache) > _PLACE_CACHE_MAX:
                 _place_cache.popitem(last=False)
     with _place_cache_lock:
