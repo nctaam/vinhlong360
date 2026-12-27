@@ -229,6 +229,78 @@
 .desc-toggle-icon { display: inline-flex; transition: transform .5s var(--ease-out-expo); }
 .desc-toggle-icon.rotated { transform: rotate(180deg); }
 
+/* ── Inline editorial figures (R20.10-compliant Clean Utility media blocks) ── */
+.desc-inline-figure {
+  margin: var(--space-5) 0;
+  padding: 0;
+  max-width: var(--measure-read);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+  overflow: hidden;
+  box-shadow: none;
+  transition: border-color .2s var(--ease-out);
+}
+.desc-inline-figure:has(.desc-inline-figure__trigger:hover) {
+  border-color: var(--color-action);
+}
+.desc-inline-figure__trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--color-surface);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+}
+.desc-inline-figure__trigger:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.desc-inline-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform .45s var(--ease-out-expo);
+}
+.desc-inline-figure__trigger:hover .desc-inline-figure__img {
+  transform: scale(1.015);
+}
+.desc-inline-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.desc-inline-figure__text {
+  min-width: 0;
+  flex: 1 1 200px;
+  overflow-wrap: break-word;
+}
+.desc-inline-figure__disclosure {
+  flex: 0 0 auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desc-inline-figure,
+  .desc-inline-figure__img {
+    transition: none;
+  }
+  .desc-inline-figure__trigger:hover .desc-inline-figure__img {
+    transform: none;
+  }
+}
+
 .rel-block { margin-top: var(--space-6); padding-top: var(--space-5); border-top: .5px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 480px; }
 .rel-block h2 { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-4); text-wrap: balance; overflow-wrap: break-word; }
 .rel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--line); }

@@ -166,7 +166,7 @@ def test_wave1_overlay_passes_100_percent_with_gold_score(capsys):
     assert WAVE1_OVERLAY_PATH.exists()
     raw_payload = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))
     assert raw_payload.get("schema_version") == "editorial-overlay-v1"
-    assert raw_payload.get("wave") == "wave4-batch20-complete"
+    assert raw_payload.get("wave") == "wave5-batch30"
     assert raw_payload.get("generated_at")
     assert len(raw_payload.get("entities", {})) == 535
 
@@ -1019,6 +1019,12 @@ _SPOTLIGHT_GALLERY_IDS = (
     "chua-co-nodol",
     "le-hoi-van-thanh-mieu",
     "khu-du-lich-vinh-sang",
+    "chua-shanghamangala-khmer-vung-liem",
+    "khoai-lang-mam-song-cuon-la-cach",
+    "lang-nghe-banh-phong-son-doc",
+    "khu-luu-niem-tran-dai-nghia",
+    "lang-det-chieu-cu-lao-dai",
+    "lang-nghe-det-chieu-ca-hom-ben-ba",
 )
 
 _BATCH19_GALLERY_IDS = (
@@ -1034,6 +1040,8 @@ _BATCH20_GALLERY_IDS = (
     "chua-co-nodol",
     "le-hoi-van-thanh-mieu",
     "khu-du-lich-vinh-sang",
+    "chua-shanghamangala-khmer-vung-liem",
+    "khoai-lang-mam-song-cuon-la-cach",
 )
 
 _HOMEPAGE_DISH_GALLERY_IDS = frozenset({
@@ -1064,13 +1072,144 @@ _HOMEPAGE_DESTINATION_GALLERY_IDS = frozenset({
 })
 
 
+_BATCH21_TRIPLE_GALLERY_IDS = frozenset({
+    "chua-ang",
+    "van-thanh-mieu",
+    "lo-gach-mang-thit",
+})
+
+_BATCH22_TRIPLE_GALLERY_IDS = frozenset({
+    "ao-ba-om",
+    "nha-co-cai-cuong",
+    "cu-lao-an-binh",
+})
+
+_BATCH23_TRIPLE_GALLERY_IDS = frozenset({
+    "chua-vam-ray",
+    "bien-ba-dong",
+    "con-phung-con-ong-dao-dua",
+})
+
+_BATCH24_TRIPLE_GALLERY_IDS = frozenset({
+    "cho-noi-dua-song-thom-mo-cay",
+})
+
+_BATCH25_TRIPLE_GALLERY_IDS = frozenset({
+    "buoi-nam-roi-binh-minh",
+    "keo-dua-ben-tre",
+    "dua-sap-cau-ke",
+})
+
+_BATCH26_TRIPLE_GALLERY_IDS = frozenset({
+    "banh-tet-tra-cuon",
+    "lang-nghe-banh-trang-my-long",
+})
+
+_BATCH27_TRIPLE_GALLERY_IDS = frozenset({
+    "khu-luu-niem-thu-tuong-vo-van-kiet",
+    "con-chim",
+})
+
+_BATCH28_TRIPLE_GALLERY_IDS = frozenset({
+    "khu-di-tich-dong-khoi",
+    "san-chim-vam-ho",
+})
+
+_BATCH29_TRIPLE_GALLERY_IDS = frozenset({
+    "mat-hoa-dua-va-duong-hoa-dua-tra-vinh-ocop-5-sao",
+    "chua-co-nodol",
+})
+
+_BATCH30_TRIPLE_GALLERY_IDS = frozenset({
+    "cam-sanh-tam-binh",
+    "khoai-lang-binh-tan",
+})
+
+_TRIPLE_GALLERY_IDS = (
+    _BATCH21_TRIPLE_GALLERY_IDS
+    | _BATCH22_TRIPLE_GALLERY_IDS
+    | _BATCH23_TRIPLE_GALLERY_IDS
+    | _BATCH24_TRIPLE_GALLERY_IDS
+    | _BATCH25_TRIPLE_GALLERY_IDS
+    | _BATCH26_TRIPLE_GALLERY_IDS
+    | _BATCH27_TRIPLE_GALLERY_IDS
+    | _BATCH28_TRIPLE_GALLERY_IDS
+    | _BATCH29_TRIPLE_GALLERY_IDS
+    | _BATCH30_TRIPLE_GALLERY_IDS
+)
+
+_BATCH21_PLACE_GALLERY_IDS = frozenset({
+    "p-long-chau",
+    "xa-an-binh",
+})
+
+_BATCH22_PLACE_GALLERY_IDS = frozenset({
+    "p-ben-tre",
+    "p-tra-vinh",
+})
+
+_BATCH23_PLACE_GALLERY_IDS = frozenset({
+    "xa-cho-lach",
+    "xa-nhon-phu",
+})
+
+_BATCH24_PLACE_GALLERY_IDS = frozenset({
+    "p-duyen-hai",
+    "p-mo-cay",
+})
+
+_BATCH25_PLACE_GALLERY_IDS = frozenset({
+    "p-cai-von",
+    "p-long-duc",
+})
+
+_BATCH26_PLACE_GALLERY_IDS = frozenset({
+    "vinh-long",
+    "p-ba-tri",
+    "xa-cau-ke",
+})
+
+_BATCH27_PLACE_GALLERY_IDS = frozenset({
+    "p-binh-minh",
+    "xa-thanh-phu",
+})
+
+_BATCH28_PLACE_GALLERY_IDS = frozenset({
+    "p-tra-on",
+})
+
+_BATCH29_PLACE_GALLERY_IDS = frozenset({
+    "p-vung-liem",
+    "xa-cau-ngang",
+})
+
+_BATCH30_PLACE_GALLERY_IDS = frozenset({
+    "p-an-hoi",
+    "p-tan-ngai",
+})
+
+_ILLUSTRATED_PLACE_GALLERY_IDS = (
+    _BATCH21_PLACE_GALLERY_IDS
+    | _BATCH22_PLACE_GALLERY_IDS
+    | _BATCH23_PLACE_GALLERY_IDS
+    | _BATCH24_PLACE_GALLERY_IDS
+    | _BATCH25_PLACE_GALLERY_IDS
+    | _BATCH26_PLACE_GALLERY_IDS
+    | _BATCH27_PLACE_GALLERY_IDS
+    | _BATCH28_PLACE_GALLERY_IDS
+    | _BATCH29_PLACE_GALLERY_IDS
+    | _BATCH30_PLACE_GALLERY_IDS
+)
+
+
 def _assert_spotlight_gallery_projection(eid: str, raw_entity: dict) -> None:
     projected = entity_read._project_public_entity_media(raw_entity)
     assert "gallery_images" not in projected
     assert "_editorial_gallery_images" not in projected
     assert "images" not in projected
     descs = projected["image_descriptors"]
-    assert len(descs) == 2, f"{eid} expected 2 image_descriptors, got {len(descs)}"
+    expected_len = 3 if eid in _TRIPLE_GALLERY_IDS else 2
+    assert len(descs) == expected_len, f"{eid} expected {expected_len} image_descriptors, got {len(descs)}"
     for item in descs:
         assert set(item.keys()) == _R20_10_DESCRIPTOR_KEYS
     second = descs[1]
@@ -1080,13 +1219,17 @@ def _assert_spotlight_gallery_projection(eid: str, raw_entity: dict) -> None:
     assert second["width"] == 1200
     assert second["height"] == 800
     assert second["alt"]
+    if eid in _TRIPLE_GALLERY_IDS:
+        assert descs[2]["url"] == f"/img/entities/{eid}-3.webp"
 
 
-def test_overlay_sixty_five_spotlight_entities_project_two_gallery_descriptors(tmp_path):
+def test_overlay_sixty_seven_spotlight_entities_project_gallery_descriptors(tmp_path):
     import shutil
     import database
 
-    assert len(_SPOTLIGHT_GALLERY_IDS) == 65
+    assert len(_SPOTLIGHT_GALLERY_IDS) == 71
+    assert len(_TRIPLE_GALLERY_IDS) == 23
+    assert len(_ILLUSTRATED_PLACE_GALLERY_IDS) == 20
     spotlight_set = set(_SPOTLIGHT_GALLERY_IDS)
     assert _HOMEPAGE_DISH_GALLERY_IDS.issubset(spotlight_set)
     assert _HOMEPAGE_STAY_GALLERY_IDS.issubset(spotlight_set)
@@ -1097,7 +1240,7 @@ def test_overlay_sixty_five_spotlight_entities_project_two_gallery_descriptors(t
 
     entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
     with_gallery = {eid for eid, ent in entities.items() if ent.get("gallery_images")}
-    assert with_gallery == spotlight_set
+    assert with_gallery == spotlight_set | _ILLUSTRATED_PLACE_GALLERY_IDS
 
     db_copy = tmp_path / "vinhlong360_gallery_ro.db"
     shutil.copy2(REPO_ROOT / "agent" / "data" / "vinhlong360.db", db_copy)
@@ -1386,8 +1529,9 @@ def test_wave4_batch15_covers_all_19_official_wards_and_zero_warn_pilots():
     assert set(db_non_places.keys()) - non_place_ids_in_overlay == _QUARANTINED_PHANTOM_IDS
 
     _assert_benchmark_entities(entities, _SAMPLE_WARD_BENCHMARKS, min_h2=3)
-    for pid in ("nha-co-cai-cuong", "cho-noi-dua-song-thom-mo-cay", "chua-ang"):
-        assert len(entities[pid].get("gallery_images") or []) == 1
+    assert len(entities["nha-co-cai-cuong"].get("gallery_images") or []) == 2
+    assert len(entities["cho-noi-dua-song-thom-mo-cay"].get("gallery_images") or []) == 2
+    assert len(entities["chua-ang"].get("gallery_images") or []) == 2
 
 
 def _mount_readonly_db_for_api(tmp_path, monkeypatch):
@@ -1585,8 +1729,11 @@ def _assert_batch19_gallery_endpoint(client, eid: str) -> None:
     body = resp.json()
     assert "gallery_images" not in body
     assert "_editorial_gallery_images" not in body
-    assert len(body["image_descriptors"]) == 2
+    expected_len = 3 if eid in _TRIPLE_GALLERY_IDS else 2
+    assert len(body["image_descriptors"]) == expected_len
     assert body["image_descriptors"][1]["url"] == f"/img/entities/{eid}-2.webp"
+    if eid in _TRIPLE_GALLERY_IDS:
+        assert body["image_descriptors"][2]["url"] == f"/img/entities/{eid}-3.webp"
 
 
 def test_wave4_batch19_communes_overlay_cai_ngang_and_api(tmp_path, monkeypatch):
@@ -1691,3 +1838,478 @@ def test_wave4_batch20_complete_communes_province_phantoms_and_api(tmp_path, mon
 
     for gid in _BATCH20_GALLERY_IDS:
         _assert_batch19_gallery_endpoint(client, gid)
+
+
+_BATCH21_DEEPENED_IDS = (
+    "nha-dua-cocohome",
+    "tau-nha-hang-sai-gon-vinh-long",
+    "ut-thuy-homestay",
+    "bun-suong-du-van-tra-vinh",
+    "nuoc-dua-tuoi-ben-tre",
+    "coconut-homestay",
+    "hau-sua-thanh-phu",
+    "ca-loc-nuong-trui",
+    "farmstay-dat-cu-lao",
+    "nha-hang-phuong-thuy",
+)
+
+
+def _assert_r20_10_descriptors(descriptors: list[dict], expected_len: int, eid: str) -> None:
+    assert len(descriptors) == expected_len, f"{eid} expected {expected_len} descriptors, got {len(descriptors)}"
+    for desc in descriptors:
+        assert set(desc.keys()) == _R20_10_DESCRIPTOR_KEYS, f"{eid} descriptor keys mismatch: {desc.keys()}"
+
+
+def _assert_batch21_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 3, f"{eid} expected >= 3 citations, got {len(citations)}"
+
+
+def test_wave5_batch21_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("chua-ang", "van-thanh-mieu", "lo-gach-mang-thit"):
+        resp = client.get(f"/api/entities/{eid}")
+        assert resp.status_code == 200, f"{eid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        assert "gallery_images" not in body
+        assert "_editorial_gallery_images" not in body
+        _assert_r20_10_descriptors(body["image_descriptors"], 3, eid)
+
+    for wid in ("p-long-chau", "xa-an-binh"):
+        resp = client.get(f"/api/places/{wid}/overview")
+        assert resp.status_code == 200, f"{wid} returned {resp.status_code}: {resp.text}"
+        place = resp.json()["place"]
+        _assert_r20_10_descriptors(place["image_descriptors"], 2, wid)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH21_DEEPENED_IDS:
+        _assert_batch21_deepened_article(did, overlay_entities[did])
+
+
+_BATCH22_DEEPENED_IDS = (
+    "chuot-dong-nuong",
+    "le-ngan-homestay",
+    "the-grand-hotel-vinh-long",
+    "somo-farm-cuu-long",
+    "banh-xeo-mien-tay",
+    "ga-hap-ruou",
+    "oc-lac-hap-la-gung",
+    "mekong-riverside-homestay",
+    "oc-gao-cu-lao-dai",
+    "diamond-stars-ben-tre-hotel",
+    "khoai-lang-mam-song-cuon-la-cach",
+)
+
+
+def _assert_batch22_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def test_wave5_batch22_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("ao-ba-om", "nha-co-cai-cuong", "cu-lao-an-binh"):
+        resp = client.get(f"/api/entities/{eid}")
+        assert resp.status_code == 200, f"{eid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        assert "gallery_images" not in body
+        assert "_editorial_gallery_images" not in body
+        _assert_r20_10_descriptors(body["image_descriptors"], 3, eid)
+
+    for wid in ("p-ben-tre", "p-tra-vinh"):
+        resp = client.get(f"/api/places/{wid}/overview")
+        assert resp.status_code == 200, f"{wid} returned {resp.status_code}: {resp.text}"
+        place = resp.json()["place"]
+        _assert_r20_10_descriptors(place["image_descriptors"], 2, wid)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH22_DEEPENED_IDS:
+        _assert_batch22_deepened_article(did, overlay_entities[did])
+
+
+_BATCH23_DEEPENED_IDS = (
+    "resort-ben-tre-riverside",
+    "ba-linh-homestay",
+    "banh-dua-giong-luong",
+    "banh-ray-khmer-la-dua",
+    "khach-san-kim-chi-hoang-gia",
+    "le-hoi-dom-long-neak-ta",
+    "bun-nuoc-leo-tra-vinh",
+    "oc-gao-phu-da",
+    "riverside-park-eco-resort",
+    "homestay-bep-nam-bo-xua-con-chim",
+    "banh-canh-ben-co",
+)
+
+
+def _assert_batch23_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def test_wave5_batch23_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("chua-vam-ray", "bien-ba-dong", "con-phung-con-ong-dao-dua"):
+        resp = client.get(f"/api/entities/{eid}")
+        assert resp.status_code == 200, f"{eid} returned {resp.status_code}: {resp.text}"
+        body = resp.json()
+        assert "gallery_images" not in body
+        assert "_editorial_gallery_images" not in body
+        _assert_r20_10_descriptors(body["image_descriptors"], 3, eid)
+
+    for wid in ("xa-cho-lach", "xa-nhon-phu"):
+        resp = client.get(f"/api/places/{wid}/overview")
+        assert resp.status_code == 200, f"{wid} returned {resp.status_code}: {resp.text}"
+        place = resp.json()["place"]
+        _assert_r20_10_descriptors(place["image_descriptors"], 2, wid)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH23_DEEPENED_IDS:
+        _assert_batch23_deepened_article(did, overlay_entities[did])
+
+
+_BATCH24_DEEPENED_IDS = (
+    "co-diem---banh-canh-vit-bot-xat",
+    "hoan-my-homestay",
+    "homestay-ut-trinh",
+    "ca-coc-kho-nuoc-dua",
+    "ca-khoai-tra-vinh",
+    "le-hoi-nguyen-tieu",
+    "ca-keo-nuong-ong-say",
+    "festival-gach-gom-do-kinh-te-xanh-tinh-vinh-long-vinh-long",
+    "le-chol-chhnam-thmay",
+    "suonsia-homestay",
+    "tom-duyen-hai",
+)
+
+
+def _assert_batch24_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def _assert_entity_descriptor_count(client, eid: str, expected_len: int) -> None:
+    resp = client.get(f"/api/entities/{eid}")
+    assert resp.status_code == 200, f"{eid} returned {resp.status_code}: {resp.text}"
+    body = resp.json()
+    assert "gallery_images" not in body
+    assert "_editorial_gallery_images" not in body
+    _assert_r20_10_descriptors(body["image_descriptors"], expected_len, eid)
+
+
+def _assert_place_descriptor_count(client, wid: str, expected_len: int) -> None:
+    resp = client.get(f"/api/places/{wid}/overview")
+    assert resp.status_code == 200, f"{wid} returned {resp.status_code}: {resp.text}"
+    place = resp.json()["place"]
+    _assert_r20_10_descriptors(place["image_descriptors"], expected_len, wid)
+
+
+def test_wave5_batch24_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    _assert_entity_descriptor_count(client, "cho-noi-dua-song-thom-mo-cay", 3)
+    for eid in ("chua-shanghamangala-khmer-vung-liem", "khoai-lang-mam-song-cuon-la-cach"):
+        _assert_entity_descriptor_count(client, eid, 2)
+    for wid in ("p-duyen-hai", "p-mo-cay"):
+        _assert_place_descriptor_count(client, wid, 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH24_DEEPENED_IDS:
+        _assert_batch24_deepened_article(did, overlay_entities[did])
+
+
+_BATCH25_DEEPENED_IDS = (
+    "maison-du-pays-de-ben-tre",
+    "mekong-lodge-resort",
+    "mut-me-cai-von",
+    "ca-chay-tra-on-rim-kho",
+    "bo-to-ba-tri---cac-mon-bo",
+    "hoi-thi-giong-ca-cai-luong-ut-tra-on",
+    "canh-chua-ca-linh",
+    "cua-com-duyen-hai",
+    "cocohut-homestay",
+    "le-hoi-van-thanh-mieu",
+    "mekong-garden-homestay",
+)
+
+
+def _assert_batch25_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def test_wave5_batch25_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("buoi-nam-roi-binh-minh", "keo-dua-ben-tre", "dua-sap-cau-ke"):
+        _assert_entity_descriptor_count(client, eid, 3)
+    for wid in ("p-cai-von", "p-long-duc"):
+        _assert_place_descriptor_count(client, wid, 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH25_DEEPENED_IDS:
+        _assert_batch25_deepened_article(did, overlay_entities[did])
+
+
+_BATCH26_DEEPENED_IDS = (
+    "duong-dua",
+    "ca-tai-tuong-chien-xu",
+    "hu-tieu-pate-ben-tre",
+    "ca-lang-ho-nhung-giam",
+    "le-gio-nguyen-dinh-chieu",
+    "bun-nuoc-leo-cay-sung-tra-vinh",
+    "cha-hoa-nam-thuy",
+    "tom-su-nuong-than-binh-dai",
+    "le-hoi-cau-ngu",
+    "bun-suong",
+    "khu-pho-am-thuc-bo-ho",
+)
+
+
+def _assert_batch26_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def test_wave5_batch26_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("banh-tet-tra-cuon", "lang-nghe-banh-trang-my-long"):
+        _assert_entity_descriptor_count(client, eid, 3)
+    _assert_entity_descriptor_count(client, "vinh-long", 2)
+    for wid in ("p-ba-tri", "xa-cau-ke"):
+        _assert_place_descriptor_count(client, wid, 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH26_DEEPENED_IDS:
+        _assert_batch26_deepened_article(did, overlay_entities[did])
+
+
+_BATCH27_DEEPENED_IDS = (
+    "ngay-hoi-thanh-tra",
+    "chao-am-tra-vinh",
+    "le-hoi-cung-bien-my-long",
+    "bun-mam-vinh-long",
+    "sen-dolta",
+    "rooster-mekong-resort",
+    "tom-hap-nuoc-dua",
+    "coco-riverside-lodge",
+    "lang-ong-tien-quan-thong-che-dieu-bat-tuong-quan-nguyen-van-",
+    "le-hoi-nguyen-tieu-o-tra-cu",
+    "banh-canh-bot-xat-ben-tre",
+)
+
+
+def _assert_batch27_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 468, f"{eid} expected >= 468 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def _assert_batch27_son_doc_queued(ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 500, f"lang-nghe-banh-phong-son-doc expected >= 500 words, got {total_words}"
+    assert len(citations) >= 5, f"lang-nghe-banh-phong-son-doc expected >= 5 citations, got {len(citations)}"
+    gallery_urls = [item.get("url") for item in (ent.get("gallery_images") or [])]
+    assert gallery_urls == ["/img/entities/lang-nghe-banh-phong-son-doc-2.webp"], (
+        f"lang-nghe-banh-phong-son-doc expected synced gallery URL in Batch 28, got {gallery_urls}"
+    )
+
+
+def test_wave5_batch27_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("khu-luu-niem-thu-tuong-vo-van-kiet", "con-chim"):
+        _assert_entity_descriptor_count(client, eid, 3)
+    for wid in ("p-binh-minh", "xa-thanh-phu"):
+        _assert_place_descriptor_count(client, wid, 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    _assert_batch27_son_doc_queued(overlay_entities["lang-nghe-banh-phong-son-doc"])
+    for did in _BATCH27_DEEPENED_IDS:
+        _assert_batch27_deepened_article(did, overlay_entities[did])
+
+
+_BATCH28_DEEPENED_IDS = (
+    "le-thi-thuy-an-homestay",
+    "mam-chung-chuoi-dap",
+    "lang-nghe-tom-kho-vinh-kim",
+    "lang-nghe-thu-cong-my-nghe-luc-binh-my-an-vinh-long",
+    "dua-xiem-xanh",
+    "le-gio-phan-thanh-gian-tai-van-thanh-mieu",
+    "homestay-tu-pha-con-chim",
+    "homestay-ut-trinh-con-tam-hiep",
+    "lang-nghe-com-dep-ba-so",
+    "song-lang-the-tra-vinh",
+    "lang-nghe-gom-do-mang-thit",
+)
+
+
+def _assert_batch28_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 470, f"{eid} expected >= 470 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def test_wave5_batch28_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("khu-di-tich-dong-khoi", "san-chim-vam-ho"):
+        _assert_entity_descriptor_count(client, eid, 3)
+    for eid in ("lang-nghe-banh-phong-son-doc", "khu-luu-niem-tran-dai-nghia"):
+        _assert_entity_descriptor_count(client, eid, 2)
+    _assert_place_descriptor_count(client, "p-tra-on", 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH28_DEEPENED_IDS:
+        _assert_batch28_deepened_article(did, overlay_entities[did])
+
+
+_BATCH29_DEEPENED_IDS = (
+    "mang-cut-binh-hoa-phuoc",
+    "xoai-tu-quy",
+    "thach-oai",
+    "lang-nghe-dan-dat-phuoc-tuy",
+    "dau-phong-tra-vinh",
+    "lo-com-cuu-long-vlt",
+    "tep-kho-my-long",
+    "vuon-dua-sap-ba-thuy",
+    "bot-nua-tra-cu",
+    "peace-farm",
+    "dinh-long-duc",
+)
+
+
+def _assert_batch29_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 485, f"{eid} expected >= 485 total words, got {total_words}"
+    assert len(citations) >= 4, f"{eid} expected >= 4 citations, got {len(citations)}"
+
+
+def test_wave5_batch29_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("mat-hoa-dua-va-duong-hoa-dua-tra-vinh-ocop-5-sao", "chua-co-nodol"):
+        _assert_entity_descriptor_count(client, eid, 3)
+    _assert_entity_descriptor_count(client, "lang-det-chieu-cu-lao-dai", 2)
+    for wid in ("p-vung-liem", "xa-cau-ngang"):
+        _assert_place_descriptor_count(client, wid, 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH29_DEEPENED_IDS:
+        _assert_batch29_deepened_article(did, overlay_entities[did])
+
+
+_BATCH30_DEEPENED_IDS = (
+    "lang-nghe-thach-dua-hung-phong",
+    "mam-bo-hoc-prohok",
+    "lang-dan-luc-binh-ngai-tu",
+    "lang-nghe-tau-hu-ky-my-hoa",
+    "nha-san-ong-muoi-day",
+    "cay-giong-hoa-kieng-cho-lach",
+    "cua-binh-dai",
+    "canh-dong-dieu-tra-vinh",
+    "chom-chom-cai-mon",
+    "diem-du-lich-sinh-thai-tam-trong",
+    "diem-du-lich-sinh-thai-tu-do",
+)
+
+
+def _assert_batch30_deepened_article(eid: str, ent: dict) -> None:
+    total_words = len(f"{ent.get('summary', '')} {ent.get('description', '')}".split())
+    citations = (ent.get("attributes") or {}).get("source_citations") or []
+    assert total_words >= 500, f"{eid} expected >= 500 total words, got {total_words}"
+    assert len(citations) >= 5, f"{eid} expected >= 5 citations, got {len(citations)}"
+
+
+def test_wave5_batch30_inline_flagships_and_wards(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    public_api = _mount_readonly_db_for_api(tmp_path, monkeypatch)
+    app = FastAPI()
+    app.include_router(public_api.router)
+    client = TestClient(app)
+
+    for eid in ("cam-sanh-tam-binh", "khoai-lang-binh-tan"):
+        _assert_entity_descriptor_count(client, eid, 3)
+    _assert_entity_descriptor_count(client, "lang-nghe-det-chieu-ca-hom-ben-ba", 2)
+    for wid in ("p-an-hoi", "p-tan-ngai"):
+        _assert_place_descriptor_count(client, wid, 2)
+
+    overlay_entities = json.loads(WAVE1_OVERLAY_PATH.read_text(encoding="utf-8"))["entities"]
+    for did in _BATCH30_DEEPENED_IDS:
+        _assert_batch30_deepened_article(did, overlay_entities[did])

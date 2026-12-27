@@ -315,14 +315,47 @@
 
         <!-- Mô tả chi tiết -->
         <div v-if="descriptionSections.length" class="entity-description" :class="{ 'rich-desc': hasRichDescription }">
-          <div id="desc-content" class="desc-content" :class="{ expanded: descExpanded || totalDescParagraphs <= 5 }">
+          <div id="desc-content" class="desc-content" :class="{ expanded: descExpanded || !isDescCollapsible }">
             <template v-for="(section, si) in descriptionSections" :key="si">
               <h2 v-if="section.level === 2" class="desc-heading">{{ section.heading }}</h2>
               <h3 v-else-if="section.level === 3" class="desc-subheading">{{ section.heading }}</h3>
               <p v-for="(para, pi) in section.paragraphs" :key="`${si}-${pi}`">{{ para }}</p>
+              <figure
+                v-for="fig in inlineFiguresForSection(si)"
+                :key="fig.disclosureId"
+                class="desc-inline-figure"
+                data-inline-editorial-figure
+                :aria-describedby="fig.disclosureId"
+              >
+                <button
+                  type="button"
+                  class="desc-inline-figure__trigger"
+                  :aria-label="`Xem ảnh lớn: ${fig.caption}`"
+                  @click="openCoverLightbox(fig.galleryIndex)"
+                >
+                  <img
+                    :src="fig.descriptor.url!"
+                    :alt="fig.descriptor.alt"
+                    :width="fig.descriptor.width || 1200"
+                    :height="fig.descriptor.height || 800"
+                    loading="lazy"
+                    decoding="async"
+                    class="desc-inline-figure__img"
+                  />
+                </button>
+                <figcaption class="desc-inline-figure__caption">
+                  <span class="desc-inline-figure__text">{{ fig.caption }}</span>
+                  <ImageDisclosure
+                    :id="fig.disclosureId"
+                    :descriptor="fig.descriptor"
+                    presentation="short"
+                    class="desc-inline-figure__disclosure"
+                  />
+                </figcaption>
+              </figure>
             </template>
           </div>
-          <button type="button" v-if="totalDescParagraphs > 5" class="desc-toggle" :aria-expanded="descExpanded" aria-controls="desc-content" @click="descExpanded = !descExpanded">
+          <button type="button" v-if="isDescCollapsible" class="desc-toggle" :aria-expanded="descExpanded" aria-controls="desc-content" @click="descExpanded = !descExpanded">
             <span class="desc-toggle-icon" :class="{ rotated: descExpanded }">
               <IconLine name="chevron-down" aria-hidden="true" />
             </span>
@@ -568,6 +601,7 @@ import { adminUnitCrumb, withAdminUnitBreadcrumb } from '~/utils/adminUnit'
 import { aiDisclosure } from '~/utils/aiDisclosure'
 import { currentGalleryDescriptors, type GalleryDescriptorCarrier } from '~/utils/entityGallery'
 import { describeEntityImages, parseGalleryDescriptor } from '~/utils/imageDescriptors'
+import { mapInlineEditorialFigures } from '~/utils/inlineEditorialFigures'
 import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 import { stripBulkyEntityFields, trimSeasonEntity } from '~/utils/ssrPayloadTrim'
 import { resolveDetailAction, resolveDetailFetchError, parseDescriptionSections, type DetailFetchResolution, type DescSection } from '~/utils/detailExperience'
@@ -950,6 +984,17 @@ const descriptionSections = computed<DescSection[]>(() =>
   parseDescriptionSections(entity.value?.description, entity.value?.summary))
 const hasRichDescription = computed(() => descriptionSections.value.some(s => s.level > 0))
 const totalDescParagraphs = computed(() => descriptionSections.value.reduce((n, s) => n + s.paragraphs.length + (s.heading ? 1 : 0), 0))
+const isDescCollapsible = computed(() => totalDescParagraphs.value > 5 && !hasRichDescription.value)
+
+const inlineFiguresMap = computed(() => mapInlineEditorialFigures(
+  entityImageDescriptors.value,
+  descriptionSections.value.length,
+  disclosureEntityId.value,
+  { skipCover: true },
+))
+function inlineFiguresForSection(sectionIdx: number) {
+  return inlineFiguresMap.value.get(sectionIdx) || []
+}
 
 const descExpanded = ref(false)
 

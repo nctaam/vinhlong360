@@ -187,6 +187,39 @@
               <h2 v-if="section.level === 2" class="wp-desc-h2">{{ section.heading }}</h2>
               <h3 v-else-if="section.level === 3" class="wp-desc-h3">{{ section.heading }}</h3>
               <p v-for="(para, pi) in section.paragraphs" :key="`${si}-${pi}`" class="wp-admin-history">{{ para }}</p>
+              <figure
+                v-for="fig in wardInlineFiguresForSection(si)"
+                :key="fig.disclosureId"
+                class="desc-inline-figure"
+                data-inline-editorial-figure
+                :aria-describedby="fig.disclosureId"
+              >
+                <button
+                  type="button"
+                  class="desc-inline-figure__trigger"
+                  :aria-label="`Xem ảnh lớn: ${fig.caption}`"
+                  @click="openWardLightbox(fig.galleryIndex)"
+                >
+                  <img
+                    :src="fig.descriptor.url!"
+                    :alt="fig.descriptor.alt"
+                    :width="fig.descriptor.width || 1200"
+                    :height="fig.descriptor.height || 800"
+                    loading="lazy"
+                    decoding="async"
+                    class="desc-inline-figure__img"
+                  />
+                </button>
+                <figcaption class="desc-inline-figure__caption">
+                  <span class="desc-inline-figure__text">{{ fig.caption }}</span>
+                  <ImageDisclosure
+                    :id="fig.disclosureId"
+                    :descriptor="fig.descriptor"
+                    presentation="short"
+                    class="desc-inline-figure__disclosure"
+                  />
+                </figcaption>
+              </figure>
             </template>
           </div>
           <p v-if="wardAdminHistoryText" class="wp-admin-history">
@@ -239,6 +272,13 @@
         </div>
       </div>
     </div>
+
+    <LazyImageLightbox
+      v-if="wardImageDescriptors.length"
+      v-model="wardLightboxOpen"
+      :images="wardImageDescriptors"
+      :start-index="wardLightboxIndex"
+    />
   </section>
 
   <section v-else class="page">
@@ -255,6 +295,7 @@ import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 import { isCurrentLaunchResult } from '~/composables/useLaunchSafety'
 import { parseDescriptionSections, resolveDetailAction, resolveDetailFetchError } from '~/utils/detailExperience'
 import { describeEntityImages } from '~/utils/imageDescriptors'
+import { mapInlineEditorialFigures } from '~/utils/inlineEditorialFigures'
 import { resolveFreshnessStatus, resolveSourceTier } from '~/utils/regionalColor'
 import { stripBulkyEntityFields } from '~/utils/ssrPayloadTrim'
 import ActionDock from '~/components/public/ActionDock.vue'
@@ -561,6 +602,25 @@ const wardDescriptionSections = computed(() => {
     paragraphs: sec.paragraphs.map(p => stripInlineMarkdown(p)).filter(Boolean),
   })).filter(sec => sec.heading || sec.paragraphs.length)
 })
+
+const wardImageDescriptors = computed(() => describeEntityImages(data.value?.place || {})
+  .filter(d => Boolean(d.url) && d.source_class !== 'placeholder' && d.source_class !== 'user-uploaded'))
+const wardDisclosureToken = computed(() => String(data.value?.place?.id || id.value || 'ward').replace(/[^A-Za-z0-9_-]+/g, '-'))
+const wardInlineFiguresMap = computed(() => mapInlineEditorialFigures(
+  wardImageDescriptors.value,
+  wardDescriptionSections.value.length,
+  wardDisclosureToken.value,
+  { skipCover: false },
+))
+function wardInlineFiguresForSection(sectionIdx: number) {
+  return wardInlineFiguresMap.value.get(sectionIdx) || []
+}
+const wardLightboxOpen = ref(false)
+const wardLightboxIndex = ref(0)
+function openWardLightbox(idx = 0) {
+  wardLightboxIndex.value = idx
+  wardLightboxOpen.value = true
+}
 
 const wardAdminHistoryText = computed(() => {
   const raw = attrs.value.administrative_history
