@@ -31,10 +31,10 @@ describe('R2: Heritage Detail & Editorial Monocle Craftsmanship', () => {
       expect(variablesCss).toMatch(/--measure-read:\s*(?:64|65|68)ch/)
     })
 
-    it('constrains entity description and extra content to --measure-read or 64ch', () => {
-      expect(detailCss).toMatch(/\.entity-description\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|64ch)/)
-      expect(detailCss).toMatch(/\.extra-content\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|64ch)/)
-      expect(detailCss).toMatch(/\.detail-main\s+\.lead\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|64ch)/)
+    it('constrains entity description and extra content to --measure-read or 64-66ch', () => {
+      expect(detailCss).toMatch(/\.entity-description\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|(?:64|66)ch)/)
+      expect(detailCss).toMatch(/\.extra-content\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|(?:64|66)ch)/)
+      expect(detailCss).toMatch(/\.detail-main\s+\.lead(?:\s*,\s*\.lead)?\s*\{[^}]*max-width:\s*(?:var\(--measure-read\)|(?:64|66)ch)/)
     })
   })
 

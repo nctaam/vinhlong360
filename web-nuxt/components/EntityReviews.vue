@@ -1,9 +1,9 @@
 <template>
   <div class="reviews-section">
-    <ReviewStats :rating="rating" :reviews="reviews" v-model:selected-mentions="selectedMentions" />
+    <ReviewStats v-if="showReviewsChrome" :rating="rating" :reviews="reviews" v-model:selected-mentions="selectedMentions" />
 
     <!-- Review Form -->
-    <div v-if="user" class="review-form">
+    <div v-if="user" v-show="showReviewsChrome" id="review-form-panel" class="review-form">
       <div class="rf-rating">
         <span class="rf-label">Đánh giá của bạn:</span>
         <span class="star-rating" role="radiogroup" aria-label="Số sao đánh giá" @mouseleave="hoverRating = 0">
@@ -76,7 +76,7 @@
       </button>
       <p v-if="submitError" class="rf-error" role="alert">{{ submitError }}</p>
     </div>
-    <p v-else class="review-login-hint">
+    <p v-if="!user && (loading || reviews.length || ugcUnavailable || fetchFailed)" class="review-login-hint">
       Đăng nhập (nút phía trên) để viết đánh giá.
     </p>
 
@@ -105,7 +105,24 @@
     </div>
     <p v-else-if="ugcUnavailable" class="empty review-empty">Đánh giá cộng đồng hiện đang tạm đóng.</p>
     <p v-else-if="fetchFailed" class="empty review-error">Không thể tải đánh giá. <button type="button" class="btn btn-outline btn-sm review-retry-btn" @click="fetchFailed = false; fetchReviews()">Thử lại</button></p>
-    <p v-else-if="!loading" class="empty review-empty">Chưa có đánh giá nào cho địa điểm này.</p>
+    <p v-else-if="!user && !loading && !reviews.length" class="review-empty-strip">
+      <span>Chưa có đánh giá</span>
+      <span class="review-empty-sep" aria-hidden="true">·</span>
+      <button type="button" class="review-empty-cta" @click="openAuth()">Đăng nhập để viết đánh giá</button>
+    </p>
+    <p v-else-if="!loading" class="review-empty-strip">
+      <span>Chưa có đánh giá</span>
+      <span class="review-empty-sep" aria-hidden="true">·</span>
+      <button
+        type="button"
+        class="review-empty-cta"
+        :aria-expanded="reviewFormOpen"
+        aria-controls="review-form-panel"
+        @click="reviewFormOpen = !reviewFormOpen"
+      >
+        {{ reviewFormOpen ? 'Đóng' : 'Viết đánh giá' }}
+      </button>
+    </p>
 
     <!-- Auto-load more on scroll -->
     <div v-if="hasMore" ref="sentinel" class="review-sentinel">
@@ -143,6 +160,14 @@ const submitError = ref('')
 const deleteError = ref('')
 const deleteErrorId = ref('')
 const selectedMentions = ref<string[]>([])
+const reviewFormOpen = ref(false)
+const showReviewsChrome = computed(() => Boolean(
+  reviews.value.length || rating.value.count || loading.value || ugcUnavailable.value || fetchFailed.value || (user.value && reviewFormOpen.value),
+))
+
+watch(() => props.entityId, () => {
+  reviewFormOpen.value = false
+})
 
 const formImages = ref<string[]>([])
 const formImageRows = computed(() => describeReviewPreviewRows({
@@ -348,7 +373,12 @@ onMounted(() => fetchReviews())
 .review-textarea { resize: vertical; }
 .review-error { font-size: var(--text-sm); color: var(--error); }
 .review-retry-btn { margin-inline-start: var(--space-2); }
-.review-empty { font-size: var(--text-sm); }
+.review-empty { font-size: var(--text-sm); padding: var(--space-3) 0; text-align: left; }
+.review-empty-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--space-1) var(--space-2); margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--color-text-muted); }
+.review-empty-sep { color: var(--color-text-muted); }
+.review-empty-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-action); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.review-empty-cta:hover { color: var(--color-action-hover); }
+.review-empty-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 .review-sentinel { display: flex; justify-content: center; padding: var(--space-3) 0; min-height: 40px; }
 
 .rf-photo-hint { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--ink-700); }
@@ -418,8 +448,8 @@ onMounted(() => fetchReviews())
 </style>
 
 <style>
-.reviews-section { margin-top: var(--space-8); }
-.reviews-header { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.reviews-section { margin-top: var(--space-6); }
+.reviews-header { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
 .reviews-header h2 { font-family: var(--font-editorial); font-size: var(--text-xl); font-weight: var(--weight-semibold); line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; letter-spacing: var(--tracking-tight); margin: 0; }
 .reviews-summary { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
 .review-count { color: var(--muted); }
@@ -430,8 +460,8 @@ onMounted(() => fetchReviews())
   border: 0;
   border-block: 1px solid var(--line);
   border-radius: 0;
-  padding: var(--space-5) 0;
-  margin-bottom: var(--space-5);
+  padding: var(--space-4) 0;
+  margin-bottom: var(--space-4);
   box-shadow: none;
   transition: border-color .35s var(--ease-out);
 }

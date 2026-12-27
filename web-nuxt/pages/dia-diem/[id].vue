@@ -30,7 +30,7 @@
       <div
         data-entity-hero
         :class="['detail-cover', `cat-${typeMeta.cat}`, { 'has-cover-img': hasEntityImages }]"
-        :style="!hasEntityImages ? { backgroundImage: heroPlaceholderBg } : undefined"
+        :style="!hasEntityImages ? { background: 'var(--night-canvas)' } : undefined"
         :aria-describedby="heroDisclosureId"
       >
         <button v-if="hasEntityImages && heroDescriptor.url" type="button" class="dc-bg-btn" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @click="openCoverLightbox(0)">
@@ -112,7 +112,7 @@
             <SaveButton :entity="entity" :show-label="true" />
             <ShareButton :title="entity.name" :text="entity.summary" :descriptor="heroDescriptor" />
             <NuxtLink v-if="detailPrimaryAction.id !== 'plan'" :to="planAddUrl" class="btn btn-outline btn-sm detail-plan-link">
-              <IconLine name="route" aria-hidden="true" /> Thêm vào lịch trình
+              <IconLine name="route" aria-hidden="true" /> Lịch trình
             </NuxtLink>
           </ClientOnly>
         </ActionDock>
@@ -131,92 +131,67 @@
           <span v-if="entity.attributes?.review_count" class="rd-count">({{ entity.attributes.review_count }} đánh giá)</span>
         </div>
 
-        <div data-detail-region="facts">
-          <h2 class="facts-heading">{{ ss('labels.detail.info_heading', 'Thông tin') }}</h2>
+        <div v-if="hasPrimaryFacts || hasRealContactFacts || trustVisible" data-detail-region="facts">
           <div class="facts-card">
-            <section class="fact-group">
-              <h3 class="fg-label">Tổng quan</h3>
+            <section v-if="hasPrimaryFacts" class="fact-group">
               <div v-if="hasSourceMark || hasFreshnessLine" class="fact-evidence">
                 <SourceMark v-if="hasSourceMark" :tier="trustTier" :source-title="trustSourceTitle" :source-url="trustSourceUrl || undefined" :verified-at="trustVerifiedAt" compact />
                 <FreshnessLine v-if="hasFreshnessLine" :status="trustFreshnessStatus" :updated-label="trustUpdatedLabel" />
               </div>
               <dl>
-                <div class="fact">
-                  <dt class="k"><IconLine :name="typeMeta.icon" class="fact-ic" /><span>{{ ss('labels.detail.fact_type', 'Loại') }}</span></dt>
-                  <dd class="v">{{ typeMeta.label }}</dd>
-                </div>
-                <div v-if="entity.place_name" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>{{ ss('labels.detail.fact_place', 'Địa điểm') }}</span></dt>
-                  <dd class="v">
-                    <NuxtLink v-if="entity.placeId" :to="`/xa-phuong/${entity.placeId}`" class="fact-link">{{ entity.place_name }}</NuxtLink>
-                    <template v-else>{{ entity.place_name }}</template>
+                <div v-if="entity.place_name || entity.place_area" class="fact">
+                  <dt class="k"><span>{{ ss('labels.detail.fact_location', 'Vị trí') }}</span></dt>
+                  <dd class="v fact-location-val">
+                    <NuxtLink v-if="entity.place_name && entity.placeId" :to="`/xa-phuong/${entity.placeId}`" class="fact-link fact-link--inline">{{ entity.place_name }}</NuxtLink>
+                    <span v-else-if="entity.place_name">{{ entity.place_name }}</span>
+                    <span v-if="entity.place_name && entity.place_area" aria-hidden="true">·</span>
+                    <NuxtLink v-if="entity.place_area" :to="`/khu-vuc/${entity.place_area}`" class="fact-link fact-link--inline">{{ areaName }}</NuxtLink>
                   </dd>
                 </div>
-                <div v-if="entity.place_area" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="map" aria-hidden="true" /><span>{{ ss('labels.detail.fact_area', 'Khu vực') }}</span></dt>
-                  <dd class="v"><NuxtLink :to="`/khu-vuc/${entity.place_area}`" class="fact-link">{{ areaName }}</NuxtLink></dd>
-                </div>
                 <div v-if="ocopBadge" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="star" aria-hidden="true" /><span>OCOP</span></dt>
+                  <dt class="k"><span>OCOP</span></dt>
                   <dd class="v">{{ ocopBadge }} · {{ ss('labels.detail.ocop_program', 'Mỗi xã một sản phẩm') }}</dd>
                 </div>
                 <div v-if="entity.season" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="sun" aria-hidden="true" /><span>{{ ss('labels.detail.fact_season', 'Mùa') }}</span></dt>
+                  <dt class="k"><span>{{ ss('labels.detail.fact_season', 'Mùa') }}</span></dt>
                   <dd class="v">{{ seasonLabel }}</dd>
                 </div>
-              </dl>
-            </section>
-
-            <section v-if="hasVisitFacts" class="fact-group">
-              <h3 class="fg-label">Di chuyển</h3>
-              <dl>
                 <div v-if="entity.attributes?.suggested_duration" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="clock" aria-hidden="true" /><span>Thời gian tham quan</span></dt>
+                  <dt class="k"><span>Thời gian tham quan</span></dt>
                   <dd class="v">{{ entity.attributes.suggested_duration }}</dd>
                 </div>
                 <div v-if="entity.attributes?.transport" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="car" aria-hidden="true" /><span>{{ ss('labels.detail.fact_transport', 'Di chuyển') }}</span></dt>
+                  <dt class="k"><span>{{ ss('labels.detail.fact_transport', 'Di chuyển') }}</span></dt>
                   <dd class="v">{{ entity.attributes.transport }}</dd>
                 </div>
                 <div v-if="entity.attributes?.vehicle_access" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="compass" aria-hidden="true" /><span>Đường vào</span></dt>
+                  <dt class="k"><span>Đường vào</span></dt>
                   <dd class="v">{{ entity.attributes.vehicle_access }}</dd>
                 </div>
                 <div v-if="entity.attributes?.parking" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>Bãi đỗ xe</span></dt>
+                  <dt class="k"><span>Bãi đỗ xe</span></dt>
                   <dd class="v">{{ entity.attributes.parking }}</dd>
                 </div>
+                <div v-for="row in featureFactRows" :key="row.label" class="fact">
+                  <dt class="k"><span>{{ row.label }}</span></dt>
+                  <dd class="v">{{ row.value }}</dd>
+                </div>
               </dl>
             </section>
 
-            <section v-if="hasContactFacts" class="fact-group">
-              <h3 class="fg-label">Liên hệ</h3>
+            <section v-if="hasRealContactFacts" class="fact-group">
               <dl>
                 <div v-if="entity.attributes?.phone" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="phone" aria-hidden="true" /><span>{{ ss('labels.detail.fact_phone', 'Liên hệ') }}</span></dt>
+                  <dt class="k"><span>{{ ss('labels.detail.fact_phone', 'Liên hệ') }}</span></dt>
                   <dd class="v"><a :href="telHref(entity.attributes.phone)" class="fact-link" data-contact-action="phone" @click="trackContact('phone')">{{ entity.attributes.phone }}</a><button type="button" class="fact-copy" @click="copyText(entity.attributes.phone!, 'số điện thoại')" aria-label="Sao chép số điện thoại" title="Sao chép"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd>
                 </div>
-                <div v-if="entity.attributes?.address" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="home" aria-hidden="true" /><span>{{ ss('labels.detail.fact_address', 'Địa chỉ') }}</span></dt>
-                  <dd class="v">{{ entity.attributes.address }}<button type="button" class="fact-copy" @click="copyText(entity.attributes.address!, 'địa chỉ')" aria-label="Sao chép địa chỉ" title="Sao chép"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd>
-                </div>
-                <div v-if="entity.attributes?.coords_approximate && hasCoords" class="fact fact-approx">
-                  <dt class="k"><IconLine class="fact-ic" name="pin" aria-hidden="true" /><span>{{ ss('labels.detail.fact_location', 'Vị trí') }}</span></dt>
-                  <dd class="v">{{ ss('labels.detail.coords_approximate', 'Tọa độ ước lượng theo trung tâm xã, phường') }}</dd>
+                <div v-if="displayAddress" class="fact">
+                  <dt class="k"><span>{{ ss('labels.detail.fact_address', 'Địa chỉ') }}</span></dt>
+                  <dd class="v">{{ displayAddress }}<button type="button" class="fact-copy" @click="copyText(displayAddress, 'địa chỉ')" aria-label="Sao chép địa chỉ" title="Sao chép"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd>
                 </div>
                 <div v-if="entity.attributes?.website" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" name="globe" aria-hidden="true" /><span>{{ ss('labels.detail.fact_website', 'Website') }}</span></dt>
+                  <dt class="k"><span>{{ ss('labels.detail.fact_website', 'Website') }}</span></dt>
                   <dd class="v"><a :href="safeUrl(entity.attributes.website)" target="_blank" rel="noopener nofollow" class="fact-link website-link" data-contact-action="website" @click="trackContact('website')">{{ entity.attributes?.website?.replace(/^https?:\/\//, '') }}</a></dd>
-                </div>
-              </dl>
-            </section>
-
-            <section v-if="featureFactRows.length" class="fact-group">
-              <h3 class="fg-label">Đặc điểm</h3>
-              <dl>
-                <div v-for="row in featureFactRows" :key="row.label" class="fact">
-                  <dt class="k"><IconLine class="fact-ic" :name="row.icon" aria-hidden="true" /><span>{{ row.label }}</span></dt>
-                  <dd class="v">{{ row.value }}</dd>
                 </div>
               </dl>
             </section>
@@ -235,12 +210,6 @@
             </div>
           </div>
         </div>
-
-        <NuxtErrorBoundary>
-          <ClientOnly>
-            <LazyAIBestTime v-if="ff('ai_best_time') && !entity.season?.months && !atAGlanceBestTime" :entity-id="id" :entity-name="entity.name" />
-          </ClientOnly>
-        </NuxtErrorBoundary>
 
         <div class="detail-trust-region" data-detail-region="trust" data-entity-trust-panel>
           <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập Vĩnh Long 360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap" tabindex="-1">phương pháp biên tập</NuxtLink></p>
@@ -263,15 +232,12 @@
         <!-- Dải thông tin nhanh (chỉ hiện trường có dữ liệu thực) -->
         <div v-if="hasAtAGlanceFacts" class="detail-at-a-glance" role="region" aria-label="Thông tin nhanh">
           <div v-if="atAGlanceHours" class="dc-field-fact">
-            <IconLine name="clock" aria-hidden="true" />
             <span><strong>Giờ mở cửa:</strong> {{ atAGlanceHours }}</span>
           </div>
           <div v-if="atAGlanceFee" class="dc-field-fact">
-            <IconLine name="ticket" aria-hidden="true" />
             <span><strong>Vé tham quan:</strong> {{ atAGlanceFee }}</span>
           </div>
           <div v-if="atAGlanceBestTime && !entity.season?.months" class="dc-field-fact">
-            <IconLine name="sun" aria-hidden="true" />
             <span><strong>Thời điểm đẹp:</strong> {{ atAGlanceBestTime }}</span>
           </div>
         </div>
@@ -309,7 +275,7 @@
         <!-- Extra content sections from attributes -->
         <div v-if="extraContentSections.length" class="extra-content">
           <div v-for="sec in extraContentSections" :key="sec.title" class="extra-section">
-            <h2 class="section-subtitle"><IconLine :name="sec.icon" aria-hidden="true" /> {{ sec.title }}</h2>
+            <h2 class="section-subtitle">{{ sec.title }}</h2>
             <p>{{ sec.text }}</p>
           </div>
         </div>
@@ -317,27 +283,23 @@
         <!-- Key historical and archival facts -->
         <section v-if="entityKeyFacts.length" class="detail-key-facts reveal" aria-labelledby="key-facts-heading">
           <h2 id="key-facts-heading" class="section-subtitle">
-            <IconLine name="landmark" aria-hidden="true" /> Tư liệu và dấu mốc lịch sử
+            Tư liệu và dấu mốc lịch sử
           </h2>
           <ul class="key-facts-list">
             <li v-for="(fact, fi) in entityKeyFacts" :key="fi" class="key-fact-item">
-              <span class="key-fact-marker" aria-hidden="true">
-                <IconLine name="shield-check" />
-              </span>
               <span class="key-fact-text">{{ fact }}</span>
             </li>
           </ul>
         </section>
 
-        <section v-if="sourceCitations.length" class="detail-key-facts detail-source-citations reveal" aria-labelledby="source-citations-heading">
+        <section v-if="sourceCitations.length" class="detail-source-citations reveal" aria-labelledby="source-citations-heading">
           <h2 id="source-citations-heading" class="section-subtitle">
-            <IconLine name="file-text" aria-hidden="true" /> Nguồn dẫn và tư liệu
+            Nguồn dẫn và tư liệu
           </h2>
-          <ul class="key-facts-list">
-            <li v-for="(cit, ci) in sourceCitations" :key="ci" class="key-fact-item">
-              <span class="key-fact-marker" aria-hidden="true"><IconLine name="shield-check" /></span>
-              <a v-if="cit.url" :href="cit.url" target="_blank" rel="noopener noreferrer" class="fact-link key-fact-text">{{ cit.title }}</a>
-              <span v-else class="key-fact-text">{{ cit.title }}</span>
+          <ul class="source-citations-list">
+            <li v-for="(cit, ci) in sourceCitations" :key="ci">
+              <a v-if="cit.url" :href="cit.url" target="_blank" rel="noopener noreferrer" class="fact-link fact-link--inline">{{ cit.title }}</a>
+              <span v-else>{{ cit.title }}</span>
             </li>
           </ul>
         </section>
@@ -348,24 +310,15 @@
         <!-- Food specialties (dish/product only) -->
         <DetailFoodSpecialties :entity="entity" />
 
-        <!-- Month strip -->
-        <div v-if="entity.season?.months" class="season-block reveal">
-          <h2 class="section-subtitle">{{ ss('labels.detail.season_heading', 'Mùa vụ') }}</h2>
-          <div class="month-strip" role="group" aria-label="Lịch mùa vụ theo tháng">
-            <span
-              v-for="m in 12"
-              :key="m"
-              :class="['ms-cell', { on: entity.season?.months?.includes(m), peak: entity.season?.peak?.includes(m) }]"
-              :aria-label="`Tháng ${m}${entity.season?.peak?.includes(m) ? ': rộ nhất' : entity.season?.months?.includes(m) ? ': có mùa' : ''}`"
-            >T{{ m }}</span>
-          </div>
-          <div class="ms-legend">
-            <span class="ms-cell on ms-legend-swatch"></span> {{ ss('labels.detail.season_legend_in', 'Có mùa') }}
-            <span class="ms-cell on peak ms-legend-swatch"></span> {{ ss('labels.detail.season_legend_peak', 'Rộ nhất') }}
-          </div>
-          <p v-if="entitySeasonNote" class="season-note">{{ entitySeasonNote }}</p>
-          <p v-if="entityPeakEvent" class="season-note peak-event"><IconLine name="calendar" aria-hidden="true" /> {{ entityPeakEvent }}</p>
-        </div>
+        <!-- Season editorial note (replaces redundant 12-month grid) -->
+        <section v-if="entitySeasonNote || entityPeakEvent" class="detail-season-inline reveal" aria-label="Ghi chú mùa vụ">
+          <IconLine :name="entityPeakEvent ? 'calendar' : 'sun'" aria-hidden="true" />
+          <p>
+            <template v-if="entitySeasonNote">{{ entitySeasonNote }}</template>
+            <template v-if="entitySeasonNote && entityPeakEvent"> · </template>
+            <strong v-if="entityPeakEvent">{{ entityPeakEvent }}</strong>
+          </p>
+        </section>
 
         <!-- Nearby entities (fallback when smart pairing has no stops) -->
         <NuxtErrorBoundary>
@@ -388,21 +341,10 @@
           </ClientOnly>
         </NuxtErrorBoundary>
 
-        <!-- AI Travel Tips -->
-        <NuxtErrorBoundary>
-          <ClientOnly>
-            <LazyAITravelTips v-if="entity && ff('ai_tips')" :entity-id="id" :entity-name="entity.name" />
-            <template #fallback><div class="detail-skeleton"><div class="sk-title"></div><div class="sk-line w80"></div></div></template>
-          </ClientOnly>
-        </NuxtErrorBoundary>
-
         <!-- Điểm dừng thuận đường: gợi ý điểm dừng liền kề thuận đường -->
         <section v-if="smartPairingStops.length" class="smart-pairing-block" aria-labelledby="smart-pairing-heading">
           <div class="smart-pairing-head">
-            <div>
-              <h2 id="smart-pairing-heading">Điểm dừng gần đây</h2>
-              <p class="smart-pairing-sub">Gợi ý điểm liền kề để ghép cùng chuyến đi.</p>
-            </div>
+            <h2 id="smart-pairing-heading">Điểm dừng gần đây</h2>
             <NuxtLink :to="planAddUrl" class="smart-pairing-cta">
               <IconLine name="route" aria-hidden="true" /> Ghép lịch trình
             </NuxtLink>
@@ -412,8 +354,8 @@
               <span class="smart-pair-thumb">
                 <NuxtImg v-if="stop.thumbUrl && isRemoteUrl(stop.thumbUrl)" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" sizes="64px" loading="lazy" decoding="async" />
                 <img v-else-if="stop.thumbUrl" :src="stop.thumbUrl" :alt="stop.name" width="64" height="64" sizes="64px" loading="lazy" decoding="async" />
-                <span v-else class="smart-pair-placeholder" aria-hidden="true" :style="{ backgroundImage: generateCategoryPlaceholder(stop.id, stop.cat) }">
-                  <span class="smart-pair-glyph" v-html="generateCategoryIcon(stop.cat)"></span>
+                <span v-else class="smart-pair-placeholder smart-pair-placeholder--tonal" aria-hidden="true">
+                  <IconLine :name="stop.icon" class="smart-pair-icon" aria-hidden="true" />
                 </span>
               </span>
               <span class="smart-pair-body">
@@ -440,6 +382,7 @@
         <DetailRelationships
           data-detail-region="related"
           :entity-id="id"
+          :exclude-ids="smartPairingIds"
           :initial-relationships="entity?.relationships"
           :initial-total="entity?.relationship_total"
         />
@@ -489,7 +432,7 @@
         data-color-role="action-primary"
         :aria-label="`Thêm ${entity.name} vào lịch trình`"
       >
-        <IconLine name="clipboard-list" aria-hidden="true" /> Thêm lịch trình
+        <IconLine name="clipboard-list" aria-hidden="true" /> Lịch trình
       </NuxtLink>
     </nav>
 
@@ -531,7 +474,7 @@ import type { Entity } from '~/types'
 import type { ImageDescriptor } from '~/types/image'
 import { TYPE_META, AREA_META } from '~/composables/useConstants'
 import { seasonText } from '~/composables/useSeason'
-import { generateCategoryPlaceholder, generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
+import { generateCategoryIcon } from '~/composables/useCategoryPlaceholder'
 import { trackContactView, type ContactAction } from '~/composables/useContactBeacon'
 import { adminUnitCrumb, withAdminUnitBreadcrumb } from '~/utils/adminUnit'
 import { aiDisclosure } from '~/utils/aiDisclosure'
@@ -688,7 +631,7 @@ const { data: nearbyPairingRes } = await useAsyncData(
     const res = await apiFetch<{ entities?: Entity[] }>(`/api/entities?area=${encodeURIComponent(area)}&limit=24`).catch(() => null)
     return (res?.entities || [])
       .map(item => trimSeasonEntity(stripBulkyEntityFields(item)))
-      .map(item => ({ id: item.id, name: item.name, type: item.type, place_name: item.place_name || '', coordinates: item.coordinates || null, thumbUrl: describeEntityImages(item)[0]?.url || null }))
+      .map(item => ({ id: item.id, name: item.name, type: item.type, place_name: item.place_name || '', coordinates: item.coordinates || null, coordsApproximate: Boolean(item.attributes?.coords_approximate), thumbUrl: describeEntityImages(item)[0]?.url || null }))
   },
   { watch: [id], deep: false },
 )
@@ -832,48 +775,54 @@ function sanitizeDisclosureIdToken(value: unknown): string {
 
 const disclosureEntityId = computed(() => sanitizeDisclosureIdToken(entity.value?.id || id.value))
 const heroDisclosureId = computed(() => `entity-image-disclosure-${disclosureEntityId.value}-hero`)
-// No-photo "phù sa" hero: per-entity hash-seeded gradient (same system as EntityCard),
-// promoted to full-bleed hero scale. Replaces the flat shared /img/cat/*.jpg fallback.
-const heroPlaceholderBg = computed(() =>
-  entity.value ? generateCategoryPlaceholder(entity.value.id, typeMeta.value.cat) : '')
 // Oversized off-centre category motif glyph (same watermark system as EntityHeroPlaceholder)
-// so the no-photo hero reads as an intentional editorial cover, not a bare gradient.
+// so the no-photo hero reads as an intentional editorial cover on deep river-ink tonal ground.
 const heroMotifSvg = computed(() => generateCategoryIcon(typeMeta.value.cat))
 
+const PHYSICAL_STOP_TYPES = new Set(['attraction', 'history', 'nature', 'craft_village', 'accommodation', 'dish', 'restaurant', 'cafe', 'drink', 'experience'])
 const smartPairingStops = computed(() => {
   if (!entity.value) return []
   const nearbyList = nearbyPairingRes.value || []
   const nearbyMap = new Map(nearbyList.map(item => [item.id, item]))
   const baseCoords = normalizeCoords(entity.value.coordinates)
+  const baseApprox = Boolean(entity.value.attributes?.coords_approximate)
   const seen = new Set<string>([entity.value.id])
-  const out: Array<{ id: string; name: string; typeLabel: string; cat: string; placeName: string; thumbUrl: string | null; distanceKm: number | null }> = []
-  const distTo = (coords: unknown, rawKm?: number) => {
-    if (typeof rawKm === 'number' && Number.isFinite(rawKm)) return Math.round(rawKm * 10) / 10
+  const out: Array<{ id: string; name: string; typeLabel: string; icon: string; placeName: string; thumbUrl: string | null; distanceKm: number | null }> = []
+  const distTo = (coords: unknown, rawKm?: number, targetApprox?: boolean) => {
+    if (baseApprox || targetApprox) return null
+    if (typeof rawKm === 'number' && Number.isFinite(rawKm)) {
+      const r = Math.round(rawKm * 10) / 10
+      return r >= 0.2 ? r : null
+    }
     const pt = baseCoords && coords ? normalizeCoords(coords as Parameters<typeof normalizeCoords>[0]) : null
     if (!baseCoords || !pt) return null
     const toRad = (deg: number) => (deg * Math.PI) / 180
     const s = Math.sin(toRad(pt[0] - baseCoords[0]) / 2) ** 2 + Math.cos(toRad(baseCoords[0])) * Math.cos(toRad(pt[0])) * Math.sin(toRad(pt[1] - baseCoords[1]) / 2) ** 2
-    return Math.round(2 * 6371 * Math.asin(Math.sqrt(s)) * 10) / 10
+    const r = Math.round(2 * 6371 * Math.asin(Math.sqrt(s)) * 10) / 10
+    return r >= 0.2 ? r : null
   }
   const pushStop = (item: { id: string; name: string; type?: string; placeName?: string; thumbUrl?: string | null; distanceKm?: number | null }) => {
     if (!item.id || !item.name || seen.has(item.id) || out.length >= 4) return
+    if (item.type && !PHYSICAL_STOP_TYPES.has(item.type)) return
     seen.add(item.id)
     const meta = (item.type && TYPE_META[item.type]) || { icon: 'pin', label: 'Địa điểm', cat: 'place' }
-    out.push({ id: item.id, name: item.name, typeLabel: meta.label, cat: meta.cat || 'place', placeName: item.placeName || '', thumbUrl: item.thumbUrl || null, distanceKm: item.distanceKm ?? null })
+    out.push({ id: item.id, name: item.name, typeLabel: meta.label, icon: meta.icon || 'pin', placeName: item.placeName || '', thumbUrl: item.thumbUrl || null, distanceKm: item.distanceKm ?? null })
   }
   for (const rel of entity.value.relationships || []) {
     if (out.length >= 4) break
+    if (rel.rel_type === 'located_in' || rel.rel_type === 'part_of') continue
     const otherId = rel.other_id ?? (rel.source_id === entity.value.id ? rel.target_id : rel.source_id)
     if (!otherId || seen.has(otherId) || (rel.rel_type === 'near' && (typeof rel.distance_km !== 'number' || rel.distance_km > 50))) continue
     const enriched = nearbyMap.get(otherId)
-    pushStop({ id: otherId, name: rel.other_name || enriched?.name || '', type: rel.other_type || enriched?.type, placeName: enriched?.place_name || '', thumbUrl: enriched?.thumbUrl || null, distanceKm: distTo(enriched?.coordinates, rel.distance_km) })
+    pushStop({ id: otherId, name: rel.other_name || enriched?.name || '', type: rel.other_type || enriched?.type, placeName: enriched?.place_name || '', thumbUrl: enriched?.thumbUrl || null, distanceKm: distTo(enriched?.coordinates, rel.distance_km, enriched?.coordsApproximate) })
   }
-  for (const cand of [...nearbyList].filter(item => !seen.has(item.id)).sort((a, b) => Number(b.type !== entity.value?.type) - Number(a.type !== entity.value?.type))) {
+  for (const cand of [...nearbyList].filter(item => !seen.has(item.id) && PHYSICAL_STOP_TYPES.has(item.type)).sort((a, b) => Number(b.type !== entity.value?.type) - Number(a.type !== entity.value?.type))) {
     if (out.length >= 4) break
-    pushStop({ id: cand.id, name: cand.name, type: cand.type, placeName: cand.place_name, thumbUrl: cand.thumbUrl, distanceKm: distTo(cand.coordinates) })
+    pushStop({ id: cand.id, name: cand.name, type: cand.type, placeName: cand.place_name, thumbUrl: cand.thumbUrl, distanceKm: distTo(cand.coordinates, undefined, cand.coordsApproximate) })
   }
   return out
 })
+const smartPairingIds = computed(() => smartPairingStops.value.map(stop => stop.id))
 const atAGlanceHours = computed(() => entity.value?.attributes?.hours || '')
 const atAGlanceFee = computed(() => entity.value?.attributes?.admission || entity.value?.attributes?.fee || '')
 const atAGlanceBestTime = computed(() => entity.value?.attributes?.best_time || seasonLabel.value || '')
@@ -914,7 +863,8 @@ const descriptionSections = computed<DescSection[]>(() =>
   parseDescriptionSections(entity.value?.description, entity.value?.summary))
 const hasRichDescription = computed(() => descriptionSections.value.some(s => s.level > 0))
 const totalDescParagraphs = computed(() => descriptionSections.value.reduce((n, s) => n + s.paragraphs.length + (s.heading ? 1 : 0), 0))
-const isDescCollapsible = computed(() => totalDescParagraphs.value > 5 && !hasRichDescription.value)
+const totalDescChars = computed(() => descriptionSections.value.reduce((n, s) => n + (s.heading?.length || 0) + s.paragraphs.reduce((m, p) => m + p.length, 0), 0))
+const isDescCollapsible = computed(() => totalDescChars.value > 5000 || totalDescParagraphs.value > 12)
 
 const inlineFiguresMap = computed(() => mapInlineEditorialFigures(
   entityImageDescriptors.value,
@@ -930,7 +880,9 @@ const descExpanded = ref(false)
 
 const heroPhotoCaption = computed(() => {
   const cap = sanitizeDisplayProse(String(entity.value?.attributes?.image_caption || '').trim())
-  if (!cap || cap === entity.value?.name || cap === entity.value?.summary) return ''
+  const normCap = cap.toLowerCase()
+  const normName = String(entity.value?.name || '').trim().toLowerCase()
+  if (!cap || (normName && normCap === normName) || cap === entity.value?.summary) return ''
   return cap
 })
 
@@ -964,8 +916,31 @@ const detailPrimaryAction = computed(() => resolveDetailAction({
 function trackContact(action: ContactAction) {
   trackContactView(id.value, action)
 }
-const hasVisitFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.suggested_duration || a?.transport || a?.vehicle_access || a?.parking) })
-const hasContactFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.phone || a?.address || (a?.coords_approximate && hasCoords.value) || a?.website) })
+function cleanDisplayAddress(address?: string | null, placeName?: string | null): string {
+  if (!address) return ''
+  const parts = String(address).split(',').map(s => s.trim()).filter(Boolean)
+  const stripAdmin = (s: string) => s.toLowerCase().replace(/^(?:xã|phường|thị trấn|ấp|khóm|huyện|thị xã|thành phố|tp\.?)\s+/i, '').trim()
+  const isWard = (s: string) => /^(?:xã|phường|thị trấn)\s+/i.test(s)
+  const normPlace = placeName ? stripAdmin(placeName) : ''
+  const out: string[] = []
+  for (const part of parts) {
+    const core = stripAdmin(part)
+    const dupIdx = isWard(part) ? out.findIndex(prev => isWard(prev) && stripAdmin(prev) === core) : -1
+    if (dupIdx !== -1) { out[dupIdx] = normPlace && core === normPlace && placeName ? placeName : part; continue }
+    if (out.some(prev => prev.toLowerCase() === part.toLowerCase())) continue
+    out.push(part)
+  }
+  const cleaned = out.join(', ')
+  return placeName && cleaned.toLowerCase() === placeName.trim().toLowerCase() ? '' : cleaned
+}
+function formatIsoDateVN(raw: unknown): string {
+  const s = String(raw ?? '').trim()
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(s)
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : s
+}
+const displayAddress = computed(() => cleanDisplayAddress(entity.value?.attributes?.address, entity.value?.place_name))
+const hasRealContactFacts = computed(() => { const a = entity.value?.attributes; return !!(a?.phone || displayAddress.value || a?.website) })
+const hasPrimaryFacts = computed(() => { const e = entity.value; const a = e?.attributes; return !!(hasSourceMark.value || hasFreshnessLine.value || e?.place_name || e?.place_area || ocopBadge.value || e?.season || a?.suggested_duration || a?.transport || a?.vehicle_access || a?.parking || featureFactRows.value.length) })
 const featureFactRows = computed(() => {
   const a = entity.value?.attributes
   if (!a) return []
@@ -980,7 +955,11 @@ const featureFactRows = computed(() => {
   if (a.star_rating) rows.push({ icon: 'star', label: 'Tiêu chuẩn', value: `${a.star_rating} sao` })
   if (a.check_in || a.check_out) rows.push({ icon: 'clock', label: 'Nhận / Trả phòng', value: [a.check_in && `Nhận: ${a.check_in}`, a.check_out && `Trả: ${a.check_out}`].filter(Boolean).join(' · ') })
   if (a.lunar_date) rows.push({ icon: 'calendar', label: 'Âm lịch', value: String(a.lunar_date) })
-  if (a.date_start) rows.push({ icon: 'calendar', label: 'Thời gian', value: a.date_end && a.date_end !== a.date_start ? `${a.date_start} – ${a.date_end}` : String(a.date_start) })
+  if (a.date_start) {
+    const start = formatIsoDateVN(a.date_start)
+    const end = a.date_end ? formatIsoDateVN(a.date_end) : ''
+    rows.push({ icon: 'calendar', label: 'Thời gian', value: end && end !== start ? `${start} – ${end}` : start })
+  }
   if (a.organizer) rows.push({ icon: 'users', label: 'Ban tổ chức', value: String(a.organizer) })
   if (a.role) {
     const roleVal = String(a.role).trim()
@@ -1018,9 +997,7 @@ const hasSourceMark = computed(() =>
   trustTier.value !== 'unknown'
   && (trustTier.value !== 'verified' || (hasValidVerifiedDate.value && Boolean(trustSourceTitle.value.trim()) && safeUrl(trustSourceUrl.value) !== '#')),
 )
-const hasFreshnessLine = computed(() =>
-  trustFreshnessStatus.value !== 'unknown' || Boolean(trustUpdatedAt.value),
-)
+const hasFreshnessLine = computed(() => trustFreshnessStatus.value !== 'unknown')
 const trustConflicts = computed(() => {
   const raw = entity.value?.attributes?.source_conflicts
   if (!Array.isArray(raw)) return []
@@ -1141,3 +1118,15 @@ useHead({ meta: () => entityGeoMeta.value, link: detailHeadLinks, script: jsonLd
 
 <!-- detail.css nạp theo route (bỏ khỏi global entry.css; phần dùng-chung ở detail-shared.css) -->
 <style src="~/assets/css/detail.css"></style>
+<style scoped>
+.fact-location-val { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.fact-link--inline { min-height: 44px; }
+.detail-season-inline { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-5); padding: var(--space-3) 0; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+.detail-season-inline p { margin: 0; }
+.detail-season-inline strong { color: var(--color-text); font-weight: var(--weight-semibold); }
+.detail-source-citations { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.source-citations-list { list-style: disc; margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); color: var(--color-text-muted); font-size: var(--text-xs); line-height: var(--leading-relaxed); }
+.source-citations-list li { margin-bottom: var(--space-1); }
+.smart-pair-placeholder--tonal { background: var(--color-surface-subtle); color: var(--color-text-muted); }
+.smart-pair-icon { width: 24px; height: 24px; }
+</style>

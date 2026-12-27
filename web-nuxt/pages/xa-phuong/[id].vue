@@ -95,10 +95,6 @@
         <section class="wp-card wp-facts-card" data-detail-region="facts" aria-labelledby="ward-facts-title">
           <h2 id="ward-facts-title">Thông tin nhanh</h2>
           <dl class="wp-facts">
-            <div>
-              <dt>Đơn vị</dt>
-              <dd>Đơn vị hành chính cấp {{ data.place.level === 'phuong' ? 'phường' : 'xã' }} thuộc tỉnh Vĩnh Long</dd>
-            </div>
             <div v-if="attrs.former_district">
               <dt>Địa bàn cũ</dt>
               <dd>{{ attrs.former_district }}</dd>
@@ -125,14 +121,13 @@
             </div>
           </dl>
 
-          <h3 v-if="data.facilities?.length"><IconLine name="landmark" aria-hidden="true" /> Danh bạ hành chính</h3>
+          <h3 v-if="data.facilities?.length">Danh bạ hành chính</h3>
           <ul v-if="data.facilities?.length" class="wp-fac-list">
             <li v-for="f in data.facilities" :key="f.id" class="wp-fac">
               <span class="wp-fac-kind"><IconLine class="wp-fac-icon" :name="kindMeta(f).icon" aria-hidden="true" /> {{ kindMeta(f).label }}</span>
               <strong>{{ f.name }}</strong>
-              <div v-if="attr(f,'address')" class="wp-fac-row"><IconLine name="pin" aria-hidden="true" /> {{ attr(f,'address') }}</div>
+              <div v-if="attr(f,'address')" class="wp-fac-row">{{ attr(f,'address') }}</div>
               <div v-if="attr(f,'phone')" class="wp-fac-row">
-                <IconLine name="phone" aria-hidden="true" />
                 <a
                   :href="telHref(attr(f,'phone'))"
                   data-contact-action="phone"
@@ -208,27 +203,19 @@
         </ClientOnly>
 
         <div data-detail-region="related">
-          <section v-if="data.tourism?.length" class="wp-sec">
-            <h2>Địa điểm tham quan <span class="cnt">({{ data.tourism.length }})</span></h2>
+          <section v-for="(group, gi) in wardGroups" :key="group.key" class="wp-sec">
+            <div v-if="gi > 0" class="wp-divider" aria-hidden="true"></div>
+            <h2>{{ group.title }} <span class="cnt">({{ group.items.length }})</span></h2>
             <div class="wp-grid">
-              <EntityCard v-for="e in data.tourism" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
+              <EntityCard v-for="e in (expandedWardSections[group.key] ? group.items : group.items.slice(0, WARD_SECTION_LIMIT))" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
             </div>
-          </section>
-
-          <section v-if="data.lodging?.length" class="wp-sec">
-            <div class="wp-divider" aria-hidden="true"></div>
-            <h2>Lưu trú <span class="cnt">({{ data.lodging.length }})</span></h2>
-            <div class="wp-grid">
-              <EntityCard v-for="e in data.lodging" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-            </div>
-          </section>
-
-          <section v-if="data.products?.length" class="wp-sec">
-            <div class="wp-divider" aria-hidden="true"></div>
-            <h2>Đặc sản và sản phẩm <span class="cnt">({{ data.products.length }})</span></h2>
-            <div class="wp-grid">
-              <EntityCard v-for="e in data.products" :key="e.id" :entity="e" color-recipe="tri-region-v1" />
-            </div>
+            <button
+              v-if="group.items.length > WARD_SECTION_LIMIT"
+              type="button"
+              class="wp-sec-more"
+              :aria-expanded="Boolean(expandedWardSections[group.key])"
+              @click="expandedWardSections[group.key] = !expandedWardSections[group.key]"
+            >{{ expandedWardSections[group.key] ? 'Thu gọn' : `Xem tất cả ${group.items.length} mục` }}</button>
           </section>
 
           <EmptyState
@@ -695,6 +682,25 @@ function kindMeta(f: Entity) {
   return OFFICE_KIND[key] || OFFICE_KIND.khac || { icon: 'building', label: 'Cơ quan' }
 }
 
+const WARD_SECTION_LIMIT = 6
+const expandedWardSections = reactive<Record<string, boolean>>({})
+watch(id, () => { for (const k of Object.keys(expandedWardSections)) delete expandedWardSections[k] })
+
+function hasWardCardImage(e: Entity): boolean {
+  const r = e as Record<string, any>
+  if (typeof r.image_descriptor?.url === 'string' && r.image_descriptor.url.trim() && r.image_descriptor.source_class !== 'placeholder') return true
+  if (Array.isArray(r.image_descriptors) && r.image_descriptors.some(d => typeof d?.url === 'string' && d.url.trim() && d.source_class !== 'placeholder')) return true
+  return Array.isArray(r.images) && typeof r.images[0] === 'string' && r.images[0].trim().length > 0 && r.image_descriptor?.source_class !== 'placeholder'
+}
+function sortedWardItems(items?: Entity[]): Entity[] {
+  return items?.length ? [...items].sort((a, b) => Number(hasWardCardImage(b)) - Number(hasWardCardImage(a))) : []
+}
+const wardGroups = computed(() => [
+  { key: 'tourism', title: 'Địa điểm tham quan', items: sortedWardItems(data.value?.tourism) },
+  { key: 'lodging', title: 'Lưu trú', items: sortedWardItems(data.value?.lodging) },
+  { key: 'products', title: 'Đặc sản và sản phẩm', items: sortedWardItems(data.value?.products) },
+].filter(g => g.items.length > 0))
+
 const allWardEntities = computed<Entity[]>(() => {
   const d = data.value
   if (!d) return []
@@ -863,7 +869,7 @@ useHead({
   border: 0;
   border-bottom: 1px solid var(--color-border);
   border-radius: 0;
-  padding: var(--space-4) 0 var(--space-5);
+  padding: var(--space-3) 0 var(--space-4);
   margin-top: var(--space-2);
   color: var(--color-text);
   box-shadow: none;
@@ -954,7 +960,7 @@ useHead({
   grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
   grid-template-areas: 'main aside';
   gap: var(--space-6);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   align-items: start;
 }
 .wp-main { grid-area: main; min-width: 0; }
@@ -964,7 +970,7 @@ useHead({
 
 /* Sections */
 .wp-sec { margin-bottom: var(--space-6); }
-.wp-divider { height: 0; border-top: 1px solid var(--color-border); margin: var(--space-8) 0 var(--space-6); }
+.wp-divider { height: 0; border-top: 1px solid var(--color-border); margin: var(--space-6) 0 var(--space-5); }
 .wp-sec h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); color: var(--color-text); margin: 0 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
 .cnt { color: var(--color-text-muted); font-weight: var(--weight-medium); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .ce-ward .wp-sec h2::before {
@@ -973,32 +979,36 @@ useHead({
 }
 .ce-ward .wp-summary { font-family: var(--font-sans); font-size: clamp(1rem, .96rem + .25vw, 1.125rem); }
 .wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: var(--space-5); }
+.wp-sec-more { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: var(--space-4); padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-action); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out); }
+.wp-sec-more:hover { border-color: var(--color-action-border); background: var(--color-surface-subtle); }
+.wp-sec-more:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* Sidebar specification ledger — Wave 9 Open Architectural Ledger */
-.wp-aside { grid-area: aside; display: flex; flex-direction: column; gap: var(--space-4); padding-inline-end: var(--space-5); border-inline-end: 1px solid var(--color-border); position: sticky; top: 84px; align-self: start; }
-.ward-action-dock { order: 1; margin: 0; }
+.wp-aside { grid-area: aside; display: flex; flex-direction: column; gap: var(--space-3); padding-inline-end: var(--space-5); border-inline-end: 1px solid var(--color-border); position: sticky; top: 84px; align-self: start; }
+.ward-action-dock { order: 1; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .wp-facts-card { order: 2; }
-.wp-aside :deep(.entity-trust-panel) { order: 3; margin: 0; }
+.wp-aside :deep(.entity-trust-panel) { order: 3; margin: 0; padding-top: var(--space-3); }
 .ward-action-dock :deep(.action-dock__primary) { flex: 1 1 100%; }
 .ward-primary-action { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); color: var(--color-on-action); font-weight: var(--weight-bold); text-align: center; background: var(--color-action); border-radius: var(--radius-control); }
 .ward-primary-action:hover { background: var(--color-action-hover); }
 .ward-primary-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.wp-card { position: relative; background: transparent; border: 0; border-block-start: 1px solid var(--color-border); border-radius: 0; padding: var(--space-4) 0 0; box-shadow: none; }
-.wp-card h2, .wp-card h3 { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0 0 var(--space-3); }
-.wp-facts { display: grid; gap: var(--space-2); margin: 0; }
-.wp-facts > div { display: grid; grid-template-columns: minmax(5rem, .8fr) minmax(0, 1.2fr); gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+.wp-card { position: relative; background: transparent; border: 0; border-block-start: 1px solid var(--color-border); border-radius: 0; padding: var(--space-3) 0 0; box-shadow: none; }
+.wp-card h2, .wp-card h3 { font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0 0 var(--space-2); }
+.wp-facts { display: grid; gap: 0; margin: 0; }
+.wp-facts > div { display: grid; grid-template-columns: minmax(5rem, .8fr) minmax(0, 1.2fr); gap: var(--space-2); padding-block: var(--space-1h, 6px); border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); align-items: baseline; }
 .wp-facts > div:last-child { border-bottom: 0; }
 .wp-facts dt { color: var(--color-text-muted); font-size: var(--text-sm); }
 .wp-facts dd { margin: 0; color: var(--color-text); font-weight: var(--weight-semibold); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.wp-facts + h3 { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.wp-facts + h3 { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 
 /* Facilities — Wave 12 Open Hairline Administrative Ledger */
 .wp-fac-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-block-start: 1px solid var(--color-border); }
-.wp-fac { padding: var(--space-2h, 10px) 0; border-bottom: 1px solid var(--color-border); border-radius: 0; margin: 0; background: transparent; }
+.wp-fac { padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); border-radius: 0; margin: 0; background: transparent; }
 .wp-fac strong { display: block; font-family: var(--font-sans); font-weight: var(--weight-semibold); color: var(--color-text); }
 .wp-fac-kind { font-size: var(--text-xs); color: var(--color-action); display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: 2px; }
 .wp-fac-icon { font-size: 1.1rem; line-height: 1; flex-shrink: 0; }
 .wp-fac-row { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: 2px; }
+.wp-fac-row:has(a) { margin-top: 0; }
 .wp-fac-row a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); font-weight: var(--weight-medium); }
 .wp-fac-row a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 

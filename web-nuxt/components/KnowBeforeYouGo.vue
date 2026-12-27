@@ -1,10 +1,7 @@
 <template>
   <section v-if="hasContent" class="kbyg reveal">
     <div class="sediment-head kbyg-head">
-      <h2 class="kbyg-title">
-        <IconLine class="icon-chip" name="briefcase" aria-hidden="true" />
-        Thông tin cần biết trước khi đi
-      </h2>
+      <h2 class="kbyg-title">Thông tin cần biết trước khi đi</h2>
       <div v-if="hasTimeSensitiveFacts" class="kbyg-evidence" data-kbyg-evidence>
         <SourceMark :tier="sourceTier" compact />
         <FreshnessLine :status="freshnessStatus" :updated-label="updatedLabel" />
@@ -49,14 +46,13 @@
     <!-- Tips -->
     <div v-if="tips.length" class="kbyg-tips">
       <div v-for="(tip, i) in tips" :key="i" class="kbyg-tip">
-        <IconLine class="kbyg-tip-icon" name="bulb" aria-hidden="true" />
         <span>{{ tip }}</span>
       </div>
     </div>
 
     <!-- Checklist -->
     <div v-if="checklist.length" class="kbyg-checklist">
-      <h3 class="kbyg-checklist-title"><IconLine class="icon-chip" name="clipboard-list" aria-hidden="true" /> Nên chuẩn bị</h3>
+      <h3 class="kbyg-checklist-title">Nên chuẩn bị</h3>
       <ul class="kbyg-check-list">
         <li v-for="(item, i) in checklist" :key="i" class="kbyg-check-item">
           <IconLine class="kbyg-check-box" name="check" aria-hidden="true" />
@@ -211,19 +207,6 @@ const hasContent = computed(() =>
   color: var(--ink);
 }
 
-/* Compact line-icon treatment keeps labels scannable without glyph artwork. */
-.icon-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.4em;
-  padding: 0 .15em;
-  border-radius: var(--radius-control);
-  background: var(--bg-alt);
-  font-size: .9em;
-  line-height: 1.4;
-}
-
 /* Amenity badges */
 .kbyg-badges {
   display: flex; flex-wrap: wrap; gap: var(--space-2);
@@ -287,7 +270,6 @@ const hasContent = computed(() =>
   background: transparent;
   font-size: .88rem; line-height: 1.45;
 }
-.kbyg-tip-icon { flex-shrink: 0; font-size: .9rem; margin-top: 1px; }
 
 /* Checklist */
 .kbyg-checklist { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }

@@ -1,10 +1,9 @@
 <template>
   <!-- Food & Craft specialties (dish, drink, product, craft_village, restaurant, cafe) -->
   <div v-if="foodSpecialties.length" class="food-specialties reveal">
-    <h2 class="section-subtitle sediment-head"><IconLine :name="sectionIcon" aria-hidden="true" /> {{ sectionTitle }}</h2>
+    <h2 class="section-subtitle sediment-head">{{ sectionTitle }}</h2>
     <ul class="fs-list">
       <li v-for="item in foodSpecialties" :key="item.label" class="fs-item">
-        <IconLine class="fs-icon" :name="item.icon" aria-hidden="true" />
         <div class="fs-content">
           <strong>{{ item.label }}</strong>
           <span>{{ item.value }}</span>
@@ -29,50 +28,62 @@ const sectionTitle = computed(() => {
   return 'Hương vị và đặc sản'
 })
 
-const sectionIcon = computed(() => {
-  if (props.entity?.type === 'craft_village') return 'vase'
-  if (props.entity?.type === 'product') return 'gift'
-  return 'bowl'
-})
+type DedupeGroup = 'dish' | 'ingredients'
 
-const SPECIALTY_FIELDS: readonly { key: string; icon: string; label: string }[] = [
-  { key: 'must_order', icon: 'star', label: 'Phải thử' },
-  { key: 'signature_dish', icon: 'bowl', label: 'Món đặc trưng' },
-  { key: 'best_dish', icon: 'trophy', label: 'Món hay gọi nhất' },
-  { key: 'specialty', icon: 'gift', label: 'Đặc sản' },
-  { key: 'flavor_profile', icon: 'bowl', label: 'Hương vị đặc trưng' },
-  { key: 'terroir_ingredients', icon: 'leaf', label: 'Nguyên liệu địa phương' },
-  { key: 'ingredients', icon: 'bowl', label: 'Nguyên liệu' },
-  { key: 'raw_material', icon: 'leaf', label: 'Nguyên liệu chính' },
-  { key: 'broth_style', icon: 'flame', label: 'Nước dùng và chế biến' },
-  { key: 'noodle_type', icon: 'bowl', label: 'Sợi bánh và cốt bánh' },
-  { key: 'toppings', icon: 'star', label: 'Ăn kèm' },
-  { key: 'cooking_method', icon: 'flame', label: 'Phương pháp chế biến' },
-  { key: 'serving_suggestion', icon: 'bowl', label: 'Cách dùng món' },
-  { key: 'origin', icon: 'pin', label: 'Vùng nguyên liệu / Xuất xứ' },
-  { key: 'brand', icon: 'award', label: 'Thương hiệu / Cơ sở' },
-  { key: 'weight/unit', icon: 'tag', label: 'Quy cách đóng gói' },
-  { key: 'where_to_eat', icon: 'pin', label: 'Nơi tìm ăn' },
-  { key: 'what_to_buy', icon: 'gift', label: 'Nên mua làm quà' },
-  { key: 'households', icon: 'home', label: 'Quy mô làng nghề' },
-  { key: 'recognition_date', icon: 'calendar', label: 'Mốc công nhận' },
-  { key: 'gi_certification', icon: 'award', label: 'Chỉ dẫn địa lý / Đăng ký' },
-  { key: 'shelf_life', icon: 'clock', label: 'Hạn sử dụng và bảo quản' },
+const SPECIALTY_FIELDS: readonly { key: string; label: string; group?: DedupeGroup }[] = [
+  { key: 'must_order', label: 'Phải thử', group: 'dish' },
+  { key: 'signature_dish', label: 'Món đặc trưng', group: 'dish' },
+  { key: 'best_dish', label: 'Món hay gọi nhất', group: 'dish' },
+  { key: 'specialty', label: 'Đặc sản', group: 'dish' },
+  { key: 'flavor_profile', label: 'Hương vị đặc trưng' },
+  { key: 'terroir_ingredients', label: 'Nguyên liệu địa phương', group: 'ingredients' },
+  { key: 'ingredients', label: 'Nguyên liệu', group: 'ingredients' },
+  { key: 'raw_material', label: 'Nguyên liệu chính', group: 'ingredients' },
+  { key: 'broth_style', label: 'Nước dùng và chế biến' },
+  { key: 'noodle_type', label: 'Sợi bánh và cốt bánh' },
+  { key: 'toppings', label: 'Ăn kèm' },
+  { key: 'cooking_method', label: 'Phương pháp chế biến' },
+  { key: 'serving_suggestion', label: 'Cách dùng món' },
+  { key: 'origin', label: 'Xuất xứ' },
+  { key: 'brand', label: 'Cơ sở sản xuất' },
+  { key: 'weight/unit', label: 'Quy cách' },
+  { key: 'where_to_eat', label: 'Nơi tìm ăn' },
+  { key: 'what_to_buy', label: 'Nên mua làm quà' },
+  { key: 'households', label: 'Quy mô làng nghề' },
+  { key: 'recognition_date', label: 'Mốc công nhận' },
+  { key: 'gi_certification', label: 'Chỉ dẫn địa lý' },
+  { key: 'shelf_life', label: 'Hạn sử dụng' },
 ]
 
 const ALLOWED_TYPES = new Set(['dish', 'drink', 'product', 'craft_village', 'restaurant', 'cafe'])
+
+function normalizeValue(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi')
+}
 
 const foodSpecialties = computed(() => {
   const a = props.entity?.attributes
   const t = props.entity?.type
   if (!a || !t || !ALLOWED_TYPES.has(t)) return []
-  const items: { icon: string; label: string; value: string }[] = []
+  const items: { label: string; value: string }[] = []
+  const seenByGroup = new Map<DedupeGroup, Set<string>>()
 
-  for (const { key, icon, label } of SPECIALTY_FIELDS) {
+  for (const { key, label, group } of SPECIALTY_FIELDS) {
     const raw = a[key]
     if (raw == null) continue
     const value = (Array.isArray(raw) ? raw.filter(Boolean).join(', ') : String(raw)).trim()
-    if (value) items.push({ icon, label, value })
+    if (!value) continue
+    if (group) {
+      const normalized = normalizeValue(value)
+      let seen = seenByGroup.get(group)
+      if (!seen) {
+        seen = new Set<string>()
+        seenByGroup.set(group, seen)
+      }
+      if (seen.has(normalized)) continue
+      seen.add(normalized)
+    }
+    items.push({ label, value })
   }
 
   return items
@@ -80,11 +91,38 @@ const foodSpecialties = computed(() => {
 </script>
 
 <style scoped>
+.fs-list {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.fs-item {
+  display: block;
+  padding: var(--space-2h, 10px) 0;
+}
+.fs-item:hover {
+  transform: none;
+}
+.fs-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  align-items: baseline;
+}
+@media (min-width: 520px) {
+  .fs-content {
+    grid-template-columns: minmax(132px, 34%) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
 .fs-content strong {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
   line-height: var(--leading-snug);
   overflow-wrap: break-word;
 }
 .fs-content span {
+  color: var(--color-text);
+  line-height: var(--leading-normal);
   overflow-wrap: break-word;
 }
 </style>

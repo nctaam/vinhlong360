@@ -57,29 +57,29 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.entity-feed { margin-top: var(--space-6); }
+.entity-feed { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .ef-head { margin: 0 0 var(--space-2); }
 .ef-title { font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); text-wrap: balance; overflow-wrap: break-word; margin: 0; }
 
 .ef-rule {
   display: block;
-  width: 48px;
+  width: 36px;
   height: 2px;
   border-radius: var(--radius-pill, 999px);
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-2);
   background: var(--color-action);
 }
 .ef-rating { letter-spacing: -2px; }
 .ef-likes { font-variant-numeric: tabular-nums; }
 
-.ef-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.ef-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--color-border); }
 .ef-link {
-  display: flex; gap: var(--space-3); padding: var(--space-3);
-  background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-sheet);
+  display: flex; gap: var(--space-3); padding: var(--space-3) 0;
+  background: transparent; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0;
   text-decoration: none; color: var(--ink);
-  transition: border-color .25s var(--ease-out), transform .2s var(--ease-out-expo);
+  transition: border-color .2s var(--ease-out);
 }
-.ef-link:hover { border-color: var(--color-action); transform: translateY(-1px); }
+.ef-link:hover { border-bottom-color: var(--color-action); }
 .ef-avatar {
   width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
@@ -89,11 +89,11 @@ onMounted(async () => {
 .ef-author { font-weight: var(--weight-semibold); font-size: var(--text-sm); line-height: 1.35; overflow-wrap: break-word; }
 .ef-text { margin: 0; font-size: var(--text-sm); color: var(--ink-secondary, var(--ink)); line-height: var(--leading-relaxed); overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ef-meta { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--muted); flex-wrap: wrap; }
-.ef-more { display: block; text-align: center; padding: var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-action); text-decoration: none; border: .5px solid var(--line); border-radius: var(--radius-sheet); margin-top: var(--space-2); transition: background-color .2s ease; }
+.ef-more { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-action); text-decoration: none; border: 1px solid var(--color-border); border-radius: var(--radius-control); margin-top: var(--space-3); transition: background-color .2s ease; }
 .ef-more:hover { background: rgba(var(--color-action-rgb), .06); }
 
-.ef-skeleton { display: flex; flex-direction: column; gap: var(--space-2); }
-.ef-sk-item { display: flex; gap: var(--space-3); padding: var(--space-3); background: var(--card); border: .5px solid var(--line); border-radius: var(--radius-sheet); }
+.ef-skeleton { display: flex; flex-direction: column; gap: 0; border-block-start: 1px solid var(--color-border); }
+.ef-sk-item { display: flex; gap: var(--space-3); padding: var(--space-3) 0; background: transparent; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; }
 .ef-sk-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-alt); flex-shrink: 0; animation: skPulse 1.2s var(--ease-in-out) infinite; }
 .ef-sk-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: var(--space-1); }
 .ef-sk-line { height: 10px; border-radius: var(--radius-control); background: var(--bg-alt); animation: skPulse 1.2s var(--ease-in-out) infinite; }

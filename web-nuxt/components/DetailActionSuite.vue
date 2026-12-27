@@ -1,7 +1,7 @@
 <template>
   <div class="dc-actions">
     <ClientOnly>
-      <div class="dc-trip">
+      <div v-if="isLoggedIn" class="dc-trip">
         <button
           v-if="entityType === 'event'"
           type="button"
@@ -150,3 +150,29 @@ onMounted(() => {
   fetchStatus()
 })
 </script>
+
+<style scoped>
+.dc-actions {
+  margin-top: 0;
+}
+.dc-trip {
+  gap: var(--space-1);
+}
+.trip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 var(--space-2);
+  min-height: 44px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+.trip-btn.active {
+  color: var(--color-action);
+  background: var(--color-action-surface);
+  border-color: var(--color-action-border);
+}
+</style>

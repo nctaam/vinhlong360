@@ -683,8 +683,8 @@ describe('SEO & Editorial Craft Guardrails', () => {
 
   it('DetailRelationships and OnboardingSheet render vector IconLine instead of indirect .emoji strings', () => {
     const rels = doc('components/DetailRelationships.vue')
-    expect(rels).toContain('<IconLine v-if="rel.icon" :name="rel.icon"')
     expect(rels).not.toContain('meta.emoji')
+    expect(rels).toContain('{{ rel.label }}')
 
     const onboarding = doc('components/OnboardingSheet.vue')
     expect(onboarding).toContain('resolveOnboardingIcon(ob.emoji')

@@ -7,22 +7,15 @@
   >
     <header class="ward-terroir-digest__header">
       <h2 :id="headingId" class="ward-terroir-digest__title">
-        Thông tin địa phương và lưu ý đi lại · {{ placeName }}
+        Thông tin địa phương · {{ placeName }}
       </h2>
-      <p class="ward-terroir-digest__dek">
-        Đặc sản OCOP tiêu biểu, lưu ý di chuyển và số liên hệ khẩn cấp tại địa bàn.
-      </p>
     </header>
 
     <div class="ward-terroir-digest__grid" :class="{ 'ward-terroir-digest__grid--two': !terroirSpecs.length }">
       <!-- Cột 1: Đặc sản và OCOP -->
       <article v-if="terroirSpecs.length" class="ward-terroir-digest__card ward-terroir-digest__card--ocop">
         <div class="ward-terroir-digest__card-head">
-          <span class="ward-terroir-digest__card-icon" aria-hidden="true">
-            <IconLine name="award" />
-          </span>
           <div class="ward-terroir-digest__head-text">
-            <span class="ward-terroir-digest__kicker">Nông sản và thủ công</span>
             <h3 class="ward-terroir-digest__card-title">Đặc sản và OCOP chủ lực</h3>
           </div>
         </div>
@@ -32,10 +25,7 @@
             <div class="ward-terroir-digest__spec-top">
               <strong class="ward-terroir-digest__spec-name">{{ spec.title }}</strong>
               <div class="ward-terroir-digest__spec-badges">
-                <span v-if="spec.season" class="ward-terroir-digest__season-tag">
-                  <IconLine name="calendar" aria-hidden="true" />
-                  <span>{{ spec.season }}</span>
-                </span>
+                <span v-if="spec.season" class="ward-terroir-digest__season-tag">{{ spec.season }}</span>
                 <span v-if="spec.badge" class="ward-terroir-digest__tag">{{ spec.badge }}</span>
               </div>
             </div>
@@ -47,12 +37,9 @@
       <!-- Cột 2: Di chuyển và đường sông -->
       <article class="ward-terroir-digest__card ward-terroir-digest__card--transit">
         <div class="ward-terroir-digest__card-head">
-          <span class="ward-terroir-digest__card-icon" aria-hidden="true">
-            <IconLine name="route" />
-          </span>
           <div class="ward-terroir-digest__head-text">
-            <span class="ward-terroir-digest__kicker">{{ transitGuide.kicker }}</span>
             <h3 class="ward-terroir-digest__card-title">Di chuyển và lưu ý đường sông</h3>
+            <span class="ward-terroir-digest__kicker">{{ transitGuide.kicker }}</span>
           </div>
         </div>
 
@@ -60,14 +47,8 @@
           <p class="ward-terroir-digest__transit-text">{{ transitGuide.detail }}</p>
 
           <div class="ward-terroir-digest__transit-pills">
-            <span class="ward-terroir-digest__pill">
-              <IconLine name="bike" aria-hidden="true" />
-              <span>{{ transitGuide.vehicle }}</span>
-            </span>
-            <span class="ward-terroir-digest__pill">
-              <IconLine name="droplet" aria-hidden="true" />
-              <span>{{ transitGuide.tide }}</span>
-            </span>
+            <span class="ward-terroir-digest__pill">{{ transitGuide.vehicle }}</span>
+            <span class="ward-terroir-digest__pill">{{ transitGuide.tide }}</span>
           </div>
         </div>
       </article>
@@ -75,11 +56,7 @@
       <!-- Cột 3: Hỗ trợ khẩn cấp và đường dây nóng -->
       <article class="ward-terroir-digest__card ward-terroir-digest__card--rescue">
         <div class="ward-terroir-digest__card-head">
-          <span class="ward-terroir-digest__card-icon" aria-hidden="true">
-            <IconLine name="shield" />
-          </span>
           <div class="ward-terroir-digest__head-text">
-            <span class="ward-terroir-digest__kicker">Trực ban địa phương</span>
             <h3 class="ward-terroir-digest__card-title">Đường dây nóng 24/7</h3>
           </div>
         </div>
@@ -99,10 +76,7 @@
               :data-contact-entity-id="place.id"
               :aria-label="`Gọi công an ${placeName}: ${policePhone}`"
               @click="trackContactView(place.id, 'phone')"
-            >
-              <IconLine name="phone" aria-hidden="true" />
-              <span>{{ policePhone }}</span>
-            </a>
+            >{{ policePhone }}</a>
           </div>
 
           <div class="ward-terroir-digest__contact-row">
@@ -119,10 +93,7 @@
               :data-contact-entity-id="`${PROVINCE_STORAGE_PREFIX}-helpline`"
               :aria-label="`Gọi ${supportHotline.name}: ${supportHotline.phone}`"
               @click="trackContactView(`${PROVINCE_STORAGE_PREFIX}-helpline`, 'phone')"
-            >
-              <IconLine name="phone" aria-hidden="true" />
-              <span>{{ supportHotline.phone }}</span>
-            </a>
+            >{{ supportHotline.phone }}</a>
           </div>
 
           <div v-if="healthPhone" class="ward-terroir-digest__contact-row">
@@ -139,10 +110,7 @@
               :data-contact-entity-id="place.id"
               :aria-label="`Gọi Trạm Y tế ${placeName}: ${healthPhone}`"
               @click="trackContactView(place.id, 'phone')"
-            >
-              <IconLine name="phone" aria-hidden="true" />
-              <span>{{ healthPhone }}</span>
-            </a>
+            >{{ healthPhone }}</a>
           </div>
 
           <div class="ward-terroir-digest__contact-row">
@@ -159,10 +127,7 @@
               data-contact-entity-id="medical-115"
               aria-label="Gọi Cấp cứu Y tế 115"
               @click="trackContactView('medical-115', 'phone')"
-            >
-              <IconLine name="phone" aria-hidden="true" />
-              <span>115</span>
-            </a>
+            >115</a>
           </div>
         </div>
       </article>
@@ -558,8 +523,8 @@ const transitGuide = computed<TransitGuide>(() => {
 
 <style scoped>
 .ward-terroir-digest {
-  margin-block: var(--space-6);
-  padding: var(--space-6) 0;
+  margin-block: var(--space-5);
+  padding: var(--space-5) 0;
   background: transparent;
   border: 0;
   border-block: 1px solid var(--color-border);
@@ -573,7 +538,7 @@ const transitGuide = computed<TransitGuide>(() => {
 }
 
 .ward-terroir-digest__header {
-  margin-block-end: var(--space-5);
+  margin-block-end: var(--space-4);
 }
 
 .ward-terroir-digest__title {
@@ -584,15 +549,6 @@ const transitGuide = computed<TransitGuide>(() => {
   color: var(--color-text);
   line-height: 1.3;
   text-wrap: balance;
-  overflow-wrap: break-word;
-  margin-block-end: var(--space-1);
-}
-
-.ward-terroir-digest__dek {
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  text-wrap: pretty;
   overflow-wrap: break-word;
   margin: 0;
 }
@@ -641,23 +597,9 @@ const transitGuide = computed<TransitGuide>(() => {
 .ward-terroir-digest__card-head {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-3);
   margin-block-end: var(--space-3);
   padding-block-end: var(--space-2);
   border-bottom: 1px solid var(--color-border);
-}
-
-.ward-terroir-digest__card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
-  border-radius: var(--radius-control);
-  background: var(--color-action-surface);
-  color: var(--color-action);
-  flex-shrink: 0;
-  font-size: 1.125rem;
 }
 
 .ward-terroir-digest__head-text {
@@ -668,9 +610,7 @@ const transitGuide = computed<TransitGuide>(() => {
 
 .ward-terroir-digest__kicker {
   font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: 500;
   color: var(--color-text-muted);
 }
 
@@ -809,31 +749,6 @@ const transitGuide = computed<TransitGuide>(() => {
   color: var(--color-text-muted);
 }
 
-.ward-terroir-digest__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-block-end: var(--space-2);
-}
-
-.ward-terroir-digest__stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-pill, 999px);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  background: color-mix(in srgb, var(--color-material-clay) 12%, transparent);
-  color: var(--color-material-clay);
-  border: 1px solid color-mix(in srgb, var(--color-material-clay) 24%, transparent);
-}
-
 .ward-terroir-digest__spec-badges {
   display: inline-flex;
   align-items: center;
@@ -844,7 +759,6 @@ const transitGuide = computed<TransitGuide>(() => {
 .ward-terroir-digest__season-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.35;
@@ -859,7 +773,6 @@ const transitGuide = computed<TransitGuide>(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
   font-size: 0.8125rem;
   font-weight: 600;
   min-height: 44px;

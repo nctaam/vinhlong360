@@ -492,17 +492,18 @@ describe('entity detail tri-region behavior', () => {
     unrelated.value = 'keep'
 
     try {
-      const wrapper = await mountDetailHero()
-      const follow = wrapper.findAll('.trip-btn').find(button => button.text().includes('Theo dõi'))!
-      await follow.trigger('click')
-      await flushUi()
+      const guestWrapper = await mountDetailHero()
+      expect(guestWrapper.findAll('.trip-btn')).toHaveLength(0)
 
-      expect(authModalOpen.value).toBe(true)
+      authUser.value = { id: 'cleanup-leak-user', has_password: true }
+      const authWrapper = await mountDetailHero()
+      const follow = authWrapper.findAll('.trip-btn').find(button => button.text().includes('Theo dõi'))!
+      expect(follow.exists()).toBe(true)
       expect(follow.attributes('aria-pressed')).toBe('false')
       expect(follow.text()).toBe('Theo dõi')
       expect(follow.get('[data-icon]').attributes('data-icon')).toBe('bell')
 
-      authUser.value = { id: 'cleanup-leak-user', has_password: true }
+      authModalOpen.value = true
       await cleanupDetailTestState()
 
       expect.soft(authUser.value).toBeUndefined()

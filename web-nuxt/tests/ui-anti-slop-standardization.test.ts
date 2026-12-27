@@ -160,7 +160,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('prevents empty visit-facts section on entity detail and removes duplicated fields in KnowBeforeYouGo', () => {
     const detail = readWeb('pages/dia-diem/[id].vue')
-    const hasVisitMatch = detail.match(/const hasVisitFacts = computed\(\(\) => \{[^}]+\}\)/)
+    const hasVisitMatch = detail.match(/const hasPrimaryFacts = computed\(\(\) => \{[^}]+\}\)/)
     expect(hasVisitMatch).not.toBeNull()
     expect(hasVisitMatch![0]).not.toContain('a?.hours')
     expect(hasVisitMatch![0]).not.toContain('a?.fee')
@@ -1864,7 +1864,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     //    Account/Settings/AdminCP Vietnamese normalization & River Teal accent)
     const detailCssAudit = readWeb('assets/css/detail.css')
     expect(detailCssAudit).not.toMatch(/\.fact-evidence\s*\{\s*display:\s*none\b/)
-    expect(readWeb('pages/dia-diem/[id].vue')).toContain('Thêm vào lịch trình')
+    expect(readWeb('pages/dia-diem/[id].vue')).toMatch(/<IconLine name="route" aria-hidden="true" \/>\s*Lịch trình/)
 
     for (const rel of ['pages/lich-trinh/index.vue', 'pages/danh-ba.vue', 'pages/tuyen-duong.vue', 'pages/theo-mua.vue']) {
       const src = readWeb(rel)

@@ -130,14 +130,23 @@ export function useNDAMap() {
       map.remove()
       return null
     }
+    // MapLibre (v5/v6) ignores the return value of setMissingStyleImageResolver
+    // in ImageManager._getImagesForIds() — the resolver must register the image
+    // via map.addImage(id, ...) before unresolvedIds are checked and warnOnce fires.
+    const registerTransparentPlaceholder = (id: string) => {
+      if (!id || !isActive()) return
+      if (typeof map.hasImage === 'function' && typeof map.addImage === 'function' && !map.hasImage(id)) {
+        map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) })
+      }
+    }
     if (typeof (map as any).setMissingStyleImageResolver === 'function') {
-      ;(map as any).setMissingStyleImageResolver(() => ({ width: 1, height: 1, data: new Uint8Array(4) }))
+      ;(map as any).setMissingStyleImageResolver((id: string) => {
+        registerTransparentPlaceholder(id)
+      })
     }
     map.on('styleimagemissing', (e: { id?: string }) => {
-      if (!e?.id || !isActive()) return
-      if (typeof map.hasImage === 'function' && typeof map.addImage === 'function' && !map.hasImage(e.id)) {
-        map.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) })
-      }
+      if (!e?.id) return
+      registerTransparentPlaceholder(e.id)
     })
 
     let fallbackApplied = !apiKey
