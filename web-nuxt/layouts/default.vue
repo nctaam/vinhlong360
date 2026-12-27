@@ -2,11 +2,6 @@
   <div
     class="public-shell"
     data-public-shell="nocturne"
-    :class="[
-      livingAmbientDayClass,
-      `tide-pulse-${tide.tidePhase}`,
-      `flow-${tide.waterFlowState}`
-    ]"
   >
     <a href="#main-content" class="skip-link">Vào nội dung chính</a>
     <div class="public-shell-chrome" :class="{ scrolled: topbarScrolled, 'is-home-page': route.path === '/' }">
@@ -81,7 +76,7 @@
           </div>
 
           <button
-            v-if="route.path === '/'"
+            v-if="hasInlinePageSearch"
             type="button"
             class="topbar-search-trigger"
             :class="{ 'is-visible': topbarScrolled }"
@@ -103,20 +98,22 @@
                 <LazyNotificationBell />
                 <LazyUserMenu />
               </template>
-              <span v-else-if="hasAuthSession" class="auth-user auth-user-snapshot" aria-label="Tài khoản">
-                <span class="avatar avatar-sm">{{ headerInitial }}</span>
-                <span class="auth-user-name">{{ headerDisplayName }}</span>
-              </span>
               <button type="button" v-else class="auth-btn" data-color-role="action-secondary" aria-label="Đăng nhập" @click="showAuth = true">
                 <IconLine name="user" aria-hidden="true" />
                 <span class="auth-btn-label">Đăng nhập</span>
               </button>
             </template>
-            <template v-else>
+            <template v-else-if="authHasCookie">
               <span class="auth-user auth-user-snapshot auth-user-loading" aria-hidden="true">
                 <span class="avatar avatar-sm">?</span>
                 <span class="auth-user-name">Tài khoản</span>
               </span>
+            </template>
+            <template v-else>
+              <button type="button" class="auth-btn" data-color-role="action-secondary" aria-label="Đăng nhập" @click="showAuth = true">
+                <IconLine name="user" aria-hidden="true" />
+                <span class="auth-btn-label">Đăng nhập</span>
+              </button>
             </template>
           </div>
 
@@ -190,13 +187,28 @@
     </main>
 
     <template v-if="clientReady">
-      <LazyAuthModal :visible="showAuth" @close="showAuth = false" />
-      <LazyConfirmDialog />
+      <LazyAuthModal v-if="showAuth" :visible="showAuth" @close="showAuth = false" />
+      <LazyConfirmDialog v-if="confirmState.open" />
       <LazyScrollToTop />
-      <LazyChatWidget />
-      <LazyOnboardingSheet />
-      <LazyToastContainer />
-      <LazyJourneyBar />
+      <button
+        v-if="showChatFab && !chatEverOpened"
+        type="button"
+        class="chat-fab"
+        data-color-role="action"
+        aria-label="Hỏi đáp về Vĩnh Long"
+        @click="openChatWidget"
+      >
+        <IconLine name="message" aria-hidden="true" />
+      </button>
+      <LazyChatWidget v-if="chatEverOpened" />
+      <LazyPersonalizeSetupSheet
+        v-if="isLoggedIn && personalizeVisible"
+        v-model="personalizeVisible"
+        @complete="dismissPersonalize"
+        @skip="dismissPersonalize"
+      />
+      <LazyToastContainer v-if="toasts.length > 0" />
+      <LazyJourneyBar v-if="favCount > 0" />
       <LazySearchDrawer v-if="searchDrawerOpen" v-model:open="searchDrawerOpen" />
     </template>
 
@@ -241,24 +253,73 @@
 
 <script setup lang="ts">
 import { useCognitiveTerroir } from '~/composables/useCognitiveTerroir'
-import { PROVINCE_CONFIG, PROVINCE_STORAGE_PREFIX } from '~/utils/provinceConfig'
+import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 
 const route = useRoute()
 const { envelope } = usePublicContextEnvelope()
 const { isLoggedIn, user } = useAuth()
+const authHasCookie = useState<boolean>('auth-has-cookie', () => false)
+const { enabled: ff } = useFeature()
 const { get: ss } = useSiteSettings()
-const { tide, isOffline, isElderMode, isHighGlare, isEcoTerroir, toggleElderMode, toggleHighGlare, toggleEcoMode } = useCognitiveTerroir()
+const { state: confirmState } = useConfirm()
+const { toasts } = useToast()
+const { count: favCount } = useFavorites()
+const preferences = usePersonalizationPreferences()
+const { isOffline, isElderMode, isHighGlare, isEcoTerroir, toggleElderMode, toggleHighGlare, toggleEcoMode } = useCognitiveTerroir()
 const searchDrawerOpen = ref(false)
 const chatOpen = useState<boolean>('vl360-chat-open', () => false)
+const chatEverOpened = ref(false)
+const personalizeVisible = ref(false)
 const topbarSearchRef = ref<{ focusInput?: () => void } | null>(null)
+const showChatFab = computed(() => ff('chat_widget') && route.name !== 'dia-diem-id' && route.meta?.chatFab !== 'hidden')
 
-const currentHour = useState<number>(`${PROVINCE_STORAGE_PREFIX}-current-hour`, () => (new Date().getUTCHours() + 7) % 24)
-const livingAmbientDayClass = computed(() => {
-  const h = currentHour.value
-  if (h >= 5 && h < 10) return 'ambient-dawn'
-  if (h >= 10 && h < 16) return 'ambient-noon'
-  if (h >= 16 && h < 19) return 'ambient-dusk'
-  return 'ambient-night'
+const INLINE_SEARCH_PATHS = new Set([
+  '/',
+  '/tim-kiem',
+  '/du-lich',
+  '/am-thuc',
+  '/san-pham',
+  '/ocop',
+  '/luu-tru',
+  '/dia-diem',
+])
+const hasInlinePageSearch = computed(() =>
+  INLINE_SEARCH_PATHS.has(route.path)
+  || route.path.startsWith('/kham-pha/')
+  || route.path.startsWith('/khu-vuc/'),
+)
+
+watch(chatOpen, (isOpen) => {
+  if (isOpen) chatEverOpened.value = true
+})
+
+function openChatWidget() {
+  chatEverOpened.value = true
+  chatOpen.value = true
+}
+
+const LS_ONBOARDING = 'vl360_onboarding_seen'
+async function maybePromptPersonalization() {
+  if (!ff('onboarding') || !ff('preference_ui_v1')) return
+  const owner = user.value?.id
+  if (!isLoggedIn.value || !owner) return
+  const refreshed = await preferences.refresh()
+  if (!refreshed || !isLoggedIn.value || user.value?.id !== owner) return
+  const snapshot = preferences.snapshot.value
+  const hasExplicitPreference = snapshot.location_source === 'manual'
+    || !!snapshot.region_id
+    || snapshot.explicit_interests.length > 0
+  personalizeVisible.value = snapshot.location_reconfirm_required || !hasExplicitPreference
+}
+
+function dismissPersonalize() {
+  personalizeVisible.value = false
+  if (import.meta.client) localStorage.setItem(LS_ONBOARDING, '1')
+}
+
+watch(() => isLoggedIn.value, (authenticated) => {
+  if (authenticated) void maybePromptPersonalization()
+  else personalizeVisible.value = false
 })
 function compactBrandKey(value: string): string {
   return value
@@ -285,19 +346,14 @@ const brandSitePrefix = computed(() => {
   if (!cleaned) return defaultBrandWithSpace
   return cleaned.includes(' ') ? `${cleaned} ` : cleaned
 })
-const hasAuthSession = computed(() => isLoggedIn.value)
-const headerDisplayName = computed(() => user.value?.display_name || user.value?.phone || 'Tài khoản')
-const headerInitial = computed(() => headerDisplayName.value ? headerDisplayName.value.charAt(0).toUpperCase() : '?')
 const { open: showAuth } = useAuthModal()
 useSeasonTheme()
 const mobileNav = ref(false)
 const mobileNavEl = ref<HTMLElement | null>(null)
 const clientReady = ref(false)
-// A3a declutter: beta-banner đã bỏ — OnboardingSheet là kênh truyền thông beta duy nhất
-// (hết 2 interrupt chồng nhau lần đầu vào). CMS key announcements.* không còn bề mặt render.
 onMounted(() => {
   clientReady.value = true
-  currentHour.value = (new Date().getUTCHours() + 7) % 24
+  if (isLoggedIn.value) void maybePromptPersonalization()
   if (route.query.login === 'admin') showAuth.value = true
 })
 
@@ -509,8 +565,6 @@ const themeOverrideCss = computed(() => {
 })
 useHead({ style: [{ innerHTML: themeOverrideCss }] })
 
-const catalogOpen = ref(false)
-
 function closeNav() {
   if (!mobileNav.value) return
   mobileNav.value = false
@@ -518,13 +572,12 @@ function closeNav() {
 
 function openChatFromDrawer() {
   closeNav()
-  chatOpen.value = true
+  openChatWidget()
 }
 
 useModalA11y(mobileNav, mobileNavEl, { onClose: closeNav, inertBackground: true })
 
 function closeAll() {
-  catalogOpen.value = false
   utilitiesOpen.value = false
   searchDrawerOpen.value = false
   closeNav()
@@ -536,12 +589,6 @@ function isActive(g: { to?: string; children?: { to: string }[] }) {
 
 watch(() => route.fullPath, () => {
   closeAll()
-  // T4 a11y: move focus to main content on route change so screen readers
-  // announce the new page. nextTick waits for DOM update after navigation.
-  nextTick(() => {
-    const main = document.getElementById('main-content')
-    if (main) main.focus({ preventScroll: true })
-  })
 })
 
 useScrollFade()
@@ -596,9 +643,39 @@ function navigateSection(direction: 'next' | 'prev') {
   }
 }
 
+function isElementVisible(el: HTMLElement | null): el is HTMLElement {
+  if (!el) return false
+  if (el.offsetParent !== null) return true
+  const rect = el.getBoundingClientRect()
+  return rect.width > 0 && rect.height > 0
+}
+
+function focusVisibleInlineSearch(): boolean {
+  if (typeof document === 'undefined') return false
+  const mainInputs = Array.from(
+    document.querySelectorAll<HTMLInputElement>('main#main-content input[type="search"], main#main-content [role="search"] input, main#main-content search input'),
+  )
+  const inlineMain = mainInputs.find(input => !input.disabled && isElementVisible(input))
+  if (inlineMain) {
+    inlineMain.focus()
+    inlineMain.select()
+    return true
+  }
+  const topbarInput = document.querySelector<HTMLInputElement>('.public-shell-header .topbar-search input[type="search"]')
+  if (topbarInput && !topbarInput.disabled && isElementVisible(topbarInput)) {
+    if (topbarSearchRef.value?.focusInput) {
+      topbarSearchRef.value.focusInput()
+    } else {
+      topbarInput.focus()
+      topbarInput.select()
+    }
+    return true
+  }
+  return false
+}
+
 const onDoc = (e: MouseEvent) => {
   const target = e.target as HTMLElement | null
-  if (!target?.closest('.public-shell-header')) catalogOpen.value = false
   if (utilitiesOpen.value && utilitiesRoot.value && !utilitiesRoot.value.contains(target)) {
     utilitiesOpen.value = false
   }
@@ -607,15 +684,12 @@ const onDoc = (e: MouseEvent) => {
 const onGlobalKeydown = (e: KeyboardEvent) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
-    if (typeof window !== 'undefined' && window.innerWidth >= 960 && topbarSearchRef.value?.focusInput) {
-      topbarSearchRef.value.focusInput()
-    } else {
+    if (!focusVisibleInlineSearch()) {
       searchDrawerOpen.value = true
     }
     return
   }
   if (e.key === 'Escape') {
-    catalogOpen.value = false
     closeUtilities(utilitiesOpen.value)
     closeNav()
     searchDrawerOpen.value = false
@@ -644,7 +718,9 @@ const onGlobalKeydown = (e: KeyboardEvent) => {
       navigateSection('prev')
     } else if (e.key === '/') {
       e.preventDefault()
-      searchDrawerOpen.value = true
+      if (!focusVisibleInlineSearch()) {
+        searchDrawerOpen.value = true
+      }
     }
   }
 }

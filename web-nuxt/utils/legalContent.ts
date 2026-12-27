@@ -35,9 +35,9 @@ const MERGED_FROM_CSV = PROVINCE_CONFIG.identity.mergedFrom.join(', ')
 const MERGED_DATE = PROVINCE_CONFIG.identity.mergedDate
 
 const LEGAL_OWNER = `Chủ quản trị ${BRAND_NAME}`
-const LEGAL_CONTACT = '/lien-he (mục “Dữ liệu cá nhân và pháp lý”)'
+const LEGAL_CONTACT = '/lien-he (mục “Dữ liệu cá nhân”)'
 const COOKIE_INVENTORY: CookieInventoryItem[] = [
-  { name: 'vl360_token', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Duy trì phiên đăng nhập OTP.', expiry: '30 ngày (SESSION_EXPIRE_DAYS)', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết; được tạo khi đăng nhập và không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất hoặc hết hạn phiên.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true } },
+  { name: 'vl360_token', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Duy trì phiên đăng nhập OTP.', expiry: '30 ngày', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết; được tạo khi đăng nhập và không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất hoặc hết hạn phiên.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true } },
   { name: 'token', runtimeRole: 'accepted-legacy', owner: BRAND_NAME, purpose: 'Tên cookie phiên cũ vẫn được đọc và xóa để không giữ phiên cũ sau khi đăng xuất.', expiry: 'Không phát hành mới; nếu còn trên trình duyệt thì tuân theo hạn phiên cũ.', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Tương thích bắt buộc cho phiên cũ; không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất; không được phát hành bởi phiên bản hiện tại.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true }, deprecation: 'Tên tương thích cũ; trình duyệt mới chỉ nhận vl360_token.', expiryDecision: 'Chưa có ngày gỡ bỏ trong runtime; chỉ gỡ đọc/xóa sau quyết định của chủ hệ thống.' },
   { name: 'session_token', runtimeRole: 'accepted-legacy', owner: BRAND_NAME, purpose: 'Tên cookie phiên cũ vẫn được đọc và xóa để không giữ phiên cũ sau khi đăng xuất.', expiry: 'Không phát hành mới; nếu còn trên trình duyệt thì tuân theo hạn phiên cũ.', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Tương thích bắt buộc cho phiên cũ; không dùng cho quảng cáo.', retention: 'Xóa khi đăng xuất; không được phát hành bởi phiên bản hiện tại.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true }, deprecation: 'Tên tương thích cũ; trình duyệt mới chỉ nhận vl360_token.', expiryDecision: 'Chưa có ngày gỡ bỏ trong runtime; chỉ gỡ đọc/xóa sau quyết định của chủ hệ thống.' },
   { name: 'vl360_trusted', runtimeRole: 'issued', owner: BRAND_NAME, purpose: 'Ghi nhớ thiết bị đã vượt qua thử thách 2FA.', expiry: '90 ngày', sameSite: 'Lax', secure: 'production-only', httpOnly: true, consentControl: 'Cookie cần thiết, chỉ tạo khi người dùng chọn ghi nhớ thiết bị.', retention: 'Xóa khi hết hạn hoặc người dùng xóa thiết bị tin cậy.', deletion: { path: '/', sameSite: 'Lax', secure: 'production-only', httpOnly: true, mechanism: 'Không có phản hồi xóa cookie riêng; xóa thiết bị sẽ thu hồi bản ghi máy chủ, cookie còn lại tự hết hạn.' } },
@@ -126,7 +126,7 @@ export const LEGAL_TERMS: LegalDoc = {
     },
     {
       heading: '3. Báo cáo và gỡ nội dung',
-      body: `Bạn có thể **báo cáo** nội dung vi phạm bằng nút Báo cáo. Thời gian xử lý phụ thuộc vào mức độ, bằng chứng và nguồn lực tại thời điểm tiếp nhận. Mọi mốc 24/48 giờ chỉ là mục tiêu dự kiến đang chờ bộ phận pháp lý phê duyệt, không phải cam kết dịch vụ.`,
+      body: `Bạn có thể **báo cáo** nội dung vi phạm bằng nút Báo cáo. Thời gian xử lý phụ thuộc vào mức độ, bằng chứng và nguồn lực tại thời điểm tiếp nhận.`,
     },
     {
       heading: '4. Nội dung từ nguồn bên thứ ba',

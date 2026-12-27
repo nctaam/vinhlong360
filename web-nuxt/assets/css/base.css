@@ -201,7 +201,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 :where(p a, li a, td a, .prose a) { min-height: auto; }
 
 /* Prevent background scroll chaining inside dialogs, sheets, and drawers (Web Interface Guidelines) */
-[role="dialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-msgs {
+[role="dialog"], [role="alertdialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-msgs, .rm-overlay, .fm-overlay, .ud-overlay {
   overscroll-behavior: contain;
 }
 
@@ -617,6 +617,11 @@ html.js .reveal { opacity: 1; transform: none; }
 body.has-journey-bar .chat-fab {
   bottom: calc(var(--bottom-dock-offset, 68px) + var(--space-4) + env(safe-area-inset-bottom, 0px));
 }
+@media (min-width: 821px) {
+  body:has(.chat-fab) .site-footer {
+    padding-bottom: calc(var(--space-10) + env(safe-area-inset-bottom));
+  }
+}
 @media (max-width: 820px) {
   /* Lift FAB cleanly above .public-bottom-nav (and .journey-bar when open) using --bottom-dock-offset. */
   .chat-fab { bottom: calc(var(--bottom-dock-offset, var(--shell-public-bottom-nav-reserved-height)) + var(--space-3)); right: calc(var(--space-4) + env(safe-area-inset-right)); }
@@ -889,7 +894,6 @@ a.thread-author:hover { color: var(--color-action); }
      track wider than the viewport instead of clipping via its own
      overflow-x:auto. Without this the whole page gains horizontal scroll. */
   .planner-picker { position: static; max-height: 400px; min-width: 0; }
-  .planner-builder { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 }
 
 /* ── Responsive: mobile + small tablet (≤820px) ── */
@@ -900,7 +904,6 @@ a.thread-author:hover { color: var(--color-action); }
   .planner-layout { grid-template-columns: 1fr; }
   /* min-width: 0 — see matching comment in the 769–1024px block above. */
   .planner-picker { position: static; max-height: 400px; min-width: 0; }
-  .planner-builder { grid-template-columns: minmax(0, 1fr); }
   .stop-card-fields { flex-direction: column; }
   .stop-time-input { width: 100%; }
   .profile-cover { margin-bottom: 50px; }

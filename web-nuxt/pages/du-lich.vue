@@ -103,6 +103,7 @@
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { TYPE_META, TOURISM_TYPES } from '~/composables/useConstants'
+import { todayInVietnam } from '~/composables/useLunar'
 import CatalogPageShell, { type CatalogActiveFilter } from '~/components/CatalogPageShell.vue'
 import PageState from '~/components/public/PageState.vue'
 
@@ -110,7 +111,7 @@ useReveal()
 const { f: pc } = usePageContent('du_lich')
 const TYPES = TOURISM_TYPES as readonly string[]
 const gridSection = ref<HTMLElement | null>(null)
-const currentMonthNumber = new Date().getMonth() + 1
+const currentMonthNumber = todayInVietnam().month
 
 const {
   qInput,

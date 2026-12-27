@@ -23,7 +23,7 @@
       <div v-if="totalSaved > 0" class="saved-tools">
         <label class="saved-search">
           <span class="sr-only">Tìm trong mục đã lưu</span>
-          <input v-model.trim="savedQuery" type="search" placeholder="Tìm trong mục đã lưu" aria-label="Tìm trong mục đã lưu" autocomplete="off" />
+          <input id="saved-search" name="saved-search" v-model.trim="savedQuery" type="search" placeholder="Tìm trong mục đã lưu" aria-label="Tìm trong mục đã lưu" autocomplete="off" />
         </label>
         <NuxtLink :to="savedMapLink" class="btn btn-secondary btn-sm">Mở bản đồ</NuxtLink>
         <p class="sr-only" role="status" aria-live="polite">
@@ -114,14 +114,10 @@
         <EmptyState
           v-if="!isLoggedIn"
           icon-name="bookmark"
-          title="Đăng nhập để xem bài viết đã lưu"
-          message="Các bài viết cộng đồng bạn lưu giữ sẽ hiển thị ở đây sau khi đăng nhập."
+          title="Bài viết đã lưu cần tài khoản"
+          message="Sử dụng nút đăng nhập ở phía trên để đồng bộ bài viết cộng đồng bạn đã lưu."
           color-recipe="tri-region-v1"
-        >
-          <template #actions>
-            <button type="button" class="btn btn-primary btn-sm" @click="openAuth()">Đăng nhập</button>
-          </template>
-        </EmptyState>
+        />
         <template v-else>
           <div v-if="postsError && !postsLoading" class="saved-inline-warning" role="status">
             Chưa thể tải bài viết đã lưu. Bạn có thể thử đồng bộ lại.
@@ -168,14 +164,10 @@
         <EmptyState
           v-if="!isLoggedIn"
           icon-name="compass"
-          title="Đăng nhập để xem lịch trình đã lưu"
-          message="Lịch trình bạn tạo sẽ được lưu trong tài khoản."
+          title="Lịch trình đã lưu cần tài khoản"
+          message="Sử dụng nút đăng nhập ở phía trên để xem và đồng bộ lịch trình của bạn."
           color-recipe="tri-region-v1"
-        >
-          <template #actions>
-            <button type="button" class="btn btn-primary btn-sm" @click="openAuth()">Đăng nhập</button>
-          </template>
-        </EmptyState>
+        />
         <template v-else>
           <div v-if="itinerariesError && !itinerariesLoading" class="saved-inline-warning" role="status">
             Chưa thể tải lịch trình. Bạn có thể thử đồng bộ lại.

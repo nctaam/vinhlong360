@@ -17,7 +17,9 @@
           <p>Dùng số điện thoại của bạn để đăng nhập hoặc tạo tài khoản mới.</p>
           <div class="form-group">
             <input
+              id="auth-phone"
               v-model="phone"
+              name="phone"
               class="input"
               :class="{ error: error && step === 'phone' }"
               :aria-invalid="!!(error && step === 'phone')"
@@ -33,7 +35,7 @@
           </div>
           <p v-if="error" id="auth-err-phone" class="form-error" role="alert">{{ error }}</p>
           <label class="consent-row">
-            <input v-model="consent" type="checkbox" class="consent-checkbox" />
+            <input id="auth-consent" v-model="consent" name="consent" type="checkbox" class="consent-checkbox" />
             <span>Tôi đồng ý với
               <NuxtLink to="/dieu-khoan-su-dung" @click="close">Điều khoản sử dụng</NuxtLink> và
               <NuxtLink to="/chinh-sach-bao-mat" @click="close">Chính sách bảo mật</NuxtLink>.
@@ -53,6 +55,7 @@
             <input
               id="reg-fullname"
               v-model="regFullName"
+              name="full_name"
               class="input"
               type="text"
               autocomplete="name"
@@ -66,6 +69,7 @@
             <input
               id="reg-dob"
               v-model="regDob"
+              name="dob"
               class="input"
               type="date"
               autocomplete="bday"
@@ -78,6 +82,7 @@
             <input
               id="reg-username"
               v-model="regUsername"
+              name="username"
               class="input"
               type="text"
               autocomplete="username"
@@ -88,7 +93,7 @@
               @blur="checkUsernameAvail"
             />
             <p v-if="usernameStatus === 'taken'" class="form-error">Tên người dùng đã được sử dụng</p>
-            <p v-else-if="usernameStatus === 'invalid'" class="form-error">Tên người dùng 3–30 ký tự, bắt đầu bằng chữ, chỉ gồm chữ/số/dấu chấm/gạch ngang</p>
+            <p v-else-if="usernameStatus === 'invalid'" class="form-error">Tên người dùng 3-30 ký tự, bắt đầu bằng chữ, chỉ gồm chữ, số, dấu chấm hoặc gạch ngang</p>
             <p v-else-if="usernameStatus === 'available'" class="form-success">Tên người dùng khả dụng</p>
           </div>
           <div class="form-group">
@@ -96,6 +101,7 @@
             <input
               id="reg-password"
               v-model="regPassword"
+              name="password"
               class="input"
               type="password"
               autocomplete="new-password"
@@ -109,6 +115,7 @@
             <input
               id="reg-password-confirm"
               v-model="regPasswordConfirm"
+              name="password_confirm"
               class="input"
               type="password"
               autocomplete="new-password"
@@ -130,7 +137,9 @@
           <p>Đăng nhập cho {{ phone }}</p>
           <div class="form-group">
             <input
+              id="auth-password"
               v-model="password"
+              name="password"
               class="input"
               :class="{ error: error && step === 'password' }"
               :aria-invalid="!!(error && step === 'password')"
@@ -158,9 +167,11 @@
           <div class="otp-input">
             <input
               v-for="i in 6"
+              :id="`auth-otp-${i}`"
               :key="i"
               :ref="el => { if (el) otpRefs[i - 1] = el as any }"
               v-model="otpDigits[i - 1]"
+              :name="`otp_${i}`"
               type="text"
               maxlength="1"
               inputmode="numeric"
@@ -188,7 +199,9 @@
           <p>Tạo mật khẩu để lần sau đăng nhập nhanh hơn (không cần OTP).</p>
           <div class="form-group">
             <input
+              id="auth-new-password"
               v-model="newPassword"
+              name="new_password"
               class="input"
               :class="{ error: error && step === 'set-password' }"
               :aria-invalid="!!(error && step === 'set-password')"
@@ -202,7 +215,9 @@
           </div>
           <div class="form-group">
             <input
+              id="auth-confirm-password"
               v-model="confirmPassword"
+              name="confirm_password"
               class="input"
               type="password"
               autocomplete="new-password"
@@ -225,7 +240,9 @@
             <p>Nhập mã 6 chữ số từ ứng dụng xác thực.</p>
             <div class="form-group">
               <input
+                id="auth-totp-code"
                 v-model="totpCode"
+                name="totp_code"
                 class="input"
                 :class="{ error: error && step === 'twofactor' }"
                 :aria-invalid="!!(error && step === 'twofactor')"
@@ -245,7 +262,9 @@
             <p>Nhập một mã khôi phục (dùng một lần).</p>
             <div class="form-group">
               <input
+                id="auth-recovery-code"
                 v-model="recoveryCode"
+                name="recovery_code"
                 class="input"
                 :class="{ error: error && step === 'twofactor' }"
                 :aria-invalid="!!(error && step === 'twofactor')"
@@ -260,7 +279,7 @@
             </div>
           </template>
           <label class="consent-row">
-            <input v-model="rememberDevice" type="checkbox" class="consent-checkbox" />
+            <input id="auth-remember-device" v-model="rememberDevice" name="remember_device" type="checkbox" class="consent-checkbox" />
             <span>Tin cậy thiết bị này trong 90 ngày</span>
           </label>
           <p v-if="error" id="auth-err-2fa" class="form-error" role="alert">{{ error }}</p>

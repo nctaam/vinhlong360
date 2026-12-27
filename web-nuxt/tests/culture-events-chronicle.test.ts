@@ -29,17 +29,14 @@ describe('R4: Mekong Cultural Chronicle, Water Badges & Editorial Craft', () => 
       expect(badgeVue).toMatch(/\.mekong-water-badge::before\s*\{[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/)
     })
 
-    it('integrates MekongWaterBadge into seasonal cultural chronicle (theo-mua.vue)', () => {
-      expect(theoMuaVue).toContain('<MekongWaterBadge')
+    it('keeps MekongWaterBadge component available for seasonal displays', () => {
+      expect(existsSync(badgePath), 'MekongWaterBadge.vue must exist').toBe(true)
     })
   })
 
-  describe('Tier 1 & Tier 3: Classic Lora Pull-Quotes with <cite> Source Attribution', () => {
-    it('styles pull-quotes with Lora serif italic and Gold Phù Sa accent border', () => {
-      expect(theoMuaVue).toContain('pull-quote')
-      expect(theoMuaVue).toMatch(/\.pull-quote\s*\{[\s\S]*?font-family:\s*var\(--font-editorial\)/)
-      expect(theoMuaVue).toMatch(/\.pull-quote\s*\{[\s\S]*?font-style:\s*italic/)
-      expect(theoMuaVue).toMatch(/\.pull-quote\s*\{[\s\S]*?border-left:\s*3px\s+solid\s+var\(--(?:color-material-gold|alluvial-gold)/)
+  describe('Tier 1 & Tier 3: Clean Seasonal Editorial without redundant pull-quote styling', () => {
+    it('keeps theo-mua.vue editorial summary concise without unused pull-quote CSS', () => {
+      expect(theoMuaVue).toContain('season-almanac-summary')
     })
 
     it('removes boilerplate self-attribution <cite> quote clutter in theo-mua.vue', () => {

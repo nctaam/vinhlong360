@@ -42,9 +42,12 @@
           <search class="search-drawer-input-wrap">
             <IconLine name="search" class="search-drawer-input-icon" aria-hidden="true" />
             <input
+              id="search-drawer-input"
               ref="inputRef"
               v-model="searchQuery"
               type="search"
+              name="q"
+              autocomplete="off"
               class="search-drawer-input"
               placeholder="Tìm địa điểm, món ngon, OCOP…"
               aria-label="Nhập từ khóa tìm kiếm"
@@ -261,10 +264,10 @@ const REGIONS = [
 
 const SEASONS = [
   { key: 'all' as const, label: 'Cả năm', icon: 'calendar' },
-  { key: 'nuoc_noi' as const, label: 'Nước nổi (T8–T11)', icon: 'droplet' },
-  { key: 'trai_cay' as const, label: 'Trái chín (T5–T7)', icon: 'fruit' },
-  { key: 'xuan_hoa' as const, label: 'Xuân hoa (T12–T2)', icon: 'sprout' },
-  { key: 'kho_nang' as const, label: 'Khô ráo (T3–T5)', icon: 'sun' },
+  { key: 'nuoc_noi' as const, label: 'Nước nổi (T8-T11)', icon: 'droplet' },
+  { key: 'trai_cay' as const, label: 'Trái chín (T5-T7)', icon: 'fruit' },
+  { key: 'xuan_hoa' as const, label: 'Xuân hoa (T12-T2)', icon: 'sprout' },
+  { key: 'kho_nang' as const, label: 'Khô ráo (T3-T5)', icon: 'sun' },
 ]
 
 const TIDE_OPTIONS = [

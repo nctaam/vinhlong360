@@ -70,6 +70,13 @@ const currentStep = computed(() => props.activeStep || (props.stopCount >= 2 ? 3
 .planner-step.done .step-label { color: var(--ink); }
 .planner-step-sep { flex: 1 1 18px; min-width: 18px; max-width: 48px; height: 2px; border-radius: var(--radius-pill, 999px); background: var(--line); }
 
+@media (max-width: 480px) {
+  .planner-steps { flex-wrap: nowrap; white-space: nowrap; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
+  .planner-steps::-webkit-scrollbar { display: none; }
+  .planner-step-btn { padding-inline: var(--space-1); gap: var(--space-1); font-size: var(--text-xs); }
+  .planner-step-sep { flex: 0 0 12px; min-width: 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .planner-step-btn,
   .planner-step-btn:active,

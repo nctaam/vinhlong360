@@ -4,12 +4,12 @@
 .search-row { display: flex; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3); border: .5px solid var(--line); border-radius: var(--radius-sheet); background: var(--bg-alt); transition: border-color .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo), background .35s var(--ease-out-expo); }
 .search-row:focus-within { border-color: var(--color-action); box-shadow: 0 0 0 3px rgba(var(--color-action-rgb), .1); background: var(--card); }
 .search-row input[type=search] { flex: 1 1 260px; padding: var(--space-3) var(--space-4); border: .5px solid transparent; border-radius: var(--radius-control); font-size: var(--text-base); background: transparent; color: var(--ink); transition: border-color .25s var(--ease-out), box-shadow .25s, background .25s; }
-.search-row input[type=search]:focus { outline: none; border-color: transparent; background: transparent; box-shadow: none; }
+.search-row input[type=search]:focus:not(:focus-visible) { outline: none; border-color: transparent; background: transparent; box-shadow: none; }
 /* a11y: keyboard users still get a visible ring on the field itself
    (mouse :focus stays clean; container :focus-within highlight is preserved) */
 .search-row input[type=search]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .search-row select { padding: var(--space-3) var(--space-4); border: .5px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--ink); transition: border-color .25s, box-shadow .25s; }
-.search-row select:focus { outline: none; border-color: transparent; box-shadow: none; }
+.search-row select:focus:not(:focus-visible) { outline: none; border-color: transparent; box-shadow: none; }
 .search-row select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .chip-row { display: flex; gap: var(--space-2); flex-wrap: wrap; flex-wrap: balance; }
 .chip { border: .5px solid var(--line); background: var(--bg-alt); color: var(--ink); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: background .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .15s var(--ease-spring); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
@@ -245,11 +245,6 @@
 @keyframes scrollRowIn {
   from { opacity: 0; transform: translateX(16px); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-.catalog-result-surface > .catalog-result-item:nth-child(n+7) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 360px;
 }
 
 /* ── Interest Nav (kham-pha page chips) ── */
@@ -1691,12 +1686,6 @@
   text-transform: uppercase;
   line-height: 1.3;
   color: var(--color-text-muted);
-}
-
-.catalog-results .grid > *:nth-child(n+9),
-.catalog-results .list-view > *:nth-child(n+9) {
-  content-visibility: auto;
-  contain-intrinsic-size: 360px 320px;
 }
 
 /* ── Server-Side Numbered Catalog Pagination + 12/24 Switcher ── */

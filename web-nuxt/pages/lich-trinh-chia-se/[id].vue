@@ -45,19 +45,8 @@ if (import.meta.server && !plan.value) {
 async function copyShareLink() {
   if (import.meta.server) return
   try {
-    const url = window.location.href
-    if (navigator?.clipboard?.writeText) {
-      await navigator.clipboard.writeText(url)
-    } else {
-      const input = document.createElement('textarea')
-      input.value = url
-      input.style.position = 'fixed'
-      input.style.opacity = '0'
-      document.body.appendChild(input)
-      input.select()
-      document.execCommand('copy')
-      document.body.removeChild(input)
-    }
+    if (!navigator?.clipboard?.writeText) return
+    await navigator.clipboard.writeText(window.location.href)
     copied.value = true
     if (copyTimer) clearTimeout(copyTimer)
     copyTimer = setTimeout(() => {
@@ -150,7 +139,7 @@ useHead({
       <PlannerRiverTransitWarning v-if="plan.stops?.length" :stops="plan.stops" />
 
       <ol class="sp-stops">
-        <li v-for="(s, i) in plan.stops" :key="i" class="sp-stop">
+        <li v-for="(s, i) in plan.stops" :key="s.id || s.entityId || `${s.name || 'stop'}-${i}`" class="sp-stop">
           <span class="sp-num" aria-hidden="true">{{ Number(i) + 1 }}</span>
           <div class="sp-stop-body">
             <div class="sp-stop-head">
@@ -237,7 +226,7 @@ useHead({
   font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-caps);
-  color: var(--mangthit-600, var(--muted));
+  color: var(--color-brand);
   margin-bottom: var(--space-2);
 }
 .sp-title {
@@ -293,7 +282,7 @@ useHead({
   min-height: 44px;
   border-radius: 0;
   background: transparent;
-  color: var(--mangthit-600);
+  color: var(--color-brand);
   display: flex;
   align-items: baseline;
   justify-content: flex-start;
@@ -322,6 +311,9 @@ useHead({
   gap: var(--space-2);
 }
 .sp-stop-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-editorial);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
@@ -345,15 +337,15 @@ useHead({
   gap: 4px;
   font-size: var(--text-2xs);
   font-weight: var(--weight-semibold);
-  color: var(--mangthit-600);
-  background: color-mix(in srgb, var(--mangthit-600) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--mangthit-600) 25%, transparent);
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 25%, transparent);
   border-radius: var(--radius-pill, 999px);
   padding: 1px var(--space-2);
 }
 .dark .sp-mangthit-badge {
-  background: color-mix(in srgb, var(--mangthit-600) 16%, transparent);
-  border-color: color-mix(in srgb, var(--mangthit-600) 35%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 16%, transparent);
+  border-color: color-mix(in srgb, var(--color-brand) 35%, transparent);
 }
 .sp-stop-meta {
   display: flex;
@@ -377,7 +369,7 @@ useHead({
   background: transparent;
   padding: var(--space-1) 0 var(--space-1) var(--space-3);
   border-radius: 0;
-  border-inline-start: 2px solid var(--mangthit-500, var(--line));
+  border-inline-start: 2px solid var(--color-action);
 }
 .sp-actions {
   display: flex;

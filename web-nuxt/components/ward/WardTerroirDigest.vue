@@ -14,9 +14,9 @@
       </p>
     </header>
 
-    <div class="ward-terroir-digest__grid">
+    <div class="ward-terroir-digest__grid" :class="{ 'ward-terroir-digest__grid--two': !terroirSpecs.length }">
       <!-- Cột 1: Đặc sản và OCOP -->
-      <article class="ward-terroir-digest__card ward-terroir-digest__card--ocop">
+      <article v-if="terroirSpecs.length" class="ward-terroir-digest__card ward-terroir-digest__card--ocop">
         <div class="ward-terroir-digest__card-head">
           <span class="ward-terroir-digest__card-icon" aria-hidden="true">
             <IconLine name="award" />
@@ -265,7 +265,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         title: 'Cam sành Trà Ôn',
         desc: 'Cam sành trồng ven sông Măng Thít và vùng Trà Ôn cũ, tép mọng nước ngọt thanh.',
         badge: 'OCOP',
-        season: 'Tháng 10 – Giêng âm lịch',
+        season: 'Tháng 10–Giêng âm lịch',
       },
       {
         title: 'Dưa lưới và chuối xiêm hữu cơ',
@@ -281,7 +281,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         title: 'Bưởi Năm Roi Hoàng Gia',
         desc: 'Tép vàng tươi, ráo nước không hạt, vị chua ngọt trồng tại vùng chuyên canh sông Hậu.',
         badge: 'Chỉ dẫn PGI',
-        season: 'Rộ tháng 8 – Chạp (Tết)',
+        season: 'Rộ tháng 8–Chạp (Tết)',
       },
       {
         title: 'Tàu hũ ky làng nghề Mỹ Hòa',
@@ -308,7 +308,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
         title: 'Chôm chôm Bình Hòa Phước',
         desc: 'Chôm chôm nhãn giòn ráo tróc cơm, chôm chôm Java chín đỏ vườn cây miệt cù lao An Bình.',
         badge: 'OCOP 4 sao',
-        season: 'Rộ tháng 5 – 7 âm lịch',
+        season: 'Rộ tháng 5–7 âm lịch',
       },
       {
         title: 'Nhãn xuồng cơm vàng Cù lao',
@@ -349,8 +349,8 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       {
         title: 'Khoai lang tím Nhật Bình Tân',
         desc: 'Củ khoai ruột tím thẫm giàu tinh bột, xuất khẩu nhiều thị trường và được bảo hộ chỉ dẫn địa lý.',
-        badge: 'Chỉ dẫn PGI',
-        season: 'Thu hoạch tháng 11 – 3',
+        badge: 'Chỉ dẫn địa lý',
+        season: 'Thu hoạch tháng 11–3',
       },
       {
         title: 'Hành lá và rau màu chuyên canh',
@@ -431,7 +431,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       {
         title: 'Bưởi da xanh và trái cây miệt vườn',
         desc: 'Vườn cây ăn trái quanh năm dọc sông Tiền và sông Hàm Luông với bưởi da xanh, chôm chôm, sầu riêng.',
-        badge: 'Chỉ dẫn PGI',
+        badge: 'Chỉ dẫn địa lý',
       },
       {
         title: 'Bánh tráng Mỹ Lồng và bánh phồng Sơn Đốc',
@@ -446,11 +446,11 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
       {
         title: 'Dừa sáp Cầu Kè',
         desc: 'Giống dừa đặc sản cơm dày dẻo béo hiếm có, chế biến sinh tố, kem và mứt dừa sáp.',
-        badge: 'Chỉ dẫn PGI',
+        badge: 'Chỉ dẫn địa lý',
       },
       {
         title: 'Bánh tét Trà Cuôn và bún nước lèo',
-        desc: 'Ẩm thực kết hợp Kinh – Khmer – Hoa đặc trưng của khu vực Trà Vinh cũ.',
+        desc: 'Ẩm thực kết hợp Kinh, Khmer, Hoa đặc trưng của khu vực Trà Vinh cũ.',
         badge: 'Đặc sản',
       },
       {
@@ -461,23 +461,7 @@ const terroirSpecs = computed<TerroirSpec[]>(() => {
     ]
   }
 
-  return [
-    {
-      title: 'Bánh tét 3 màu nghệ nhân',
-      desc: 'Nếp dẻo thơm quyện lá cẩm tím, lá dứa xanh và nhân đậu xanh thịt mỡ béo vừa.',
-      badge: 'OCOP',
-    },
-    {
-      title: 'Kẹo thèo lèo truyền thống',
-      desc: 'Kẹo đậu phộng giòn tan bọc mè rang bùi béo, món quà quê ký ức phố thị Vĩnh Long.',
-      badge: 'Đặc sản',
-    },
-    {
-      title: 'Cá tai tượng chiên xù miệt vườn',
-      desc: 'Vảy cá giòn tan cuốn bánh tráng rau rừng chấm nước mắm me quen thuộc ở vùng sông nước.',
-      badge: 'Ẩm thực',
-    },
-  ]
+  return []
 })
 
 interface TransitGuide {
@@ -546,7 +530,7 @@ const transitGuide = computed<TransitGuide>(() => {
     return {
       kicker: 'Dải Cù Lao Xứ Dừa',
       detail:
-        'Mạng lưới giao thông kết nối qua trục Quốc lộ 60, Quốc lộ 57B, Quốc lộ 57C và hệ thống cầu – bến đò vượt sông Tiền, Hàm Luông, Cổ Chiên. Thuận tiện di chuyển bằng ô tô, xe máy và thuyền du lịch sinh thái rạch dừa nước.',
+        'Mạng lưới giao thông kết nối qua trục Quốc lộ 60, Quốc lộ 57B, Quốc lộ 57C và hệ thống cầu, bến đò vượt sông Tiền, Hàm Luông, Cổ Chiên. Thuận tiện di chuyển bằng ô tô, xe máy và thuyền du lịch sinh thái rạch dừa nước.',
       vehicle: 'Ô tô · Xe máy · Đò chèo rạch dừa',
       tide: 'Theo dõi con nước sông Hàm Luông',
     }
@@ -554,9 +538,9 @@ const transitGuide = computed<TransitGuide>(() => {
 
   if (area === 'tra-vinh') {
     return {
-      kicker: 'Hành Lang Cổ Chiên – Cung Hầu',
+      kicker: 'Hành Lang Cổ Chiên, Cung Hầu',
       detail:
-        'Kết nối thông suốt qua Quốc lộ 53, Quốc lộ 54 và Quốc lộ 60 giữa hai nhánh sông Cổ Chiên – Cung Hầu hướng ra biển Đông. Đường rợp bóng cây cổ thụ trăm năm, thuận lợi cho cả ô tô đoàn và xe máy khám phá quần thể chùa Khmer.',
+        'Kết nối thông suốt qua Quốc lộ 53, Quốc lộ 54 và Quốc lộ 60 giữa hai nhánh sông Cổ Chiên và Cung Hầu hướng ra biển Đông. Đường rợp bóng cây cổ thụ trăm năm, thuận lợi cho cả ô tô đoàn và xe máy khám phá quần thể chùa Khmer.',
       vehicle: 'Ô tô · Xe máy · Xe đạp dưới tán cổ thụ',
       tide: 'Gió biển và thủy triều cửa sông',
     }
@@ -623,6 +607,9 @@ const transitGuide = computed<TransitGuide>(() => {
 @media (min-width: 840px) {
   .ward-terroir-digest__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .ward-terroir-digest__grid--two {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

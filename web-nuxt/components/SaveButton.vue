@@ -86,10 +86,10 @@ function onToggle() {
 
 .save-btn--subtle {
   position: relative;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border-radius: var(--radius-pill);
   background: rgba(var(--nocturne-ink-rgb), 0.36);
@@ -100,17 +100,6 @@ function onToggle() {
   transition: opacity 180ms var(--ease-ui, var(--ease-out)),
               background-color 180ms var(--ease-ui, var(--ease-out)),
               transform 180ms var(--ease-ui, var(--ease-out));
-}
-.save-btn--subtle::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 44px;
-  min-height: 44px;
-  width: 100%;
-  height: 100%;
 }
 @media (hover: hover) and (pointer: fine) {
   .save-btn--subtle {

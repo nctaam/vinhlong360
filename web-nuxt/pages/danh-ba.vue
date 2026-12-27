@@ -275,7 +275,7 @@
       </EmptyState>
 
       <!-- Region quick-picks -->
-      <section v-if="!placesError" class="block">
+      <div v-if="!placesError" class="dir-panel-section">
         <div class="section-head">
           <h3>Địa bàn tỉnh {{ PROVINCE_CONFIG.identity.provinceName }}</h3>
         </div>
@@ -292,28 +292,56 @@
             <span class="quick-pick-count">{{ g.wards.length }} xã, phường</span>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- Ward picker -->
-      <section ref="wardSection" class="block">
-        <label class="ward-pick">
-          <span class="control-label">Chọn xã, phường ({{ PROVINCE_CONFIG.identity.wardCount }} xã, phường toàn tỉnh):</span>
-          <select v-model="wardId" aria-label="Chọn xã, phường">
-            <option value="">Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường</option>
-            <optgroup v-for="g in filteredGroups" :key="g.area" :label="`${PROVINCE_CONFIG.identity.provinceFullName} - ${g.label}`">
-              <option v-for="w in g.wards" :key="w.id" :value="w.id">{{ w.name }}</option>
-            </optgroup>
-          </select>
-        </label>
+      <!-- Ward picker & searchable directory grid -->
+      <div ref="wardSection" class="dir-panel-section">
+        <div class="ward-controls-grid">
+          <label for="dir-ward-search" class="ward-pick">
+            <span class="control-label">Tìm nhanh xã, phường:</span>
+            <input
+              id="dir-ward-search"
+              v-model="wardSearchQuery"
+              name="ward_search"
+              type="search"
+              enterkeyhint="search"
+              placeholder="Nhập tên xã hoặc phường…"
+              aria-label="Tìm nhanh xã, phường"
+            />
+          </label>
+          <label for="dir-ward-select" class="ward-pick">
+            <span class="control-label">Chọn xã, phường ({{ PROVINCE_CONFIG.identity.wardCount }} xã, phường toàn tỉnh):</span>
+            <select id="dir-ward-select" v-model="wardId" name="ward" aria-label="Chọn xã, phường">
+              <option value="">Chọn trong {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường</option>
+              <optgroup v-for="g in filteredGroups" :key="g.area" :label="`${PROVINCE_CONFIG.identity.provinceFullName} - ${g.label}`">
+                <option v-for="w in g.wards" :key="w.id" :value="w.id">{{ w.name }}</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
         <p class="ward-caveat">Sau sáp nhập, toàn bộ {{ PROVINCE_CONFIG.identity.wardCount }} xã, phường thuộc 1 tỉnh {{ PROVINCE_CONFIG.identity.provinceName }} thống nhất, thông tin đang được cập nhật liên tục từ cổng hành chính chính thống.</p>
-      </section>
+      </div>
 
       <p class="sr-only" role="status" aria-live="polite">{{ statusAnnouncement }}</p>
 
-      <div v-if="!wardId" class="empty-hint" aria-label="Chọn một xã/phường">
-        <span class="empty-hint-icon" aria-hidden="true"><IconLine name="building" /></span>
-        <h3 class="empty-hint-title">Chọn một xã, phường</h3>
-        <p>Chọn khu vực rồi chọn xã, phường ở trên để xem danh bạ cơ quan hành chính.</p>
+      <div v-if="!wardId" class="ward-directory-browse" aria-label="Chọn một xã/phường">
+        <div class="ward-directory-browse-head">
+          <h3 class="empty-hint-title">Danh sách {{ filteredWardItems.length }} xã, phường</h3>
+          <p>Chọn một xã, phường bên dưới để xem danh bạ cơ quan hành chính hoặc mở trang thông tin đầy đủ.</p>
+        </div>
+        <ul v-if="filteredWardItems.length" class="ward-grid-list">
+          <li v-for="w in filteredWardItems" :key="w.id" class="ward-grid-item">
+            <button type="button" class="ward-grid-btn" @click="wardId = w.id">
+              <span>{{ w.name }}</span>
+              <IconLine name="chevron-right" aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+        <div v-else class="empty-hint">
+          <span class="empty-hint-icon" aria-hidden="true"><IconLine name="search" /></span>
+          <h3 class="empty-hint-title">Không tìm thấy xã, phường phù hợp</h3>
+          <p>Thử từ khóa khác hoặc xóa bộ lọc tìm kiếm.</p>
+        </div>
       </div>
       <template v-else>
         <p class="ward-hub-link">
@@ -382,7 +410,7 @@ useReveal()
 const { f: pc } = usePageContent('danh_ba')
 const { show: showToast } = useToast()
 
-const ADMIN_LEVELS = ['phuong', 'xa']  // danh bạ chỉ xã/phường, KHÔNG gộp cấp tỉnh
+const ADMIN_LEVELS = ['phuong', 'xa']  // danh bạ chỉ xã, phường, KHÔNG gộp cấp tỉnh
 const route = useRoute()
 
 const placesAsyncData = useAsyncData('dir-places', () => apiFetch<Entity[]>('/api/places'))
@@ -394,11 +422,8 @@ const areaFromQuery = computed(() => {
 })
 
 const selectedArea = ref(areaFromQuery.value)
+const wardSearchQuery = ref('')
 const wardSection = ref<HTMLElement | null>(null)
-
-watch(selectedArea, () => {
-  nextTick(() => wardSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-})
 
 const wardGroups = computed(() => {
   const grouped: Record<string, Entity[]> = {}
@@ -423,6 +448,13 @@ const wardGroups = computed(() => {
 const filteredGroups = computed(() => {
   if (!selectedArea.value) return wardGroups.value
   return wardGroups.value.filter(g => g.area === selectedArea.value)
+})
+
+const filteredWardItems = computed(() => {
+  const needle = wardSearchQuery.value.trim().toLocaleLowerCase('vi-VN')
+  const items = filteredGroups.value.flatMap(g => g.wards)
+  if (!needle) return items
+  return items.filter(w => String(w.name || '').toLocaleLowerCase('vi-VN').includes(needle))
 })
 
 const totalWards = computed(() => wardGroups.value.reduce((sum, g) => sum + g.wards.length, 0))
@@ -502,15 +534,33 @@ const HOTLINE_ICONS: Record<string, string> = {
   'rescue-tourism': 'compass',
 }
 
-const emergencyHotlines: EmergencyHotline[] = PROVINCE_EMERGENCY_HOTLINES.map(item => ({
-  id: item.id,
-  name: item.name,
-  phone: item.phone,
-  desc: item.service_scope,
-  badge: item.badge,
-  icon: HOTLINE_ICONS[item.id] || 'phone',
-  priority: Boolean(item.priority),
-}))
+const NATIONAL_EMERGENCY_PHONES = new Set(['113', '114', '115'])
+
+const verifiedNationalFromConfig: EmergencyHotline[] = PROVINCE_EMERGENCY_HOTLINES
+  .filter(item => NATIONAL_EMERGENCY_PHONES.has(item.phone.replace(/\s+/g, '')))
+  .map(item => ({
+    id: item.id,
+    name: item.name,
+    phone: item.phone,
+    desc: item.service_scope,
+    badge: item.badge,
+    icon: HOTLINE_ICONS[item.id] || 'phone',
+    priority: Boolean(item.priority),
+  }))
+
+const has114 = verifiedNationalFromConfig.some(item => item.phone.replace(/\s+/g, '') === '114')
+const emergencyHotlines: EmergencyHotline[] = [
+  ...verifiedNationalFromConfig,
+  ...(!has114 ? [{
+    id: 'rescue-fire',
+    name: 'Cứu hỏa và cứu nạn, cứu hộ quốc gia',
+    phone: '114',
+    desc: 'Tổng đài báo cháy, nổ và yêu cầu cứu nạn, cứu hộ khẩn cấp toàn quốc 24/7.',
+    badge: 'Khẩn cấp 114',
+    icon: 'shield',
+    priority: true,
+  }] : []),
+]
 
 const priorityHotlines = computed(() => emergencyHotlines.filter(item => item.priority))
 const secondaryHotlines = computed(() => emergencyHotlines.filter(item => !item.priority))
@@ -640,13 +690,38 @@ useHead(() => ({
 <style scoped>
 /* DESIGN.md v8.0 Editorial Directory — unboxed hairlines, Lora headings, single accent */
 .dir-page { max-width: var(--maxw); margin-inline: auto; }
+.dir-page :deep(.catalog-head) { padding-inline: 0; }
+.dir-panel-section { margin-block-end: var(--space-5); }
+.ward-controls-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+@media (min-width: 720px) {
+  .ward-controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ward-directory-browse { padding-block: var(--space-3) var(--space-2); border-block-start: 1px solid var(--color-border); }
+.ward-directory-browse-head { margin-block-end: var(--space-3); }
+.ward-directory-browse-head p { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.ward-grid-list {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-2);
+}
+.ward-grid-btn {
+  width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3);
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text);
+  font-size: var(--text-sm); text-align: left; cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-ui), color var(--duration-fast) var(--ease-ui);
+}
+.ward-grid-btn:hover { border-color: var(--color-action); color: var(--color-action); }
+.ward-grid-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .empty-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-4); color: var(--color-text-muted); text-align: center; border-block: 1px solid var(--color-border); }
 .empty-hint-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: var(--color-action); font-size: 1.5rem; }
 .empty-hint-title { margin: 0; font-family: var(--font-editorial); font-size: var(--text-lg); font-weight: 500; line-height: 1.3; color: var(--color-text); }
 .empty-hint p { margin: 0; font-size: var(--text-sm); max-width: 38ch; }
-.ward-pick { display: flex; flex-direction: column; gap: var(--space-2); max-width: 420px; padding: var(--space-3) 0; border-block: 1px solid var(--color-border); }
+.ward-pick { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-block: 1px solid var(--color-border); }
 .ward-pick .control-label { font-weight: var(--weight-semibold); }
+.ward-pick input[type="search"],
 .ward-pick select { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); font-size: 1rem; min-height: 44px; background: var(--color-surface); color: var(--color-text); }
+.ward-pick input[type="search"]:focus-visible,
 .ward-pick select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-action); }
 .ward-caveat { margin: var(--space-2) 0 0; max-width: 60ch; font-size: var(--text-xs); color: var(--color-text-muted); line-height: var(--leading-relaxed); }
 
@@ -690,7 +765,7 @@ useHead(() => ({
 .dir-emergency-card-desc { margin: 2px 0 0; font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.35; }
 .dir-emergency-call {
   display: inline-flex; align-items: center; justify-content: flex-end; flex-shrink: 0;
-  min-height: 44px; padding: var(--space-1) var(--space-2);
+  min-width: 44px; min-height: 44px; padding: var(--space-1) var(--space-2);
   font-size: var(--text-base); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
   white-space: nowrap; color: var(--color-action); text-decoration: none; border-radius: var(--radius-control);
 }

@@ -84,7 +84,7 @@ describe("Mốc 103: UI/UX Ergonomics, WCAG 2.2 Touch Targets & EmptyState Gover
   it("assets/css/detail.css chừa khoảng đệm đáy trên desktop, bỏ cắt aspect-ratio mobile và rút gọn .dc-photo-credit một dòng", () => {
     const detailCss = readFileSync(resolve(root, "assets/css/detail.css"), "utf8")
     expect(detailCss).toMatch(/\.has-cover-img\s+\.dc-inner\s*\{\s*padding:\s*var\(--space-10\)\s+var\(--space-5\)\s+calc\(56px \+ var\(--space-6\)\)/)
-    expect(detailCss).toMatch(/@media\s*\(max-width:\s*768px\)\s*\{[\s\S]*?\.detail-cover\.has-cover-img\s*\{[\s\S]*?aspect-ratio:\s*auto;/)
+    expect(detailCss).toMatch(/@media\s*\(max-width:\s*768px\)\s*\{[\s\S]*?\.detail-cover\.has-cover-img\s*\{[\s\S]*?aspect-ratio:\s*4\s*\/\s*3;/)
     expect(detailCss).toMatch(/\.detail-cover\s+\.dc-photo-credit\s+span\s*\{[\s\S]*?text-overflow:\s*ellipsis;[\s\S]*?white-space:\s*nowrap;/)
   })
 

@@ -328,12 +328,12 @@ describe('the three pages', () => {
     expect(source).not.toMatch(/route\.query\.(revision|name)/)
   })
 
-  it('passes structured correction problems through to the draft form', () => {
+  it('passes structured correction problems through to the draft form without leaking internal field paths', () => {
     const source = page('sua-thong-tin.vue')
     expect(source).toContain('CorrectionProblemError')
     expect(source).not.toContain('problem.correlation_id')
     expect(source).toContain(':server-problem="problem"')
-    expect(source).toContain('problem.field')
+    expect(source).not.toContain('{{ problem.field }}')
   })
 
   it('renders a structured server problem without discarding the draft', () => {
@@ -352,7 +352,7 @@ describe('the three pages', () => {
       },
     })
 
-    expect(form.get('[data-role="server-error"]').text()).toContain('invalid_request')
+    expect(form.get('[data-role="server-error"]').text()).not.toContain('invalid_request')
     expect(form.get('[data-role="server-error"]').text()).toContain('reportedValueKnown')
     expect(form.get('[data-role="server-error"]').text()).not.toContain('corr-page-1')
     expect(form.get('[data-role="server-error"] a').attributes('href')).toBe('#item-0-reported-known')

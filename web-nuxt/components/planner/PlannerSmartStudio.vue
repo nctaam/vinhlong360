@@ -21,16 +21,16 @@
       </div>
 
       <div class="studio-bar">
-        <label v-for="sel in MAIN_SELECTORS" :key="sel.key" class="ps-col ps-g2">
+        <label v-for="sel in MAIN_SELECTORS" :key="sel.key" :for="`smart-opt-${sel.key}`" class="ps-col ps-g2">
           <span class="ps-cap">{{ sel.label }}</span>
-          <select v-model="options[sel.key]" class="input">
+          <select :id="`smart-opt-${sel.key}`" v-model="options[sel.key]" :name="sel.key" :aria-label="sel.label" class="input">
             <option v-for="o in sel.opts" :key="o[0]" :value="o[0]">{{ o[1] }}</option>
           </select>
         </label>
 
-        <label class="ps-col ps-g2">
+        <label for="smart-opt-hub" class="ps-col ps-g2">
           <span class="ps-cap">Xuất phát từ</span>
-          <select v-model="options.hubId" class="input">
+          <select id="smart-opt-hub" v-model="options.hubId" name="hubId" aria-label="Xuất phát từ" class="input">
             <option v-for="h in hubs" :key="h.id" :value="h.id">{{ h.label }}</option>
           </select>
         </label>
@@ -56,34 +56,34 @@
 
         <div v-if="advancedOpen" class="adv-panel">
           <div class="adv-grid">
-            <label v-for="sel in ADV_SELECTORS" :key="sel.key" class="ps-col ps-g2">
+            <label v-for="sel in ADV_SELECTORS" :key="sel.key" :for="`smart-adv-${sel.key}`" class="ps-col ps-g2">
               <span class="ps-cap">{{ sel.label }}</span>
-              <select v-model="options[sel.key]" class="input">
+              <select :id="`smart-adv-${sel.key}`" v-model="options[sel.key]" :name="sel.key" :aria-label="sel.label" class="input">
                 <option v-for="o in sel.opts" :key="o[0]" :value="o[0]">{{ o[1] }}</option>
               </select>
             </label>
-            <label class="ps-col ps-g2">
+            <label for="smart-adv-travel-date" class="ps-col ps-g2">
               <span class="ps-cap">Ngày dự kiến</span>
-              <input v-model="options.travelDate" type="date" class="input" />
+              <input id="smart-adv-travel-date" v-model="options.travelDate" name="travelDate" aria-label="Ngày dự kiến" type="date" class="input" />
             </label>
-            <label class="ps-col ps-g2">
+            <label for="smart-adv-guests" class="ps-col ps-g2">
               <span class="ps-cap">Số khách</span>
-              <select v-model.number="options.guests" class="input">
+              <select id="smart-adv-guests" v-model.number="options.guests" name="guests" aria-label="Số khách" class="input">
                 <option v-for="g in [1, 2, 4, 6, 8, 10]" :key="g" :value="g">{{ g }} khách</option>
               </select>
             </label>
-            <label v-if="options.duration === 'two_days' || options.duration === 'three_days'" class="ps-col ps-g2">
+            <label v-if="options.duration === 'two_days' || options.duration === 'three_days'" for="smart-adv-lodging" class="ps-col ps-g2">
               <span class="ps-cap">Nghỉ đêm</span>
-              <select v-model="options.lodgingId" class="input">
+              <select id="smart-adv-lodging" v-model="options.lodgingId" name="lodgingId" aria-label="Nghỉ đêm" class="input">
                 <option value="">Tự túc / Chưa chọn</option>
                 <option v-for="l in lodgingOptions" :key="l.id" :value="l.id">{{ l.name }}</option>
               </select>
             </label>
           </div>
           <div class="ps-row ps-top ps-mt ps-checks">
-            <label><input v-model="options.roundTrip" type="checkbox" /> <span>Khứ hồi về điểm xuất phát</span></label>
-            <label><input v-model="options.vegetarianOnly" type="checkbox" /> <span>Ưu tiên món chay</span></label>
-            <label><input v-model="options.familyFriendly" type="checkbox" /> <span>Nhóm gia đình (lớn tuổi / bé nhỏ)</span></label>
+            <label for="smart-adv-roundtrip"><input id="smart-adv-roundtrip" v-model="options.roundTrip" name="roundTrip" type="checkbox" /> <span>Khứ hồi về điểm xuất phát</span></label>
+            <label for="smart-adv-vegetarian"><input id="smart-adv-vegetarian" v-model="options.vegetarianOnly" name="vegetarianOnly" type="checkbox" /> <span>Ưu tiên món chay</span></label>
+            <label for="smart-adv-family"><input id="smart-adv-family" v-model="options.familyFriendly" name="familyFriendly" type="checkbox" /> <span>Nhóm gia đình (lớn tuổi / bé nhỏ)</span></label>
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@
     <!-- Output header & actions (title row separated above action bar to prevent truncation) -->
     <div class="ps-col ps-output-head">
       <div class="ps-row ps-title-group">
-        <input v-model="planTitle" type="text" class="input ps-serif ps-title-in" aria-label="Tiêu đề lịch trình" />
+        <input id="smart-plan-title" v-model="planTitle" name="planTitle" type="text" class="input ps-serif ps-title-in" aria-label="Tiêu đề lịch trình" />
         <div class="ps-row">
           <span class="ps-chip">{{ stops.length }} điểm dừng · ~{{ totalDistanceKm }} km</span>
           <span class="ps-chip">
@@ -188,7 +188,7 @@
               <IconLine :name="act[0]" aria-hidden="true" /> {{ act[1] }}
             </button>
           </div>
-          <input ref="importFileEl" type="file" accept="application/json,.json" class="sr-only" aria-label="Nhập tệp lịch trình (.json)" @change="onImportFile" />
+          <input id="smart-import-json" ref="importFileEl" name="importJson" type="file" accept="application/json,.json" class="sr-only" aria-label="Nhập tệp lịch trình (.json)" @change="onImportFile" />
         </div>
       </div>
     </div>

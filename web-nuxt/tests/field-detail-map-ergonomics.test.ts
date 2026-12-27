@@ -113,7 +113,7 @@ describe('Milestone 137: Field Discovery, Map Ergonomics & Local Terroir Digest'
       expect(wrapper.find('.ward-terroir-digest__stamp').exists()).toBe(false)
       expect(wrapper.text()).toContain('Thông tin địa phương')
       expect(wrapper.text()).toContain('Chôm chôm Bình Hòa Phước')
-      expect(wrapper.text()).toContain('Rộ tháng 5 – 7 âm lịch')
+      expect(wrapper.text()).toContain('Rộ tháng 5–7 âm lịch')
     })
 
     it('enforces telemetry contract with outcome="navigation" on phone actions', async () => {

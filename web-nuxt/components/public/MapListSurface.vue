@@ -163,6 +163,9 @@ const pendingViewport = ref<MapViewport | null>(props.viewportPending && props.v
   : null)
 const rowElements = new Map<string, HTMLElement>()
 const markers = new Map<string, { marker: { remove: () => void }; element: HTMLButtonElement }>()
+const clusterMarkers: Array<{ remove: () => void }> = []
+const CLUSTER_ZOOM_THRESHOLD = 12
+const CLUSTER_CELL_PX = 56
 const { createMap } = useNDAMap()
 let map: any = null
 let maplibregl: any = null
@@ -275,14 +278,22 @@ function clearMarkers() {
   markerSyncToken += 1
   for (const entry of markers.values()) entry.marker.remove()
   markers.clear()
+  while (clusterMarkers.length) clusterMarkers.pop()?.remove()
 }
 
-function syncMarkerSelection() {
-  for (const [id, entry] of markers) {
-    const selected = id === props.selectedId
-    entry.element.classList.toggle('is-selected', selected)
-    entry.element.setAttribute('aria-pressed', String(selected))
-  }
+function createSingleMarker(result: MapListResult, coordinates: [number, number]) {
+  const element = document.createElement('button')
+  element.type = 'button'
+  element.className = 'map-locator-marker'
+  element.dataset.resultId = result.id
+  element.dataset.resultRole = 'marker'
+  element.dataset.materialAccent = resolveRegionalAccent(result.type)
+  element.setAttribute('aria-label', `Chọn ${result.name}`)
+  element.addEventListener('click', () => selectFromMarker(result, coordinates))
+  const marker = new maplibregl.Marker({ element, anchor: 'bottom' })
+    .setLngLat([coordinates[1], coordinates[0]])
+    .addTo(map)
+  markers.set(result.id, { marker, element })
 }
 
 async function syncMarkers() {
@@ -290,21 +301,54 @@ async function syncMarkers() {
   clearMarkers()
   const token = markerSyncToken
   const items = mappableResults.value
+  const zoom = typeof map.getZoom === 'function' ? Number(map.getZoom()) : 12
+  const canCluster = items.length > 36 && Number.isFinite(zoom) && zoom < CLUSTER_ZOOM_THRESHOLD && typeof map.project === 'function'
+
+  if (canCluster) {
+    const cells = new Map<string, Array<{ result: MapListResult; coordinates: [number, number] }>>()
+    for (const item of items) {
+      if (item.result.id === props.selectedId) {
+        createSingleMarker(item.result, item.coordinates)
+        continue
+      }
+      const pt = map.project([item.coordinates[1], item.coordinates[0]])
+      const key = `${Math.floor(pt.x / CLUSTER_CELL_PX)}:${Math.floor(pt.y / CLUSTER_CELL_PX)}`
+      const bucket = cells.get(key)
+      if (bucket) bucket.push(item)
+      else cells.set(key, [item])
+    }
+    for (const bucket of cells.values()) {
+      if (!active || token !== markerSyncToken) return
+      if (bucket.length === 1) {
+        createSingleMarker(bucket[0]!.result, bucket[0]!.coordinates)
+        continue
+      }
+      const avgLat = bucket.reduce((sum, i) => sum + i.coordinates[0], 0) / bucket.length
+      const avgLng = bucket.reduce((sum, i) => sum + i.coordinates[1], 0) / bucket.length
+      const el = document.createElement('button')
+      el.type = 'button'
+      el.className = 'map-cluster-marker'
+      el.textContent = String(bucket.length)
+      el.setAttribute('aria-label', `Cụm ${bucket.length} địa điểm, nhấn để phóng to`)
+      el.addEventListener('click', () => {
+        if (!map) return
+        const targetZoom = Math.min(16, (Number(map.getZoom?.()) || zoom) + 2)
+        if (typeof map.easeTo === 'function') map.easeTo({ center: [avgLng, avgLat], zoom: targetZoom, duration: 240 })
+        else map.jumpTo?.({ center: [avgLng, avgLat], zoom: targetZoom })
+      })
+      const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+        .setLngLat([avgLng, avgLat])
+        .addTo(map)
+      clusterMarkers.push(marker)
+    }
+    syncMarkerSelection()
+    return
+  }
+
   for (let i = 0; i < items.length; i += 1) {
     if (!active || token !== markerSyncToken) return
     const { result, coordinates } = items[i]!
-    const element = document.createElement('button')
-    element.type = 'button'
-    element.className = 'map-locator-marker'
-    element.dataset.resultId = result.id
-    element.dataset.resultRole = 'marker'
-    element.dataset.materialAccent = resolveRegionalAccent(result.type)
-    element.setAttribute('aria-label', `Chọn ${result.name}`)
-    element.addEventListener('click', () => selectFromMarker(result, coordinates))
-    const marker = new maplibregl.Marker({ element, anchor: 'bottom' })
-      .setLngLat([coordinates[1], coordinates[0]])
-      .addTo(map)
-    markers.set(result.id, { marker, element })
+    createSingleMarker(result, coordinates)
     if ((i + 1) % MARKER_YIELD_BATCH === 0 && i + 1 < items.length) {
       await yieldToMain()
     }
@@ -326,6 +370,14 @@ function sameViewport(left?: MapViewport, right?: MapViewport) {
   return left.zoom === right.zoom && left.center[0] === right.center[0] && left.center[1] === right.center[1]
 }
 
+function syncMarkerSelection() {
+  for (const [id, entry] of markers) {
+    const selected = id === props.selectedId
+    entry.element.classList.toggle('is-selected', selected)
+    entry.element.setAttribute('aria-pressed', String(selected))
+  }
+}
+
 function onViewportChange() {
   if (suppressNextMoveEnd) {
     suppressNextMoveEnd = false
@@ -335,6 +387,7 @@ function onViewportChange() {
   if (!viewport) return
   lastMapViewport = viewport
   pendingViewport.value = viewport
+  if (mappableResults.value.length > 36) void syncMarkers()
   emit('viewport-change', viewport)
 }
 
@@ -457,6 +510,32 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.map-result-row__title,
+.map-result-row__address {
+  font-family: var(--font-sans);
+}
+:deep(.map-cluster-marker) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill, 999px);
+  border: 2px solid var(--color-canvas);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+:deep(.map-cluster-marker:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 @media (min-width: 761px) {
   .map-list-surface__toolbar--mobile-only,
   .map-list-surface__toggle {

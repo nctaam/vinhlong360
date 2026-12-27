@@ -53,7 +53,7 @@
         </div>
 
         <div class="chat-panel-input">
-          <input v-model="inputText" :placeholder="chatPlaceholder" aria-label="Nhập câu hỏi" enterkeyhint="send" :disabled="streaming" maxlength="500" @keyup.enter="sendMessage(inputText)" />
+          <input id="chat-widget-input" name="chat_message" autocomplete="off" v-model="inputText" :placeholder="chatPlaceholder" aria-label="Nhập câu hỏi" enterkeyhint="send" :disabled="streaming" maxlength="500" @keyup.enter="sendMessage(inputText)" />
           <button v-if="streaming" type="button" class="cp-btn-stop" aria-label="Dừng trả lời" @click="stopStream">
             <IconLine name="square" aria-hidden="true" />
             <span>Dừng</span>
@@ -82,7 +82,7 @@ const CHAT_STORAGE_KEY = 'chat_sid'
 const route = useRoute()
 // declutter-2 A4: ẩn FAB trên trang chi tiết entity — nơi đã có AITravelTips +
 // SmartRecommendations inline (2 khối AI đủ); route-name (không regex path — id có %2F).
-const isEntityDetail = computed(() => route.name === 'dia-diem-id')
+const isEntityDetail = computed(() => route.name === 'dia-diem-id' || route.meta?.chatFab === 'hidden')
 const { get: ss } = useSiteSettings()
 const { enabled: ff } = useFeature()
 const { authHeaders } = useAuth()

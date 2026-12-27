@@ -17,7 +17,7 @@
     >
       <div v-if="editing" class="post-edit-form">
         <h2 class="pef-title">Sửa bài viết</h2>
-        <textarea v-model="editContent" class="textarea" maxlength="5000" rows="6" aria-label="Nội dung bài viết"></textarea>
+        <textarea id="post-edit-content" name="content" v-model="editContent" class="textarea" maxlength="5000" rows="6" aria-label="Nội dung bài viết"></textarea>
         <div class="pef-actions">
           <span class="pef-count">{{ editContent.length }}/5000</span>
           <button type="button" class="btn btn-ghost btn-sm" @click="cancelEdit">Hủy</button>
@@ -45,19 +45,27 @@
             </div>
             <div class="comment-mention-wrap">
               <input
+                id="comment-compose-input"
+                name="comment"
                 ref="commentInputEl"
                 v-model="commentText"
                 class="compose-input-sm"
                 maxlength="500"
                 :placeholder="replyingTo ? `Trả lời @${replyingTo.author?.display_name || 'Người dùng'}…` : `Trả lời ${post.display_name || 'bài viết'}…`"
                 aria-label="Nội dung bình luận (gõ @ để nhắc người dùng hoặc địa điểm)"
+                role="combobox"
+                aria-autocomplete="list"
+                :aria-expanded="mentionOpen && mentionResults.length > 0"
+                aria-controls="comment-mention-listbox"
+                :aria-activedescendant="mentionOpen && mentionResults[mentionActive] ? `mention-opt-${mentionActive}` : undefined"
                 enterkeyhint="send"
                 @input="onMentionInput"
                 @keydown="onCommentKeydown"
               />
-              <ul v-if="mentionOpen && mentionResults.length" class="mention-menu" role="listbox" aria-label="Gợi ý @nhắc">
+              <ul v-if="mentionOpen && mentionResults.length" id="comment-mention-listbox" class="mention-menu" role="listbox" aria-label="Gợi ý @nhắc">
                 <li
                   v-for="(m, mi) in mentionResults"
+                  :id="`mention-opt-${mi}`"
                   :key="m.type + m.id"
                   :class="['mention-item', { active: mi === mentionActive }]"
                   role="option"
@@ -334,8 +342,8 @@ const userInitial = computed(() => {
 const postFetchFailed = ref(false)
 const postFetchStatusCode = ref<number | null>(null)
 const postErrorMessage = computed(() => {
-  if (postFetchStatusCode.value === 429) return 'Hệ thống đang bận (429). Vui lòng đợi trong giây lát rồi thử lại.'
-  if (postFetchStatusCode.value === 503) return 'Dịch vụ đang tạm thời gián đoạn (503). Vui lòng thử lại sau.'
+  if (postFetchStatusCode.value === 429) return 'Hệ thống đang bận. Vui lòng đợi trong giây lát rồi thử lại.'
+  if (postFetchStatusCode.value === 503) return 'Dịch vụ đang tạm thời gián đoạn. Vui lòng thử lại sau.'
   if (postFetchStatusCode.value === 404) return 'Không tìm thấy bài viết này.'
   return 'Lỗi kết nối máy chủ. Vui lòng thử lại.'
 })
@@ -698,12 +706,12 @@ useHead({
 .compose-input-sm {
   flex: 1; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink);
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--leading-relaxed);
-  outline: none; min-height: 44px; padding: 0;
+  min-height: 44px; padding: 0;
   transition: border-color .2s var(--ease-out);
 }
 .compose-input-sm::placeholder { color: var(--ink-tertiary, var(--muted)); }
 .compose-input-sm:focus { border-bottom-color: var(--color-action); box-shadow: none; }
-.compose-input-sm:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.compose-input-sm:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-control); }
 /* --text-sm clamps to ~14px under ~640px viewport — below the 16px iOS auto-zoom
    threshold. Force 16px on mobile only for this real comment input; desktop keeps
    --text-sm (14px→16px fluid scale) unchanged. */
@@ -721,7 +729,7 @@ useHead({
 .compose-send .spinner-sm { width: 14px; height: 14px; color: var(--color-action); }
 
 .thread-comment-guest { padding: var(--space-3) 0 var(--space-4); border-bottom: .5px solid var(--line); }
-.guest-reply-link { font-size: var(--text-sm); color: var(--color-action); text-decoration: none; font-weight: var(--weight-medium); border-radius: var(--radius-control); }
+.guest-reply-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-1); background: none; border: 0; cursor: pointer; font-size: var(--text-sm); color: var(--color-action); text-decoration: none; font-weight: var(--weight-medium); border-radius: var(--radius-control); }
 .guest-reply-link:hover { text-decoration: underline; }
 .guest-reply-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 

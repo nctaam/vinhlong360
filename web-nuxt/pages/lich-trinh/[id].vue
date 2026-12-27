@@ -78,7 +78,7 @@
              a stop crosses into a new time-of-day band (§3: Buổi sáng / Buổi
              trưa / Buổi chiều). Quiet hairline + serif label, not a full
              section break; reuses the .sediment-head recipe's tick colors. -->
-        <li v-if="isNewChapter(idx)" class="timeline-chapter" :key="'chapter-' + idx" aria-hidden="true">
+        <li v-if="isNewChapter(idx)" class="timeline-chapter" :key="'chapter-' + idx">
           <span class="tc-label">{{ CHAPTER_LABEL[stopChapters[idx]!] }}</span>
         </li>
         <li class="step">
@@ -113,7 +113,7 @@
           <div class="route-leg-line"></div>
           <div class="route-leg-info">
             {{ formatDistance(routeLegs[idx].distance) }} · {{ formatDuration(routeLegs[idx].duration) }}
-            <span v-if="nextStopName(idx)" class="route-leg-next"><IconLine name="arrow-right" class="rl-arrow" aria-hidden="true" /> tới {{ nextStopName(idx) }}</span>
+            <span v-if="routeLegs[idx].targetName" class="route-leg-next"><IconLine name="arrow-right" class="rl-arrow" aria-hidden="true" /> tới {{ routeLegs[idx].targetName }}</span>
           </div>
         </li>
       </template>
@@ -125,8 +125,8 @@
         <h3>Bản đồ lộ trình</h3>
         <!-- declutter-3 T4: route-total dời từ panel transport-mode xuống đây —
              số liệu lộ trình đứng cạnh bản đồ, hết tranh chỗ với chips phương tiện -->
-        <div v-if="routeResult" class="route-total">
-          {{ formatDistance(routeResult.totalDistance) }} · {{ formatDuration(routeResult.totalDuration) }}
+        <div v-if="routeTotals" class="route-total">
+          {{ formatDistance(routeTotals.distance) }} · {{ formatDuration(routeTotals.duration) }}
         </div>
         <div v-if="routeLoading" class="route-total route-loading">Đang tính…</div>
         <div v-if="routeError && !routeLoading" class="route-total" role="status">Chưa tính được lộ trình. <button type="button" class="chip" @click="computeRoute">Thử lại</button></div>
@@ -355,19 +355,26 @@ function isNewChapter(idx: number) {
 const sunArcDots = computed(() => {
   const stops = itinerary.value?.stops || []
   const hours = stopHours.value
-  return stops.map((s, i) => {
+  const raw = stops.map((s, i) => {
     const h = hours[i]
     const pct = h != null
       ? Math.min(98, Math.max(2, ((h - 5) / 15) * 100)) // 5:00–20:00 span → 0–100%
-      : (i / (stops.length - 1 || 1)) * 100
+      : (i / (stops.length - 1 || 1)) * 96 + 2
     return { name: s.name || stopIdentity(s), pct }
   })
+  const minGap = raw.length > 1 ? Math.min(8, 92 / (raw.length - 1)) : 8
+  for (let i = 1; i < raw.length; i++) {
+    if (raw[i]!.pct - raw[i - 1]!.pct < minGap) {
+      raw[i]!.pct = Math.min(98, raw[i - 1]!.pct + minGap)
+    }
+  }
+  for (let i = raw.length - 2; i >= 0; i--) {
+    if (raw[i + 1]!.pct - raw[i]!.pct < minGap) {
+      raw[i]!.pct = Math.max(2, raw[i + 1]!.pct - minGap)
+    }
+  }
+  return raw
 })
-const nextStopName = (idx: number) => {
-  const stops = itinerary.value?.stops || []
-  const next = stops[idx + 1]
-  return next ? (next.name || stopIdentity(next)) : ''
-}
 
 // --- Route map & routing ---
 const transportModes = [
@@ -381,18 +388,35 @@ const routeResult = ref<RouteResult | null>(null)
 const routeLoading = ref(false)
 const transportMode = ref<TransportMode>('driving')
 
-const routeLegs = computed<Record<number, RouteLeg>>(() => {
+interface RouteLegView extends RouteLeg {
+  targetName: string
+}
+
+const routeLegs = computed<Record<number, RouteLegView>>(() => {
   if (!routeResult.value?.legs) return {}
-  const map: Record<number, RouteLeg> = {}
-  const coordIdxs = stopsWithCoords.value.map(s => s.idx)
+  const map: Record<number, RouteLegView> = {}
+  const coordStops = stopsWithCoords.value
   for (let i = 0; i < routeResult.value.legs.length; i++) {
-    const stopIdx = coordIdxs[i]
+    const originStop = coordStops[i]
+    const targetStop = coordStops[i + 1]
     const leg = routeResult.value.legs[i]
-    if (stopIdx !== undefined && leg) {
-      map[stopIdx] = leg
+    if (originStop !== undefined && targetStop !== undefined && leg) {
+      map[originStop.idx] = { ...leg, targetName: targetStop.name }
     }
   }
   return map
+})
+
+const routeTotals = computed(() => {
+  const r = routeResult.value
+  if (!r) return null
+  if (Array.isArray(r.legs) && r.legs.length > 0) {
+    return {
+      distance: r.legs.reduce((sum, leg) => sum + (Number(leg?.distance) || 0), 0),
+      duration: r.legs.reduce((sum, leg) => sum + (Number(leg?.duration) || 0), 0),
+    }
+  }
+  return { distance: r.totalDistance, duration: r.totalDuration }
 })
 
 interface StopCoord {
@@ -498,11 +522,15 @@ async function renderMap(result: RouteResult | null) {
         type: 'geojson',
         data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } },
       })
+      const rootStyle = getComputedStyle(document.documentElement)
+      const resolvedLineColor = rootStyle.getPropertyValue('--color-action').trim()
+        || rootStyle.getPropertyValue('--blue').trim()
+        || rootStyle.color
       map.addLayer({
         id: 'route-line',
         type: 'line',
         source: 'route',
-        paint: { 'line-color': 'rgb(var(--blue-rgb))', 'line-width': 4, 'line-opacity': 0.8 },
+        paint: { 'line-color': resolvedLineColor, 'line-width': 4, 'line-opacity': 0.8 },
       })
       const bounds = coords.reduce(
         (b, c) => b.extend(c),

@@ -23,11 +23,14 @@
           :id="`tb-filter-${f.key}`"
           :class="['chip', { active: filter === f.key }]"
           :aria-selected="filter === f.key"
+          aria-controls="tb-panel"
           :tabindex="filter === f.key ? 0 : -1"
           @click="filter = f.key"
           @keydown="onFilterKeydown"
         ><IconLine :name="f.icon" class="tb-filter-icon" /> {{ f.label }}</button>
       </div>
+
+      <div id="tb-panel" role="tabpanel" :aria-labelledby="`tb-filter-${filter}`">
 
       <div v-if="loading && !items.length" class="tb-quiet-loading" role="status" aria-live="polite">
         <span class="spinner spinner-sm" aria-hidden="true"></span>
@@ -52,7 +55,7 @@
                 <span v-if="n.body" class="tb-sub">{{ n.body }}</span>
                 <time class="tb-time" :datetime="n.created_at">{{ timeAgo(n.created_at) }}</time>
               </span>
-              <span v-if="!n.is_read" class="tb-dot" role="status" aria-label="Chưa đọc" title="Chưa đọc"></span>
+              <span v-if="!n.is_read" class="tb-dot" aria-label="Chưa đọc" title="Chưa đọc"></span>
             </NuxtLink>
             <div
               v-else
@@ -69,7 +72,7 @@
                 <span v-if="n.body" class="tb-sub">{{ n.body }}</span>
                 <time class="tb-time" :datetime="n.created_at">{{ timeAgo(n.created_at) }}</time>
               </span>
-              <span v-if="!n.is_read" class="tb-dot" role="status" aria-label="Chưa đọc" title="Chưa đọc"></span>
+              <span v-if="!n.is_read" class="tb-dot" aria-label="Chưa đọc" title="Chưa đọc"></span>
             </div>
             <button
               type="button"
@@ -83,6 +86,7 @@
         </ul>
         <LoadMoreButton v-if="hasMore" :loading="loadingMore" @load="loadMore" />
       </template>
+      </div>
     </template>
   </section>
 </template>
@@ -91,6 +95,7 @@
 const { isLoggedIn, authHeaders, handleSessionExpired } = useAuth()
 const { openAuth } = useAuthModal()
 const { timeAgo } = useTimeAgo()
+const { show: showToast } = useToast()
 
 const FILTERS = [
   { key: 'all', label: 'Tất cả', icon: 'bell' },
@@ -157,6 +162,7 @@ async function load() {
   } catch (e: unknown) {
     if (getStatusCode(e) === 401) { handleSessionExpired(); return }
     fetchError.value = true
+    showToast('Không thể tải thông báo. Vui lòng thử lại.', 'error')
   } finally { loading.value = false }
 }
 
@@ -171,6 +177,7 @@ async function loadMore() {
     hasMore.value = more.length >= PAGE_SIZE
   } catch (e: unknown) {
     if (getStatusCode(e) === 401) handleSessionExpired()
+    else showToast('Không thể tải thêm thông báo.', 'error')
   } finally { loadingMore.value = false }
 }
 
@@ -198,6 +205,7 @@ async function markReadOnOpen(n: any) {
   } catch (e: unknown) {
     n.is_read = wasRead
     if (getStatusCode(e) === 401) handleSessionExpired()
+    else showToast('Không thể đánh dấu đã đọc.', 'error')
   }
 }
 
@@ -215,6 +223,7 @@ async function readAll() {
   } catch (e: unknown) {
     previous.forEach(p => { p.n.is_read = p.is_read })
     if (getStatusCode(e) === 401) handleSessionExpired()
+    else showToast('Không thể đánh dấu tất cả đã đọc.', 'error')
   }
 }
 
@@ -226,6 +235,7 @@ async function dismiss(n: any) {
   } catch (e: unknown) {
     if (idx >= 0) items.value.splice(idx, 0, n)
     if (getStatusCode(e) === 401) handleSessionExpired()
+    else showToast('Không thể xóa thông báo.', 'error')
   }
 }
 
@@ -302,7 +312,7 @@ useHead(() => ({
   border-radius: 0;
   box-shadow: none;
 }
-.tb-item::before {
+.tb-item.unread::before {
   content: ""; position: absolute; left: 3px; top: 50%; transform: translateY(-50%);
   width: 3px; height: 22px; border-radius: var(--radius-pill, 999px);
   background: var(--color-action);
@@ -360,7 +370,7 @@ useHead(() => ({
 .dark .tb-quiet-loading { background: transparent; border-color: var(--border-liquid-glass, var(--line)); }
 .dark .tb-item:hover { background: color-mix(in srgb, var(--bg-alt) 80%, var(--ink) 5%); }
 .dark .tb-item.unread { background: var(--color-action-surface); border-color: var(--color-action); }
-.dark .tb-item::before { background: var(--color-action); }
+.dark .tb-item.unread::before { background: var(--color-action); }
 .dark .tb-icon-chip { background: rgba(var(--white-rgb),.06); }
 .dark .tb-item.unread .tb-icon-chip { background: rgba(var(--color-action-rgb), .18); }
 
@@ -369,7 +379,7 @@ useHead(() => ({
   .tb-page { padding: var(--space-4) var(--space-3); }
   .tb-item { padding: var(--space-2) var(--space-3); gap: var(--space-2); }
   .tb-item-link { gap: var(--space-2); }
-  .tb-item::before { left: 2px; width: 2px; height: 18px; }
+  .tb-item.unread::before { left: 2px; width: 2px; height: 18px; }
   .tb-item-title { font-size: var(--text-xs); }
 }
 @media (hover: none), (max-width: 860px) {

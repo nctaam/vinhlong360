@@ -40,7 +40,7 @@ describe('R3: User Space, Personal Collections & Privacy Governance (Moc 134)', 
       const src = doc('pages/tai-khoan.vue')
       expect(src).toContain('cp-privacy-cert-badge')
       expect(src).toContain('Cam kết minh bạch')
-      expect(src).toContain('Nghị định 13/2023/NĐ-CP')
+      expect(src).toContain('Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP')
       expect(src).toContain('không gắn công cụ theo dõi hành vi')
       expect(src).toContain('lưu ngay trên thiết bị của bạn')
       expect(src).toContain('/cai-dat#du-lieu')

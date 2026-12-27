@@ -34,6 +34,8 @@ onMounted(() => {
 })
 
 function toggleMode() {
-  accessibility.setProfile({ theme: selectedMode.value === 'dark' ? 'parchment' : 'nocturne' })
+  const nextMode: Mode = selectedMode.value === 'dark' ? 'light' : 'dark'
+  colorMode.preference = nextMode
+  accessibility.setProfile({ theme: nextMode === 'dark' ? 'nocturne' : 'parchment' })
 }
 </script>

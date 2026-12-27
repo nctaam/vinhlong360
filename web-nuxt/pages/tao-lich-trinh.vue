@@ -21,13 +21,13 @@
             <button type="button" :class="['picker-tab', { active: sourceTab === 'all' }]" :aria-pressed="sourceTab === 'all'" @click="sourceTab = 'all'">Tất cả</button>
             <button type="button" :class="['picker-tab', { active: sourceTab === 'saved' }]" :aria-pressed="sourceTab === 'saved'" @click="sourceTab = 'saved'">Đã lưu ({{ favCount }})</button>
           </div>
-          <select v-if="sourceTab === 'all'" v-model="typeFilter" class="picker-type-select" aria-label="Lọc theo loại">
+          <select v-if="sourceTab === 'all'" id="planner-type-filter" v-model="typeFilter" name="type" class="picker-type-select" aria-label="Lọc theo loại">
             <option value="all">Tất cả loại hình</option>
             <option v-for="t in typeChips" :key="t.value" :value="t.value">{{ t.label }}</option>
           </select>
         </div>
         <div class="search-row search-row-spaced">
-          <input v-model="searchQ" type="search" enterkeyhint="search" aria-label="Tìm điểm đến" placeholder="Tìm điểm đến, đặc sản…" />
+          <input id="planner-search-q" v-model="searchQ" name="q" type="search" enterkeyhint="search" aria-label="Tìm điểm đến" placeholder="Tìm điểm đến, đặc sản…" />
         </div>
         <div class="picker-list">
           <button
@@ -37,14 +37,14 @@
             :class="['picker-item', { adding: addingId === e.id }]"
             @click="addStop(e)"
           >
-            <img :src="plannerItemThumb(e)" :alt="getTypeMeta(e.type).label" class="picker-thumb" loading="lazy" decoding="async" width="44" height="44" />
+            <img :src="plannerItemThumb(e)" alt="" class="picker-thumb" loading="lazy" decoding="async" width="44" height="44" />
             <div class="picker-info">
               <strong :title="e.name">{{ e.name }}</strong>
               <small>{{ e.place_name || '' }} · {{ getTypeMeta(e.type).label }}</small>
             </div>
             <span class="btn btn-sm btn-ghost" aria-hidden="true"><IconLine name="plus" /></span>
           </button>
-          <p v-if="status === 'pending' && !pickerResults.length" class="empty picker-empty" data-picker-state="loading" role="status">Đang tải danh sách điểm đến…</p>
+          <p v-if="(status === 'pending' || pickerInitialLoading) && !pickerResults.length" class="empty picker-empty" data-picker-state="loading" role="status">Đang tải danh sách điểm đến…</p>
           <p v-else-if="fetchError" class="empty picker-empty"><IconLine name="alert-triangle" aria-hidden="true" /> Không thể tải danh sách. <button type="button" class="btn btn-outline btn-sm" @click="refreshPicker()">Thử lại</button></p>
           <div v-else-if="sourceTab === 'saved' && !favCount" class="premium-empty-state">
             <EmptyState icon-name="heart" title="Chưa có điểm đã lưu" message="Nhấn hình trái tim ở các điểm đến để lưu lại, rồi quay lại đây thêm vào lịch trình." />
@@ -69,7 +69,7 @@
         <div class="planner-timeline-column">
         <div class="builder-header">
           <div class="builder-title-wrap">
-            <input v-model="planTitle" class="input builder-title" placeholder="Đặt tên lịch trình…" aria-label="Tên lịch trình" maxlength="100" />
+            <input id="planner-plan-title" v-model="planTitle" name="title" class="input builder-title" placeholder="Đặt tên lịch trình…" aria-label="Tên lịch trình" maxlength="100" />
             <span v-if="planTitle.length > 80" class="title-counter" :class="{ warn: planTitle.length >= 95 }">{{ planTitle.length }}/100</span>
           </div>
         </div>
@@ -110,6 +110,7 @@
             <input
               id="planner-time-budget"
               v-model.number="travelBudgetMinutes"
+              name="travel_budget"
               class="input"
               type="number"
               min="1"
@@ -192,18 +193,10 @@
                 @keydown.alt.down.prevent="moveStop(idx, 1)"
               >
                 <div class="stop-card-head">
-                  <img :src="plannerItemThumb(stop)" :alt="getTypeMeta(stop.type).label" class="stop-thumb" loading="lazy" decoding="async" width="44" height="44" />
+                  <img :src="plannerItemThumb(stop)" alt="" class="stop-thumb" loading="lazy" decoding="async" width="44" height="44" />
                   <div class="stop-card-info">
                     <strong>{{ stop.name }}</strong>
                     <small>{{ stop.place_name || '' }} · {{ getTypeMeta(stop.type).label }}</small>
-                    <span
-                      v-if="isMangThitStop(stop)"
-                      class="stop-mangthit-badge"
-                      title="Điểm di sản gốm đỏ và văn hóa Mang Thít"
-                    >
-                      <IconLine name="award" aria-hidden="true" />
-                      Di sản gốm đỏ Mang Thít
-                    </span>
                     <span
                       v-if="stopAccessFact(stop)"
                       :class="['stop-access-fact', { 'is-restricted': isVehicleAccessRestricted(stop) }]"
@@ -221,15 +214,19 @@
                 </div>
                 <div class="stop-card-fields">
                   <input
+                    :id="`planner-stop-time-${idx}`"
                     v-model="stop.time"
+                    :name="`stop_time_${idx}`"
                     class="input stop-time-input"
                     type="text"
                     aria-label="Thời gian dừng"
-                    placeholder="VD: 8:00 - 10:00"
+                    placeholder="VD: 8:00–10:00"
                     @input="invalidatePlannerSchedule"
                   />
                   <input
+                    :id="`planner-stop-notes-${idx}`"
                     v-model="stop.notes"
+                    :name="`stop_notes_${idx}`"
                     class="input stop-note-input"
                     type="text"
                     aria-label="Ghi chú điểm dừng"
@@ -255,6 +252,7 @@
 
         <!-- Route map -->
         <PlannerRouteMap
+          v-if="stops.length > 0"
           ref="plannerRouteMapRef"
           :stops="stops"
           :route-result="routeResult"
@@ -347,6 +345,7 @@ const PocketPassModal = defineAsyncComponent(() => import('~/components/PocketPa
 
 const route = useRoute()
 const router = useRouter()
+definePageMeta({ chatFab: 'hidden' })
 const passModalRequested = ref(false)
 const showPassModal = ref(false)
 const activeStep = ref(1)
@@ -412,11 +411,6 @@ const typeChips = TYPES.map(t => ({ value: t, label: (TYPE_META[t] ?? getTypeMet
 
 function isPlannerType(type: string): type is PlannerType {
   return (TYPES as readonly string[]).includes(type)
-}
-
-function isMangThitStop(stop: PlanStop) {
-  const text = `${stop.name || ''} ${stop.place_name || ''} ${(stop as any).place_area || ''}`.toLowerCase()
-  return text.includes('mang thít') || text.includes('gốm') || text.includes('thầy cai')
 }
 
 const transportModes = [
@@ -537,6 +531,10 @@ const plannerAsyncData = useAsyncData<PickerDataCarrier>('planner-entities', asy
   default: () => ({ key: plannerQueryKey.value, data: emptyEntityList(), resolved: false }),
 })
 const { data, error: fetchError, status, refresh: refreshPicker } = plannerAsyncData
+
+const pickerInitialLoading = computed(() =>
+  sourceTab.value === 'all' && !data.value?.resolved && !fetchError.value,
+)
 
 const lastSuccessfulPickerData = ref<PickerDataCarrier | null>(null)
 watch(data, (value) => {
@@ -862,7 +860,7 @@ await plannerAsyncData
 .picker-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
 .picker-source-tabs { display: inline-flex; gap: var(--space-3); border-bottom: 1px solid var(--color-border); }
 .picker-tab {
-  min-height: 44px; padding: var(--space-1) 0 var(--space-2);
+  min-height: 44px; min-width: 44px; padding: var(--space-1) var(--space-2) var(--space-2);
   border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
   background: transparent; color: var(--color-text-muted);
   font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer;
@@ -892,7 +890,8 @@ await plannerAsyncData
 .picker-info { flex: 1; min-width: 0; }
 .picker-info strong { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text); }
 .picker-info small { color: var(--color-text-muted); font-size: var(--text-xs); }
-.picker-empty { text-align: center; padding: var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); }
+.picker-empty { text-align: center; padding: var(--space-5); color: var(--color-text); font-size: var(--text-sm); }
+.builder-empty { color: var(--color-text); }
 
 .builder-header { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
 .builder-title-wrap { position: relative; flex: 1; min-width: 0; }
@@ -914,7 +913,7 @@ await plannerAsyncData
 .stop-card-info { flex: 1; min-width: 0; }
 .stop-card-info strong { display: block; font-size: var(--text-sm); overflow-wrap: break-word; color: var(--color-text); }
 .stop-card-info small { color: var(--color-text-muted); font-size: var(--text-xs); overflow-wrap: break-word; }
-.stop-mangthit-badge, .stop-access-fact {
+.stop-access-fact {
   display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs);
   color: var(--color-action); background: var(--color-action-surface); border-radius: var(--radius-pill);
   padding: 1px var(--space-2); margin-top: var(--space-1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -938,10 +937,16 @@ await plannerAsyncData
 
 .dark .builder-title, .dark .stop-time-input, .dark .stop-note-input { background: var(--color-surface-raised); border-color: var(--color-border); color: var(--color-text); }
 
+@media (min-width: 901px) {
+  .picker-list { flex: 1 1 auto; min-height: 0; max-height: none; }
+  .planner-wizard-step-action { display: none; }
+  .picker-type-select { flex: 1 1 100%; width: 100%; }
+}
+
 @media (max-width: 900px) {
   .planner-picker { position: static; max-height: none; border-inline-end: 0; padding-inline-end: 0; }
   .planner-layout { padding-bottom: var(--space-16); }
-  .planner-wizard-step-action { padding: var(--space-3) 0; }
+  .planner-wizard-step-action { flex-shrink: 0; padding-top: var(--space-3); padding-bottom: var(--space-3); border-top: 1px solid var(--color-border); background: var(--color-canvas); }
   .planner-wizard-step-action .btn-wizard-next { width: 100%; min-height: 44px; }
   .picker-list { min-height: 240px; max-height: 55dvh; }
   .planner-layout[data-active-step="1"] .planner-builder { display: none; }

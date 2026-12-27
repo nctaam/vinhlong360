@@ -106,7 +106,7 @@ describe('Mốc 110: Table Accessibility, Keyboard-Scrollable Regions & Reduced 
   it('bảo đảm Breadcrumb navigation tuân thủ semantic WAI-ARIA breadcrumb pattern', () => {
     const breadcrumbContent = readFile('components/Breadcrumb.vue')
     expect(breadcrumbContent).toMatch(/aria-current="page"/)
-    expect(breadcrumbContent).toMatch(/aria-label="Breadcrumb"|aria-label="Điều hướng phân cấp"/i)
+    expect(breadcrumbContent).toMatch(/aria-label="Breadcrumb"|aria-label="Điều hướng phân cấp"|aria-label="Đường dẫn điều hướng"/i)
   })
 
   it('bảo đảm các tệp CSS định nghĩa @keyframes đều có prefers-reduced-motion: reduce', () => {

@@ -1,5 +1,6 @@
 <template>
   <CatalogPageShell
+    ref="shellRef"
     page-key="kham-pha"
     :breadcrumbs="breadcrumbItems"
     :title="interestMeta.label"
@@ -44,10 +45,10 @@
   >
     <template #before-bar>
       <div ref="interestNavRef" class="pill-rail-wrap interest-nav-wrap">
-        <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn chủ đề sang trái" @click="scrollInterestRail($event, -240)">
+        <button type="button" class="pill-scroll-btn pill-scroll-btn--prev" aria-label="Cuộn chủ đề sang trái" @click="shellRef?.scrollRail($event, -240)">
           <IconLine name="chevron-left" aria-hidden="true" />
         </button>
-        <nav class="interest-nav horizontal-pill-scroller" aria-label="Các chủ đề khám phá" @scroll.passive="syncInterestRail($event.currentTarget as HTMLElement)">
+        <nav class="interest-nav horizontal-pill-scroller" aria-label="Các chủ đề khám phá" @scroll.passive="shellRef?.syncRailWrap($event.currentTarget as HTMLElement)">
           <NuxtLink
             v-for="(meta, key) in INTEREST_META"
             :key="key"
@@ -59,7 +60,7 @@
             <span>{{ meta.label }}</span>
           </NuxtLink>
         </nav>
-        <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn chủ đề sang phải" @click="scrollInterestRail($event, 240)">
+        <button type="button" class="pill-scroll-btn pill-scroll-btn--next" aria-label="Cuộn chủ đề sang phải" @click="shellRef?.scrollRail($event, 240)">
           <IconLine name="chevron-right" aria-hidden="true" />
         </button>
       </div>
@@ -67,6 +68,8 @@
 
     <template v-if="typeBreakdown.length > 1" #extra-controls>
       <select
+        :id="`kham-pha-type-${interest}`"
+        :name="`kham-pha-type-${interest}`"
         :value="typeFilter"
         class="catalog-select"
         aria-label="Lọc theo loại hình"
@@ -127,6 +130,7 @@ if (!resolvedInterestMeta) {
 
 const interestMeta = computed(() => resolvedInterestMeta)
 const gridEl = ref<HTMLElement | null>(null)
+const shellRef = ref<InstanceType<typeof CatalogPageShell> | null>(null)
 const interestNavRef = ref<HTMLElement | null>(null)
 const interestTypes = resolvedInterestMeta.types
 
@@ -170,26 +174,9 @@ function clearSearchQuery() {
   applyQueryNow()
 }
 
-function syncInterestRail(scroller: HTMLElement | null) {
-  const wrap = scroller?.parentElement
-  if (!scroller || !wrap) return
-  if (scroller.scrollLeft > 4) wrap.setAttribute('data-scroll-left', 'true')
-  else wrap.removeAttribute('data-scroll-left')
-  if (scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 4) wrap.setAttribute('data-scroll-right', 'true')
-  else wrap.removeAttribute('data-scroll-right')
-}
-
 function syncNavRail() {
   const scroller = interestNavRef.value?.querySelector<HTMLElement>('.horizontal-pill-scroller') || null
-  syncInterestRail(scroller)
-}
-
-function scrollInterestRail(e: MouseEvent, delta: number) {
-  const btn = e.currentTarget as HTMLElement | null
-  const scroller = btn?.parentElement?.querySelector<HTMLElement>('.horizontal-pill-scroller')
-  if (!scroller) return
-  scroller.scrollBy({ left: delta, behavior: 'smooth' })
-  setTimeout(() => syncInterestRail(scroller), 180)
+  shellRef.value?.syncRailWrap(scroller)
 }
 
 onMounted(() => {

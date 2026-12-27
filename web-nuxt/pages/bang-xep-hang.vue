@@ -7,7 +7,7 @@
     </header>
 
     <div class="bxh-filters">
-      <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm thành viên…" aria-label="Tìm thành viên" class="bxh-search" />
+      <input id="bxh-search" name="bxh-search" v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm thành viên…" aria-label="Tìm thành viên" class="bxh-search" />
       <div class="bxh-filter-groups">
         <div class="bxh-filter-group">
           <span class="bxh-filter-label">Thời gian</span>
@@ -98,20 +98,20 @@
     <!-- 4 Tiers of Honor: Bốn cấp bậc danh dự cộng đồng (placed below rankings) -->
     <div class="honor-tiers-strip" role="region" aria-label="Bốn cấp bậc danh dự cộng đồng">
       <div class="honor-tier-item tier-1">
-        <span class="tier-badge"><IconLine name="sprout" aria-hidden="true" /> Khởi hành</span>
-        <span class="tier-range">0 – 19 điểm</span>
+        <span class="tier-badge"><IconLine name="sprout" aria-hidden="true" /> Người mới</span>
+        <span class="tier-range">0 đến 19 điểm</span>
       </div>
       <div class="honor-tier-item tier-2">
-        <span class="tier-badge"><IconLine name="users" aria-hidden="true" /> Tích cực</span>
-        <span class="tier-range">20 – 79 điểm</span>
+        <span class="tier-badge"><IconLine name="users" aria-hidden="true" /> Người đóng góp</span>
+        <span class="tier-range">20 đến 79 điểm</span>
       </div>
       <div class="honor-tier-item tier-3">
-        <span class="tier-badge"><IconLine name="award" aria-hidden="true" /> Nòng cốt</span>
-        <span class="tier-range">80 – 199 điểm</span>
+        <span class="tier-badge"><IconLine name="award" aria-hidden="true" /> Đóng góp tích cực</span>
+        <span class="tier-range">80 đến 199 điểm</span>
       </div>
       <div class="honor-tier-item tier-4">
-        <span class="tier-badge"><IconLine name="trophy" aria-hidden="true" /> Đại sứ địa phương</span>
-        <span class="tier-range">≥ 200 điểm</span>
+        <span class="tier-badge"><IconLine name="trophy" aria-hidden="true" /> Đại sứ</span>
+        <span class="tier-range">Từ 200 điểm trở lên</span>
       </div>
     </div>
   </section>

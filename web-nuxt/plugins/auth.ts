@@ -1,9 +1,14 @@
 export default defineNuxtPlugin(async () => {
   const { fetchMe, user } = useAuth()
-  const hasServerAuthCookie = import.meta.server
-    ? Boolean(useRequestHeaders(['cookie']).cookie?.includes('vl360_token='))
-    : true
-  if (hasServerAuthCookie && !user.value) {
+  const hasAuthCookie = useState<boolean>('auth-has-cookie', () =>
+    import.meta.server
+      ? Boolean(useRequestHeaders(['cookie']).cookie?.includes('vl360_token='))
+      : false,
+  )
+  if (import.meta.server) {
+    hasAuthCookie.value = Boolean(useRequestHeaders(['cookie']).cookie?.includes('vl360_token='))
+  }
+  if (hasAuthCookie.value && !user.value) {
     await fetchMe()
   }
 })

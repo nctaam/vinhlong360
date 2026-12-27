@@ -419,7 +419,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
 
   it('Stage 11: enforces Web Interface Guidelines scroll containment, explicit img dimensions, typographic ellipses, semantic sheet radii & post-merger directory hygiene', () => {
     const baseCss = readWeb('assets/css/base.css')
-    expect(baseCss).toContain('[role="dialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-msgs {')
+    expect(baseCss).toContain('[role="dialog"], [role="alertdialog"], .modal, .modal-overlay, .onboarding-sheet, .chat-panel-msgs, .rm-overlay, .fm-overlay, .ud-overlay {')
     expect(baseCss).toContain('overscroll-behavior: contain;')
 
     for (const rel of [
@@ -785,7 +785,7 @@ describe('Stage 4 — Anti-AI-Slop, UI Deduplication & Standard Vietnamese Copy'
     expect(shellCss).toContain('.popover-fade-enter-active,')
 
     expect(readWeb('assets/css/base.css')).toContain('.result-meta, .rstat-num, .quick-pick-count, .pace-chip-count, .lb-counter, .char-count { font-variant-numeric: tabular-nums; }')
-    expect(readWeb('assets/css/detail-shared.css')).toContain('max-height: 85dvh;')
+    expect(readWeb('assets/css/detail-shared.css')).toContain('max-height: min(72dvh, 720px);')
     expect(readWeb('components/CommandPalette.vue')).toContain('max-height: 85dvh;')
     expect(readWeb('components/CommandPalette.vue')).not.toContain('opacity: .6;')
     expect(readWeb('components/ImageLightbox.vue')).toContain('width="1200"')

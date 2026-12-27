@@ -408,19 +408,10 @@ describe('Challenger Stress Suite: Milestone M3 Interactive Accessibility & Focu
       expect(src).toMatch(/searchDrawerOpen\.value = true/)
     })
 
-    it('computes diurnal Living Ambient class and hydrological kinetics dynamically', () => {
+    it('exposes cognitive terroir state cleanly without obsolete diurnal ambient classes', () => {
       const src = readSource('layouts/default.vue')
-
-      // Classes on root public-shell
-      expect(src).toMatch(/livingAmbientDayClass/)
-      expect(src).toMatch(/`tide-pulse-\$\{tide\.tidePhase\}`/)
-      expect(src).toMatch(/`flow-\$\{tide\.waterFlowState\}`/)
-
-      // Diurnal breakdown
-      expect(src).toMatch(/ambient-dawn/)
-      expect(src).toMatch(/ambient-noon/)
-      expect(src).toMatch(/ambient-dusk/)
-      expect(src).toMatch(/ambient-night/)
+      expect(src).toContain('useCognitiveTerroir')
+      expect(src).not.toContain('livingAmbientDayClass')
     })
   })
 

@@ -185,7 +185,7 @@
               <span class="cp-pcb-icon" aria-hidden="true"><IconLine name="shield" /></span>
               <div>
                 <strong class="cp-pcb-title">Cam kết minh bạch</strong>
-                <span class="cp-pcb-sub">Nghị định 13/2023/NĐ-CP</span>
+                <span class="cp-pcb-sub">Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP</span>
               </div>
             </div>
             <p class="cp-pcb-desc">Hệ thống không gắn công cụ theo dõi hành vi, toàn bộ tùy chọn được lưu ngay trên thiết bị của bạn.</p>
@@ -264,7 +264,7 @@ const profileCompletion = computed(() => Math.round((completedProfileChecks.valu
 const securityChecks = computed(() => [
   { key: 'password', label: 'Mật khẩu', done: hasPassword.value },
   { key: 'sessions', label: 'Dữ liệu tài khoản tải ổn định', done: !fetchIssue.value },
-  { key: 'privacy', label: 'Không theo dõi hành vi (NĐ 13/2023)', done: true },
+  { key: 'privacy', label: 'Không theo dõi hành vi (Luật 91/2025/QH15)', done: true },
 ])
 const completedSecurityChecks = computed(() => securityChecks.value.filter(i => i.done).length)
 const securitySummary = computed(() => `${completedSecurityChecks.value}/${securityChecks.value.length} mục an toàn`)

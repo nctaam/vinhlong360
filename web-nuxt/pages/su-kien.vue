@@ -62,7 +62,7 @@
     <div class="controls">
       <div class="events-toolbar-primary">
         <div class="search-row">
-          <input v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
+          <input id="su-kien-search" name="su-kien-search" v-model="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm sự kiện…" aria-label="Tìm sự kiện" />
         </div>
         <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
           <button type="button" :class="['toggle-btn', { active: view === 'list' }]" :aria-pressed="view === 'list'" @click="view = 'list'"><IconLine name="list" /> Danh sách</button>
@@ -149,8 +149,8 @@
             </div>
             <div v-if="eventImageUrl(e)" class="event-media">
               <div class="event-thumb">
-                <NuxtImg v-if="isRemoteUrl(eventImageUrl(e)!)" data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="160" height="120" sizes="160px" @error="fadeEventImageError" />
-                <img v-else data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="160" height="120" @error="fadeEventImageError" />
+                <NuxtImg v-if="isRemoteUrl(eventImageUrl(e)!)" data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="80" height="60" sizes="80px" @error="fadeEventImageError" />
+                <img v-else data-event-image :src="eventImageUrl(e)!" :alt="eventImage(e)!.alt" :aria-describedby="eventDisclosureId(e, index)" loading="lazy" decoding="async" width="80" height="60" @error="fadeEventImageError" />
               </div>
               <span class="event-disclosure sr-only"><ImageDisclosure :id="eventDisclosureId(e, index)" :descriptor="eventImage(e)!" presentation="short" /></span>
             </div>
@@ -173,32 +173,36 @@
     <template v-else>
       <div class="calendar">
         <div class="cal-header">
-          <button type="button" class="cal-nav" @click="calMonth--" aria-label="Tháng trước">‹</button>
+          <button type="button" class="cal-nav" @click="calMonth--" aria-label="Tháng trước"><IconLine name="chevron-left" aria-hidden="true" /></button>
           <h2>Tháng {{ displayMonth }} / {{ displayYear }}</h2>
-          <button type="button" class="cal-nav" @click="calMonth++" aria-label="Tháng sau">›</button>
+          <button type="button" class="cal-nav" @click="calMonth++" aria-label="Tháng sau"><IconLine name="chevron-right" aria-hidden="true" /></button>
         </div>
         <div class="cal-grid" role="grid" aria-label="Lịch sự kiện">
-          <div v-for="d in ['T2','T3','T4','T5','T6','T7','CN']" :key="d" class="cal-day-label" role="columnheader">{{ d }}</div>
-          <div
-            v-for="(cell, i) in calendarCells" :key="i"
-            class="cal-cell"
-            role="gridcell"
-            :tabindex="cell.events?.length ? 0 : -1"
-            :class="{ 'cal-empty': !cell.day, 'cal-today': cell.isToday, 'cal-has-events': cell.events?.length }"
-            :aria-label="cell.day ? `Ngày ${cell.day}${cell.events?.length ? `, ${cell.events.length} sự kiện` : ''}` : undefined"
-          >
-            <div v-if="cell.day" class="cal-day-row">
-              <span class="cal-num">{{ cell.day }}</span>
-              <span class="cal-lunar" :class="{ 'lunar-first': cell.lunarFirst, 'lunar-mid': cell.lunarMid }">{{ cell.lunar }}</span>
-            </div>
-            <div v-if="cell.events?.length" class="cal-events">
-              <NuxtLink
-                v-for="ev in cell.events.slice(0, 2)" :key="ev.id"
-                :to="entityPath(ev.id)"
-                class="cal-event-dot"
-                :title="ev.name"
-              >{{ truncateText(ev.name, 18) }}</NuxtLink>
-              <span v-if="cell.events.length > 2" class="cal-more">+{{ cell.events.length - 2 }}</span>
+          <div class="cal-row" role="row" style="display: contents">
+            <div v-for="d in ['T2','T3','T4','T5','T6','T7','CN']" :key="d" class="cal-day-label" role="columnheader">{{ d }}</div>
+          </div>
+          <div v-for="(week, wi) in calendarWeeks" :key="wi" class="cal-row" role="row" style="display: contents">
+            <div
+              v-for="(cell, ci) in week" :key="`${wi}-${ci}`"
+              class="cal-cell"
+              role="gridcell"
+              :tabindex="cell.events?.length ? 0 : -1"
+              :class="{ 'cal-empty': !cell.day, 'cal-today': cell.isToday, 'cal-has-events': cell.events?.length }"
+              :aria-label="cell.day ? `Ngày ${cell.day}${cell.events?.length ? `, ${cell.events.length} sự kiện` : ''}` : undefined"
+            >
+              <div v-if="cell.day" class="cal-day-row">
+                <span class="cal-num">{{ cell.day }}</span>
+                <span class="cal-lunar" :class="{ 'lunar-first': cell.lunarFirst, 'lunar-mid': cell.lunarMid }">{{ cell.lunar }}</span>
+              </div>
+              <div v-if="cell.events?.length" class="cal-events">
+                <NuxtLink
+                  v-for="ev in cell.events.slice(0, 2)" :key="ev.id"
+                  :to="entityPath(ev.id)"
+                  class="cal-event-dot"
+                  :title="ev.name"
+                >{{ truncateText(ev.name, 18) }}</NuxtLink>
+                <span v-if="cell.events.length > 2" class="cal-more">+{{ cell.events.length - 2 }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -222,7 +226,7 @@ import type { Entity } from '~/types'
 import type { ImageDescriptor } from '~/types/image'
 import ImageDisclosure from '~/components/ImageDisclosure.vue'
 import { AREA_META } from '~/composables/useConstants'
-import { solarToLunar } from '~/composables/useLunar'
+import { solarToLunar, todayInVietnam } from '~/composables/useLunar'
 import { describeEntityImages, describeEntityPlaceholder } from '~/utils/imageDescriptors'
 import { trimEventEntity } from '~/utils/ssrPayloadTrim'
 import { useId } from 'vue'
@@ -245,8 +249,10 @@ const statusFilterOptions = [
   { key: 'all', label: 'Tất cả' },
 ]
 
-const todayStr = new Date().toISOString().slice(0, 10)
-// (Xoá 6 dòng trên vì đã hoist lên dòng 322)
+const vnToday = todayInVietnam()
+const todayStr = `${vnToday.year}-${String(vnToday.month).padStart(2, '0')}-${String(vnToday.day).padStart(2, '0')}`
+const clientNowMs = ref<number | null>(null)
+onMounted(() => { clientNowMs.value = Date.now() })
 function eventStatus(e: Entity): 'upcoming' | 'past' | '' {
   const ds = eventStart(e)
   if (!ds) return ''
@@ -372,6 +378,13 @@ function fadeEventImageError(ev: Event | string) {
 
 
 const { calMonth, displayMonth, displayYear, calendarCells } = useEventCalendar(allEvents)
+const calendarWeeks = computed(() => {
+  const rows = []
+  for (let i = 0; i < calendarCells.value.length; i += 7) {
+    rows.push(calendarCells.value.slice(i, i + 7))
+  }
+  return rows
+})
 
 // ── "Đất này giữ lịch riêng" — living-calendar hero devices (additive; does not
 // fork eventStatus/filtered above). ──
@@ -383,17 +396,16 @@ function eventEnd(e: Entity): string {
   return e.attributes?.date_end_iso || e.attributes?.date_end || eventStart(e)
 }
 
-const now = new Date()
-const todayLunar = solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear())
+const todayLunar = solarToLunar(vnToday.day, vnToday.month, vnToday.year)
 const todayLunarLabel = `${todayLunar.day}/${todayLunar.month}${todayLunar.leap ? ' (nhuận)' : ''}`
-const todayGregorianLabel = now.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
+const todayGregorianLabel = `${String(vnToday.day).padStart(2, '0')}/${String(vnToday.month).padStart(2, '0')}/${vnToday.year}`
 
 /** Countdown text for an upcoming/ongoing entry: "còn N ngày" / "còn N giờ". */
 function countdownLabel(e: Entity): string {
   const ds = eventStart(e)
   const de = eventEnd(e) || ds
-  if (!ds) return ''
-  const nowMs = Date.now()
+  if (!ds || clientNowMs.value === null) return ''
+  const nowMs = clientNowMs.value
   const startMs = new Date(ds + 'T00:00:00').getTime()
   const endMs = new Date(de + 'T23:59:59').getTime()
   if (nowMs >= startMs && nowMs <= endMs) {
@@ -414,12 +426,13 @@ function isHappeningNow(e: Entity): boolean {
 
 /** The single most imminent live/near-term entry — drives the hero live banner. */
 const liveNow = computed(() => {
+  if (clientNowMs.value === null) return null
   const nowEntry = allEvents.value.find((e: Entity) => isHappeningNow(e))
   if (nowEntry) return nowEntry
   return upcoming.value.find((e: Entity) => {
     const ds = eventStart(e)
     if (!ds) return false
-    const days = Math.ceil((new Date(ds + 'T00:00:00').getTime() - Date.now()) / 86400000)
+    const days = Math.ceil((new Date(ds + 'T00:00:00').getTime() - clientNowMs.value!) / 86400000)
     return days <= 3
   }) || null
 })

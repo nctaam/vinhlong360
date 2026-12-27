@@ -11,7 +11,9 @@
 
       <div class="ps-col ps-g2">
         <input
+          id="picker-modal-search"
           v-model="q"
+          name="q"
           type="search"
           enterkeyhint="search"
           class="input"
@@ -32,13 +34,13 @@
           </button>
         </div>
         <div class="ps-between">
-          <label>
-            <input v-model="openOnly" type="checkbox" />
+          <label for="picker-modal-open-only">
+            <input id="picker-modal-open-only" v-model="openOnly" name="openOnly" type="checkbox" />
             <span>Chỉ hiện điểm có giờ mở cửa</span>
           </label>
-          <label class="ps-row">
+          <label for="picker-modal-insert-pos" class="ps-row">
             <span>Vị trí chèn:</span>
-            <select v-model.number="insertPos" class="input">
+            <select id="picker-modal-insert-pos" v-model.number="insertPos" name="insertPos" aria-label="Vị trí chèn" class="input">
               <option :value="-1">Cuối lịch trình</option>
               <option :value="0">Đầu lịch trình</option>
               <option v-for="n in stopCount" :key="n" :value="n">Sau điểm {{ n }}</option>

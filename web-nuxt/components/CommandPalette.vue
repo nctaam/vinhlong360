@@ -4,7 +4,10 @@
   <div v-if="open" class="cmd-overlay" @click.self="open = false">
     <div ref="paletteRef" class="cmd-palette" role="dialog" aria-modal="true" aria-label="Tìm nhanh">
       <input
+        id="cmd-palette-input"
         v-model="query"
+        name="command_query"
+        autocomplete="off"
         class="cmd-input"
         enterkeyhint="search"
         placeholder="Tìm trang, mục nội dung, thao tác…"

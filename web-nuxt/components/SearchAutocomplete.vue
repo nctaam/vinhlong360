@@ -2,9 +2,11 @@
   <div ref="rootEl" class="search-ac" :class="{ active: showDropdown }" @focusout="onFocusOut">
     <form @submit.prevent="onSubmit">
       <input
+        :id="`${instanceId}-input`"
         ref="inputEl"
         v-model="query"
         type="search"
+        name="q"
         enterkeyhint="search"
         :placeholder="placeholder"
         aria-label="Từ khóa tìm kiếm"
@@ -86,7 +88,7 @@
 
       <!-- Suggestions listbox -->
       <div
-        v-if="query.trim() && (suggestions.length || query.trim())"
+        v-if="query.trim()"
         :id="`${instanceId}-listbox`"
         role="listbox"
         aria-label="Gợi ý tìm kiếm"
@@ -99,6 +101,7 @@
           :id="`${instanceId}-opt-${recentOffset + i}`"
           :class="{ highlighted: recentOffset + i === highlightIndex }"
           role="option"
+          tabindex="-1"
           :aria-selected="recentOffset + i === highlightIndex"
           @mousedown.prevent="goTo(item)"
         >
@@ -119,6 +122,7 @@
           :id="`${instanceId}-opt-${totalItems - 1}`"
           :class="{ highlighted: highlightIndex === totalItems - 1 }"
           role="option"
+          tabindex="-1"
           :aria-selected="highlightIndex === totalItems - 1"
           @mousedown.prevent="onSubmit"
         >
@@ -358,19 +362,9 @@ if (import.meta.client) {
       close()
     }
   }
-  const onGlobalKey = (e: KeyboardEvent) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-      e.preventDefault()
-      focusInput()
-    } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName) && !(e.target as HTMLElement)?.isContentEditable) {
-      e.preventDefault()
-      focusInput()
-    }
-  }
-  onMounted(() => { document.addEventListener('click', onClick); document.addEventListener('keydown', onGlobalKey); loadRecents() })
+  onMounted(() => { document.addEventListener('click', onClick); loadRecents() })
   onUnmounted(() => {
     document.removeEventListener('click', onClick)
-    document.removeEventListener('keydown', onGlobalKey)
     if (debounceTimer) clearTimeout(debounceTimer)
     if (loadingTimer) clearTimeout(loadingTimer)
     fetchAbort?.abort()

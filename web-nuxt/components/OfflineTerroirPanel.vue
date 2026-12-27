@@ -1,15 +1,24 @@
 <template>
+  <Teleport to="body" :disabled="!isModalOpen">
   <div
     v-if="shouldShow"
     class="offline-terroir-panel"
     data-offline-terroir-panel
-    role="region"
-    aria-label="Bảng hỗ trợ đường thủy khi ngoại tuyến"
+    :role="isModalOpen ? undefined : 'region'"
+    :aria-label="isModalOpen ? undefined : 'Bảng hỗ trợ đường thủy khi ngoại tuyến'"
   >
     <!-- Scrim when open as overlay/modal -->
     <div v-if="isModalOpen" class="offline-panel-scrim" aria-hidden="true" @click="dismissModal" />
 
-    <div class="offline-panel-container" :class="{ 'as-modal': isModalOpen }">
+    <div
+      ref="panelContainerRef"
+      class="offline-panel-container"
+      :class="{ 'as-modal': isModalOpen }"
+      :role="isModalOpen ? 'dialog' : undefined"
+      :aria-modal="isModalOpen ? 'true' : undefined"
+      :aria-label="isModalOpen ? 'Thông tin hỗ trợ đường thủy và khẩn cấp' : undefined"
+      :tabindex="isModalOpen ? -1 : undefined"
+    >
       <!-- Status Banner -->
       <div class="offline-status-banner">
         <div class="status-left">
@@ -17,7 +26,8 @@
             <VernacularGlyph name="three-plank-sampan" :size="20" accent="clay" />
           </span>
           <div>
-            <strong class="status-title">Chế độ ngoại tuyến</strong>
+            <strong v-if="effectiveOffline" class="status-title">Chế độ ngoại tuyến</strong>
+            <strong v-else class="status-title">Thông tin hỗ trợ khẩn cấp</strong>
             <p class="status-desc">
               {{ networkText }}
             </p>
@@ -121,6 +131,7 @@
       </div>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -153,12 +164,13 @@ const effectiveOffline = computed(() => {
 
 const isModalOpen = computed(() => props.open || props.modelValue)
 const shouldShow = computed(() => effectiveOffline.value || isModalOpen.value)
+const panelContainerRef = ref<HTMLElement | null>(null)
 
 const expanded = ref(true)
 
 const networkText = computed(() => {
   if (effectiveOffline.value) {
-    return 'Mất kết nối Internet · Đang hiển thị bản đồ và danh bạ cứu hộ đã lưu ngoại tuyến.'
+    return 'Mất kết nối Internet, đang hiển thị lịch con nước và danh bạ cứu hộ có thể xem ngoại tuyến.'
   }
   return 'Thông tin hỗ trợ khẩn cấp dùng được cả khi không có mạng.'
 })
@@ -181,6 +193,13 @@ function dismissModal() {
   emit('update:modelValue', false)
   emit('close')
 }
+
+useModalA11y(isModalOpen, panelContainerRef, {
+  onClose: dismissModal,
+  trapFocus: true,
+  lockScroll: true,
+  inertBackground: true,
+})
 </script>
 
 <style scoped>

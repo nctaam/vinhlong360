@@ -164,7 +164,7 @@ onUnmounted(() => {
             class="lb-placeholder"
             :key="`placeholder-${index}`"
           >
-            <span aria-hidden="true">▧</span>
+            <IconLine name="image" aria-hidden="true" />
           </div>
           <span :id="captionId" data-full-disclosure class="lb-caption">
             <span>{{ active.full_disclosure }}</span>

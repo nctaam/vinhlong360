@@ -29,15 +29,15 @@
 
       <!-- Single unified search input for both desktop and mobile -->
       <div class="guide-search-bar">
-        <input v-model="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
+        <input id="guide-search" name="guide-search" v-model="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm trong hướng dẫn" class="search-input" />
       </div>
 
       <!-- Mobile TOC -->
       <details class="mobile-toc">
-        <summary class="mobile-toc-toggle"><IconLine name="list" aria-hidden="true" /> Mục lục ({{ sections.length + 2 }} phần)</summary>
+        <summary class="mobile-toc-toggle"><IconLine name="list" aria-hidden="true" /> Mục lục ({{ filteredSections.length + 2 }} phần)</summary>
         <nav class="mobile-toc-nav" aria-label="Mục lục hướng dẫn">
           <a href="#bat-dau" @click.prevent="scrollTo('bat-dau')"><IconLine name="compass" aria-hidden="true" /> Bắt đầu nhanh</a>
-          <a v-for="s in sections" :key="s.id" :href="`#${s.id}`" @click.prevent="scrollTo(s.id)"><IconLine :name="s.icon" aria-hidden="true" /> {{ plainCopy(s.title) }}</a>
+          <a v-for="s in filteredSections" :key="s.id" :href="`#${s.id}`" @click.prevent="scrollTo(s.id)"><IconLine :name="s.icon" aria-hidden="true" /> {{ plainCopy(s.title) }}</a>
           <a href="#khac-phuc" @click.prevent="scrollTo('khac-phuc')"><IconLine name="settings" aria-hidden="true" /> Khắc phục sự cố</a>
         </nav>
       </details>
@@ -94,7 +94,7 @@
           </li>
         </ol>
         <div class="tip-box">
-          <p class="tip-line"><IconLine name="bulb" class="callout-icon" aria-hidden="true" /> Nhấn nút <IconLine name="message" class="inline-chat-icon" aria-hidden="true" /> góc phải dưới bất kỳ trang nào để hỏi đáp nhanh, nhận thông tin tức thì về ẩm thực, du lịch và mùa vụ.</p>
+          <p class="tip-line"><IconLine name="bulb" class="callout-icon" aria-hidden="true" /> Nhấn nút <IconLine name="message" class="inline-chat-icon" aria-hidden="true" /> ở góc phải dưới các trang công khai (trừ trang chi tiết địa điểm) để hỏi đáp nhanh về ẩm thực, du lịch và mùa vụ.</p>
         </div>
       </section>
 
@@ -225,7 +225,7 @@ const troubleshooting = computed(() => guideData.value?.troubleshooting || [])
 
 const updatedDate = '26/06/2026'
 const search = ref('')
-const activeId = ref('')
+const activeId = ref('bat-dau')
 
 function plainCopy(text?: string) {
   return (text || '').replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ').replace(/\s*→\s*/g, ', ')
@@ -244,25 +244,25 @@ function scrollTo(id: string) {
 }
 
 onMounted(() => {
-  if (typeof IntersectionObserver === 'undefined') return
-  const observer = new IntersectionObserver(
-    entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) { activeId.value = e.target.id; break }
-      }
-    },
-    { rootMargin: '-80px 0px -60% 0px', threshold: 0 },
-  )
-  const observeAll = () => {
-    const ids = ['bat-dau', ...sections.value.map(s => s.id), 'khac-phuc']
+  if (typeof window === 'undefined') return
+  const updateActiveSection = () => {
+    if (window.scrollY < 100) {
+      activeId.value = 'bat-dau'
+      return
+    }
+    const ids = ['bat-dau', ...filteredSections.value.map(s => s.id), 'khac-phuc']
+    let current = ids[0] || 'bat-dau'
     for (const id of ids) {
       const el = document.getElementById(id)
-      if (el) observer.observe(el)
+      if (el && el.getBoundingClientRect().top <= 140) {
+        current = id
+      }
     }
+    activeId.value = current
   }
-  observeAll()
-  watch(sections, () => nextTick(observeAll))
-  onUnmounted(() => observer.disconnect())
+  updateActiveSection()
+  window.addEventListener('scroll', updateActiveSection, { passive: true })
+  onUnmounted(() => window.removeEventListener('scroll', updateActiveSection))
 })
 
 const filteredSections = computed(() => {
@@ -332,11 +332,11 @@ useHead({
 .search-input {
   width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-input, var(--color-border)); border-radius: var(--radius-control);
-  font-size: var(--text-sm); background: var(--color-surface); color: var(--color-text); outline: none;
+  font-size: var(--text-sm); background: var(--color-surface); color: var(--color-text);
   transition: border-color .15s var(--ease-ui, ease);
 }
 .search-input:focus { border-color: var(--color-action); }
-.search-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.search-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-action); }
 .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
 .snav-link {
   display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3);

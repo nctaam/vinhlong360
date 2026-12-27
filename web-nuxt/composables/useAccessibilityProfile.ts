@@ -11,6 +11,7 @@ import {
 import { PROVINCE_STORAGE_PREFIX } from '../utils/provinceConfig'
 
 export const ACCESSIBILITY_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}-accessibility-profile`
+export const COLOR_MODE_STORAGE_KEY = `${PROVINCE_STORAGE_PREFIX}-color-mode`
 
 type AccessibilityStorage = Pick<Storage, 'getItem' | 'setItem'>
 type AccessibilityRoot = Pick<HTMLElement, 'dataset' | 'style'>
@@ -80,7 +81,19 @@ export function readAccessibilityPreferences(storage: AccessibilityStorage | nul
   try {
     const parsed = JSON.parse(storage.getItem(ACCESSIBILITY_STORAGE_KEY) || 'null')
     const value = isRecord(parsed) ? parsed : {}
-    return { theme: theme(value.theme), density: density(value.density), textScale: textScale(value.textScale) }
+    const storedMode = storage.getItem(COLOR_MODE_STORAGE_KEY)
+    let resolvedTheme: AccessibilityTheme
+    if (storedMode === 'dark') {
+      resolvedTheme = 'nocturne'
+    } else if (storedMode === 'light') {
+      resolvedTheme = 'parchment'
+    } else if (storedMode === null) {
+      resolvedTheme = theme(value.theme)
+      storage.setItem(COLOR_MODE_STORAGE_KEY, resolvedTheme === 'nocturne' ? 'dark' : 'light')
+    } else {
+      resolvedTheme = 'parchment'
+    }
+    return { theme: resolvedTheme, density: density(value.density), textScale: textScale(value.textScale) }
   } catch {
     return { theme: 'parchment', density: 'comfortable', textScale: 1 }
   }
@@ -89,11 +102,12 @@ export function readAccessibilityPreferences(storage: AccessibilityStorage | nul
 export function persistAccessibilityPreferences(profile: AccessibilityProfile, storage: AccessibilityStorage | null | undefined): void {
   if (!storage) return
   try {
+    // Theme is owned exclusively by COLOR_MODE_STORAGE_KEY (@nuxtjs/color-mode).
+    // Do not write `theme` back into the accessibility profile JSON.
     const serialized = JSON.stringify({
-      theme: profile.theme,
       density: profile.density,
       textScale: profile.textScale,
-    } satisfies AccessibilityPreferences)
+    })
     if (storage.getItem(ACCESSIBILITY_STORAGE_KEY) !== serialized) {
       storage.setItem(ACCESSIBILITY_STORAGE_KEY, serialized)
     }
@@ -150,13 +164,23 @@ export function useAccessibilityProfile(options: AccessibilityProfileOptions = {
   const matchMedia = options.matchMedia === undefined ? browserMatchMedia() : options.matchMedia
   let removeMediaListeners: (() => void) | undefined
 
-  function syncTheme(next: AccessibilityTheme) {
-    if (options.colorMode) options.colorMode.preference = next === 'parchment' ? 'light' : 'dark'
+  function syncTheme(next: AccessibilityTheme, persistColorMode = false) {
+    const mode = next === 'parchment' ? 'light' : 'dark'
+    if (options.colorMode) options.colorMode.preference = mode
+    if (persistColorMode && storage) {
+      try {
+        if (storage.getItem(COLOR_MODE_STORAGE_KEY) !== mode) {
+          storage.setItem(COLOR_MODE_STORAGE_KEY, mode)
+        }
+      } catch {
+        // Storage failures must never block the public task.
+      }
+    }
   }
 
-  function applyProfile(next: AccessibilityProfile) {
+  function applyProfile(next: AccessibilityProfile, syncColorMode = false, persistColorMode = false) {
     profile.value = next
-    syncTheme(profile.value.theme)
+    if (syncColorMode) syncTheme(profile.value.theme, persistColorMode)
     applyAccessibilityProfile(profile.value, root)
     return profile.value
   }
@@ -198,13 +222,14 @@ export function useAccessibilityProfile(options: AccessibilityProfileOptions = {
       ...selected,
       reducedMotion: reducedMotion?.matches === true,
       highContrast: highContrast?.matches === true,
-    }))
+    }), true, false)
     subscribeToMediaPreferences(reducedMotion, highContrast)
     return profile.value
   }
 
   function setProfile(values: Partial<AccessibilityProfile>) {
-    applyProfile(resolveAccessibilityProfile({ ...profile.value, ...values }))
+    const hasThemeChange = values.theme !== undefined
+    applyProfile(resolveAccessibilityProfile({ ...profile.value, ...values }), hasThemeChange, hasThemeChange)
     persistAccessibilityPreferences(profile.value, storage)
     return profile.value
   }

@@ -37,8 +37,10 @@
 
             <div class="compose-mention-wrap">
               <textarea
+                id="community-compose-input"
                 ref="composeInputEl"
                 v-model="newContent"
+                name="content"
                 class="compose-input"
                 :placeholder="typePlaceholder"
                 :maxlength="MAX_CHARS"
@@ -84,6 +86,8 @@
                 <label class="compose-attach" title="Thêm ảnh">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                   <input
+                    id="community-compose-images"
+                    name="images"
                     type="file"
                     accept="image/*"
                     multiple
@@ -257,6 +261,7 @@ import {
 const { f: pc } = usePageContent('cong_dong')
 
 const MAX_CHARS = 500
+definePageMeta({ chatFab: 'hidden' })
 
 const { isLoggedIn, authHeaders, user, handleSessionExpired } = useAuth()
 const { openAuth } = useAuthModal()

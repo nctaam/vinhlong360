@@ -19,7 +19,7 @@
             <div><dt>Phiên bản</dt><dd>{{ doc.policyVersion }}</dd></div>
             <div><dt>Cập nhật</dt><dd>{{ doc.updatedDate }}</dd></div>
             <div><dt>Đầu mối</dt><dd>{{ doc.owner }}</dd></div>
-            <div><dt>Liên hệ</dt><dd>{{ doc.contact }}</dd></div>
+            <div><dt>Liên hệ</dt><dd><NuxtLink to="/lien-he" class="legal-contact-link">Liên hệ (mục “Dữ liệu cá nhân”)</NuxtLink></dd></div>
           </dl>
         </section>
 
@@ -51,14 +51,14 @@
           <p class="legal-disclosure-lead">Cookie cần thiết giúp đăng nhập và bảo vệ biểu mẫu. Cookie tùy chọn chỉ lưu khi bạn chọn và có thể xóa trong cài đặt.</p>
           <div class="legal-table-wrap" role="region" tabindex="0" aria-label="Bảng danh mục cookie và kiểm soát">
             <table class="legal-cookie-table" aria-label="Danh mục cookie và kiểm soát">
-              <thead><tr><th scope="col">Tên và vai trò</th><th scope="col">Chủ quản và mục đích</th><th scope="col">Hạn / quyết định</th><th scope="col">Thuộc tính</th><th scope="col">Đồng ý và xóa</th><th scope="col">Lưu giữ / ngừng dùng</th></tr></thead>
+              <thead><tr><th scope="col">Tên và vai trò</th><th scope="col">Chủ quản và mục đích</th><th scope="col">Thời hạn</th><th scope="col">Bảo vệ</th><th scope="col">Kiểm soát và xóa</th><th scope="col">Lưu giữ</th></tr></thead>
               <tbody>
                 <tr v-for="cookie in doc.cookieInventory" :key="cookie.name" :data-runtime-role="cookie.runtimeRole">
-                  <th scope="row">{{ cookie.name }}<br><small>{{ cookie.runtimeRole === 'issued' ? 'Đang cấp phát' : 'Tương thích cũ' }}</small></th>
+                  <th scope="row">{{ cookie.name }}<br><small>{{ cookie.runtimeRole === 'issued' ? 'Đang sử dụng' : 'Tương thích phiên cũ' }}</small></th>
                   <td><strong>{{ cookie.owner }}</strong><br>{{ cookie.purpose }}</td>
-                  <td>{{ cookie.expiry }}<br><small>{{ cookie.expiryDecision || 'Theo cấu hình hiện hành.' }}</small></td>
-                  <td>{{ cookie.sameSite }} · {{ cookie.secure === 'production-only' ? 'Secure production (chỉ HTTPS thực tế)' : cookie.secure ? 'Secure' : 'Không Secure' }} · {{ cookie.httpOnly ? 'HttpOnly' : 'Không HttpOnly (trình duyệt có thể đọc)' }}</td>
-                  <td>{{ cookie.consentControl }}<br><small>Xóa: {{ cookie.deletion.mechanism || `Gỡ cookie tại đường dẫn ${cookie.deletion.path}` }}</small></td>
+                  <td>{{ formatCookieExpiry(cookie.expiry) }}<br><small>{{ cookie.expiryDecision || 'Theo cấu hình hiện hành.' }}</small></td>
+                  <td>Chỉ gửi trong cùng trang · {{ cookie.secure === 'production-only' || cookie.secure ? 'Truyền qua kết nối mã hóa HTTPS' : 'Kết nối thông thường' }} · {{ cookie.httpOnly ? 'Trình duyệt không đọc trực tiếp' : 'Hỗ trợ xác thực biểu mẫu' }}</td>
+                  <td>{{ cookie.consentControl }}<br><small>Xóa: {{ cookie.deletion.mechanism || 'Gỡ tự động khi đăng xuất hoặc xóa trong trình duyệt.' }}</small></td>
                   <td>{{ cookie.retention }}<br><small>{{ cookie.deprecation || 'Không có lịch ngừng dùng riêng.' }}</small></td>
                 </tr>
               </tbody>
@@ -91,6 +91,10 @@ function cleanLegalText(text?: string) {
   return (text || '')
     .replace(/\*\*\s+[—–]\s+/g, '**: ')
     .replace(/\s+[—–]\s+/g, ', ')
+}
+
+function formatCookieExpiry(expiry?: string) {
+  return (expiry || '').replace(/\s*\(SESSION_EXPIRE_DAYS\)/g, '')
 }
 
 const introHtml = computed(() => mdLite(cleanLegalText(doc.value.intro)))
@@ -233,5 +237,16 @@ useHead(() => ({
 .legal-cookie-table thead th,
 .legal-cookie-table tbody tr:not(:last-child) :is(th, td) {
   border-bottom: 1px solid var(--color-border);
+}
+
+.legal-contact-link {
+  color: var(--color-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-contact-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
 }
 </style>

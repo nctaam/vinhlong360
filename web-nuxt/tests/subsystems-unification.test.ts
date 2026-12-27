@@ -257,9 +257,7 @@ describe('Milestone M3: Unified Organic Heritage Entity Subsystems', () => {
     it('integrates useCognitiveTerroir, skip link, keyboard navigation and subsystem drawers', () => {
       const src = readSource('layouts/default.vue')
       expect(src).toContain('useCognitiveTerroir')
-      expect(src).toContain('livingAmbientDayClass')
-      expect(src).toContain('tide-pulse-')
-      expect(src).toContain('flow-')
+      expect(src).not.toContain('livingAmbientDayClass')
 
       // WCAG 2.2 AAA Skip Link
       expect(src).toContain('href="#main-content"')

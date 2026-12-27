@@ -50,9 +50,9 @@ describe('Secondary Discovery Hubs — AEO Plaque & Visual Depth (Moc 125)', () 
     }
   })
 
-  it('uses compact Clean Utility month selector and lunar tide badge', () => {
+  it('uses compact Clean Utility month selector', () => {
     const seasonVue = readPage('pages/theo-mua.vue')
     expect(seasonVue).toContain('catalog-sticky-bar')
-    expect(seasonVue).toContain('MekongWaterBadge')
+    expect(seasonVue).toContain('season-timeline')
   })
 })

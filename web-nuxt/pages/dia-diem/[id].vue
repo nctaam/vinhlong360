@@ -9,7 +9,7 @@
       <p>Thông tin địa điểm đã tải vẫn có thể đọc và dùng để xem tiếp lịch trình.</p>
     </PageState>
     <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label="Đường dẫn điều hướng">
       <button type="button" class="bc-back" aria-label="Quay lại" @click="goBack">
         <IconLine name="arrow-left" aria-hidden="true" />
       </button>
@@ -33,8 +33,10 @@
         :style="!hasEntityImages ? { backgroundImage: heroPlaceholderBg } : undefined"
         :aria-describedby="heroDisclosureId"
       >
-        <NuxtImg v-if="hasEntityImages && heroDescriptor.url && isRemoteUrl(heroDescriptor.url)" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" width="1200" height="600" sizes="sm:100vw md:100vw lg:960px xl:1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
-        <img v-else-if="hasEntityImages && heroDescriptor.url" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" decoding="async" width="1200" height="600" sizes="(max-width: 768px) 100vw, 1200px" role="button" tabindex="0" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @load="revealHeroImage" @click="openCoverLightbox(0)" @keydown.enter="openCoverLightbox(0)" @keydown.space.prevent="openCoverLightbox(0)" />
+        <button v-if="hasEntityImages && heroDescriptor.url" type="button" class="dc-bg-btn" :aria-describedby="heroDisclosureId" :aria-label="`Phóng to ảnh ${entity.name}`" @click="openCoverLightbox(0)">
+          <NuxtImg v-if="isRemoteUrl(heroDescriptor.url)" :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :aria-describedby="heroDisclosureId" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" width="1200" height="600" sizes="sm:100vw md:100vw lg:960px xl:1200px" @load="revealHeroImage" />
+          <img v-else :key="heroImageIdentity" ref="heroImage" :src="heroDescriptor.url" :alt="heroDescriptor.alt" :aria-describedby="heroDisclosureId" :class="['dc-bg', { loaded: heroLoaded }]" :style="heroLoaded ? undefined : { opacity: 0, transition: 'none' }" loading="eager" fetchpriority="high" decoding="async" width="1200" height="600" sizes="(max-width: 768px) 100vw, 1200px" @load="revealHeroImage" />
+        </button>
         <EntityHeroPlaceholder v-else :id="entity.id" :cat="typeMeta.cat" :label="typeMeta.label" :descriptor="heroDescriptor" :material-accent="detailMaterialAccent" class="dc-placeholder" />
         <div v-if="coverImage" class="dc-overlay"></div>
         <div v-if="coverImage" class="dc-vignette" aria-hidden="true"></div>
@@ -43,13 +45,7 @@
           <h1>{{ entity.name }}</h1>
           <p v-if="entity.place_name" class="dc-place"><NuxtLink v-if="entity.placeId" :to="`/xa-phuong/${entity.placeId}`" class="dc-place-link">{{ entity.place_name }}</NuxtLink><template v-else>{{ entity.place_name }}</template></p>
         </div>
-        <DetailCoverLightbox
-          ref="coverLightboxRef"
-          :entity-name="entity.name"
-          :entity-id="entity.id"
-          :entity-image-descriptors="entityImageDescriptors"
-          :has-entity-images="hasEntityImages"
-        />
+        <DetailCoverLightbox ref="coverLightboxRef" :entity-name="entity.name" :entity-id="entity.id" :entity-image-descriptors="entityImageDescriptors" :has-entity-images="hasEntityImages" />
       </div>
 
       <!-- Compact metadata & actions strip below Hero cover -->
@@ -81,26 +77,10 @@
     </div>
 
     <!-- Photo Gallery (asymmetric grid for 2+ images) -->
-    <div
-      v-if="hasEntityGallery"
-      class="detail-gallery"
-      data-image-surface="mixed-gallery"
-      data-source-class="user-uploaded"
-      data-entity-image-policy="no-image-invariant"
-    >
-      <LazyPhotoGallery
-        :images="entityImageDescriptors"
-        :alt="entity.name"
-        @open-lightbox="openCoverLightbox"
-      />
+    <div v-if="hasEntityGallery" class="detail-gallery" data-image-surface="mixed-gallery" data-source-class="user-uploaded" data-entity-image-policy="no-image-invariant">
+      <LazyPhotoGallery :images="galleryImageDescriptors" :alt="entity.name" @open-lightbox="(idx: number) => openCoverLightbox(idx + 1)" />
     </div>
-
-    <PageState
-      v-if="galleryPartial"
-      class="detail-partial-state"
-      :state="{ kind: 'partial', data: entity, failedPanels: ['media'] }"
-      :retry="refreshGallery"
-    >
+    <PageState v-if="galleryPartial" class="detail-partial-state" :state="{ kind: 'partial', data: entity, failedPanels: ['media'] }" :retry="refreshGallery">
       <p>Thông tin địa điểm vẫn dùng được trong khi hình ảnh được tải lại.</p>
     </PageState>
 
@@ -240,6 +220,19 @@
                 </div>
               </dl>
             </section>
+            <div v-if="trustVisible" class="facts-trust-footer">
+              <button
+                type="button"
+                class="trust-open trust-open--compact"
+                data-action="open-source-trust"
+                aria-haspopup="dialog"
+                :aria-expanded="trustDrawerOpen"
+                @click="trustDrawerOpen = true"
+              >
+                <span>Nguồn và cách đánh giá</span>
+                <IconLine name="chevron-right" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -253,19 +246,6 @@
           <p class="entity-byline sr-only"><IconLine name="user" /> {{ bylineText }} · <strong>Ban biên tập Vĩnh Long 360</strong> · <NuxtLink to="/gioi-thieu#ban-bien-tap" tabindex="-1">phương pháp biên tập</NuxtLink></p>
           <p v-if="trustSourceTitle" class="sr-only">{{ trustSourceTitle }}</p>
 
-          <button
-            v-if="trustVisible"
-            type="button"
-            tabindex="-1"
-            class="trust-open sr-only"
-            data-action="open-source-trust"
-            aria-haspopup="dialog"
-            :aria-expanded="trustDrawerOpen"
-            @click="trustDrawerOpen = true"
-          >
-            Xem nguồn và cách đánh giá
-          </button>
-
           <NuxtLink
             :to="reportUrl"
             :class="['quality-report', { 'sr-only': trustVisible }]"
@@ -275,20 +255,7 @@
             Góp ý chỉnh sửa
           </NuxtLink>
 
-          <LazySourceTrustDrawer
-            v-if="trustDrawerOpen"
-            :open="trustDrawerOpen"
-            :source-tier="trustTier"
-            :source-title="trustSourceTitle"
-            :source-url="trustSourceUrl"
-            :verified-at="trustVerifiedAt"
-            :updated-at="trustUpdatedAt"
-            :freshness-status="trustFreshnessStatus"
-            :community-context="trustCommunityContext"
-            :conflicts="trustConflicts"
-            @close="trustDrawerOpen = false"
-            @report="reportTrustIssue"
-          />
+          <LazySourceTrustDrawer v-if="trustDrawerOpen" :open="trustDrawerOpen" :source-tier="trustTier" :source-title="trustSourceTitle" :source-url="trustSourceUrl" :verified-at="trustVerifiedAt" :updated-at="trustUpdatedAt" :freshness-status="trustFreshnessStatus" :community-context="trustCommunityContext" :conflicts="trustConflicts" @close="trustDrawerOpen = false" @report="reportTrustIssue" />
         </div>
       </aside>
 
@@ -320,37 +287,13 @@
               <h2 v-if="section.level === 2" class="desc-heading">{{ section.heading }}</h2>
               <h3 v-else-if="section.level === 3" class="desc-subheading">{{ section.heading }}</h3>
               <p v-for="(para, pi) in section.paragraphs" :key="`${si}-${pi}`">{{ para }}</p>
-              <figure
-                v-for="fig in inlineFiguresForSection(si)"
-                :key="fig.disclosureId"
-                class="desc-inline-figure"
-                data-inline-editorial-figure
-                :aria-describedby="fig.disclosureId"
-              >
-                <button
-                  type="button"
-                  class="desc-inline-figure__trigger"
-                  :aria-label="`Xem ảnh lớn: ${fig.caption}`"
-                  @click="openCoverLightbox(fig.galleryIndex)"
-                >
-                  <img
-                    :src="fig.descriptor.url!"
-                    :alt="fig.descriptor.alt"
-                    :width="fig.descriptor.width || 1200"
-                    :height="fig.descriptor.height || 800"
-                    loading="lazy"
-                    decoding="async"
-                    class="desc-inline-figure__img"
-                  />
+              <figure v-for="fig in inlineFiguresForSection(si)" :key="fig.disclosureId" class="desc-inline-figure" data-inline-editorial-figure :aria-describedby="fig.disclosureId">
+                <button type="button" class="desc-inline-figure__trigger" :aria-label="`Xem ảnh lớn: ${fig.caption}`" @click="openCoverLightbox(fig.galleryIndex)">
+                  <img :src="fig.descriptor.url!" :alt="fig.descriptor.alt" :width="fig.descriptor.width || 1200" :height="fig.descriptor.height || 800" loading="lazy" decoding="async" class="desc-inline-figure__img" />
                 </button>
                 <figcaption class="desc-inline-figure__caption">
                   <span class="desc-inline-figure__text">{{ fig.caption }}</span>
-                  <ImageDisclosure
-                    :id="fig.disclosureId"
-                    :descriptor="fig.descriptor"
-                    presentation="short"
-                    class="desc-inline-figure__disclosure"
-                  />
+                  <ImageDisclosure :id="fig.disclosureId" :descriptor="fig.descriptor" presentation="short" class="desc-inline-figure__disclosure" />
                 </figcaption>
               </figure>
             </template>
@@ -400,14 +343,7 @@
         </section>
 
         <!-- Know Before You Go -->
-        <KnowBeforeYouGo
-          v-if="entity.attributes"
-          :attributes="entity.attributes"
-          :entity-type="entity.type"
-          :source-tier="trustTier"
-          :freshness-status="trustFreshnessStatus"
-          :updated-label="trustUpdatedLabel"
-        />
+        <KnowBeforeYouGo v-if="entity.attributes" :attributes="entity.attributes" :entity-type="entity.type" :source-tier="trustTier" :freshness-status="trustFreshnessStatus" :updated-label="trustUpdatedLabel" />
 
         <!-- Food specialties (dish/product only) -->
         <DetailFoodSpecialties :entity="entity" />
@@ -610,18 +546,11 @@ import ActionDock from '~/components/public/ActionDock.vue'
 import PageState from '~/components/public/PageState.vue'
 import { useDetailHeroTransition } from '~/composables/useDetailHeroTransition'
 
-interface LaunchEntityCarrier extends Entity {
-  readonly __launchGeneration: number
-  readonly __launchRequestId: string
-}
+interface LaunchEntityCarrier extends Entity { readonly __launchGeneration: number; readonly __launchRequestId: string }
+interface GalleryResponse { readonly images: unknown[] }
+interface DetailGalleryCarrier extends GalleryDescriptorCarrier { readonly failed: boolean }
 
-interface GalleryResponse {
-  readonly images: unknown[]
-}
-
-interface DetailGalleryCarrier extends GalleryDescriptorCarrier {
-  readonly failed: boolean
-}
+definePageMeta({ chatFab: 'hidden' })
 
 useReveal()
 const { progress, isCssDriven } = useScrollProgress({ cssDriven: true })
@@ -877,8 +806,9 @@ const heroImageIdentity = computed(() => `${id.value}:${heroDescriptor.value.url
 const hasEntityImages = computed(() => (
   entityImageDescriptors.value.some(descriptor => descriptor.url !== null)
 ))
+const galleryImageDescriptors = computed<ImageDescriptor[]>(() => entityImageDescriptors.value.slice(1))
 const hasEntityGallery = computed(() => (
-  hasEntityImages.value && entityImageDescriptors.value.length !== 1
+  hasEntityImages.value && entityImageDescriptors.value.length >= 2
 ))
 
 const coverImage = computed(() => heroDescriptor.value.url || '')

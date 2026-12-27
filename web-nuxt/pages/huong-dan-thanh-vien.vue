@@ -58,7 +58,7 @@
         </table>
       </div>
       <div class="guide-note">
-        <strong>Ví dụ:</strong> Một thành viên có 8 đánh giá, 5 bài viết, 3 ảnh, 12 người theo dõi, 4 địa điểm và 15 lượt thích sẽ có khoảng <strong>{{ examplePoints }} điểm</strong>, đạt cấp <strong>{{ exampleLevel }}</strong>.
+        <strong>Ví dụ:</strong> Một thành viên có 8 đánh giá (40 điểm), 3 ảnh đính kèm (9 điểm), 12 người theo dõi (12 điểm), 4 địa điểm khác nhau (8 điểm) và 15 lượt thích (15 điểm) sẽ có <strong>{{ examplePoints }} điểm</strong>, đạt cấp <strong>{{ exampleLevel }}</strong>.
       </div>
     </section>
 

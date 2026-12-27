@@ -14,6 +14,8 @@
         <div class="catalog-search-field">
           <IconLine name="search" aria-hidden="true" />
           <input
+            :id="`${pageKey}-search`"
+            :name="`${pageKey}-search`"
             :value="searchValue"
             type="search"
             enterkeyhint="search"
@@ -39,6 +41,8 @@
           <div class="catalog-filter-controls">
             <select
               v-if="seasonOptions?.length"
+              :id="`${pageKey}-season`"
+              :name="`${pageKey}-season`"
               :value="seasonFilter"
               class="catalog-select"
               :aria-label="seasonAriaLabel"
@@ -50,6 +54,8 @@
             </select>
             <slot name="extra-controls" />
             <select
+              :id="`${pageKey}-sort`"
+              :name="`${pageKey}-sort`"
               :value="sortBy"
               class="catalog-select"
               aria-label="Sắp xếp"
@@ -484,5 +490,5 @@ watch(
   () => { nextTick(syncAllRails) },
 )
 
-defineExpose({ resultsEl: resultsRef, syncAllRails })
+defineExpose({ resultsEl: resultsRef, syncAllRails, syncRailWrap, scrollRail })
 </script>

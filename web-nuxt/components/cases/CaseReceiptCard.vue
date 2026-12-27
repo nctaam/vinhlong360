@@ -5,7 +5,7 @@
 // the warning beside it rather than behind a link, and the component asks to be
 // forgotten the moment the person says they have saved it. It never touches
 // storage; the parent holds it in a ref that dies with the page.
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 
 import type { CaseReceipt } from '../../types/cases'
 
@@ -14,19 +14,33 @@ const emit = defineEmits<{ (event: 'forget'): void }>()
 
 const acknowledged = ref(false)
 const copied = ref(false)
+const copyError = ref(false)
+let copyTimer: ReturnType<typeof setTimeout> | null = null
 
 const receivedOn = computed(() => new Date(props.receipt.receivedAt).toLocaleString('vi-VN'))
 const nextUpdate = computed(() => new Date(props.receipt.nextUpdateAt).toLocaleString('vi-VN'))
 
 async function copyCapability() {
+  copyError.value = false
   try {
+    if (!navigator?.clipboard?.writeText) throw new Error('Clipboard unavailable')
     await navigator.clipboard.writeText(props.receipt.capability)
     copied.value = true
   } catch {
     // Selection stays possible; the value is on screen precisely once.
     copied.value = false
+    copyError.value = true
   }
+  if (copyTimer) clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => {
+    copied.value = false
+    copyError.value = false
+  }, 3000)
 }
+
+onUnmounted(() => {
+  if (copyTimer) clearTimeout(copyTimer)
+})
 
 function confirmSaved() {
   acknowledged.value = true
@@ -63,7 +77,8 @@ function confirmSaved() {
           Tôi đã lưu mã
         </button>
       </div>
-      <p v-if="copied" class="receipt-copied" aria-live="polite">Đã sao chép.</p>
+      <p v-if="copied" class="receipt-copied" aria-live="polite">Đã sao chép mã một lần.</p>
+      <p v-else-if="copyError" class="receipt-copied" aria-live="polite">Không thể sao chép tự động. Vui lòng bôi đen và sao chép thủ công.</p>
     </div>
     <p v-else class="receipt-secret-gone" data-role="capability-gone">
       Mã một lần đã được ẩn. Dùng mã tra cứu cùng mã đã lưu để xem trạng thái.

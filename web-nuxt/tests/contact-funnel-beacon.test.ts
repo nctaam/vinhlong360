@@ -134,7 +134,7 @@ describe('ward phone contact actions', () => {
     }
 
     const primary = wrapper.get('a.ward-primary-action[href^="tel:"]')
-    const police = wrapper.get('a.wp-phone[href^="tel:"]')
+    const police = wrapper.get('a.ward-terroir-digest__call-btn[href^="tel:"]')
     const facility = wrapper.get('a[data-contact-surface="ward-directory"]')
     for (const link of [primary, police, facility]) {
       const event = new MouseEvent('click', { bubbles: true, cancelable: true })

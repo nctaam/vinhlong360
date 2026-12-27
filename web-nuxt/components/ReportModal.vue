@@ -20,8 +20,11 @@
             </div>
 
             <textarea
+              id="report-detail"
               ref="textEl"
               v-model="detail"
+              name="detail"
+              autocomplete="off"
               rows="3"
               class="rm-textarea"
               aria-label="Mô tả chi tiết"

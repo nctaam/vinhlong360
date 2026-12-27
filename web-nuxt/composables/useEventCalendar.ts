@@ -1,4 +1,5 @@
 import type { Entity } from '~/types'
+import { todayInVietnam } from '~/composables/useLunar'
 
 interface CalendarCell {
   day: number
@@ -15,9 +16,10 @@ function dateAttr(attrs: Entity['attributes'] | undefined, key: string): string 
 }
 
 export function useEventCalendar(events: Ref<Entity[]>) {
-  const today = new Date()
-  const calMonth = ref(today.getMonth())
-  const calYear = ref(today.getFullYear())
+  const vnToday = todayInVietnam()
+  const today = new Date(vnToday.year, vnToday.month - 1, vnToday.day)
+  const calMonth = ref(vnToday.month - 1)
+  const calYear = ref(vnToday.year)
 
   const displayMonth = computed(() => {
     let m = calMonth.value % 12
@@ -68,7 +70,7 @@ export function useEventCalendar(events: Ref<Entity[]>) {
     for (let i = 0; i < startDow; i++) cells.push({ day: 0 })
 
     for (let d = 1; d <= daysInMonth; d++) {
-      const isToday = y === today.getFullYear() && m === today.getMonth() && d === today.getDate()
+      const isToday = y === vnToday.year && m === (vnToday.month - 1) && d === vnToday.day
       const lunar = lunarLabel(d, m + 1, y)
       const lunarFirst = isLunarFirstDay(d, m + 1, y)
       const lunarMid = isLunarFull(d, m + 1, y)

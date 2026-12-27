@@ -19,7 +19,7 @@ describe('/tim-kiem — Smart Cultural Chips & Zero-Result Recovery (Moc 126)', 
 
   it('renders smart category shortcuts upon zero-result recovery', () => {
     const search = readPage('pages/tim-kiem.vue')
-    expect(search).toContain('zero-result-hub-shortcuts')
+    expect(search).toContain('zero-result-unified')
     expect(search).toContain('Khám phá du lịch')
     expect(search).toContain('to="/du-lich"')
     expect(search).toContain('Đặc sản và OCOP')

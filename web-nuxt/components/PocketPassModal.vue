@@ -110,7 +110,7 @@
             <!-- Bottom Section: Wax Seal & QR Code -->
             <div class="pocket-pass-attestation">
               <!-- Terracotta Wax Seal -->
-              <div class="pocket-pass-wax-seal" role="img" :aria-label="`Con dấu hành trình ${PROVINCE_CONFIG.identity.provinceName}`">
+              <div class="pocket-pass-wax-seal" role="img" :aria-label="`Con dấu lịch trình ${PROVINCE_CONFIG.identity.provinceName}`">
                 <div class="wax-seal-ring">
                   <VernacularGlyph name="mangthit-kiln" :size="28" accent="clay" />
                   <span class="wax-seal-text">LỘ TRÌNH {{ PROVINCE_CONFIG.identity.provinceName.toUpperCase() }}</span>
@@ -183,7 +183,7 @@
               <button
                 type="button"
                 class="pocket-pass-print-btn"
-                aria-label="In hoặc lưu thẻ hành trình PDF"
+                aria-label="In hoặc lưu thẻ lịch trình PDF"
                 @click="handlePrint"
               >
                 <IconLine name="printer" aria-hidden="true" />

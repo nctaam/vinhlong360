@@ -252,8 +252,7 @@ function submit() {
       role="alert"
       data-role="server-error"
     >
-      <h2 class="intake-errors-title">Máy chủ cần bạn kiểm tra lại</h2>
-      <p>Mã lỗi: {{ serverProblem.code }}</p>
+      <h2 class="intake-errors-title">Vui lòng kiểm tra lại thông tin</h2>
       <p>{{ serverProblem.detail }}</p>
       <a v-if="serverErrorAnchor" :href="`#${serverErrorAnchor}`">
         Đi tới trường cần kiểm tra
@@ -272,6 +271,7 @@ function submit() {
         <label :for="`item-${index}-field`">Thông tin nào chưa đúng?</label>
         <select
           :id="`item-${index}-field`"
+          :name="`item-${index}-field`"
           v-model="item.fieldPath"
           autocomplete="off"
           required
@@ -298,6 +298,7 @@ function submit() {
           <label :for="`item-${index}-reported-known`" class="intake-consent">
             <input
               :id="`item-${index}-reported-known`"
+              :name="`item-${index}-reported-known`"
               v-model="item.reportedValueKnown"
               type="checkbox"
               @change="updateReportedValueKnown(index)"
@@ -309,6 +310,7 @@ function submit() {
           <label :for="`item-${index}-reported`">Trang đang ghi (chép lại giúp chúng tôi)</label>
           <textarea
             :id="`item-${index}-reported`"
+            :name="`item-${index}-reported`"
             v-model="item.reportedValue"
             rows="2"
             maxlength="2000"
@@ -322,6 +324,7 @@ function submit() {
           <label :for="`item-${index}-proposed`">Thông tin đúng là</label>
           <textarea
             :id="`item-${index}-proposed`"
+            :name="`item-${index}-proposed`"
             v-model="item.proposedValue"
             rows="2"
             maxlength="2000"
@@ -368,6 +371,7 @@ function submit() {
         <label for="optional-phone">Số điện thoại (chỉ để báo kết quả)</label>
         <input
           id="optional-phone"
+          name="optional_phone"
           v-model="optionalPhone"
           type="tel"
           inputmode="tel"
@@ -379,6 +383,8 @@ function submit() {
       </div>
       <label v-if="optionalPhone.trim()" id="phone-consent" class="intake-consent">
         <input
+          id="phone-consent-checkbox"
+          name="phone_consent"
           v-model="phoneConsent"
           type="checkbox"
           :aria-invalid="hasError('phone-consent') || undefined"
@@ -412,6 +418,7 @@ function submit() {
           <label for="verification-code">Mã xác nhận số điện thoại</label>
           <input
             id="verification-code"
+            name="verification_code"
             v-model="verificationCode"
             data-role="verification-code"
             type="text"
@@ -455,6 +462,8 @@ function submit() {
       <legend>Nội dung từ trợ lý Zalo</legend>
       <label id="handoff-confirm" class="intake-consent">
         <input
+          id="handoff-confirm-checkbox"
+          name="handoff_confirmed"
           v-model="handoffConfirmed"
           type="checkbox"
           :aria-invalid="hasError('handoff-confirm') || undefined"

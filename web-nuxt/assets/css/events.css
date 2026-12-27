@@ -179,9 +179,7 @@
   transition: color .18s var(--ease-ui, var(--ease-out)), border-color .18s var(--ease-ui, var(--ease-out));
 }
 .register-toggle-tab:hover { color: var(--color-text); }
-.register-toggle-tab.is-active,
-.register-toggle-tab.is-active.tone-leaf,
-.register-toggle-tab.is-active.tone-amber {
+.register-toggle-tab.is-active {
   background: transparent;
   color: var(--color-action);
   border-bottom-color: var(--color-action);
@@ -796,7 +794,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cal-lunar,
-  .event-date-badge { transition: none; }
+  .event-date-badge,
+  .event-row,
+  .ledger-row,
+  .ical-btn { transition: none; animation: none; }
   .now-banner-dot { animation: none; }
   .now-banner:hover,
   .ledger-row:hover,
@@ -839,17 +840,6 @@
   .cal-cell { min-height: 64px; font-size: var(--text-xs); }
   .cal-lunar { font-size: var(--text-2xs); }
   .cal-lunar.lunar-first, .cal-lunar.lunar-mid { font-size: var(--text-2xs); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .event-row,
-  .now-banner-dot,
-  .ledger-row,
-  .ical-btn,
-  .cal-ev {
-    animation: none;
-    transition: none;
-  }
 }
 
 @media (forced-colors: active) {

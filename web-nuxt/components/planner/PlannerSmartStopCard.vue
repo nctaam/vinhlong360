@@ -93,6 +93,8 @@
 
       <div v-if="noteOpen || stop.notes">
         <input
+          :id="`smart-stop-note-${idx}`"
+          :name="`stop_note_${idx}`"
           type="text"
           class="input ps-w100"
           :value="stop.notes"
@@ -103,9 +105,12 @@
       </div>
 
       <div v-if="liveActive" class="ps-between ps-top">
-        <label class="ps-row">
+        <label :for="`smart-stop-expense-${idx}`" class="ps-row">
           <span>Chi thực tế (đ):</span>
           <input
+            :id="`smart-stop-expense-${idx}`"
+            :name="`stop_expense_${idx}`"
+            aria-label="Chi thực tế (đồng)"
             type="number"
             min="0"
             step="5000"

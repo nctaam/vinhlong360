@@ -29,7 +29,9 @@
             <IconLine name="search" aria-hidden="true" />
           </button>
           <input
+            id="community-feed-search"
             :value="searchValue"
+            name="q"
             class="tis-input"
             type="search"
             enterkeyhint="search"
@@ -235,7 +237,7 @@ defineEmits<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
+  min-width: 44px;
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -262,6 +264,11 @@ defineEmits<{
   font-size: var(--text-sm);
   padding: var(--space-1) 0;
   outline: none;
+}
+.tis-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
 }
 .tis-input::placeholder {
   color: var(--color-text-muted);
@@ -396,10 +403,21 @@ defineEmits<{
   }
   .threads-toolbar-right {
     flex: 1 1 100%;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
   .threads-inline-search {
+    flex: 1 1 calc(100% - 52px);
     max-width: none;
+    order: 1;
+  }
+  .threads-refresh {
+    order: 2;
+  }
+  .threads-guest-cta {
+    order: 3;
+    width: 100%;
+    justify-content: center;
   }
   .tis-input {
     font-size: var(--text-base);

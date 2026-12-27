@@ -397,24 +397,35 @@ function goToSlide(idx: number) {
   .pg-dots {
     display: flex;
     justify-content: center;
-    gap: 6px;
-    padding: var(--space-2) 0;
+    gap: 0;
+    padding: 0;
   }
   .pg-dot {
-    width: 6px;
-    height: 6px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: none;
     padding: 0;
-    background: rgba(var(--color-action-rgb), 0.25);
+    background: transparent;
     cursor: pointer;
+  }
+  .pg-dot::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(var(--color-action-rgb), 0.28);
     transition: background 200ms, transform 200ms;
   }
-  .pg-dot.active {
+  .pg-dot.active::after {
     background: var(--color-action);
     transform: scale(1.3);
   }
-  .pg-dot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .pg-dot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
 
   .pg-counter {
     position: absolute;
@@ -442,6 +453,6 @@ function goToSlide(idx: number) {
   .pg-main:hover .pg-main-img,
   .pg-thumb:hover .pg-thumb-img { transform: none; }
   .pg-show-all:hover { transform: none; }
-  .pg-dot { transition: none; }
+  .pg-dot::after { transition: none; }
 }
 </style>

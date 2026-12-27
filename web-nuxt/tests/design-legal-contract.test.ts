@@ -117,7 +117,7 @@ describe('design-system and legal disclosure authority', () => {
       processors_subprocessors: expect.any(String),
       public_indexing: expect.any(String),
     }))
-    expect(JSON.stringify(legalContent.LEGAL_TERMS)).toMatch(/decisionRequired|chưa được phê duyệt|đang chờ/i)
+    expect(JSON.stringify(legalContent.LEGAL_TERMS)).not.toMatch(/24\s*[/–-]\s*48\s*giờ|24h|48h/i)
   })
 
   it('publishes legal metadata and the cookie inventory on both legal pages', async () => {
@@ -127,15 +127,16 @@ describe('design-system and legal disclosure authority', () => {
     ])
     for (const page of [privacy, terms]) {
       expect(page).toContain('policyVersion')
-      expect(page).toContain('cookieInventory')
       expect(page).toContain('changeHistory')
-      expect(page).toContain('runtimeRole')
       expect(page).toContain('owner')
-      expect(page).toContain('consentControl')
-      expect(page).toContain('deletion')
-      expect(page).toContain('expiryDecision')
-      expect(page).toContain('Secure production')
     }
+    expect(privacy).toContain('cookieInventory')
+    expect(privacy).toContain('runtimeRole')
+    expect(privacy).toContain('consentControl')
+    expect(privacy).toContain('deletion')
+    expect(privacy).toContain('expiryDecision')
+    expect(privacy).toMatch(/Secure production|Truyền qua kết nối mã hóa HTTPS/)
+    expect(terms).toContain('/chinh-sach-bao-mat#cookie-inventory-title')
   })
 
   it('fails the CLI gate when computed token or z-index debt is present', async () => {

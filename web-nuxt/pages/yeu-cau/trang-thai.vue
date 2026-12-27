@@ -15,6 +15,7 @@ const cases = useCorrectionCases()
 const router = useRouter()
 
 const loading = ref(true)
+const actionBusy = ref(false)
 const failure = ref('')
 const rotated = ref<CaseReceipt | null>(null)
 const reviewRequested = ref(false)
@@ -34,6 +35,8 @@ async function refresh() {
 }
 
 async function requestReview() {
+  if (actionBusy.value) return
+  actionBusy.value = true
   try {
     await cases.requestReview('reporter_requested')
     reviewRequested.value = true
@@ -45,10 +48,14 @@ async function requestReview() {
     failure.value = error instanceof CaseAccessError || error instanceof CaseReviewConflictError
       ? error.message
       : 'Chưa gửi được yêu cầu xem xét lại. Vui lòng thử lại.'
+  } finally {
+    actionBusy.value = false
   }
 }
 
 async function rotate() {
+  if (actionBusy.value) return
+  actionBusy.value = true
   try {
     // A fresh receipt invalidates the old key: this is the reader's recourse
     // when they suspect the saved code has been seen by somebody else.
@@ -57,12 +64,20 @@ async function rotate() {
     failure.value = error instanceof CaseAccessError
       ? error.message
       : 'Chưa đổi được mã. Vui lòng thử lại.'
+  } finally {
+    actionBusy.value = false
   }
 }
 
 async function signOut() {
-  await cases.clearAccess().catch(() => {})
-  await router.push('/yeu-cau/tra-cuu')
+  if (actionBusy.value) return
+  actionBusy.value = true
+  try {
+    await cases.clearAccess().catch(() => {})
+    await router.push('/yeu-cau/tra-cuu')
+  } finally {
+    actionBusy.value = false
+  }
 }
 
 onMounted(refresh)
@@ -106,8 +121,8 @@ useHead(() => ({
         <CaseStatusTimeline :status="cases.status.value" @request-review="requestReview" />
 
         <div class="case-session-actions">
-          <button type="button" class="btn btn-outline" data-role="rotate" @click="rotate">Đổi mã tra cứu mới</button>
-          <button type="button" class="btn btn-ghost" data-role="sign-out" @click="signOut">Đóng phiên tra cứu</button>
+          <button type="button" class="btn btn-outline" data-role="rotate" :disabled="actionBusy" @click="rotate">Đổi mã tra cứu mới</button>
+          <button type="button" class="btn btn-ghost" data-role="sign-out" :disabled="actionBusy" @click="signOut">Đóng phiên tra cứu</button>
         </div>
       </template>
 

@@ -477,7 +477,7 @@ a.tag:hover, button.tag:hover, .tag[role="button"]:hover { filter: brightness(.9
 
 /* Card variant: circle icon-only */
 .save-btn-sm {
-  width: 44px; height: 44px; min-height: 44px; padding: 0;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
   background: rgba(var(--black-rgb), .35); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
   border: none; color: var(--text-on-dark);
   box-shadow: 0 2px 8px rgba(var(--black-rgb), .15);

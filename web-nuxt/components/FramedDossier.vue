@@ -80,3 +80,5 @@ const props = withDefaults(defineProps<Props>(), {
 
 const hasMedia = computed(() => Boolean(props.mediaSrc?.trim()))
 </script>
+
+<style src="~/assets/css/dossier.css"></style>

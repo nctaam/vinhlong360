@@ -309,9 +309,9 @@ function routeSeasonTag(r: RouteDef) {
 
 const ROUTE_COVER_MAP: Record<string, string> = {
   'vong-trai-cay-vinh-long': '/img/spread/cu-lao-an-binh-640.webp',
-  'lang-nghe-mang-thit': '/img/entities/lo-gach-mang-thit.webp',
+  'vong-lang-nghe-mang-thit': '/img/entities/lo-gach-mang-thit.webp',
   'vong-mua-nuoc-noi': '/img/spread/song-nuoc-640.webp',
-  'chua-khmer-tra-vinh': '/img/entities/chua-ang.webp',
+  'vong-chua-khmer-tra-vinh': '/img/entities/chua-ang.webp',
 }
 const ROUTE_AREA_COVER: Record<string, string> = {
   'vinh-long': '/img/area-vinh-long.webp',
@@ -369,24 +369,10 @@ function routeSvgPath(stops?: any[]): string {
   }).join(' ')
 }
 
-function onModalKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && previewRoute.value) {
-    closeRoutePreview()
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onModalKeydown)
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onModalKeydown)
-})
-
 useSeoMeta({
   ogType: 'website',
   title: () => pc('seo_title') || 'Tuyến đường gợi ý Vĩnh Long | Vĩnh Long 360',
-  description: () => pc('seo_description') || 'Các tuyến đường tự khám phá qua miệt vườn, làng nghề và văn hóa tỉnh Vĩnh Long hợp nhất (3 vùng trước 7-2025).',
+  description: () => pc('seo_description') || 'Các tuyến đường tự khám phá qua miệt vườn, làng nghề và văn hóa tỉnh Vĩnh Long.',
   ogTitle: () => pc('og_title') || 'Tuyến đường gợi ý | Vĩnh Long 360',
   ogDescription: () => pc('og_description') || 'Tự khám phá Vĩnh Long bằng xe máy hoặc ô tô.',
   ogUrl: () => canonicalUrl('/tuyen-duong'),
@@ -561,10 +547,10 @@ useHead(() => {
 [data-outdoor-contrast="high"] .route-preview-dialog { border: 2px solid var(--contrast-glare-border); background: var(--contrast-glare-bg); }
 [data-outdoor-contrast="high"] .route-preview-map-canvas { filter: var(--contrast-glare-map-filter, contrast(1.6) saturate(1.2) brightness(0.95)); }
 [data-outdoor-contrast="high"] .route-map-svg { background: var(--contrast-glare-bg); }
-[data-outdoor-contrast="high"] .route-path-line { stroke: var(--contrast-glare-border) !important; stroke-width: 4px !important; stroke-dasharray: none !important; }
-[data-outdoor-contrast="high"] .waypoint-circle { fill: var(--contrast-glare-bg) !important; stroke: var(--contrast-glare-border) !important; stroke-width: 3px !important; }
-[data-outdoor-contrast="high"] .route-waypoint-pin.is-active .waypoint-circle { fill: var(--contrast-glare-fg) !important; }
-[data-outdoor-contrast="high"] .waypoint-num { fill: var(--contrast-glare-fg) !important; font-weight: 700 !important; }
-[data-outdoor-contrast="high"] .route-waypoint-pin.is-active .waypoint-num { fill: var(--contrast-glare-bg) !important; }
-[data-outdoor-contrast="high"] .waypoint-name-label { fill: var(--contrast-glare-fg) !important; font-weight: 700 !important; }
+[data-outdoor-contrast="high"] .route-preview-map-canvas .route-path-line { stroke: var(--contrast-glare-border); stroke-width: 4px; stroke-dasharray: none; }
+[data-outdoor-contrast="high"] .route-preview-map-canvas .waypoint-circle { fill: var(--contrast-glare-bg); stroke: var(--contrast-glare-border); stroke-width: 3px; }
+[data-outdoor-contrast="high"] .route-preview-map-canvas .route-waypoint-pin.is-active .waypoint-circle { fill: var(--contrast-glare-fg); }
+[data-outdoor-contrast="high"] .route-preview-map-canvas .waypoint-num { fill: var(--contrast-glare-fg); font-weight: 700; }
+[data-outdoor-contrast="high"] .route-preview-map-canvas .route-waypoint-pin.is-active .waypoint-num { fill: var(--contrast-glare-bg); }
+[data-outdoor-contrast="high"] .route-preview-map-canvas .waypoint-name-label { fill: var(--contrast-glare-fg); font-weight: 700; }
 </style>

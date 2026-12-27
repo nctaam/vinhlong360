@@ -5,17 +5,15 @@
     <header class="catalog-head">
       <h1>{{ pc('hero_title', 'Tháng ' + month + ': đi đâu, ăn gì?') }}</h1>
       <p>{{ pc('hero_subtitle', heroSubtitle) }}</p>
-      <div class="season-tide-wrap">
-        <MekongWaterBadge :lunar-month="month" :lunar-day="15" compact />
-      </div>
     </header>
 
     <section class="catalog-sticky-bar" aria-label="Chọn tháng">
       <div class="season-picker-bar">
-        <div class="season-timeline season-timeline--top" role="group" :aria-label="`Chọn tháng trong năm, hiện đang ở tháng ${month}`">
+        <div ref="monthRailRef" class="season-timeline season-timeline--top" role="group" :aria-label="`Chọn tháng trong năm, hiện đang ở tháng ${month}`">
           <div class="stl-track">
             <button
               v-for="m in 12" :key="m" type="button"
+              :data-month-btn="m"
               class="stl-cell"
               :class="{ 'is-now': m === month }"
               :aria-pressed="m === month"
@@ -101,7 +99,7 @@
       <p>Đi xuồng giữa vùng đồng nước, hái bông điên điển nở vàng hay tát mương bắt cá là hoạt động chỉ có trong vài tháng ngắn ngủi mỗi năm tại vùng đồng bằng sông nước.</p>
 
       <h2>Lịch mùa vụ 12 tháng</h2>
-      <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 5–7:</strong> Cao điểm trái cây với sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
+      <p class="season-almanac-summary"><strong>Tháng 1–3:</strong> Dưa hấu, quýt, mùa khô đẹp trời. <strong>Tháng 4–5:</strong> Đầu mùa mưa, xoài, mít bắt đầu chín. <strong>Tháng 6–7:</strong> Cao điểm trái cây với sầu riêng, măng cụt, chôm chôm, vú sữa. <strong>Tháng 8–11:</strong> Mùa nước nổi, cá linh, bông điên điển. <strong>Tháng 12:</strong> Mùa khô trở lại, bưởi Năm Roi chín vàng, thời tiết mát mẻ nhất năm.</p>
     </section>
 
     <!-- Full grid -->
@@ -155,6 +153,7 @@ const TYPE_DESC: Record<string, string> = {
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { TYPE_META } from '~/composables/useConstants'
+import { todayInVietnam } from '~/composables/useLunar'
 import { trimSeasonEntity } from '~/utils/ssrPayloadTrim'
 
 useReveal()
@@ -169,8 +168,18 @@ function monthFromQuery(value: unknown): number | null {
   return n >= 1 && n <= 12 ? n : null
 }
 
-const month = ref(monthFromQuery(route.query.mua) || new Date().getMonth() + 1)
+const month = ref(monthFromQuery(route.query.mua) || todayInVietnam().month)
 const resultsSection = ref<HTMLElement | null>(null)
+const monthRailRef = ref<HTMLElement | null>(null)
+
+function centerActiveMonthInRail(m: number) {
+  const rail = monthRailRef.value
+  if (!rail || rail.scrollWidth <= rail.clientWidth) return
+  const btn = rail.querySelector<HTMLElement>(`[data-month-btn="${m}"]`)
+  if (!btn) return
+  const targetLeft = btn.offsetLeft - (rail.clientWidth - btn.offsetWidth) / 2
+  rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+}
 
 watch(() => route.query.mua, (value) => {
   const nextMonth = monthFromQuery(value)
@@ -182,7 +191,11 @@ watch(month, (m) => {
     router.replace({ query: { ...route.query, mua: String(m) } })
   }
   visibleCount.value = PAGE_SIZE
-  nextTick(() => resultsSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  nextTick(() => centerActiveMonthInRail(m))
+})
+
+onMounted(() => {
+  nextTick(() => centerActiveMonthInRail(month.value))
 })
 
 function quarterOf(m: number) {
@@ -219,27 +232,39 @@ function score(e: Entity) { return relevanceScore(e, String(month.value)) }
 function isInSeason(e: Entity) { return (e.season?.months || []).includes(month.value) }
 function isPeak(e: Entity) { return (e.season?.peak || []).includes(month.value) }
 
+function hasRealImage(e: Entity): boolean {
+  return Boolean(
+    e.image_descriptor?.url
+    || (Array.isArray(e.image_descriptors) && e.image_descriptors.some(d => Boolean(d?.url) && d.source_class !== 'placeholder')),
+  )
+}
+
+function compareByImageAndScore(a: Entity, b: Entity): number {
+  const imgDiff = Number(hasRealImage(b)) - Number(hasRealImage(a))
+  if (imgDiff !== 0) return imgDiff
+  return (score(b) || 0) - (score(a) || 0)
+}
+
 const ranked = computed(() =>
   wedge.value
     .filter((e: Entity) => score(e) >= 2)
-    .sort((a: Entity, b: Entity) => (score(b) || 0) - (score(a) || 0)),
+    .sort(compareByImageAndScore),
 )
 
 // Client-side pagination: bound hydration cost on the full "Tất cả đang mùa"
 // grid (perf audit P2). First PAGE_SIZE render on the server for SEO/first-
 // paint; "Xem thêm" reveals more without a refetch. Reset happens in the
 // existing watch(month, ...) above, since month is the only filter here.
-const PAGE_SIZE = 24
+const PAGE_SIZE = 12
 const visibleCount = ref(PAGE_SIZE)
 const inSeasonItems = computed(() => wedge.value.filter((e: Entity) => isInSeason(e)))
-const peakItems = computed(() => wedge.value.filter((e: Entity) => isPeak(e)).slice(0, 4))
+const peakItems = computed(() => wedge.value.filter((e: Entity) => isPeak(e)).sort(compareByImageAndScore).slice(0, 4))
 const peakIds = computed(() => new Set(peakItems.value.map((e: Entity) => e.id)))
 
 const typeSections = computed(() =>
   WEDGE_TYPES
     .map(t => ({
       type: t,
-      icon: TYPE_META[t]?.icon || 'sprout',
       label: TYPE_META[t]?.label || t,
       desc: TYPE_DESC[t] || '',
       items: ranked.value.filter((e: Entity) => e.type === t && !peakIds.value.has(e.id)),
@@ -320,14 +345,6 @@ useHead(() => {
 
 <style scoped>
 /* DESIGN.md v8.0 Editorial Seasonal Almanac — single accent (--color-action), open hairlines */
-.season-tide-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); max-width: 100%; }
-
-.pull-quote {
-  font-family: var(--font-editorial); font-style: italic;
-  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.8rem); line-height: var(--leading-snug);
-  color: var(--ink); border-left: 3px solid var(--alluvial-gold);
-  padding: var(--space-2) 0 var(--space-2) var(--space-4); margin: var(--space-editorial, 2rem) 0;
-}
 .season-tide-cue {
   display: inline-flex; align-items: center; gap: var(--space-1);
   padding: 2px var(--space-2); border-radius: var(--radius-pill, 999px);

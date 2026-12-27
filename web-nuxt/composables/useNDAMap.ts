@@ -130,6 +130,12 @@ export function useNDAMap() {
       map.remove()
       return null
     }
+    map.on('styleimagemissing', (e: { id?: string }) => {
+      if (!e?.id || !isActive()) return
+      if (typeof map.hasImage === 'function' && typeof map.addImage === 'function' && !map.hasImage(e.id)) {
+        map.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) })
+      }
+    })
 
     let fallbackApplied = !apiKey
     let fallbackFailed = false

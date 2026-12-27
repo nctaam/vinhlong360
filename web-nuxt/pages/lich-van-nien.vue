@@ -40,13 +40,14 @@
               <div class="lvn-picker">
                 <label class="lvn-field">
                   <span class="lvn-field-label">Tháng</span>
-                  <select v-model.number="viewMonth" data-lvn-month aria-label="Chọn tháng dương lịch">
+                  <select id="lvn-month" name="lvn-month" v-model.number="viewMonth" data-lvn-month aria-label="Chọn tháng dương lịch">
                     <option v-for="m in 12" :key="m" :value="m">{{ m }}</option>
                   </select>
                 </label>
                 <label class="lvn-field">
                   <span class="lvn-field-label">Năm</span>
                   <input
+                    id="lvn-year" name="lvn-year"
                     v-model.number="viewYear" data-lvn-year type="number" inputmode="numeric"
                     :min="LUNAR_YEAR_MIN" :max="LUNAR_YEAR_MAX" step="1" aria-label="Chọn năm dương lịch"
                   >
@@ -212,15 +213,15 @@
               <div class="lvn-inputs">
                 <label class="lvn-field">
                   <span class="lvn-field-label">Ngày</span>
-                  <input v-model.number="s2l.day" data-lvn-s2l-day type="number" inputmode="numeric" min="1" max="31" step="1" aria-label="Ngày dương lịch">
+                  <input id="lvn-s2l-day" name="lvn-s2l-day" v-model.number="s2l.day" data-lvn-s2l-day type="number" inputmode="numeric" min="1" max="31" step="1" aria-label="Ngày dương lịch">
                 </label>
                 <label class="lvn-field">
                   <span class="lvn-field-label">Tháng</span>
-                  <input v-model.number="s2l.month" data-lvn-s2l-month type="number" inputmode="numeric" min="1" max="12" step="1" aria-label="Tháng dương lịch">
+                  <input id="lvn-s2l-month" name="lvn-s2l-month" v-model.number="s2l.month" data-lvn-s2l-month type="number" inputmode="numeric" min="1" max="12" step="1" aria-label="Tháng dương lịch">
                 </label>
                 <label class="lvn-field">
                   <span class="lvn-field-label">Năm</span>
-                  <input v-model.number="s2l.year" data-lvn-s2l-year type="number" inputmode="numeric" :min="LUNAR_YEAR_MIN" :max="LUNAR_YEAR_MAX" step="1" aria-label="Năm dương lịch">
+                  <input id="lvn-s2l-year" name="lvn-s2l-year" v-model.number="s2l.year" data-lvn-s2l-year type="number" inputmode="numeric" :min="LUNAR_YEAR_MIN" :max="LUNAR_YEAR_MAX" step="1" aria-label="Năm dương lịch">
                 </label>
               </div>
               <output class="lvn-out" :class="{ 'is-error': !!solarToLunarResult.error }" data-lvn-s2l-out>
@@ -241,19 +242,19 @@
               <div class="lvn-inputs">
                 <label class="lvn-field">
                   <span class="lvn-field-label">Ngày âm</span>
-                  <input v-model.number="l2s.day" data-lvn-l2s-day type="number" inputmode="numeric" min="1" max="30" step="1" aria-label="Ngày âm lịch">
+                  <input id="lvn-l2s-day" name="lvn-l2s-day" v-model.number="l2s.day" data-lvn-l2s-day type="number" inputmode="numeric" min="1" max="30" step="1" aria-label="Ngày âm lịch">
                 </label>
                 <label class="lvn-field">
                   <span class="lvn-field-label">Tháng âm</span>
-                  <input v-model.number="l2s.month" data-lvn-l2s-month type="number" inputmode="numeric" min="1" max="12" step="1" aria-label="Tháng âm lịch">
+                  <input id="lvn-l2s-month" name="lvn-l2s-month" v-model.number="l2s.month" data-lvn-l2s-month type="number" inputmode="numeric" min="1" max="12" step="1" aria-label="Tháng âm lịch">
                 </label>
                 <label class="lvn-field">
                   <span class="lvn-field-label">Năm âm</span>
-                  <input v-model.number="l2s.year" data-lvn-l2s-year type="number" inputmode="numeric" :min="LUNAR_YEAR_MIN" :max="LUNAR_YEAR_MAX" step="1" aria-label="Năm âm lịch">
+                  <input id="lvn-l2s-year" name="lvn-l2s-year" v-model.number="l2s.year" data-lvn-l2s-year type="number" inputmode="numeric" :min="LUNAR_YEAR_MIN" :max="LUNAR_YEAR_MAX" step="1" aria-label="Năm âm lịch">
                 </label>
               </div>
               <label class="lvn-check">
-                <input v-model="l2s.leap" data-lvn-l2s-leap type="checkbox">
+                <input id="lvn-l2s-leap" name="lvn-l2s-leap" v-model="l2s.leap" data-lvn-l2s-leap type="checkbox" aria-label="Tháng nhuận">
                 <span>Tháng nhuận</span>
               </label>
               <output class="lvn-out" :class="{ 'is-error': !!lunarToSolarResult.error }" data-lvn-l2s-out>
@@ -1015,6 +1016,8 @@ useHead(() => ({
 .lvn-boot-grid span { display: block; min-height: 56px; background: var(--sk-base); }
 
 @media (max-width: 640px) {
+  .lvn-today-line { flex-direction: column; gap: 2px; }
+  .lvn-today-seg + .lvn-today-seg::before { content: none; margin-inline-end: 0; }
   .lvn-cal { padding: var(--space-2); }
   .lvn-dow { padding: var(--space-1) 2px; font-size: var(--text-2xs); }
   .lvn-cell { min-height: 48px; padding: var(--space-1) 2px; min-width: 0; }

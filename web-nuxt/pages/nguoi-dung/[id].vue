@@ -60,7 +60,7 @@
           </span>
         </div>
         <div v-if="profile.reputation" class="xp-bar-wrap">
-          <div class="xp-bar"><div class="xp-fill" :style="{ width: xpProgress.pct + '%' }" /></div>
+          <div class="xp-bar" role="progressbar" :aria-valuenow="xpProgress.pct" aria-valuemin="0" aria-valuemax="100" :aria-label="xpProgress.max ? 'Đã đạt cấp tối đa' : `Tiến độ lên cấp: ${xpProgress.pct}%`"><div class="xp-fill" :style="{ width: xpProgress.pct + '%' }" /></div>
           <span class="xp-label">
             {{ xpProgress.max ? 'Cấp tối đa' : `Còn ${xpProgress.toNext} điểm lên cấp` }}
           </span>
@@ -83,7 +83,7 @@
                   <strong class="bs-label">{{ a.name }}</strong>
                   <span v-if="a.earned" class="bs-date">{{ a.unlocked_at ? timeAgo(a.unlocked_at) : 'Đã đạt' }}</span>
                   <template v-else>
-                    <div class="bs-bar"><div class="bs-fill" :style="{ width: Math.min(100, Math.round(a.current / a.target * 100)) + '%' }"></div></div>
+                    <div class="bs-bar" role="progressbar" :aria-valuenow="Math.min(100, Math.round(a.current / a.target * 100))" aria-valuemin="0" aria-valuemax="100" :aria-label="`Tiến độ thành tích ${a.name}`"><div class="bs-fill" :style="{ width: Math.min(100, Math.round(a.current / a.target * 100)) + '%' }"></div></div>
                     <span class="bs-hint">Còn {{ Math.max(0, a.target - a.current) }} nữa</span>
                   </template>
                 </div>
@@ -124,7 +124,7 @@
           <span class="pc-label">Hồ sơ hoàn thiện {{ profileCompletion }}%</span>
           <NuxtLink to="/cai-dat" class="pc-link">Hoàn thiện</NuxtLink>
         </div>
-        <div class="pc-bar"><div class="pc-fill" :style="{ width: profileCompletion + '%' }"></div></div>
+        <div class="pc-bar" role="progressbar" :aria-valuenow="profileCompletion" aria-valuemin="0" aria-valuemax="100" :aria-label="`Tiến độ hoàn thiện hồ sơ: ${profileCompletion}%`"><div class="pc-fill" :style="{ width: profileCompletion + '%' }"></div></div>
         <div class="pc-hints">
           <span v-if="!profile.display_name" class="pc-hint">Thêm tên hiển thị</span>
           <span v-if="!profile.avatar" class="pc-hint">Thêm ảnh đại diện</span>

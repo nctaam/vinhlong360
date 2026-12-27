@@ -52,12 +52,12 @@
               <span>{{ preset.label }}</span>
             </button>
           </div>
-          <div class="map-field-actions" role="group" aria-label="Thao tác một tay và tương phản ngoài trời">
+          <div class="map-field-actions" role="group" aria-label="Thao tác nhanh và tương phản ngoài trời">
             <button
               type="button"
               class="map-zoom-btn"
               aria-label="Phóng to bản đồ"
-              title="Phóng to bản đồ (thao tác 1 tay)"
+              title="Phóng to bản đồ"
               @click="zoomIn"
             >
               <IconLine name="plus" aria-hidden="true" />
@@ -66,7 +66,7 @@
               type="button"
               class="map-zoom-btn"
               aria-label="Thu nhỏ bản đồ"
-              title="Thu nhỏ bản đồ (thao tác 1 tay)"
+              title="Thu nhỏ bản đồ"
               @click="zoomOut"
             >
               <IconLine name="minus" aria-hidden="true" />
@@ -209,6 +209,7 @@ const typeFilters = [
 const allowedTypes = new Set(typeFilters.map(filter => filter.value))
 const route = useRoute()
 const router = useRouter()
+definePageMeta({ chatFab: 'hidden' })
 const searchView = useSearchViewState()
 const { favorites } = useFavorites()
 const terroir = useCognitiveTerroir()
@@ -391,14 +392,16 @@ const mapResults = computed<MapListResult[]>(() => filteredPins.value.slice(0, 1
 const visibleLabel = computed(() => {
   const count = filteredPins.value.length
   const shown = mapResults.value.length
-  const suffix = count > shown ? ` · hiển thị ${shown}` : ''
+  const totalAll = mapPins.value.length
+  const scopeNote = totalAll > count ? ` / ${totalAll} toàn tỉnh` : ''
+  const suffix = count > shown ? ` (hiển thị ${shown} ghim gần nhất${scopeNote})` : (scopeNote ? ` (${count}${scopeNote})` : '')
   if (savedMode.value) return `${count} địa điểm đã lưu${suffix}`
   if (activeWaterPreset.value !== 'all') {
     const preset = quickWaterPresets.find(p => p.id === activeWaterPreset.value)
     return `${count} địa điểm ${preset?.label || ''}${suffix}`
   }
   return activeTypeArray.value.includes('all')
-    ? `${count} địa điểm${suffix}`
+    ? `${count} địa điểm trong khung nhìn${suffix}`
     : `${count} địa điểm phù hợp${suffix}`
 })
 

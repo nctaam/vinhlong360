@@ -17,6 +17,7 @@ const busy = ref(false)
 const failure = ref('')
 
 async function open() {
+  if (busy.value) return
   busy.value = true
   failure.value = ''
   try {
@@ -68,6 +69,7 @@ useHead(() => ({
           <label for="lookup-reference">Mã tra cứu</label>
           <input
             id="lookup-reference"
+            name="reference"
             v-model="reference"
             type="text"
             autocomplete="off"
@@ -83,6 +85,7 @@ useHead(() => ({
                shoulders, excluded from autofill and password managers. -->
           <input
             id="lookup-capability"
+            name="capability"
             v-model="capability"
             type="password"
             autocomplete="off"

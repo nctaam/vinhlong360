@@ -78,6 +78,7 @@
 <script setup lang="ts">
 import type { Entity } from '~/types'
 import { inSeason } from '~/composables/useSeason'
+import { todayInVietnam } from '~/composables/useLunar'
 import CatalogPageShell, { type CatalogActiveFilter } from '~/components/CatalogPageShell.vue'
 
 useReveal()
@@ -87,7 +88,7 @@ const marketSubtitle = computed(() =>
     .replace(/\s*[—–]\s*/g, ', ')
     .replace(/\s*(tại|của)?\s*(tỉnh\s+)?Vĩnh Long\.?$/i, '.')
 )
-const currentMonth = new Date().getMonth() + 1
+const currentMonth = todayInVietnam().month
 const gridSection = ref<HTMLElement | null>(null)
 
 const {

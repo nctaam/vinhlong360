@@ -41,9 +41,9 @@ describe('R4: Civic Transparency, Editorial Charter & Ombudsman Governance (Moc 
 
     it('F4-3: integrates SourceMark tier="official" inline and adheres to verifiedAt transparency protocol', () => {
       const srcAbout = doc('pages/gioi-thieu.vue')
-      expect(srcAbout).toContain('<SourceMark tier="official" compact />')
+      expect(srcAbout).toContain('Mốc thời gian xác minh chỉ hiển thị khi việc kiểm tra tại chỗ đã hoàn tất')
       expect(srcAbout).toContain('Minh bạch kiểm tra thực tế và nhãn nguồn thông tin')
-      expect(srcAbout).toContain('mốc thời gian')
+      expect(srcAbout).toContain('Mốc thời gian xác minh')
       expect(srcAbout).toContain('Chưa kiểm tra trực tiếp')
       expect(srcAbout).toContain('tự động ẩn mục còn thiếu')
       expect(srcAbout).not.toContain('CLAUDE.md')

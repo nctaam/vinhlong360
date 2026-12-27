@@ -62,7 +62,7 @@
         <!-- Ban biên tập và Tôn chỉ biên tập -->
         <article id="ban-bien-tap" class="editors-infobox">
           <div class="about-section-content">
-            <h2><IconLine name="shield-check" aria-hidden="true" /> Tôn chỉ biên tập và phương pháp thẩm định thông tin</h2>
+            <h2><span class="about-section-num" aria-hidden="true">{{ String((doc.sections?.length || 0) + 1).padStart(2, '0') }}</span> Tôn chỉ biên tập và phương pháp thẩm định thông tin</h2>
             <div class="legal-body">
               <p>Nội dung trên Vĩnh Long 360 do <strong>Ban biên tập Vĩnh Long 360</strong> độc lập xây dựng và quản trị. Chúng tôi <strong>hoạt động phi lợi nhuận, giới thiệu di sản và văn hóa địa phương</strong>: không thu phí xếp hạng điểm đến, không bán tour du lịch, không nhận quảng cáo ẩn làm sai lệch thông tin địa phương, và không làm trung gian thương mại.</p>
 
@@ -75,7 +75,7 @@
               </ul>
 
               <h3>2. Minh bạch kiểm tra thực tế và nhãn nguồn thông tin</h3>
-              <p><strong>“Đã kiểm tra thực tế”</strong> chỉ được ghi nhận khi ban biên tập đã khảo sát trực tiếp và xác nhận tình trạng hoạt động. Nhãn <SourceMark tier="official" compact /> chỉ gắn mốc thời gian khi việc kiểm tra đã hoàn tất tại chỗ. Những địa điểm đang chờ xác nhận được ghi rõ là <em>“Chưa kiểm tra trực tiếp”</em>.</p>
+              <p><strong>“Đã kiểm tra thực tế”</strong> chỉ được ghi nhận khi ban biên tập đã khảo sát trực tiếp và xác nhận tình trạng hoạt động. Mốc thời gian xác minh chỉ hiển thị khi việc kiểm tra tại chỗ đã hoàn tất; các địa điểm đang chờ xác nhận được ghi rõ là <em>“Chưa kiểm tra trực tiếp”</em>.</p>
               <p>Chính sách dữ liệu trung thực: khi chưa có nguồn xác nhận hoặc dữ liệu thời gian thực, hệ thống tự động ẩn mục còn thiếu thay vì để khung trống hoặc tự điền số liệu ước đoán.</p>
 
               <h3>3. Tiếp nhận hiệu đính và trách nhiệm giải trình</h3>
@@ -120,7 +120,8 @@ function cleanBody(body?: string) {
     body
       .replace(/phi lợi nhuận-định-hướng/g, 'phi lợi nhuận')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-      .replace(/[ \t]{2,}/g, ' '),
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/([^\n])\n(\s*-\s+)/g, '$1\n\n$2'),
   )
   return mdLite(text)
 }

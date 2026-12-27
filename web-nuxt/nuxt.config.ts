@@ -68,7 +68,6 @@ export default defineNuxtConfig({
     '~/assets/css/base.css',
     '~/assets/css/shell.css',
     '~/assets/css/components.css',
-    '~/assets/css/dossier.css',
     '~/assets/css/cards.css',
     // detail.css KHÔNG global: chỉ 3 trang chi tiết (dia-diem/xa-phuong/lich-trinh) dùng
     // → import qua <style src> trong 3 page đó (bỏ ~35KB khỏi entry.css mọi trang).
@@ -97,6 +96,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0A0D0D', media: '(prefers-color-scheme: dark)' },
         { name: 'color-scheme', content: 'light dark' },
         { name: 'format-detection', content: 'telephone=no' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
         { name: 'apple-mobile-web-app-title', content: provinceIdentity.brandDisplayName },
@@ -143,7 +143,7 @@ export default defineNuxtConfig({
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Full Knowledge Base', href: `${provinceSiteUrl}/llms-full.txt` },
       ],
       script: [
-        { innerHTML: `try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,t=p.theme==='nocturne'?'nocturne':'parchment',m=t==='nocturne'?'dark':'light',n=p.density==='compact'?'compact':'comfortable';localStorage.setItem('${provinceStoragePrefix}-color-mode',m);d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name="color-scheme"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('${provinceStoragePrefix}_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('${provinceStoragePrefix}_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('${provinceStoragePrefix}_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }`, tagPosition: 'head' },
+        { innerHTML: `try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('${provinceStoragePrefix}-accessibility-profile')||'null')||{},s=[1,1.25,1.5,2].includes(p.textScale)?p.textScale:1,n=p.density==='compact'?'compact':'comfortable',m=localStorage.getItem('${provinceStoragePrefix}-color-mode');if(m===null){m=p.theme==='nocturne'?'dark':'light';localStorage.setItem('${provinceStoragePrefix}-color-mode',m)}else if(m!=='dark'&&m!=='light'){m='light'}var t=m==='dark'?'nocturne':'parchment';d.classList.remove('light','dark');d.classList.add(m);d.dataset.theme=t;d.dataset.density=n;d.style.setProperty('--a11y-text-scale',String(s));d.style.setProperty('--a11y-text-scale-percent',(s*100)+'%');var cm=document.querySelector('meta[name="color-scheme"]');if(cm)cm.setAttribute('content',m);if(localStorage.getItem('${provinceStoragePrefix}_elder_mode')==='true'){d.setAttribute('data-reading-mode','elder');d.setAttribute('data-elder-mode','true')}if(localStorage.getItem('${provinceStoragePrefix}_high_glare')==='true'){d.setAttribute('data-outdoor-contrast','high')}if(localStorage.getItem('${provinceStoragePrefix}_eco_mode')==='true'){d.setAttribute('data-eco-mode','true');d.dataset.ecoMode='true'}}catch(_){ }`, tagPosition: 'head' },
         // Add `js` to <html> BEFORE first paint so the JS-gated .reveal rule
         // (html.js .reveal { opacity:0 }) only ever hides content when JS is
         // present — no flash-of-hidden, and full visibility when JS is off/slow.

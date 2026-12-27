@@ -16,7 +16,6 @@
 <script setup lang="ts">
 import { firstAdminRoute, resolveAdminScopes } from '~/utils/adminAccess'
 
-const route = useRoute()
 const { user } = useAuth()
 
 useSeoMeta({
@@ -29,19 +28,9 @@ useSeoMeta({
 
 const scopes = computed(() => resolveAdminScopes(user.value))
 const landing = computed(() => firstAdminRoute(scopes.value))
-const requestedPath = computed(() => {
-  const value = Array.isArray(route.query.from) ? route.query.from[0] : route.query.from
-  return typeof value === 'string' && value.startsWith('/admin') ? value : ''
-})
-const requiredScope = computed(() => {
-  const value = Array.isArray(route.query.required) ? route.query.required[0] : route.query.required
-  return typeof value === 'string' ? value : ''
-})
 
-const description = computed(() => requestedPath.value
-  ? `Tài khoản hiện tại không được phép mở ${requestedPath.value}. Bạn vẫn có thể tiếp tục trong khu vực quản trị đã được cấp.`
-  : 'Tài khoản hiện tại không có phạm vi cần thiết để mở màn hình này.')
-const requiredDetail = computed(() => requiredScope.value ? `Quyền cần có: ${requiredScope.value}` : undefined)
+const description = computed(() => 'Tài khoản hiện tại không có quyền mở màn hình này. Bạn có thể quay về trang chủ hoặc khu vực được phép.')
+const requiredDetail = computed(() => undefined)
 const primaryLabel = computed(() => landing.value === '/' ? 'Về trang chủ' : 'Mở khu vực được phép')
 
 function openAllowedArea() {

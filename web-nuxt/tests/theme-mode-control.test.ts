@@ -52,11 +52,12 @@ describe('public theme mode control', () => {
     expect(toggle.attributes('data-theme-mode')).toBe('dark')
     expect(toggle.attributes('aria-pressed')).toBe('true')
     expect(toggle.attributes('aria-label')).toBe('Chuyển sang giao diện sáng')
-    expect(JSON.parse(localStorage.getItem(ACCESSIBILITY_STORAGE_KEY) || '{}')).toMatchObject({ theme: 'nocturne' })
+    expect(localStorage.getItem(`${PROVINCE_STORAGE_PREFIX}-color-mode`)).toBe('dark')
+    expect(JSON.parse(localStorage.getItem(ACCESSIBILITY_STORAGE_KEY) || '{}')).not.toHaveProperty('theme')
     expect(document.activeElement).toBe(toggle.element)
   })
 
-  it('hydrates the explicit Nocturne choice even when legacy color-mode storage disagrees', async () => {
+  it('treats color-mode storage as the single source of truth when legacy profile storage disagrees', async () => {
     localStorage.setItem(ACCESSIBILITY_STORAGE_KEY, JSON.stringify({
       theme: 'nocturne',
       density: 'comfortable',
@@ -66,11 +67,25 @@ describe('public theme mode control', () => {
     const wrapper = await mountSuspended(ThemeModeControl, { attachTo: document.body })
     wrappers.push(wrapper)
 
+    expect(colorMode.preference).toBe('light')
+    expect(document.documentElement.dataset.theme).toBe('parchment')
+    const toggle = wrapper.get('button[data-theme-toggle]')
+    expect(toggle.attributes('data-theme-mode')).toBe('light')
+    expect(toggle.attributes('aria-pressed')).toBe('false')
+  })
+
+  it('migrates legacy Nocturne profile preference when color-mode storage is unset', async () => {
+    localStorage.setItem(ACCESSIBILITY_STORAGE_KEY, JSON.stringify({
+      theme: 'nocturne',
+      density: 'comfortable',
+      textScale: 1,
+    }))
+    const wrapper = await mountSuspended(ThemeModeControl, { attachTo: document.body })
+    wrappers.push(wrapper)
+
     expect(colorMode.preference).toBe('dark')
     expect(document.documentElement.dataset.theme).toBe('nocturne')
-    const toggle = wrapper.get('button[data-theme-toggle]')
-    expect(toggle.attributes('data-theme-mode')).toBe('dark')
-    expect(toggle.attributes('aria-pressed')).toBe('true')
+    expect(localStorage.getItem(`${PROVINCE_STORAGE_PREFIX}-color-mode`)).toBe('dark')
   })
 
   it('shares the selected profile with a second mounted consumer without remounting', async () => {

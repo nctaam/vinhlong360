@@ -1,10 +1,6 @@
 <template>
   <main class="error-page" data-color-system="tri-region-v1">
     <div class="error-content" role="alert">
-      <div class="error-code-pill" aria-hidden="true">
-        <span>HTTP {{ statusCode }}</span>
-      </div>
-
       <h1 class="error-heading">
         {{ is404 ? 'Không tìm thấy trang' : 'Tạm thời không tải được trang' }}
       </h1>
@@ -13,20 +9,23 @@
         {{ is404 ? 'Trang bạn truy cập có thể đã đổi địa chỉ hoặc không còn tồn tại. Bạn có thể tìm kiếm lại hoặc chọn một chuyên mục bên dưới.' : message }}
       </p>
 
-      <div v-if="is404" class="error-search" role="search">
+      <form v-if="is404" class="error-search" role="search" @submit.prevent="goSearch">
         <input
+          id="error-search-input"
           v-model="q"
           type="search"
+          name="q"
+          autocomplete="off"
+          enterkeyhint="search"
           class="error-search-input"
           placeholder="Tìm địa điểm, món ngon, đặc sản…"
           aria-label="Tìm kiếm trên Vĩnh Long 360"
-          @keyup.enter="goSearch"
         />
-        <button type="button" class="error-search-btn" @click="goSearch">
+        <button type="submit" class="error-search-btn">
           <IconLine name="search" aria-hidden="true" />
           <span>Tìm</span>
         </button>
-      </div>
+      </form>
 
       <nav class="safe-haven-grid" aria-label="Chuyên mục chính">
         <NuxtLink
@@ -165,20 +164,6 @@ useSeoMeta({
   gap: var(--space-4);
 }
 
-.error-code-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill, 999px);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono, monospace);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-}
-
 .error-heading {
   margin: 0;
   font-family: var(--font-editorial);
@@ -215,7 +200,6 @@ useSeoMeta({
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  outline: none;
 }
 
 .error-search-input:focus {
@@ -266,7 +250,7 @@ useSeoMeta({
   color: var(--color-text);
   text-decoration: none;
   text-align: left;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
 .safe-haven-card:hover {
@@ -306,7 +290,7 @@ useSeoMeta({
   font-weight: var(--weight-title-sm);
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
 .btn-primary {

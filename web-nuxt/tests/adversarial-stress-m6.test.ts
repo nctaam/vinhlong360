@@ -253,7 +253,7 @@ describe('Adversarial Verification & Empirical Stress Harness (Moc 134)', () => 
       // along the rail instead of collapsing to 50%, preventing milestone collapse.
       const src = doc('pages/lich-trinh/[id].vue')
       expect(src).not.toContain(': 50)')
-      expect(src).toContain('(i / (stops.length - 1 || 1)) * 100')
+      expect(src).toContain('(i / (stops.length - 1 || 1)) * 96 + 2')
     })
 
     it('verifies empty collections in pages/da-luu.vue present terroir catalysts and authentic empty states', () => {

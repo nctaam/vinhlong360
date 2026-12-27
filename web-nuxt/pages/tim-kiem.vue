@@ -12,7 +12,7 @@
 
       <search class="search-row search-row-spaced search-row-hero" :class="{ error: hasError }" aria-label="Tìm kiếm địa điểm">
         <div class="search-input-wrap" role="combobox" :aria-expanded="showSuggestions" aria-haspopup="listbox" aria-owns="search-suggestions">
-          <input ref="heroInputEl" v-model="searchInput" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, đặc sản…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
+          <input id="search-hero-input" ref="heroInputEl" v-model="searchInput" name="q" type="search" enterkeyhint="search" placeholder="Tìm địa điểm, đặc sản…" aria-label="Tìm kiếm" :aria-invalid="hasError || undefined" :aria-describedby="hasError && !totalSearchResults ? 'search-error-state' : undefined" autocomplete="off" aria-autocomplete="list" :aria-activedescendant="activeSuggestionId" @input="onTypeahead" @keyup.enter="onEnter" @keydown.down.prevent="sugNext" @keydown.up.prevent="sugPrev" @keydown.escape="sugClose" @blur="onInputBlur" />
           <div v-if="sugLoading" class="sug-loading" aria-hidden="true"><span class="spinner spinner-xs"></span></div>
           <Transition name="sug-fade">
             <ul v-if="showSuggestions && suggestions.length" id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Gợi ý tìm kiếm">
@@ -186,43 +186,27 @@
         compact
       />
 
-      <!-- Không có kết quả nào — đây là khoảnh khắc phục hồi, không phải ngõ cụt -->
+      <!-- Không có kết quả nào: gom gọn thành một khối phục hồi rõ ràng -->
       <template v-if="!results.length && !postResults.length && !userResults.length">
-        <EmptyState title="Không tìm thấy kết quả" message="Bạn có thể rút gọn từ khóa hoặc chọn một gợi ý bên dưới." color-recipe="tri-region-v1">
-          <template #actions>
-            <button
-              v-for="action in zeroResultRecoverySteps"
-              :key="action.id"
-              type="button"
-              class="btn btn-outline"
-              :data-recovery-action="action.id"
-              @click="activateZeroResultRecovery(action)"
-            >
-              {{ action.label }}
-            </button>
-          </template>
-        </EmptyState>
-
-        <div class="zero-result-hub-shortcuts" role="navigation" aria-label="Lối tắt khám phá danh mục">
-          <NuxtLink to="/du-lich" class="zrhs-card">
-            <IconLine name="compass" aria-hidden="true" />
-            <div><strong>Khám phá du lịch</strong><small>Xem các điểm đến sinh thái và văn hóa</small></div>
-          </NuxtLink>
-          <NuxtLink to="/san-pham" class="zrhs-card">
-            <IconLine name="fruit" aria-hidden="true" />
-            <div><strong>Đặc sản và OCOP</strong><small>Nông sản và quà tặng chính vụ</small></div>
-          </NuxtLink>
-          <NuxtLink to="/ban-do" class="zrhs-card">
-            <IconLine name="map" aria-hidden="true" />
-            <div><strong>Bản đồ Vĩnh Long</strong><small>Tìm quanh vị trí hoặc theo vùng</small></div>
-          </NuxtLink>
+        <div class="zero-result-unified">
+          <EmptyState title="Không tìm thấy kết quả" message="Bạn có thể rút gọn từ khóa hoặc chọn nhanh một hướng khám phá bên dưới." color-recipe="tri-region-v1">
+            <template #actions>
+              <button
+                v-for="action in zeroResultRecoverySteps"
+                :key="action.id"
+                type="button"
+                class="btn btn-outline"
+                :data-recovery-action="action.id"
+                @click="activateZeroResultRecovery(action)"
+              >
+                {{ action.label }}
+              </button>
+              <NuxtLink to="/du-lich" class="btn btn-ghost"><IconLine name="compass" aria-hidden="true" /> Khám phá du lịch</NuxtLink>
+              <NuxtLink to="/san-pham" class="btn btn-ghost"><IconLine name="fruit" aria-hidden="true" /> Đặc sản và OCOP</NuxtLink>
+              <NuxtLink to="/ban-do" class="btn btn-ghost"><IconLine name="map" aria-hidden="true" /> Bản đồ Vĩnh Long</NuxtLink>
+            </template>
+          </EmptyState>
         </div>
-
-        <NuxtErrorBoundary>
-          <ClientOnly>
-            <LazySmartRecommendations context="search" :query="q" title="Có phải bạn muốn tìm…" :limit="6" color-recipe="tri-region-v1" />
-          </ClientOnly>
-        </NuxtErrorBoundary>
       </template>
     </PageState>
 
@@ -294,6 +278,7 @@ import { PROVINCE_CONFIG } from '~/utils/provinceConfig'
 import { trimSearchEntity } from '~/utils/ssrPayloadTrim'
 import { sanitizeDisplayProse } from '~/composables/useEntityStory'
 useReveal()
+definePageMeta({ chatFab: 'hidden' })
 const { f: pc } = usePageContent('tim_kiem')
 const { recentItems } = useRecentlyViewed()
 const { trackSearch } = useUserEvents()
@@ -354,19 +339,6 @@ function categoryPlaceholderBg(seedId: string, cat?: string) {
 }
 
 const heroInputEl = ref<HTMLInputElement | null>(null)
-function onHeroGlobalKey(e: KeyboardEvent) {
-  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName) && !(e.target as HTMLElement)?.isContentEditable) {
-    e.preventDefault()
-    heroInputEl.value?.focus()
-    heroInputEl.value?.select()
-  }
-}
-onMounted(() => {
-  document.addEventListener('keydown', onHeroGlobalKey)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('keydown', onHeroGlobalKey)
-})
 
 // Row A — "Tìm kiếm phổ biến": chip tĩnh dẫn thẳng vào một câu tìm kiếm thật.
 const quickSearchChips = [
@@ -397,10 +369,10 @@ const searchInput = ref(q.value)
 const mapNetworkState = ref<'ready' | 'offline'>('ready')
 const mapContinuityPath = computed(() => searchView.url.value.replace(/^\/tim-kiem/, '/ban-do'))
 const timKiemCrossLinks = computed(() => [
-  { to: mapContinuityPath.value, label: 'Bản đồ', desc: 'Xem trên bản đồ', icon: 'map', noPrefetch: true },
+  { to: mapContinuityPath.value, label: 'Bản đồ', desc: 'Tra cứu vị trí theo vùng', icon: 'map', noPrefetch: true },
   { to: '/theo-mua', label: 'Theo mùa', desc: 'Đúng mùa ăn ngon', icon: 'calendar' },
   { to: '/cong-dong', label: 'Cộng đồng', desc: 'Hỏi đáp và chia sẻ', icon: 'message' },
-  { to: '/danh-ba', label: 'Danh bạ', desc: 'Hành chính xã/phường', icon: 'bookmark' },
+  { to: '/danh-ba', label: 'Danh bạ', desc: 'Hành chính xã, phường', icon: 'bookmark' },
 ])
 const recoveryQueryAliases: Record<string, string> = {
   'gom do': 'gốm đỏ',
@@ -890,6 +862,10 @@ useHead(() => {
 /* Clean full-width search bar (DESIGN.md v3.6: upright readable input, zero clipped italic placeholder) */
 .search-row-hero {
   position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
   width: 100%;
   max-width: 780px;
   padding: var(--space-2);
@@ -898,8 +874,13 @@ useHead(() => {
   border-radius: var(--radius-control);
 }
 .search-row-hero .search-input-wrap {
-  flex: 1 1 320px;
+  flex: 1 1 auto;
   min-width: 0;
+}
+.search-row-hero > .btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  white-space: nowrap;
 }
 .search-row-hero .search-input-wrap input {
   width: 100%;
@@ -986,10 +967,7 @@ useHead(() => {
 .sqc-btn:hover { background: var(--bg-warm); border-color: var(--border); color: var(--color-brand); }
 .sqc-btn:active { transform: scale(0.97); }
 .sqc-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.zero-result-hub-shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
-.zrhs-card { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sheet); text-decoration: none; color: var(--ink); transition: border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .2s var(--ease-out); }
-.zrhs-card:hover { border-color: var(--border); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
-.zrhs-card small { display: block; font-size: var(--text-xs); color: var(--muted); }
+.zero-result-unified { margin-block: var(--space-4); }
 
 /* Reduced motion — ticker interval itself never starts (see onMounted guard in script);
    these rules cover the remaining CSS-driven motion so nothing depends on JS alone. */
@@ -1001,6 +979,5 @@ useHead(() => {
   .recent-card:active { transform: none; }
   .grid { animation: none; opacity: 1; transform: none; }
   .sqc-btn:active { transform: none; }
-  .zrhs-card:hover { transform: none; }
 }
 </style>

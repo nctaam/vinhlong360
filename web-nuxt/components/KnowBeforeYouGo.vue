@@ -3,7 +3,7 @@
     <div class="sediment-head kbyg-head">
       <h2 class="kbyg-title">
         <IconLine class="icon-chip" name="briefcase" aria-hidden="true" />
-        Lưu ý trước khi đi
+        Thông tin cần biết trước khi đi
       </h2>
       <div v-if="hasTimeSensitiveFacts" class="kbyg-evidence" data-kbyg-evidence>
         <SourceMark :tier="sourceTier" compact />

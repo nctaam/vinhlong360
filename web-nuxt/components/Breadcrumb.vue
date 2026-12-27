@@ -1,5 +1,5 @@
 <template>
-  <nav class="breadcrumb" aria-label="Breadcrumb">
+  <nav class="breadcrumb" aria-label="Đường dẫn điều hướng">
     <slot name="before" />
     <ol>
       <li v-for="(item, i) in items" :key="i">

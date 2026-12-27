@@ -182,11 +182,8 @@ describe('Adversarial Verification: Editorial Design, Ergonomics & Terroir Archi
   // TASK 4: Route Waypoint Navigation in tuyen-duong.vue
   // ──────────────────────────────────────────────────────────────────────────
   describe('Task 4: Route Waypoint Navigation in tuyen-duong.vue', () => {
-    it('verifies Keyboard Escape handling on route preview modal', () => {
-      expect(tuyenDuongVue).toContain('function onModalKeydown(event: KeyboardEvent)')
-      expect(tuyenDuongVue).toMatch(/if\s*\(event\.key\s*===\s*['"]Escape['"]\s*&&\s*previewRoute\.value\)\s*\{\s*closeRoutePreview\(\)\s*\}/)
-      expect(tuyenDuongVue).toContain("window.addEventListener('keydown', onModalKeydown)")
-      expect(tuyenDuongVue).toContain("window.removeEventListener('keydown', onModalKeydown)")
+    it('verifies Keyboard Escape handling on route preview modal via useModalA11y', () => {
+      expect(tuyenDuongVue).toContain('useModalA11y(isRoutePreviewOpen, routePreviewDialog, { onClose: closeRoutePreview, inertBackground: true })')
     })
 
     it('verifies stop selection bounds prevent index underflow and overflow', () => {

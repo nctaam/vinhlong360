@@ -218,7 +218,8 @@ describe('entity detail image descriptor boundary', () => {
 
   it('passes classified descriptors directly through the final Task35 component boundary', () => {
     expect(detailSource).not.toContain('task35ImageUrls')
-    expect(detailSource).toContain(':images="entityImageDescriptors"')
+    expect(detailSource).toContain(':images="galleryImageDescriptors"')
+    expect(detailSource).toContain('entityImageDescriptors.value.slice(1)')
     expect(detailSource).toContain('entityImageDescriptors.value.some(descriptor => descriptor.url !== null)')
     expect(detailSource).not.toContain('const entityImages')
   })

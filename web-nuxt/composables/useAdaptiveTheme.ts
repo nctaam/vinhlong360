@@ -11,7 +11,7 @@
 //    - Ban ngày (05:45 -> 17:45): Parchment (nền sáng chống lóa nắng sông Tiền).
 //    - Ban đêm (17:45 -> 05:45): Nocturne (nền tối ấm dịu mắt, tiết kiệm pin OLED).
 
-import { ACCESSIBILITY_STORAGE_KEY } from '~/composables/useAccessibilityProfile'
+import { COLOR_MODE_STORAGE_KEY } from '~/composables/useAccessibilityProfile'
 
 export function getVinhLongSolarTheme(date: Date = new Date()): 'parchment' | 'nocturne' {
   const hours = date.getHours()
@@ -35,9 +35,11 @@ export function useAdaptiveTheme() {
   function applySolarThemeIfUnset() {
     if (import.meta.server) return
     try {
-      const stored = localStorage.getItem(ACCESSIBILITY_STORAGE_KEY)
+      const stored = localStorage.getItem(COLOR_MODE_STORAGE_KEY)
       if (!stored) {
         const solarTheme = getVinhLongSolarTheme()
+        const nextMode = solarTheme === 'nocturne' ? 'dark' : 'light'
+        colorMode.preference = nextMode
         if (accessibility.profile.value.theme !== solarTheme) {
           accessibility.setProfile({ theme: solarTheme })
         }

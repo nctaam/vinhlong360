@@ -5,12 +5,12 @@
       <h1 class="nf-code">404</h1>
       <p class="nf-msg">Trang bạn tìm không tồn tại hoặc đã bị xóa.</p>
       <form class="nf-search" @submit.prevent="onSearch">
-        <input v-model="q" type="search" enterkeyhint="search" placeholder="Tìm điểm đến, đặc sản, làng nghề…" aria-label="Tìm kiếm" autocomplete="off" />
+        <input id="nf-search" name="q" v-model="q" type="search" enterkeyhint="search" placeholder="Tìm điểm đến, đặc sản, làng nghề…" aria-label="Tìm kiếm" autocomplete="off" />
         <button type="submit">Tìm</button>
       </form>
       <div class="nf-actions">
         <NuxtLink to="/" class="nf-btn nf-btn-primary">Về trang chủ</NuxtLink>
-        <button type="button" class="nf-btn nf-btn-outline" @click="$router.back()">Quay lại</button>
+        <button type="button" class="nf-btn nf-btn-outline" @click="goBackOr('/')">Quay lại</button>
       </div>
 
       <nav class="nf-suggestions" aria-label="Gợi ý chuyên mục">

@@ -60,6 +60,17 @@ function hasCoords(stop: PlanStop & { idx: number }): stop is IndexedStopWithCoo
     Number.isFinite(stop.coords[1])
 }
 
+function resolveRouteLineColor(): string {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 'CanvasText'
+  const probe = document.createElement('span')
+  probe.style.color = 'var(--color-action)'
+  probe.style.display = 'none'
+  document.documentElement.appendChild(probe)
+  const resolved = getComputedStyle(probe).color.trim()
+  probe.remove()
+  return resolved || 'teal'
+}
+
 function fitMapToCoords(coords: [number, number][]) {
   const first = coords[0]
   if (!first || !mapInstance || !maplibre) return
@@ -141,7 +152,7 @@ async function updateMap(result: RouteResult | null = props.routeResult) {
         id: 'route-line',
         type: 'line',
         source: 'route',
-        paint: { 'line-color': 'rgb(var(--blue-rgb))', 'line-width': 4, 'line-opacity': 0.8 },
+        paint: { 'line-color': resolveRouteLineColor(), 'line-width': 4, 'line-opacity': 0.8 },
       })
       fitMapToCoords(coords)
     } else {

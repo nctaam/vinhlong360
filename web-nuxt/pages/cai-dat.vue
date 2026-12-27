@@ -48,7 +48,7 @@
               {{ uploadingAvatar ? 'Đang tải…' : 'Đổi ảnh' }}
             </button>
           </div>
-          <input ref="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Tải lên ảnh đại diện" @change="onAvatarChange" />
+          <input id="cd-avatar-input" name="avatar" ref="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Tải lên ảnh đại diện" @change="onAvatarChange" />
         </div>
 
         <div class="sf-cover-section">
@@ -65,46 +65,46 @@
               {{ uploadingCover ? 'Đang tải…' : 'Đổi ảnh bìa' }}
             </button>
           </div>
-          <input ref="coverInput" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Tải lên ảnh bìa" @change="onCoverChange" />
+          <input id="cd-cover-input" name="cover" ref="coverInput" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Tải lên ảnh bìa" @change="onCoverChange" />
         </div>
 
         <div class="sf-field sf-readonly-group">
           <span class="sf-label">Số điện thoại <span class="sf-hint">(không thể thay đổi)</span></span>
-          <input type="tel" class="sf-input sf-readonly" :value="user?.phone" readonly tabindex="0" autocomplete="tel" aria-label="Số điện thoại" />
+          <input id="cd-phone" name="phone" type="tel" class="sf-input sf-readonly" :value="user?.phone" readonly tabindex="0" autocomplete="tel" aria-label="Số điện thoại" />
         </div>
 
         <div class="sf-field sf-readonly-group">
           <span class="sf-label">Tên tài khoản <span class="sf-hint">(không thể thay đổi)</span></span>
           <div class="sf-username-row">
             <span class="sf-username-prefix">vinhlong360.vn/nguoi-dung/</span>
-            <input type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || 'Chưa đặt'" readonly tabindex="0" autocomplete="username" aria-label="Tên tài khoản" />
+            <input id="cd-username" name="username" type="text" class="sf-input sf-username-input sf-readonly" :value="user?.username || user?.id || 'Chưa đặt'" readonly tabindex="0" autocomplete="username" aria-label="Tên tài khoản" />
           </div>
         </div>
 
         <label class="sf-field">
           <span class="sf-label">Họ và tên</span>
-          <input v-model="fullName" type="text" class="sf-input" autocomplete="name" aria-label="Họ và tên thật" maxlength="100" placeholder="Ví dụ: Nguyễn Minh An" />
+          <input id="cd-full-name" name="full_name" v-model="fullName" type="text" class="sf-input" autocomplete="name" aria-label="Họ và tên thật" maxlength="100" placeholder="Ví dụ: Nguyễn Minh An" />
         </label>
 
         <label class="sf-field">
           <span class="sf-label">Tên hiển thị</span>
-          <input v-model="displayName" type="text" class="sf-input" autocomplete="nickname" aria-label="Tên bạn muốn hiển thị" enterkeyhint="done" maxlength="50" required :aria-invalid="!!nameError" :aria-describedby="nameError ? 'cd-err-name' : undefined" placeholder="Tên hiển thị trên cộng đồng" />
+          <input id="cd-display-name" name="display_name" v-model="displayName" type="text" class="sf-input" autocomplete="nickname" aria-label="Tên bạn muốn hiển thị" enterkeyhint="done" maxlength="50" required :aria-invalid="!!nameError" :aria-describedby="nameError ? 'cd-err-name' : undefined" placeholder="Tên hiển thị trên cộng đồng" />
           <span v-if="nameError" id="cd-err-name" class="sf-error" role="alert">{{ nameError }}</span>
         </label>
 
         <label class="sf-field">
           <span class="sf-label">Giới thiệu <span class="sf-hint">({{ bio.length }}/300)</span></span>
-          <textarea v-model="bio" class="sf-input sf-textarea" autocomplete="off" maxlength="300" rows="4" placeholder="Đôi dòng về bạn (không bắt buộc)"></textarea>
+          <textarea id="cd-bio" name="bio" v-model="bio" class="sf-input sf-textarea" autocomplete="off" maxlength="300" rows="4" placeholder="Đôi dòng về bạn (không bắt buộc)"></textarea>
         </label>
 
         <label class="sf-field">
           <span class="sf-label">Email</span>
-          <input v-model="email" type="email" class="sf-input" aria-label="Địa chỉ email" maxlength="200" placeholder="email@example.com" autocomplete="email" spellcheck="false" />
+          <input id="cd-email" name="email" v-model="email" type="email" class="sf-input" aria-label="Địa chỉ email" maxlength="200" placeholder="email@example.com" autocomplete="email" spellcheck="false" />
         </label>
 
         <label class="sf-field">
           <span class="sf-label">Thông tin liên hệ <span class="sf-hint">(Zalo, Facebook, v.v.)</span></span>
-          <textarea v-model="contactInfo" class="sf-input sf-textarea" autocomplete="off" maxlength="500" rows="2" placeholder="Zalo: 0901234567, Facebook: facebook.com/ten-cua-ban"></textarea>
+          <textarea id="cd-contact-info" name="contact_info" v-model="contactInfo" class="sf-input sf-textarea" autocomplete="off" maxlength="500" rows="2" placeholder="Zalo: 0901234567, Facebook: facebook.com/ten-cua-ban"></textarea>
         </label>
 
         <div class="sf-actions">
@@ -125,11 +125,11 @@
         <form class="settings-form" @submit.prevent="savePassword">
           <label v-if="hasPassword" class="sf-field">
             <span class="sf-label">Mật khẩu hiện tại</span>
-            <input v-model="currentPw" type="password" class="sf-input" autocomplete="current-password" aria-label="Mật khẩu hiện tại" required />
+            <input id="cd-current-pw" name="current_password" v-model="currentPw" type="password" class="sf-input" autocomplete="current-password" aria-label="Mật khẩu hiện tại" required />
           </label>
           <label class="sf-field">
             <span class="sf-label">{{ hasPassword ? 'Mật khẩu mới' : 'Đặt mật khẩu' }}</span>
-            <input v-model="newPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Mật khẩu mới" :aria-invalid="Boolean(newPw && newPw.length < 6) || undefined" :aria-describedby="newPw && newPw.length < 6 ? 'cd-err-newpw' : undefined" required />
+            <input id="cd-new-pw" name="new_password" v-model="newPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Mật khẩu mới" :aria-invalid="Boolean(newPw && newPw.length < 6) || undefined" :aria-describedby="newPw && newPw.length < 6 ? 'cd-err-newpw' : undefined" required />
             <span v-if="newPw && newPw.length < 6" id="cd-err-newpw" class="sf-error" role="alert">Mật khẩu tối thiểu 6 ký tự</span>
             <div v-if="newPw" class="pw-strength" aria-live="polite">
               <div class="pw-bar">
@@ -140,7 +140,7 @@
           </label>
           <label class="sf-field">
             <span class="sf-label">Xác nhận mật khẩu</span>
-            <input v-model="confirmPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Xác nhận mật khẩu" :aria-invalid="Boolean(confirmPw && confirmPw !== newPw) || undefined" :aria-describedby="confirmPw && confirmPw !== newPw ? 'cd-err-confirmpw' : undefined" required />
+            <input id="cd-confirm-pw" name="confirm_password" v-model="confirmPw" type="password" class="sf-input" minlength="6" autocomplete="new-password" aria-label="Xác nhận mật khẩu" :aria-invalid="Boolean(confirmPw && confirmPw !== newPw) || undefined" :aria-describedby="confirmPw && confirmPw !== newPw ? 'cd-err-confirmpw' : undefined" required />
             <span v-if="confirmPw && confirmPw !== newPw" id="cd-err-confirmpw" class="sf-error" role="alert">Mật khẩu xác nhận không khớp</span>
           </label>
           <div class="sf-actions">
@@ -167,7 +167,7 @@
           <p class="sf-hint"><IconLine name="check" aria-hidden="true" /> Đã bật. Còn {{ twoFA.recovery_remaining }} mã khôi phục.</p>
           <label class="sf-field">
             <span class="sf-label">Nhập mã để tắt xác thực 2 bước</span>
-            <input v-model="disableCode" type="text" autocomplete="one-time-code" spellcheck="false" class="sf-input" placeholder="Mã 6 số hoặc mã khôi phục" aria-label="Mã 6 số hoặc mã khôi phục" />
+            <input id="cd-2fa-disable" name="disable_2fa_code" v-model="disableCode" type="text" autocomplete="one-time-code" spellcheck="false" class="sf-input" placeholder="Mã 6 số hoặc mã khôi phục" aria-label="Mã 6 số hoặc mã khôi phục" />
           </label>
           <button type="button" class="btn btn-danger-text btn-sm" :disabled="securityBusy" @click="withBusy(() => disable2FA())">Tắt xác thực 2 bước</button>
         </template>
@@ -177,7 +177,7 @@
           <p class="sf-hint">Hoặc nhập khóa thủ công: <code>{{ setupData.secret }}</code></p>
           <label class="sf-field">
             <span class="sf-label">Mã xác nhận</span>
-            <input v-model="setupCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" spellcheck="false" class="sf-input" aria-label="Mã xác nhận 6 chữ số" />
+            <input id="cd-2fa-setup" name="setup_2fa_code" v-model="setupCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" spellcheck="false" class="sf-input" aria-label="Mã xác nhận 6 chữ số" />
           </label>
           <button type="button" class="btn btn-primary btn-sm" :disabled="securityBusy" @click="withBusy(() => confirm2FASetup())">Xác nhận và bật</button>
         </template>
@@ -250,7 +250,7 @@
               <span class="sf-hint">{{ np.desc }}</span>
             </div>
           </div>
-          <input type="checkbox" :checked="notifPrefs[np.pref]" class="toggle" @change="toggleNotifPref(np.pref)" />
+          <input :id="`cd-notif-${np.key}`" :name="`notif_${np.key}`" type="checkbox" role="switch" :checked="notifPrefs[np.pref]" :aria-checked="Boolean(notifPrefs[np.pref])" class="toggle" @change="toggleNotifPref(np.pref)" />
         </label>
       </div>
     </div>
@@ -270,12 +270,44 @@
         </div>
         <span class="sf-hint">Giao diện chỉ đổi khi bạn chọn; hệ thống không tự đổi theo thiết bị hoặc thời gian.</span>
       </div>
+      <div class="notif-prefs">
+        <label class="notif-pref-item" for="cd-pref-compact">
+          <div class="notif-pref-info">
+            <IconLine class="notif-pref-icon" name="list" aria-hidden="true" />
+            <div>
+              <strong>Bố cục gọn hơn</strong>
+              <span class="sf-hint">Giảm khoảng đệm để xem được nhiều nội dung hơn trên một màn hình.</span>
+            </div>
+          </div>
+          <input id="cd-pref-compact" name="pref_compact" type="checkbox" role="switch" class="toggle" :checked="accessibility.profile.value.density === 'compact'" :aria-checked="accessibility.profile.value.density === 'compact'" @change="accessibility.setProfile({ density: accessibility.profile.value.density === 'compact' ? 'comfortable' : 'compact' })" />
+        </label>
+        <label class="notif-pref-item" for="cd-pref-contrast">
+          <div class="notif-pref-info">
+            <IconLine class="notif-pref-icon" name="sun" aria-hidden="true" />
+            <div>
+              <strong>Tăng độ tương phản</strong>
+              <span class="sf-hint">Làm rõ viền và chữ để dễ đọc hơn dưới ánh sáng mạnh.</span>
+            </div>
+          </div>
+          <input id="cd-pref-contrast" name="pref_high_contrast" type="checkbox" role="switch" class="toggle" :checked="accessibility.profile.value.highContrast" :aria-checked="accessibility.profile.value.highContrast" @change="accessibility.setProfile({ highContrast: !accessibility.profile.value.highContrast })" />
+        </label>
+        <label class="notif-pref-item" for="cd-pref-motion">
+          <div class="notif-pref-info">
+            <IconLine class="notif-pref-icon" name="eye-off" aria-hidden="true" />
+            <div>
+              <strong>Giảm chuyển động</strong>
+              <span class="sf-hint">Hạn chế hiệu ứng chuyển cảnh để tránh gây mỏi mắt.</span>
+            </div>
+          </div>
+          <input id="cd-pref-motion" name="pref_reduced_motion" type="checkbox" role="switch" class="toggle" :checked="accessibility.profile.value.reducedMotion" :aria-checked="accessibility.profile.value.reducedMotion" @change="accessibility.setProfile({ reducedMotion: !accessibility.profile.value.reducedMotion })" />
+        </label>
+      </div>
     </div>
 
     <!-- Tab: Quyền riêng tư -->
     <div v-if="activeTab === 'rieng-tu'" id="panel-rieng-tu" class="settings-section" role="tabpanel" aria-labelledby="tab-rieng-tu">
       <h2>Quyền riêng tư và dữ liệu</h2>
-      <p class="sf-hint sf-hint-spaced">Minh bạch dữ liệu cá nhân, không theo dõi người dùng, tuân thủ Nghị định 13/2023/NĐ-CP.</p>
+      <p class="sf-hint sf-hint-spaced">Minh bạch dữ liệu cá nhân, không theo dõi người dùng, tuân thủ Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</p>
 
       <ul class="privacy-list">
         <li class="privacy-list-item">
@@ -293,7 +325,7 @@
         </li>
         <li class="privacy-list-item">
           <div>
-            <strong>Quyền sở hữu (NĐ 13)</strong>
+            <strong>Quyền sở hữu dữ liệu (Luật 91/2025/QH15)</strong>
             <p class="sf-hint">Quyền được biết, truy cập, chỉnh sửa và yêu cầu xóa dữ liệu cá nhân bất kỳ lúc nào.</p>
           </div>
           <NuxtLink to="/chinh-sach-bao-mat" class="btn btn-ghost btn-sm">Chính sách bảo mật</NuxtLink>
@@ -307,19 +339,19 @@
         <div class="sf-field">
           <span class="sf-label">Ai xem được hồ sơ?</span>
           <span class="sf-hint">Kiểm soát ai có thể xem bài viết, hoạt động và danh sách yêu thích.</span>
-          <div class="theme-options">
-            <button type="button" :class="['theme-btn', { active: privacy.profile_visibility === 'public' }]" @click="setPrivacy('profile_visibility', 'public')">
+          <div class="theme-options" role="group" aria-label="Phạm vi xem hồ sơ">
+            <button type="button" :class="['theme-btn', { active: privacy.profile_visibility === 'public' }]" :aria-pressed="privacy.profile_visibility === 'public'" @click="setPrivacy('profile_visibility', 'public')">
               Công khai
             </button>
-            <button type="button" :class="['theme-btn', { active: privacy.profile_visibility === 'followers' }]" @click="setPrivacy('profile_visibility', 'followers')">
+            <button type="button" :class="['theme-btn', { active: privacy.profile_visibility === 'followers' }]" :aria-pressed="privacy.profile_visibility === 'followers'" @click="setPrivacy('profile_visibility', 'followers')">
               Người theo dõi
             </button>
-            <button type="button" :class="['theme-btn', { active: privacy.profile_visibility === 'private' }]" @click="setPrivacy('profile_visibility', 'private')">
+            <button type="button" :class="['theme-btn', { active: privacy.profile_visibility === 'private' }]" :aria-pressed="privacy.profile_visibility === 'private'" @click="setPrivacy('profile_visibility', 'private')">
               Riêng tư
             </button>
           </div>
         </div>
-        <label class="notif-pref-item">
+        <label class="notif-pref-item" for="cd-privacy-activity">
           <div class="notif-pref-info">
             <IconLine class="notif-pref-icon" name="chart" aria-hidden="true" />
             <div>
@@ -327,9 +359,9 @@
               <span class="sf-hint">Cho người khác xem bạn đã thích, bình luận gì gần đây.</span>
             </div>
           </div>
-          <input type="checkbox" class="toggle" :checked="privacy.show_activity" @change="setPrivacy('show_activity', !privacy.show_activity)" />
+          <input id="cd-privacy-activity" name="show_activity" type="checkbox" role="switch" class="toggle" :checked="privacy.show_activity" :aria-checked="Boolean(privacy.show_activity)" @change="setPrivacy('show_activity', !privacy.show_activity)" />
         </label>
-        <label class="notif-pref-item">
+        <label class="notif-pref-item" for="cd-privacy-saved">
           <div class="notif-pref-info">
             <IconLine class="notif-pref-icon" name="bookmark" aria-hidden="true" />
             <div>
@@ -337,7 +369,7 @@
               <span class="sf-hint">Cho người khác xem địa điểm bạn đã lưu.</span>
             </div>
           </div>
-          <input type="checkbox" class="toggle" :checked="privacy.show_saved" @change="setPrivacy('show_saved', !privacy.show_saved)" />
+          <input id="cd-privacy-saved" name="show_saved" type="checkbox" role="switch" class="toggle" :checked="privacy.show_saved" :aria-checked="Boolean(privacy.show_saved)" @change="setPrivacy('show_saved', !privacy.show_saved)" />
         </label>
       </div>
     </div>
@@ -547,17 +579,21 @@ const {
   NOTIF_TYPES, notifPrefs, notifPrefsLoading, loadNotifPrefs, toggleNotifPref,
 } = useSettingsModeration({ authHeaders, handleSessionExpired, showToast })
 
-function clearLocalData() {
-  if (import.meta.client) {
-    const keep = new Set(['auth_token', 'user', 'vl360_theme', 'accessibility_profile'])
-    const toDel: string[] = []
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i)
-      if (k && !keep.has(k)) toDel.push(k)
-    }
-    toDel.forEach(k => localStorage.removeItem(k))
-    showToast('Đã xóa dữ liệu lưu tạm trên thiết bị', 'success')
+async function clearLocalData() {
+  if (!import.meta.client) return
+  const ok = await confirm('Thao tác này sẽ xóa dữ liệu lưu tạm trên trình duyệt (phiên đăng nhập và tùy chọn giao diện vẫn được giữ).', {
+    title: 'Xóa bộ nhớ đệm thiết bị?',
+    confirmText: 'Xóa dữ liệu tạm',
+  })
+  if (!ok) return
+  const keep = new Set(['auth_token', 'user', 'vl360_theme', 'accessibility_profile'])
+  const toDel: string[] = []
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)
+    if (k && !keep.has(k)) toDel.push(k)
   }
+  toDel.forEach(k => localStorage.removeItem(k))
+  showToast('Đã xóa dữ liệu lưu tạm trên thiết bị', 'success')
 }
 
 const {
@@ -697,10 +733,6 @@ onMounted(async () => {
   }
   lazyLoadTab(activeTab.value)
   if (!user.value) return
-  // Pre-fetch notif prefs + privacy so the overview cards can show a summary
-  // immediately instead of only once those tabs are clicked.
-  lazyLoadTab('thong-bao')
-  lazyLoadTab('rieng-tu')
   await loadProfile()
 
   if (import.meta.client) {
@@ -767,9 +799,9 @@ onUnmounted(() => {
 .sf-actions { display: flex; gap: var(--space-3); align-items: center; }
 .sf-readonly { opacity: .65; cursor: not-allowed; background: var(--color-surface-subtle); }
 .sf-readonly-group { margin-bottom: var(--space-1); }
-.sf-username-row { display: flex; align-items: center; border: 1px solid var(--border-input); border-radius: var(--radius-control); overflow: hidden; }
-.sf-username-prefix { padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); color: var(--color-text-muted); font-size: var(--text-sm); white-space: nowrap; border-right: 1px solid var(--border-input); flex-shrink: 0; }
-.sf-username-input { border: 0; border-radius: 0; flex: 1; min-width: 0; }
+.sf-username-row { display: flex; align-items: center; border: 1px solid var(--border-input); border-radius: var(--radius-control); }
+.sf-username-prefix { padding: var(--space-2) var(--space-3); background: var(--color-surface-subtle); color: var(--color-text-muted); font-size: var(--text-sm); white-space: nowrap; border-right: 1px solid var(--border-input); border-start-start-radius: var(--radius-control); border-end-start-radius: var(--radius-control); flex-shrink: 0; }
+.sf-username-input { border: 0; border-radius: 0 var(--radius-control) var(--radius-control) 0; flex: 1; min-width: 0; }
 
 .sf-avatar-section, .sf-cover-section { display: flex; align-items: center; gap: var(--space-4); }
 .sf-avatar-preview { width: 80px; height: 80px; border-radius: var(--radius-pill); overflow: hidden; flex-shrink: 0; border: 1px solid var(--color-border); }
