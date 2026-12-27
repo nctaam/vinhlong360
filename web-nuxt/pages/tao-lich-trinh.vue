@@ -40,7 +40,7 @@
             <img :src="plannerItemThumb(e)" alt="" class="picker-thumb" loading="lazy" decoding="async" width="44" height="44" />
             <div class="picker-info">
               <strong :title="e.name">{{ e.name }}</strong>
-              <small>{{ e.place_name || '' }} · {{ getTypeMeta(e.type).label }}</small>
+              <small :title="`${e.place_name || ''}${e.place_name ? ' · ' : ''}${getTypeMeta(e.type).label}`">{{ e.place_name ? `${e.place_name} · ` : '' }}{{ getTypeMeta(e.type).label }}</small>
             </div>
             <span class="btn btn-sm btn-ghost" aria-hidden="true"><IconLine name="plus" /></span>
           </button>
@@ -889,7 +889,7 @@ await plannerAsyncData
 .picker-thumb, .stop-thumb { width: 44px; height: 44px; border-radius: var(--radius-control); object-fit: cover; flex-shrink: 0; background: var(--color-surface-subtle); }
 .picker-info { flex: 1; min-width: 0; }
 .picker-info strong { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text); }
-.picker-info small { color: var(--color-text-muted); font-size: var(--text-xs); }
+.picker-info small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .picker-empty { text-align: center; padding: var(--space-5); color: var(--color-text); font-size: var(--text-sm); }
 .builder-empty { color: var(--color-text); }
 

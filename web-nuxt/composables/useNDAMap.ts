@@ -130,6 +130,9 @@ export function useNDAMap() {
       map.remove()
       return null
     }
+    if (typeof (map as any).setMissingStyleImageResolver === 'function') {
+      ;(map as any).setMissingStyleImageResolver(() => ({ width: 1, height: 1, data: new Uint8Array(4) }))
+    }
     map.on('styleimagemissing', (e: { id?: string }) => {
       if (!e?.id || !isActive()) return
       if (typeof map.hasImage === 'function' && typeof map.addImage === 'function' && !map.hasImage(e.id)) {

@@ -513,6 +513,8 @@ useHead(() => {
 }
 @media (min-width: 1200px) {
   .controls.map-filters :deep(.fc-row) {
+    flex-wrap: wrap;
+    overflow-x: visible;
     gap: 6px;
     padding-inline-end: 0;
     mask-image: none;

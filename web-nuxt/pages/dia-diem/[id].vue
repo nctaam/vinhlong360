@@ -1041,7 +1041,7 @@ const trustConflicts = computed(() => {
 const trustCommunityContext = computed(() => trustTier.value === 'community'
   ? 'Nguồn cộng đồng đã qua bước kiểm duyệt nội dung; không phải thông tin chính thức.'
   : false)
-const trustVisible = computed(() => ff('trust_drawer_v1') && !!trustSourceUrl.value)
+const trustVisible = computed(() => ff('trust_drawer_v1') && (Boolean(trustSourceUrl.value) || hasSourceMark.value || Boolean(entity.value?.source)))
 const trustDrawerOpen = ref(false)
 async function reportTrustIssue() { trustDrawerOpen.value = false; await navigateTo(reportUrl.value) }
 const bylineText = computed(() => sourceFreshness.value?.verified_at

@@ -84,6 +84,7 @@
 
 .dc-type-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-bottom: 0; }
 .dc-meta-sep { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1; user-select: none; }
+@media (max-width: 640px) { .dc-type-row { gap: 6px 12px; } .dc-meta-sep { display: none; } }
 .dc-emoji { font-size: var(--icon-sm); line-height: 1; }
 /* Identity metadata chips & bar directly below Hero cover (2A) */
 .detail-hero-region { margin-bottom: var(--space-4); }
