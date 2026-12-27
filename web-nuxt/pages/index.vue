@@ -51,7 +51,6 @@
                 <div class="home-hero__search-row">
                   <SearchAutocomplete
                     class="hero-search hero-ac"
-                    data-color-role="action-primary"
                     :placeholder="heroSearchPlaceholder"
                   />
                   <span class="home-hero__search-divider" aria-hidden="true" />

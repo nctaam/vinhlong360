@@ -180,7 +180,21 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.lightbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.lb-img {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(70vh, 680px);
+  max-height: min(70dvh, 680px);
+}
 .lb-caption {
+  flex-shrink: 0;
   position: static;
   left: auto;
   bottom: auto;
@@ -199,6 +213,15 @@ onUnmounted(() => {
   font-size: var(--text-sm);
   line-height: 1.4;
   text-align: center;
+}
+.lb-counter {
+  flex-shrink: 0;
+  position: static;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
 }
 .lb-credit { color: rgba(var(--white-rgb), .74); font-size: var(--text-xs); }
 .lb-placeholder {

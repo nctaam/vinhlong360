@@ -175,6 +175,15 @@
   align-items: center;
 }
 
+.home .hero-ac form {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .home .hero-ac input {
   width: 100%;
   min-height: 46px;
@@ -187,6 +196,12 @@
   font-size: var(--text-base);
 }
 
+.dark .home .hero-ac input {
+  background: transparent;
+  color: var(--color-text);
+  border-color: transparent;
+}
+
 .home .hero-ac input::placeholder {
   color: var(--color-text-muted);
 }
@@ -194,6 +209,35 @@
 .home .hero-ac input:focus {
   outline: none;
   box-shadow: none;
+}
+
+.home .hero-ac .search-kbd-hint {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-surface-subtle) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-radius: var(--radius-control);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.75;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.home .hero-ac:focus-within .search-kbd-hint {
+  opacity: 0;
 }
 
 .home .hero-ac .ac-dropdown {
